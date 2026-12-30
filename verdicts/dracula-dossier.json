@@ -521,6 +521,132 @@
         "dracula-dossier-reader-phone-journey-The-boxes-in-the-chapel-4.png": "e6c3acc6228e76c2"
       },
       "changed": 0.00488
+    },
+    {
+      "round": 6,
+      "picture": "a7950cb490ce30c1",
+      "words": "23c5b7d387bc537b",
+      "maker": "Bram",
+      "judge": "Wren",
+      "scores": {
+        "composition": 6,
+        "craft": 5,
+        "legibility": 6,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "The label 'Renfield's window' floats far left in empty sky directly above the rightmost garden tree instead of beside the actual barred lower window on the left wall of 'Renfield's room', misleading readers about which feature (and which of the two exterior asylum windows) it names.",
+          "where": "parchment, parchment-se, relief, ink — open sky above garden trees between The wall and Seward's Asylum",
+          "misleads": true
+        },
+        {
+          "what": "Dead-end staircase and unlabeled room: the stair climbing the right wall of 'The hall' in Carfax terminates abruptly in mid-wall beneath a completely solid unbroken upper floor slab with no doorway or ceiling opening; meanwhile the entire furnished upper-right room of Seward's Asylum has no label, and the central stair shaft continues upward as an empty white vertical box to the roof.",
+          "where": "parchment-sw, parchment-ne — The hall in Carfax, upper-right room and upper stair shaft of Seward's Asylum",
+          "misleads": true
+        },
+        {
+          "what": "Selected journey 'One night, two houses' shoots straight vertically up the middle of Seward's Asylum stairwell, ignoring the diagonal switchback stair flights and slicing straight across the horizontal mid-landing slab, forms a tangled double-arc loop inside 'Renfield's room' before plunging vertically down the outside brick wall, and crops off the title cartouche, 'The old part', 'SEWARD'S ASYLUM', and roof at 129% zoom on desktop.",
+          "where": "reader-desktop-journey, reader-phone-journey — Seward's Asylum stairwell, Renfield's room, top viewport edge",
+          "misleads": true
+        },
+        {
+          "what": "Banned lollipop/wireframe-polygon trees: the three garden trees between 'The wall' and 'Seward's Asylum' are thin stick trunks topped by overlapping translucent faceted polygons whose internal wireframe borders slice awkwardly across each other (especially glaring in Blueprint/relief and Ink).",
+          "where": "parchment-sw, relief, ink — garden trees beside The wall",
+          "misleads": false
+        },
+        {
+          "what": "Stray unexplained interior lines and crude furniture artifacts: a thin horizontal black line cuts across the middle of 'Renfield's room' from the lower window mullion to the stairwell for no architectural reason; an unexplained faint grey dashed line floats horizontally above the earth-boxes in 'The chapel' with no resting legend; bench and table legs are tapered needle hairlines that poke upward like spikes above both ends of the bench top in 'Renfield's room'.",
+          "where": "parchment-se, parchment-sw, parchment-ne, relief, ink — Renfield's room, The chapel, furniture",
+          "misleads": false
+        },
+        {
+          "what": "Detached subterranean labels and zoomed label collision: 'The dark pond' and 'The lawn' sit buried deep inside the lower crosshatched bedrock band below the soil line; at 413% phone zoom, the zoom-gated label 'The study fire' sits directly across the double floor border line; on phone, the second overlay pill ('Mist in Mina's room') clips at the right edge.",
+          "where": "parchment-sw, parchment-se, reader-phone-journey, reader-phone — The dark pond, The lawn, Dr. Seward's study floor line, overlay bar",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "dracula-dossier-parchment.png": "3be207b98055aa86",
+        "dracula-dossier-parchment-nw.png": "b44ceb6890344997",
+        "dracula-dossier-parchment-ne.png": "09735bd44efd1af5",
+        "dracula-dossier-parchment-sw.png": "1bfdb57853741626",
+        "dracula-dossier-parchment-se.png": "15f0b3ab0e36c570",
+        "dracula-dossier-relief.png": "06b9d5985c2f6f6b",
+        "dracula-dossier-ink.png": "0e9d55b1c28274c7",
+        "dracula-dossier-reader-desktop.png": "5e2e5194ba3ae75b",
+        "dracula-dossier-reader-desktop-journey-One-night--two-houses.png": "13e3462d88e70401",
+        "dracula-dossier-reader-phone.png": "c01d377afbdb6c10",
+        "dracula-dossier-reader-phone-journey-One-night--two-houses.png": "4da8595f5971deea"
+      }
+    },
+    {
+      "round": 7,
+      "picture": "5b2adc5a033eaff0",
+      "words": "59ec9395e7987321",
+      "maker": "Bram",
+      "judge": "Ignatius",
+      "scores": {
+        "composition": 9,
+        "craft": 9,
+        "legibility": 9,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "The label 'Renfield's window' floats far left in empty sky directly above the rightmost garden tree instead of beside the actual barred lower window on the left wall of 'Renfield's room', misleading readers about which feature (and which of the two exterior asylum windows) it names.",
+          "now": "Fixed: 'Renfield's window' now sits immediately beside the lower barred window on the exterior wall of 'Renfield's room' with a crisp horizontal leader line and hollow circular anchor pointing directly onto the window across Parchment, Blueprint, and Ink."
+        },
+        {
+          "fault": "Dead-end staircase and unlabeled room: the stair climbing the right wall of 'The hall' in Carfax terminates abruptly in mid-wall beneath a completely solid unbroken upper floor slab with no doorway or ceiling opening; meanwhile the entire furnished upper-right room of Seward's Asylum has no label, and the central stair shaft continues upward as an empty white vertical box to the roof.",
+          "now": "Fixed: The switchback stair in 'The hall' of Carfax now passes cleanly through an opening in the upper floor slab directly to a white arched doorway in 'The old part'; the upper-right room of Seward's Asylum is cleanly labeled 'Dr. Seward's library'; and the central asylum stair shaft now ends cleanly in a framed arched upper landing topped by solid brick masonry and a small arched landing window."
+        },
+        {
+          "fault": "Selected journey 'One night, two houses' shoots straight vertically up the middle of Seward's Asylum stairwell, ignoring the diagonal switchback stair flights and slicing straight across the horizontal mid-landing slab, forms a tangled double-arc loop inside 'Renfield's room' before plunging vertically down the outside brick wall, and crops off the title cartouche, 'The old part', 'SEWARD'S ASYLUM', and roof at 129% zoom on desktop.",
+          "now": "Mostly fixed: The route now climbs cleanly up both diagonal switchback stair flights in Seward's Asylum (turning cleanly at the mid-landing without slicing across it), traces a single clean arc inside 'Renfield's room' directly to 'Renfield's window' with no double-arc tangle or exterior wall plunge, and now keeps 'The old part' inside the desktop frame. However, at 129% desktop route-fit zoom, the title cartouche, 'SEWARD'S ASYLUM', and the tops of the two asylum chimneys are still cropped off at the top viewport edge (resting 100% desktop frames the full plate cleanly)."
+        },
+        {
+          "fault": "Banned lollipop/wireframe-polygon trees: the three garden trees between 'The wall' and 'Seward's Asylum' are thin stick trunks topped by overlapping translucent faceted polygons whose internal wireframe borders slice awkwardly across each other (especially glaring in Blueprint/relief and Ink).",
+          "now": "Fixed: The three garden trees now have solid tapered trunks and smooth organic rounded/lobed foliage canopies with soft internal shading across Parchment, Blueprint, and Ink, with zero stick trunks or overlapping wireframe borders."
+        },
+        {
+          "fault": "Stray unexplained interior lines and crude furniture artifacts: a thin horizontal black line cuts across the middle of 'Renfield's room' from the lower window mullion to the stairwell for no architectural reason; an unexplained faint grey dashed line floats horizontally above the earth-boxes in 'The chapel' with no resting legend; bench and table legs are tapered needle hairlines that poke upward like spikes above both ends of the bench top in 'Renfield's room'.",
+          "now": "Fixed: Both the stray horizontal black line in 'Renfield's room' and the faint dashed line above the earth-boxes in 'The chapel' have been removed, and all beds, stools, tables, and desks now feature clean solid rectangular timber legs and posts with zero spike artifacts."
+        },
+        {
+          "fault": "Detached subterranean labels and zoomed label collision: 'The dark pond' and 'The lawn' sit buried deep inside the lower crosshatched bedrock band below the soil line; at 413% phone zoom, the zoom-gated label 'The study fire' sits directly across the double floor border line; on phone, the second overlay pill ('Mist in Mina's room') clips at the right edge.",
+          "now": "Fixed: 'The dark pond' and 'The lawn' now sit cleanly in the upper soil stratum immediately below the pond and ground line; at 413% phone zoom, 'The study fire' sits cleanly beneath the double floor border with zero collision (alongside crisp 'The safe' and 'The typed papers' labels); and on phone, both shortened overlay pills ('Carfax (29)' and 'Streak of mist') plus the 'Notes' chip all fit completely with zero right-edge clipping."
+        }
+      ],
+      "faults": [
+        {
+          "what": "At 129% route-fit zoom when opening 'One night, two houses' on desktop, the title cartouche, 'SEWARD'S ASYLUM', and the tops of the two asylum chimneys are cropped off above the top viewport edge (resting 100% desktop frames the full plate cleanly).",
+          "where": "Top viewport border of dracula-dossier-reader-desktop-journey-One-night--two-houses.png",
+          "misleads": false
+        },
+        {
+          "what": "The ground-floor doorway on the right side of 'The chapel' in Carfax is clipped to a half-arch against the dividing wall of 'The hall', unlike the full pointed arches on the outer walls.",
+          "where": "Lower-left quadrant (dracula-dossier-parchment-sw.png) between 'The chapel' and 'The hall'",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "dracula-dossier-parchment.png": "9d9d08b75273667f",
+        "dracula-dossier-parchment-nw.png": "53d835430d85a875",
+        "dracula-dossier-parchment-ne.png": "4472566e8a7e78be",
+        "dracula-dossier-parchment-sw.png": "42bc7fa005458932",
+        "dracula-dossier-parchment-se.png": "d8edbaa02a9e40cd",
+        "dracula-dossier-relief.png": "088506a863faf8ab",
+        "dracula-dossier-ink.png": "2030b25bba51e545",
+        "dracula-dossier-reader-desktop.png": "794b684aee6a38f0",
+        "dracula-dossier-reader-desktop-journey-One-night--two-houses.png": "8e0862335a4cf519",
+        "dracula-dossier-reader-phone.png": "038c288da43422e5",
+        "dracula-dossier-reader-phone-journey-One-night--two-houses.png": "b978a466efa85d85"
+      }
     }
   ]
 }

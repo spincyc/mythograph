@@ -1,8 +1,10 @@
-// Canonical standard-3 illuminated architectural cutaway of House Absolute (solar-house-absolute).
+// Canonical standard-3 museum-print architectural cutaway of House Absolute (solar-house-absolute).
+// Renders cleanly in Mythograph's shared Folio (Parchment), Blueprint (Relief), and Ink styles
+// with strictly reference-only base architecture (horizon: 960, sOf = 0, tOf = 0, zero cast.js
+// character figures, zero baked story captions), two canonical toggleable geography.overlays[]
+// (defaultOn: false), and both books of unbroken solo routes and reading tours.
 // Loads 100% of literary places, connections, regions, itineraries, visits, reading tours,
-// captions, and citations strictly from sources/solar-cycle/ via common.js.
-// Visual painting lives in house-absolute-pal.js, house-absolute-park.js,
-// house-absolute-upper.js, and house-absolute-deep.js; recurring characters come from cast.js.
+// and citations strictly from sources/solar-cycle/ via common.js.
 "use strict";
 
 const path = require("node:path");
@@ -10,7 +12,7 @@ const zlib = require("node:zlib");
 const K = require("../../kit/shapes");
 const { tidy, lean, faults, weigh } = require("../../kit/write");
 const { misdrawn } = require("../../kit/sheets/cutaway");
-const { sheetWords, tagSheet, tellNames } = require("../../kit/source");
+const { tagSheet, tellNames } = require("../../kit/source");
 const { compile } = require("../../data");
 const { renderThumbSVG } = require("../../build");
 const {
@@ -27,7 +29,12 @@ const {
   shortNote,
   curly,
 } = require("./common");
-const { drawTwilightSkyAndHorizon, drawDistantParklandHills, drawBoldGreenGroundLine, drawSurfaceParkScenes } = require("./house-absolute-park");
+const {
+  drawSkyAndCelestialEmblems,
+  drawDistantParklandHills,
+  drawSurfaceGroundLine,
+  drawSurfaceParkLandmarks,
+} = require("./house-absolute-park");
 const {
   drawSubterraneanBedrock,
   drawWellOfGreenChimes,
@@ -39,11 +46,14 @@ const {
   drawTheclasMirroredChamber,
   drawSecretHouseAndPathOfAir,
 } = require("./house-absolute-upper");
-const { drawEscapeStairAndChamberOfMirrors, drawHypogeumAmaranthineAndFlood } = require("./house-absolute-deep");
+const {
+  drawEscapeStairAndChamberOfMirrors,
+  drawHypogeumAmaranthine,
+} = require("./house-absolute-deep");
 
 const SHEET_ID = "solar-house-absolute";
 
-// ── Spatial Coordinates for all 24 Scoped Places ─────────────────────────────
+// ── Spatial Coordinates for All 24 Scoped Places ─────────────────────────────
 const PLACE_LAYOUT = {
   // Surface parkland (upper quarter)
   "house-absolute": { at: [866, 246], offset: [12, 14], kind: "capital" },
@@ -65,69 +75,55 @@ const PLACE_LAYOUT = {
   "hypotherm-classis": { at: [1288, 380], offset: [10, 4], kind: "landmark", estimated: true },
 
   // Tier 2
-  "hypogeum-apotropaic": { at: [308, 570], offset: [10, 4], kind: "landmark" },
+  "hypogeum-apotropaic": { at: [316, 570], offset: [10, 4], kind: "landmark" },
   "antechamber-of-house-absolute": { at: [518, 570], offset: [10, 4], kind: "landmark" },
   "theclas-mirrored-chamber": { at: [836, 560], offset: [10, 4], kind: "landmark", estimated: true },
   "secret-house": { at: [1024, 534], offset: [10, 4], kind: "landmark" },
   "arched-loggia-secret-house": { at: [1242, 504], offset: [10, 4], kind: "landmark" },
   "path-of-air": { at: [1242, 588], offset: [10, 4], kind: "landmark" },
 
-  // Tier 3 (Hypogeum Amaranthine anchor at [974, 774] sits cleanly on open tapestry between Valeria & Baldanders,
-  // centering Valeria's throne, Baldanders, AND colossal Juturna inside 390px phone!)
-  "antechamber-escape-stair": { at: [493, 650], offset: [12, 4], kind: "pass" },
-  "chamber-of-mirrors": { at: [436, 836], offset: [12, 4], kind: "landmark" },
+  // Tier 3
+  "antechamber-escape-stair": { at: [558, 650], offset: [12, 4], kind: "pass" },
+  "chamber-of-mirrors": { at: [368, 836], offset: [12, 4], kind: "landmark" },
   "hypogeum-amaranthine": { at: [974, 774], offset: [12, 4], kind: "capital" },
 };
 
-// ── Engraved Resting Titles (ALL >= 15.8u so every line >= 14.8u after titleScale 0.94!) ──
+// ── Reference-Only Engraved Resting Titles (ALL >= 16.2u so >= 14.5u after titleScale in Folio/Blueprint/Ink!) ──
+// Strictly reference-only: zero baked story captions, zero `of`-owned event callouts.
 const REST_TITLES = [
-  // Surface parkland
-  { id: "house-absolute-plum-grove", text: "Grove of Flowering Plums", at: [158, 108], size: 16.4, kind: "plain", wrap: 16 },
-  { id: "gate-of-trees", text: "Gate of Trees", at: [306, 146], size: 16.8, kind: "plain" },
-  { id: "green-room-house-absolute", text: "The Green Room", at: [462, 168], size: 18.2, kind: "tier" },
-  { id: "house-absolute-old-herb-garden", text: "Forgotten Orchard", at: [614, 136], size: 16.0, kind: "plain", wrap: 12 },
-  { id: "house-absolute-garden-river", text: "Garden River", at: [746, 180], size: 16.2, kind: "plain" },
-  { id: "gardens-of-house-absolute", text: "Landscaped Gardens", at: [866, 134], size: 17.0, kind: "plain", wrap: 14 },
-  { id: "thiasus-amphitheater", text: "Thiasus Amphitheater", at: [1092, 160], size: 18.4, kind: "tier" },
-  { id: "blue-chalcedony-obelisk", text: "Blue Chalcedony Obelisk", at: [1296, 274], size: 16.0, kind: "plain", wrap: 16 },
+  // Surface parkland (clean open sky above the rolling hills, well clear of top-right title plaque)
+  { id: "house-absolute-plum-grove", text: "Grove of Flowering Plums", at: [152, 134], size: 16.4, kind: "plain", wrap: 16 },
+  { id: "gate-of-trees", text: "Gate of Trees", at: [304, 136], size: 16.8, kind: "plain" },
+  { id: "green-room-house-absolute", text: "The Green Room", at: [462, 174], size: 18.2, kind: "tier" },
+  { id: "house-absolute-old-herb-garden", text: "Forgotten Orchard", at: [614, 138], size: 16.2, kind: "plain", wrap: 12 },
+  { id: "house-absolute-garden-river", text: "Garden River", at: [746, 178], size: 16.4, kind: "plain" },
+  { id: "gardens-of-house-absolute", text: "Landscaped Gardens", at: [876, 132], size: 17.0, kind: "plain", wrap: 14 },
+  { id: "thiasus-amphitheater", text: "Thiasus Amphitheater", at: [1096, 168], size: 18.4, kind: "tier" },
+  { id: "blue-chalcedony-obelisk", text: "Blue Chalcedony Obelisk", at: [1292, 142], size: 16.2, kind: "plain", wrap: 15 },
 
-  // Tier 1 (Chamber of the Picture sits cleanly inside its upper dark vault matching Picture Gallery!)
-  { id: "well-of-green-chimes", text: "Well of Green Chimes", at: [116, 336], size: 16.4, kind: "plain", wrap: 14 },
-  { id: "house-absolute-picture-gallery", text: "Picture Gallery", at: [426, 318], size: 18.0, kind: "plain" },
-  { id: "chamber-of-the-picture", text: "Chamber of the Picture", at: [738, 318], size: 16.0, kind: "plain" },
-  { id: "well-of-orchids", text: "Well of Orchids", at: [956, 314], size: 17.6, kind: "plain" },
-  { id: "hypogeum-abscititious", text: "Hypogeum Abscititious", at: [1145, 334], size: 15.8, kind: "plain", wrap: 14 },
-  { id: "hypotherm-classis", text: "Hypotherm Classis", at: [1288, 334], size: 15.8, kind: "plain", wrap: 14 },
+  // Tier 1 (centered cleanly inside upper vault friezes & clear cavern header — clear of Well stair!)
+  { id: "well-of-green-chimes", text: "Well of Green Chimes", at: [128, 336], size: 16.4, kind: "plain", wrap: 12 },
+  { id: "house-absolute-picture-gallery", text: "Picture Gallery", at: [414, 316], size: 18.0, kind: "plain" },
+  { id: "chamber-of-the-picture", text: "Chamber of the Picture", at: [738, 316], size: 16.2, kind: "plain" },
+  { id: "well-of-orchids", text: "Well of Orchids", at: [956, 312], size: 17.6, kind: "plain" },
+  { id: "hypogeum-abscititious", text: "Hypogeum Abscititious", at: [1145, 336], size: 16.2, kind: "plain", wrap: 14 },
+  { id: "hypotherm-classis", text: "Hypotherm Classis", at: [1288, 336], size: 16.2, kind: "plain", wrap: 14 },
 
-  // Tier 2 (Hypogeum Apotropaic shifted cleanly right of stair x=225; Antechamber centered with generous space on BOTH left and right!)
-  { id: "hypogeum-apotropaic", text: "Hypogeum Apotropaic", at: [298, 440], size: 15.8, kind: "plain", wrap: 14 },
-  { id: "antechamber-of-house-absolute", text: "Antechamber of House Absolute", at: [520, 442], size: 17.0, kind: "tier" },
-  { id: "theclas-mirrored-chamber", text: "Thecla’s Mirrored Chamber", at: [836, 616], size: 15.8, kind: "plain", wrap: 18 },
-  { id: "secret-house", text: "Secret House", at: [1014, 482], size: 18.0, kind: "tier" },
-  { id: "arched-loggia-secret-house", text: "Arched Loggia", at: [1242, 448], size: 16.4, kind: "plain" },
+  // Tier 2 (Hypogeum Apotropaic centered over its partitioned wing; Antechamber centered cleanly clear of left pier x=353!)
+  { id: "hypogeum-apotropaic", text: "Hypogeum Apotropaic", at: [274, 438], size: 16.2, kind: "plain", wrap: 14 },
+  { id: "antechamber-of-house-absolute", text: "Antechamber of House Absolute", at: [548, 442], size: 16.8, kind: "tier" },
+  { id: "theclas-mirrored-chamber", text: "Thecla’s Mirrored Chamber", at: [836, 614], size: 16.2, kind: "plain", wrap: 18 },
+  { id: "secret-house", text: "Secret House", at: [1024, 504], size: 17.4, kind: "tier" },
+  { id: "arched-loggia-secret-house", text: "Arched Loggia", at: [1242, 450], size: 16.4, kind: "plain" },
   { id: "path-of-air", text: "Path of Air", at: [1242, 540], size: 17.6, kind: "tier" },
 
-  // Tier 3 (Chamber of Mirrors centered comfortably inside left dark chamber clear of border & star-rift!)
-  { id: "antechamber-escape-stair", text: "Narrow Secretive Stair", at: [594, 636], size: 15.8, kind: "plain", wrap: 16 },
-  { id: "chamber-of-mirrors", text: "Chamber of Mirrors", at: [252, 712], size: 18.6, kind: "tier", wrap: 12 },
-  { id: "hypogeum-amaranthine", text: "Hypogeum Amaranthine", at: [934, 686], size: 19.4, kind: "tier" },
+  // Tier 3 (Narrow Secretive Stair centered left of shaft x=536..580; Chamber of Mirrors clear of oculus!)
+  { id: "antechamber-escape-stair", text: "Narrow Secretive Stair", at: [444, 639], size: 16.2, kind: "plain", wrap: 16 },
+  { id: "chamber-of-mirrors", text: "Chamber of Mirrors", at: [234, 710], size: 18.6, kind: "tier", wrap: 12 },
+  { id: "hypogeum-amaranthine", text: "Hypogeum Amaranthine", at: [1028, 690], size: 19.4, kind: "tier" },
 ];
 
-// ── Eight Resting Story Captions (ALL >= 15.8u, cleanly spaced with zero border crowding!) ──
-const STORY_CAPTIONS = [
-  { key: "cap-living-statue", at: [172, 166], size: 15.8, wrap: 22 },
-  { key: "cap-baldanders-play", at: [1092, 190], size: 15.8 },
-  { key: "cap-autarch-picture", at: [786, 438], size: 15.8, wrap: 28 },
-  { key: "cap-antechamber-rations", at: [302, 630], size: 15.8, wrap: 22 },
-  { key: "cap-loggia-air", at: [1242, 638], size: 15.8, wrap: 24 },
-  { key: "cap-curio-stair", at: [80, 678], size: 15.8, wrap: 11 },
-  { key: "cap-jonas-mirrors", at: [564, 780], size: 16.0, wrap: 16 },
-  { key: "cap-ocean-flood", at: [1164, 684], size: 16.0, wrap: 18 },
-];
-
-// Refine coarse urth-level `house-absolute` visits onto their exact on-sheet sub-chambers
-// so Severian enters the Antechamber straight from the Well of Green Chimes (Claw Ch. 14 ¶23–28)
-// and the troupe arrives along the Plum Grove processional way (Claw Ch. 14 ¶12–14)!
+// Refine coarse urth-level `house-absolute` visits onto their exact on-sheet sub-chambers.
 const VISIT_PLACE_OVERRIDE = {
   "ns2-sev/house-absolute-ante": "antechamber-of-house-absolute",
   "ns2-dorcas/house-absolute": "house-absolute-plum-grove",
@@ -137,9 +133,8 @@ const VISIT_PLACE_OVERRIDE = {
   "baldanders/ch14-house-absolute-plum-grove": "house-absolute-plum-grove",
 };
 
-// Canonical tour stop -> exact mapped House Absolute place_id (100% text-faithful!)
+// Canonical tour stop -> mapped House Absolute place_id
 const TOUR_STOP_PLACE = {
-  // Tour 1: Claw of the Conciliator
   "ha-ns2/ambush": "house-absolute-plum-grove",
   "ha-ns2/antechamber": "antechamber-of-house-absolute",
   "ha-ns2/hethor": "hypogeum-apotropaic",
@@ -147,7 +142,6 @@ const TOUR_STOP_PLACE = {
   "ha-ns2/play": "thiasus-amphitheater",
   "ha-ns2/riot": "thiasus-amphitheater",
   "ha-ns2/flight": "gardens-of-house-absolute",
-  // Tour 2: Urth of the New Sun (Stop 1 in Secret House; Stops 2–5 inside Hypogeum Amaranthine!)
   "ha-ns5/assassin": "secret-house",
   "ha-ns5/valeria": "hypogeum-amaranthine",
   "ha-ns5/juturna": "hypogeum-amaranthine",
@@ -155,26 +149,26 @@ const TOUR_STOP_PLACE = {
   "ha-ns5/strike": "hypogeum-amaranthine",
 };
 
+// Coordinated archival route colors (high contrast on Folio parchment, Blueprint navy & Ink)
 const ROUTE_TINT = {
-  Severian: "#d4463c",
-  Jonas: "#52a8d8",
-  Dorcas: "#e6b856",
-  Jolenta: "#d85a7e",
-  "Dr. Talos": "#4aa678",
-  Baldanders: "#8c6ec4",
-  Hethor: "#c87e42",
-  Juturna: "#3eb2a4",
-  Valeria: "#e8d278",
+  Severian: "#b52b26",
+  Jonas: "#2f6496",
+  Dorcas: "#b8781e",
+  Jolenta: "#b03d66",
+  "Dr. Talos": "#2d7d56",
+  Baldanders: "#744c98",
+  Hethor: "#b46224",
+  Juturna: "#267d74",
+  Valeria: "#9c6c1e",
 };
 
 const TOUR_TINT = {
-  "ha-claw-captivity": "#e6ae44",
-  "ha-urth-flood": "#48b8b4",
+  "ha-claw-captivity": "#b87820",
+  "ha-urth-flood": "#267b82",
 };
 
-// ── Architectural Passage Router (EVERY leg follows visible drawn stairs, arches & passages!) ──
+// ── Architectural Passage Router (every leg follows drawn stairs, arches & passages) ──
 const WAY_GRAPH = [
-  // Surface parkland processional ways
   { from: "house-absolute-plum-grove", to: "well-of-green-chimes", via: [[118, 260], [116, 360]] },
   { from: "house-absolute-plum-grove", to: "antechamber-of-house-absolute", via: [[118, 260], [116, 520], [198, 528], [260, 570], [412, 570]] },
   { from: "house-absolute-plum-grove", to: "green-room-house-absolute", via: [[226, 250], [304, 246], [386, 252]] },
@@ -187,29 +181,24 @@ const WAY_GRAPH = [
   { from: "green-room-house-absolute", to: "thiasus-amphitheater", via: [[614, 248], [748, 256], [918, 244]] },
   { from: "thiasus-amphitheater", to: "gardens-of-house-absolute", via: [[1006, 248]] },
 
-  // Well of Green Chimes -> oak-and-bronze portal -> Apotropaic corridor -> Antechamber!
-  { from: "well-of-green-chimes", to: "antechamber-of-house-absolute", via: [[124, 520], [198, 528], [260, 570], [412, 570]] },
-  { from: "antechamber-of-house-absolute", to: "hypogeum-apotropaic", via: [[404, 570]] },
+  { from: "well-of-green-chimes", to: "antechamber-of-house-absolute", via: [[124, 526], [198, 528], [260, 584], [368, 584]] },
+  { from: "antechamber-of-house-absolute", to: "hypogeum-apotropaic", via: [[368, 584]] },
 
-  // Antechamber / Apotropaic -> straight down NARROW SECRETIVE ESCAPE STAIR (x=493) -> Chamber of Mirrors!
-  { from: "antechamber-of-house-absolute", to: "chamber-of-mirrors", directed: true, via: [[493, 604], [493, 704], [493, 796]] },
-  { from: "hypogeum-apotropaic", to: "chamber-of-mirrors", directed: true, via: [[416, 586], [493, 604], [493, 704], [493, 796]] },
-  // Return ascent from Chamber of Mirrors -> open arched doorway -> Curio Room -> broad open stair (x=133) -> Apotropaic landing!
-  { from: "chamber-of-mirrors", to: "hypogeum-apotropaic", directed: true, via: [[224, 888], [133, 888], [133, 628], [133, 578], [178, 574], [234, 574]] },
+  { from: "antechamber-of-house-absolute", to: "chamber-of-mirrors", directed: true, via: [[558, 594], [558, 742], [588, 772], [636, 898], [524, 898]] },
+  { from: "hypogeum-apotropaic", to: "chamber-of-mirrors", directed: true, via: [[368, 584], [558, 594], [558, 742], [588, 772], [636, 898], [524, 898]] },
+  { from: "chamber-of-mirrors", to: "hypogeum-apotropaic", directed: true, via: [[204, 888], [133, 888], [133, 628], [133, 578], [178, 578], [234, 578]] },
   {
     from: "chamber-of-mirrors",
     to: "thiasus-amphitheater",
     directed: true,
-    via: [[224, 888], [133, 888], [133, 628], [133, 578], [178, 574], [225, 574], [225, 382], [634, 380], [848, 366], [848, 250], [984, 254]],
+    via: [[204, 888], [133, 888], [133, 628], [133, 578], [178, 578], [225, 578], [225, 382], [634, 380], [848, 366], [848, 250], [984, 254]],
   },
 
-  // Upper palace galleries -> left ceremonial stair (x=225) -> Picture Gallery -> wired door -> Chamber of the Picture -> Second House stair -> Vatic Fountain!
   { from: "hypogeum-apotropaic", to: "house-absolute-picture-gallery", via: [[225, 570], [225, 468], [225, 382]] },
   { from: "house-absolute-picture-gallery", to: "chamber-of-the-picture", via: [[632, 380]] },
   { from: "chamber-of-the-picture", to: "house-absolute", via: [[848, 366], [848, 260]] },
 
-  // Urth Secret House -> vertical shaft (x=938) -> horizontal passage (y=642) -> arras stair (x=768) -> Hypogeum Amaranthine dais!
-  { from: "secret-house", to: "hypogeum-amaranthine", via: [[938, 540], [938, 636], [900, 642], [790, 642], [768, 650], [768, 706], [768, 846], [834, 858], [928, 810]] },
+  { from: "secret-house", to: "hypogeum-amaranthine", via: [[938, 540], [938, 645], [726, 645], [726, 706], [726, 882], [834, 886], [928, 810]] },
 ];
 
 function buildPassages(groupData, books, placeAt, nameOf) {
@@ -272,10 +261,8 @@ function buildPassages(groupData, books, placeAt, nameOf) {
 function generate(outBase) {
   const groupData = getGroup();
   const { sheet } = getSheet(SHEET_ID);
-  const { say } = sheetWords(groupData, SHEET_ID);
   const dir = resolveSheetDir(SHEET_ID, outBase);
 
-  // Use curly apostrophes consistently across every printed place name to avoid straight quotes!
   const nameOf = (pid) => {
     const p = groupData.byId.places.get(pid);
     return p ? curly(p.name) : null;
@@ -289,7 +276,6 @@ function generate(outBase) {
     const templated = /^[^:]+ at [^:]+:\s*/.exec(raw);
     if (templated) raw = raw.slice(templated[0].length).trim();
     const wordCount = (raw.match(/\p{L}+/gu) || []).length;
-    // If the visit note is a bare title fragment or still repeats the event title, pull its full canonical scene event note!
     if (wordCount < 9 || (templated && wordCount < 10)) {
       const evNote = eventByScene.get(v.scene_id);
       if (evNote) raw = evNote;
@@ -309,7 +295,7 @@ function generate(outBase) {
     return null;
   };
 
-  // 1. Build both books: continuous solo character routes + canonical reading tours
+  // 1. Build both books: unbroken solo character routes + canonical reading tours
   const bookSpecs = sheetBooks(groupData, SHEET_ID).map((bookSpec) => ({
     ...bookSpec,
     routes: bookSpec.routes.map((r) => ({
@@ -374,7 +360,7 @@ function generate(outBase) {
       routes.push({
         name: tour.name,
         ...(tour.major || bookSpec.work_id === "urth-of-the-new-sun" ? { major: true } : {}),
-        tint: TOUR_TINT[tour.id] || "#e6ae44",
+        tint: TOUR_TINT[tour.id] || "#b87820",
         note: shortNote(tour.note, 44),
         refs: [...new Set(tVisits.flatMap((v) => v.refs))],
         stops: tVisits.map((v) => v.place),
@@ -395,7 +381,7 @@ function generate(outBase) {
     };
   });
 
-  // 2. Build places (settlements, details, engraved resting titles & captions, regions)
+  // 2. Build places (settlements, details, strictly reference-only resting titles, regions)
   const visitedNames = new Set(bookEntries.flatMap((b) => b.doc.routes.flatMap((r) => r.stops)));
   const titledIds = new Set(REST_TITLES.map((t) => t.id));
   const settlements = {};
@@ -430,7 +416,7 @@ function generate(outBase) {
     }
   }
 
-  // Engraved resting titles + 8 story captions + open typographic title block (ALL >= 15.8u!)
+  // Strictly reference-only engraved resting titles (ALL >= 16.2u, ZERO `warning` story captions, tOf = 0!)
   const titles = {};
   const customIds = {};
   for (const t of REST_TITLES) {
@@ -442,19 +428,10 @@ function generate(outBase) {
     };
     customIds[t.text] = t.id;
   }
-  for (const c of STORY_CAPTIONS) {
-    titles[say(c.key)] = {
-      at: c.at,
-      size: c.size,
-      kind: "warning",
-      ...(c.wrap ? { wrap: c.wrap } : {}),
-      ...(c.of ? { of: c.of } : {}),
-    };
-  }
-  titles[sheet.name] = { at: [1202, 56], size: 34, kind: "tier" };
-  titles[sheet.title] = { at: [1202, 88], size: 17.6, kind: "plain" };
-  titles[sheet.author] = { at: [1202, 110], size: 16.4, kind: "plain" };
-  titles["Positions are estimated"] = { at: [1202, 132], size: 16.0, kind: "plain" };
+  // Engraved museum title plaque text (top-right plaque x=1044..1368, y=24..112)
+  titles[sheet.name] = { at: [1206, 54], size: 27, kind: "tier" };
+  titles[sheet.title] = { at: [1206, 80], size: 16.8, kind: "plain" };
+  titles[sheet.author] = { at: [1206, 100], size: 16.2, kind: "plain" };
 
   const regions = {};
   for (const rid of sheet.scope.region_ids || []) {
@@ -464,13 +441,13 @@ function generate(outBase) {
 
   const places = { settlements, titles, details, regions };
 
-  // 3. Assemble full-bleed illuminated architectural cutaway back-to-front!
+  // 3. Assemble clean museum-print architectural cutaway scene (sOf = 0, tOf = 0)
   const rawScene = K.group(
-    drawTwilightSkyAndHorizon(),
+    drawSkyAndCelestialEmblems(),
     drawDistantParklandHills(),
     drawSubterraneanBedrock(),
-    drawBoldGreenGroundLine(),
-    drawSurfaceParkScenes(),
+    drawSurfaceGroundLine(),
+    drawSurfaceParkLandmarks(),
     drawWellOfGreenChimes(),
     drawPictureGallery(),
     drawChamberOfThePicture(),
@@ -480,25 +457,146 @@ function generate(outBase) {
     drawTheclasMirroredChamber(),
     drawSecretHouseAndPathOfAir(),
     drawEscapeStairAndChamberOfMirrors(),
-    drawHypogeumAmaranthineAndFlood(),
+    drawHypogeumAmaranthine(),
   );
   const scene = tidy(lean(rawScene, { off: 0.22, under: 42 }));
 
+  // Enforce strict reference-only invariants (sOf = 0, tOf = 0)
+  if (scene.structures.some((s) => s.of) || scene.lines.some((l) => l.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep sOf = 0`);
+  }
+  if (Object.values(titles).some((t) => t.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep tOf = 0`);
+  }
+
+  // Two canonical, text-evidenced toggleable overlays (defaultOn: false),
+  // every label & note drawn verbatim from sources/solar-cycle/.
+  const secretHousePlace = groupData.byId.places.get("secret-house");
+  const connSecret = groupData.byId.connections.get("conn-houseabs-secrethouse");
+  const connHypogeum = groupData.byId.connections.get("conn-houseabs-hypogeum");
+  const floodEvent = groupData.byId.events.get("uns-the-ocean-floods-the-hypogeum-amaranthine");
+  const floodTour = (sheet.tours || []).find((t) => t.id === "ha-urth-flood");
+  const floodStop = floodTour?.stops.find((s) => s.id === "ha-ns5/flood");
+  const juturnaStop = floodTour?.stops.find((s) => s.id === "ha-ns5/juturna");
+
+  const overlays = [
+    {
+      id: "secret-house-corridors",
+      label: secretHousePlace.name,
+      note: `${connSecret.note} ${connHypogeum.note}`,
+      defaultOn: false,
+      kind: "route",
+      color: "#8a5220",
+      lines: [
+        // Concealed shaft from Vatic Fountain down behind Chamber of the Picture into Secret House
+        {
+          points: [[848, 250], [848, 376], [848, 422], [932, 422], [932, 466], [943, 534]],
+          width: 2.3,
+        },
+        // Eastern concealed garden archway shaft descending from Obelisk hillock into Secret House
+        {
+          points: [[1330, 246], [1363, 248], [1363, 426], [1089, 426], [1089, 466]],
+          width: 2.1,
+          dash: [6, 3],
+        },
+        // Secret House eastward surveillance spur into Arched Loggia overlooking Path of Air
+        {
+          points: [[1024, 504], [1110, 498], [1242, 498]],
+          width: 2.0,
+          dash: [5, 3],
+        },
+        // Secret House deep descent behind the velvet arras of Hypogeum Amaranthine (x=726 clear of bells!)
+        {
+          points: [[938, 550], [938, 645], [726, 645], [726, 680], [726, 872], [826, 878]],
+          width: 2.3,
+        },
+        // Antechamber hidden rear escape stair to Chamber of Mirrors & return via Curio Room broad stair
+        {
+          points: [[558, 594], [558, 742], [588, 772], [636, 898]],
+          width: 2.1,
+          dash: [5, 3],
+        },
+        {
+          points: [[174, 888], [133, 888], [133, 578], [225, 574], [225, 382]],
+          width: 2.0,
+          dash: [6, 3],
+        },
+      ],
+      markers: [
+        { at: [848, 252], r: 4.5, kind: "portal" },
+        { at: [1330, 246], r: 4.5, kind: "portal" },
+        { at: [558, 606], r: 4.5, kind: "junction" },
+        { at: [938, 645], r: 4.2, kind: "junction" },
+        { at: [726, 872], r: 4.8, kind: "portal" },
+      ],
+    },
+    {
+      id: "ocean-flood-surge",
+      label: floodEvent.name,
+      note: `${floodStop.note} ${juturnaStop.note}`,
+      defaultOn: false,
+      kind: "current",
+      color: "#1e6c7c",
+      polygons: [
+        // Rising saline floodwaters pouring through the flung-open lapis doors across Hypogeum Amaranthine
+        {
+          points: [
+            [1366, 728], [1328, 748], [1268, 774], [1204, 804], [1132, 836],
+            [1048, 868], [954, 898], [898, 914], [1366, 914],
+          ],
+          opacity: 0.22,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      lines: [
+        // Seaward floodwaters roaring in through the vaulted eastern gallery & flung-open lapis doors
+        {
+          points: [[1362, 756], [1284, 796], [1192, 834], [1072, 874], [912, 902]],
+          width: 2.6,
+          smooth: true,
+        },
+        // Secondary curling saline wave crest across the lower throne gallery
+        {
+          points: [[1358, 804], [1264, 838], [1156, 868], [1018, 896]],
+          width: 2.0,
+          dash: [6, 3],
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [1214, 826], r: 5.0, kind: "vortex" },
+        { at: [994, 894], r: 4.4, kind: "ring" },
+      ],
+    },
+  ];
+
+  // Unified archival standard: horizon: 960 (NO dark-ground horizon: 958 backdrop).
   const geography = {
     chart: "elevation",
-    horizon: 958,
+    horizon: 960,
     allEstimated: true,
+    overlays,
     structures: scene.structures,
     lines: scene.lines,
     note: sheet.note,
     sources: resolveCitations(groupData, sheet.sources),
   };
 
-  // 4. Tag canonical IDs & populate complete places.about (including shortened resting titles!)
+  // Filter retired story-caption wording.tells in-memory on a shallow tagGroup copy (without editing sources/).
+  const tagGroup = {
+    ...groupData,
+    sheets: {
+      ...groupData.sheets,
+      [SHEET_ID]: { ...sheet, wording: { ...sheet.wording, tells: {} } },
+    },
+  };
+
+  // 4. Tag canonical IDs & populate complete places.about
   const books = bookEntries.map((b) => b.doc);
-  tagSheet(groupData, SHEET_ID, { geography, places, books });
+  tagSheet(tagGroup, SHEET_ID, { geography, places, books });
   places.ids = { ...(places.ids || {}), ...customIds };
-  tellNames(groupData, SHEET_ID, places, books);
+  tellNames(tagGroup, SHEET_ID, places, books);
 
   // 5. Build architecturally routed passages for all walked legs
   const passages = buildPassages(groupData, books, placeAt, nameOf);
@@ -520,7 +618,8 @@ function generate(outBase) {
 
   const buildings = [
     [44, 286, 718, 654],
-    [766, 286, 602, 654],
+    [766, 286, 608, 654],
+    [1040, 20, 332, 96], // Museum title plaque
   ];
   const bad = misdrawn({ geography, places, buildings }).filter((m) => /plain rectangle/.test(m));
   if (bad.length) {
@@ -559,7 +658,7 @@ function generate(outBase) {
   const visits = books.reduce((n, b) => n + b.routes.reduce((m, r) => m + (r.visits?.length || 0), 0), 0);
   const routeCount = books.reduce((n, b) => n + b.routes.length, 0);
   console.log(
-    `[${SHEET_ID}] wrote ${dir} | structures=${scene.structures.length} lines=${scene.lines.length} passages=${passages.length} books=${books.length} routes=${routeCount} visits=${visits} | plate=${(stats.bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip (limit ${stats.limit / 1024} KiB)`,
+    `[${SHEET_ID}] wrote ${dir} | structures=${scene.structures.length} lines=${scene.lines.length} overlays=${overlays.length} passages=${passages.length} books=${books.length} routes=${routeCount} visits=${visits} | plate=${(stats.bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip (limit ${stats.limit / 1024} KiB)`,
   );
   return {
     dir,
@@ -568,6 +667,7 @@ function generate(outBase) {
     gzipBytes,
     structures: scene.structures.length,
     lines: scene.lines.length,
+    overlays: overlays.length,
     passages: passages.length,
     routes: routeCount,
     visits,

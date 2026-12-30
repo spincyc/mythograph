@@ -2,41 +2,36 @@
   {
     "from": "The Guzmans’ cabin",
     "to": "Quarterdeck",
-    "via": [[522,544], [566,506], [560,418], [430,410], [270,402]],
+    "via": [[544,530], [582,530], [558,430], [430,430]],
     "mode": "land"
   },
   {
     "from": "Quarterdeck",
     "to": "Sail locker",
-    "via": [[420,374], [600,402], [718,506], [706,616], [650,676]],
+    "via": [[440,430], [558,430], [588,530], [730,530], [714,632], [698,724], [670,724], [640,670], [596,660]],
     "mode": "land"
   },
-  { "from": "Sail locker", "to": "Galley", "via": [[690,686], [775,636], [880,596]], "mode": "land" },
-  { "from": "Galley", "to": "Hold", "via": [[908,616], [890,676], [880,736]], "mode": "land" },
-  { "from": "Hold", "to": "The guarded door", "via": [[900,736], [922,686]], "mode": "land" },
+  {
+    "from": "Sail locker",
+    "to": "Galley",
+    "via": [[596,660], [640,670], [672,724], [790,724], [914,724], [914,620], [952,620]],
+    "mode": "land"
+  },
+  { "from": "Galley", "to": "Hold", "via": [[952,620], [914,620], [914,720], [848,720]], "mode": "land" },
+  { "from": "Hold", "to": "The guarded door", "via": [[856,716], [918,716]], "mode": "land" },
   {
     "from": "The guarded door",
     "to": "Quarterdeck",
-    "via": [[918,566], [800,440], [630,338], [440,324], [250,330]],
+    "via": [[918,720], [792,720], [698,720], [714,628], [730,530], [588,530], [558,430], [430,430]],
     "mode": "land"
   },
   {
     "from": "Quarterdeck",
     "to": "The second hiding place",
-    "via": [[180,404], [66,416], [40,636], [130,796], [400,822]],
+    "via": [[440,430], [558,430], [588,530], [730,530], [714,632], [698,724], [658,728], [634,752]],
     "mode": "land"
   },
-  {
-    "from": "The Guzmans’ cabin",
-    "to": "The first hiding place",
-    "via": [[494,554], [420,563], [350,554]],
-    "mode": "land"
-  },
-  { "from": "The first hiding place", "to": "Back cabin", "via": [[318,558], [166,558]], "mode": "land" },
-  {
-    "from": "Back cabin",
-    "to": "The Guzmans’ cabin",
-    "via": [[146,626], [400,639], [650,639], [664,592], [600,566], [532,567]],
-    "mode": "land"
-  }
+  { "from": "The Guzmans’ cabin", "to": "The first hiding place", "via": [[446,530], [414,530]], "mode": "land" },
+  { "from": "The first hiding place", "to": "Back cabin", "via": [[334,530], [276,530]], "mode": "land" },
+  { "from": "Back cabin", "to": "The Guzmans’ cabin", "via": [[296,558], [375,558], [446,558]], "mode": "land" }
 ]

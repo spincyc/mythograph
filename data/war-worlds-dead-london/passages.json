@@ -1,50 +1,41 @@
 [
-  {
-    "from": "Walham Green",
-    "to": "Exhibition Road",
-    "via": [
-      [1126,330], [1124,330], [1108,330], [1085,331], [1070,331], [1061,332], [1047,334], [1009,338], [949,345],
-      [977,346], [974,347], [977,346], [982,346], [985,347], [986,348]
-    ],
-    "mode": "land"
-  },
+  { "from": "Walham Green", "to": "Exhibition Road", "via": [[1084,374]], "mode": "land", "directed": true },
   {
     "from": "Exhibition Road",
     "to": "Marble Arch",
-    "via": [[986,348], [976,348], [1003,355], [1018,359], [1005,362], [997,364], [989,373], [930,378], [868,382]],
-    "mode": "land"
+    "via": [[948,358], [894,354], [834,364]],
+    "mode": "land",
+    "directed": true
   },
-  {
-    "from": "Marble Arch",
-    "to": "The Top of Baker Street",
-    "via": [[868,382], [809,384], [818,388], [719,390], [769,430]],
-    "mode": "land"
-  },
+  { "from": "Marble Arch", "to": "The Top of Baker Street", "via": [[778,450]], "mode": "land", "directed": true },
   {
     "from": "The Top of Baker Street",
     "to": "Park Road",
-    "via": [[769,430], [865,443], [920,447], [974,453]],
-    "mode": "land"
+    "via": [[834,466], [912,478]],
+    "mode": "land",
+    "directed": true
   },
-  { "from": "Park Road", "to": "The Bridge over the Regent’s Canal", "via": [[974,453], [1135,471]], "mode": "land" },
+  {
+    "from": "Park Road",
+    "to": "The Bridge over the Regent’s Canal",
+    "via": [[1024,510]],
+    "mode": "land",
+    "directed": true
+  },
   {
     "from": "The Bridge over the Regent’s Canal",
     "to": "The Cabmen’s Shelter",
-    "via": [[1135,471], [1253,435], [1302,437], [1345,418], [1357,419], [1366,415], [1395,400], [1258,397]],
-    "mode": "land"
+    "via": [[1162,490], [1246,472]],
+    "mode": "land",
+    "directed": true
   },
   {
     "from": "The Cabmen’s Shelter",
     "to": "Primrose Hill",
-    "via": [
-      [1258,397], [1255,396], [1258,395], [1258,397], [1395,400], [1366,415], [1357,419], [1345,418], [1221,468],
-      [1169,477], [1186,539], [1182,543], [1175,550], [1168,556], [1161,563], [1156,568], [1146,575], [1142,579],
-      [1145,584], [1156,588], [1163,589], [1171,591], [1181,592], [1191,593], [1202,594], [1210,595], [1220,596],
-      [1230,597], [1240,598], [1249,599], [1256,600], [1262,600], [1272,632], [1286,672], [1316,726], [1330,790],
-      [1290,846], [1240,880], [1190,892], [1144,892], [1240,930], [250,40]
-    ],
-    "mode": "land"
+    "via": [[1244,484], [1162,502], [1078,532], [1048,582], [972,628], [856,692]],
+    "mode": "land",
+    "directed": true
   },
-  { "from": "Primrose Hill", "to": "St. Paul’s", "via": [[580,320], [320,40]], "mode": "land" },
-  { "from": "St. Martin’s-le-Grand", "to": "Primrose Hill", "via": [[250,40], [1240,930]], "mode": "land" }
+  { "from": "Primrose Hill", "to": "St. Paul’s", "directed": true, "break": "Sunrise on Primrose Hill" },
+  { "from": "St. Martin’s-le-Grand", "to": "Primrose Hill", "directed": true, "break": "From here Paris was told" }
 ]

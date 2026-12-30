@@ -1,26 +1,112 @@
 [
-  { "from": "The Kitchen", "to": "The Hole in the Wall", "via": [[604,738]], "mode": "land" },
-  { "from": "The Hole in the Wall", "to": "The Pit", "via": [[430,580], [280,330], [190,480]], "mode": "land" },
-  { "from": "The Pit", "to": "The Scullery", "via": [[430,660], [590,640], [760,760]], "mode": "land" },
+  {
+    "from": "Mortlake Road Bend",
+    "to": "Shattered First Villa",
+    "directed": true,
+    "via": [[104,368]],
+    "mode": "land"
+  },
+  {
+    "from": "Shattered First Villa",
+    "to": "Walled Garden & Red Weed",
+    "directed": true,
+    "break": "Crossing to the white house"
+  },
+  {
+    "from": "Walled Garden & Red Weed",
+    "to": "The Kitchen",
+    "directed": true,
+    "via": [[1132,428], [984,428], [856,434], [816,478], [766,608], [744,708]],
+    "mode": "land"
+  },
+  { "from": "The Kitchen", "to": "The Scullery", "directed": true, "via": [[840,712]], "mode": "land" },
   {
     "from": "The Scullery",
-    "to": "Pit Rim Shrubbery",
-    "via": [[760,760], [590,640], [380,440], [280,330]],
+    "to": "The Hole in the Wall",
+    "directed": true,
+    "via": [[840,698], [628,698], [576,626]],
     "mode": "land"
   },
-  { "from": "Pit Rim Shrubbery", "to": "The Kitchen", "via": [[280,330], [430,620], [590,640]], "mode": "land" },
-  { "from": "The Kitchen", "to": "Coal Cellar", "via": [[830,700], [980,740], [1250,620]], "mode": "land" },
-  { "from": "Coal Cellar", "to": "The Scullery", "via": [[1190,505], [1120,640]], "mode": "land" },
+  { "from": "The Hole in the Wall", "to": "The Scullery", "directed": true, "break": "Back into the scullery" },
+  { "from": "The Scullery", "to": "The Pantry", "directed": true, "via": [[956,666]], "mode": "land" },
+  { "from": "The Pantry", "to": "The Kitchen", "directed": true, "break": "The ninth day" },
+  {
+    "from": "The Kitchen",
+    "to": "Coal Cellar",
+    "directed": true,
+    "via": [[840,716], [964,716], [1082,716]],
+    "mode": "land"
+  },
+  { "from": "Coal Cellar", "to": "The Hole in the Wall", "directed": true, "break": "The fifteenth day" },
   {
     "from": "The Hole in the Wall",
-    "to": "Coal Cellar",
-    "via": [[620,780], [830,700], [980,740], [1250,620]],
+    "to": "Collapsed Gable & Rubble Slope",
+    "directed": true,
+    "via": [[586,648], [636,702], [748,702], [776,606], [824,466], [848,412]],
     "mode": "land"
   },
+  {
+    "from": "Collapsed Gable & Rubble Slope",
+    "to": "Walled Garden & Red Weed",
+    "directed": true,
+    "via": [[988,368], [1114,404]],
+    "mode": "land"
+  },
+  { "from": "Shattered First Villa", "to": "The Kitchen", "directed": true, "break": "Crossing to the white house" },
+  {
+    "from": "The Kitchen",
+    "to": "The Hole in the Wall",
+    "directed": true,
+    "via": [[614,698], [574,624]],
+    "mode": "land"
+  },
+  { "from": "The Scullery", "to": "The Kitchen", "directed": true, "via": [[840,698]], "mode": "land" },
+  { "from": "Pit Rim Shrubbery", "to": "The Pit", "directed": true, "via": [[292,496], [326,608]], "mode": "land" },
+  {
+    "from": "The Pit",
+    "to": "The Hole in the Wall",
+    "directed": true,
+    "via": [[422,632], [482,592]],
+    "mode": "land"
+  },
+  {
+    "from": "The Hole in the Wall",
+    "to": "The Kitchen",
+    "directed": true,
+    "via": [[582,644], [628,706]],
+    "mode": "land"
+  },
+  { "from": "The Scullery", "to": "Coal Cellar", "directed": true, "via": [[1082,714]], "mode": "land" },
+  { "from": "Coal Cellar", "to": "The Pantry", "directed": true, "via": [[1082,698], [968,696]], "mode": "land" },
+  {
+    "from": "The Hole in the Wall",
+    "to": "The Pit",
+    "directed": true,
+    "via": [[478,608], [420,650]],
+    "mode": "land"
+  },
+  {
+    "from": "The Pit",
+    "to": "The Scullery",
+    "directed": true,
+    "via": [[462,620], [544,566], [590,652], [654,712], [840,712]],
+    "mode": "land"
+  },
+  { "from": "The Scullery", "to": "Pit Rim Shrubbery", "directed": true, "break": "Gunfire beyond the rim" },
+  { "from": "Pit Rim Shrubbery", "to": "The Kitchen", "directed": true, "break": "The ninth day" },
+  { "from": "Coal Cellar", "to": "The Scullery", "directed": true, "via": [[1082,700]], "mode": "land" },
   {
     "from": "The Scullery",
     "to": "Collapsed Gable & Rubble Slope",
-    "via": [[820,720], [560,640], [392,420], [500,240]],
+    "directed": true,
+    "via": [[840,700], [752,700], [778,604], [826,464], [850,410]],
+    "mode": "land"
+  },
+  {
+    "from": "The Hole in the Wall",
+    "to": "Coal Cellar",
+    "directed": true,
+    "via": [[584,646], [642,714], [840,714], [964,714], [1082,714]],
     "mode": "land"
   }
 ]

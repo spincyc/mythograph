@@ -2,116 +2,179 @@
   {
     "from": "Side door",
     "to": "Attic",
-    "via": [
-      [648,600], [606,530], [486,474], [486,334], [536,290], [560,277], [650,284], [700,262], [716,200], [724,132],
-      [790,110], [880,76], [970,80]
-    ],
+    "directed": true,
+    "via": [[676,610], [600,610], [574,610], [574,526], [574,434], [604,390], [648,346], [668,302], [670,260]],
     "mode": "land"
   },
   {
     "from": "Attic",
     "to": "Winding stair",
-    "via": [[984,134], [744,134], [722,180], [700,290], [660,318], [648,352]],
+    "directed": true,
+    "via": [[676,260], [674,306], [656,346]],
     "mode": "land"
   },
   {
     "from": "Winding stair",
     "to": "Master Bedroom",
-    "via": [[560,424], [541,500], [556,606], [640,612], [700,590], [716,560]],
+    "directed": true,
+    "via": [[612,396], [580,436], [580,526], [580,618], [676,618], [716,618], [790,618], [834,618]],
     "mode": "land"
   },
   {
     "from": "Master Bedroom",
     "to": "Cellar",
-    "via": [[721,560], [716,600], [716,640], [690,690], [600,704], [510,708]],
+    "directed": true,
+    "via": [[834,626], [790,626], [716,626], [696,626], [696,686], [696,766], [636,824]],
     "mode": "land"
   },
   {
     "from": "Cellar",
     "to": "Attic",
-    "via": [[510,768], [700,752], [868,652], [868,452], [806,390], [850,318], [960,262], [989,190], [990,146]],
+    "directed": true,
+    "via": [
+      [624,814], [684,762], [684,684], [684,602], [586,602], [586,526], [586,438], [616,398], [660,354], [682,306],
+      [684,262]
+    ],
     "mode": "land"
   },
   {
     "from": "Attic",
     "to": "The Black House",
-    "via": [[960,70], [884,14], [720,12], [560,14], [500,60], [490,130], [440,230], [340,340]],
+    "directed": true,
+    "via": [
+      [690,264], [688,310], [666,358], [622,402], [592,444], [592,514], [520,514], [438,514], [344,514], [332,536],
+      [298,622], [284,622]
+    ],
+    "mode": "land"
+  },
+  { "from": "Winding stair", "to": "Attic", "directed": true, "via": [[674,316], [684,266]], "mode": "land" },
+  { "from": "Attic", "to": "Front porch", "via": [[676,276], [634,376], [581,614]], "mode": "land" },
+  { "from": "Attic", "to": "Goldwurm’s Spire", "via": [[960,210], [1052,184], [1118,146]], "mode": "portal" },
+  { "from": "Ieuan’s Bedroom", "to": "Attic", "via": [[581,614], [634,376], [676,276]], "mode": "land" },
+  { "from": "Attic", "to": "Living Room", "via": [[676,276], [634,376], [581,614]], "mode": "land" },
+  {
+    "from": "Mailbox",
+    "to": "Attic",
+    "via": [[244,622], [296,616], [581,616], [626,396], [676,276]],
     "mode": "land"
   },
   {
+    "from": "Mushrooms",
+    "to": "Attic",
+    "via": [[1056,636], [790,616], [581,616], [634,376], [676,276]],
+    "mode": "land"
+  },
+  {
+    "from": "Shrine",
+    "to": "Attic",
+    "via": [[1120,544], [1054,578], [790,616], [581,616], [626,384], [678,276], [718,260]],
+    "mode": "portal"
+  },
+  {
     "from": "Attic",
-    "to": "Goldwurm’s Spire",
-    "via": [[1040,76], [1200,84], [1345,140], [1346,200], [1322,218]],
+    "to": "The limousine",
+    "via": [[676,276], [626,396], [581,616], [296,616], [244,622]],
+    "mode": "land"
+  },
+  { "from": "Attic", "to": "Wood", "via": [[676,276], [634,376], [581,616], [790,616], [1056,636]], "mode": "land" },
+  { "from": "Back lawn", "to": "Kitchen", "via": [[1052,638], [696,618]], "mode": "land" },
+  { "from": "Living Room", "to": "Back lawn", "via": [[696,618], [1052,638]], "mode": "land" },
+  { "from": "Three-car garage", "to": "Back lawn", "via": [[605,614]], "mode": "land" },
+  { "from": "Candlelit room", "to": "Butler’s Pantry", "via": [[688,764], [688,618]], "mode": "land" },
+  { "from": "Butler’s Pantry", "to": "Living Room", "via": [[493,614]], "mode": "land" },
+  { "from": "Mailbox", "to": "Butler’s Pantry", "via": [[242,622], [294,618]], "mode": "land" },
+  { "from": "Butler’s Pantry", "to": "Winding stair", "via": [[581,614], [582,464]], "mode": "land" },
+  { "from": "Cellar", "to": "Candlelit room", "via": [[664,836], [766,856], [834,818]], "mode": "land" },
+  { "from": "Candlelit room", "to": "Front porch", "via": [[688,764], [688,618]], "mode": "land" },
+  { "from": "Candlelit room", "to": "Gift of the Fox Sword", "via": [[940,810]], "mode": "land" },
+  {
+    "from": "Ieuan’s Bedroom",
+    "to": "Candlelit room",
+    "via": [[612,434], [581,614], [688,614], [688,764]],
+    "mode": "land"
+  },
+  { "from": "Living Room", "to": "Candlelit room", "via": [[688,618], [688,764]], "mode": "land" },
+  { "from": "Master Bedroom", "to": "Candlelit room", "via": [[688,618], [688,764]], "mode": "land" },
+  { "from": "Cellar", "to": "Kitchen", "via": [[688,764], [688,618]], "mode": "land" },
+  { "from": "Laundry", "to": "Cellar", "via": [[224,862], [326,842]], "mode": "land" },
+  { "from": "Living Room", "to": "Cellar", "via": [[688,618], [688,764]], "mode": "land" },
+  { "from": "Mailbox", "to": "Cellar", "via": [[234,622], [296,618], [688,618], [688,764]], "mode": "land" },
+  { "from": "Closed window", "to": "Kitchen", "via": [[336,516], [302,614]], "mode": "land" },
+  { "from": "Closed window", "to": "The River", "via": [[336,516], [302,614]], "mode": "land" },
+  {
+    "from": "Closed window",
+    "to": "Winkle’s cage",
+    "via": [[480,514], [584,514], [626,396], [676,276]],
+    "mode": "land"
+  },
+  { "from": "Living Room", "to": "Dining Room", "via": [[458,614]], "mode": "land" },
+  { "from": "Dining Room", "to": "Master Bedroom", "via": [[689,614]], "mode": "land" },
+  { "from": "Forest beyond the window", "to": "Living Room", "via": [[820,614]], "mode": "portal" },
+  {
+    "from": "Master Bedroom",
+    "to": "Forest beyond the window",
+    "via": [[1036,540], [1078,430], [1116,344]],
+    "mode": "portal"
+  },
+  {
+    "from": "Forest beyond the window",
+    "to": "Silk screen",
+    "via": [[1116,366], [1082,466], [1048,566]],
+    "mode": "portal"
+  },
+  { "from": "Kitchen", "to": "Front porch", "via": [[450,614]], "mode": "land" },
+  { "from": "Front porch", "to": "Living Room", "via": [[333,614]], "mode": "land" },
+  { "from": "Front porch", "to": "Mailbox", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "Front porch", "to": "Master Bedroom", "via": [[564,614]], "mode": "land" },
+  { "from": "Tramps’ rooms", "to": "Front porch", "via": [[336,516], [302,614]], "mode": "land" },
+  { "from": "Front porch", "to": "Wood", "via": [[696,618], [1052,638]], "mode": "land" },
+  {
+    "from": "Gift of the Fox Sword",
+    "to": "Trunk of the limousine",
+    "via": [[688,764], [688,618], [296,618], [234,622]],
     "mode": "land"
   },
   {
     "from": "Goldwurm’s Spire",
     "to": "Master Bedroom",
-    "via": [[1302,262], [1150,292], [1024,330], [1010,468], [880,530], [800,556]],
-    "mode": "land"
+    "via": [[1118,162], [1056,200], [924,250], [678,276], [648,366], [581,616], [790,616]],
+    "mode": "portal"
   },
-  {
-    "from": "Master Bedroom",
-    "to": "Forest beyond the window",
-    "via": [[850,500], [930,470], [1024,469], [1120,470], [1164,446]],
-    "mode": "land"
-  },
-  { "from": "Forest beyond the window", "to": "Silk screen", "via": [[1164,446], [1130,474]], "mode": "land" },
-  { "from": "Silk screen", "to": "Musashi’s ridge", "via": [[1096,540], [1066,574]], "mode": "land" },
-  { "from": "Musashi’s ridge", "to": "Shrine", "via": [[1058,548]], "mode": "land" },
-  {
-    "from": "Shrine",
-    "to": "Attic",
-    "via": [[1110,500], [1160,466], [1160,360], [1100,300], [1040,270], [989,230], [989,146]],
-    "mode": "land"
-  },
-  {
-    "from": "Closed window",
-    "to": "Winkle’s cage",
-    "via": [[278,508], [340,502], [466,488], [474,400], [512,326]],
-    "mode": "land"
-  },
-  {
-    "from": "Winkle’s cage",
-    "to": "Living Room",
-    "via": [[560,276], [640,278], [652,340], [632,398], [552,430], [541,560], [500,612], [390,614]],
-    "mode": "land"
-  },
-  {
-    "from": "Living Room",
-    "to": "Three-car garage",
-    "via": [[300,612], [226,606], [150,576], [80,572]],
-    "mode": "land"
-  },
+  { "from": "Three-car garage", "to": "Ieuan’s Bedroom", "via": [[581,614], [612,434], [662,390]], "mode": "land" },
+  { "from": "Ieuan’s Bedroom", "to": "Tramps’ rooms", "via": [[668,504]], "mode": "land" },
+  { "from": "Winding stair", "to": "Ieuan’s Bedroom", "via": [[670,382]], "mode": "land" },
+  { "from": "Kitchen", "to": "Living Room", "via": [[521,614]], "mode": "land" },
+  { "from": "Master Bedroom", "to": "Kitchen", "via": [[752,614]], "mode": "land" },
+  { "from": "Kitchen", "to": "The limousine", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "The River", "to": "Kitchen", "via": [[1052,638], [696,618]], "mode": "land" },
+  { "from": "Kitchen", "to": "Three-car garage", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "Winding stair", "to": "Kitchen", "via": [[582,464], [581,614]], "mode": "land" },
   {
     "from": "Three-car garage",
-    "to": "Quorn’s staple",
-    "via": [[36,560], [40,512], [236,509], [400,470], [530,446], [650,438]],
+    "to": "Laundry",
+    "via": [[234,622], [296,618], [688,618], [688,764]],
     "mode": "land"
   },
-  {
-    "from": "Quorn’s staple",
-    "to": "Tramps’ rooms",
-    "via": [[676,424], [560,478], [440,506], [384,508]],
-    "mode": "land"
-  },
-  {
-    "from": "Tramps’ rooms",
-    "to": "Trunk of the limousine",
-    "via": [[362,552], [310,566], [240,590]],
-    "mode": "land"
-  },
-  {
-    "from": "Cellar",
-    "to": "Candlelit room",
-    "via": [[510,768], [680,768], [706,830], [760,880], [860,800]],
-    "mode": "land"
-  },
-  { "from": "Candlelit room", "to": "Gift of the Fox Sword", "via": [[950,728]], "mode": "land" },
-  {
-    "from": "Gift of the Fox Sword",
-    "to": "Trunk of the limousine",
-    "via": [[880,738], [720,692], [300,690], [286,650], [236,610]],
-    "mode": "land"
-  }
+  { "from": "Living Room", "to": "Mailbox", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "Living Room", "to": "Master Bedroom", "via": [[635,614]], "mode": "land" },
+  { "from": "Living Room", "to": "Mushrooms", "via": [[696,618], [1052,638]], "mode": "land" },
+  { "from": "The River", "to": "Living Room", "via": [[1052,638], [696,618]], "mode": "land" },
+  { "from": "Living Room", "to": "Three-car garage", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "Living Room", "to": "Winding stair", "via": [[581,614], [582,464]], "mode": "land" },
+  { "from": "Winkle’s cage", "to": "Living Room", "via": [[676,276], [634,376], [581,614]], "mode": "land" },
+  { "from": "Wood", "to": "Living Room", "via": [[1052,638], [696,618]], "mode": "land" },
+  { "from": "Mailbox", "to": "Master Bedroom", "via": [[242,622], [294,618]], "mode": "land" },
+  { "from": "Mailbox", "to": "Trunk of the limousine", "via": [[207,568]], "mode": "land" },
+  { "from": "Mailbox", "to": "Winding stair", "via": [[581,614], [582,464]], "mode": "land" },
+  { "from": "Master Bedroom", "to": "Silk screen", "via": [[928,614]], "mode": "land" },
+  { "from": "Master Bedroom", "to": "The River", "via": [[696,618], [1052,638]], "mode": "land" },
+  { "from": "Master Bedroom", "to": "Three-car garage", "via": [[294,618], [242,622]], "mode": "land" },
+  { "from": "Musashi’s ridge", "to": "Shrine", "via": [[1240,520]], "mode": "land" },
+  { "from": "Silk screen", "to": "Musashi’s ridge", "via": [[1056,578], [1114,544]], "mode": "portal" },
+  { "from": "Three-car garage", "to": "Quorn’s staple", "via": [[581,614], [612,434], [662,390]], "mode": "land" },
+  { "from": "Quorn’s staple", "to": "Tramps’ rooms", "via": [[594,504]], "mode": "land" },
+  { "from": "Shrine", "to": "The limousine", "via": [[703,614]], "mode": "portal" },
+  { "from": "The limousine", "to": "Trunk of the limousine", "via": [[140,568]], "mode": "land" },
+  { "from": "Wood", "to": "The River", "via": [[1265,821]], "mode": "land" },
+  { "from": "Tramps’ rooms", "to": "Trunk of the limousine", "via": [[336,516], [302,614]], "mode": "land" }
 ]

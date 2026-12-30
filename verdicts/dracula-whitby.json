@@ -367,6 +367,128 @@
       ],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 5,
+      "picture": "23c9fa62f27d9a47",
+      "words": "6929d5a3a35e5bcb",
+      "maker": "Bram",
+      "judge": "Wren",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 7,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "The stone quay slab beneath the six red-roofed cottages extends horizontally across and overlaps five bays of 'The bridge' X-braced iron truss railing while the bridge deck butts into a notched bank step. In 'Mina's run', the route climbs onto the bridge deck, then executes a tight hairpin U-turn straight upward through the solid iron truss railing and overhanging quay slab to run backwards past the cottages, confusing how the swing bridge connects West Cliff to the East Cliff foot of Church steps.",
+          "where": "parchment-se, reader-desktop-journey — The bridge and cottage quay junction",
+          "misleads": true
+        },
+        {
+          "what": "Opening 'Mina's run' at 136% zoom on desktop crops off the title cartouche completely, chops off the eastern gable of Whitby Abbey, and pushes 'St. Mary's Church' right up against the top viewport border where the ascenders graze/clip.",
+          "where": "reader-desktop-journey — top viewport edge",
+          "misleads": false
+        },
+        {
+          "what": "The character journey 'Mina's run' is duplicated as an overlay toggle in the top OVERLAYS bar alongside the weather phenomenon 'Storm wrecks Demeter', even though 'Mina's run' is already the featured journey in the bottom route bar (character paths belong in routes rather than world-phenomenon overlays).",
+          "where": "reader-desktop, reader-phone — top OVERLAYS bar",
+          "misleads": false
+        },
+        {
+          "what": "Detached labels and heavy empty bottom strip: 'The seat' floats out in open sky well left and above the small cliff-edge bench; 'Tate Hill Pier' sits high in the middle of the solid East Cliff face well above the water-level pier; the bottom ~20% of the sheet is an empty crosshatched bedrock strip with no features or labels.",
+          "where": "parchment, parchment-nw, parchment-sw, parchment-se — The seat, Tate Hill Pier, bottom bedrock band",
+          "misleads": false
+        },
+        {
+          "what": "Minor craft blemishes: the diagonal handrail line at the top of 'Church steps' pokes slightly past the East Cliff rim; the background headland behind 'The two piers' splits along an abrupt flat vertical shadow line; on phone, the trailing edge of the overlay bar clips at the right edge.",
+          "where": "parchment-ne, parchment-nw, reader-phone — Church steps top rim, headland behind The two piers, overlay bar",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "dracula-whitby-parchment.png": "210514317d4bc774",
+        "dracula-whitby-parchment-nw.png": "413cbda73ea444b0",
+        "dracula-whitby-parchment-ne.png": "3cf70496303e17a0",
+        "dracula-whitby-parchment-sw.png": "16b0219dfdfa2345",
+        "dracula-whitby-parchment-se.png": "9ef90ded6b8f6e7d",
+        "dracula-whitby-relief.png": "4619537775935d20",
+        "dracula-whitby-ink.png": "9da517af16023885",
+        "dracula-whitby-reader-desktop.png": "1d5f57af7e8142d8",
+        "dracula-whitby-reader-desktop-journey-Mina-s-run.png": "0a33a7b91738041e",
+        "dracula-whitby-reader-phone.png": "1f91f6776f5e7c8c",
+        "dracula-whitby-reader-phone-journey-Mina-s-run.png": "04920cbad05341ab"
+      }
+    },
+    {
+      "round": 6,
+      "picture": "ea6e420f49585048",
+      "words": "a4096654aa468b61",
+      "maker": "Bram",
+      "judge": "Ignatius",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 9,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The stone quay slab beneath the six red-roofed cottages extends horizontally across and overlaps five bays of 'The bridge' X-braced iron truss railing while the bridge deck butts into a notched bank step. In 'Mina's run', the route climbs onto the bridge deck, then executes a tight hairpin U-turn straight upward through the solid iron truss railing and overhanging quay slab to run backwards past the cottages, confusing how the swing bridge connects West Cliff to the East Cliff foot of Church steps.",
+          "now": "Fixed: The quay slab beneath the four red-roofed cottages now ends cleanly at the left bridge pier with zero overlap against the X-braced iron truss railing of 'The bridge'. In 'Mina's run', the route follows the harbor shore to the right abutment, turns cleanly onto the bridge deck without piercing any railing or slab, runs straight left past the cottages, and climbs cleanly up 'Church steps' to 'St. Mary's Church' and 'The seat'."
+        },
+        {
+          "fault": "Opening 'Mina's run' at 136% zoom on desktop crops off the title cartouche completely, chops off the eastern gable of Whitby Abbey, and pushes 'St. Mary's Church' right up against the top viewport border where the ascenders graze/clip.",
+          "now": "Partially fixed: Desktop journey zoom eased from 136% to 126%, bringing the entire eastern gable of Whitby Abbey cleanly inside the frame and giving 'St. Mary's Church' comfortable top sky clearance; however, the title cartouche and the 'Whitby Abbey' label remain cropped above the top viewport edge during route-fit zoom (resting 100% desktop frames the full sheet cleanly)."
+        },
+        {
+          "fault": "The character journey 'Mina's run' is duplicated as an overlay toggle in the top OVERLAYS bar alongside the weather phenomenon 'Storm wrecks Demeter', even though 'Mina's run' is already the featured journey in the bottom route bar (character paths belong in routes rather than world-phenomenon overlays).",
+          "now": "Fixed: 'Mina's run' has been removed from the OVERLAYS bar, which now holds two canonical world/atmospheric overlays ('Demeter Wreck' and 'Band of light') while 'Mina's run' lives cleanly in the route bar."
+        },
+        {
+          "fault": "Detached labels and heavy empty bottom strip: 'The seat' floats out in open sky well left and above the small cliff-edge bench; 'Tate Hill Pier' sits high in the middle of the solid East Cliff face well above the water-level pier; the bottom ~20% of the sheet is an empty crosshatched bedrock strip with no features or labels.",
+          "now": "Fixed: 'The seat' now sits directly above the wooden cliff-edge bench; 'Tate Hill Pier' sits cleanly in the harbor water immediately beneath the water-level pier; and the composition has been lowered so the harbor and lower labels fill the bottom band cleanly above a well-proportioned ~10% bedrock plinth."
+        },
+        {
+          "fault": "Minor craft blemishes: the diagonal handrail line at the top of 'Church steps' pokes slightly past the East Cliff rim; the background headland behind 'The two piers' splits along an abrupt flat vertical shadow line; on phone, the trailing edge of the overlay bar clips at the right edge.",
+          "now": "Mostly fixed: The handrail at the top of 'Church steps' now meets the East Cliff rim cleanly with no poke-through; the headland behind 'The two piers' now carries a smooth diagonal contour shadow instead of a vertical split; and both phone overlay pills ('Demeter Wreck' and 'Band of light') fit completely on screen (only the trailing 'Notes' chip at the far right edge still clips to 'Not')."
+        }
+      ],
+      "faults": [
+        {
+          "what": "A thin vertical masonry seam line drops from the eastern gable shoulder of Whitby Abbey straight down through the middle of the fifth upper lancet window and grazes the left edge of the fifth lower arch.",
+          "where": "Upper-right quadrant (dracula-whitby-parchment-ne.png and dracula-whitby-ink.png) on Whitby Abbey",
+          "misleads": false
+        },
+        {
+          "what": "The left stone pier supporting 'The bridge' ends in a flat horizontal cut mid-water without a waterline or riverbed footing, whereas the right pier meets the sloping foreground bank.",
+          "where": "Lower-right quadrant (dracula-whitby-parchment-se.png) beneath 'The bridge'",
+          "misleads": false
+        },
+        {
+          "what": "At 126% route-fit zoom when opening 'Mina's run' on desktop, the title cartouche and 'Whitby Abbey' label remain pushed off the top viewport edge (resting 100% frames the full sheet cleanly); on phone, the rightmost 'Notes' chip in the overlay bar clips to 'Not' while both overlay pills fit cleanly.",
+          "where": "Top viewport border of dracula-whitby-reader-desktop-journey-Mina-s-run.png and right edge of the phone overlay bar in dracula-whitby-reader-phone.png",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "dracula-whitby-parchment.png": "7ee54c2e04b60034",
+        "dracula-whitby-parchment-nw.png": "42a0d181de60c351",
+        "dracula-whitby-parchment-ne.png": "3b5c9b0e45049049",
+        "dracula-whitby-parchment-sw.png": "36c9309e934f0b77",
+        "dracula-whitby-parchment-se.png": "7860ae716d8026db",
+        "dracula-whitby-relief.png": "6bfd8a75f20d50c1",
+        "dracula-whitby-ink.png": "c9e550a9f1534d0c",
+        "dracula-whitby-reader-desktop.png": "3f7fbf27fe6b6b40",
+        "dracula-whitby-reader-desktop-journey-Mina-s-run.png": "f5d9b456300a9880",
+        "dracula-whitby-reader-phone.png": "8cbe5b646dce2acc",
+        "dracula-whitby-reader-phone-journey-Mina-s-run.png": "30e57c0b7a9efa60"
+      }
     }
   ]
 }

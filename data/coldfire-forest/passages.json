@@ -1,41 +1,48 @@
 [
-  { "from": "the border", "to": "the stream bed", "via": [[60,706], [150,712]], "mode": "land" },
-  { "from": "the stream bed", "to": "the clearing", "via": [[160,710]], "mode": "land" },
+  { "from": "The border", "to": "The stream bed", "via": [[138,676]], "mode": "land", "directed": true },
+  { "from": "The stream bed", "to": "The clearing", "via": [[248,676]], "mode": "land", "directed": true },
+  { "from": "The clearing", "to": "The heart of the Forest", "via": [[372,670]], "mode": "land", "directed": true },
   {
-    "from": "the clearing",
-    "to": "the heart of the Forest",
-    "via": [[150,706], [250,718], [330,712]],
+    "from": "The heart of the Forest",
+    "to": "The stream bed",
+    "directed": true,
+    "break": "The vines take hold of Faith"
+  },
+  { "from": "The stream bed", "to": "The heart of the Forest", "directed": true, "break": "Tarrant lets Faith go" },
+  {
+    "from": "The heart of the Forest",
+    "to": "The Hunter’s mountain",
+    "via": [[496,654], [540,634], [574,624]],
+    "mode": "land",
+    "directed": true
+  },
+  { "from": "The Hunter’s mountain", "to": "The chapel", "via": [[678,616], [753,612]], "mode": "land" },
+  { "from": "The chapel", "to": "The halls", "via": [[753,596]], "mode": "land" },
+  { "from": "The halls", "to": "The audience chamber", "via": [[753,558], [753,492]], "mode": "land" },
+  { "from": "The audience chamber", "to": "The guest room", "via": [[753,476]], "mode": "land" },
+  { "from": "The guest room", "to": "The observatory", "via": [[753,434], [753,290], [736,212]], "mode": "land" },
+  {
+    "from": "The observatory",
+    "to": "The workroom",
+    "via": [[736,240], [753,456], [753,690], [728,736]],
     "mode": "land"
   },
-  { "from": "the heart of the Forest", "to": "the stream bed", "via": [[330,712], [270,718]], "mode": "land" },
-  { "from": "the heart of the Forest", "to": "the Hunter’s mountain", "via": [[440,708], [500,690]], "mode": "land" },
-  { "from": "the Hunter’s mountain", "to": "the chapel", "via": [[548,634], [640,632], [720,640]], "mode": "land" },
-  { "from": "the chapel", "to": "the halls", "via": [[730,646]], "mode": "land" },
-  { "from": "the halls", "to": "the audience chamber", "via": [[720,634], [718,530]], "mode": "land" },
-  { "from": "the audience chamber", "to": "the guest room", "via": [[800,526]], "mode": "land" },
-  { "from": "the guest room", "to": "the observatory", "via": [[856,440], [812,300], [776,200]], "mode": "land" },
+  { "from": "The workroom", "to": "The Forbidden Forest", "via": [[753,672], [932,646], [1124,676]], "mode": "land" },
+  { "from": "The workroom", "to": "The Hunter’s keep", "via": [[753,668], [860,610]], "mode": "land" },
+  { "from": "The Hunter’s keep", "to": "The trail of the army", "via": [[964,618], [1044,666]], "mode": "land" },
+  { "from": "The trail of the army", "to": "The Forbidden Forest", "via": [[1196,672]], "mode": "land" },
   {
-    "from": "the observatory",
-    "to": "the workroom",
-    "via": [[812,260], [856,440], [850,620], [742,660]],
+    "from": "The Forbidden Forest",
+    "to": "The Hunter’s keep",
+    "via": [[1154,672], [1018,648], [946,594]],
     "mode": "land"
   },
-  { "from": "the workroom", "to": "the Forbidden Forest", "via": [[900,790], [1080,720]], "mode": "land" },
-  { "from": "the workroom", "to": "the Hunter’s keep", "via": [[742,660], [850,640]], "mode": "land" },
-  { "from": "the Hunter’s keep", "to": "the trail of the army", "via": [[990,600], [1004,680]], "mode": "land" },
-  { "from": "the trail of the army", "to": "the Forbidden Forest", "via": [[1130,704], [1200,706]], "mode": "land" },
+  { "from": "The Hunter’s keep", "to": "The library", "via": [[856,618], [753,668], [790,736]], "mode": "land" },
+  { "from": "The library", "to": "The ruins of the keep", "via": [[882,688], [954,644]], "mode": "land" },
   {
-    "from": "the Forbidden Forest",
-    "to": "the Hunter’s keep",
-    "via": [[1130,704], [1004,680], [990,600]],
-    "mode": "land"
-  },
-  { "from": "the Hunter’s keep", "to": "the library", "via": [[852,640], [846,676], [880,712]], "mode": "land" },
-  { "from": "the library", "to": "the ruins of the keep", "via": [[910,690], [950,654]], "mode": "land" },
-  {
-    "from": "the ruins of the keep",
-    "to": "the burning Forest",
-    "via": [[1100,560], [1230,420], [1330,300]],
+    "from": "The ruins of the keep",
+    "to": "The burning Forest",
+    "via": [[1116,536], [1202,384], [1248,286]],
     "mode": "land"
   }
 ]

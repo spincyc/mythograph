@@ -24,7 +24,34 @@ test("a part can belong to journeys, and the compiler numbers them", () => {
   const lines = tidy(K.group(K.belongs("Ada", K.line([[0, 0], [50, 0]])), K.belongs("Ben", K.line([[50, 0], [99, 0]])))).lines;
   assert.deepEqual(lines.map((l) => l.of), ["Ada", "Ben"], "strokes of two people are not run together");
   assert.deepEqual(K.place(part, 5, 5).structures.map((s) => s.of), ["Ada", ["Ada", "Ben"], undefined]);
-  const ropes = require("../engine/spec").compile({ ids: ["pirate-freedom-castillo-blanco"] }).worlds[0];
+  const dir = scratch();
+  const sheet = {
+    version: 1,
+    id: "owners-test", name: "Owners Test", title: "Owners Test", author: "Test", category: "Novel",
+    geography: "geography.json", places: "places.json", passages: "passages.json", books: ["book-01.json"],
+  };
+  fs.writeFileSync(path.join(dir, "map.json"), JSON.stringify(sheet));
+  fs.writeFileSync(path.join(dir, "geography.json"), JSON.stringify({
+    chart: "elevation", horizon: 960,
+    structures: [
+      { points: [[100, 300], [300, 300], [300, 500], [100, 500]], kind: "masonry", of: "Ada" },
+      { points: [[400, 300], [600, 300], [600, 500], [400, 500]], kind: "masonry", of: ["Ada", "Ben"] },
+      { points: [[700, 300], [900, 300], [900, 500], [700, 500]], kind: "masonry" },
+    ],
+    lines: [], note: "Test sheet.", sources: ["Test source"],
+  }));
+  fs.writeFileSync(path.join(dir, "places.json"), JSON.stringify({
+    settlements: { A: { at: [200, 400] }, B: { at: [500, 400] } }, titles: {}, details: {}, regions: {},
+  }));
+  fs.writeFileSync(path.join(dir, "passages.json"), JSON.stringify([{ from: "A", to: "B", via: [[350, 400]], mode: "land" }]));
+  fs.writeFileSync(path.join(dir, "book-01.json"), JSON.stringify({
+    title: "Book One", sources: ["Ch. 1"],
+    routes: [
+      { name: "Ada", tint: "#8c3a32", note: "Ada goes.", refs: [0], stops: ["A", "B"], visits: [{ id: "ada/a1", place: "A", label: "A", locator: "Ch. 1", note: "Start.", refs: [0] }, { id: "ada/a2", place: "B", label: "B", locator: "Ch. 1", note: "End.", refs: [0] }] },
+      { name: "Ben", tint: "#2c5f7c", note: "Ben goes.", refs: [0], stops: ["B", "A"], visits: [{ id: "ben/b1", place: "B", label: "B", locator: "Ch. 1", note: "Start.", refs: [0] }, { id: "ben/b2", place: "A", label: "A", locator: "Ch. 1", note: "End.", refs: [0] }] },
+    ],
+  }));
+  const ropes = require("../engine/spec").compile({ spec: path.join(dir, "map.json") }).worlds[0];
   const { owners, structures } = ropes.geography, travellers = ropes.books.flatMap((b) => b.routes.map((r) => r.name));
   assert.ok(owners.length > 1 && owners.every((n) => travellers.includes(n)));
   assert.ok(structures.some((s) => s.of?.length > 1) && structures.every((s) => !s.of || s.of.every((n) => owners[n])));

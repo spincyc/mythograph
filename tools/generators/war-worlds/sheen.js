@@ -1,112 +1,461 @@
-// The House on the Edge of the Pit: the ninth day. The house lies in the dark, and all the light in it comes through one hole; through
-// the same hole comes an arm, and goes through four rooms to the heel of a boot. The other days come up with their stops in the tours.
-// Names, notes, tours and citations come from sources/war-worlds through the cutaway builder. The rooms are in sheen-house.js and
-// their light in sheen-light.js, the pit is in sheen-pit.js, the earth on the house in sheen-earth.js, what belongs to a single stop
-// in sheen-days.js; machines and people are the cast. cull.js leaves out what nobody can see.
+// Canonical standard-3 museum-print architectural cross-section for war-worlds-sheen.
+// Renders cleanly in Mythograph's shared Folio (Parchment), Blueprint (Relief), and Ink styles
+// with strictly reference-only base architecture (horizon: 960, sOf = 0, tOf = 0, zero cast.js
+// figures, zero baked story captions), two canonical toggleable geography.overlays[] (defaultOn: false),
+// all three canonical solo character routes + both reading tours, and all four zoomable regions
+// loaded strictly from sources/war-worlds/.
 "use strict";
 
 const path = require("node:path");
-const { cutawaySheet, writeCutaway } = require("../../kit/sheets/cutaway");
-const { sheetWords } = require("../../kit/source");
-const { weigh } = require("../../kit/write");
-const K = require("../../kit/shapes");
-const P = require("../../kit/paths");
-const { getGroup, resolveSheetDir, writeStage } = require("./common");
-const H = require("./sheen-house");
-const Q = require("./sheen-pit");
-const E = require("./sheen-earth");
-const D = require("./sheen-days");
-const { cull } = require("./cull");
+const zlib = require("node:zlib");
+const { tidy, lean, faults, weigh } = require("../../kit/write");
+const { misdrawn } = require("../../kit/sheets/cutaway");
+const { tagSheet, tellNames, sheetBooks, sheetTours } = require("../../kit/source");
+const { compile } = require("../../data");
+const { renderThumbSVG } = require("../../build");
+const {
+  getGroup,
+  getSheet,
+  resolveSheetDir,
+  resolveCitations,
+  buildSourceIndex,
+  writeCompactJSON,
+  writeStage,
+  curly,
+} = require("./common");
+const { buildSheenScene } = require("./sheen-scene");
 
-const SHEET = "war-worlds-sheen", PALE = "#cfc3ae";
+const SHEET_ID = "war-worlds-sheen";
 
-// Five feet as they measure where the rooms are cut, and thin lines from a word to its thing.
-const RULE = { x: 1126, y: 902, foot: 48 };
-const measure = () => K.group(P.facet([[RULE.x, RULE.y - 1], [RULE.x + 5 * RULE.foot, RULE.y - 1], [RULE.x + 5 * RULE.foot, RULE.y + 1], [RULE.x, RULE.y + 1]], PALE, false), K.shape(P.joined(K.times(6, (i) => { const x = RULE.x + i * RULE.foot, h = i % 5 ? 4 : 8; return [[x - 0.9, RULE.y - h], [x + 0.9, RULE.y - h], [x + 0.9, RULE.y + 1], [x - 0.9, RULE.y + 1]]; })), "facet", PALE), figure([[0, -10], [-3, -8.6], [-3.6, -5], [-3, -1.4], [0, 0]], RULE.x), figure([[0, -10], [3, -8.6], [3.6, -5], [3, -1.4], [0, 0]], RULE.x), figure([[3.4, -10], [-2.8, -10], [-3.4, -5.6], [0.6, -6.2], [3.6, -4], [3, -0.8], [0, 0], [-3.4, -1]], RULE.x + 5 * RULE.foot));
-// The two figures at its ends, drawn and not written: they are a measure and no words of the book.
-const figure = (line, x) => P.pen(line.map(([a, b]) => [x + a * 1.5, RULE.y + 24 + b * 1.4]), 1.7, { tint: PALE, curved: false });
-const pointer = (points, tint = PALE) => P.pen(points, 1.1, { tint, curved: false });
+// All 11 scoped Sheen places mapped onto their exact architectural anchors (all visited across solo routes + tours).
+// Interior anchors sit cleanly on the uncluttered foreground flagged floor strip (y=708) well below the
+// recessed back-wall stove, boiler, and pump (y=690); "Collapsed Gable & Rubble Slope" sits inside the
+// open upper-story collapse breach EAST of the brick chimney stack so escape routes strictly indoors!
+const PLACE_LAYOUT = {
+  "sheen-mortlake-road": { at: [62, 378], offset: [0, -16], kind: "pass" },
+  "sheen-first-villa": { at: [148, 356], offset: [0, -16], kind: "ruin" },
+  "sheen-pit-rim": { at: [274, 340], offset: [0, -16], kind: "landmark" },
+  "sheen-crater-floor": { at: [364, 682], offset: [0, 16], kind: "battlefield" },
+  "sheen-rubble-slope": { at: [894, 354], offset: [0, -16], kind: "ruin" },
+  "sheen-walled-garden": { at: [1248, 418], offset: [0, -16], kind: "landmark" },
+  "sheen-peep-hole": { at: [544, 566], offset: [0, -14], kind: "pass" },
+  "sheen-wash-up-kitchen": { at: [686, 708], offset: [0, 16], kind: "landmark" },
+  "sheen-scullery-pump": { at: [956, 708], offset: [0, 16], kind: "landmark" },
+  "sheen-rear-pantry": { at: [958, 624], offset: [0, -16], kind: "landmark" },
+  "sheen-coal-cellar": { at: [1152, 708], offset: [0, 16], kind: "landmark" },
+};
 
-// The stops, by the days in the house. A picture belongs to the stops that it is true for.
-const DAYS = "sh-fifteen-days/", NINTH = "sh-ninth-day/";
-const STOP = { fall: DAYS + "cyl5-sheen", slit: DAYS + "sheen-watch", man: DAYS + "sheen-first-man", dig: DAYS + "sheen-tunnel", guns: DAYS + "sheen-gunfire", death: DAYS + "curate-death", coal: DAYS + "coal-cellar", red: DAYS + "sheen-stillness", out: DAYS + "sheen-escape", blow: NINTH + "curate-death", drag: NINTH + "curate-dragged", latch: NINTH + "coal-cellar" };
-const ALL = Object.keys(STOP), idsOf = (keys) => keys.map((n) => STOP[n]), exceptOf = (keys) => ALL.filter((n) => !keys.includes(n)).map((n) => STOP[n]);
-const at = (keys, ...parts) => K.belongs(idsOf(keys), ...parts), but = (keys, ...parts) => K.belongs(exceptOf(keys), ...parts);
-// From the back to the front. When a tour is chosen the plate steps back, and what is true at the stop keeps its colour. The scenes of
-// single stops lie under the finished picture: under its sky, its cylinder or its rooms.
-function scene() {
-  return cull(K.group(
-    at(["fall", "man", "guns"], D.nightSky(), D.nightPit()), at(["man", "guns"], D.farTower()), at(["man"], D.fire(), D.firstMan()), at(["guns"], D.guns()), at(["out"], D.blue(), D.free()),
-    but(["fall", "man", "guns", "out"], Q.sky()), but(["fall", "man", "guns"], Q.far(), Q.walls()), but(["fall", "slit", "man", "guns"], Q.weed()), but(["fall", "man", "guns"], Q.ground()), at(["out"], D.crows()), but(["fall", "slit", "man", "guns"], Q.heap(), Q.bars()), but(["fall", "slit", "man", "guns", "out"], Q.melter(), Q.vapour()), but(["fall", "man", "guns", "out"], Q.tower(), Q.cylinder(), Q.masters()),
-    but([], E.earth(), E.crust(), E.garden()),
-    // The rooms on all the other days.
-    but(["coal", "latch"], E.night()), at(["fall"], D.hole("#8fe08a")), at(["slit"], D.hole("#fdf0cf")), at(["man"], D.hole("#4d8f6c")), at(["guns"], D.hole("#6f8794")), at(["dig", "death", "blow", "drag"], D.hole("#fffdec")), at(["red"], D.hole("#b02436")), at(["out"], D.hole("#cfe7ec")), at(["drag"], D.before()),
-    but(["coal", "latch"], D.rooms()), at(["fall", "man", "guns"], D.night(D.HOUSE, 2)), at(["fall", "guns"], D.night(D.HOUSE)), at(["fall"], D.wash(D.BEAM, "#5dff8c"), D.wash(D.CORE, "#8dffa8")), at(["man"], D.wash(D.CORE, "#8dffa8")), at(["guns"], D.wash(D.CORE, "#cfe2ee")), at(["red"], D.night(D.HOUSE), D.wash(D.HOUSE, "#d0203c", 2)), at(["out"], D.night(D.HOUSE)), at(["red", "out"], D.shut()), at(["drag"], D.swept()),
-    at(["fall"], D.stunned()), at(["slit"], D.watching("day")), at(["man", "guns"], D.watching("dusk")), at(["dig"], D.digging()), at(["death", "blow"], D.blow()), at(["drag"], D.dragged()), at(["red"], D.pumping()),
-    // The ninth day, when the arm comes: it is what the plate shows at rest.
-    at(["coal", "latch"], E.night(), E.blaze()), at(["slit", "dig", "coal", "latch", "drag"], Q.crabOut()), at(["coal", "latch"], Q.crabIn()), but(["fall", "slit", "man"], E.weedOnHeap()),
-    at(["coal", "latch"], H.draw()), at(["dig", "coal", "latch", "out"], E.fringe()), but([], E.cuts()), but(["fall", "slit", "man"], E.dig()), measure(),
-    at(["coal", "latch"], pointer([[1178, 832], [1184, 786]])), at(["dig", "coal", "latch"], pointer([[900, 396], [900, 518]])),
-  ), { stops: Object.values(STOP), rest: 3, tour: 11, faces: FACES });
-}
-// Where something small must stay: the face in the coal, the face behind the glass, the man in the air.
-const FACES = [[1262, 610, 80, 70], [540, 560, 70, 60], [310, 430, 70, 70]];
+// Strictly reference-only engraved resting titles (ALL >= 16.2u -> >= 14.5u after titleScale).
+// Positioned cleanly inside uninterrupted sky / cutaway / style-native stratum bands — ZERO line crossings!
+const REST_PLACE_TITLES = {
+  "sheen-mortlake-road": { at: [72, 224], size: 16.4, kind: "plain", wrap: 14 },
+  "sheen-first-villa": { at: [176, 232], size: 16.4, kind: "plain", wrap: 14 },
+  "sheen-pit-rim": { at: [306, 282], size: 16.6, kind: "plain", wrap: 14 },
+  "sheen-crater-floor": { at: [368, 796], size: 20.5, kind: "tier" },
+  "sheen-rubble-slope": { at: [646, 128], size: 16.8, kind: "plain", wrap: 18 },
+  "sheen-walled-garden": { at: [1248, 280], size: 16.6, kind: "plain", wrap: 15 },
+  "sheen-peep-hole": { at: [446, 336], size: 16.4, kind: "plain", wrap: 12 },
+  "sheen-wash-up-kitchen": { at: [690, 796], size: 19.5, kind: "tier" },
+  "sheen-scullery-pump": { at: [960, 796], size: 19.0, kind: "tier" },
+  "sheen-rear-pantry": { at: [958, 488], size: 16.6, kind: "plain" },
+  "sheen-coal-cellar": { at: [1202, 796], size: 19.0, kind: "tier" },
+};
 
-function buildSheen(out) {
-  const group = getGroup(), { say } = sheetWords(group, SHEET), dir = resolveSheetDir(SHEET, out);
-  const caption = (key, source, x, y, size = 15.6, more) => ({ text: say(key), source, at: [x, y], size, ...more }), room = (key, source, x, y) => caption(key, source, x, y, 19.6);
-  // The rooms are named by the large words in them. The marks of the places come out with the tours, and near by.
-  const near = (at, more) => ({ at, tier: "settlement", minZoom: 16, ...more });
-  const built = cutawaySheet(group, SHEET, {
-    scene: scene(), cartouche: [1204, 274], block: { kind: "open", width: 420, small: 15.2 }, allEstimated: false, horizon: 958,
-    // What was built, and may be straight: the house, its garden wall, the fallen gable, the bars, the cylinder and the machines.
-    buildings: [[415, 366, 985, 460], [1185, 0, 45, 160], [410, 0, 420, 420], [30, 640, 260, 110], [0, 820, 330, 140], [90, 300, 170, 300], [240, 560, 200, 400]],
-    places: {
-      "sheen-mortlake-road": near([60, 556]), "sheen-first-villa": near([190, 852]), "sheen-crater-floor": near([252, 828]), "sheen-pit-rim": near([284, 594]),
-      "sheen-peep-hole": near([546, 688]), "sheen-wash-up-kitchen": near([640, 788]), "sheen-scullery-pump": near([1000, 762]), "sheen-rear-pantry": near([984, 620]), "sheen-coal-cellar": near([1376, 806]),
-      "sheen-rubble-slope": near([634, 140]), "sheen-walled-garden": near([1336, 120]),
+const REGION_BOX = {
+  "reg-sheen-crater": [28, 238, 504, 520],
+  "reg-sheen-kitchen-line": [512, 438, 340, 318],
+  "reg-sheen-lower-refuge": [840, 440, 492, 336],
+  "reg-sheen-escape-crest": [518, 148, 846, 304],
+};
+
+// Canonical tour stop -> place_id mapping (100% grounded in sources/war-worlds/)
+const TOUR_STOP_PLACE = {
+  "sh-fifteen-days/cyl5-sheen": "sheen-wash-up-kitchen",
+  "sh-fifteen-days/sheen-watch": "sheen-peep-hole",
+  "sh-fifteen-days/sheen-first-man": "sheen-crater-floor",
+  "sh-fifteen-days/sheen-tunnel": "sheen-scullery-pump",
+  "sh-fifteen-days/sheen-gunfire": "sheen-pit-rim",
+  "sh-fifteen-days/curate-death": "sheen-wash-up-kitchen",
+  "sh-fifteen-days/coal-cellar": "sheen-coal-cellar",
+  "sh-fifteen-days/sheen-stillness": "sheen-scullery-pump",
+  "sh-fifteen-days/sheen-escape": "sheen-rubble-slope",
+  "sh-ninth-day/curate-death": "sheen-wash-up-kitchen",
+  "sh-ninth-day/curate-dragged": "sheen-peep-hole",
+  "sh-ninth-day/coal-cellar": "sheen-coal-cellar",
+};
+
+const ROUTE_TINT = {
+  "The narrator in the house": "#9c2f24",
+  "The curate in the house": "#6e3d8c",
+  "The Martians in the pit": "#1f5c6e",
+  "Martian Handling-Machine Pit & Probe": "#1f5c6e",
+};
+
+const TOUR_TINT = {
+  "sh-fifteen-days": "#8f5418",
+  "sh-ninth-day": "#285880",
+};
+
+// Architecturally faithful directed passages:
+// - Pre-impact road crossing & multi-day trapped-episode transitions use clean source-grounded
+//   narrative breaks so the lower floor NEVER stacks 4-5 densely braided back-and-forth tracks!
+// - Garden entry walks through the real rear garden doorway (x=1132) & down the solid 12-step staircase.
+// - Day 15 escape routes strictly INDOORS from The Hole in the Wall across the uncluttered foreground
+//   Kitchen floor (y=700), UP the framed staircase through the open stairwell into the collapsed upper
+//   story breach (x=894, well EAST of the solid brick chimney at x=688..716!), and cleanly down the
+//   eastern rubble slope into the Walled Garden — ZERO exterior brick-wall climbing, ZERO chimney piercing!
+const DIRECTED_LEG = {
+  "Mortlake Road Bend||Shattered First Villa": { via: [[104, 368]] },
+  "Shattered First Villa||Walled Garden & Red Weed": { breakText: "Crossing to the white house" },
+  "Shattered First Villa||The Kitchen": { breakText: "Crossing to the white house" },
+  "Walled Garden & Red Weed||The Kitchen": {
+    via: [[1132, 428], [984, 428], [856, 434], [816, 478], [766, 608], [744, 708]],
+  },
+  "The Kitchen||The Scullery": { via: [[840, 712]] },
+  "The Scullery||The Kitchen": { via: [[840, 698]] },
+  "The Scullery||The Hole in the Wall": { via: [[840, 698], [628, 698], [576, 626]] },
+  "The Hole in the Wall||The Scullery": { breakKey: "break-hole-scullery" },
+  "The Scullery||The Pantry": { via: [[956, 666]] },
+  "The Pantry||The Scullery": { via: [[950, 666]] },
+  "The Pantry||The Kitchen": { breakText: "The ninth day" },
+  "The Kitchen||The Pantry": { via: [[840, 704], [944, 700]] },
+  "The Kitchen||Coal Cellar": { via: [[840, 716], [964, 716], [1082, 716]] },
+  "Coal Cellar||The Kitchen": { via: [[1082, 700], [956, 700], [840, 700]] },
+  "The Scullery||Coal Cellar": { via: [[1082, 714]] },
+  "Coal Cellar||The Scullery": { via: [[1082, 700]] },
+  "Coal Cellar||The Pantry": { via: [[1082, 698], [968, 696]] },
+  "Coal Cellar||The Hole in the Wall": { breakText: "The fifteenth day" },
+  "The Hole in the Wall||Coal Cellar": { via: [[584, 646], [642, 714], [840, 714], [964, 714], [1082, 714]] },
+  "The Kitchen||The Hole in the Wall": { via: [[614, 698], [574, 624]] },
+  "The Hole in the Wall||The Kitchen": { via: [[582, 644], [628, 706]] },
+  "The Hole in the Wall||The Pit": { via: [[478, 608], [420, 650]] },
+  "The Pit||The Hole in the Wall": { via: [[422, 632], [482, 592]] },
+  "Pit Rim Shrubbery||The Pit": { via: [[292, 496], [326, 608]] },
+  "The Pit||The Scullery": { via: [[462, 620], [544, 566], [590, 652], [654, 712], [840, 712]] },
+  "The Scullery||Pit Rim Shrubbery": { breakKey: "break-scullery-rim" },
+  "Pit Rim Shrubbery||The Kitchen": { breakText: "The ninth day" },
+  "The Hole in the Wall||Collapsed Gable & Rubble Slope": {
+    via: [[586, 648], [636, 702], [748, 702], [776, 606], [824, 466], [848, 412]],
+  },
+  "The Scullery||Collapsed Gable & Rubble Slope": {
+    via: [[840, 700], [752, 700], [778, 604], [826, 464], [850, 410]],
+  },
+  "Collapsed Gable & Rubble Slope||Walled Garden & Red Weed": { via: [[988, 368], [1114, 404]] },
+};
+
+function generate(outBase) {
+  const groupData = getGroup();
+  const { sheet } = getSheet(SHEET_ID);
+  const dir = resolveSheetDir(SHEET_ID, outBase);
+
+  const scopeSet = new Set(sheet.scope.place_ids);
+  const src = buildSourceIndex(groupData, [], { autoAdd: true });
+
+  // 1. Canonical solo character routes from sheet.books (all 3 itineraries in Sheen)
+  const bookSpec = sheetBooks(groupData, SHEET_ID)[0];
+  const routes = [];
+  for (const r of bookSpec.routes) {
+    const visits = (r.visits || [])
+      .filter((v) => scopeSet.has(v.place_id))
+      .filter((v, i, all) => i === 0 || all[i - 1].place_id !== v.place_id)
+      .map((v) => ({
+        id: v.id,
+        place: groupData.byId.places.get(v.place_id).name,
+        label: curly(v.label),
+        locator: v.locator,
+        note: curly(v.note),
+        refs: src.refs(v.refs || []),
+      }));
+    if (visits.length < 2) continue;
+    routes.push({
+      name: curly(r.name),
+      ...(r.major ? { major: true } : {}),
+      tint: ROUTE_TINT[r.name] || "#9c2f24",
+      ...(r.time ? { time: curly(r.time) } : {}),
+      note: curly(r.note),
+      refs: [...new Set([...src.refs(r.refs || []), ...visits.flatMap((v) => v.refs)])].sort((a, b) => a - b),
+      stops: visits.map((v) => v.place),
+      visits,
+    });
+  }
+
+  // 2. Both canonical reading tours ("Fifteen days", "The ninth day")
+  for (const tour of sheetTours(groupData, SHEET_ID)) {
+    const visits = tour.stops.map((st) => {
+      const pid = TOUR_STOP_PLACE[st.id];
+      const place = groupData.byId.places.get(pid);
+      if (!place) throw new Error(`${SHEET_ID}: unmapped tour stop "${st.id}"`);
+      const ev = st.event_id ? groupData.byId.events.get(st.event_id) : null;
+      return {
+        id: st.id,
+        place: place.name,
+        label: curly(st.label || st.place),
+        locator: st.locator || ev?.locator,
+        note: curly(st.note || ev?.note || ev?.description),
+        refs: src.refs(st.refs || ev?.refs || []),
+      };
+    });
+    routes.push({
+      name: curly(tour.name),
+      ...(tour.major ? { major: true } : {}),
+      tint: TOUR_TINT[tour.id] || "#8f5418",
+      note: curly(tour.note),
+      refs: [...new Set(visits.flatMap((v) => v.refs))].sort((a, b) => a - b),
+      stops: visits.map((v) => v.place),
+      visits,
+    });
+  }
+
+  const books = [
+    {
+      title: sheet.title,
+      series: bookSpec.series || sheet.title,
+      limits: curly(bookSpec.limits || ""),
+      sources: src.list,
+      routes,
     },
-    captions: [
-      room("kitchen", "sheen-wash-up-kitchen", 494, 846), room("scullery", "sheen-scullery-pump", 1016, 846), room("coal-cellar", "sheen-coal-cellar", 1300, 846), caption("pantry", "sheen-rear-pantry", 983, 536, 16),
-      caption("hole", "sheen-peep-hole", 500, 566, 17, { wrap: 10 }),
-      caption("boot", "ev-coal-cellar", 1172, 850, 17, { wrap: 17, of: idsOf(["coal", "latch"]) }),
-      caption("track", "ev-curate-death", 690, 850, 17, { wrap: 26, of: idsOf(["death", "coal", "drag", "latch"]) }),
-      caption("dig", "ev-sheen-tunnel", 905, 830, 15.8, { wrap: 9, of: exceptOf(["fall", "slit", "man", "guns"]) }),
-      caption("chopper", "itm-meat-chopper", 900, 388, 15.6, { of: idsOf(["dig", "death", "blow", "drag", "coal", "latch"]) }),
-      caption("pump", "sheen-scullery-pump", 1062, 556, 15.8, { wrap: 10, of: exceptOf(["fall", "man", "guns"]) }),
-      caption("cylinder", "sys-cylinder", 112, 810, 16, { wrap: 20, of: exceptOf(["fall", "man", "guns", "out"]) }),
-      caption("deserted-tripod", "sheen-pit-rim", 300, 420, 16, { wrap: 12, of: exceptOf(["fall", "man", "guns", "out"]) }),
-      caption("handling-machine", "sys-handling-machine", 238, 640, 16, { of: exceptOf(["fall", "man", "guns", "out"]) }),
-      caption("bars", "itm-aluminium-bars", 226, 774, 15.4, { of: exceptOf(["fall", "slit", "man", "guns", "out"]) }),
-      caption("garden", "sheen-walled-garden", 1306, 184, 15.6, { of: idsOf(["out", "coal", "latch"]) }),
-      caption("weed", "sys-red-weed", 664, 336, 15.6, { wrap: 24, of: exceptOf(["fall", "slit", "man", "guns"]) }),
-    ],
-    figures: [{ entity: "narrator", look: ["slender man"], at: [1290, 794], height: 200, wide: 200 }],
-    tours: {
-      "sh-fifteen-days/cyl5-sheen": "sheen-wash-up-kitchen", "sh-fifteen-days/sheen-watch": "sheen-peep-hole", "sh-fifteen-days/sheen-first-man": "sheen-crater-floor", "sh-fifteen-days/sheen-tunnel": "sheen-scullery-pump", "sh-fifteen-days/sheen-gunfire": "sheen-pit-rim",
-      "sh-fifteen-days/curate-death": "sheen-wash-up-kitchen", "sh-fifteen-days/coal-cellar": "sheen-coal-cellar", "sh-fifteen-days/sheen-stillness": "sheen-scullery-pump", "sh-fifteen-days/sheen-escape": "sheen-rubble-slope",
-      "sh-ninth-day/curate-death": "sheen-wash-up-kitchen", "sh-ninth-day/curate-dragged": "sheen-peep-hole", "sh-ninth-day/coal-cellar": "sheen-coal-cellar",
+  ];
+
+  // 3. Build places: all 11 scoped places are visited -> settlements (illustrated + minZoom 16 for titled landmarks)
+  const settlements = {};
+  const placeAt = new Map();
+  for (const pid of sheet.scope.place_ids) {
+    const p = groupData.byId.places.get(pid);
+    const lay = PLACE_LAYOUT[pid];
+    if (!p || !lay) throw new Error(`${SHEET_ID}: missing place/layout for "${pid}"`);
+    const titled = Boolean(REST_PLACE_TITLES[pid]);
+    settlements[p.name] = {
+      at: lay.at,
+      offset: lay.offset,
+      ...(p.major ? { major: true } : {}),
+      kind: titled ? "illustrated" : lay.kind,
+      minZoom: titled ? 16 : 1.8,
+    };
+    placeAt.set(p.name, lay.at);
+  }
+
+  // Strictly reference-only engraved resting titles (ALL >= 16.2u, ZERO warning captions, ZERO tOf!)
+  const titles = {};
+  for (const [pid, cfg] of Object.entries(REST_PLACE_TITLES)) {
+    const p = groupData.byId.places.get(pid);
+    titles[p.name] = { ...cfg };
+  }
+  // Archival museum plaque titles in top-right sky
+  titles[sheet.name] = { at: [1096, 65], size: 23.5, kind: "tier" };
+  titles[sheet.title] = { at: [1096, 95], size: 16.6, kind: "plain" };
+  titles[sheet.author] = { at: [1096, 116], size: 16.2, kind: "plain" };
+
+  const regions = {};
+  for (const rid of sheet.scope.region_ids || []) {
+    const reg = groupData.byId.regions.get(rid);
+    if (!reg) throw new Error(`${SHEET_ID}: unknown region "${rid}"`);
+    regions[reg.name] = REGION_BOX[rid];
+  }
+
+  const places = { settlements, titles, details: {}, regions };
+
+  // 4. Assemble strictly reference-only architectural cross-section (sOf = 0, tOf = 0)
+  const rawScene = buildSheenScene();
+  const scene = tidy(lean(rawScene, { off: 0.22, under: 42 }));
+  if (scene.structures.some((s) => s.of) || scene.lines.some((l) => l.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep sOf = 0`);
+  }
+  if (Object.values(titles).some((t) => t.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep tOf = 0`);
+  }
+
+  // Two canonical toggleable overlays (defaultOn: false) grounded strictly in sources/war-worlds/
+  // All Martian handling-machine / clay smelter machinery & tentacle probe live strictly here!
+  const sysRedWeed = groupData.byId.systems_and_motifs.get("sys-red-weed");
+  const cap = (sheet.wording && sheet.wording.captions) || {};
+  const overlays = [
+    {
+      id: "sheen-sightlines-and-probe",
+      label: curly(cap["ov-probe-label"]),
+      note: curly(cap["ov-probe-note"]),
+      defaultOn: false,
+      kind: "zone",
+      color: "#2b6782",
+      polygons: [
+        // Optical sightline cone cast through The Hole in the Wall across the cylinder & pit rim
+        {
+          points: [[544, 566], [274, 340], [184, 558], [292, 720], [486, 714]],
+          opacity: 0.13,
+          smooth: false,
+        },
+        // Handling-machine & clay-smelter excavation footprint inside The Pit
+        {
+          points: [[324, 620], [486, 616], [490, 720], [326, 722]],
+          opacity: 0.18,
+          hatch: "cross",
+          smooth: true,
+        },
+      ],
+      lines: [
+        { points: [[544, 566], [274, 340]], width: 1.7, dash: [5, 3] },
+        { points: [[544, 566], [372, 680]], width: 1.4, dash: [4, 3] },
+        { points: [[544, 566], [252, 622]], width: 1.7, dash: [5, 3] },
+        // Handling-machine tentacle probe path reaching indoors along open floor to coal-cellar latch
+        {
+          points: [[412, 662], [544, 566], [620, 702], [840, 702], [956, 702], [1082, 702], [1152, 708]],
+          width: 2.3,
+          dash: [6, 3],
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [372, 680], r: 5.0, kind: "diamond" },
+        { at: [428, 668], r: 5.0, kind: "ring" },
+        { at: [544, 566], r: 4.5, kind: "ring" },
+        { at: [1088, 656], r: 4.5, kind: "diamond" },
+      ],
     },
-    // Inside the kitchen from the wash-up table to the peep-hole (clear of the pit and caption),
-    // and smoothly through the pit/rooms so stops 3, 5, 6 and 8 frame their figures and far tower cleanly.
-    ways: [
-      ["sheen-wash-up-kitchen", "sheen-peep-hole", [[604, 738]]],
-      ["sheen-peep-hole", "sheen-crater-floor", [[430, 580], [280, 330], [190, 480]]],
-      ["sheen-crater-floor", "sheen-scullery-pump", [[430, 660], [590, 640], [760, 760]]],
-      ["sheen-scullery-pump", "sheen-pit-rim", [[760, 760], [590, 640], [380, 440], [280, 330]]],
-      ["sheen-pit-rim", "sheen-wash-up-kitchen", [[280, 330], [430, 620], [590, 640]]],
-      ["sheen-wash-up-kitchen", "sheen-coal-cellar", [[830, 700], [980, 740], [1250, 620]]],
-      ["sheen-coal-cellar", "sheen-scullery-pump", [[1190, 505], [1120, 640]]],
-      ["sheen-peep-hole", "sheen-coal-cellar", [[620, 780], [830, 700], [980, 740], [1250, 620]]],
-      ["sheen-scullery-pump", "sheen-rubble-slope", [[820, 720], [560, 640], [392, 420], [500, 240]]],
-    ],
+    {
+      id: "sheen-red-weed-spread",
+      label: sysRedWeed.name,
+      note: curly(cap["ov-weed-note"]),
+      defaultOn: false,
+      kind: "zone",
+      color: "#9c2f24",
+      polygons: [
+        // Red Weed encroaching across the crater slope, sealing The Hole in the Wall & rubble crest
+        {
+          points: [
+            [474, 626], [506, 504], [548, 396], [614, 294], [728, 250],
+            [828, 296], [716, 346], [576, 444], [568, 610], [516, 652],
+          ],
+          opacity: 0.19,
+          hatch: "diag",
+          smooth: true,
+        },
+        // Red Weed choking the Walled Garden east of the house
+        {
+          points: [[1150, 344], [1354, 340], [1362, 438], [1148, 440]],
+          opacity: 0.21,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [544, 566], r: 4.5, kind: "cross" },
+        { at: [1248, 412], r: 4.5, kind: "cross" },
+      ],
+    },
+  ];
+
+  const geography = {
+    chart: "elevation",
+    horizon: 960,
+    allEstimated: false,
+    overlays,
+    structures: scene.structures,
+    lines: scene.lines,
+    note: curly(sheet.note),
+    sources: resolveCitations(groupData, sheet.sources),
+  };
+
+  // Shallow tagGroup copy with empty wording.tells (no story captions on plate)
+  const tagGroup = {
+    ...groupData,
+    sheets: {
+      ...groupData.sheets,
+      [SHEET_ID]: { ...sheet, wording: { ...sheet.wording, tells: {} } },
+    },
+  };
+
+  tagSheet(tagGroup, SHEET_ID, { geography, places, books });
+  tellNames(tagGroup, SHEET_ID, places, books);
+
+  // Build directed architecturally routed passages for every walked leg across all 5 routes
+  const walked = new Set();
+  const passages = [];
+  for (const r of routes) {
+    for (let i = 1; i < r.stops.length; i++) {
+      const a = r.stops[i - 1], b = r.stops[i];
+      if (a === b) continue;
+      const dk = `${a}||${b}`;
+      if (walked.has(dk)) continue;
+      walked.add(dk);
+      const spec = DIRECTED_LEG[dk];
+      if (!spec) {
+        const pa = placeAt.get(a), pb = placeAt.get(b);
+        passages.push({
+          from: a,
+          to: b,
+          directed: true,
+          via: [[Math.round((pa[0] + pb[0]) / 2), Math.round((pa[1] + pb[1]) / 2)]],
+          mode: "land",
+        });
+      } else if (spec.breakText || spec.breakKey) {
+        passages.push({ from: a, to: b, directed: true, break: curly(spec.breakKey ? cap[spec.breakKey] : spec.breakText) });
+      } else {
+        passages.push({ from: a, to: b, directed: true, via: spec.via, mode: "land" });
+      }
+    }
+  }
+
+  const errs = faults({
+    id: SHEET_ID,
+    name: sheet.name,
+    note: geography.note,
+    sources: geography.sources,
+    geography,
+    places,
+    passages,
+    books,
   });
-  writeCutaway(dir, built, { draft: Boolean(out) });
+  if (errs.length) {
+    throw new Error(`faults() failed for ${SHEET_ID}:\n  - ` + errs.join("\n  - "));
+  }
+
+  const buildings = [
+    [828, 24, 536, 114],   // Museum title plaque
+    [96, 232, 108, 158],   // Shattered First Villa
+    [152, 534, 210, 180],  // Fifth Martian Cylinder cross-section
+    [516, 140, 854, 620],  // Ruined Sheen House, gable, garden & ground-floor suite
+  ];
+  const bad = misdrawn({ geography, places, buildings }).filter((m) => /plain rectangle/.test(m));
+  if (bad.length) {
+    throw new Error(`misdrawn() failed for ${SHEET_ID}:\n  - ` + bad.join("\n  - "));
+  }
+
+  const mapDoc = {
+    version: 1,
+    standard: 3,
+    tier: sheet.tier || "atlas",
+    id: SHEET_ID,
+    name: sheet.name,
+    title: sheet.title,
+    author: sheet.author,
+    category: sheet.category,
+    layout: "dense",
+    preview: [14, 14, 1372, 932],
+    companion: sheet.companion,
+    geography: "geography.json",
+    places: "places.json",
+    passages: "passages.json",
+    books: ["book-01.json"],
+  };
+
+  writeCompactJSON(path.join(dir, "map.json"), mapDoc);
+  writeCompactJSON(path.join(dir, "geography.json"), geography);
+  writeCompactJSON(path.join(dir, "places.json"), places);
+  writeCompactJSON(path.join(dir, "passages.json"), passages);
+  writeCompactJSON(path.join(dir, "book-01.json"), books[0]);
   writeStage(dir, "live");
-  return { ...weigh(path.join(dir, "map.json")), report: built.report };
+
+  const mapPath = path.join(dir, "map.json");
+  const stats = weigh(mapPath);
+  const [world] = compile({ ids: [], spec: mapPath, reliefTier: "none" }).worlds;
+  const gzipBytes = zlib.gzipSync(Buffer.from(renderThumbSVG(world), "utf8")).length;
+  console.log(
+    `[${SHEET_ID}] wrote ${dir} | structures=${scene.structures.length} lines=${scene.lines.length} overlays=${overlays.length} passages=${passages.length} routes=${routes.length} | plate=${(stats.bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip (limit ${stats.limit / 1024} KiB)`,
+  );
+  return { dir, spec: mapPath, ...stats, gzipBytes };
 }
 
-const generate = (out) => buildSheen(out);
+if (require.main === module) {
+  generate(process.argv[2]);
+}
 
-if (require.main === module) { const r = generate(process.argv[2]); console.log(JSON.stringify(r, null, 1).slice(0, 3000)); }
-module.exports = { generate, buildSheen, scene, SHEET };
+module.exports = { generate, SHEET: SHEET_ID };

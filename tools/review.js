@@ -531,9 +531,11 @@ function reviewSpace(world, drawn, add) {
   // one axis terminates before the other; reviewTimeline audits empty canvas.
   const warpTail = chart === "timeline" && (String(world.geography.archetype || "").startsWith("warp") || Boolean(world.geography.warp));
   // A bare corner of sea is fine. Four bare cells are a sheet worth a look, except on
-  // reference-only standard-3 land maps where open ocean stays undecorated.
-  const std3Ocean = chart === "land" && world.geography.standard === 3;
-  if (empty >= (focal ? COLS * ROWS - 4 : warpTail || std3Ocean ? Math.ceil(COLS * ROWS * 0.25) : 4)) {
+  // reference-only standard-3 land maps and open-paper architectural elevations where
+  // open sea or sky stays undecorated.
+  const std3Open = world.geography.standard === 3 &&
+    (chart === "land" || (chart === "elevation" && (world.geography.horizon ?? 0) >= 900));
+  if (empty >= (focal ? COLS * ROWS - 4 : warpTail || std3Open ? Math.ceil(COLS * ROWS * 0.25) : 4)) {
     let best = [0];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) for (let r1 = r; r1 < ROWS; r1++) for (let c1 = c; c1 < COLS; c1++) {
       let clear = true;

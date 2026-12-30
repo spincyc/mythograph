@@ -1,15 +1,14 @@
-// Outer cosmic backdrop, First Sun Above the Topmost Sail, Diadem of Briah,
-// towering bowed masts & parallel silver-foil mirror light-sails, authentic nautical
-// triangular jibs & bowsprit, longitudinal faceted starship hull & wooden weather deck,
-// plus ethereal aft Corridors of Time and Tzadkiel's Urth-Bound Tender plunging toward Urth.
-// Visual geometry only — zero literary facts hardcoded here.
+// Archival museum-print exterior shell, rigging & celestial diagram for Tzadkiel's Starship
+// (solar-tzadkiel-ship, standard: 3 longitudinal cutaway).
+// High-to-mid-luma mineral pigments matching solar-whorl so Folio (Parchment), Blueprint (Relief),
+// and monochrome Ink all print cleanly at A3/A2/A1/24x36 framed-print and laptop scales.
+// Strictly reference-only: ZERO dark void backdrop polygons, ZERO K.belongs() story layers.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const S = require("../../kit/scene");
-const { group, times, dice, smooth, box, ribbon, shape, place } = K;
-const { facet, glow, pen, strokes } = P;
+const { group, times, smooth, box, ribbon, ring, shape, line, place } = K;
+const { facet, pen, strokes, joined, diamond } = P;
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const mix = (a, b, t) =>
@@ -22,95 +21,73 @@ const mix = (a, b, t) =>
     )
     .join("");
 
-// ── Cohesive 6-Family Palette (rich tonal harmony across parchment, relief, ink) ──
+// ── Cohesive Archival Museum-Print Palette (harmonized with whorl-shell.js PAL) ──
 const PAL = {
-  // 1. Deep interstellar void, stars & Yesod portal
-  void0: "#050814",
-  void1: "#091024",
-  void2: "#101b38",
-  void3: "#18284e",
-  yesodOuter: "#1c3f6c",
-  yesodMid: "#2e649e",
-  yesodCore: "#68aae0",
-  diademRim: "#090d1b",
-  starWhite: "#f8f4e6",
-  starGold: "#ffe296",
-  starViolet: "#cbb6f4",
-  starRose: "#f2b6c8",
+  // 1. Celestial Ornaments, First Sun & Diadem of Briah Portal
+  sunWhite: "#fffdf0",
+  sunCore: "#f8e296",
+  sunGold: "#e2b24e",
+  ochreDk: "#b38436",
+  skyPortal: "#c8e0ec",
+  skyPortalMid: "#94bdd4",
+  cloudLit: "#f8fafc",
 
-  // 2. First Sun cosmic radiance
-  sunCore: "#fffce8",
-  sunInner: "#ffe89e",
-  sunMid: "#f0b44a",
-  sunGlow: "#c47926",
+  // 2. Silver-Foil & Fuligin Mirror Light-Sails + Bowed Masts & Rigging
+  sailLit: "#f8fafb",
+  sailMid: "#dfe7ee",
+  sailShade: "#bfc9d4",
+  sailGold: "#f7ecd0",
+  fuligin: "#687585",
+  mastMid: "#9aa8b6",
+  mastDk: "#6e7d8c",
+  spar: "#8392a2",
+  cable: "#7b8a9a",
 
-  // 3. Silver-foil & fuligin mirror light-sails + rigging
-  sailLit: "#f6f8fa",
-  sailMid: "#d4dee9",
-  sailShade: "#94a6be",
-  sailDeep: "#52657e",
-  sailGold: "#fff2c6",
-  fuligin: "#111420",
-  mastDark: "#1a2030",
-  mastEdge: "#4a5874",
-  spar: "#8694ab",
-  cable: "#94a2b8",
+  // 3. Faceted Composite Hull & Wooden Weather Deck
+  oakLit: "#dec59a",
+  oakMid: "#c4a06c",
+  oakShade: "#9b7848",
+  hullOuter: "#aebbc7",
+  hullMid: "#c6d0d9",
+  hullLit: "#dce3ea",
+  hullRim: "#6c7c8c",
+  bulkhead: "#96a4b2",
+  bulkheadBand: "#b6c1cc",
 
-  // 4. Faceted composite hull & wooden weather deck
-  oakLit: "#ba8f5a",
-  oakMid: "#8e663b",
-  oakShade: "#593d20",
-  hullAbyss: "#0b0f18",
-  hullOuter: "#1d2536",
-  hullMid: "#2d3950",
-  hullLit: "#4a5b78",
-  hullRim: "#8496b2",
-  bulkhead: "#1f2634",
-  bulkheadBand: "#141924",
-  bulkheadEdge: "#62728e",
+  // 4. Cutaway Interior Chambers, Olive Doors, Misty Airshaft, Vivarium & Cargo
+  stoneLit: "#f2e7cf",
+  stoneMid: "#dfd0b0",
+  stoneShd: "#c5b28e",
+  hallCream: "#f8f0dc",
+  hallLit: "#efe2c4",
+  berylWash: "#d6eae2",
+  hieroWash: "#d0e6e4",
+  hieroAccent: "#7aaea8",
+  tearsWash: "#e5dfe8",
+  tearsMask: "#ede8de",
+  cabinWash: "#efe0c2",
+  cabinWood: "#c9a574",
+  oliveDoor: "#94aa7e",
+  oliveDark: "#6a7e56",
+  shaftWash: "#dce9ef",
+  shaftMist: "#b8d2de",
+  narrowWash: "#e4dff0",
+  narrowTrim: "#8d78b0",
+  workshopWash: "#dfe6ec",
+  cargoWash: "#efe4c2",
+  cargoAmber: "#d9bd78",
+  crannyWash: "#e8d6cc",
+  crannyAccent: "#c2866c",
+  infirmWash: "#e0eeee",
+  crimson: "#b84e44",
 
-  // 5. Lit interior chambers, olive crew doors, misty airshaft, vivarium & cargo
-  marbleLit: "#f0e8d4",
-  marbleMid: "#cfc4ac",
-  marbleShade: "#948870",
-  berylGlow: "#72cab8",
-  hieroDeep: "#14373c",
-  hieroMid: "#245d61",
-  hieroLit: "#46928e",
-  ivorySlab: "#e0d6b4",
-  tarnGold: "#c9a452",
-  tearsWall: "#2e2638",
-  tearsShade: "#1c1724",
-  tearsMask: "#d0c9bd",
-  cabinDark: "#4a2e18",
-  cabinWarm: "#8a582b",
-  cabinGlow: "#ebba64",
-  oliveDoor: "#627648",
-  oliveDark: "#3a4829",
-  shaftDeep: "#11202b",
-  shaftMid: "#1e3746",
-  shaftMist: "#8eb2c2",
-  violetDeep: "#361a52",
-  violetMid: "#623292",
-  violetFire: "#ba72f8",
-  violetCore: "#f4dcff",
-  cargoDark: "#3c3012",
-  cargoAmber: "#9e7e2c",
-  cargoLit: "#ebd06e",
-  crannyDark: "#381410",
-  crannyRed: "#843022",
-  crannyGlow: "#e88446",
-  infirmLit: "#d6e2e4",
-  infirmMid: "#8ca4ac",
-
-  // 6. Aft Corridors of Time & Urth-bound Tender
-  meadowLit: "#90b464",
-  meadowMid: "#628240",
-  meadowDark: "#3a5226",
-  brookBlue: "#7ac2e6",
-  urthDeep: "#1b4475",
-  urthMid: "#3d78b6",
-  urthCloud: "#eaf1f7",
+  // 5. Aft Corridors of Time & Urth's Engraved Planetary Horizon
+  leafLt: "#c2d2ad",
+  leafMd: "#a6bd96",
+  leafDk: "#8da682",
+  oceanLit: "#9ec4cc",
+  oceanMid: "#7ba7b4",
+  glassTint: "#d4e8ee",
 };
 
 // ── Ship Coordinate System (Stern Left, Bow Right) ──────────────────────────
@@ -125,8 +102,9 @@ const L = {
   t3Top: 736,
   t3Bot: 868,
   keelY: 896,
-  shaftL: 666,
-  shaftR: 748,
+  shaftL: 668,
+  shaftR: 746,
+  shaftMid: 707,
   sternTopX: 274,
   bowTopX: 1202,
 };
@@ -150,113 +128,96 @@ const DECK_LINE = smooth(
 
 const flat = (pts, w, tint) => pen(pts, w, { tint, press: [1, 1], curved: false });
 
-function softPool(x, y, rx, ry, tint, rings = 3, seed = 7) {
-  const rnd = dice(seed);
+// Engraved notched archival museum title plaque (8 chamfered corners matching solar-whorl).
+function drawTitlePlaque() {
+  const x = 38, y = 24, w = 336, h = 88, c = 8;
+  const outer = [
+    [x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c],
+    [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c],
+  ];
+  const d = 4.5;
+  const inner = [
+    [x + c + 2, y + d], [x + w - c - 2, y + d], [x + w - d, y + c + 2], [x + w - d, y + h - c - 2],
+    [x + w - c - 2, y + h - d], [x + c + 2, y + h - d], [x + d, y + h - c - 2], [x + d, y + c + 2],
+  ];
+  const pins = [
+    [x + c, y + c], [x + w - c, y + c], [x + w - c, y + h - c], [x + c, y + h - c],
+  ].map(([px, py]) => diamond(px, py, 2.4, 2.4));
+
   return group(
-    times(rings, (i) => {
-      const k = 1 - i / (rings + 0.55);
-      const n = 10 + ((seed + i * 3) % 7);
-      const pts = times(n, (j) => {
-        const a = (j / n) * Math.PI * 2 + rnd(-0.08, 0.08);
-        const w = 1 + rnd(-0.05, 0.05);
-        return [x + Math.cos(a) * rx * k * w, y + Math.sin(a) * ry * k * w];
-      });
-      return glow(pts, tint);
-    }),
+    shape(outer, "cutaway", null, null),
+    pen([...outer, outer[0]], 1.4, { press: [1, 1], curved: false }),
+    pen([...inner, inner[0]], 0.65, { press: [1, 1], curved: false }),
+    facet(joined(pins), PAL.sunGold, false),
+    pen([[x + 36, y + 42], [x + w - 36, y + 42]], 0.65, { press: [0.8, 0.8], curved: false }),
   );
 }
 
-// ── Layer 1: Interstellar Void, Distant Multi-Hue Stars, Diadem of Briah & First Sun ──
-function drawCosmicVoid() {
-  const rnd = dice(73);
-  const sky = S.atmosphere([PAL.void0, PAL.void1, PAL.void2, PAL.void1, PAL.void0], {
-    box: [0, 0, 1400, 960],
-    seed: 19,
-    drift: 18,
-    stars: 0,
-  });
-
-  const nebulaA = glow(
-    smooth([[340, 290], [620, 190], [940, 140], [1240, 86], [1360, 168], [1060, 270], [720, 340], [380, 404]], 28, true),
-    "#1e345c",
-  );
-  const nebulaB = glow(
-    smooth([[520, 220], [860, 148], [1190, 92], [1260, 146], [920, 240], [580, 296]], 26, true),
-    "#324b7a",
-  );
-
-  const clearTitle = ([x, y]) => !(x > 46 && x < 436 && y > 32 && y < 164);
-  const starBuckets = [
-    { tint: PAL.starWhite, n: 132, r: 0.9 },
-    { tint: PAL.starGold, n: 48, r: 1.2 },
-    { tint: PAL.starViolet, n: 26, r: 1.05 },
-    { tint: PAL.starRose, n: 22, r: 1.0 },
-  ];
-  const stars = starBuckets.map(({ tint, n, r }) => {
-    const pts = times(n, () => [rnd(20, 1380), rnd(20, 940)]).filter(clearTitle);
-    return facet(P.joined(pts.map(([x, y]) => P.diamond(x, y, r, r * 1.3))), tint, false);
-  });
-
-  const brightPts = [
-    [474, 60],
-    [640, 46],
-    [1332, 196],
-    [1342, 540],
-    [1294, 796],
-    [76, 226],
-    [304, 268],
-    [1330, 886],
-    [1122, 344], // bright coming White Fountain star sighted on return watch!
+// ── Layer 1: Open Style-Native Celestial Field, First Sun & Museum Title Plaque ──
+function drawCelestialField() {
+  // Sparse engraved 4-point celestial compass stars in open margins (zero noisy dark sky box!)
+  const compassStars = [
+    [408, 60], [608, 46], [1344, 214], [1344, 540], [1298, 796],
+    [72, 224], [308, 256], [1334, 886], [1124, 344],
   ];
   const glints = facet(
-    P.joined(brightPts.map(([x, y], i) => P.star(x, y, i === 8 ? 5.8 : 4.2, 1.1, 4))),
-    PAL.starWhite,
+    joined(compassStars.map(([x, y], i) => P.star(x, y, i === 8 ? 5.2 : 3.6, 1.1, 4))),
+    PAL.mastDk,
     false,
   );
 
-  // Diadem of Briah: ebony star-studded portal opening into Yesod's azure cloud-sky
-  const [dx, dy] = [904, 124];
-  const diadem = K.belongs(
-    "tz-sail/briah",
-    softPool(dx, dy, 108, 66, PAL.yesodMid, 3, 11),
-    facet(P.ellipse(dx, dy, 84, 50, 27), PAL.diademRim, false),
-    facet(P.ellipse(dx, dy, 74, 42, 25), PAL.yesodOuter, false),
-    facet(P.ellipse(dx, dy, 60, 33, 23), PAL.yesodMid, false),
-    facet(P.ellipse(dx, dy, 40, 21, 19), PAL.yesodCore, false),
+  // First Sun Above the Topmost Sail: engraved archival solar emblem clear above its title
+  const [sx, sy] = [1242, 76];
+  const rays = times(16, (i) => {
+    const a = (i / 16) * Math.PI * 2;
+    const len = i % 2 === 0 ? 54 : 40;
+    return [
+      [sx + Math.cos(a) * 34, sy + Math.sin(a) * 34],
+      [sx + Math.cos(a) * len, sy + Math.sin(a) * len],
+    ];
+  });
+  const firstSun = group(
+    strokes(rays, 0.75, PAL.ochreDk),
+    shape(P.circle(sx, sy, 32, 24), "glass", PAL.sunCore, null),
+    facet(P.circle(sx, sy, 21, 20), PAL.sunGold, false),
+    facet(P.circle(sx, sy, 12, 18), PAL.sunWhite, false),
+    line(P.circle(sx, sy, 38, 24), 0.7, "guide"),
+  );
+
+  return group(glints, firstSun, drawTitlePlaque());
+}
+
+// ── Layer 2B: Diadem of Briah Elliptical Portal (drawn ABOVE masts & sails so zero sails clip its rim!) ──
+function drawDiademPortal() {
+  const [dx, dy] = [904, 114];
+  const outerDiadem = P.ellipse(dx, dy, 70, 35, 28);
+  const innerDiadem = P.ellipse(dx, dy, 61, 28, 26);
+  return group(
+    shape(outerDiadem, "metal", PAL.hullMid, null),
+    shape(innerDiadem, "glass", PAL.skyPortal, null),
     facet(
-      smooth([[dx - 46, dy - 6], [dx - 16, dy - 13], [dx + 18, dy - 8], [dx + 44, dy - 12], [dx + 32, dy - 2], [dx - 8, dy - 1], [dx - 42, dy + 2]], 8, true),
-      "#cae5f6",
+      smooth([[dx - 38, dy - 4], [dx - 12, dy - 10], [dx + 16, dy - 6], [dx + 36, dy - 9], [dx + 25, dy - 1], [dx - 8, dy], [dx - 35, dy + 2]], 8, true),
+      PAL.cloudLit,
       false,
     ),
     facet(
-      smooth([[dx - 34, dy + 11], [dx + 4, dy + 6], [dx + 38, dy + 12], [dx + 22, dy + 18], [dx - 24, dy + 17]], 8, true),
-      "#a8d2ee",
+      smooth([[dx - 28, dy + 8], [dx + 4, dy + 5], [dx + 32, dy + 9], [dx + 18, dy + 13], [dx - 18, dy + 12]], 8, true),
+      PAL.cloudLit,
       false,
     ),
     facet(
-      P.joined(
-        times(16, (i) => {
-          const a = (i / 16) * Math.PI * 2;
-          return P.diamond(dx + Math.cos(a) * 79, dy + Math.sin(a) * 46, 1.35, 1.55);
+      joined(
+        times(14, (i) => {
+          const a = (i / 14) * Math.PI * 2;
+          return diamond(dx + Math.cos(a) * 65.5, dy + Math.sin(a) * 31.5, 1.4, 1.5);
         }),
       ),
-      PAL.starWhite,
+      PAL.sunGold,
       false,
     ),
+    pen([...outerDiadem, outerDiadem[0]], 1.15, { press: [1, 1], curved: false }),
+    line(P.ellipse(dx, dy, 76, 41, 28), 0.75, "guide"),
   );
-
-  // First Sun Above the Topmost Sail
-  const [sx, sy] = [1206, 78];
-  const firstSun = group(
-    softPool(sx, sy, 148, 110, PAL.sunGlow, 4, 17),
-    S.rays(sx, sy, 290, { from: 120, to: 215, n: 9, width: 3.0, tint: PAL.sunInner }),
-    S.rays(sx, sy, 168, { from: 15, to: 115, n: 6, width: 2.3, tint: PAL.sunMid }),
-    facet(P.circle(sx, sy, 41, 23), PAL.sunMid, false),
-    facet(P.circle(sx, sy, 28, 19), PAL.sunInner, false),
-    facet(P.circle(sx, sy, 17, 17), PAL.sunCore, false),
-  );
-
-  return group(sky, nebulaA, nebulaB, stars, glints, diadem, firstSun);
 }
 
 // ── Layer 2: Background Diverging Masts, Colossal Bowed Masts & Parallel Mirror Sails ──
@@ -275,125 +236,123 @@ function mirrorSail(cx, cy, w, h, { belly = 18, tilt = -0.04, lit = 1, torn = fa
   const tr = [cx + hw * 0.94, cy - hh + dy];
   const br = [cx + hw * 1.03, cy + hh + dy];
   const bl = [cx - hw * 1.03, cy + hh - dy];
-  const ml = [cx - hw - belly * 0.6, cy - dy * 0.25];
-  const mr = [cx + hw - belly * 0.35, cy + dy * 0.25];
+  const ml = [cx - hw - belly * 0.58, cy - dy * 0.25];
+  const mr = [cx + hw - belly * 0.34, cy + dy * 0.25];
   const mb = [cx - belly * 0.14, cy + hh - 6];
 
-  const fuliginTrim = facet(
-    smooth([[tl[0] - 4, tl[1] + 2], [ml[0] - 5, ml[1] + 2], [bl[0] - 4, bl[1] + 3], [mb[0], mb[1] + 5], [br[0] - 1, br[1] + 3], [br[0], br[1]], [bl[0], bl[1]], [tl[0], tl[1]]], 10, true),
-    PAL.fuligin,
-    false,
-  );
+  // Clean charcoal-slate fuligin backing strip along leeward left & bottom sail edge (no corner tails!)
+  const leftEdge = smooth([tl, ml, bl], 12);
+  const botEdge = smooth([bl, mb, br], 12);
+  const fuliginPts = [
+    ...leftEdge.map(([x, y]) => [x - 4.5, y + 1.5]),
+    ...botEdge.slice(1).map(([x, y]) => [x - 1.5, y + 3.8]),
+    ...botEdge.slice().reverse(),
+    ...leftEdge.slice(0, -1).reverse(),
+  ];
+  const fuliginTrim = shape(fuliginPts, "metal", PAL.fuligin, null);
 
   const outline = torn
     ? [tl, tr, [cx + hw * 0.38, cy - hh * 0.18], [cx + hw * 0.78, cy + hh * 0.26], [cx + hw * 0.22, cy + hh * 0.62], mb, bl, ml]
     : smooth([tl, tr, mr, br, mb, bl, ml], 14, true);
 
-  const baseTone = mix(PAL.sailShade, PAL.sailMid, 0.45 + 0.35 * lit);
-  const leftShade = smooth([tl, [cx - hw * 0.36, cy - hh - dy * 0.3], [cx - hw * 0.42, cy], [cx - hw * 0.34, cy + hh - 4], bl, ml], 12, true);
-  const rightBright = torn
-    ? [[cx - hw * 0.06, cy - hh + 1], tr, [cx + hw * 0.38, cy - hh * 0.18], [cx + hw * 0.72, cy + hh * 0.24], [cx + hw * 0.18, cy + hh * 0.56], [cx - hw * 0.12, cy]]
-    : smooth([[cx - hw * 0.08, cy - hh + 1], tr, [mr[0] - 1, mr[1]], [br[0] - 2, br[1] - 2], [cx + hw * 0.06, mb[1]], [cx - hw * 0.14, cy]], 14, true);
+  const leftShade = smooth([tl, [cx - hw * 0.34, cy - hh - dy * 0.3], [cx - hw * 0.4, cy], [cx - hw * 0.32, cy + hh - 4], bl, ml], 12, true);
   const goldGleam = torn
     ? [[cx + hw * 0.28, cy - hh + 3], [tr[0] - 2, tr[1] + 3], [cx + hw * 0.34, cy - hh * 0.16]]
-    : smooth([[cx + hw * 0.36, cy - hh + 3], [tr[0] - 2, tr[1] + 3], [mr[0] - 3, mr[1]], [br[0] - 5, br[1] - 4], [cx + hw * 0.44, mb[1] + 1]], 12, true);
+    : smooth([[cx + hw * 0.38, cy - hh + 3], [tr[0] - 2, tr[1] + 3], [mr[0] - 3, mr[1]], [br[0] - 5, br[1] - 4], [cx + hw * 0.44, mb[1] + 1]], 12, true);
 
-  const yard = flat([[tl[0] - 12, tl[1] - 1.5], [tr[0] + 12, tr[1] - 1.5]], 3.2, PAL.mastEdge);
-  const yardHi = flat([[tl[0] - 11, tl[1] - 2.6], [tr[0] + 11, tr[1] - 2.6]], 1.0, PAL.sailLit);
+  const yard = flat([[tl[0] - 11, tl[1] - 1.5], [tr[0] + 11, tr[1] - 1.5]], 2.8, PAL.mastDk);
   const panelSeams = strokes(
     [-0.56, -0.22, 0.14, 0.52].map((u) => [
       [cx + hw * u * 0.94, cy - hh + hw * u * tilt],
-      [cx + hw * u * 0.98 - belly * 0.24, cy + hw * u * tilt],
+      [cx + hw * u * 0.98 - belly * 0.22, cy + hw * u * tilt],
       [cx + hw * u * 1.0, cy + hh - (1 - Math.abs(u)) * 5 + hw * u * tilt],
     ]),
-    0.55,
-    mix(PAL.sailDeep, PAL.sailShade, 0.4),
+    0.5,
+    PAL.mastDk,
   );
   const reefBand = strokes(
     [[[lerp(tl[0], ml[0], 0.5), lerp(tl[1], ml[1], 0.5)], [lerp(tr[0], mr[0], 0.5), lerp(tr[1], mr[1], 0.5)]]],
     0.55,
-    PAL.sailDeep,
+    PAL.mastDk,
   );
 
   return group(
     fuliginTrim,
-    facet(outline, baseTone, false),
-    facet(leftShade, mix(PAL.sailDeep, PAL.sailShade, 0.36), false),
-    facet(rightBright, mix(PAL.sailMid, PAL.sailLit, 0.72), false),
-    lit > 0.55 && facet(goldGleam, mix(PAL.sailLit, PAL.sailGold, 0.44), false),
+    shape(outline, "cutaway", PAL.sailLit, null),
+    facet(leftShade, mix(PAL.sailShade, PAL.sailMid, 0.5), false),
+    lit > 0.6 && facet(goldGleam, PAL.sailGold, false),
     panelSeams,
     reefBand,
     yard,
-    yardHi,
   );
 }
 
-// Authentic tall-ship triangular jib / staysail: head high on the foremast stay, tack on bowsprit,
-// curving leeward clew sweeping gracefully back toward the bow! (Ch. 2 ¶8-10)
+// Authentic tall-ship triangular silver jib / staysail with crisp corners at head, tack & clew.
 function nauticalJib(head, tack, clew, lit = 0.9) {
-  const luffMid = [lerp(head[0], tack[0], 0.48) + 6, lerp(head[1], tack[1], 0.48) - 6];
-  const leechMid = [lerp(head[0], clew[0], 0.52) + 8, lerp(head[1], clew[1], 0.52) + 4];
-  const footMid = [lerp(tack[0], clew[0], 0.5), lerp(tack[1], clew[1], 0.5) - 7];
-  const poly = smooth([head, luffMid, tack, footMid, clew, leechMid], 10, true);
-  // Subtle curved metallic shading facet along windward luff
-  const bright = smooth(
-    [head, luffMid, tack, [lerp(tack[0], clew[0], 0.38), lerp(tack[1], clew[1], 0.38) - 5], [lerp(head[0], clew[0], 0.44) + 4, lerp(head[1], clew[1], 0.44)]],
-    10,
-    true,
-  );
+  const luffMid = [lerp(head[0], tack[0], 0.48) + 4, lerp(head[1], tack[1], 0.48) - 4];
+  const leechMid = [lerp(head[0], clew[0], 0.52) + 6, lerp(head[1], clew[1], 0.52) + 3];
+  const footMid = [lerp(tack[0], clew[0], 0.5), lerp(tack[1], clew[1], 0.5) - 6];
+  const luff = smooth([head, luffMid, tack], 12);
+  const foot = smooth([tack, footMid, clew], 12);
+  const leech = smooth([clew, leechMid, head], 12);
+  const poly = [...luff, ...foot.slice(1), ...leech.slice(1, -1)];
+  const splitFoot = [lerp(tack[0], clew[0], 0.42), lerp(tack[1], clew[1], 0.42) - 4];
+  const bright = [...luff, splitFoot];
   const seamA = [lerp(head[0], tack[0], 0.55), lerp(head[1], tack[1], 0.55)];
-  const seamB = [lerp(clew[0], head[0], 0.12), lerp(clew[1], head[1], 0.12)];
+  const seamB = [lerp(clew[0], head[0], 0.14), lerp(clew[1], head[1], 0.14)];
   return group(
-    facet(poly, mix(PAL.sailShade, PAL.sailMid, 0.56), false),
-    facet(bright, mix(PAL.sailLit, PAL.sailGold, lit * 0.36), false),
-    strokes([[seamA, seamB]], 0.55, PAL.sailDeep),
-    flat([head, tack], 1.25, PAL.cable), // taut stay wire
-    flat([head, clew], 0.7, PAL.sailDeep),
+    shape(poly, "cutaway", PAL.sailMid, null),
+    facet(bright, lit > 0.85 ? PAL.sailLit : PAL.sailGold, false),
+    strokes([[seamA, seamB]], 0.5, PAL.mastDk),
+    flat([head, tack], 1.15, PAL.mastDk),
   );
 }
 
 function drawMastsAndLightSails() {
+  // Two cleanly spaced distant background masts conveying depth WITHOUT cluttering
+  // behind "OUTER WEATHER DECK" (x=520..730) or rising into the Diadem of Briah portal (y=73..155).
   const distantMasts = [
-    [[378, 424], [326, 178], 28],
-    [[634, 424], [612, 82], 32],
-    [[918, 420], [944, 92], 30],
+    [[374, 424], [330, 182], 24],
+    [[904, 422], [908, 224], 23],
   ];
-  const bgRig = distantMasts.map(([bot, top, w]) => {
-    const mc = mastCurve(bot[0], bot[1], top[0], top[1], -5);
+  const bgRig = distantMasts.map(([bot, top, w], mi) => {
+    const mc = mastCurve(bot[0], bot[1], top[0], top[1], -4);
+    const sailTs = mi === 0 ? [0.36, 0.62, 0.84] : [0.36, 0.64];
     return group(
-      flat(mc, 2.2, "#24304a"),
-      [0.36, 0.62, 0.84].map((t, k) => {
+      flat(mc, 1.7, PAL.mastMid),
+      sailTs.map((t, k) => {
         const [x, y] = onMast(mc, t);
-        const sw = w * (1.05 - k * 0.22);
-        const sh = 24 - k * 5;
+        const sw = w * (1.04 - k * 0.22);
+        const sh = 21 - k * 4;
         return group(
-          flat([[x - sw - 5, y - sh], [x + sw + 5, y - sh + 1]], 1.4, "#3d4e70"),
-          facet(
+          flat([[x - sw - 4, y - sh], [x + sw + 4, y - sh + 1]], 1.15, PAL.mastDk),
+          shape(
             [[x - sw, y - sh], [x + sw, y - sh + 1], [x + sw * 1.04, y + sh + 1], [x, y + sh - 3], [x - sw * 1.04, y + sh]],
-            mix("#203050", "#425982", 0.35 + k * 0.2),
-            false,
+            "interior",
+            PAL.sailShade,
+            null,
           ),
         );
       }),
     );
   });
 
-  const MIZZEN = mastCurve(494, 425, 468, 40, -12);
+  const MIZZEN = mastCurve(484, 425, 458, 40, -12);
   const MAIN = mastCurve(768, 426, 752, 24, -14);
   const FORE = mastCurve(1032, 420, 1044, 44, -10);
 
   const drawMastTimber = (pts, wBot, wTop) => {
     const poly = ribbon(pts, wBot, wTop);
-    const hiEdge = pts.map(([x, y], i) => [x + lerp(wBot, wTop, i / (pts.length - 1)) * 0.32, y]);
-    return group(facet(poly, PAL.mastDark, false), flat(hiEdge, 1.8, PAL.mastEdge));
+    const hiEdge = pts.map(([x, y], i) => [x + lerp(wBot, wTop, i / (pts.length - 1)) * 0.28, y]);
+    return group(shape(poly, "metal", PAL.mastMid, null), flat(hiEdge, 1.3, PAL.hullLit));
   };
 
   const webLines = [];
   const ratlines = [];
   for (const [mc, spread] of [
-    [MIZZEN, [-44, -22, 22, 46]],
-    [MAIN, [-54, -26, 26, 54]],
-    [FORE, [-42, -20, 22, 44]],
+    [MIZZEN, [-32, -16, 16, 32]],
+    [MAIN, [-36, -18, 18, 36]],
+    [FORE, [-34, -17, 17, 34]],
   ]) {
     const base = mc[0];
     const head = onMast(mc, 0.92);
@@ -402,7 +361,7 @@ function drawMastsAndLightSails() {
       webLines.push([[base[0] + dx, base[1]], head]);
       webLines.push([[base[0] + dx * 0.65, base[1]], mid]);
     }
-    for (let k = 1; k <= 10; k++) {
+    for (let k = 1; k <= 9; k++) {
       const f = k * 0.042;
       ratlines.push([
         [lerp(base[0] + spread[0], head[0], f), lerp(base[1], head[1], f)],
@@ -410,60 +369,55 @@ function drawMastsAndLightSails() {
       ]);
     }
   }
+  // Route ALL stays cleanly clear of "FIRST SUN ABOVE / THE TOPMOST SAIL" (x=1160..1325, y=138..184)
+  // and cleanly underneath the Diadem of Briah oval portal (x=828..980, y=73..155)!
   const stays = [
     [onMast(MIZZEN, 0.95), [284, 424]],
     [onMast(MIZZEN, 0.65), [308, 424]],
-    [onMast(MAIN, 0.96), onMast(MIZZEN, 0.72)],
-    [onMast(MAIN, 0.7), onMast(MIZZEN, 0.42)],
-    [onMast(FORE, 0.95), onMast(MAIN, 0.74)],
-    [onMast(FORE, 0.68), onMast(MAIN, 0.42)],
-    [onMast(FORE, 0.95), [1372, 314]], // flying jib stay from foremast top to bowsprit tip!
-    [onMast(FORE, 0.7), [1316, 350]],  // outer jib stay
-    [onMast(FORE, 0.46), [1260, 384]], // inner staysail stay
+    [onMast(MAIN, 0.95), onMast(MIZZEN, 0.72)],
+    [onMast(MAIN, 0.68), onMast(MIZZEN, 0.42)],
+    [onMast(FORE, 0.60), onMast(MAIN, 0.42)],
+    [onMast(FORE, 0.38), onMast(MAIN, 0.22)],
+    [onMast(FORE, 0.60), [1372, 314]],
+    [onMast(FORE, 0.44), [1314, 350]],
+    [onMast(FORE, 0.29), [1256, 384]],
   ];
 
   const mizzenSails = [
-    mirrorSail(...onMast(MIZZEN, 0.27), 164, 62, { belly: 16, tilt: -0.04, lit: 0.55 }),
-    mirrorSail(...onMast(MIZZEN, 0.54), 138, 54, { belly: 14, tilt: -0.05, lit: 0.72 }),
-    mirrorSail(...onMast(MIZZEN, 0.79), 102, 42, { belly: 10, tilt: -0.05, lit: 0.86 }),
+    mirrorSail(...onMast(MIZZEN, 0.28), 160, 60, { belly: 16, tilt: -0.04, lit: 0.55 }),
+    mirrorSail(...onMast(MIZZEN, 0.55), 136, 52, { belly: 14, tilt: -0.05, lit: 0.72 }),
+    mirrorSail(...onMast(MIZZEN, 0.80), 100, 40, { belly: 10, tilt: -0.05, lit: 0.86 }),
   ];
   const mainSails = [
-    mirrorSail(...onMast(MAIN, 0.21), 216, 68, { belly: 20, tilt: -0.04, lit: 0.76 }),
-    mirrorSail(...onMast(MAIN, 0.45), 188, 60, { belly: 17, tilt: -0.04, lit: 0.88 }),
-    mirrorSail(...onMast(MAIN, 0.68), 152, 50, { belly: 14, tilt: -0.05, lit: 0.96 }),
-    mirrorSail(...onMast(MAIN, 0.88), 106, 38, { belly: 10, tilt: -0.05, lit: 1.0 }),
+    mirrorSail(...onMast(MAIN, 0.24), 212, 64, { belly: 20, tilt: -0.04, lit: 0.76 }),
+    mirrorSail(...onMast(MAIN, 0.47), 184, 58, { belly: 17, tilt: -0.04, lit: 0.88 }),
+    mirrorSail(...onMast(MAIN, 0.69), 148, 48, { belly: 14, tilt: -0.05, lit: 0.96 }),
+    mirrorSail(...onMast(MAIN, 0.88), 104, 36, { belly: 10, tilt: -0.05, lit: 1.0 }),
   ];
   const foreSails = [
-    mirrorSail(...onMast(FORE, 0.27), 160, 48, { belly: 15, tilt: -0.04, lit: 0.88 }),
-    mirrorSail(...onMast(FORE, 0.55), 134, 46, { belly: 13, tilt: -0.05, lit: 0.96, torn: true }),
-    mirrorSail(...onMast(FORE, 0.8), 98, 38, { belly: 10, tilt: -0.05, lit: 1.0 }),
+    mirrorSail(...onMast(FORE, 0.27), 156, 48, { belly: 15, tilt: -0.04, lit: 0.88 }),
+    mirrorSail(...onMast(FORE, 0.55), 132, 46, { belly: 13, tilt: -0.05, lit: 0.96, torn: true }),
+    mirrorSail(...onMast(FORE, 0.80), 96, 36, { belly: 10, tilt: -0.05, lit: 1.0 }),
   ];
 
-  // Sleek tapered Bowsprit & 3 authentic tall-ship triangular silver staysails (hanging cleanly below their stays!)
+  // Sleek tapered bowsprit & 3 authentic tall-ship triangular silver staysails riding the lowered jib stays
   const bowsprit = group(
-    facet([[1190, 412], [1374, 310], [1376, 316], [1198, 426]], PAL.mastDark, false),
-    flat([[1191, 413], [1374, 311]], 1.9, PAL.spar),
-    flat([[1214, 492], [1368, 318]], 1.3, PAL.cable), // bobstay
-    // Graceful broad-bellied triangular silver jibs hanging cleanly between foremast stays & bowsprit
-    nauticalJib([1188, 178], [1366, 314], [1262, 336], 1.0), // flying jib!
-    nauticalJib([1154, 212], [1308, 348], [1214, 366], 0.9), // outer jib
-    nauticalJib([1122, 260], [1252, 382], [1166, 396], 0.8), // inner staysail
-  );
-
-  const sailAura = group(
-    softPool(760, 210, 220, 140, "#46608c", 2, 23),
-    softPool(1048, 220, 145, 108, "#627ea8", 2, 29),
+    shape([[1190, 412], [1374, 310], [1376, 316], [1198, 426]], "metal", PAL.mastMid, null),
+    flat([[1191, 413], [1374, 311]], 1.4, PAL.hullLit),
+    flat([[1214, 492], [1368, 318]], 1.1, PAL.cable),
+    nauticalJib([1188, 245], [1366, 314], [1274, 336], 1.0),
+    nauticalJib([1156, 294], [1308, 350], [1220, 368], 0.9),
+    nauticalJib([1120, 340], [1252, 384], [1168, 398], 0.8),
   );
 
   return group(
     bgRig,
-    sailAura,
-    strokes(ratlines, 0.45, "#425068"),
-    strokes(webLines, 0.75, "#4f5e78"),
-    strokes(stays, 1.05, PAL.cable),
-    drawMastTimber(MIZZEN, 13, 4.5),
-    drawMastTimber(MAIN, 15.5, 5.0),
-    drawMastTimber(FORE, 13.5, 4.5),
+    strokes(ratlines, 0.45, PAL.cable),
+    strokes(webLines, 0.7, PAL.cable),
+    strokes(stays, 0.95, PAL.mastDk),
+    drawMastTimber(MIZZEN, 12.5, 4.5),
+    drawMastTimber(MAIN, 15.0, 5.0),
+    drawMastTimber(FORE, 13.0, 4.5),
     mizzenSails,
     mainSails,
     foreSails,
@@ -471,194 +425,184 @@ function drawMastsAndLightSails() {
   );
 }
 
-// ── Layer 3: Longitudinal Faceted Starship Hull & Wooden Weather Deck ───────
-function drawStarshipHull() {
+// ── Layer 3A: Longitudinal Hull Cavity Base (drawn behind interior decks) ──
+function drawStarshipHullBase() {
   const hullPoly = [
     ...DECK_LINE,
     ...[...BOW_OUT].reverse().slice(1),
     ...[...KEEL_OUT].reverse().slice(1),
     ...[...STERN_OUT].reverse().slice(1),
   ];
+  return shape(hullPoly, "cutaway", null, null);
+}
 
-  const hullBody = shape(hullPoly, "cutaway", PAL.hullAbyss);
-  const outerStrake = (pts, dx, dy, tint) =>
-    shape([...pts, ...[...pts].reverse().map(([x, y]) => [x + dx, y + dy])], "cutaway", tint);
+// ── Layer 3B: Outer Armored Hull Strakes & Wooden Weather Deck (drawn over interior deck seams!) ──
+function drawStarshipHullArmor() {
+  const outerStrake = (pts, dx, dy, tint, hatch) =>
+    shape([...pts, ...[...pts].reverse().map(([x, y]) => [x + dx, y + dy])], "metal", tint, hatch);
 
   const sternArmor = group(
-    outerStrake(STERN_OUT, 18, 0, PAL.hullOuter),
-    outerStrake(STERN_OUT, 7, 0, PAL.hullMid),
-    flat(STERN_OUT, 2.2, PAL.hullRim),
+    outerStrake(STERN_OUT, 18, 0, PAL.hullOuter, "cross"),
+    outerStrake(STERN_OUT, 7, 0, PAL.hullMid, null),
+    pen(STERN_OUT, 1.6, { press: [1, 1] }),
   );
   const bowArmor = group(
-    outerStrake(BOW_OUT, -18, 0, PAL.hullOuter),
-    outerStrake(BOW_OUT, -7, 0, PAL.hullMid),
-    flat(BOW_OUT, 2.2, PAL.hullRim),
+    outerStrake(BOW_OUT, -18, 0, PAL.hullOuter, "cross"),
+    outerStrake(BOW_OUT, -7, 0, PAL.hullMid, null),
+    pen(BOW_OUT, 1.6, { press: [1, 1] }),
   );
   const keelArmor = group(
-    outerStrake(KEEL_OUT, 0, -18, PAL.hullOuter),
-    outerStrake(KEEL_OUT, 0, -7, PAL.hullMid),
+    outerStrake(KEEL_OUT, 0, -18, PAL.hullOuter, "cross"),
+    outerStrake(KEEL_OUT, 0, -7, PAL.hullMid, null),
     ...times(11, (i) => {
       const t = 0.08 + i * 0.084;
       const p = P.along(KEEL_OUT, t).at;
-      return facet([[p[0] - 4, p[1] - 18], [p[0] + 4, p[1] - 18], [p[0] + 2, p[1] - 1], [p[0] - 2, p[1] - 1]], PAL.hullLit, false);
+      return shape([[p[0] - 4, p[1] - 18], [p[0] + 4, p[1] - 18], [p[0] + 2, p[1] - 1], [p[0] - 2, p[1] - 1]], "metal", PAL.hullLit, null);
     }),
-    flat(KEEL_OUT, 2.4, PAL.hullRim),
+    pen(KEEL_OUT, 1.8, { press: [1, 1] }),
   );
 
-  const deckWood = [...DECK_LINE.map(([x, y]) => [x, y - 4]), ...[...DECK_LINE].reverse().map(([x, y]) => [x, y + 7])];
-  const deckStone = [...DECK_LINE.map(([x, y]) => [x, y + 7]), ...[...DECK_LINE].reverse().map(([x, y]) => [x, y + 17])];
+  // Split the Weather Deck cleanly around the open central Common Airshaft companionway hatch (x = 670..744)
+  const deckAft = smooth([[274, 424], [474, 426], [670, 426]], 14);
+  const deckFwd = smooth([[744, 426], [980, 423], [1202, 416]], 14);
+  const deckBand = (pts) => [
+    shape([...pts.map(([x, y]) => [x, y + 7]), ...[...pts].reverse().map(([x, y]) => [x, y + 17])], "metal", PAL.bulkheadBand, "cross"),
+    shape([...pts.map(([x, y]) => [x, y - 4]), ...[...pts].reverse().map(([x, y]) => [x, y + 7])], "masonry", PAL.oakMid, "horizontal"),
+  ];
   const deckSeams = strokes(
     times(24, (i) => {
       const x = 290 + i * 38;
+      if (x >= 666 && x <= 748) return null;
       const y = lerp(424, 417, (x - 274) / 928);
       return [[x, y - 4], [x, y + 6]];
-    }),
-    0.75,
+    }).filter(Boolean),
+    0.7,
     PAL.oakShade,
+  );
+
+  // Open framed companionway hatch coaming & propped steel hatch leaves directly over Common Airshaft
+  const companionwayHatch = group(
+    shape(box(664, 415, 7, 28), "metal", PAL.hullOuter, null),
+    shape(box(743, 415, 7, 28), "metal", PAL.hullOuter, null),
+    shape([[650, 418], [665, 408], [668, 412], [653, 422]], "metal", PAL.hullLit, null),
+    shape([[746, 412], [749, 408], [764, 418], [761, 422]], "metal", PAL.hullLit, null),
+    flat([[664, 415], [671, 415]], 1.2, PAL.mastDk),
+    flat([[743, 415], [750, 415]], 1.2, PAL.mastDk),
   );
 
   const hatch = (x, y) =>
     group(
-      facet(box(x - 16, y - 13, 32, 9), PAL.hullMid, false),
-      facet(box(x - 13, y - 11, 26, 5), PAL.hullLit, false),
-      flat([[x - 16, y - 13], [x + 16, y - 13]], 1.4, PAL.hullRim),
+      shape(box(x - 16, y - 13, 32, 9), "metal", PAL.hullMid, null),
+      shape(box(x - 13, y - 11, 26, 5), "metal", PAL.hullLit, null),
     );
   const deckRail = group(
-    flat(DECK_LINE.map(([x, y]) => [x, y - 14]), 1.2, PAL.hullRim),
+    flat(deckAft.map(([x, y]) => [x, y - 14]), 1.1, PAL.hullRim),
+    flat(deckFwd.map(([x, y]) => [x, y - 14]), 1.1, PAL.hullRim),
     strokes(
       times(26, (i) => {
         const x = 286 + i * 36;
+        if (x >= 662 && x <= 752) return null;
         const y = lerp(424, 417, (x - 274) / 928);
         return [[x, y - 14], [x, y - 4]];
-      }),
-      0.85,
-      PAL.hullLit,
+      }).filter(Boolean),
+      0.8,
+      PAL.hullRim,
     ),
   );
 
   const deckCables = strokes(
     [
-      [[494, 421], [546, 424], [612, 421], [662, 424]],
+      [[484, 421], [540, 424], [602, 421], [652, 424]],
       [[768, 421], [834, 424], [912, 420], [978, 422]],
       [[1032, 417], [1098, 420], [1162, 415]],
     ],
-    2.1,
-    PAL.cable,
+    1.7,
+    PAL.mastDk,
   );
 
   return group(
-    hullBody,
     sternArmor,
     bowArmor,
     keelArmor,
-    shape(deckStone, "masonry", PAL.hullMid, "brick"),
-    facet(deckWood, PAL.oakMid, false),
-    flat(DECK_LINE.map(([x, y]) => [x, y - 4]), 2.0, PAL.oakLit),
+    ...deckBand(deckAft),
+    ...deckBand(deckFwd),
     deckSeams,
     deckRail,
-    hatch(534, 424),
-    hatch(564, 424),
+    companionwayHatch,
+    hatch(524, 424),
+    hatch(556, 424),
     hatch(896, 423),
     hatch(1168, 416),
     deckCables,
   );
 }
 
-// ── Layer 4: Ethereal Aft Corridors of Time & Departing Urth-Bound Tender ───
+// ── Layer 4: Aft Corridors of Time & Departing Urth-Bound Tender ────────────
 function drawAftCorridorsAndTender() {
-  // 1. The Corridors of Time: atmospheric open sunlit meadow valley fading softly into starlight
-  // (no rounded green pill — feathered dawn sky, layered rolling hills & winding Brook Madregot
-  // flowing out of a shadowy temporal threshold beside Tzadkiel's stern!)
-  const horizonGlow = group(
-    softPool(152, 412, 134, 76, "#587e52", 3, 31),
-    glow(smooth([[24, 418], [94, 376], [186, 356], [262, 366], [254, 422], [170, 456], [62, 502], [20, 476]], 14, true), "#a8c88c"),
+  // 1. The Corridors of Time: engraved archival elliptical medallion opening off the stern portal
+  const [mx, my, mrx, mry] = [140, 446, 108, 66];
+  const outerRim = P.ellipse(mx, my, mrx, mry, 32);
+  const innerRim = P.ellipse(mx, my, mrx - 5, mry - 4, 30);
+  const ridgeClip = smooth(
+    [[42, 456], [78, 424], [126, 414], [174, 400], [220, 408], [240, 426], [234, 466], [198, 496], [138, 508], [76, 496], [46, 474]],
+    10,
+    true,
   );
-  // Distant misty blue-sage ridges rising along the tilted timeless horizon
-  const distantRange = facet(
-    smooth([[24, 444], [62, 416], [106, 408], [154, 384], [204, 388], [252, 376], [254, 418], [168, 448], [66, 492], [22, 488]], 12, true),
-    "#3d5e48",
-    false,
+  const meadowFore = smooth(
+    [[54, 478], [104, 456], [164, 438], [232, 430], [228, 466], [192, 494], [138, 506], [84, 496]],
+    10,
+    true,
   );
-  // Sunlit emerald & olive waving meadow hills descending past the winding brook
-  const meadowBack = facet(
-    smooth([[24, 466], [82, 434], [148, 412], [218, 396], [256, 396], [256, 434], [176, 460], [88, 500], [28, 514]], 12, true),
-    PAL.meadowMid,
-    false,
-  );
-  const meadowFore = facet(
-    smooth([[44, 512], [108, 474], [178, 444], [254, 426], [254, 448], [186, 474], [116, 512], [62, 534]], 12, true),
-    PAL.meadowLit,
-    false,
-  );
-  // Winding silver-blue Brook Madregot meandering out of the tilted shadow threshold
-  const brook = smooth([[254, 412], [210, 422], [168, 440], [126, 462], [86, 488], [46, 516]], 10);
-  // Shadowy stone threshold portal linking the Corridors to the stern of Tzadkiel's Quarters (Ch. 40 ¶75)
-  const portalShadow = facet([[244, 388], [262, 386], [262, 442], [244, 444]], "#141c24", false);
-  // Tiny sunlit ridge trees adding sweeping landscape scale
-  const trees = [[78, 426], [90, 420], [156, 394], [168, 392], [180, 398]].map(([tx, ty]) =>
-    facet([[tx, ty - 14], [tx + 3.4, ty - 4], [tx + 2, ty], [tx - 2, ty], [tx - 3.4, ty - 4]], "#2a4024", false),
+  const brook = smooth([[238, 422], [194, 434], [148, 452], [102, 474], [54, 488]], 10);
+  const trees = [[84, 426], [96, 422], [156, 404], [168, 402], [180, 406]].map(([tx, ty]) =>
+    shape([[tx, ty - 12], [tx + 3.0, ty - 3.5], [tx + 1.6, ty], [tx - 1.6, ty], [tx - 3.0, ty - 3.5]], "interior", PAL.leafDk, null),
   );
 
   const corridors = group(
-    horizonGlow,
-    distantRange,
-    trees,
-    meadowBack,
-    meadowFore,
-    portalShadow,
-    facet(ribbon(brook, 4.5, 13), PAL.brookBlue, false),
-    flat(brook, 1.5, "#e2f6ff"),
-    strokes(
-      times(16, (i) => {
-        const x = 52 + i * 12;
-        const y = 514 - i * 4.8 + Math.sin(i * 1.5) * 5;
-        return [[x, y], [x + 2.5, y - 6]];
-      }),
-      0.85,
-      "#cde49a",
-    ),
+    // Subtle connecting dashed bridge line to stern threshold portal
+    line([[246, 446], [272, 446]], 1.0, "guide"),
+    shape(outerRim, "cutaway", null, null),
+    shape(innerRim, "glass", PAL.skyPortal, null),
+    shape(ridgeClip, "interior", PAL.leafMd, null),
+    ...trees,
+    shape(meadowFore, "interior", PAL.leafLt, null),
+    shape(ribbon(brook, 4.0, 10.5), "water", PAL.oceanLit, "wave"),
+    pen(brook, 0.8, { press: [0.8, 0.8] }),
+    // Crisp engraved medallion double frame
+    pen([...outerRim, outerRim[0]], 1.3, { press: [1, 1], curved: false }),
+    pen([...innerRim, innerRim[0]], 0.65, { press: [0.9, 0.9], curved: false }),
+    line(P.ellipse(mx, my, mrx + 6, mry + 5, 32), 0.7, "guide"),
   );
 
-  // 2. Curved Azure Cloud-Tops of Urth in bottom-left corner (Ch. 27 ¶31-49)
+  // 2. Engraved Curved Planetary Horizon of Urth (bottom-left corner, matching Blue & Green on solar-whorl)
+  const urthRim = smooth([[16, 868], [92, 878], [164, 900], [228, 930], [274, 954]], 16);
   const urthHorizon = group(
-    softPool(118, 910, 136, 56, PAL.urthMid, 3, 37),
-    facet(smooth([[16, 868], [92, 878], [164, 900], [228, 930], [274, 954], [16, 954]], 16, true), PAL.urthDeep, false),
-    facet(smooth([[16, 882], [82, 892], [148, 912], [208, 936], [244, 954], [16, 954]], 16, true), PAL.urthMid, false),
-    facet(
-      smooth([[18, 888], [66, 892], [112, 908], [156, 920], [188, 938], [126, 936], [72, 918], [18, 908]], 12, true),
-      PAL.urthCloud,
-      false,
-    ),
-    facet(smooth([[42, 922], [98, 932], [152, 950], [66, 950]], 10, true), "#cde2f2", false),
+    shape([...urthRim, [16, 954]], "water", PAL.oceanLit, "wave"),
+    facet(smooth([[18, 888], [66, 892], [112, 908], [156, 920], [188, 938], [126, 936], [72, 918], [18, 908]], 12, true), PAL.cloudLit, false),
+    facet(smooth([[42, 922], [98, 932], [152, 950], [66, 950]], 10, true), PAL.cloudLit, false),
+    pen(urthRim, 1.35, { press: [1, 1] }),
+    line(smooth([[16, 858], [96, 868], [172, 892], [242, 924], [286, 950]], 18), 0.75, "guide"),
   );
 
-  // 3. Curved misty cloud-wake trailing gracefully out of the stern bay behind the plunging tender
+  // 3. Curved dashed orbital descent trajectory & drafted two-masted Urth-Bound Tender
   const wakeSpine = smooth([[264, 620], [246, 658], [218, 694], [182, 728], [148, 758]], 12);
-  const wake = group(
-    glow(ribbon(wakeSpine, 3, 28), "#c8e0f4"),
-    glow(ribbon(wakeSpine, 2, 16), "#e8f4fc"),
-    flat(wakeSpine, 1.8, "#f4faff"),
-  );
+  const wake = line(wakeSpine, 1.0, "guide");
 
   const tenderShip = place(
     group(
-      softPool(0, 22, 64, 24, PAL.crannyGlow, 3, 41),
-      flat([[-16, -4], [-20, -86]], 3.0, PAL.mastEdge),
-      flat([[18, -6], [22, -76]], 2.6, PAL.mastEdge),
-      mirrorSail(-18, -46, 56, 36, { belly: 7, tilt: -0.04, lit: 0.92 }),
-      mirrorSail(20, -40, 46, 32, { belly: 6, tilt: -0.04, lit: 0.85 }),
-      facet(smooth([[-54, -8], [54, -10], [66, -15], [48, 18], [-42, 20], [-56, 8]], 10, true), PAL.hullOuter, false),
-      facet(smooth([[-52, -8], [54, -10], [50, -3], [-50, -2]], 8, true), PAL.oakMid, false),
-      facet(box(-24, -2, 46, 19), PAL.cabinDark, false),
-      softPool(-1, 8, 22, 11, PAL.cabinGlow, 2, 43),
-      facet(box(-21, 1, 40, 14), PAL.cabinWarm, false),
-      facet(box(-19, 10, 16, 4), "#d6c8ac", false),
-      flat([[-52, -8], [64, -14]], 1.6, PAL.hullRim),
-      flat([[-50, -8], [-78, -24]], 2.2, PAL.spar),
+      flat([[-16, -4], [-20, -84]], 2.6, PAL.mastDk),
+      flat([[18, -6], [22, -74]], 2.3, PAL.mastDk),
+      mirrorSail(-18, -46, 54, 34, { belly: 7, tilt: -0.04, lit: 0.92 }),
+      mirrorSail(20, -40, 44, 30, { belly: 6, tilt: -0.04, lit: 0.85 }),
+      shape(smooth([[-54, -8], [54, -10], [66, -15], [48, 18], [-42, 20], [-56, 8]], 10, true), "metal", PAL.hullOuter, "cross"),
+      shape(smooth([[-52, -8], [54, -10], [50, -3], [-50, -2]], 8, true), "masonry", PAL.oakMid, null),
+      shape(box(-24, -2, 46, 19), "cutaway", PAL.cabinWash, null),
+      shape(box(-19, 9, 17, 4.5), "interior", PAL.stoneLit, null),
+      flat([[-50, -8], [-76, -23]], 1.9, PAL.mastDk),
     ),
     152,
     756,
-    { turn: -24, scale: 1.06 },
+    { turn: -24, scale: 1.04 },
   );
 
   return group(corridors, urthHorizon, wake, tenderShip);
@@ -673,9 +617,10 @@ module.exports = {
   DECK_LINE,
   mix,
   flat,
-  softPool,
-  drawCosmicVoid,
+  drawCelestialField,
+  drawDiademPortal,
   drawMastsAndLightSails,
-  drawStarshipHull,
+  drawStarshipHullBase,
+  drawStarshipHullArmor,
   drawAftCorridorsAndTender,
 };

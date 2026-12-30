@@ -1,59 +1,324 @@
 [
-  { "from": "Mercia", "to": "the cathedral of Mercia", "via": [[428,484], [550,484]], "mode": "land" },
-  { "from": "the cathedral of Mercia", "to": "the Regent’s Manor", "via": [[550,484], [636,484]], "mode": "land" },
-  { "from": "the Regent’s Manor", "to": "Mercia", "via": [[636,484], [428,484]], "mode": "land" },
-  { "from": "Mercia", "to": "the dead village", "via": [[428,484], [790,484]], "mode": "land" },
-  { "from": "the dead village", "to": "the pass to the valley", "via": [[790,484], [850,484]], "mode": "land" },
+  { "from": "Esperanova", "to": "Hellsport", "directed": true, "via": [[1030,568], [1086,568]], "mode": "sea" },
+  { "from": "Esperanova", "to": "The Sea of Dreams", "directed": true, "via": [[1034,564]], "mode": "sea" },
   {
-    "from": "the pass to the valley",
-    "to": "the valley of the Terata",
-    "via": [[850,484], [896,484]],
+    "from": "Esperanova",
+    "to": "The house of Esperanova’s Matria",
+    "directed": true,
+    "via": [[995,460]],
     "mode": "land"
   },
   {
-    "from": "the valley of the Terata",
-    "to": "the island of the Terata",
-    "via": [[896,484], [956,484]],
+    "from": "Freeshore",
+    "to": "The Protectorates",
+    "directed": true,
+    "via": [[1236,594], [998,600], [752,592]],
+    "mode": "sea"
+  },
+  {
+    "from": "Freeshore",
+    "to": "The grave",
+    "directed": true,
+    "via": [[1264,596], [990,604], [716,596]],
+    "mode": "sea"
+  },
+  { "from": "Guardian Mountain", "to": "The Regent’s Manor", "directed": true, "via": [[390,460]], "mode": "land" },
+  { "from": "Hellsport", "to": "The Wasting", "directed": true, "via": [[1140,488]], "mode": "land" },
+  {
+    "from": "Hellsport",
+    "to": "The way south from Hellsport",
+    "directed": true,
+    "via": [[1126,514]],
     "mode": "land"
   },
   {
-    "from": "the island of the Terata",
-    "to": "the valley of the southern cities",
-    "via": [[956,484], [966,484]],
+    "from": "Jenseny’s hiding place",
+    "to": "The island of the Terata",
+    "directed": true,
+    "via": [[758,536], [829,536]],
     "mode": "land"
   },
-  { "from": "the valley of the southern cities", "to": "Esperanova", "via": [[966,484], [1000,484]], "mode": "land" },
-  { "from": "Esperanova", "to": "the Sea of Dreams", "via": [[1000,484], [1066,484]], "mode": "land" },
-  { "from": "the Sea of Dreams", "to": "Hellsport", "via": [[1066,484], [1100,484]], "mode": "land" },
-  { "from": "Hellsport", "to": "The Wasting", "via": [[1100,484], [1096,484]], "mode": "land" },
-  { "from": "The Wasting", "to": "the chasm", "via": [[1096,484], [1265,484]], "mode": "land" },
-  { "from": "the chasm", "to": "the river of the Black Lands", "via": [[1265,484], [1282,484]], "mode": "land" },
   {
-    "from": "the river of the Black Lands",
-    "to": "the crystal palace",
-    "via": [[1282,484], [1312,484]],
+    "from": "Kierstaad’s keep",
+    "to": "Jenseny’s hiding place",
+    "directed": true,
+    "via": [[687,460]],
     "mode": "land"
   },
-  { "from": "Penitencia", "to": "Kierstaad’s keep", "via": [[470,484], [714,484]], "mode": "land" },
-  { "from": "Kierstaad’s keep", "to": "the Kierstaad Protectorate", "via": [[714,484], [656,484]], "mode": "land" },
   {
-    "from": "the Kierstaad Protectorate",
-    "to": "the island of the Terata",
-    "via": [[656,484], [956,484]],
+    "from": "Kierstaad’s keep",
+    "to": "The Kierstaad Protectorate",
+    "directed": true,
+    "via": [[639,460]],
     "mode": "land"
   },
-  { "from": "the island of the Terata", "to": "Esperanova", "via": [[956,484], [1000,484]], "mode": "land" },
-  { "from": "Esperanova", "to": "the house of Esperanova’s Matria", "via": [[1000,484], [1034,484]], "mode": "land" },
+  { "from": "Mercia", "to": "The Regent’s Manor", "directed": true, "via": [[396,534], [430,506]], "mode": "land" },
+  { "from": "Mercia", "to": "The cathedral of Mercia", "directed": true, "via": [[340,524]], "mode": "land" },
   {
-    "from": "the house of Esperanova’s Matria",
+    "from": "Mercia",
+    "to": "The dead village",
+    "directed": true,
+    "via": [[348,578], [555,584], [762,578]],
+    "mode": "land"
+  },
+  {
+    "from": "Penitencia",
+    "to": "Guardian Mountain",
+    "directed": true,
+    "via": [[475,524], [389,524]],
+    "mode": "land"
+  },
+  { "from": "Penitencia", "to": "Kierstaad’s keep", "directed": true, "via": [[552,536], [619,536]], "mode": "land" },
+  { "from": "The Black Lands", "to": "The crystal palace", "directed": true, "via": [[1318,514]], "mode": "land" },
+  {
+    "from": "The Kierstaad Protectorate",
+    "to": "The island of the Terata",
+    "directed": true,
+    "via": [[686,536], [805,536]],
+    "mode": "land"
+  },
+  {
+    "from": "The Matria’s Sanctuary",
+    "to": "Mercia",
+    "directed": true,
+    "via": [[279,536], [325,536]],
+    "mode": "land"
+  },
+  {
+    "from": "The Matria’s Sanctuary",
+    "to": "The Regent’s Manor",
+    "directed": true,
+    "via": [[301,536], [390,536]],
+    "mode": "land"
+  },
+  { "from": "The Protectorates", "to": "The dead village", "directed": true, "via": [[748,526]], "mode": "land" },
+  { "from": "The Protectorates", "to": "The grave", "directed": true, "via": [[725,526]], "mode": "land" },
+  {
+    "from": "The Protectorates",
+    "to": "The pass to the valley",
+    "directed": true,
+    "via": [[768,510]],
+    "mode": "land"
+  },
+  {
+    "from": "The Protectorates",
+    "to": "The valley of the Terata",
+    "directed": true,
+    "via": [[796,536]],
+    "mode": "land"
+  },
+  { "from": "The Regent’s Manor", "to": "Mercia", "directed": true, "via": [[392,524]], "mode": "land" },
+  {
+    "from": "The Regent’s Manor",
+    "to": "The Protectorates",
+    "directed": true,
+    "via": [[492,536], [608,542], [696,538]],
+    "mode": "land"
+  },
+  {
+    "from": "The Regent’s Manor",
+    "to": "The cathedral of Mercia",
+    "directed": true,
+    "via": [[392,494]],
+    "mode": "land"
+  },
+  { "from": "The Sea of Dreams", "to": "Hellsport", "directed": true, "via": [[1094,562]], "mode": "sea" },
+  { "from": "The Wasting", "to": "The chasm", "directed": true, "via": [[1194,488]], "mode": "land" },
+  { "from": "The Wasting", "to": "The granite island", "directed": true, "via": [[1181,494]], "mode": "land" },
+  {
+    "from": "The camp south of the lake",
+    "to": "The valley of the Terata",
+    "directed": true,
+    "via": [[864,516]],
+    "mode": "land"
+  },
+  {
+    "from": "The camp south of the lake",
+    "to": "The valley of the southern cities",
+    "directed": true,
+    "via": [[916,520]],
+    "mode": "land"
+  },
+  {
+    "from": "The cathedral of Mercia",
+    "to": "The Matria’s Sanctuary",
+    "directed": true,
+    "via": [[325,524], [279,524]],
+    "mode": "land"
+  },
+  {
+    "from": "The cathedral of Mercia",
+    "to": "The Regent’s Manor",
+    "directed": true,
+    "via": [[392,512]],
+    "mode": "land"
+  },
+  { "from": "The chasm", "to": "The haven", "directed": true, "via": [[1234,496]], "mode": "land" },
+  {
+    "from": "The chasm",
+    "to": "The river of the Black Lands",
+    "directed": true,
+    "via": [[1250,488]],
+    "mode": "river"
+  },
+  { "from": "The crystal palace", "to": "Freeshore", "directed": true, "via": [[1302,538]], "mode": "land" },
+  { "from": "The crystal palace", "to": "The Black Lands", "directed": true, "via": [[1318,514]], "mode": "land" },
+  {
+    "from": "The crystal palace",
+    "to": "The grave",
+    "directed": true,
+    "via": [[1338,596], [1027,604], [716,596]],
+    "mode": "land"
+  },
+  {
+    "from": "The crystal palace",
+    "to": "The roof of the palace",
+    "directed": true,
+    "via": [[1338,412], [1338,336]],
+    "mode": "land"
+  },
+  { "from": "The dead village", "to": "The Protectorates", "directed": true, "via": [[748,540]], "mode": "land" },
+  {
+    "from": "The dead village",
+    "to": "The pass to the valley",
+    "directed": true,
+    "via": [[780,480]],
+    "mode": "land"
+  },
+  {
+    "from": "The gates of the inland sea",
+    "to": "The Regent’s Manor",
+    "directed": true,
+    "via": [[69,578], [252,584], [434,578]],
+    "mode": "sea"
+  },
+  {
+    "from": "The gates of the inland sea",
+    "to": "The inland sea",
+    "directed": true,
+    "via": [[112,566]],
+    "mode": "sea"
+  },
+  {
+    "from": "The granite island",
+    "to": "The chamber underground",
+    "directed": true,
+    "via": [[1334,672], [1334,672]],
+    "mode": "land"
+  },
+  { "from": "The granite island", "to": "The chasm", "directed": true, "via": [[1209,494]], "mode": "land" },
+  {
+    "from": "The granite island",
+    "to": "The river of the Black Lands",
+    "directed": true,
+    "via": [[1237,480]],
+    "mode": "river"
+  },
+  { "from": "The grave", "to": "Mercia", "directed": true, "via": [[688,590], [534,592], [376,586]], "mode": "sea" },
+  {
+    "from": "The grave",
+    "to": "The cathedral of Mercia",
+    "directed": true,
+    "via": [[716,596], [532,604], [348,596]],
+    "mode": "land"
+  },
+  {
+    "from": "The haven",
+    "to": "The river of the Black Lands",
+    "directed": true,
+    "via": [[1262,522]],
+    "mode": "river"
+  },
+  {
+    "from": "The house of Esperanova’s Matria",
     "to": "The Wasting",
-    "via": [[1034,484], [1096,484]],
+    "directed": true,
+    "via": [[1033,536], [1122,536]],
     "mode": "land"
   },
-  { "from": "The Wasting", "to": "the granite island", "via": [[1096,484], [1250,484]], "mode": "land" },
-  { "from": "the granite island", "to": "the chamber underground", "via": [[1250,484], [1290,484]], "mode": "land" },
-  { "from": "the crystal palace", "to": "Freeshore", "via": [[1312,484], [1280,484]], "mode": "land" },
-  { "from": "Freeshore", "to": "The Protectorates", "via": [[1280,484], [648,484]], "mode": "land" },
-  { "from": "The Protectorates", "to": "the grave", "via": [[648,484], [802,484]], "mode": "land" },
-  { "from": "the grave", "to": "the cathedral of Mercia", "via": [[802,484], [550,484]], "mode": "land" }
+  { "from": "The inland sea", "to": "Mercia", "directed": true, "via": [[246,564]], "mode": "sea" },
+  {
+    "from": "The island of the Terata",
+    "to": "Esperanova",
+    "directed": true,
+    "via": [[899,536], [968,536]],
+    "mode": "land"
+  },
+  {
+    "from": "The island of the Terata",
+    "to": "The camp south of the lake",
+    "directed": true,
+    "via": [[879,524]],
+    "mode": "land"
+  },
+  {
+    "from": "The island of the Terata",
+    "to": "The valley of the southern cities",
+    "directed": true,
+    "via": [[900,502]],
+    "mode": "land"
+  },
+  {
+    "from": "The pass to the valley",
+    "to": "The Protectorates",
+    "directed": true,
+    "via": [[766,522]],
+    "mode": "land"
+  },
+  {
+    "from": "The pass to the valley",
+    "to": "The valley of the Terata",
+    "directed": true,
+    "via": [[816,510]],
+    "mode": "land"
+  },
+  {
+    "from": "The river of the Black Lands",
+    "to": "The crystal palace",
+    "directed": true,
+    "via": [[1308,534]],
+    "mode": "river"
+  },
+  {
+    "from": "The roof of the palace",
+    "to": "Freeshore",
+    "directed": true,
+    "via": [[1338,376], [1338,522], [1302,540]],
+    "mode": "land"
+  },
+  {
+    "from": "The valley of the Terata",
+    "to": "The camp south of the lake",
+    "directed": true,
+    "via": [[864,508]],
+    "mode": "land"
+  },
+  {
+    "from": "The valley of the Terata",
+    "to": "The island of the Terata",
+    "directed": true,
+    "via": [[849,524]],
+    "mode": "land"
+  },
+  {
+    "from": "The valley of the southern cities",
+    "to": "Esperanova",
+    "directed": true,
+    "via": [[968,534]],
+    "mode": "land"
+  },
+  {
+    "from": "The valley of the southern cities",
+    "to": "Hellsport",
+    "directed": true,
+    "via": [[981,568], [1070,568]],
+    "mode": "land"
+  },
+  {
+    "from": "The way south from Hellsport",
+    "to": "The Wasting",
+    "directed": true,
+    "via": [[1152,500]],
+    "mode": "land"
+  }
 ]

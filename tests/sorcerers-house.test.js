@@ -121,7 +121,7 @@ test("small parts keep the roles that the letters give them", () => {
 test("the house is a plain white house outside and has no fixed number of rooms", () => {
   const w = byId.get("sorcerers-house");
   assert.equal(w.geography.chart, "elevation");
-  assert.equal(w.geography.horizon, 958, "the picture fills the sheet");
+  assert.equal(w.geography.horizon, 960, "the picture fills the sheet");
   const [grows, opens] = w.books[0].routes;
   assert.equal(grows.name, "How the house grows");
   assert.equal(grows.stops[0], "Side door");

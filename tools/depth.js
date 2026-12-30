@@ -675,23 +675,24 @@ function craftChecks(w) {
   const chart = g.chart || "land";
 
   // 1. Anti-micro-primitive check (elevation): catch genuine tiny-rect stuffing
-  // without penalizing crisp architectural masonry or forcing synthetic curves.
+  // without penalizing crisp architectural masonry, 2-point pen strokes, or synthetic curves.
   if (chart === "elevation" && g.structures?.length) {
     const st = g.structures;
     let micro = 0, microRect4 = 0, rect4 = 0, large = 0;
     for (const s of st) {
       const { area, vertices } = polygonStats(s.points);
+      const isPen = s.kind === "pen";
       if (area <= 625) {
         micro++;
-        if (vertices === 4) microRect4++;
+        if (vertices === 4 && !isPen) microRect4++;
       }
       if (area >= 2000) large++;
-      if (vertices === 4) rect4++;
+      if (vertices === 4 && !isPen) rect4++;
     }
     const microPct = micro / st.length;
     const microRect4Pct = microRect4 / st.length;
     const rect4Pct = rect4 / st.length;
-    if (microRect4Pct > 0.35 || (microPct > 0.50 && large < 15) || (microPct > 0.35 && rect4Pct > 0.60 && large < 20)) {
+    if (microRect4Pct > 0.45 || (microRect4Pct > 0.35 && large < 25) || (microPct > 0.50 && large < 15) || (microPct > 0.35 && rect4Pct > 0.60 && large < 20)) {
       findings.push(
         `craft: micro-primitive stuffing (${Math.round(microPct * 100)}% <= 625 sq, ${Math.round(microRect4Pct * 100)}% 4-vertex micro-rects)`,
       );

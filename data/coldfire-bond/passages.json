@@ -1,59 +1,118 @@
 [
-  { "from": "Briand", "to": "the rakhland shore", "via": [[80,470]], "mode": "land" },
-  { "from": "the rakhland shore", "to": "the Achron", "via": [[112,600], [130,700]], "mode": "land" },
-  { "from": "the Achron", "to": "the plains", "via": [[120,690], [104,560]], "mode": "land" },
-  { "from": "the plains", "to": "the caverns", "via": [[120,600], [190,750], [270,730]], "mode": "land" },
-  { "from": "the caverns", "to": "the cave near the surface", "via": [[400,702]], "mode": "land" },
+  { "from": "Briand", "to": "the rakhland shore", "via": [[216,552]], "mode": "land" },
+  {
+    "from": "the rakhland shore",
+    "to": "the Achron",
+    "directed": true,
+    "via": [[206,616], [186,684]],
+    "mode": "land"
+  },
+  { "from": "the Achron", "to": "the plains", "directed": true, "via": [[224,668], [268,586]], "mode": "land" },
+  { "from": "the plains", "to": "the caverns", "directed": true, "via": [[314,628], [276,684]], "mode": "land" },
+  { "from": "the caverns", "to": "the cave near the surface", "directed": true, "via": [[314,738]], "mode": "land" },
   {
     "from": "the cave near the surface",
     "to": "the eastern mountains",
-    "via": [[506,600], [482,560], [486,450], [540,420]],
+    "directed": true,
+    "via": [[355,690], [355,642], [355,594], [374,510], [382,412], [382,356]],
     "mode": "land"
   },
-  { "from": "the eastern mountains", "to": "the escape tunnel", "via": [[700,440], [756,500]], "mode": "land" },
-  { "from": "the eastern mountains", "to": "Tarrant’s crater", "via": [[568,390]], "mode": "land" },
   {
-    "from": "Tarrant’s crater",
-    "to": "the plains",
-    "via": [[520,440], [500,600], [500,706], [270,730], [190,750], [110,600]],
+    "from": "the eastern mountains",
+    "to": "the escape tunnel",
+    "directed": true,
+    "via": [[418,266], [446,336], [446,480], [438,608], [428,668]],
     "mode": "land"
   },
-  { "from": "the pass to the valley", "to": "the cave above the pass", "via": [[640,350]], "mode": "land" },
+  {
+    "from": "the escape tunnel",
+    "to": "Tarrant’s crater",
+    "directed": true,
+    "via": [[446,728], [473,706], [475,624], [475,480], [475,344], [470,262], [428,236], [330,234], [224,248], [224,304]],
+    "mode": "land"
+  },
+  { "from": "Tarrant’s crater", "to": "the plains", "directed": true, "break": "The Hunter is alive" },
+  {
+    "from": "the pass to the valley",
+    "to": "the cave above the pass",
+    "directed": true,
+    "via": [[615,342]],
+    "mode": "land"
+  },
+  {
+    "from": "the cave above the pass",
+    "to": "the pass to the valley",
+    "directed": true,
+    "break": "Damien wishes him good hunting"
+  },
   {
     "from": "the pass to the valley",
     "to": "the river of the Black Lands",
-    "via": [[700,430], [752,520], [752,640]],
+    "directed": true,
+    "via": [[556,400], [556,502]],
     "mode": "land"
   },
   {
     "from": "the river of the Black Lands",
     "to": "the prison",
-    "via": [[994,640], [996,480], [900,420]],
+    "directed": true,
+    "via": [[597,624], [622,678]],
     "mode": "land"
   },
-  { "from": "the prison", "to": "the roof of the palace", "via": [[872,340]], "mode": "land" },
-  { "from": "the prison", "to": "Freeshore", "via": [[890,350]], "mode": "land" },
-  { "from": "God’s Mercy", "to": "the lodging house", "via": [[960,360], [994,460], [992,600]], "mode": "land" },
-  { "from": "the lodging house", "to": "the chasm", "via": [[960,760]], "mode": "land" },
-  { "from": "the chasm", "to": "Tarrant’s Hell", "via": [[760,890]], "mode": "land" },
+  {
+    "from": "the prison",
+    "to": "the roof of the palace",
+    "directed": true,
+    "via": [[832,686], [832,400], [812,332]],
+    "mode": "land"
+  },
+  {
+    "from": "the roof of the palace",
+    "to": "the prison",
+    "directed": true,
+    "break": "They lay Tarrant on the dim stair"
+  },
+  { "from": "the prison", "to": "Freeshore", "directed": true, "via": [[738,624], [762,600]], "mode": "land" },
+  { "from": "God’s Mercy", "to": "the lodging house", "via": [[966,590]], "mode": "land" },
+  {
+    "from": "the lodging house",
+    "to": "the chasm",
+    "directed": true,
+    "break": "Damien wins Tarrant one longmonth of life"
+  },
+  { "from": "the chasm", "to": "Tarrant’s Hell", "via": [[1058,750]], "mode": "land" },
   {
     "from": "Tarrant’s Hell",
     "to": "Black Ridge Pass",
-    "via": [[520,930], [500,730], [560,710], [740,690], [990,680], [1220,600], [1230,420]],
+    "directed": true,
+    "via": [[1112,624], [1166,496], [1220,400]],
     "mode": "land"
   },
-  { "from": "Black Ridge Pass", "to": "Shaitan", "via": [[1150,200]], "mode": "land" },
-  { "from": "Shaitan", "to": "Shaitan’s valley", "via": [[1120,140]], "mode": "land" },
-  { "from": "Shaitan’s valley", "to": "the Black Ridge", "via": [[1070,250]], "mode": "land" },
-  { "from": "the Black Ridge", "to": "the Hunter’s workroom", "via": [[980,400], [990,580]], "mode": "land" },
-  { "from": "the Hunter’s workroom", "to": "the inns", "via": [[1160,600], [1240,500], [1290,330]], "mode": "land" },
+  { "from": "Black Ridge Pass", "to": "Shaitan", "directed": true, "break": "Damien mourns for Tarrant" },
+  { "from": "Shaitan", "to": "Shaitan’s valley", "via": [[1046,362]], "mode": "land" },
+  { "from": "Shaitan’s valley", "to": "the Black Ridge", "via": [[1146,362]], "mode": "land" },
+  { "from": "the Black Ridge", "to": "the Hunter’s workroom", "directed": true, "break": "Damien is sent away" },
+  {
+    "from": "the Hunter’s workroom",
+    "to": "the inns",
+    "directed": true,
+    "via": [[1068,466], [1246,400], [1302,354]],
+    "mode": "land"
+  },
   {
     "from": "the Patriarch’s rooms",
     "to": "the Temple of Pleasure",
-    "via": [[1384,800], [1300,730]],
+    "directed": true,
+    "via": [[1132,548]],
     "mode": "land"
   },
-  { "from": "the Patriarch’s rooms", "to": "the cathedral", "via": [[1200,944]], "mode": "land" },
-  { "from": "the cathedral", "to": "Lasta", "via": [[1180,700]], "mode": "land" },
-  { "from": "Lasta", "to": "the Black Ridge", "via": [[1240,560], [1230,400], [1100,300]], "mode": "land" }
+  {
+    "from": "the Temple of Pleasure",
+    "to": "the Patriarch’s rooms",
+    "directed": true,
+    "break": "The Patriarch releases Damien from his duties"
+  },
+  { "from": "the Patriarch’s rooms", "to": "the cathedral", "via": [[1196,558]], "mode": "land" },
+  { "from": "the cathedral", "to": "Lasta", "via": [[1272,580]], "mode": "land" },
+  { "from": "Lasta", "to": "the Black Ridge", "directed": true, "via": [[1340,488], [1270,400]], "mode": "land" }
 ]

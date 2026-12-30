@@ -1,68 +1,314 @@
-// "One Longmonth from Today": two darknesses and a thin road between them. On the left the pit of Tarrant's Hell, on the
-// right Shaitan, and over its crater the only place on the sheet where all colours are. Names, notes, tours and citations
-// come from sources/coldfire through the cutaway builder. What is drawn stands in longmonth-ground, -hell, -road and -slope.
-//
-// The women on the plain lie in heaps, dressed and unhurt, their hands at the path; one stands. The woman who walks on
-// air may be Almea or her shadow, and nothing here decides it. The mother of the Iezu is pictures and never a body. The
-// books give no count of days for the month, and neither does the sheet. Tarrant wears one blue coat to
-// the end, and his sheath is empty from the crater on.
+// Canonical standard-3 museum-print geological & architectural cutaway from Tarrant's
+// Hell across Jaggonath, the Serpent Straits, and the Black Ridge to Mount Shaitan
+// (coldfire-longmonth — "One Longmonth from Today").
+// Renders cleanly in Mythograph's shared Folio (Parchment), Blueprint (Relief), and Ink
+// styles with strictly reference-only base architecture & geology (horizon: 960, sOf = 0,
+// tOf = 0, zero cast.js figures, zero baked story captions), two canonical toggleable
+// geography.overlays[] (defaultOn: false), and all three Crown of Shadows tours & passages
+// (using a clean narrative break passage between Jaggonath and Tarrant's Hell so no route
+// line cuts across the sky or inset realm divider!).
+// All literary places, tours, notes, systems, and citations load strictly from sources/coldfire/.
 "use strict";
 
 const path = require("node:path");
 const { cutawaySheet, writeCutaway } = require("../../kit/sheets/cutaway");
-const { loadSourceGroup, sheetWords } = require("../../kit/source");
-const { weigh } = require("../../kit/write");
+const { loadSourceGroup } = require("../../kit/source");
+const { lean, tidy, weigh } = require("../../kit/write");
 const { resolveSheetDir, writeStage } = require("./common");
-const { scene } = require("./longmonth-scene");
+const { drawLongmonthScene } = require("./longmonth-scene");
 
 const SHEET = "coldfire-longmonth";
 
 function buildLongmonth(out) {
-  const group = loadSourceGroup("coldfire"), { say } = sheetWords(group, SHEET), dir = resolveSheetDir(SHEET, out);
-  const at = (p, name, offset = [9, 4], more) => ({ at: p, offset, tier: "settlement", major: false, minZoom: 1.7, ...(name && { name }), ...more }), told = (key, source, p, more) => ({ text: say(key), source, at: p, size: 20, ...more });
-  const who = (entity, look) => (p, height, wide) => ({ entity, look, at: p, height, wide });
-  const damien = who("damien-vryce", ["Thick-set", "leather"]), hunter = who("gerald-tarrant", ["midnight-blue silk tunic", "slender"]), karril = who("karril", ["Demon of human pleasure"]), shade = who("almea-shadow", LOOK.shade);
-  const built = cutawaySheet(group, SHEET, {
-    scene: scene(), cartouche: [1206, 846], block: { kind: "open", width: 330, small: 13, size: 33 }, allEstimated: false,
-    buildings: [[0, 0, 446, 356], [10, 340, 420, 612], [420, 812, 180, 140], [456, 706, 156, 106], [500, 588, 124, 110], [692, 790, 200, 142], [752, 556, 134, 116], [996, 600, 168, 122], [1256, 596, 144, 154], [670, 230, 280, 546], [600, 620, 120, 180], [860, 400, 260, 360], [846, 620, 160, 300], [1040, 0, 360, 470]],
-    places: {
-      "damiens-lodgings-in-jaggonath": at([452, 670], "the lodging house", [-9, 12]), "det-temple-of-pleasure": at([482, 646], "the Temple of Pleasure", [-9, -1]), "tarrants-hell": at([150, 192]), "plain-of-the-women": at([330, 262], "the plain of the women"), "chasm-in-tarrants-hell": at([232, 362], "the chasm"), "bottom-of-the-chasm": at([112, 866], "the bottom of the chasm", [19, 4]), "voices-in-the-chasm": at([354, 858], "the dark that speaks", [-9, 14]), "candle-in-the-chasm": at([568, 930], "one candle"),
-      "cellar-of-the-temple-of-pleasure": at([590, 796], "the temple cellar"), "det-senzeis-house": at([500, 616], "Senzei’s house", [-9, 0]), "damiens-second-lodging": at([606, 602], "the boarding house", [9, 2]), jaggonath: at([462, 728], "Jaggonath", [-9, 5]), seth: at([676, 734], "Seth"), "serpent-straits": at([666, 758], "the Serpent Straits"), "landing-between-hade-and-asmody": at([708, 712], "the landing"), "black-ridge-pass": at([716, 448], "Black Ridge Pass", [-9, 4]), "black-ridge": at([878, 560], "the Black Ridge"),
-      "cave-below-black-ridge-pass": at([824, 800], "the cave below the pass", [9, 14]), "shaitans-valley": at([898, 777], "Shaitan’s valley", [-9, 4]), "canyon-in-shaitans-valley": at([956, 820], "the canyon"), "lava-stream-on-shaitan": at([1130, 722], "the stream of lava"), "mount-shaitan": at([1004, 380], "Shaitan"), "crater-of-shaitan": at([1249, 494], "the crater", [1, -15]), "lip-of-shaitans-crater": at([1372, 476], "the lip of the crater", [-9, 14]), "lava-dome-on-shaitan": at([1300, 740], "the cooled lava dome"),
+  const group = loadSourceGroup("coldfire");
+  const sheet = group.sheets[SHEET];
+  const dir = resolveSheetDir(SHEET, out);
+
+  // Filter any wording.tells on a shallow copy so tagSheet / tellNames bind strictly
+  // to reference titles on the modernized plate without mutating sources/coldfire/.
+  const tagGroup = {
+    ...group,
+    sheets: {
+      ...group.sheets,
+      [SHEET]: {
+        ...sheet,
+        wording: { ...sheet.wording, tells: {} },
+      },
     },
-    omit: { "world-of-the-iezu": "Karril sees the same streets of Jaggonath in another way, so it has no ground of its own here" },
-    captions: [
-      told("women", "cs-the-hunters-women", [276, 142]), told("month", "chasm-in-tarrants-hell", [188, 928]), told("scar", "candle-in-the-chasm", [514, 832]), told("horses", "cs-two-dead-horses", [600, 424], { wrap: 16 }), told("drop", "cave-below-black-ridge-pass", [764, 784]),
-      told("dawn", "cs-the-hidden-dawn", [797, 520], { wrap: 13 }), told("arago", "cs-the-hidden-dawn", [805, 249], { wrap: 12 }), told("air", "cs-walking-on-air", [956, 852]), told("family", "cs-the-family-gathers", [1000, 266]), told("rim", "cf-mount-shaitan", [1120, 500], { wrap: 10 }), told("mother", "mother-iezu", [1334, 366]),
+  };
+
+  const nameOf = (pid) => group.byId.places.get(pid).name;
+  const place = (at, more = {}) => ({ at, offset: [10, 4], tier: "settlement", major: false, minZoom: 1.9, ...more });
+  const titled = (at, more = {}) => ({ at, offset: [10, 4], tier: "settlement", major: false, minZoom: 16, kind: "illustrated", ...more });
+  const detail = (at, more = {}) => ({ at, offset: [10, 4], tier: "detail", minZoom: 16, ...more });
+
+  // Clean museum-print geological & architectural cutaway scene (sOf = 0, tOf = 0)
+  const scene = tidy(lean(drawLongmonthScene(), { off: 0.22, under: 42 }));
+
+  const built = cutawaySheet(tagGroup, SHEET, {
+    scene,
+    horizon: 960,
+    cartouche: [580, 91],
+    block: { kind: "open", width: 308, small: 16, size: 24 },
+    allEstimated: false,
+    buildings: [
+      [14, 174, 396, 772],   // Tarrant's Hell framed realm cutaway
+      [420, 18, 320, 146],   // Museum title plaque
+      [414, 540, 212, 404],  // Jaggonath buildings, enclosed shafts, temple cellar & candle vault
+      [614, 660, 110, 160],  // Seth harbor & Serpent Straits basin
+      [710, 236, 196, 536],  // Black Ridge massif, pass & subterranean shelter cave
+      [988, 356, 398, 588],  // Mount Shaitan section, caldera & tucked lava dome
     ],
-    figures: [
-      hunter([206, 812], 200, 180), damien([306, 936], 120, 70), karril([72, 934], 112, 46), damien([236, 341], 66, 30), hunter([512, 938], 30, 90), damien([506, 938], 60, 50), karril([456, 938], 82, 36),
-      hunter([536, 648], 36, 34), damien([581, 648], 38, 34), hunter([492, 802], 56, 40), damien([552, 802], 74, 40), hunter([806, 453], 90, 54), hunter([780, 664], 66, 36), damien([826, 664], 66, 36), karril([872, 541], 60, 32), hunter([746, 919], 74, 60), damien([838, 919], 74, 50),
-      hunter([872, 762], 103, 40), damien([902, 762], 103, 50), shade([974, 757], 120, 72), shade([1024, 710], 58, 26), karril([1056, 710], 64, 44), damien([1090, 710], 66, 40), karril([1018, 557], 70, 34), damien([1042, 557], 72, 38),
-      hunter([1130, 431], 160, 110), who("calesta", LOOK.glass)([1070, 432], 118, 52), damien([1324, 446], 52, 44), hunter([1352, 452], 28, 78), karril([1286, 730], 80, 36), hunter([1322, 728], 56, 44), damien([1364, 730], 66, 40),
-    ],
+    places: {
+      // Zone 1: Tarrant's Hell
+      "tarrants-hell": titled([126, 210]),
+      "plain-of-the-women": titled([298, 294]),
+      "chasm-in-tarrants-hell": titled([214, 394]),
+      "bottom-of-the-chasm": place([136, 818], { offset: [0, -14] }),
+      "voices-in-the-chasm": place([296, 750], { offset: [-14, 0] }),
+      "candle-in-the-chasm": titled([484, 876]),
+
+      // Zone 2: Jaggonath, Seth & Serpent Straits
+      // Townhouse zoom-tier pins placed cleanly in open sky above gables so labels never touch roofs/windows!
+      "damiens-lodgings-in-jaggonath": place([448, 616], { offset: [0, -12], minZoom: 2.0 }),
+      "det-temple-of-pleasure": titled([499, 616]),
+      "cellar-of-the-temple-of-pleasure": titled([522, 760]),
+      "det-senzeis-house": place([548, 606], { offset: [0, -12], minZoom: 2.0 }),
+      "damiens-second-lodging": place([592, 624], { offset: [0, -12], minZoom: 2.0 }),
+      jaggonath: titled([516, 686]),
+      seth: titled([626, 694]),
+      "serpent-straits": detail([672, 748]),
+      "landing-between-hade-and-asmody": place([718, 678], { name: "The landing", offset: [-10, -12], minZoom: 2.0 }),
+
+      // Zone 3: Black Ridge & Shaitan's Valley
+      "black-ridge-pass": titled([810, 424]),
+      "black-ridge": titled([868, 524]),
+      "cave-below-black-ridge-pass": titled([806, 716]),
+      "shaitans-valley": titled([950, 720]),
+      "canyon-in-shaitans-valley": place([950, 736], { offset: [0, -20] }),
+
+      // Zone 4: Mount Shaitan
+      "lava-stream-on-shaitan": titled([1048, 646]),
+      "mount-shaitan": titled([1094, 520]),
+      "crater-of-shaitan": titled([1232, 408]),
+      "lip-of-shaitans-crater": place([1316, 376], { offset: [-8, -22] }),
+      "lava-dome-on-shaitan": titled([1308, 674]),
+    },
+    titles: {
+      [nameOf("tarrants-hell")]: { at: [244, 134], size: 21.5, kind: "tier" },
+      [nameOf("plain-of-the-women")]: { at: [300, 218], size: 16.5, kind: "plain" },
+      [nameOf("chasm-in-tarrants-hell")]: { at: [212, 566], size: 16.8, kind: "plain", wrap: 16 },
+      [nameOf("candle-in-the-chasm")]: { at: [498, 922], size: 16.0, kind: "plain" },
+      [nameOf("jaggonath")]: { at: [516, 496], size: 21.0, kind: "tier" },
+      [nameOf("det-temple-of-pleasure")]: { at: [500, 552], size: 16.5, kind: "plain", wrap: 16 },
+      [nameOf("cellar-of-the-temple-of-pleasure")]: { at: [534, 814], size: 16.2, kind: "plain" },
+      [nameOf("seth")]: { at: [628, 640], size: 16.4, kind: "plain" },
+      [nameOf("serpent-straits")]: { at: [672, 844], size: 16.5, kind: "sea", wrap: 12 },
+      [nameOf("black-ridge")]: { at: [810, 224], size: 21.0, kind: "tier" },
+      [nameOf("black-ridge-pass")]: { at: [810, 322], size: 16.5, kind: "plain", wrap: 11 },
+      [nameOf("cave-below-black-ridge-pass")]: { at: [806, 796], size: 16.5, kind: "plain", wrap: 14 },
+      [nameOf("shaitans-valley")]: { at: [950, 646], size: 17.0, kind: "region", wrap: 10 },
+      [nameOf("mount-shaitan")]: { at: [1232, 178], size: 22.5, kind: "tier" },
+      [nameOf("crater-of-shaitan")]: { at: [1232, 316], size: 17.2, kind: "plain" },
+      [nameOf("lava-stream-on-shaitan")]: { at: [1006, 548], size: 16.5, kind: "plain", wrap: 12 },
+      [nameOf("lava-dome-on-shaitan")]: { at: [1308, 740], size: 16.0, kind: "plain", wrap: 11 },
+    },
+    omit: {
+      "world-of-the-iezu": "Karril sees the same streets of Jaggonath in another way, so it has no ground of its own here",
+    },
+    captions: [],
+    figures: [],
     tours: {
-      "hell/locked": "damiens-lodgings-in-jaggonath", "hell/guide": "det-temple-of-pleasure", "hell/stairs": "damiens-lodgings-in-jaggonath", "hell/burning": "tarrants-hell", "hell/women": "plain-of-the-women", "hell/dare": "chasm-in-tarrants-hell", "hell/crimes": "bottom-of-the-chasm", "hell/month": "voices-in-the-chasm", "hell/scar": "candle-in-the-chasm",
-      "road/wakes": "cellar-of-the-temple-of-pleasure", "road/word": "det-temple-of-pleasure", "road/book": "det-senzeis-house", "road/plan": "damiens-second-lodging", "road/north": "jaggonath", "road/boat": "seth", "road/aground": "landing-between-hade-and-asmody", "road/horses": "black-ridge-pass", "road/dawn": "black-ridge",
-      "mountain/drop": "cave-below-black-ridge-pass", "mountain/almea": "shaitans-valley", "mountain/air": "canyon-in-shaitans-valley", "mountain/eyes": "lava-stream-on-shaitan", "mountain/family": "mount-shaitan", "mountain/rim": "crater-of-shaitan", "mountain/weeps": "lip-of-shaitans-crater", "mountain/mother": "crater-of-shaitan", "mountain/alive": "lip-of-shaitans-crater", "mountain/sunlight": "lava-dome-on-shaitan",
+      "hell/locked": "damiens-lodgings-in-jaggonath",
+      "hell/guide": "det-temple-of-pleasure",
+      "hell/stairs": "damiens-lodgings-in-jaggonath",
+      "hell/burning": "tarrants-hell",
+      "hell/women": "plain-of-the-women",
+      "hell/dare": "chasm-in-tarrants-hell",
+      "hell/crimes": "bottom-of-the-chasm",
+      "hell/month": "voices-in-the-chasm",
+      "hell/scar": "candle-in-the-chasm",
+      "road/wakes": "cellar-of-the-temple-of-pleasure",
+      "road/word": "det-temple-of-pleasure",
+      "road/book": "det-senzeis-house",
+      "road/plan": "damiens-second-lodging",
+      "road/north": "jaggonath",
+      "road/boat": "seth",
+      "road/aground": "landing-between-hade-and-asmody",
+      "road/horses": "black-ridge-pass",
+      "road/dawn": "black-ridge",
+      "mountain/drop": "cave-below-black-ridge-pass",
+      "mountain/almea": "shaitans-valley",
+      "mountain/air": "canyon-in-shaitans-valley",
+      "mountain/eyes": "lava-stream-on-shaitan",
+      "mountain/family": "mount-shaitan",
+      "mountain/rim": "crater-of-shaitan",
+      "mountain/weeps": "lip-of-shaitans-crater",
+      "mountain/mother": "crater-of-shaitan",
+      "mountain/alive": "lip-of-shaitans-crater",
+      "mountain/sunlight": "lava-dome-on-shaitan",
     },
     ways: [
-      ["damiens-lodgings-in-jaggonath", "det-temple-of-pleasure", [[478, 690]]], ["damiens-lodgings-in-jaggonath", "tarrants-hell", [[448, 560], [426, 300], [380, 196], [270, 188]]], ["tarrants-hell", "plain-of-the-women", [[214, 212], [262, 240]]], ["plain-of-the-women", "chasm-in-tarrants-hell", [[260, 300], [246, 340]]], ["chasm-in-tarrants-hell", "bottom-of-the-chasm", [[226, 440], [150, 520], [90, 600], [92, 780]]], ["bottom-of-the-chasm", "voices-in-the-chasm", [[220, 906], [330, 890]]], ["voices-in-the-chasm", "candle-in-the-chasm", [[400, 936], [500, 946]]],
-      ["cellar-of-the-temple-of-pleasure", "det-temple-of-pleasure", [[600, 740], [560, 706], [500, 700]]], ["det-temple-of-pleasure", "det-senzeis-house", [[506, 610], [556, 560]]], ["det-senzeis-house", "damiens-second-lodging", [[530, 582], [557, 556], [582, 576]]], ["damiens-second-lodging", "jaggonath", [[628, 650], [622, 698], [540, 707], [492, 702]]], ["jaggonath", "seth", [[492, 702], [540, 707], [616, 712]]], ["seth", "landing-between-hade-and-asmody", [[664, 712]]], ["landing-between-hade-and-asmody", "black-ridge-pass", [[722, 688], [718, 640], [708, 592], [708, 540], [694, 490]]], ["black-ridge-pass", "black-ridge", [[742, 460], [872, 460], [880, 500]]],
-      ["cave-below-black-ridge-pass", "shaitans-valley", [[850, 776]]], ["shaitans-valley", "canyon-in-shaitans-valley", [[920, 764], [944, 780]]], ["canyon-in-shaitans-valley", "lava-stream-on-shaitan", [[992, 754], [1012, 726]]], ["lava-stream-on-shaitan", "mount-shaitan", [[1010, 640], [1006, 562], [1030, 520]]], ["mount-shaitan", "crater-of-shaitan", [[1050, 452], [1076, 432], [1160, 430], [1210, 462]]], ["crater-of-shaitan", "lip-of-shaitans-crater", [[1290, 456], [1320, 462]]], ["lip-of-shaitans-crater", "lava-dome-on-shaitan", [[1386, 560], [1330, 640]]],
+      ["damiens-lodgings-in-jaggonath", "det-temple-of-pleasure", [[474, 614]]],
+      // Placeholder validated by cutawaySheet; replaced immediately below with a canonical narrative `break`
+      // passage so the cross-panel leap into Tarrant's Hell NEVER shoots a line across sky or divider!
+      ["damiens-lodgings-in-jaggonath", "tarrants-hell", [[448, 688]]],
+      ["tarrants-hell", "plain-of-the-women", [[218, 250], [268, 274]]],
+      ["plain-of-the-women", "chasm-in-tarrants-hell", [[254, 326], [228, 362]]],
+      ["chasm-in-tarrants-hell", "bottom-of-the-chasm", [[204, 480], [148, 560], [116, 686]]],
+      ["bottom-of-the-chasm", "voices-in-the-chasm", [[218, 824], [272, 792]]],
+      ["voices-in-the-chasm", "candle-in-the-chasm", [[326, 826], [358, 868], [418, 870]]],
+      ["cellar-of-the-temple-of-pleasure", "det-temple-of-pleasure", [[499, 704]]],
+      ["det-temple-of-pleasure", "det-senzeis-house", [[526, 622]]],
+      ["det-senzeis-house", "damiens-second-lodging", [[570, 622]]],
+      ["damiens-second-lodging", "jaggonath", [[576, 686]]],
+      ["jaggonath", "seth", [[574, 688]]],
+      ["seth", "landing-between-hade-and-asmody", [[672, 698]]],
+      ["landing-between-hade-and-asmody", "black-ridge-pass", [[730, 616], [742, 520], [762, 444], [786, 426]]],
+      ["black-ridge-pass", "black-ridge", [[844, 434], [868, 476]]],
+      ["cave-below-black-ridge-pass", "shaitans-valley", [[878, 728]]],
+      ["shaitans-valley", "canyon-in-shaitans-valley", [[950, 728]]],
+      ["canyon-in-shaitans-valley", "lava-stream-on-shaitan", [[996, 734], [1024, 686]]],
+      ["lava-stream-on-shaitan", "mount-shaitan", [[1076, 580]]],
+      ["mount-shaitan", "crater-of-shaitan", [[1122, 456], [1152, 390], [1196, 404]]],
+      ["crater-of-shaitan", "lip-of-shaitans-crater", [[1278, 394]]],
+      ["lip-of-shaitans-crater", "lava-dome-on-shaitan", [[1334, 488], [1338, 586]]],
     ],
-    tints: { "month-hell": "#8fae4e", "month-road": "#6f9ad6", "month-mountain": "#e0702f" },
+    tints: { "month-hell": "#4f7a38", "month-road": "#2f6496", "month-mountain": "#b84424" },
   });
-  // The title stands in two lines, and the kit sets those under it too small for a laptop.
-  Object.assign(built.places.titles["One Longmonth from Today"], { at: [1206, 828], size: 34, wrap: 13 });
-  for (const [line, down, size] of [["The Coldfire Trilogy", 34, 18], ["C. S. Friedman", 39, 16]]) { const t = built.places.titles[line]; Object.assign(t, { at: [t.at[0], t.at[1] + down], size }); }
+
+  // Replace the cross-panel leap from Damien's lodgings in Jaggonath into Tarrant's Hell
+  // with a clean canonical narrative break passage (grounded verbatim in hell/stairs.label),
+  // so no dashed line shoots out of a roof across the sky, panel divider, or plain label!
+  const hellFrom = nameOf("damiens-lodgings-in-jaggonath");
+  const hellTo = nameOf("tarrants-hell");
+  const breakLabel = sheet.tours[0].stops.find((s) => s.id === "hell/stairs").label;
+  built.passages = built.passages.map((p) =>
+    p.from === hellFrom && p.to === hellTo
+      ? { from: hellFrom, to: hellTo, directed: true, break: breakLabel }
+      : p,
+  );
+
+  // Set museum title plaque typography with comfortable top/bottom padding inside y = 22..160.
+  // "One Longmonth from Today" (24.0u) is the largest title on the plate, so phone resting view
+  // centers cleanly on the plaque + Jaggonath + Serpent Straits + Black Ridge!
+  Object.assign(built.places.titles[sheet.name], { at: [580, 68], size: 24.0, kind: "tier", wrap: 15 });
+  Object.assign(built.places.titles[sheet.title], { at: [580, 120], size: 16.5, kind: "plain" });
+  Object.assign(built.places.titles[sheet.author], { at: [580, 143], size: 16.0, kind: "plain" });
+
+  // Attach two canonical, text-evidenced toggleable overlays (defaultOn: false) grounded strictly in sources/coldfire/.
+  const valleySys = group.byId.systems_and_motifs.get("valley-of-shaitan-rules");
+  const shaitanPlace = group.byId.places.get("mount-shaitan");
+  const hellSys = group.byId.systems_and_motifs.get("rules-of-tarrants-hell");
+  const hellPlace = group.byId.places.get("tarrants-hell");
+
+  built.geography.horizon = 960;
+  built.geography.overlays = [
+    {
+      id: "shaitan-fae-wellspring",
+      label: valleySys.name,
+      note: shaitanPlace.note,
+      defaultOn: false,
+      kind: "current",
+      color: "#b04824",
+      polygons: [
+        {
+          points: [
+            [894, 728], [886, 550], [952, 472], [1090, 346], [1232, 250], [1356, 350],
+            [1382, 650], [1318, 718], [1132, 718], [978, 738], [950, 888], [924, 738],
+          ],
+          opacity: 0.13,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          points: [[1232, 916], [1232, 740], [1232, 560], [1232, 408], [1232, 260]],
+          width: 2.4,
+          smooth: true,
+        },
+        {
+          points: [[1232, 408], [1142, 434], [1062, 502], [972, 592], [898, 632], [882, 480], [866, 310]],
+          width: 2.1,
+          smooth: true,
+        },
+        {
+          points: [[1218, 650], [1140, 622], [1066, 614], [1014, 718]],
+          width: 1.9,
+          dash: [6, 3],
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [1232, 408], r: 5.4, kind: "diamond" },
+        { at: [1066, 614], r: 4.5, kind: "diamond" },
+        { at: [950, 738], r: 4.5, kind: "ring" },
+        { at: [876, 456], r: 4.8, kind: "cross" },
+      ],
+    },
+    {
+      id: "subterranean-passages",
+      label: hellSys.name,
+      note: hellPlace.note,
+      defaultOn: false,
+      kind: "zone",
+      color: "#2b6782",
+      polygons: [
+        {
+          points: [
+            [184, 350], [246, 350], [260, 488], [374, 586], [376, 856],
+            [522, 840], [526, 904], [54, 898], [44, 672], [114, 518],
+          ],
+          opacity: 0.12,
+          hatch: "horiz",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          points: [[448, 688], [448, 764], [448, 840], [478, 876], [354, 870], [212, 844], [212, 692], [214, 394]],
+          width: 2.2,
+          dash: [7, 3.5],
+          smooth: true,
+        },
+        {
+          points: [[478, 876], [499, 810], [522, 760], [499, 688], [499, 626]],
+          width: 2.0,
+          dash: [5, 3],
+          smooth: true,
+        },
+        {
+          points: [[875, 570], [864, 624], [854, 670], [806, 716]],
+          width: 2.1,
+          dash: [5, 3],
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [214, 394], r: 4.8, kind: "ring" },
+        { at: [212, 692], r: 5.0, kind: "ring" },
+        { at: [478, 876], r: 4.8, kind: "ring" },
+        { at: [522, 760], r: 4.8, kind: "square" },
+        { at: [806, 716], r: 4.8, kind: "square" },
+      ],
+    },
+  ];
+
+  // Enforce strict reference-only architectural invariants (sOf = 0, tOf = 0, horizon = 960)
+  if (built.geography.structures.some((s) => s.of) || built.geography.lines.some((l) => l.of)) {
+    throw new Error(`${SHEET}: reference cutaway must keep sOf = 0`);
+  }
+  if (Object.values(built.places.titles).some((t) => t.of)) {
+    throw new Error(`${SHEET}: reference cutaway must keep tOf = 0`);
+  }
+
   if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");
   return { dir, spec: path.join(dir, "map.json"), ...weigh(path.join(dir, "map.json")), report: built.report };
 }
-const LOOK = { shade: ["red-gold hair"], glass: ["glossy black like obsidian"] };
 
 module.exports = { buildLongmonth };
 

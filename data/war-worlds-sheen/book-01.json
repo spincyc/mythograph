@@ -12,9 +12,299 @@
   ],
   "routes": [
     {
+      "name": "The narrator in the house",
+      "major": true,
+      "tint": "#9c2f24",
+      "time": "Monday night of Day 4 to Tuesday, Day 19",
+      "note": "From the kitchen to the hole and back into the dark, then under the coal, and at last out over the ruin.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": [
+        "Mortlake Road Bend",
+        "Shattered First Villa",
+        "Walled Garden & Red Weed",
+        "The Kitchen",
+        "The Scullery",
+        "The Hole in the Wall",
+        "The Scullery",
+        "The Pantry",
+        "The Kitchen",
+        "Coal Cellar",
+        "The Hole in the Wall",
+        "Collapsed Gable & Rubble Slope",
+        "Walled Garden & Red Weed"
+      ],
+      "visits": [
+        {
+          "id": "sheen-narrator/road-bend",
+          "place": "Mortlake Road Bend",
+          "label": "Enters silent Sheen",
+          "locator": "Book II, Ch. 1",
+          "note": "Near eleven at night, he leaves the Kew road with the curate, sneaking along hedgerows and plantations past a scorched, body-strewn gun battery into silent, undamaged Sheen.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-narrator/first-villa",
+          "place": "Shattered First Villa",
+          "label": "Takes a hatchet",
+          "locator": "Book II, Ch. 1",
+          "note": "Finds only water, mouldy cheese, and a hatchet before crossing to the white house.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-narrator/garden-entry",
+          "place": "Walled Garden & Red Weed",
+          "label": "The walled garden",
+          "locator": "Book II, Ch. 1",
+          "note": "Enters the white house’s walled garden in search of food after finding only mouldy cheese and water in the first villa.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-narrator/kitchen-crash",
+          "place": "The Kitchen",
+          "label": "Cylinder five hits",
+          "locator": "Book II, Ch. 1",
+          "note": "They eat bread and ham in the dark and drink beer from one bottle. Then everything leaps out in green and black.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-narrator/scullery-dawn",
+          "place": "The Scullery",
+          "label": "Buried at dawn",
+          "locator": "Book II, Ch. 1",
+          "note": "In the grey light they see the Martian standing outside, and creep back from the kitchen into the scullery.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-narrator/peep-discovery",
+          "place": "The Hole in the Wall",
+          "label": "Watches smelter pit",
+          "locator": "Book II, Ch. 2–3",
+          "note": "He sees the cylinder open in the pit, the machines at work, and what they do with the men they catch.",
+          "refs": [1, 2],
+          "told": { "from": "the-war-of-the-worlds/u0020", "through": "the-war-of-the-worlds/u0021" }
+        },
+        {
+          "id": "sheen-narrator/scullery-tunnel",
+          "place": "The Scullery",
+          "label": "Failed two-foot dig",
+          "locator": "Book II, Ch. 3",
+          "note": "Unhinges the door and cuts two feet with the hatchet before loose earth crashes.",
+          "refs": [2],
+          "told": { "from": "the-war-of-the-worlds/u0021" }
+        },
+        {
+          "id": "sheen-narrator/pantry-rations",
+          "place": "The Pantry",
+          "label": "Ten-day rationing",
+          "locator": "Book II, Ch. 4",
+          "note": "Guards bread, soup tins, and burgundy bottles against the desperate clergyman.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-narrator/kitchen-blow",
+          "place": "The Kitchen",
+          "label": "Meat-chopper strike",
+          "locator": "Book II, Ch. 4",
+          "note": "Turns the blunt butt against the shouting curate halfway across the littered floor.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-narrator/cellar-hide",
+          "place": "Coal Cellar",
+          "label": "Under the coal",
+          "locator": "Book II, Ch. 4",
+          "note": "Buries himself in coal while the metallic tentacle works the latch and grabs a sample lump.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-narrator/peep-day15",
+          "place": "The Hole in the Wall",
+          "label": "The empty pit",
+          "locator": "Book II, Ch. 5",
+          "note": "A dog’s nose comes through the red fronds. When he dares to look, there are only crows in the pit.",
+          "refs": [4],
+          "told": { "from": "the-war-of-the-worlds/u0023" }
+        },
+        {
+          "id": "sheen-narrator/rubble-crest",
+          "place": "Collapsed Gable & Rubble Slope",
+          "label": "Climbs ruin summit",
+          "locator": "Book II, Ch. 5",
+          "note": "Scans silent shattered brickwork across all horizons and sees no tripods remaining.",
+          "refs": [4],
+          "told": { "from": "the-war-of-the-worlds/u0023" }
+        },
+        {
+          "id": "sheen-narrator/garden-escape",
+          "place": "Walled Garden & Red Weed",
+          "label": "Wades out to Kew",
+          "locator": "Book II, Ch. 6",
+          "note": "Scales the six-foot red-covered wall via a rockwork and limps towards Kew through scarlet and crimson trees.",
+          "refs": [5],
+          "told": { "from": "the-war-of-the-worlds/u0024" }
+        }
+      ],
+      "entity_id": "narrator"
+    },
+    {
+      "name": "The curate in the house",
+      "major": true,
+      "tint": "#6e3d8c",
+      "time": "Monday night of Day 4 to Wednesday, Day 13",
+      "note": "From the pantry to the hole and back, until he walks into the kitchen crying aloud.",
+      "refs": [0, 1, 2, 3],
+      "stops": [
+        "Mortlake Road Bend", "Shattered First Villa", "The Kitchen", "The Hole in the Wall", "The Scullery",
+        "The Kitchen"
+      ],
+      "visits": [
+        {
+          "id": "sheen-curate/road-bend",
+          "place": "Mortlake Road Bend",
+          "label": "Complains of faintness and thirst",
+          "locator": "Book II, Ch. 1",
+          "note": "Suddenly complains of faintness and thirst along the dark, deserted street in Sheen.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-curate/first-villa",
+          "place": "Shattered First Villa",
+          "label": "Enters first villa",
+          "locator": "Book II, Ch. 1",
+          "note": "Enters the first semi-detached villa with the narrator, who finds mouldy cheese and water and takes a hatchet.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-curate/kitchen-cut",
+          "place": "The Kitchen",
+          "label": "Brow cut in blast",
+          "locator": "Book II, Ch. 1",
+          "note": "Cuts his forehead in the collapse before midnight, tends the stunned narrator, and whispers quietly at the metallic rattle outside.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "sheen-curate/peep-panic",
+          "place": "The Hole in the Wall",
+          "label": "Monopolizes slit",
+          "locator": "Book II, Ch. 2–3",
+          "note": "He has the hole when the first men are brought to the pit, and slides down the bricks without a word.",
+          "refs": [1, 2],
+          "told": { "from": "the-war-of-the-worlds/u0020", "through": "the-war-of-the-worlds/u0021" }
+        },
+        {
+          "id": "sheen-curate/pantry-burgundy",
+          "place": "The Scullery",
+          "label": "Steals wine secretly",
+          "locator": "Book II, Ch. 4",
+          "note": "Slips back into the scullery on the sixth day to drink burgundy and tussle over rations.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-curate/kitchen-taken",
+          "place": "The Kitchen",
+          "label": "Dragged into crater",
+          "locator": "Book II, Ch. 4",
+          "note": "Charges forward to witness, falls stunned halfway across, and vanishes through the wall slit.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        }
+      ],
+      "entity_id": "curate"
+    },
+    {
+      "name": "The Martians in the pit",
+      "major": true,
+      "tint": "#1f5c6e",
+      "time": "Day 5 to Day 13",
+      "note": "What the narrator sees of them at work in the pit, and the search of the house on the ninth day.",
+      "refs": [1, 2, 3, 4],
+      "stops": [
+        "Pit Rim Shrubbery", "The Pit", "The Hole in the Wall", "The Kitchen", "The Scullery", "Coal Cellar",
+        "The Pantry"
+      ],
+      "visits": [
+        {
+          "id": "sheen-martian/rim-guard",
+          "place": "Pit Rim Shrubbery",
+          "label": "Deserted tripod on the rim",
+          "locator": "Book II, Ch. 2",
+          "note": "An unmanned fighting-machine towers above smashed, gravel-heaped shrubbery along the crater rim.",
+          "refs": [1],
+          "told": { "from": "the-war-of-the-worlds/u0020" }
+        },
+        {
+          "id": "sheen-martian/crater-smelter",
+          "place": "The Pit",
+          "label": "Smelts aluminium bars",
+          "locator": "Book II, Ch. 2–3",
+          "note": "Five-legged spider unloads rods, assembles a twin machine, and pours pale bars beside green flame.",
+          "refs": [1, 2],
+          "told": { "from": "the-war-of-the-worlds/u0020", "through": "the-war-of-the-worlds/u0021" }
+        },
+        {
+          "id": "sheen-martian/peep-glass",
+          "place": "The Hole in the Wall",
+          "label": "Eyes peer indoors",
+          "locator": "Book II, Ch. 4",
+          "note": "The body of a handling-machine darkens the hole, and behind a glass plate are the large dark eyes of a Martian.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-martian/kitchen-probe",
+          "place": "The Kitchen",
+          "label": "Drags out the curate’s body",
+          "locator": "Book II, Ch. 4",
+          "note": "A metallic tentacle probes the kitchen and drags the curate’s body towards the opening, where the Martian in its handling-machine scrutinizes his head in the outer sunlight.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-martian/scullery-reach",
+          "place": "The Scullery",
+          "label": "Probes back rooms",
+          "locator": "Book II, Ch. 4",
+          "note": "It comes on over the floor, tapping and ringing faintly like keys on a ring.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-martian/cellar-latch",
+          "place": "Coal Cellar",
+          "label": "Tests latch and coal",
+          "locator": "Book II, Ch. 4",
+          "note": "It fumbles at the latch for a minute, and then the door opens.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "sheen-martian/pantry-raid",
+          "place": "The Pantry",
+          "label": "Clears food store",
+          "locator": "Book II, Ch. 4–5",
+          "note": "Rattles biscuit tins, breaks a bottle, and empties every edible scrap before departing.",
+          "refs": [3, 4],
+          "told": { "from": "the-war-of-the-worlds/u0022", "through": "the-war-of-the-worlds/u0023" }
+        }
+      ],
+      "entity_id": "martians"
+    },
+    {
       "name": "Fifteen days",
       "major": true,
-      "tint": "#9e7226",
+      "tint": "#8f5418",
       "note": "From the green flash to the empty pit. At first they fight for a place at the hole. Later one of them would give much not to have looked.",
       "refs": [0, 1, 2, 3, 4, 5],
       "stops": [
@@ -98,7 +388,7 @@
           "id": "sh-fifteen-days/sheen-escape",
           "place": "Collapsed Gable & Rubble Slope",
           "label": "Out of the house",
-          "locator": "Book II, Ch. 5-6",
+          "locator": "Book II, Ch. 5–6",
           "note": "A dog puts its nose through the red fronds. The pit is empty but for crows, a mound of powder and some bars of aluminium. He climbs the ruin and stands under a blue sky in a red country.",
           "refs": [4, 5],
           "told": { "from": "the-war-of-the-worlds/u0023", "through": "the-war-of-the-worlds/u0024" }
@@ -107,7 +397,7 @@
     },
     {
       "name": "The ninth day",
-      "tint": "#2f6f73",
+      "tint": "#285880",
       "note": "It begins with a man who wants to bear witness, and ends with a hand of steel on the latch of a coal cellar.",
       "refs": [3],
       "stops": ["The Kitchen", "The Hole in the Wall", "Coal Cellar"],

@@ -83,12 +83,14 @@ test("dracula-map is a strict reference-only land map with unbroken solo charact
   assert.ok(northSea.length >= 3 && northSea.every((p) => p.mode === "sea"), "Van Helsing North Sea crossings use mode sea");
 });
 
-test("the sunset elevation is no longer labelled Map, and Whitby dims Demeter captions during Mina’s run", () => {
+test("the sunset elevation is no longer labelled Map, and Whitby uses the reference-only cutaway standard with toggleable overlays", () => {
   assert.notEqual(sheet("dracula").kind, "Map");
-  const whitbyOwners = sheet("dracula-whitby").places.titleOwners || {};
-  const demeter = whitbyOwners["The Demeter, steered in by a dead man"] || [];
-  assert.ok(demeter.length > 0 && demeter.every((o) => o.startsWith("dr-whitby-ship/")));
-  assert.ok(!demeter.some((o) => /Mina|dr-whitby-run/.test(o)));
+  const w = sheet("dracula-whitby");
+  assert.equal(w.geography.horizon, 960);
+  assert.equal((w.geography.structures || []).filter((s) => s.of).length, 0);
+  assert.equal(Object.values(w.places.titles || {}).filter((t) => t && t.of).length, 0);
+  assert.equal((w.geography.overlays || []).length, 2);
+  assert.ok(w.geography.overlays.every((o) => o.defaultOn === false));
 });
 
 test("dracula-timeline is a Standard-3 museum-print 2D multi-axis zoom-LOD timeline linked to dracula-map", () => {

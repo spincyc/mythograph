@@ -1,0 +1,2303 @@
+{
+  "version": 2,
+  "theaters": [
+    {
+      "id": "west-country-england",
+      "name": "West Country Coast & Bristol",
+      "climate": "temperate maritime winter and early spring",
+      "scale_clues": "A coastal cove inn a few hundred yards from a neighbouring hamlet, a short ride to Dr. Livesey's and the squire's hall, and an overnight mail-coach run from the Royal George on the heath to Bristol.",
+      "elevation_layers": [
+        {
+          "id": "cove-and-docks",
+          "name": "Coves, beaches & Bristol docks",
+          "relative_position": "sea_level",
+          "description": "Stony coastal coves, Kitt's Hole inlet, and the bustling Bristol quays."
+        },
+        {
+          "id": "inns-and-manor",
+          "name": "Inns, hamlet & country estates",
+          "relative_position": "coastal",
+          "description": "The Admiral Benbow inn in its dell, neighbouring hamlet, Dr. Livesey's house, and Squire Trelawney's hall."
+        },
+        {
+          "id": "cliffs-and-heath",
+          "name": "Cliffs, hills & coaching heath",
+          "relative_position": "highland",
+          "description": "Coastal lookout cliffs, the hillside toward the hamlet, and the heath coaching road."
+        }
+      ],
+      "lighting_and_atmosphere": "Frosty January cove fogs, candle-lit parlours at the Admiral Benbow, moonlit raids, and busy sunlit Bristol quays thick with tobacco smoke.",
+      "architectural_and_natural_motifs": "Hanging inn signboards, Squire Trelawney's hall, rigged ships along the Bristol docks, and frosty hedgerow roads.",
+      "note": "Opening and closing English theatre spanning Black Hill Cove, Squire Trelawney's estate, and the port of Bristol where the Hispaniola sails and returns.",
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0005",
+        "ti-u0007",
+        "ti-u0008",
+        "ti-u0009",
+        "ti-u0035"
+      ],
+      "locator": "I; II; IV; VI; VII; VIII; XXXIV"
+    },
+    {
+      "id": "atlantic-and-spanish-main",
+      "name": "Atlantic Sea-Lanes & Spanish America",
+      "climate": "trade-wind oceanic to tropical gulf ports",
+      "scale_clues": "A south-south-west trade-wind voyage from Bristol to the uncharted island, a short-handed run to the nearest port in Spanish America, and distant pirate seas cited from Madagascar to the Spanish Main.",
+      "elevation_layers": [
+        {
+          "id": "open-ocean",
+          "name": "Open sea & trade-wind passages",
+          "relative_position": "sea_level",
+          "description": "Atlantic crossings and Caribbean sea-lanes traversed by the Hispaniola and past pirate vessels."
+        },
+        {
+          "id": "distant-ports",
+          "name": "Spanish American & foreign harbours",
+          "relative_position": "coastal",
+          "description": "The land-locked gulf town in Spanish America and distant ports mentioned in pirate yarns and Billy Bones's ledger."
+        }
+      ],
+      "lighting_and_atmosphere": "Steady trade winds, moonlit deck watches, and glowing tropical harbour lights at sundown.",
+      "architectural_and_natural_motifs": "Schooner rigging, brass swivel guns, fruit-laden shore boats, and distant colonial ports.",
+      "note": "Maritime theatre covering the Hispaniola's ocean passages, the recruiting stop in Spanish America where Silver escapes, and historical ports recalled by the pirates.",
+      "refs": [
+        "ti-u0011",
+        "ti-u0012",
+        "ti-u0035"
+      ],
+      "locator": "X; XI; XXXIV"
+    },
+    {
+      "id": "treasure-island",
+      "name": "Treasure Island",
+      "climate": "humid subtropical island with feverish marshes and brisk sea swells",
+      "scale_clues": "Roughly nine miles long by five across, shaped like a standing dragon, with two land-locked harbours, three hills in a north-south line, a mile of open sandy country, and an eight-to-nine-mile coastal boat run from the southern straits to North Inlet.",
+      "elevation_layers": [
+        {
+          "id": "harbours-and-coasts",
+          "name": "Anchorages, reefs, straits & beaches",
+          "relative_position": "sea_level",
+          "description": "Capt. Kidd's Anchorage behind Skeleton Island, North Inlet estuary, the eastern sandy spit, Rum Cove, and surf-pounded outer coasts."
+        },
+        {
+          "id": "marshes-and-stockade",
+          "name": "Marshes, woods & hilltop stockade",
+          "relative_position": "coastal",
+          "description": "Steaming lowland fens, live-oak thickets, open sandy flats, and Flint's palisaded stockade atop its cleared knoll."
+        },
+        {
+          "id": "peaks-and-plateau",
+          "name": "Spy-glass plateau & craggy peaks",
+          "relative_position": "highland",
+          "description": "The 200-to-300-foot pine plateau, Mizzenmast Hill, the flat-topped Spy-glass, Foremast Hill, and the north-east two-peaked hill holding Ben Gunn's cave."
+        }
+      ],
+      "lighting_and_atmosphere": "Stagnant feverish vapours in the anchorages and marshes, blazing midday sun on cleared sand, heavy sunset fogs, and fresh trade-wind air on the pine plateau.",
+      "architectural_and_natural_motifs": "Unsquared pine-log palisade and block house, sunken iron-kettle spring, gnarled live-oaks, giant pines, flower-mantled wreck, and airy fern-hung cavern.",
+      "note": "Primary island theatre where the mutiny, stockade siege, coracle voyage, North Inlet beaching, empty-pit ambush, and recovery of Flint's gold unfold.",
+      "refs": [
+        "ti-u0007",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0015",
+        "ti-u0017",
+        "ti-u0020",
+        "ti-u0032",
+        "ti-u0034"
+      ],
+      "locator": "VI; XII; XIII; XXXI; XXXIII; XIV; XVI; XIX"
+    }
+  ],
+  "places": [
+    {
+      "id": "admiral-benbow",
+      "name": "Admiral Benbow",
+      "theater_id": "west-country-england",
+      "kind": "tavern",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Lonely coastal inn run by Jim Hawkins's parents above Black Hill Cove along the coast road toward Bristol, where Billy Bones lodges and dies, Pew's buccaneers raid the sea-chest, and Squire Trelawney later funds repairs.",
+      "major": true,
+      "aliases": [
+        "Admiral Benbow inn",
+        "Old Benbow"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0005",
+        "ti-u0006",
+        "ti-u0008",
+        "ti-u0009",
+        "ti-u0011",
+        "ti-u0024"
+      ],
+      "locator": "I; II; III; IV; V; VII; VIII; X; XXIII"
+    },
+    {
+      "id": "admiral-benbow-bar",
+      "name": "Admiral Benbow Bar",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Room inside the inn from which Jim tries to overhear the parlour conversation and fetches rum. Inn room where the weakened captain helps himself to rum without opposition. Room where Jim's mother obtains a candle upon re-entering the dark inn.",
+      "aliases": [
+        "The bar"
+      ],
+      "within_id": "admiral-benbow",
+      "refs": [
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0005"
+      ],
+      "locator": "II; III; IV"
+    },
+    {
+      "id": "admiral-benbow-parlour",
+      "name": "Admiral Benbow Parlour",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Ground-floor common room of the Admiral Benbow with a fireplace corner and curtained door, scene of Bones's nightly songs, Dr. Livesey's rebuke, the cutlass fight with Black Dog, and Bones's fatal stroke after receiving the black spot.",
+      "major": true,
+      "aliases": [
+        "The parlour"
+      ],
+      "within_id": "admiral-benbow",
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0005"
+      ],
+      "locator": "I; II; III; IV"
+    },
+    {
+      "id": "apple-barrel",
+      "name": "The Apple Barrel",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Nearly empty broached barrel standing in the ship's waist into which Hawkins climbs after sundown. Barrel that shakes as Silver and Dick grasp hands and fills with rising moonlight when the lookout cries Land ho.",
+      "aliases": [
+        "The apple barrel"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0011",
+        "ti-u0012"
+      ],
+      "locator": "X; XI"
+    },
+    {
+      "id": "b",
+      "name": "B----",
+      "theater_id": "west-country-england",
+      "kind": "town",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Coastal port or station to which Supervisor Dance dispatches a messenger to alert the cutter.",
+      "refs": [
+        "ti-u0006"
+      ],
+      "locator": "V"
+    },
+    {
+      "id": "bank",
+      "name": "Roadside Bank by the Benbow",
+      "theater_id": "west-country-england",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Roadside embankment topped with a broom bush overlooking the road in front of the Admiral Benbow door.",
+      "aliases": [
+        "The bank"
+      ],
+      "refs": [
+        "ti-u0006"
+      ],
+      "locator": "V"
+    },
+    {
+      "id": "beach-near-the-stockade",
+      "name": "Beach Near the Stockade",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Shoreline near the stockade where pirates axe the jolly-boat to pieces.",
+      "aliases": [
+        "The beach near the stockade"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0020"
+      ],
+      "locator": "XIX"
+    },
+    {
+      "id": "beach-with-the-gigs",
+      "name": "Beach With the Gigs",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Shore below the plateau where the two gigs lie until Livesey smashes one with a pick-axe.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0034"
+      ],
+      "locator": "XXXIII"
+    },
+    {
+      "id": "black-hill-cove-beach",
+      "name": "Black Hill Cove Beach",
+      "theater_id": "west-country-england",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Pebbled strip leading down from the inn past the big rock.",
+      "within_id": "black-hill-cove",
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "ben-gunns-cave",
+      "name": "Ben Gunn's Cave",
+      "theater_id": "treasure-island",
+      "kind": "cave",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Large, airy, sandy-floored cavern reached by a gentle slope from Rum Cove, holding a clear spring and fern-hung pool, salted goat meat, hearth fire, coin heaps, and stacked gold bars. Nearly a mile inland from the beach; where the narrator spends days sorting international gold coins into bread-bags.",
+      "aliases": [
+        "Ben Gunn's cave"
+      ],
+      "within_id": "two-peaked-hill",
+      "refs": [
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXXIII; XXXIV"
+    },
+    {
+      "id": "ben-gunns-handmade-boat",
+      "name": "Ben Gunn's Coracle",
+      "theater_id": "treasure-island",
+      "kind": "boat",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
+      "refs": [
+        "ti-u0016",
+        "ti-u0024",
+        "ti-u0025"
+      ],
+      "locator": "XV; XXIII; XXIV"
+    },
+    {
+      "id": "ben-gunns-later-ship",
+      "name": "Ben Gunn's Later Ship",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Ship passing the island three years back whose crew searched twelve days before marooning Ben Gunn.",
+      "refs": [
+        "ti-u0016"
+      ],
+      "locator": "XV"
+    },
+    {
+      "id": "big-rock",
+      "name": "The Big Rock",
+      "theater_id": "west-country-england",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Coastal landmark along the beach that the captain turns past on his morning walk.",
+      "aliases": [
+        "The big rock"
+      ],
+      "within_id": "black-hill-cove",
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "black-hill-cove",
+      "name": "Black Hill Cove",
+      "theater_id": "west-country-england",
+      "kind": "bay",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Sheltered coastal cove right beneath the Admiral Benbow and its cliffs, pounded by heavy winter surf and used as the escape line when Pew's raiders scatter toward their lugger.",
+      "major": true,
+      "aliases": [
+        "The cove"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0006",
+        "ti-u0008",
+        "ti-u0027"
+      ],
+      "locator": "I; II; III; V; VII; XXVI"
+    },
+    {
+      "id": "block-house",
+      "name": "The Block House",
+      "theater_id": "treasure-island",
+      "kind": "building",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Stout pine-log fortress inside the stockade enclosing a spring in an iron kettle and pierced with loopholes on all sides, serving first as the loyalists' citadel and later as Silver's camp where Jim is captured.",
+      "major": true,
+      "aliases": [
+        "The log-house"
+      ],
+      "within_id": "stockade",
+      "refs": [
+        "ti-u0019",
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0022",
+        "ti-u0023",
+        "ti-u0028",
+        "ti-u0029",
+        "ti-u0030",
+        "ti-u0031"
+      ],
+      "locator": "XVIII; XIX; XX; XXI; XXII; XXVII (2); XXVIII; XXIX; XXX"
+    },
+    {
+      "id": "bog",
+      "name": "The Fever Bog",
+      "theater_id": "treasure-island",
+      "kind": "marsh",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Malaria-infested swamp where the pirates camped, ignoring elementary rules of health.",
+      "aliases": [
+        "The bog"
+      ],
+      "within_id": "island-marshes",
+      "refs": [
+        "ti-u0031"
+      ],
+      "locator": "XXX"
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "theater_id": "west-country-england",
+      "kind": "city",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Bustling West Country seaport where Squire Trelawney buys and fits out the Hispaniola, hires Long John Silver and the crew, and welcomes the survivors home with Flint's gold.",
+      "major": true,
+      "refs": [
+        "ti-u0002",
+        "ti-u0007",
+        "ti-u0008",
+        "ti-u0012",
+        "ti-u0027",
+        "ti-u0029",
+        "ti-u0035"
+      ],
+      "locator": "I; VI; VII; XI; XXVI; XXVIII; XXXIV"
+    },
+    {
+      "id": "bristol-quays",
+      "name": "Bristol Quays",
+      "theater_id": "west-country-england",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Dockside stretch crowded with vessels of every size, rig, nation, and painted figurehead, fragrant with tar and salt. Crowded waterfront bustling with people, carts, bales, and vessels loading, unloading, or preparing to sail.",
+      "within_id": "bristol",
+      "refs": [
+        "ti-u0008",
+        "ti-u0009"
+      ],
+      "locator": "VII; VIII"
+    },
+    {
+      "id": "broad-reedy-fen",
+      "name": "The Broad Reedy Fen",
+      "theater_id": "treasure-island",
+      "kind": "marsh",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Sun-steamed marsh through which the nearest little stream drains toward the anchorage, crowded with wild ducks and circling marsh-birds.",
+      "aliases": [
+        "The broad reedy fen"
+      ],
+      "within_id": "island-marshes",
+      "refs": [
+        "ti-u0015"
+      ],
+      "locator": "XIV"
+    },
+    {
+      "id": "camp-among-the-swamps",
+      "name": "Mutineers' Swamp Camp",
+      "theater_id": "treasure-island",
+      "kind": "camp",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Mutineers' inland camp across the island from North Inlet.",
+      "aliases": [
+        "The camp among the swamps"
+      ],
+      "within_id": "island-marshes",
+      "refs": [
+        "ti-u0027"
+      ],
+      "locator": "XXVI"
+    },
+    {
+      "id": "cape-of-the-woods",
+      "name": "Cape of the Woods",
+      "theater_id": "treasure-island",
+      "kind": "cape",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Charted promontory north of the yellow-sand bay covered in tall green pines growing down to the water's margin. Surf-fringed cape visible ahead over treetops from the plateau brow.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0025",
+        "ti-u0033"
+      ],
+      "locator": "XXIV; XXXII"
+    },
+    {
+      "id": "capt-kidds-anchorage",
+      "name": "Captain Kidd's Anchorage",
+      "theater_id": "treasure-island",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Land-locked southern basin behind Skeleton Island ringed by grey wooded shores, tidal flats, and a sandy spit, used by old buccaneers for careening and by the Hispaniola as her first anchorage.",
+      "major": true,
+      "aliases": [
+        "Capt. Kidd's Anchorage",
+        "The haven behind Skeleton Island",
+        "The anchorage",
+        "The southern anchorage"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0015",
+        "ti-u0016",
+        "ti-u0017",
+        "ti-u0018",
+        "ti-u0020",
+        "ti-u0023",
+        "ti-u0025",
+        "ti-u0026",
+        "ti-u0028",
+        "ti-u0029",
+        "ti-u0032",
+        "ti-u0033",
+        "ti-u0034"
+      ],
+      "locator": "XII; XIII; XIV; XV; XVI; XXVII (1); XIX; XXII; XXIV; XXV; XXVII (2); XXVIII; XXXI; XXXII; XXXIII"
+    },
+    {
+      "id": "captains-bedroom",
+      "name": "The Captain's Bedroom",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Upstairs front bedroom at the Admiral Benbow where Billy Bones guards his sea-chest, confides Flint's secret to Jim while bedridden, and where Jim and his mother unlock the chest before fleeing the raiders.",
+      "major": true,
+      "within_id": "admiral-benbow",
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0005",
+        "ti-u0006"
+      ],
+      "locator": "I; II; III; IV; V"
+    },
+    {
+      "id": "caraccas",
+      "name": "Caraccas",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Coast entered in Bones's account-book marking a ship boarded off that shore.",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "cassandra",
+      "name": "The Cassandra",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Vessel that kept her original name and carried England's men safely home from Malabar.",
+      "aliases": [
+        "CASSANDRA"
+      ],
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "cemetery",
+      "name": "The Island Cemetery",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Mounded burial spot passed along the trees where Ben Gunn sometimes prays on imagined Sundays.",
+      "aliases": [
+        "The cemetery"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0016"
+      ],
+      "locator": "XV"
+    },
+    {
+      "id": "cliffs",
+      "name": "Black Hill Cliffs",
+      "theater_id": "west-country-england",
+      "kind": "cliff",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "High rocky coastal ground and headland above the cove where the captain scans passing ships with his telescope.",
+      "aliases": [
+        "The cliffs"
+      ],
+      "within_id": "black-hill-cove",
+      "refs": [
+        "ti-u0002"
+      ],
+      "locator": "I"
+    },
+    {
+      "id": "coast-road",
+      "name": "The Coast Road",
+      "theater_id": "west-country-england",
+      "kind": "road",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Rural road passing the Admiral Benbow toward the hamlet and Bristol, along which passing seamen walk, Jim and his mother flee through frosty fog, and Supervisor Dance's riders trample blind Pew.",
+      "major": true,
+      "aliases": [
+        "The road",
+        "The frozen road"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0004",
+        "ti-u0005",
+        "ti-u0006"
+      ],
+      "locator": "I; II; III; IV; V"
+    },
+    {
+      "id": "companion",
+      "name": "Hispaniola Companion",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Enlarged low deckhouse on deck with room to sling two hammocks for Captain Smollett and Mr. Arrow.",
+      "aliases": [
+        "The companion"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "corso-castle",
+      "name": "Corso Castle",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Fortress where Roberts' men and the college surgeon were hanged and sun-dried.",
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "dr-liveseys-house",
+      "name": "Dr. Livesey's House",
+      "theater_id": "west-country-england",
+      "kind": "building",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Doctor Livesey's residence lying in a different direction from the Admiral Benbow, reachable by horse from the hamlet. Residence toward which Supervisor Dance, Dogger, and Hawkins ride at a trot from the hamlet. Dark along the front when Jim and the officers arrive, a short distance from the squire's hall, where Jim is to sleep that night.",
+      "aliases": [
+        "Dr. Livesey's",
+        "Dr. Livesey's house"
+      ],
+      "refs": [
+        "ti-u0005",
+        "ti-u0006",
+        "ti-u0007"
+      ],
+      "locator": "IV; V; VI"
+    },
+    {
+      "id": "dry-tortugas",
+      "name": "Dry Tortugas",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Maritime locale mentioned in the captain's frightening sea stories.",
+      "refs": [
+        "ti-u0002"
+      ],
+      "locator": "I"
+    },
+    {
+      "id": "east-coast",
+      "name": "Treasure Island East Coast",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "External coastline pounded by incessant surf rollers foaming along the beach.",
+      "aliases": [
+        "The east coast"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0023"
+      ],
+      "locator": "XXII"
+    },
+    {
+      "id": "eastern-watercourse",
+      "name": "The Eastern Watercourse",
+      "theater_id": "treasure-island",
+      "kind": "river",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Most easterly river draining toward Captain Kidd's anchorage, shallow enough to wade mid-calf near the hill spurs.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0028"
+      ],
+      "locator": "XXVII (2)"
+    },
+    {
+      "id": "edge-of-the-hill",
+      "name": "The Edge of the Hill",
+      "theater_id": "west-country-england",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Hill crest along the road over which Black Dog disappears within half a minute.",
+      "aliases": [
+        "The edge of the hill"
+      ],
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "england",
+      "name": "England",
+      "theater_id": "west-country-england",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Home realm of the expedition and seat of the Crown's admiralty and courts, to which Captain Smollett vows to bring any surrendering mutineers in irons for trial.",
+      "major": true,
+      "refs": [
+        "ti-u0002",
+        "ti-u0004",
+        "ti-u0007",
+        "ti-u0021",
+        "ti-u0023"
+      ],
+      "locator": "I; III; VI; XX; XXII"
+    },
+    {
+      "id": "english-man-of-war",
+      "name": "English Man-of-War",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Warship anchored in the gulf of Spanish America where the doctor, squire, and narrator spend the night until dawn.",
+      "aliases": [
+        "English man-of-war"
+      ],
+      "refs": [
+        "ti-u0035"
+      ],
+      "locator": "XXXIV"
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Continent whose monarchs from the past century appear stamped across the sorted treasure coins.",
+      "refs": [
+        "ti-u0035"
+      ],
+      "locator": "XXXIV"
+    },
+    {
+      "id": "excavation",
+      "name": "Flint's Treasure Excavation",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Empty dig beneath the tall pine bordered by nutmeg-trees, containing packing boards, Ben Gunn's broken pick-axe haft, and one two-guinea coin.",
+      "within_id": "spy-glass-plateau",
+      "refs": [
+        "ti-u0034"
+      ],
+      "locator": "XXXIII"
+    },
+    {
+      "id": "execution-dock",
+      "name": "Execution Dock",
+      "theater_id": "west-country-england",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Place where Silver warns hasty pirates end up drying in the sun. Famous hanging place Hands swears he would even sail to since Hawkins has the upper hand. Hanging ground by London town where Silver warns the pirates face dancing at a rope's end.",
+      "within_id": "london",
+      "refs": [
+        "ti-u0012",
+        "ti-u0026",
+        "ti-u0030"
+      ],
+      "locator": "XI; XXV; XXIX"
+    },
+    {
+      "id": "fairway",
+      "name": "The Anchorage Fairway",
+      "theater_id": "treasure-island",
+      "kind": "sea",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Anchorage channel where a brisk, bubbling ebb current carries the coracle straight down onto the Hispaniola's hawser.",
+      "aliases": [
+        "The fairway"
+      ],
+      "within_id": "capt-kidds-anchorage",
+      "refs": [
+        "ti-u0024"
+      ],
+      "locator": "XXIII"
+    },
+    {
+      "id": "fontenoy",
+      "name": "Fontenoy",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Historic battlefield where the doctor served under the Duke of Cumberland and sustained a wound. Historical battleground cited by Smollett while chiding Dr. Livesey's past military service.",
+      "within_id": "europe",
+      "refs": [
+        "ti-u0017",
+        "ti-u0022"
+      ],
+      "locator": "XVI; XXI"
+    },
+    {
+      "id": "foot-of-the-big-pine",
+      "name": "Foot of the Big Pine",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Half a mile uphill near the plateau brow where Allardyce's stripped skeleton lies entwined in green creeper.",
+      "within_id": "spy-glass-hill",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "fore-hold",
+      "name": "Hispaniola Fore Hold",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Forward compartment where crewmen were originally stowing powder and weapons.",
+      "aliases": [
+        "The fore hold"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "foremast-hill",
+      "name": "Foremast Hill",
+      "theater_id": "treasure-island",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Northernmost of the island's three conical hills running southward.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0013"
+      ],
+      "locator": "XII"
+    },
+    {
+      "id": "gig",
+      "name": "Mutineers' Ship's Gig",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "boat",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Ship's boat held steady with oars against the current close offshore while armed mutineers wade out to load salvaged stores.",
+      "aliases": [
+        "The gig"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0019"
+      ],
+      "locator": "XVIII"
+    },
+    {
+      "id": "goa",
+      "name": "Goa",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "city",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Home port of the Viceroy of the Indies boarded by Cap'n England.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "hall-library",
+      "name": "Trelawney Hall Library",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Great room lined with bookcases topped by busts, warmed by a bright fireplace grate, furnished with table, side-table, and servant bell.",
+      "within_id": "trelawney-hall",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "hamlet",
+      "name": "The Hamlet",
+      "theater_id": "west-country-england",
+      "kind": "village",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Nearby village where Dr. Livesey's horse is stabled because the inn lacks stables. Neighbouring village not many hundred yards away beyond the next cove, opposite the direction from which the blind man came. Nearby settlement where Hawkins's fainted mother is carried to revive and where the revenue officers keep their horses.",
+      "aliases": [
+        "The hamlet"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0005",
+        "ti-u0006"
+      ],
+      "locator": "I; IV; V"
+    },
+    {
+      "id": "haulbowline-head",
+      "name": "Haulbowline Head",
+      "theater_id": "treasure-island",
+      "kind": "cape",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Headland bound with forty- or fifty-foot cliffs fringed with massive fallen rocks where breakers roar and sea lions gather.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "hillside-towards-the-hamlet",
+      "name": "Hillside Towards the Hamlet",
+      "theater_id": "west-country-england",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Slope between the inn and the hamlet from which Dirk whistles warnings and a pistol fires from the hedge.",
+      "aliases": [
+        "The hillside towards the hamlet"
+      ],
+      "refs": [
+        "ti-u0006"
+      ],
+      "locator": "V"
+    },
+    {
+      "id": "hispaniola",
+      "name": "The Hispaniola",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Two-hundred-ton seaworthy schooner acquired in Bristol through Mr. Blandly for the treasure voyage; seized by mutineers at Treasure Island, cut adrift by Jim in Ben Gunn's coracle, beached in North Inlet, and sailed home with the hoard.",
+      "major": true,
+      "aliases": [
+        "Hispaniola",
+        "HISPANIOLA",
+        "The schooner"
+      ],
+      "refs": [
+        "ti-u0008",
+        "ti-u0009",
+        "ti-u0010",
+        "ti-u0011",
+        "ti-u0012",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0015",
+        "ti-u0017",
+        "ti-u0018",
+        "ti-u0019",
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0022",
+        "ti-u0023",
+        "ti-u0024",
+        "ti-u0025",
+        "ti-u0026",
+        "ti-u0027",
+        "ti-u0028",
+        "ti-u0029",
+        "ti-u0030",
+        "ti-u0031",
+        "ti-u0032",
+        "ti-u0033",
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "VII; VIII; IX; X; XI; XII; XIII; XIV; XVI; XXVII (1); XVIII; XIX; XX; XXI; XXII; XXIII; XXIV; XXV; XXVI; XXVII (2); XXVIII; XXIX; XXX; XXXI; XXXII; XXXIII; XXXIV"
+    },
+    {
+      "id": "hispaniola-cabin",
+      "name": "Hispaniola Cabin",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "After cabin of the Hispaniola sitting above the relocated powder store, serving as council room for Smollett, Livesey, and Trelawney and later ransacked by the mutineers in quest of the chart.",
+      "major": true,
+      "aliases": [
+        "The cabin"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010",
+        "ti-u0012",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0017",
+        "ti-u0026"
+      ],
+      "locator": "IX; XI; XII; XIII; XVI; XXV"
+    },
+    {
+      "id": "hispaniola-deck",
+      "name": "Hispaniola Deck",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Main upper deck bearing a long brass nine-pounder swivel gun amidships where the crew haul powder and arms aft. Upper deck equipped with capstan-bars, lanterns, rigged ropes called Long John's earrings, broached waist apple barrel, helm, and forward lookout. Upper deck where all hands throng the weather bow, Smollett questions Silver, and grog is served out.",
+      "aliases": [
+        "The deck"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010",
+        "ti-u0011",
+        "ti-u0013"
+      ],
+      "locator": "IX; X; XII"
+    },
+    {
+      "id": "hispaniola-forecastle",
+      "name": "Hispaniola Forecastle",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Forward sailors' quarters separated from the stern garrison by the sparred port passage. Forward crew area shaded by a sail where six mutineers huddle and later scuffle with Abraham Gray.",
+      "aliases": [
+        "The forecastle"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010",
+        "ti-u0017"
+      ],
+      "locator": "IX; XVI"
+    },
+    {
+      "id": "hispaniola-sparred-gallery",
+      "name": "Hispaniola Sparred Gallery",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Passage linking cabin and forecastle defended by old Redruth behind a mattress barricade. Recalled earlier defensive position where Tom Redruth lay behind his mattress.",
+      "aliases": [
+        "The sparred gallery"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0017",
+        "ti-u0019"
+      ],
+      "locator": "XVI; XVIII"
+    },
+    {
+      "id": "hispaniola-galley",
+      "name": "Hispaniola Galley",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Forward ship's kitchen joined to the stern berths by the port sparred passage, to which Smollett sends Silver and Hawkins. Spotlessly clean ship's kitchen with burnished hanging dishes and Cap'n Flint's cage in one corner.",
+      "aliases": [
+        "The galley"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010",
+        "ti-u0011"
+      ],
+      "locator": "IX; X"
+    },
+    {
+      "id": "hispaniolas-gigs",
+      "name": "Hispaniola's Gigs",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "boat",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Ship's boats used to warp the schooner into harbour and then race thirteen crewmen to the beach, with Jim crouched in the lighter lead boat's fore-sheets. Two pirate shore boats moored near the river mouth, concealed from the loyalists' landing by a coastal bend. Two shore boats into one of which pirates tumble before the ebb delays them while the rest cut round overland.",
+      "aliases": [
+        "The gigs"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0014",
+        "ti-u0017",
+        "ti-u0018"
+      ],
+      "locator": "XIII; XVI; XXVII (1)"
+    },
+    {
+      "id": "hollow-beneath-the-white-rock",
+      "name": "Hollow Beneath the White Rock",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Tiny green-turf hollow directly below the white rock, hidden by banks and knee-deep underwood, holding a small goat-skin tent.",
+      "aliases": [
+        "The hollow beneath the white rock"
+      ],
+      "within_id": "white-rock",
+      "refs": [
+        "ti-u0023"
+      ],
+      "locator": "XXII"
+    },
+    {
+      "id": "housekeepers-room",
+      "name": "The Housekeeper's Room",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Fireside room where Hawkins spends hours daydreaming over his memorized map.",
+      "aliases": [
+        "The housekeeper's room"
+      ],
+      "within_id": "trelawney-hall",
+      "refs": [
+        "ti-u0008"
+      ],
+      "locator": "VII"
+    },
+    {
+      "id": "island-marshes",
+      "name": "The Island Marshes",
+      "theater_id": "treasure-island",
+      "kind": "marsh",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Low, fever-ridden swampland roughly half a mile from the stockade where Alan is killed and the mutineers pitch camp beside a roaring bonfire, exposing themselves to malaria.",
+      "major": true,
+      "aliases": [
+        "The marshes",
+        "The marsh",
+        "The morass",
+        "The swamp"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0023",
+        "ti-u0026",
+        "ti-u0028"
+      ],
+      "locator": "XIX; XX; XXII; XXV; XXVII (2)"
+    },
+    {
+      "id": "jolly-boat",
+      "name": "The Jolly-Boat",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "boat",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Ship's boat rowed by the doctor, Hunter, and Joyce for reconnaissance and supply ferries between the stern-port and the hidden landing behind the point. Small overloaded craft with gunwale lipping astern that ships water within a hundred yards and sinks gently by the stern in three feet of water off the beach.",
+      "aliases": [
+        "The jolly-boat"
+      ],
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0017",
+        "ti-u0018"
+      ],
+      "locator": "XVI; XXVII (1)"
+    },
+    {
+      "id": "kitts-hole",
+      "name": "Kitt's Hole",
+      "theater_id": "west-country-england",
+      "kind": "bay",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Local coastal inlet where at least one villager saw a small lugger anchored. Coastal inlet reached via a steep wooded dingle past a headland point.",
+      "refs": [
+        "ti-u0005",
+        "ti-u0006"
+      ],
+      "locator": "IV; V"
+    },
+    {
+      "id": "knoll",
+      "name": "The Stockade Knoll",
+      "theater_id": "treasure-island",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Steep incline covered in thick tree stumps and soft sand rising from the palisade up to the block house.",
+      "aliases": [
+        "The knoll"
+      ],
+      "within_id": "stockade",
+      "refs": [
+        "ti-u0021"
+      ],
+      "locator": "XX"
+    },
+    {
+      "id": "little-bridge",
+      "name": "The Little Bridge",
+      "theater_id": "west-country-england",
+      "kind": "bridge",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Low-arched bridge over a bank less than halfway from the inn to the hamlet, still within earshot of the Admiral Benbow.",
+      "aliases": [
+        "The little bridge"
+      ],
+      "refs": [
+        "ti-u0005"
+      ],
+      "locator": "IV"
+    },
+    {
+      "id": "little-green-dell",
+      "name": "The Little Green Dell",
+      "theater_id": "treasure-island",
+      "kind": "clearing",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Sunlit grass clearing ringed tightly with trees beside the marsh where Silver kills Tom.",
+      "aliases": [
+        "The little green dell"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0015"
+      ],
+      "locator": "XIV"
+    },
+    {
+      "id": "little-point",
+      "name": "The Little Point",
+      "theater_id": "treasure-island",
+      "kind": "cape",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Coastal point shielding the landing-place from the pursuing pirate gig.",
+      "aliases": [
+        "The little point"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0018"
+      ],
+      "locator": "XXVII (1)"
+    },
+    {
+      "id": "live-oak-thicket",
+      "name": "The Live-Oak Thicket",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Low, contorted, thatch-thick evergreen oak cover descending from a sandy knoll to the edge of the broad reedy fen.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0015"
+      ],
+      "locator": "XIV"
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "theater_id": "west-country-england",
+      "kind": "city",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Capital Dr. Livesey travels to in search of a locum physician before riding to Bristol. City next to Execution Dock where pirates are hanged in chains.",
+      "aliases": [
+        "London",
+        "London town"
+      ],
+      "within_id": "england",
+      "refs": [
+        "ti-u0008",
+        "ti-u0030"
+      ],
+      "locator": "VII; XXIX"
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Port visited by Silver's parrot during Cap'n England's voyages.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "mail-coach",
+      "name": "The Bristol Mail Coach",
+      "theater_id": "west-country-england",
+      "kind": "vehicle",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Night stagecoach carrying Hawkins, Redruth, and a stout old gentleman through successive stages to Bristol.",
+      "refs": [
+        "ti-u0008"
+      ],
+      "locator": "VII"
+    },
+    {
+      "id": "malabar",
+      "name": "Malabar",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Coast visited by Silver's parrot during Cap'n England's voyages. Coast from which the Cassandra returned after taking the Viceroy of the Indies.",
+      "refs": [
+        "ti-u0011",
+        "ti-u0012"
+      ],
+      "locator": "X; XI"
+    },
+    {
+      "id": "marshy-tract",
+      "name": "The Marshy Tract",
+      "theater_id": "treasure-island",
+      "kind": "marsh",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Swampy belt dense with willows, bulrushes, and outlandish swamp trees crossed first by the narrator.",
+      "aliases": [
+        "The marshy tract"
+      ],
+      "within_id": "island-marshes",
+      "refs": [
+        "ti-u0015"
+      ],
+      "locator": "XIV"
+    },
+    {
+      "id": "mizzenmast-hill",
+      "name": "Mizzenmast Hill",
+      "theater_id": "treasure-island",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Bare, dark hill right beside Haulbowline Head near the south-west end. Rough, cliffy height into which the plateau rises toward the south. Hill toward which the three surviving mutineers flee across the open plateau.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0025",
+        "ti-u0032",
+        "ti-u0034"
+      ],
+      "locator": "XXIV; XXXI; XXXIII"
+    },
+    {
+      "id": "north-inlet-narrows",
+      "name": "North Inlet Narrows",
+      "theater_id": "treasure-island",
+      "kind": "sea",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Channel passing close to the southern sand spit where the three marooned pirates kneel begging and shoot at Silver.",
+      "within_id": "north-inlet",
+      "refs": [
+        "ti-u0035"
+      ],
+      "locator": "XXXIV"
+    },
+    {
+      "id": "north-cache",
+      "name": "The North Silver Cache",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Northern silver-bar hiding spot sited from the east hummock ten fathoms south of a face-shaped dark crag.",
+      "aliases": [
+        "The north cache"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "north-inlet",
+      "name": "North Inlet",
+      "theater_id": "treasure-island",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Narrow-mouthed, calm northern estuary lined with big pines and flat beaching sand beyond the Cape of the Woods, where Jim and Hands beach the Hispaniola and the loyalists later load Flint's gold.",
+      "major": true,
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0026",
+        "ti-u0027",
+        "ti-u0028",
+        "ti-u0031",
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXV; XXVI; XXVII (2); XXX; XXXIII; XXXIV"
+    },
+    {
+      "id": "old-anchor-inn",
+      "name": "The Old Anchor Inn",
+      "theater_id": "west-country-england",
+      "kind": "tavern",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Large inn far down the Bristol docks where Squire Trelawney stays to supervise the schooner. Dockside inn with an entry passage where Squire Trelawney and Dr. Livesey finish ale before going aboard ship.",
+      "aliases": [
+        "Old Anchor Inn"
+      ],
+      "within_id": "bristol",
+      "refs": [
+        "ti-u0008",
+        "ti-u0009"
+      ],
+      "locator": "VII; VIII"
+    },
+    {
+      "id": "open-sandy-country",
+      "name": "The Open Sandy Country",
+      "theater_id": "treasure-island",
+      "kind": "plain",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Undulating mile-long stretch of sand dotted with pines, unknown flowering plants, rock-ledge rattlesnakes, and twisted pale-leaved evergreen oaks.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0015"
+      ],
+      "locator": "XIV"
+    },
+    {
+      "id": "open-sea",
+      "name": "The Open Sea",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "sea",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Billowing waters beyond the narrows where flying sprays drench the coracle for hours.",
+      "aliases": [
+        "The open sea"
+      ],
+      "refs": [
+        "ti-u0024"
+      ],
+      "locator": "XXIII"
+    },
+    {
+      "id": "palm-key",
+      "name": "Palm Key",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Locale jotted on the opening leaf of Billy Bones's account-book beside a cryptic note that someone got it there.",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "lugger",
+      "name": "The Pirate Lugger",
+      "theater_id": "west-country-england",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Small sailing vessel sighted inside Kitt's Hole by a local villager. Smuggling or pirate vessel already under way inside Kitt's Hole that fires on Supervisor Dance before doubling the point. Pirate vessel whose remaining crew Dr. Livesey expects to pursue the treasure.",
+      "aliases": [
+        "The lugger"
+      ],
+      "refs": [
+        "ti-u0005",
+        "ti-u0006",
+        "ti-u0007"
+      ],
+      "locator": "IV; V; VI"
+    },
+    {
+      "id": "port-of-spain",
+      "name": "Port of Spain",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Harbour into which Squire Trelawney's captain retreated upon sighting Flint.",
+      "within_id": "trinidad",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "portobello",
+      "name": "Portobello",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Port visited by Silver's parrot under Cap'n England.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "proper-landing-place",
+      "name": "The Proper Landing-Place",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Narrow belt of sand exposed by the ebb beneath clustering trees behind the little point, thirty or forty strokes from where the boat sinks in three feet of water.",
+      "aliases": [
+        "The proper landing-place"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0018"
+      ],
+      "locator": "XXVII (1)"
+    },
+    {
+      "id": "providence",
+      "name": "Providence",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Port visited by Silver's parrot under Cap'n England.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "river-mouth",
+      "name": "The River Mouth",
+      "theater_id": "treasure-island",
+      "kind": "river",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Point where the stream flows into the anchorage right beside the moored pirate gigs. Wooded shore where a large pirate campfire glows and a gig rows back and forth to the schooner.",
+      "within_id": "capt-kidds-anchorage",
+      "refs": [
+        "ti-u0017",
+        "ti-u0020"
+      ],
+      "locator": "XVI; XIX"
+    },
+    {
+      "id": "royal-fortune",
+      "name": "The Royal Fortune",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Renamed ship of Roberts' men cited by Silver as bringing bad luck.",
+      "aliases": [
+        "ROYAL FORTUNE"
+      ],
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "royal-george-on-the-heath",
+      "name": "Royal George on the Heath",
+      "theater_id": "west-country-england",
+      "kind": "tavern",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Inn along the mail route where the coach set down the captain the morning before he reached the Admiral Benbow. Heath inn where the overnight mail coach picks up Redruth and Hawkins at dusk.",
+      "aliases": [
+        "Royal George",
+        "Royal George on the heath"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0008"
+      ],
+      "locator": "I; VII"
+    },
+    {
+      "id": "rum-cove",
+      "name": "Rum Cove",
+      "theater_id": "treasure-island",
+      "kind": "bay",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Nearest landing beach to Ben Gunn's cave, linked by a gentle upward slope. Nearly a mile from the cave and three miles by boat from the Hispaniola, used as staging pile for gold bars and coin sacks.",
+      "aliases": [
+        "Rum Cove"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXXIII; XXXIV"
+    },
+    {
+      "id": "sand-hill",
+      "name": "The Northern Sand-Hill",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Weapon cache buried in a dune at the northern cape of the north inlet on a slightly north-of-east bearing.",
+      "aliases": [
+        "The sand-hill"
+      ],
+      "within_id": "north-inlet",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "sandy-spit",
+      "name": "The Sandy Spit",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Low sandy spit enclosing the anchorage to the east, joined at half-water to Skeleton Island. Narrow spit separating the anchorage along its eastern side from open water; topped by a bushy ridge overlooking the Hispaniola more than a mile away. Eastern spit seen beyond the anchorage alongside the eastern lowlands and open sea.",
+      "aliases": [
+        "The sandy spit"
+      ],
+      "within_id": "capt-kidds-anchorage",
+      "refs": [
+        "ti-u0020",
+        "ti-u0023",
+        "ti-u0033"
+      ],
+      "locator": "XIX; XXII; XXXII"
+    },
+    {
+      "id": "savannah",
+      "name": "Savannah",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "city",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Port where old Flint lay dying and transferred his secret of the place to the captain. Port where Silver reports Flint died of rum. Place where blue-faced Flint died singing and shouting for drink.",
+      "refs": [
+        "ti-u0004",
+        "ti-u0012",
+        "ti-u0033"
+      ],
+      "locator": "III; XI; XXXII"
+    },
+    {
+      "id": "second-river-mouth",
+      "name": "The Second River Mouth",
+      "theater_id": "treasure-island",
+      "kind": "river",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Landing point where the second river flows down a woody cleft of the Spy-glass through miry, matted ground.",
+      "aliases": [
+        "The second river mouth"
+      ],
+      "within_id": "capt-kidds-anchorage",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "shore-boat",
+      "name": "Bristol Shore-Boat",
+      "theater_id": "west-country-england",
+      "kind": "boat",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Small harbour boat bringing Long John and the final one or two crewmen out to the Hispaniola.",
+      "aliases": [
+        "The shore-boat"
+      ],
+      "within_id": "bristol",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "shore-side-thicket",
+      "name": "The Shore-Side Thicket",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Trees reaching right down to high-water mark into which Jim swings from the grounded bow and sprints inland.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
+    },
+    {
+      "id": "shore-woods",
+      "name": "The Shore Woods",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Trees bordering the beach from which advancing pirate voices sound as the drenched men wade in.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0018"
+      ],
+      "locator": "XXVII (1)"
+    },
+    {
+      "id": "stockade-tidal-shore",
+      "name": "Stockade Tidal Shore",
+      "theater_id": "treasure-island",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Tidal ground uncovered at ebb tide beyond the wood in front of the stockade where lost stores lie and a current runs.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0019"
+      ],
+      "locator": "XVIII"
+    },
+    {
+      "id": "six-stern-berths",
+      "name": "The Six Stern Berths",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Six cabins carved from the after-part of the main hold, linked to the galley and forecastle solely by a sparred passage on the port side, assigned to the squire's party.",
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "skeleton-island",
+      "name": "Skeleton Island",
+      "theater_id": "treasure-island",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Small rocky islet lying off the southern end of Treasure Island that shelters Captain Kidd's Anchorage and serves as the east-southeast compass sighting landmark from Allardyce's skeleton.",
+      "major": true,
+      "refs": [
+        "ti-u0007",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0020",
+        "ti-u0023",
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "VI; XII; XIII; XIX; XXII; XXXI; XXXII"
+    },
+    {
+      "id": "skeleton-island-straits",
+      "name": "Skeleton Island Straits",
+      "theater_id": "treasure-island",
+      "kind": "sea",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Narrow southern entrance channel into Captain Kidd's Anchorage scoured deeper than charted by a strong ebb current, through which Silver pilots the Hispaniola and the ebb later sweeps the cut-loose schooner.",
+      "major": true,
+      "aliases": [
+        "The straits",
+        "The narrow passage"
+      ],
+      "refs": [
+        "ti-u0014",
+        "ti-u0018",
+        "ti-u0024",
+        "ti-u0034"
+      ],
+      "locator": "XIII; XXVII (1); XXIII; XXXIII"
+    },
+    {
+      "id": "space-under-the-cabin",
+      "name": "Powder Space Under the Cabin",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Stern hold compartment beneath the cabin where Captain Smollett has all arms and powder relocated.",
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "spanish-america",
+      "name": "Spanish America",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "harbour",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Nearest port with a lovely land-locked gulf and illuminated town where fresh seamen are hired and Silver vanishes.",
+      "refs": [
+        "ti-u0035"
+      ],
+      "locator": "XXXIV"
+    },
+    {
+      "id": "spanish-main",
+      "name": "Spanish Main",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Region of wild crimes and places featured in the captain's stories.",
+      "refs": [
+        "ti-u0002"
+      ],
+      "locator": "I"
+    },
+    {
+      "id": "spy-glass-hill",
+      "name": "Spy-glass Hill",
+      "theater_id": "treasure-island",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Tallest central conical hill of Treasure Island, rising steeply with a sheer cliffside and pine-clad shoulder that carries the landmark tree sighting toward Flint's cache.",
+      "major": true,
+      "aliases": [
+        "The Spy-glass",
+        "Spy-glass"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0007",
+        "ti-u0008",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0015",
+        "ti-u0023",
+        "ti-u0025",
+        "ti-u0028",
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "VI; VII; XII; XIII; XIV; XXII; XXIV; XXVII (2); XXXI; XXXII"
+    },
+    {
+      "id": "spy-glass-plateau",
+      "name": "Spy-glass Plateau",
+      "theater_id": "treasure-island",
+      "kind": "plateau",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "200-to-300-foot pine-dotted plateau with towering trees rising 40 to 50 feet above neighbours, approached half a mile uphill through fragrant broom, flowering shrubs, nutmeg thickets, pines, and sliding gravel. Westward-tilted open summit of wide-spaced pines, nutmeg, and azalea commanding views of Cape of the Woods, the western bay, the anchorage, Skeleton Island, the spit, and eastern sea. Bushy high ground sloping downhill toward the gigs, overlooking three fleeing pirates heading for Mizzenmast Hill.",
+      "aliases": [
+        "The plateau"
+      ],
+      "within_id": "spy-glass-hill",
+      "refs": [
+        "ti-u0032",
+        "ti-u0033",
+        "ti-u0034"
+      ],
+      "locator": "XXXI; XXXII; XXXIII"
+    },
+    {
+      "id": "spy-glass-tavern",
+      "name": "The Spy-glass Tavern",
+      "theater_id": "west-country-england",
+      "kind": "tavern",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Bright Bristol dockside tavern with red window curtains and a brass-telescope signboard kept by Long John Silver and his wife, where Jim delivers Trelawney's note, spots Black Dog fleeing, and first sees Tom Morgan.",
+      "major": true,
+      "aliases": [
+        "Long John's public-house"
+      ],
+      "within_id": "bristol",
+      "refs": [
+        "ti-u0008",
+        "ti-u0009",
+        "ti-u0012",
+        "ti-u0029"
+      ],
+      "locator": "VII; VIII; XI; XXVIII"
+    },
+    {
+      "id": "stockade",
+      "name": "The Stockade",
+      "theater_id": "treasure-island",
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Six-foot timber palisade enclosing a clear knoll, spring, and loopholed log-house near the southern shore; fortified by the loyalists, stormed by the mutineers, and later yielded to Silver under Livesey's truce.",
+      "major": true,
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0014",
+        "ti-u0017",
+        "ti-u0018",
+        "ti-u0019",
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0022",
+        "ti-u0023",
+        "ti-u0028",
+        "ti-u0030",
+        "ti-u0031",
+        "ti-u0032",
+        "ti-u0034"
+      ],
+      "locator": "XIII; XVI; XXVII (1); XVIII; XIX; XX; XXI; XXII; XXVII (2); XXIX; XXX; XXXI; XXXIII"
+    },
+    {
+      "id": "stockade-woods",
+      "name": "The Stockade Woods",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Dense girdle of tall firs and sea-side live-oaks pressing close around the stockade clearing, from which mutineers snipe at the garrison and launch their northern charge.",
+      "major": true,
+      "aliases": [
+        "The woods",
+        "The wood"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0020",
+        "ti-u0022",
+        "ti-u0023",
+        "ti-u0029",
+        "ti-u0031"
+      ],
+      "locator": "XIX; XXI; XXII; XXVIII; XXX"
+    },
+    {
+      "id": "strip-of-wood",
+      "name": "The Strip of Wood",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Separates the party's approach from the stockade; forty paces from the weapon swap brings them to its edge, and another stretch lies in front of the stockade toward the shore.",
+      "aliases": [
+        "The strip of wood"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0019"
+      ],
+      "locator": "XVIII"
+    },
+    {
+      "id": "surinam",
+      "name": "Surinam",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "region",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Region visited by Silver's parrot under Cap'n England.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "third-tall-tree",
+      "name": "The Third Tall Tree",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Giant nearly 200-foot pine with cottage-thick red trunk visible far at sea east and west, shading an underwood thicket containing the rifled old excavation.",
+      "aliases": [
+        "The third tall tree"
+      ],
+      "within_id": "spy-glass-plateau",
+      "refs": [
+        "ti-u0033"
+      ],
+      "locator": "XXXII"
+    },
+    {
+      "id": "three-masted-wreck",
+      "name": "The Three-Masted Wreck",
+      "theater_id": "treasure-island",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Dilapidated three-masted ship at the calm southern end of North Inlet, draped with dripping seaweed and blooming shore bushes. Flower-mantled wreck illuminated brightly by the last sunset rays slanting through a woodland glade.",
+      "within_id": "north-inlet",
+      "refs": [
+        "ti-u0027",
+        "ti-u0028"
+      ],
+      "locator": "XXVI; XXVII (2)"
+    },
+    {
+      "id": "treasure-island-isle",
+      "name": "Treasure Island",
+      "theater_id": "treasure-island",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Unlocated tropical island roughly nine miles long by five across, shaped like a rising dragon with three hills, two fine harbours, malarial swamps, and Flint's buried hoard, its exact bearings withheld because silver and arms remain there.",
+      "major": true,
+      "aliases": [
+        "The treasure island"
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0007",
+        "ti-u0010",
+        "ti-u0011",
+        "ti-u0012",
+        "ti-u0013",
+        "ti-u0014",
+        "ti-u0016",
+        "ti-u0019",
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0023",
+        "ti-u0025",
+        "ti-u0026",
+        "ti-u0027",
+        "ti-u0035"
+      ],
+      "locator": "I; VI; IX; X; XI; XII; XIII; XV; XVIII; XIX; XX; XXII; XXIV; XXV; XXVI; XXXIV"
+    },
+    {
+      "id": "trees",
+      "name": "Trees Outside the Stockade",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Forest just outside the stockade whose upper branches catch the rosy morning sun and conceal Silver's retreat.",
+      "aliases": [
+        "The trees"
+      ],
+      "within_id": "stockade-woods",
+      "refs": [
+        "ti-u0021"
+      ],
+      "locator": "XX"
+    },
+    {
+      "id": "trelawney-hall",
+      "name": "Trelawney Hall",
+      "theater_id": "west-country-england",
+      "kind": "estate",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Squire Trelawney's estate approached through lodge gates and a long leafless moonlit avenue, with white buildings facing great old gardens and a matted indoor passage. Squire Trelawney's manor where Hawkins stays for weeks under old Redruth's supervision.",
+      "aliases": [
+        "The hall"
+      ],
+      "refs": [
+        "ti-u0007",
+        "ti-u0008"
+      ],
+      "locator": "VI; VII"
+    },
+    {
+      "id": "trinidad",
+      "name": "Trinidad",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "island",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Waters off which Squire Trelawney sighted Flint's topsails.",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "two-peaked-hill",
+      "name": "The Two-Peaked Hill",
+      "theater_id": "treasure-island",
+      "kind": "hill",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Craggy, pine-clad twin-peaked hill rising at the north-east quarter of Treasure Island, bordered by tall live-oaks and concealing Ben Gunn's cavern high above Rum Cove.",
+      "major": true,
+      "aliases": [
+        "The two-pointed hill"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0015",
+        "ti-u0016",
+        "ti-u0028",
+        "ti-u0034"
+      ],
+      "locator": "XIV; XV; XXVII (2); XXXIII"
+    },
+    {
+      "id": "two-swamps",
+      "name": "The Two Swampy Rivers",
+      "theater_id": "treasure-island",
+      "kind": "marsh",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Two swampy little rivers draining into the pond-like haven amid poisonously bright shoreline foliage.",
+      "aliases": [
+        "The two swamps"
+      ],
+      "within_id": "island-marshes",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
+    },
+    {
+      "id": "upstairs",
+      "name": "Admiral Benbow Upstairs",
+      "theater_id": "west-country-england",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Upper floor containing Jim's father's sickroom and the captain's bedroom.",
+      "aliases": [
+        "Upstairs"
+      ],
+      "within_id": "admiral-benbow",
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "viceroy-of-the-indies",
+      "name": "Viceroy of the Indies",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Ship sailing out of Goa boarded by Cap'n England while Cap'n Flint was aboard. Captured prize taken by Captain England off Malabar.",
+      "refs": [
+        "ti-u0011",
+        "ti-u0012"
+      ],
+      "locator": "X; XI"
+    },
+    {
+      "id": "walrus",
+      "name": "The Walrus",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "ship",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Flint's old pirate ship remembered by Silver as awash with blood and heavy with gold. Flint's old vessel that stood off and on for nearly a week while Flint buried his treasure before beating up for more prizes. Flint's former vessel whose name is hot-iron branded on a packing-case board in the empty pit.",
+      "aliases": [
+        "Walrus",
+        "WALRUS"
+      ],
+      "refs": [
+        "ti-u0012",
+        "ti-u0016",
+        "ti-u0033"
+      ],
+      "locator": "XI; XV; XXXII"
+    },
+    {
+      "id": "west-coast-sea",
+      "name": "The West Coast Sea",
+      "theater_id": "treasure-island",
+      "kind": "sea",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Waters a quarter-mile off Haulbowline Head with a long unbroken swell, steady gentle south breeze, and strong coastal current.",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "yellow-sand-bay",
+      "name": "The Yellow-Sand Bay",
+      "theater_id": "treasure-island",
+      "kind": "bay",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Deep coastal indentation north of Haulbowline Head exposing a long expanse of yellow sand at low tide. Western waters widening into view below where the narrator had tossed in the coracle.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0025",
+        "ti-u0033"
+      ],
+      "locator": "XXIV; XXXII"
+    },
+    {
+      "id": "white-rock",
+      "name": "The White Rock",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Island landmark beneath which Ben Gunn conceals his handmade boat. High, isolated, peculiarly white rock rising out of low bushes further down the eastern spit. Rough-sided rock rising above scrub roughly an eighth of a mile south of the ridge, standing right over a tiny turf hollow.",
+      "aliases": [
+        "The white rock"
+      ],
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0016",
+        "ti-u0020",
+        "ti-u0023"
+      ],
+      "locator": "XV; XIX; XXII"
+    },
+    {
+      "id": "wood-under-the-union-jack",
+      "name": "Wood Under the Union Jack",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "Woodland less than a quarter-mile ahead of Jim above which the Union Jack rises after cannon and musket volleys.",
+      "within_id": "stockade-woods",
+      "refs": [
+        "ti-u0016"
+      ],
+      "locator": "XV"
+    },
+    {
+      "id": "north-east-island-woods",
+      "name": "North-East Island Woods",
+      "theater_id": "treasure-island",
+      "kind": "forest",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Open wood around the hill spurs, low sandy-pitted brushland, and the grove fronting the stockade lit by moonshine.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0028"
+      ],
+      "locator": "XXVII (2)"
+    }
+  ],
+  "connections": [],
+  "regions": []
+}

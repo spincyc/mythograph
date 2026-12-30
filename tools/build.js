@@ -1256,7 +1256,11 @@ function buildCompactSearch(worlds, comparisons, tours) {
     const itemChart = item.geography?.chart || "land";
     const settleType =
       itemChart === "genealogy" ? 9 : itemChart === "timeline" ? 10 : itemChart === "diagram" ? 11 : 7;
+    const tlEvents = itemChart === "timeline" ? (item.geography.events || []) : null;
+    const keepTimeline = tlEvents ? new Set(tlEvents.filter(e => (e.lod ?? 0) < 2).map(e => e.label || e.name)) : null;
+    const skipDeepTimeline = tlEvents ? new Set(tlEvents.filter(e => (e.lod ?? 0) >= 2).map(e => e.label || e.name)) : null;
     for (const name of Object.keys(item.places.settlements)) {
+      if (skipDeepTimeline && skipDeepTimeline.has(name) && !keepTimeline.has(name) && !visited.has(name)) continue;
       if (settleType >= 9 || !visited.has(name)) rawR.push([wi, intern(name), settleType]);
     }
     for (const node of item.geography.nodes || []) {

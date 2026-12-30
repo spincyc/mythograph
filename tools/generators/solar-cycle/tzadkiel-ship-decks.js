@@ -1,17 +1,18 @@
-// Longitudinal cutaway architectural decks & chambers aboard Tzadkiel's Starship.
-// Soft architectural lamplight (no hard spotlight triangles in Ink mode!), wainscot paneling,
-// clerestory arches, olive speaking-lock doors, misty Common Airshaft, surreal Vivarium
-// biomes, mechanical Hiding Cranny, and jaundiced-lit Odds-and-Ends Cargo Bay.
+// Longitudinal architectural cutaway decks & chambers aboard Tzadkiel's Starship
+// rendered in Mythograph's shared archival museum-print standard (Folio, Blueprint, Ink).
+// Strictly reference-only: ZERO cast.js character figures, ZERO K.belongs() story layers,
+// ZERO dark chiaroscuro backdrop fills or muddy spotlight cones.
+// Preserves all architectural compartments, bulkheads, Companionway airshaft, olive
+// speaking-lock doors, Vivarium biomes, Hiding Cranny gears, and Cargo Bay grillwork.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const S = require("../../kit/scene");
-const { PAL, L, mix, flat, softPool } = require("./tzadkiel-ship-shell");
-const { group, times, dice, smooth, box, arc, opening, line } = K;
-const { facet, glow, pen, strokes } = P;
+const { PAL, L, mix, flat } = require("./tzadkiel-ship-shell");
+const { group, times, smooth, box, arc, opening, shape, line } = K;
+const { facet, pen, strokes } = P;
 
-const rect = (x, y, w, h, tint) => facet(box(x, y, w, h), tint, false);
+const panelBox = (x, y, w, h, kind = "cutaway", tint = null, hatch = null) => shape(box(x, y, w, h), kind, tint, hatch);
 
 // Vertical timber/metal bulkhead paneling + warm wooden baseboard wainscoting
 function paneling(x, y, w, h, step, tint, wainscotTint) {
@@ -19,236 +20,336 @@ function paneling(x, y, w, h, step, tint, wainscotTint) {
   return group(
     strokes(
       times(n, (i) => [[x + (i + 0.5) * step, y + 4], [x + (i + 0.5) * step, y + h - 4]]),
-      0.75,
+      0.55,
       tint,
     ),
-    wainscotTint && rect(x, y + h - 26, w, 24, wainscotTint),
-    wainscotTint && flat([[x, y + h - 26], [x + w, y + h - 26]], 1.0, mix(wainscotTint, "#e8d2a8", 0.3)),
+    wainscotTint && panelBox(x, y + h - 24, w, 22, "masonry", wainscotTint, null),
   );
 }
 
-// Delicate hanging shipboard brass lantern with soft warm upper ambient halo (reads beautifully in parchment, relief & ink!)
-function cabinLantern(x, y, r, tint = PAL.cabinGlow, seed = 13) {
+// Suspended shipboard brass lantern (crisp metalwork + tiny glass lens — clean in Folio, Blueprint & Ink!)
+function cabinLantern(x, y) {
   return group(
-    softPool(x, y + 18, r, r * 0.72, tint, 2, seed),
-    flat([[x, y], [x, y + 11]], 1.2, PAL.hullRim),
-    facet(box(x - 3.6, y + 10, 7.2, 7.5), "#2c241c", false),
-    facet(box(x - 2.2, y + 11.5, 4.4, 4.6), PAL.sunCore, false),
+    flat([[x, y], [x, y + 10]], 0.9, PAL.mastDk),
+    shape(box(x - 3.6, y + 10, 7.2, 7.5), "metal", PAL.ochreDk, null),
+    shape(box(x - 2.0, y + 11.5, 4.0, 4.4), "glass", PAL.sunCore, null),
   );
 }
 
 function oliveDoor(x, y, w = 15, h = 42) {
   return group(
-    rect(x, y - h, w, h, PAL.oliveDark),
-    rect(x + 2, y - h + 2, w - 4, h - 3, PAL.oliveDoor),
-    flat([[x + w * 0.5, y - h + 3], [x + w * 0.5, y - 2]], 0.7, PAL.oliveDark),
-    facet(P.circle(x + w - 4.2, y - h * 0.48, 1.8, 7), PAL.tarnGold, false),
+    panelBox(x, y - h, w, h, "roof", PAL.oliveDark, null),
+    panelBox(x + 2, y - h + 2, w - 4, h - 3, "interior", PAL.oliveDoor, null),
+    flat([[x + w * 0.5, y - h + 3], [x + w * 0.5, y - 2]], 0.65, PAL.oliveDark),
+    shape(P.circle(x + w - 4.2, y - h * 0.48, 1.8, 7), "metal", PAL.sunGold, null),
   );
 }
 
-function bunkPair(x, y, w = 31, clothA = "#6d7d8c", clothB = "#8c6d5c") {
+function bunkPair(x, y, w = 31, clothA = PAL.hullMid, clothB = PAL.stoneMid) {
   return group(
-    flat([[x, y - 34], [x, y]], 2.0, "#3b4250"),
-    flat([[x + w, y - 34], [x + w, y]], 2.0, "#3b4250"),
-    rect(x, y - 24, w, 3.0, "#4c5464"),
-    rect(x, y - 8, w, 3.0, "#4c5464"),
-    facet([[x + 2, y - 24], [x + w - 2, y - 24], [x + w - 4, y - 29], [x + 4, y - 29]], clothA, false),
-    facet([[x + 2, y - 8], [x + w - 2, y - 8], [x + w - 4, y - 13], [x + 4, y - 13]], clothB, false),
-    facet(box(x + 3, y - 31, 7, 3), "#e8dfc8", false),
-    facet(box(x + 3, y - 15, 7, 3), "#e8dfc8", false),
+    flat([[x, y - 34], [x, y]], 1.8, PAL.mastDk),
+    flat([[x + w, y - 34], [x + w, y]], 1.8, PAL.mastDk),
+    panelBox(x, y - 24, w, 3.0, "metal", PAL.hullOuter, null),
+    panelBox(x, y - 8, w, 3.0, "metal", PAL.hullOuter, null),
+    shape([[x + 2, y - 24], [x + w - 2, y - 24], [x + w - 4, y - 29], [x + 4, y - 29]], "interior", clothA, null),
+    shape([[x + 2, y - 8], [x + w - 2, y - 8], [x + w - 4, y - 13], [x + 4, y - 13]], "interior", clothB, null),
+    panelBox(x + 3, y - 31, 7, 3, "cutaway", PAL.hallCream, null),
+    panelBox(x + 3, y - 15, 7, 3, "cutaway", PAL.hallCream, null),
   );
 }
 
-function crate(x, y, w, h, tint = "#6e4e2a") {
+function crate(x, y, w, h, tint = PAL.oakMid) {
   return group(
-    rect(x, y - h, w, h, tint),
-    flat([[x, y - h], [x + w, y]], 0.9, mix(tint, "#181008", 0.5)),
-    flat([[x + w, y - h], [x, y]], 0.9, mix(tint, "#181008", 0.5)),
-    flat([[x, y - h], [x + w, y - h], [x + w, y], [x, y], [x, y - h]], 1.0, mix(tint, "#ffe6b4", 0.28)),
+    panelBox(x, y - h, w, h, "masonry", tint, null),
+    flat([[x, y - h], [x + w, y]], 0.75, PAL.oakShade),
+    flat([[x + w, y - h], [x, y]], 0.75, PAL.oakShade),
   );
 }
 
-function barrel(x, y, w, h, tint = "#5e4228") {
+function barrel(x, y, w, h, tint = PAL.oakShade) {
   return group(
-    facet(
+    shape(
       [[x - w * 0.42, y], [x - w * 0.5, y - h * 0.5], [x - w * 0.42, y - h], [x + w * 0.42, y - h], [x + w * 0.5, y - h * 0.5], [x + w * 0.42, y]],
+      "masonry",
       tint,
-      false,
+      null,
     ),
-    strokes([[[x - w * 0.46, y - h * 0.24], [x + w * 0.46, y - h * 0.24]], [[x - w * 0.46, y - h * 0.76], [x + w * 0.46, y - h * 0.76]]], 1.4, "#241910"),
+    strokes([[[x - w * 0.46, y - h * 0.24], [x + w * 0.46, y - h * 0.24]], [[x - w * 0.46, y - h * 0.76], [x + w * 0.46, y - h * 0.76]]], 1.2, PAL.mastDk),
+  );
+}
+
+// Architectural bulkhead wall pierced cleanly by a floor-level open doorway passage
+// (wall stops cleanly at lintel with dark architectural jamb & lintel bars — zero floor-cutting sticker box!).
+function bulkheadWithDoor(x, yTop, yBot, w, doorH, style = "round", frameTint = PAL.mastDk) {
+  const doorTop = yBot - doorH;
+  const headerH = Math.max(4, doorTop - yTop);
+  return group(
+    // Solid upper steel bulkhead wall stopping cleanly at the doorway lintel
+    panelBox(x, yTop, w, headerH, "metal", PAL.bulkhead, null),
+    // Crisp architectural doorway header beam & jamb trim framing the open walk-through threshold
+    panelBox(x - 1.5, doorTop - 2.5, w + 3, 3.0, "metal", frameTint, null),
+    strokes(
+      [
+        [[x, doorTop], [x, yBot]],
+        [[x + w, doorTop], [x + w, yBot]],
+      ],
+      1.05,
+      frameTint,
+    ),
+  );
+}
+
+// Solid engraved architectural cutaway companionway stair flight (consistent in SVG + Canvas2D,
+// ZERO sawtooth line("stair") rendering glitches!).
+function shaftStairFlight(xFrom, yFrom, xTo, yTo, steps = 7) {
+  const pts = [];
+  const dx = (xTo - xFrom) / steps;
+  const dy = (yTo - yFrom) / steps;
+  for (let i = 0; i < steps; i++) {
+    const sx = xFrom + i * dx;
+    const sy = yFrom + i * dy;
+    pts.push([sx, sy], [sx + dx, sy]);
+  }
+  pts.push([xTo, yTo]);
+  // Closed solid steel underside stringer thickness (5.5u)
+  const thick = 5.5;
+  const poly = [...pts, [xTo, yTo + thick], [xFrom, yFrom + thick]];
+  const railH = 9.5;
+  const posts = times(Math.max(2, Math.floor(steps / 2) + 1), (k) => {
+    const f = k / Math.max(1, Math.floor(steps / 2));
+    const px = xFrom + (xTo - xFrom) * f;
+    const py = yFrom + (yTo - yFrom) * f;
+    return [[px, py], [px, py - railH]];
+  });
+  return group(
+    shape(poly, "metal", PAL.hullMid, null),
+    flat([[xFrom, yFrom - railH], [xTo, yTo - railH]], 1.0, PAL.mastDk),
+    strokes(posts, 0.75, PAL.mastDk),
+    flat([[xFrom, yFrom + thick], [xTo, yTo + thick]], 0.9, PAL.mastDk),
   );
 }
 
 // ── Tier 1: Upper Angelic & Officer Chambers (y = 442 .. 564) ───────────────
+// Cleanly partitioned on either side of the unbroken central Common Airshaft (x = 668 .. 746),
+// with open arched connecting doorways piercing every stateroom bulkhead!
 function drawUpperTier() {
   const y0 = L.t1Top;
   const y1 = L.t1Bot;
   const h = y1 - y0;
 
-  // 1. TZADKIEL'S STARSHIP QUARTERS (x = 282 .. 508): soaring marmoreal arches, silver-gold-beryl vault
+  // 1. TZADKIEL'S QUARTERS (x = 282 .. 486): soaring marmoreal pointed arches & bronze threshold
   const tzadkielQuarters = group(
-    rect(282, y0, 226, h, "#2a2834"),
-    // Triple tall marmoreal pointed arches (Ch. 24 ¶7)
-    ...[294, 365, 436].map((ax) =>
+    panelBox(282, y0, 204, h, "cutaway", null, null),
+    ...[292, 356, 420].map((ax) =>
       group(
-        facet(opening(ax, y0 + 16, 60, h - 18, "pointed"), mix(PAL.marbleShade, "#3a3846", 0.34), false),
-        facet(opening(ax + 6, y0 + 22, 48, h - 24, "pointed"), mix(PAL.marbleMid, PAL.berylGlow, 0.22), false),
-        rect(ax - 3, y0 + 16, 5.5, h - 18, PAL.marbleLit),
-        rect(ax + 58, y0 + 16, 5.5, h - 18, PAL.marbleLit),
+        shape(opening(ax, y0 + 22, 56, h - 26, "pointed"), "interior", PAL.berylWash, null),
+        shape(opening(ax + 6, y0 + 28, 44, h - 32, "pointed"), "cutaway", PAL.hallCream, null),
+        panelBox(ax - 3, y0 + 22, 5, h - 26, "masonry", PAL.stoneLit, null),
+        panelBox(ax + 54, y0 + 22, 5, h - 26, "masonry", PAL.stoneLit, null),
       ),
     ),
-    // Dark vaulted cornice band across top so "Tzadkiel's Quarters" reads crisply without touching Tzadkiel's head!
-    rect(282, y0, 226, 20, "#242230"),
-    flat([[282, y0 + 20], [508, y0 + 20]], 1.2, PAL.tarnGold),
-    S.shaft([334, y0 + 22], [386, y0 + 22], [22, h - 26], PAL.berylGlow, 0.38),
-    S.shaft([388, y0 + 22], [434, y0 + 22], [-16, h - 26], PAL.sunInner, 0.38),
-    // Self-opening bronze-gold double doors on right bulkhead
-    rect(492, y1 - 62, 14, 62, PAL.tarnGold),
-    flat([[499, y1 - 62], [499, y1]], 1.2, "#4c3818"),
-    rect(282, y1 - 5, 226, 5, PAL.marbleMid),
-    flat([[282, y1 - 5], [508, y1 - 5]], 1.1, PAL.marbleLit),
+    // Calm upper cornice header for "Tzadkiel's Quarters" (style-native tint: null)
+    panelBox(282, y0, 204, 22, "interior", null, null),
+    flat([[282, y0 + 22], [486, y0 + 22]], 1.1, PAL.ochreDk),
+    // Gilded door leaf folded open cleanly beside the right bulkhead doorway
+    panelBox(472, y1 - 44, 10, 40, "metal", PAL.sunGold, null),
+    panelBox(282, y1 - 4, 204, 4, "masonry", PAL.stoneMid, null),
   );
 
-  // 2. CHAMBER OF TEARS (x = 514 .. 692): shadow-arched hall, sculpted weeping masks & rimmed basins
+  // 2. CHAMBER OF TEARS (x = 492 .. 662): shadow-arched vaults, paired airlock hatches, weeping masks & basins
   const maskBasin = (mx) =>
     group(
-      facet(P.ellipse(mx, y0 + 44, 10.5, 13.5, 12), PAL.tearsMask, false),
-      facet(P.ellipse(mx - 3.6, y0 + 42, 2.0, 1.3, 7), PAL.tearsShade, false),
-      facet(P.ellipse(mx + 3.6, y0 + 42, 2.0, 1.3, 7), PAL.tearsShade, false),
-      flat([[mx - 3, y0 + 49], [mx + 3, y0 + 49]], 0.9, "#6a6470"),
-      strokes([[[mx - 3.6, y0 + 45], [mx - 3.6, y1 - 34]], [[mx + 3.6, y0 + 45], [mx + 3.6, y1 - 34]]], 0.85, "#a6cde2"),
-      facet([[mx - 13, y1 - 32], [mx + 13, y1 - 32], [mx + 9, y1 - 21], [mx - 9, y1 - 21]], "#767280", false),
-      rect(mx - 11, y1 - 33, 22, 2.2, "#92c4de"),
-      rect(mx - 3.5, y1 - 21, 7, 21, "#54505e"),
-      rect(mx + 7, y1 - 37, 3.4, 4.2, PAL.tarnGold),
+      shape(P.ellipse(mx, y0 + 48, 9.4, 12.2, 12), "masonry", PAL.tearsMask, null),
+      facet(P.ellipse(mx - 3.2, y0 + 46, 1.7, 1.1, 7), PAL.mastDk, false),
+      facet(P.ellipse(mx + 3.2, y0 + 46, 1.7, 1.1, 7), PAL.mastDk, false),
+      flat([[mx - 2.6, y0 + 53], [mx + 2.6, y0 + 53]], 0.8, PAL.mastDk),
+      strokes([[[mx - 3.2, y0 + 49], [mx - 3.2, y1 - 33]], [[mx + 3.2, y0 + 49], [mx + 3.2, y1 - 33]]], 0.75, PAL.oceanMid),
+      shape([[mx - 12, y1 - 32], [mx + 12, y1 - 32], [mx + 8, y1 - 21], [mx - 8, y1 - 21]], "masonry", PAL.stoneMid, null),
+      panelBox(mx - 10, y1 - 33, 20, 2.2, "water", PAL.oceanLit, null),
+      panelBox(mx - 3.2, y1 - 21, 6.4, 21, "masonry", PAL.stoneShd, null),
+      panelBox(mx + 6, y1 - 37, 3.2, 4.0, "metal", PAL.sunGold, null),
     );
   const chamberOfTears = group(
-    rect(514, y0, 178, h, PAL.tearsShade),
-    ...[520, 575, 630].map((ax) => facet(opening(ax, y0 + 18, 54, h - 18, "vault"), PAL.tearsWall, false)),
-    softPool(604, y1 - 30, 58, 30, "#5c4a72", 2, 51),
-    // Paired outer airlock hatches above the Chamber of Tears (Ch. 26 ¶60–67)
-    rect(520, y0, 52, 16, PAL.hullOuter),
-    rect(523, y0 + 2, 22, 11, PAL.hullLit),
-    rect(547, y0 + 2, 22, 11, PAL.hullLit),
-    flat([[546, y0 + 1], [546, y0 + 14]], 1.4, PAL.hullAbyss),
-    flat([[520, y0 + 16], [572, y0 + 16]], 1.2, PAL.hullRim),
-    maskBasin(546),
-    maskBasin(604),
-    maskBasin(660),
-    rect(562, y1 - 17, 84, 8, "#724c60"),
-    rect(566, y1 - 9, 76, 9, "#422d38"),
-    rect(514, y1 - 4, 178, 4, "#4b4456"),
+    panelBox(492, y0, 170, h, "interior", null, null),
+    ...[498, 551, 604].map((ax) => shape(opening(ax, y0 + 26, 52, h - 26, "vault"), "cutaway", null, null)),
+    // Paired outer airlock hatch seals tucked cleanly into upper deck soffit
+    panelBox(506, y0 - 6, 50, 8, "metal", PAL.hullOuter, null),
+    panelBox(509, y0 - 5, 21, 6, "metal", PAL.hullLit, null),
+    panelBox(532, y0 - 5, 21, 6, "metal", PAL.hullLit, null),
+    maskBasin(524),
+    maskBasin(577),
+    maskBasin(630),
+    // Central padded bench
+    panelBox(540, y1 - 16, 74, 7.5, "roof", "#b88a96", null),
+    panelBox(544, y1 - 8.5, 66, 8.5, "masonry", PAL.stoneShd, null),
+    panelBox(492, y1 - 4, 170, 4, "masonry", PAL.stoneMid, null),
   );
 
-  // 3. THE HIERODULES' STATEROOM (x = 698 .. 876): freezing aquamarine/viridian fluid light, crooked mottled slabs & streamers (clear below title!)
+  // 3. THE HIERODULES' STATEROOM (x = 752 .. 916): style-native cutaway header + aquamarine dado
   const hierodulesRoom = group(
-    rect(698, y0, 178, h, PAL.hieroDeep),
-    facet([[698, y0], [876, y0], [876, y0 + 58], [698, y0 + 70]], "#19444a", false),
-    S.shaft([732, y0 + 24], [842, y0 + 24], [-10, h - 26], PAL.hieroLit, 0.28),
-    facet([[704, y1], [716, y1 - 54], [734, y1 - 50], [724, y1]], PAL.ivorySlab, false),
-    facet([[704, y1], [710, y1 - 53], [716, y1 - 54], [712, y1]], PAL.tarnGold, false),
-    facet([[838, y1], [850, y1 - 60], [872, y1 - 56], [864, y1]], PAL.ivorySlab, false),
-    facet([[852, y1], [860, y1 - 58], [872, y1 - 56], [864, y1]], PAL.tarnGold, false),
-    facet([[756, y1], [764, y1 - 15], [798, y1 - 13], [804, y1]], "#b8b094", false),
-    // Weightless tattered streamers starting below the room heading so zero letters touch them!
-    ...times(6, (i) => {
-      const sx = 716 + i * 28;
-      const len = 24 + (i % 3) * 10;
-      return pen([[sx, y0 + 36], [sx + (i % 2 ? 6 : -5), y0 + 36 + len * 0.5], [sx + (i % 2 ? -3 : 4), y0 + 36 + len]], 1.9, {
-        tint: i % 2 ? PAL.tarnGold : "#88d4cc",
-        press: [1, 0.3],
+    panelBox(752, y0, 164, h, "cutaway", null, null),
+    panelBox(752, y0 + 48, 164, h - 52, "interior", PAL.hieroWash, null),
+    shape([[762, y1 - 4], [772, y1 - 52], [788, y1 - 48], [780, y1 - 4]], "masonry", PAL.stoneLit, null),
+    facet([[763, y1 - 4], [768, y1 - 50], [773, y1 - 51], [770, y1 - 4]], PAL.sunGold, false),
+    shape([[878, y1 - 4], [888, y1 - 56], [906, y1 - 52], [898, y1 - 4]], "masonry", PAL.stoneLit, null),
+    facet([[890, y1 - 4], [896, y1 - 53], [905, y1 - 51], [898, y1 - 4]], PAL.sunGold, false),
+    shape([[808, y1 - 4], [816, y1 - 14], [848, y1 - 12], [854, y1 - 4]], "masonry", PAL.stoneMid, null),
+    // Weightless hanging ribbon streamers cleanly below the heading
+    ...times(5, (i) => {
+      const sx = 772 + i * 30;
+      const len = 20 + (i % 3) * 7;
+      return pen([[sx, y0 + 50], [sx + (i % 2 ? 4 : -4), y0 + 50 + len * 0.5], [sx + (i % 2 ? -3 : 4), y0 + 50 + len]], 1.35, {
+        tint: i % 2 ? PAL.ochreDk : PAL.hieroAccent,
+        press: [1, 0.35],
       });
     }),
-    rect(698, y1 - 4, 178, 4, "#2a565a"),
+    panelBox(752, y1 - 4, 164, 4, "masonry", PAL.stoneMid, null),
   );
 
-  // 4. SEVERIAN'S NEW STATEROOM (x = 882 .. 1018): rich mahogany wainscoting, warm lantern halo, dawn meadow wall-picture & balneary mirror
+  // 4. SEVERIAN'S NEW STATEROOM (x = 922 .. 1036): wainscot, dawn-meadow painting & silver mirror
   const newStateroom = group(
-    rect(882, y0, 136, h, "#5a3c24"),
-    paneling(884, y0, 132, h, 16, "#442c18", "#3a2414"),
-    cabinLantern(950, y0 + 24, 42, PAL.cabinGlow, 19),
-    // Sunlit dawn-meadow picture above the stepped settee (Ch. 24 ¶44)
-    rect(894, y0 + 38, 62, 40, PAL.tarnGold),
-    rect(897, y0 + 41, 56, 18, "#7aa8cc"),
-    facet([[897, y0 + 59], [920, y0 + 53], [953, y0 + 57], [953, y0 + 75], [897, y0 + 75]], PAL.meadowLit, false),
-    rect(892, y1 - 24, 66, 11, "#7c463c"),
-    rect(892, y1 - 13, 66, 13, "#542e28"),
-    // Polished balneary mirror (Ch. 25 ¶10)
-    rect(976, y0 + 38, 26, 42, PAL.tarnGold),
-    rect(979, y0 + 41, 20, 36, "#a8c6d4"),
-    flat([[982, y0 + 46], [995, y0 + 58]], 1.4, "#eef8fc"),
-    rect(882, y1 - 4, 136, 4, PAL.oakShade),
+    panelBox(922, y0, 114, h, "cutaway", null, null),
+    paneling(924, y0 + 40, 110, h - 40, 16, PAL.stoneShd, PAL.stoneMid),
+    cabinLantern(979, y0 + 40),
+    // Sunlit dawn-meadow picture above stepped settee
+    panelBox(932, y0 + 50, 50, 30, "metal", PAL.sunGold, null),
+    panelBox(935, y0 + 53, 44, 12, "glass", PAL.skyPortal, null),
+    shape([[935, y0 + 65], [954, y0 + 60], [979, y0 + 64], [979, y0 + 77], [935, y0 + 77]], "interior", PAL.leafLt, null),
+    panelBox(934, y1 - 22, 52, 10, "roof", "#bf8074", null),
+    panelBox(934, y1 - 12, 52, 12, "masonry", PAL.oakShade, null),
+    // Polished silver balneary mirror
+    panelBox(996, y0 + 50, 24, 34, "metal", PAL.sunGold, null),
+    panelBox(999, y0 + 53, 18, 28, "glass", PAL.glassTint, null),
+    flat([[1002, y0 + 57], [1013, y0 + 68]], 1.0, PAL.sailLit),
+    panelBox(922, y1 - 4, 114, 4, "masonry", PAL.oakMid, null),
   );
 
-  // 5. SEVERIAN'S FIRST STATEROOM & DARK GANGWAY (x = 1024 .. 1192)
+  // 5. SEVERIAN'S FIRST STATEROOM & GANGWAY (x = 1042 .. 1200)
   const oldStateroom = group(
-    rect(1024, y0, 100, h, "#52351c"),
-    paneling(1026, y0, 96, h, 16, "#3c2512", "#342010"),
-    cabinLantern(1074, y0 + 38, 32, PAL.cabinGlow, 23),
-    // Writing desk, parchment, candle & welded lead coffer
-    rect(1042, y1 - 26, 48, 5, "#744926"),
-    rect(1045, y1 - 21, 5, 21, "#3b2210"),
-    rect(1082, y1 - 21, 5, 21, "#3b2210"),
-    rect(1054, y1 - 36, 18, 10, "#868e9c"),
-    flat([[1054, y1 - 31], [1072, y1 - 31]], 1.2, "#3c424c"),
-    rect(1076, y1 - 34, 2.6, 8, "#fbf2d8"),
-    facet(P.flame(1077.3, y1 - 34, 4, 8), "#ffbe3b", false),
-    // Dark gangway outside stateroom
-    rect(1126, y0, 66, h, "#131822"),
-    paneling(1128, y0, 62, h, 14, "#0d111a"),
-    oliveDoor(1130, y1, 14, 44),
-    facet(P.circle(1168, y1 - 32, 2.4, 8), "#e85432", false),
-    rect(1024, y1 - 4, 168, 4, PAL.oakShade),
+    panelBox(1042, y0, 96, h, "cutaway", null, null),
+    paneling(1044, y0 + 40, 92, h - 40, 15, PAL.stoneShd, PAL.stoneMid),
+    cabinLantern(1090, y0 + 40),
+    // Writing desk, welded lead coffer & candle
+    panelBox(1062, y1 - 25, 48, 5, "masonry", PAL.oakMid, null),
+    panelBox(1065, y1 - 20, 4.5, 20, "masonry", PAL.oakShade, null),
+    panelBox(1102, y1 - 20, 4.5, 20, "masonry", PAL.oakShade, null),
+    panelBox(1072, y1 - 35, 18, 10, "metal", PAL.hullOuter, null),
+    flat([[1072, y1 - 30], [1090, y1 - 30]], 1.0, PAL.mastDk),
+    panelBox(1095, y1 - 33, 2.5, 8, "cutaway", PAL.hallCream, null),
+    shape(P.flame(1096.2, y1 - 33, 3.6, 7.2), "metal", PAL.sunGold, null),
+    // Narrow gangway outside stateroom with olive speaking-lock door & bow porthole
+    panelBox(1142, y0, 60, h, "interior", null, null),
+    paneling(1144, y0, 52, h, 14, PAL.mastMid),
+    oliveDoor(1148, y1, 14, 42),
+    shape(P.circle(1182, y0 + 54, 7.5, 12), "metal", PAL.ochreDk, null),
+    shape(P.circle(1182, y0 + 54, 5.2, 12), "glass", PAL.skyPortal, null),
+    panelBox(1042, y1 - 4, 158, 4, "masonry", PAL.oakMid, null),
   );
 
-  // Structural bulkheads + dedicated 28u dark floor-beam band A (y = 564 .. 592)
+  // Structural steel bulkheads pierced by real floor-level connecting doorways (y = 524..560),
+  // plus split floor-beam band A cleanly broken around the open Common Airshaft (x = 668..746)!
   const dividers = [
-    rect(508, y0, 6, h, PAL.bulkhead),
-    rect(692, y0, 6, h, PAL.bulkhead),
-    rect(876, y0, 6, h, PAL.bulkhead),
-    rect(1018, y0, 6, h, PAL.bulkhead),
-    rect(1122, y0, 4, h, PAL.bulkhead),
-    rect(264, y1, 944, L.t2Top - y1, PAL.bulkheadBand),
-    flat([[264, y1], [1208, y1]], 1.5, PAL.bulkheadEdge),
-    flat([[264, L.t2Top], [1208, L.t2Top]], 1.3, PAL.bulkheadEdge),
+    bulkheadWithDoor(486, y0, y1 - 4, 6, 40, "pointed", PAL.ochreDk),
+    bulkheadWithDoor(916, y0, y1 - 4, 6, 38, "round", PAL.mastDk),
+    bulkheadWithDoor(1036, y0, y1 - 4, 6, 36, "vault", PAL.mastDk),
+    bulkheadWithDoor(1138, y0, y1 - 4, 4, 38, "rect", PAL.oliveDark),
+    // Split horizontal Tier 1/2 deck slab around open Common Airshaft
+    shape([[266, y1], [668, y1], [668, L.t2Top], [268, L.t2Top]], "metal", PAL.bulkheadBand, "cross"),
+    shape([[746, y1], [1210, y1], [1206, L.t2Top], [746, L.t2Top]], "metal", PAL.bulkheadBand, "cross"),
+    line([[268, y1], [668, y1]], 1.5, "deck"),
+    line([[746, y1], [1206, y1]], 1.5, "deck"),
+    line([[270, L.t2Top], [668, L.t2Top]], 1.3, "deck"),
+    line([[746, L.t2Top], [1204, L.t2Top]], 1.3, "deck"),
   ];
 
   return group(tzadkielQuarters, chamberOfTears, hierodulesRoom, newStateroom, oldStateroom, dividers);
 }
 
-// ── Vertical Spine: Common Airshaft (x = 666 .. 748, y = 592 .. 868) ────────
+// ── Unbroken Vertical Spine: Common Airshaft (x = 668 .. 746, Weather Deck y = 424 .. Keel y = 862!) ──
 function drawCommonAirshaft() {
   const x0 = L.shaftL;
   const x1 = L.shaftR;
   const w = x1 - x0;
-  const y0 = L.t2Top;
-  const y1 = L.t3Bot;
+  const yTop = L.deckY;
+  const yBot = L.t3Bot - 6; // Keel deck floor at y = 862!
 
-  const mistBands = [
-    smooth([[x0 + 4, 668], [x0 + 28, 654], [x0 + 56, 670], [x1 - 4, 660], [x1 - 4, 694], [x0 + 4, 698]], 10, true),
-    smooth([[x0 + 4, 742], [x0 + 36, 728], [x0 + 62, 748], [x1 - 4, 738], [x1 - 4, 774], [x0 + 4, 778]], 10, true),
-    smooth([[x0 + 4, 814], [x0 + 30, 800], [x0 + 58, 820], [x1 - 4, 808], [x1 - 4, 850], [x0 + 4, 854]], 10, true),
-  ];
-
-  const walkways = [652, 706, 780, 844].map((wy) =>
+  // Horizontal metal shaft landings at each mid-level & deck doorway threshold
+  const landing = (lx, ly, lw) =>
     group(
-      rect(x0, wy, 20, 4, PAL.hullLit),
-      rect(x1 - 20, wy, 20, 4, PAL.hullLit),
-      strokes([[[x0 + 2, wy - 10], [x0 + 20, wy - 10]], [[x1 - 20, wy - 10], [x1 - 2, wy - 10]]], 1.0, PAL.hullRim),
-    ),
+      panelBox(lx, ly, lw, 4.5, "metal", PAL.hullOuter, null),
+      flat([[lx, ly], [lx + lw, ly]], 1.0, PAL.mastDk),
+    );
+
+  // Recessed vertical iron service ladder along far-right shaft wall connecting Tier 1 landing (560)
+  // down cleanly through the open mist gallery ("Common Airshaft" title bay) to Tier 2 stair landing (638)!
+  const serviceLadder = group(
+    flat([[x1 - 9, 560], [x1 - 9, 638]], 1.4, PAL.mastDk),
+    flat([[x1 - 3, 560], [x1 - 3, 638]], 1.4, PAL.mastDk),
+    strokes(times(9, (k) => [[x1 - 9, 566 + k * 8.5], [x1 - 3, 566 + k * 8.5]]), 0.9, PAL.mastDk),
   );
+
+  // Continuous solid engraved companionway stair flights from Weather Deck hatch (426) straight to Keel Floor (862)!
   const stairs = group(
-    line([[x0 + 18, 600], [x1 - 18, 652], [x0 + 18, 706], [x1 - 18, 780], [x0 + 18, 844]], 1.4, "stair"),
+    // Tier 1 upper flight: Weather Deck hatch -> mid-Tier 1 landing
+    shaftStairFlight(x1 - 6, 428, x0 + 6, 492, 7),
+    landing(x0, 492, 22),
+    // Tier 1 lower flight: mid-Tier 1 landing -> Tier 1 doorway threshold floor (560)
+    shaftStairFlight(x0 + 18, 492, x1 - 6, 560, 7),
+    landing(x0, 560, w),
+    // Calm mist vestibule (564..638) with right-wall vertical iron service ladder (ZERO lines behind "Common Airshaft"!)
+    serviceLadder,
+    landing(x1 - 24, 638, 24),
+    // Tier 2 lower flight: Tier 2 mid-landing -> Tier 2 doorway threshold floor (704)
+    shaftStairFlight(x1 - 18, 638, x0 + 6, 704, 7),
+    landing(x0, 704, w),
+    // Tier 3 upper flight: Tier 2 doorway floor -> mid-Tier 3 landing (782)
+    shaftStairFlight(x0 + 18, 708, x1 - 6, 782, 8),
+    landing(x1 - 22, 782, 22),
+    // Tier 3 lower flight: mid-Tier 3 landing -> SOLIDLY SEATED ON KEEL DECK FLOOR (862)!
+    shaftStairFlight(x1 - 16, 782, x0 + 8, yBot - 4, 8),
+    // Solid steel keel base plinth anchoring the bottom stair stringer onto the keel floor
+    panelBox(x0 + 2, yBot - 4, 24, 4, "metal", PAL.mastMid, null),
   );
+
+  // Left & right steel shaft walls cleanly pierced by arched doorway openings at EVERY deck tier!
+  const wallRuns = (wx, side) =>
+    group(
+      // Weather deck coaming to Tier 1 doorway top (442..524)
+      panelBox(wx, L.t1Top, 6, 82, "metal", PAL.bulkhead, null),
+      // Tier 1 floor slab band to Tier 2 doorway top (560..668)
+      panelBox(wx, L.t1Bot - 4, 6, 108, "metal", PAL.bulkhead, null),
+      // Tier 2 floor slab band to Tier 3 doorway top (704..826)
+      panelBox(wx, L.t2Bot - 4, 6, 122, "metal", PAL.bulkhead, null),
+      // Framed doorway headers & jamb indicators at Tiers 1, 2, and 3
+      strokes(
+        [
+          [[wx - 1, 524], [wx + 7, 524]],
+          [[wx - 1, 668], [wx + 7, 668]],
+          [[wx - 1, 826], [wx + 7, 826]],
+          [[side === "L" ? wx + 6 : wx, 524], [side === "L" ? wx + 6 : wx, 560]],
+          [[side === "L" ? wx + 6 : wx, 668], [side === "L" ? wx + 6 : wx, 704]],
+          [[side === "L" ? wx + 6 : wx, 826], [side === "L" ? wx + 6 : wx, yBot]],
+        ],
+        1.1,
+        PAL.mastDk,
+      ),
+    );
 
   return group(
-    rect(x0, y0, w, y1 - y0, PAL.shaftDeep),
-    rect(x0 + 12, y0, w - 24, y1 - y0, PAL.shaftMid),
-    ...mistBands.map((pts) => glow(pts, PAL.shaftMist)),
-    walkways,
+    panelBox(x0, yTop, w, yBot - yTop, "cutaway", null, null),
+    // Subtle mist strata lines kept below "Common Airshaft" heading (y = 586..630)
+    strokes(
+      [
+        smooth([[x0 + 6, 664], [x0 + 34, 659], [x1 - 6, 666]], 12),
+        smooth([[x0 + 6, 746], [x0 + 40, 740], [x1 - 6, 748]], 12),
+        smooth([[x0 + 6, 820], [x0 + 36, 814], [x1 - 6, 822]], 12),
+      ],
+      0.65,
+      PAL.shaftMist,
+    ),
     stairs,
-    rect(x0 - 4, y0, 4, y1 - y0, PAL.bulkhead),
-    rect(x1, y0, 4, y1 - y0, PAL.bulkhead),
+    wallRuns(x0 - 6, "L"),
+    wallRuns(x1, "R"),
   );
 }
 
@@ -258,135 +359,162 @@ function drawMiddleTier() {
   const y1 = L.t2Bot;
   const h = y1 - y0;
 
-  // 1. STARSHIP INFIRMARY (x = 278 .. 376): tiled bay, cool lamp halo, medical cot & ointment cabinet
+  // 1. STARSHIP INFIRMARY (x = 278 .. 376) — left edge tapers cleanly inside curved stern hull strake!
   const infirmary = group(
-    rect(278, y0, 98, h, "#293f46"),
-    paneling(280, y0, 94, h, 14, "#1e3036", "#1d2c32"),
-    cabinLantern(326, y0 + 38, 30, "#9ed0dc", 29),
-    rect(290, y1 - 18, 44, 7, PAL.infirmLit),
-    rect(292, y1 - 22, 10, 4, "#eef6f8"),
-    rect(292, y1 - 11, 4, 11, PAL.hullLit),
-    rect(328, y1 - 11, 4, 11, PAL.hullLit),
-    rect(346, y1 - 44, 20, 44, "#486068"),
-    rect(349, y1 - 38, 14, 6, PAL.infirmLit),
-    rect(349, y1 - 26, 14, 6, PAL.tarnGold),
+    shape([[278, y0], [376, y0], [376, y1], [302, y1], [286, y0 + 58]], "cutaway", null, null),
+    paneling(292, y0 + 38, 82, h - 38, 14, PAL.hullMid, PAL.infirmWash),
+    cabinLantern(332, y0 + 42),
+    panelBox(300, y1 - 18, 40, 7, "cutaway", PAL.hallCream, null),
+    panelBox(302, y1 - 22, 9, 4, "cutaway", PAL.sailLit, null),
+    panelBox(302, y1 - 11, 4, 11, "metal", PAL.mastMid, null),
+    panelBox(334, y1 - 11, 4, 11, "metal", PAL.mastMid, null),
+    panelBox(348, y1 - 44, 20, 44, "metal", PAL.hullMid, null),
+    panelBox(351, y1 - 38, 14, 6, "cutaway", PAL.sailLit, null),
+    panelBox(351, y1 - 26, 14, 6, "metal", PAL.sunGold, null),
   );
 
-  // 2. STARSHIP GALLEY (x = 380 .. 478): warm timber mess hall, hearth stove, hanging copper pots & table
+  // 2. STARSHIP GALLEY (x = 380 .. 478)
   const galley = group(
-    rect(380, y0, 98, h, "#4c3520"),
-    paneling(382, y0, 94, h, 14, "#382516", "#301f12"),
-    cabinLantern(434, y0 + 38, 32, PAL.cabinGlow, 31),
-    rect(388, y1 - 34, 24, 34, "#363034"),
-    facet(P.flame(400, y1 - 14, 7, 10), "#f09032", false),
-    rect(392, y1 - 41, 16, 7, "#524a46"),
-    flat([[418, y0 + 42], [462, y0 + 42]], 1.4, PAL.hullLit),
-    strokes([[[424, y0 + 42], [424, y0 + 50]], [[438, y0 + 42], [438, y0 + 49]], [[452, y0 + 42], [452, y0 + 52]]], 1.2, PAL.hullRim),
-    facet(P.circle(424, y0 + 54, 4, 9), "#b67e46", false),
-    facet(P.circle(438, y0 + 53, 3.4, 9), "#c48d52", false),
-    facet(P.circle(452, y0 + 56, 4.4, 9), "#a26e3c", false),
-    rect(422, y1 - 21, 46, 5, PAL.oakMid),
-    rect(428, y1 - 16, 4, 16, PAL.oakShade),
-    rect(460, y1 - 16, 4, 16, PAL.oakShade),
+    panelBox(380, y0, 98, h, "cutaway", null, null),
+    paneling(382, y0 + 38, 94, h - 38, 14, PAL.stoneShd, PAL.stoneMid),
+    cabinLantern(434, y0 + 42),
+    panelBox(388, y1 - 34, 24, 34, "metal", PAL.hullOuter, null),
+    shape(P.flame(400, y1 - 14, 6.5, 9.5), "roof", "#d47c42", null),
+    panelBox(392, y1 - 41, 16, 7, "metal", PAL.mastMid, null),
+    flat([[418, y0 + 46], [462, y0 + 46]], 1.3, PAL.mastDk),
+    strokes([[[424, y0 + 46], [424, y0 + 54]], [[438, y0 + 46], [438, y0 + 53]], [[452, y0 + 46], [452, y0 + 56]]], 1.0, PAL.mastDk),
+    shape(P.circle(424, y0 + 58, 4.0, 9), "metal", PAL.oakMid, null),
+    shape(P.circle(438, y0 + 57, 3.4, 9), "metal", PAL.oakLit, null),
+    shape(P.circle(452, y0 + 60, 4.2, 9), "metal", PAL.oakMid, null),
+    panelBox(422, y1 - 21, 46, 5, "masonry", PAL.oakMid, null),
+    panelBox(428, y1 - 16, 4, 16, "masonry", PAL.oakShade, null),
+    panelBox(460, y1 - 16, 4, 16, "masonry", PAL.oakShade, null),
   );
 
-  // 3. CREW'S QUARTERS WARREN (x = 482 .. 662): Gunnie's, Severian's & Idas's olive-doored cabins
+  // 3. CREW'S QUARTERS WARREN (x = 482 .. 662): partitions stop cleanly below "Crew's Quarters" header!
   const crewsQuarters = group(
-    rect(482, y0, 180, h, "#3a2e22"),
-    paneling(484, y0, 176, h, 15, "#2a2018", "#261d16"),
-    cabinLantern(512, y0 + 18, 28, "#d4a45a", 37),
-    cabinLantern(572, y0 + 18, 30, PAL.cabinGlow, 41),
-    cabinLantern(632, y0 + 18, 28, "#a6b8c4", 43),
+    panelBox(482, y0, 180, h, "cutaway", null, null),
+    paneling(484, y0 + 28, 176, h - 28, 15, PAL.stoneMid, PAL.stoneLit),
+    cabinLantern(512, y0 + 28),
+    cabinLantern(572, y0 + 28),
+    cabinLantern(632, y0 + 28),
     oliveDoor(486, y1, 14, 42),
-    bunkPair(504, y1, 30, "#5c6c7c", "#7c6a58"),
+    bunkPair(504, y1, 30, PAL.hullMid, PAL.stoneMid),
     oliveDoor(545, y1, 14, 42),
-    bunkPair(564, y1, 32, "#8a7a64", "#686258"),
-    rect(546, y0 + 36, 15, 26, "#4c3824"),
+    bunkPair(564, y1, 32, PAL.stoneMid, PAL.hullMid),
+    panelBox(546, y0 + 44, 15, 22, "masonry", PAL.oakMid, null),
     oliveDoor(642, y1, 14, 42),
-    bunkPair(608, y1, 28, "#52666e", "#6e625a"),
-    rect(540, y0, 3, h, PAL.bulkhead),
-    rect(602, y0, 3, h, PAL.bulkhead),
+    bunkPair(608, y1, 28, PAL.berylWash, PAL.stoneMid),
+    // Interior cabin walls stop cleanly at y0+28 so zero vertical lines slice through "Crew's Quarters"!
+    panelBox(540, y0 + 28, 3, h - 28, "metal", PAL.bulkhead, null),
+    panelBox(602, y0 + 28, 3, h - 28, "metal", PAL.bulkhead, null),
   );
 
-  // 4. NARROW ROOM OF SEVERIAN'S SEMBLANCE (x = 752 .. 932): violet-fire arches & looping mirror frames
+  // 4. NARROW ROOM (x = 752 .. 932): authentic architectural paneling, arched semblance mirror,
+  // riveted brass porthole, bolted oak cabin table with stools, and chart bookshelf cabinet!
   const narrowRoom = group(
-    rect(752, y0, 180, h, "#201430"),
-    paneling(754, y0, 176, h, 18, "#160d22"),
-    softPool(842, y0 + 58, 74, 48, PAL.violetMid, 2, 57),
-    ...[768, 816, 864].map((px) =>
-      group(
-        rect(px, y0 + 22, 36, h - 28, "#2c1b40"),
-        flat([[px, y0 + 22], [px + 36, y0 + 22], [px + 36, y1 - 6], [px, y1 - 6], [px, y0 + 22]], 1.0, PAL.violetFire),
-      ),
-    ),
-    rect(752, y1 - 4, 180, 4, "#3b2c4e"),
+    panelBox(752, y0, 180, h, "cutaway", null, null),
+    paneling(754, y0 + 26, 176, h - 26, 16, PAL.stoneShd, PAL.stoneMid),
+    // Architectural pilasters framing left, center & right bays
+    panelBox(762, y0 + 28, 4, h - 32, "masonry", PAL.stoneMid, null),
+    panelBox(810, y0 + 28, 4, h - 32, "masonry", PAL.stoneMid, null),
+    panelBox(874, y0 + 28, 4, h - 32, "masonry", PAL.stoneMid, null),
+    panelBox(922, y0 + 28, 4, h - 32, "masonry", PAL.stoneMid, null),
+    // Left bay: arched bronze semblance mirror niche, sconce lantern & stepped wall console
+    shape(opening(770, y0 + 36, 36, 46, "round"), "metal", PAL.ochreDk, null),
+    shape(opening(773, y0 + 40, 30, 39, "round"), "glass", PAL.glassTint, null),
+    flat([[778, y0 + 50], [797, y0 + 68]], 1.0, PAL.sailLit),
+    panelBox(770, y1 - 24, 36, 5, "masonry", PAL.oakMid, null),
+    panelBox(775, y1 - 19, 4, 15, "masonry", PAL.oakShade, null),
+    panelBox(797, y1 - 19, 4, 15, "masonry", PAL.oakShade, null),
+    // Center bay: riveted circular brass porthole above bolted oak cabin table, stools & brass inkstand
+    shape(P.circle(844, y0 + 48, 12.5, 16), "metal", PAL.ochreDk, null),
+    shape(P.circle(844, y0 + 48, 9.2, 14), "glass", PAL.skyPortal, null),
+    strokes([[[835, y0 + 48], [853, y0 + 48]], [[844, y0 + 39], [844, y0 + 57]]], 0.75, PAL.mastDk),
+    panelBox(820, y1 - 26, 48, 5, "masonry", PAL.oakMid, null),
+    panelBox(825, y1 - 21, 4.5, 17, "masonry", PAL.oakShade, null),
+    panelBox(858, y1 - 21, 4.5, 17, "masonry", PAL.oakShade, null),
+    panelBox(838, y1 - 31, 8, 5, "metal", PAL.sunGold, null),
+    panelBox(814, y1 - 16, 10, 3.5, "masonry", PAL.oakShade, null),
+    panelBox(816, y1 - 12.5, 6, 8.5, "masonry", PAL.oakShade, null),
+    panelBox(864, y1 - 16, 10, 3.5, "masonry", PAL.oakShade, null),
+    panelBox(866, y1 - 12.5, 6, 8.5, "masonry", PAL.oakShade, null),
+    // Right bay: recessed shipboard bookshelf & chart locker with bound folios & brass lantern
+    cabinLantern(898, y0 + 24),
+    panelBox(882, y0 + 42, 34, 42, "masonry", PAL.oakShade, null),
+    panelBox(885, y0 + 45, 28, 11, "interior", PAL.hallCream, null),
+    panelBox(885, y0 + 59, 28, 11, "interior", PAL.hallCream, null),
+    panelBox(885, y0 + 73, 28, 9, "interior", PAL.stoneLit, null),
+    // Bound folio spines on shelves
+    panelBox(887, y0 + 46, 4.5, 9.5, "roof", PAL.crimson, null),
+    panelBox(892, y0 + 47, 4.0, 8.5, "metal", PAL.hullOuter, null),
+    panelBox(897, y0 + 46, 4.5, 9.5, "masonry", PAL.ochreDk, null),
+    panelBox(888, y0 + 60, 5.0, 9.5, "metal", PAL.oliveDark, null),
+    panelBox(894, y0 + 61, 4.5, 8.5, "roof", PAL.crimson, null),
+    panelBox(901, y0 + 61, 9.0, 8.5, "masonry", PAL.oakMid, null),
+    panelBox(882, y1 - 24, 34, 20, "masonry", PAL.oakMid, null),
+    panelBox(752, y1 - 4, 180, 4, "masonry", PAL.stoneMid, null),
   );
 
-  // 5. FORWARD STARSHIP WORKSHOP (x = 938 .. 1106): industrial bulkheads, mounted shipwright tool board & workbenches
+  // 5. FORWARD STARSHIP WORKSHOP (x = 938 .. 1106): mounted shipwright tool board, workbenches & drum
   const workshop = group(
-    rect(938, y0, 168, h, "#272e3a"),
-    paneling(940, y0, 164, h, 16, "#1b202a", "#1a1f28"),
-    cabinLantern(982, y0 + 14, 28, "#d4c89e", 47),
-    cabinLantern(1058, y0 + 14, 28, "#d4c89e", 53),
-    // Dark riveted wall tool board holding distinct shipwright tools (wrenches, hammer, saw, calipers, gear-wheel & copper coil)
-    rect(952, y0 + 39, 134, 23, "#181d26"),
-    flat([[952, y0 + 39], [1086, y0 + 39], [1086, y0 + 62], [952, y0 + 62], [952, y0 + 39]], 1.0, PAL.hullLit),
-    // Heavy spanner wrench
-    flat([[962, y0 + 45], [974, y0 + 56]], 2.6, "#8a98ae"),
-    facet(P.circle(962, y0 + 45, 3.6, 8), "#8a98ae", false),
-    facet(P.circle(960, y0 + 43, 1.8, 7), "#181d26", false),
-    // Cross-peen shipwright hammer
-    flat([[988, y0 + 45], [988, y0 + 58]], 2.2, "#8e663b"),
-    rect(982, y0 + 43, 12, 4.4, "#92a0b4"),
-    // Handsaw with wooden grip
-    facet([[1002, y0 + 45], [1024, y0 + 47], [1024, y0 + 53], [1002, y0 + 55]], "#8492a6", false),
-    rect(998, y0 + 45, 5, 10, "#8a5a30"),
-    // Curved dividers / calipers
-    strokes([[[1036, y0 + 43], [1031, y0 + 57]], [[1036, y0 + 43], [1042, y0 + 57]]], 1.8, "#98a6ba"),
-    // Spare brass gear-wheel & coiled copper wire
-    facet(P.circle(1056, y0 + 50, 6.0, 10), "#b88a44", false),
-    facet(P.circle(1056, y0 + 50, 2.3, 8), "#181d26", false),
-    pen(P.circle(1074, y0 + 50, 5.2, 12), 1.8, { tint: "#c47c44", press: [1, 1] }),
-    // Heavy bolted steel workbenches + tabletop vise + storeroom drum
-    rect(950, y1 - 24, 56, 6, PAL.hullLit),
-    rect(954, y1 - 18, 5, 18, PAL.hullMid),
-    rect(998, y1 - 18, 5, 18, PAL.hullMid),
-    rect(958, y1 - 31, 10, 7, "#647286"),
-    rect(1018, y1 - 24, 58, 6, PAL.hullLit),
-    rect(1022, y1 - 18, 5, 18, PAL.hullMid),
-    rect(1068, y1 - 18, 5, 18, PAL.hullMid),
-    barrel(1090, y1, 16, 24, "#4e5662"),
+    panelBox(938, y0, 168, h, "cutaway", null, null),
+    paneling(940, y0 + 26, 164, h - 26, 16, PAL.hullMid, PAL.hullLit),
+    cabinLantern(982, y0 + 22),
+    cabinLantern(1058, y0 + 22),
+    // Mounted tool board (wrench, hammer, handsaw, calipers, gear & copper coil)
+    panelBox(952, y0 + 42, 134, 22, "interior", PAL.hullMid, null),
+    flat([[962, y0 + 48], [974, y0 + 58]], 2.2, PAL.mastDk),
+    shape(P.circle(962, y0 + 48, 3.2, 8), "metal", PAL.mastMid, null),
+    flat([[988, y0 + 48], [988, y0 + 60]], 2.0, PAL.oakShade),
+    panelBox(982, y0 + 46, 12, 4.2, "metal", PAL.mastDk, null),
+    shape([[1002, y0 + 48], [1024, y0 + 50], [1024, y0 + 56], [1002, y0 + 58]], "metal", PAL.hullLit, null),
+    panelBox(998, y0 + 48, 5, 10, "masonry", PAL.oakMid, null),
+    strokes([[[1036, y0 + 46], [1031, y0 + 59]], [[1036, y0 + 46], [1042, y0 + 59]]], 1.5, PAL.mastDk),
+    shape(P.circle(1056, y0 + 53, 5.6, 10), "metal", PAL.sunGold, null),
+    pen(P.circle(1074, y0 + 53, 4.8, 12), 1.5, { tint: PAL.crimson, press: [1, 1] }),
+    // Bolted steel workbenches & drum
+    panelBox(950, y1 - 24, 56, 6, "metal", PAL.hullOuter, null),
+    panelBox(954, y1 - 18, 5, 18, "metal", PAL.mastMid, null),
+    panelBox(998, y1 - 18, 5, 18, "metal", PAL.mastMid, null),
+    panelBox(958, y1 - 31, 10, 7, "metal", PAL.mastDk, null),
+    panelBox(1018, y1 - 24, 58, 6, "metal", PAL.hullOuter, null),
+    panelBox(1022, y1 - 18, 5, 18, "metal", PAL.mastMid, null),
+    panelBox(1068, y1 - 18, 5, 18, "metal", PAL.mastMid, null),
+    barrel(1090, y1, 16, 24, PAL.hullOuter),
   );
 
-  // 6. BREACHED FORWARD BULKHEAD (x = 1110 .. 1196): blown hull rent venting organic crystalline frost plume!
-  const frostRnd = dice(209);
-  const frostMotes = times(28, () => [1142 + frostRnd(0, 86), 392 + frostRnd(0, 114)]);
-  const breachChamber = group(
-    rect(1110, y0, 86, h, "#0e1422"),
-    rect(1110, y0 + 4, 12, h - 4, PAL.hullLit),
-    flat([[1116, y0 + 4], [1116, y1]], 1.4, PAL.hullAbyss),
-    facet([[1174, y0 + 24], [1204, y0 + 16], [1212, y0 + 58], [1196, y0 + 92], [1168, y0 + 76]], PAL.void0, false),
-    K.belongs(
-      "tz-sail/breach",
-      glow(
-        smooth([[1158, y0 + 52], [1192, y0 + 20], [1210, 424], [1174, 404], [1140, 416], [1132, y0 + 44]], 14, true),
-        "#d4ecfa",
-      ),
-      facet(P.joined(frostMotes.map(([fx, fy]) => P.diamond(fx, fy, 1.35, 1.35))), "#f4fbff", false),
+  // 6. FORWARD BOW STRUCTURAL CHAIN-LOCKER (strictly contained INSIDE curved bow armor strakes!)
+  const bowLocker = group(
+    shape([[1110, y0], [1196, y0], [1168, y1], [1110, y1]], "interior", null, "diagonal"),
+    strokes(
+      [
+        [[1124, y0 + 4], [1124, y1 - 4]],
+        [[1144, y0 + 4], [1144, y1 - 4]],
+        [[1164, y0 + 4], [1156, y1 - 4]],
+      ],
+      1.0,
+      PAL.mastMid,
     ),
+    barrel(1134, y1 - 4, 18, 22, PAL.oakShade),
   );
 
+  // Bulkheads with floor-level connecting doorways + split floor-beam band B around open Common Airshaft!
   const dividers = [
-    rect(376, y0, 4, h, PAL.bulkhead),
-    rect(478, y0, 4, h, PAL.bulkhead),
-    rect(932, y0, 6, h, PAL.bulkhead),
-    rect(1106, y0, 4, h, PAL.bulkhead),
-    rect(294, y1, 886, L.t3Top - y1, PAL.bulkheadBand),
-    flat([[294, y1], [1180, y1]], 1.5, PAL.bulkheadEdge),
-    flat([[294, L.t3Top], [1180, L.t3Top]], 1.3, PAL.bulkheadEdge),
+    bulkheadWithDoor(376, y0, y1 - 4, 4, 34, "rect", PAL.mastDk),
+    bulkheadWithDoor(478, y0, y1 - 4, 4, 34, "rect", PAL.mastDk),
+    bulkheadWithDoor(932, y0, y1 - 4, 6, 36, "round", PAL.mastDk),
+    bulkheadWithDoor(1106, y0, y1 - 4, 4, 34, "rect", PAL.mastDk),
+    // Split Tier 2/3 deck slab around open Common Airshaft (x = 668..746)
+    shape([[296, y1], [668, y1], [668, L.t3Top], [306, L.t3Top]], "metal", PAL.bulkheadBand, "cross"),
+    shape([[746, y1], [1182, y1], [1172, L.t3Top], [746, L.t3Top]], "metal", PAL.bulkheadBand, "cross"),
+    line([[298, y1], [668, y1]], 1.5, "deck"),
+    line([[746, y1], [1180, y1]], 1.5, "deck"),
+    line([[308, L.t3Top], [668, L.t3Top]], 1.3, "deck"),
+    line([[746, L.t3Top], [1170, L.t3Top]], 1.3, "deck"),
   ];
 
-  return group(infirmary, galley, crewsQuarters, narrowRoom, workshop, breachChamber, dividers);
+  return group(infirmary, galley, crewsQuarters, narrowRoom, workshop, bowLocker, dividers);
 }
 
 // ── Tier 3: Starship Vivarium, Zak's Habitat, Gunnie's Cranny, Cargo Bay & Jibers' Stores ──
@@ -395,128 +523,126 @@ function drawLowerHolds() {
   const y1 = L.t3Bot;
   const h = y1 - y0;
 
-  // 1. STARSHIP VIVARIUM & ZAK'S HABITAT (x = 326 .. 570): glacier cliff, tumbling waterfall, filmy waving trees & dune (Ch. 4 ¶8)
-  const filmyTree = (bx, by, hTree, lean, seed) => {
+  // 1. STARSHIP VIVARIUM & ZAK'S HABITAT (x = 326 .. 570): glacier cliff, waterfall, filmy trees, dune & dome barrier
+  const filmyTree = (bx, by, hTree, lean) => {
     const topX = bx + lean;
     const topY = by - hTree;
     return group(
-      // Slender organically curved trunk & branches
-      pen([[bx, by], [bx + lean * 0.4, by - hTree * 0.55], [topX, topY]], 1.8, { tint: "#465848", press: [1.1, 0.45] }),
-      pen([[bx + lean * 0.45, by - hTree * 0.52], [topX - 9, topY + 9]], 1.0, { tint: "#4e6450", press: [1, 0.35] }),
-      pen([[bx + lean * 0.55, by - hTree * 0.62], [topX + 9, topY + 10]], 1.0, { tint: "#4e6450", press: [1, 0.35] }),
-      // Translucent wispy filmy foliage sprays waving in the mist
-      softPool(topX, topY + 6, 15, 11, "#629c78", 2, seed),
-      glow(smooth([[topX - 15, topY + 12], [topX - 9, topY - 4], [topX + 2, topY - 8], [topX + 14, topY + 2], [topX + 11, topY + 16], [topX - 4, topY + 14]], 8, true), "#88c49a"),
-      // Delicate drooping feathery willow/fern fronds
+      pen([[bx, by], [bx + lean * 0.4, by - hTree * 0.55], [topX, topY]], 1.5, { tint: PAL.oakShade, press: [1.0, 0.45] }),
+      shape(
+        smooth([[topX - 13, topY + 11], [topX - 8, topY - 4], [topX + 2, topY - 7], [topX + 12, topY + 2], [topX + 9, topY + 14], [topX - 4, topY + 13]], 8, true),
+        "interior",
+        PAL.leafLt,
+        null,
+      ),
       strokes(
         [
-          [[topX - 10, topY + 2], [topX - 14, topY + 14], [topX - 12, topY + 22]],
-          [[topX - 4, topY - 3], [topX - 7, topY + 10], [topX - 5, topY + 20]],
-          [[topX + 3, topY - 4], [topX + 5, topY + 9], [topX + 8, topY + 19]],
-          [[topX + 9, topY + 1], [topX + 13, topY + 13], [topX + 15, topY + 21]],
+          [[topX - 8, topY + 4], [topX - 11, topY + 15]],
+          [[topX + 1, topY - 1], [topX + 3, topY + 12]],
+          [[topX + 8, topY + 3], [topX + 11, topY + 14]],
         ],
-        0.9,
-        "#9cd6aa",
+        0.75,
+        PAL.leafDk,
       ),
     );
   };
   const vivarium = group(
-    facet([[326, y0], [570, y0], [570, y1], [428, y1], [362, y1 - 40]], "#142224", false),
-    S.shaft([372, y0 + 2], [534, y0 + 2], [-6, h - 6], "#2c5456", 0.22),
-    // Layered faceted glacier & rocky cliff shelf feeding the waterfall
-    facet([[334, y1 - 36], [358, y0 + 38], [392, y0 + 48], [418, y0 + 58], [416, y1 - 16], [366, y1 - 18]], "#7baac4", false),
-    facet([[358, y0 + 38], [392, y0 + 48], [418, y0 + 58], [396, y0 + 68], [372, y1 - 18], [352, y1 - 24]], "#cde8f6", false),
-    facet([[398, y0 + 56], [422, y0 + 60], [420, y1 - 14], [400, y1 - 14]], "#3b525e", false),
-    // Tumbling waterfall spilling forward off the glacier cliff edge into a foaming plunge pool!
-    facet(
-      smooth([[410, y0 + 56], [423, y0 + 59], [430, y0 + 78], [436, y1 - 14], [422, y1 - 14], [418, y0 + 78]], 8, true),
-      "#74bcd8",
-      false,
+    // Strictly tucked inside the curved stern hull armor (x=316 at y=736 curving smoothly to x=424 at y=862)
+    shape([[318, y0], [570, y0], [570, y1 - 6], [424, y1 - 6], [372, y1 - 44], [344, y0 + 42]], "cutaway", null, null),
+    // Faceted glacier & cliff shelf strictly inside the stern armor strakes!
+    shape([[366, y1 - 42], [374, y0 + 44], [398, y0 + 48], [418, y0 + 58], [416, y1 - 14], [396, y1 - 16]], "glass", PAL.skyPortal, null),
+    facet([[374, y0 + 44], [398, y0 + 48], [418, y0 + 58], [398, y0 + 68], [386, y1 - 24], [369, y1 - 38]], PAL.sailLit, false),
+    shape([[402, y0 + 56], [422, y0 + 60], [420, y1 - 12], [402, y1 - 12]], "masonry", PAL.hullOuter, null),
+    // Tumbling waterfall & wave-hatched plunge pool
+    shape(
+      smooth([[412, y0 + 56], [424, y0 + 59], [431, y0 + 78], [437, y1 - 12], [423, y1 - 12], [419, y0 + 78]], 8, true),
+      "water",
+      PAL.oceanLit,
+      "wave",
     ),
-    strokes(
-      [
-        [[414, y0 + 58], [423, y0 + 74], [426, y1 - 16]],
-        [[419, y0 + 60], [427, y0 + 82], [431, y1 - 15]],
-        [[423, y0 + 65], [431, y0 + 90], [434, y1 - 14]],
-      ],
-      1.15,
-      "#eefaff",
-    ),
-    softPool(429, y1 - 14, 16, 8, "#d4f2fc", 2, 63),
-    facet(P.ellipse(429, y1 - 10, 20, 4.6, 13), "#5ca4c2", false),
-    flat([[415, y1 - 11], [442, y1 - 11]], 1.0, "#dcf6ff"),
-    // Filmy trees waving gently at the edge of the glacier
-    filmyTree(384, y1 - 14, 52, -4, 59),
-    filmyTree(403, y1 - 12, 46, 5, 65),
-    // Sterile wind-carved yellow desert dune
-    facet(smooth([[446, y1 - 6], [464, y1 - 30], [486, y1 - 16], [496, y1 - 6]], 8, true), "#cfa858", false),
-    facet(smooth([[464, y1 - 30], [476, y1 - 20], [494, y1 - 6], [472, y1 - 6]], 6, true), "#9e7a34", false),
-    // Shimmering circular invisible barrier of Zak's Vivarium Habitat
-    softPool(522, y1 - 38, 40, 40, PAL.berylGlow, 2, 61),
-    facet(arc(522, y1 - 6, 35, 52, 180, 360, 17).concat([[557, y1 - 6], [487, y1 - 6]]), "#284b50", false),
-    pen(arc(522, y1 - 6, 35, 52, 180, 360, 17), 1.6, { tint: "#9ce8dc", press: [1, 1] }),
-    facet(P.ellipse(522, y1 - 6, 35, 5.5, 13), "#6e5c42", false),
+    shape(P.ellipse(430, y1 - 10, 20, 4.6, 13), "water", PAL.oceanMid, "wave"),
+    filmyTree(394, y1 - 16, 46, -3),
+    filmyTree(410, y1 - 12, 42, 4),
+    // Wind-carved yellow desert dune
+    shape(smooth([[448, y1 - 6], [466, y1 - 30], [486, y1 - 16], [496, y1 - 6]], 8, true), "masonry", PAL.cargoAmber, null),
+    // Domed invisible circular habitat barrier (empty architectural enclosure at rest!)
+    shape(arc(522, y1 - 6, 35, 52, 180, 360, 17).concat([[557, y1 - 6], [487, y1 - 6]]), "glass", PAL.glassTint, null),
+    line(arc(522, y1 - 6, 35, 52, 180, 360, 17), 1.1, "guide"),
+    shape(P.ellipse(522, y1 - 6, 35, 5.5, 13), "masonry", PAL.stoneMid, null),
   );
 
   // 2. GUNNIE'S MECHANICAL HIDING CRANNY (x = 574 .. 662)
+  // Calm style-native cutaway header (y = 736..782) for engraved "Gunnie's Cranny" label above
+  // interlocking shipboard drive cogwheels & warm timber-braced crawlspace nook (NO pink wedge!).
+  const gearSpokes = (cx, cy, r, n = 8) =>
+    strokes(
+      times(n, (i) => {
+        const a = (i / n) * Math.PI * 2;
+        return [
+          [cx + Math.cos(a) * (r * 0.35), cy + Math.sin(a) * (r * 0.35)],
+          [cx + Math.cos(a) * (r + 2.4), cy + Math.sin(a) * (r + 2.4)],
+        ];
+      }),
+      1.1,
+      PAL.mastDk,
+    );
   const cranny = group(
-    rect(574, y0, 88, h, "#10131b"),
-    facet(P.circle(604, y0 + 26, 22, 15), "#222938", false),
-    facet(P.circle(642, y0 + 22, 16, 13), "#2a3346", false),
-    facet(P.circle(604, y0 + 26, 8, 9), "#10131b", false),
-    flat([[604, y0], [604, y0 + 52]], 3.0, "#38445c"),
-    facet([[578, y1 - 6], [578, y0 + 54], [658, y0 + 28], [658, y1 - 6]], PAL.crannyDark, false),
-    softPool(618, y1 - 36, 38, 34, PAL.crannyGlow, 3, 67),
-    facet([[582, y1 - 6], [582, y0 + 58], [654, y0 + 34], [654, y1 - 6]], PAL.crannyRed, false),
-    flat([[576, y0 + 56], [660, y0 + 30]], 3.2, PAL.hullLit),
-    facet(smooth([[592, y1 - 6], [608, y1 - 16], [634, y1 - 14], [646, y1 - 6]], 8, true), "#e6dbc0", false),
+    panelBox(574, y0, 88, h, "cutaway", null, null),
+    panelBox(574, y0 + 46, 88, h - 52, "interior", null, "cross"),
+    // Interlocking drafted drive cogwheels tucked below the "Gunnie's Cranny" header
+    gearSpokes(602, y0 + 66, 15, 10),
+    shape(P.circle(602, y0 + 66, 15, 16), "metal", PAL.hullOuter, null),
+    shape(P.circle(602, y0 + 66, 5.5, 10), "cutaway", null, null),
+    gearSpokes(636, y0 + 64, 11, 8),
+    shape(P.circle(636, y0 + 64, 11, 14), "metal", PAL.hullLit, null),
+    shape(P.circle(636, y0 + 64, 4.0, 8), "cutaway", null, null),
+    flat([[602, y0 + 46], [602, y0 + 84]], 1.8, PAL.mastDk),
+    // Timber-braced slanted mechanical crawlspace nook in warm archival buff
+    shape([[578, y1 - 6], [578, y0 + 96], [658, y0 + 76], [658, y1 - 6]], "cutaway", PAL.hallLit, null),
+    flat([[576, y0 + 96], [660, y0 + 76]], 2.4, PAL.mastDk),
+    shape(smooth([[592, y1 - 6], [608, y1 - 15], [634, y1 - 14], [646, y1 - 6]], 8, true), "masonry", PAL.stoneLit, null),
   );
 
-  // 3. ODDS-AND-ENDS CARGO BAY (x = 752 .. 990): open black-bar grillwork platform & jaundiced overhead lamps!
+  // 3. ODDS-AND-ENDS CARGO BAY (x = 752 .. 990): style-native cutaway header + open black-bar grillwork platform
   const cargoBay = group(
-    rect(752, y0, 238, h, "#2c2414"),
-    paneling(754, y0, 234, h, 22, "#1f190d"),
-    softPool(872, y0 + 82, 102, 36, PAL.cargoAmber, 2, 73),
-    // Flush jaundiced ceiling sconce bars clear above "Odds-and-Ends Cargo Bay" title!
-    ...[818, 882, 946].map((lx, i) =>
+    panelBox(752, y0, 238, h, "cutaway", null, null),
+    paneling(754, y0 + 36, 234, h - 36, 22, PAL.stoneShd),
+    ...[818, 882, 946].map((lx) =>
       group(
-        softPool(lx, y0 + 22, 24, 14, PAL.cargoLit, 2, 75 + i * 2),
-        rect(lx - 7, y0 + 1, 14, 3.6, "#2c2214"),
-        rect(lx - 5, y0 + 2, 10, 2.0, PAL.sunCore),
+        panelBox(lx - 7, y0 + 1, 14, 3.6, "metal", PAL.mastDk, null),
+        panelBox(lx - 5, y0 + 2, 10, 2.0, "glass", PAL.sunCore, null),
       ),
     ),
-    // High open black-bar grillwork platform with NO railing (Ch. 2 ¶46)
-    flat([[754, y0 + 32], [986, y0 + 32]], 3.0, "#101218"),
-    strokes(times(22, (i) => [[760 + i * 10.5, y0 + 29], [760 + i * 10.5, y0 + 35]]), 1.2, "#4a505c"),
-    // Towering jumble of crates, barrels, translucent sacks, dirty-snow paper banks & stacked lumber
-    crate(760, y1 - 6, 32, 26, "#74542c"),
-    crate(766, y1 - 32, 22, 18, "#8a6636"),
-    crate(796, y1 - 6, 34, 20, "#5e4324"),
-    barrel(846, y1 - 6, 18, 22, "#6c4828"),
-    barrel(866, y1 - 6, 16, 20, "#583a22"),
-    facet(smooth([[892, y1 - 6], [898, y1 - 28], [918, y1 - 30], [926, y1 - 6]], 8, true), "#9ec4ca", false),
-    facet(smooth([[902, y1 - 10], [908, y1 - 24], [918, y1 - 26], [921, y1 - 10]], 6, true), "#d4eef2", false),
-    facet(smooth([[812, y1 - 6], [834, y1 - 18], [858, y1 - 12], [884, y1 - 6]], 8, true), "#dcd4be", false),
-    ...times(4, (i) => rect(932, y1 - 11 - i * 5.5, 48, 4.4, i % 2 ? PAL.oakLit : PAL.oakMid)),
-    crate(944, y1 - 33, 28, 20, "#7e5a30"),
+    // High open black-bar grillwork catwalk (with no railing!)
+    flat([[754, y0 + 36], [986, y0 + 36]], 2.6, PAL.mastDk),
+    strokes(times(22, (i) => [[760 + i * 10.5, y0 + 33], [760 + i * 10.5, y0 + 39]]), 1.0, PAL.mastDk),
+    // Stacked crates, barrels, translucent sacks, paper banks & lumber
+    crate(760, y1 - 6, 32, 26, PAL.oakMid),
+    crate(766, y1 - 32, 22, 18, PAL.oakLit),
+    crate(796, y1 - 6, 34, 20, PAL.oakShade),
+    barrel(846, y1 - 6, 18, 22, PAL.oakMid),
+    barrel(866, y1 - 6, 16, 20, PAL.oakShade),
+    shape(smooth([[892, y1 - 6], [898, y1 - 28], [918, y1 - 30], [926, y1 - 6]], 8, true), "glass", PAL.glassTint, null),
+    shape(smooth([[812, y1 - 6], [834, y1 - 18], [858, y1 - 12], [884, y1 - 6]], 8, true), "interior", PAL.hallCream, null),
+    ...times(4, (i) => panelBox(932, y1 - 11 - i * 5.5, 48, 4.4, "masonry", i % 2 ? PAL.oakLit : PAL.oakMid, null)),
+    crate(944, y1 - 33, 28, 20, PAL.oakMid),
   );
 
-  // 4. JIBERS' STORES CAMP (x = 994 .. 1136) — all props tucked strictly inside curved bow hull armor!
+  // 4. JIBERS' STORES CAMP (x = 994 .. 1142) tucked cleanly inside curved bow armor strakes
   const jibers = group(
-    facet([[994, y0], [1142, y0], [1082, y1 - 6], [994, y1 - 6]], "#171a22", false),
-    softPool(1042, y1 - 24, 38, 24, "#8e5428", 2, 71),
-    barrel(1008, y1 - 6, 18, 26, "#4c5460"),
-    crate(1022, y1 - 6, 24, 20, "#624628"),
-    crate(1024, y1 - 26, 18, 16, "#543d24"),
-    rect(1052, y1 - 24, 18, 18, "#383c44"),
-    facet(P.flame(1061, y1 - 13, 6, 9), "#f29434", false),
+    shape([[994, y0], [1162, y0], [1082, y1 - 6], [994, y1 - 6]], "cutaway", null, null),
+    barrel(1008, y1 - 6, 18, 26, PAL.hullOuter),
+    crate(1022, y1 - 6, 24, 20, PAL.oakMid),
+    crate(1024, y1 - 26, 18, 16, PAL.oakShade),
+    panelBox(1052, y1 - 24, 18, 18, "metal", PAL.mastMid, null),
+    shape(P.flame(1061, y1 - 13, 5.5, 8.5), "roof", "#d47c42", null),
   );
 
   const dividers = [
-    rect(570, y0, 4, h, PAL.bulkhead),
-    rect(990, y0, 4, h, PAL.bulkhead),
-    rect(424, y1 - 6, 634, 8, PAL.bulkhead),
-    flat([[424, y1 - 6], [1058, y1 - 6]], 1.4, PAL.bulkheadEdge),
+    bulkheadWithDoor(570, y0, y1 - 6, 4, 28, "rect", PAL.mastDk),
+    bulkheadWithDoor(990, y0, y1 - 6, 4, 34, "rect", PAL.mastDk),
+    panelBox(424, y1 - 6, 634, 8, "metal", PAL.bulkheadBand, "cross"),
+    line([[424, y1 - 6], [1058, y1 - 6]], 1.4, "deck"),
   ];
 
   return group(vivarium, cranny, cargoBay, jibers, dividers);

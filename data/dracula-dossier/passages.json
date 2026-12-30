@@ -1,50 +1,43 @@
 [
   {
-    "from": "Dr. Seward’s study",
-    "to": "Renfield’s room",
-    "via": [[1304,690], [1238,694], [1196,700], [1150,754], [1112,802], [1092,806], [1040,806], [976,806]],
-    "mode": "land"
-  },
-  {
     "from": "Renfield’s room",
     "to": "The chapel",
-    "via": [
-      [866,780], [800,780], [700,740], [600,690], [540,640], [520,590], [512,520], [516,480], [470,478], [420,480],
-      [330,484], [240,482]
-    ],
-    "mode": "land"
+    "directed": true,
+    "names": ["One night, two houses"],
+    "break": "The men go to look for the Count in his house. He has gone to theirs."
   },
-  { "from": "The chapel", "to": "Carfax", "via": [[140,482], [70,474]], "mode": "land" },
   {
     "from": "Carfax",
     "to": "Renfield’s window",
-    "via": [
-      [70,474], [140,482], [240,482], [330,484], [420,480], [470,478], [516,480], [512,520], [520,590], [540,640],
-      [600,690], [700,740], [800,780], [866,780]
-    ],
+    "directed": true,
+    "names": ["One night, two houses"],
+    "break": "“Come in, Lord and Master!”"
+  },
+  {
+    "from": "Dr. Seward’s study",
+    "to": "Renfield’s room",
+    "via": [[1194,680], [1152,708], [1144,782], [1114,782], [1084,782]],
     "mode": "land"
   },
+  { "from": "The chapel", "to": "Carfax", "via": [[212,784], [178,786]], "mode": "land" },
   {
     "from": "Renfield’s window",
     "to": "The Harkers’ room",
-    "via": [
-      [880,790], [976,798], [1040,798], [1112,796], [1150,754], [1188,704], [1150,634], [1112,566], [1040,560],
-      [976,556]
-    ],
+    "via": [[894,706], [966,766], [1082,784], [1092,796], [1134,672], [1134,662], [1130,654], [1092,534], [1078,506]],
     "mode": "land"
   },
-  { "from": "Renfield’s window", "to": "Renfield’s room", "via": [[890,780], [976,800]], "mode": "land" },
+  { "from": "Renfield’s window", "to": "Renfield’s room", "via": [[896,742]], "mode": "land" },
   {
     "from": "Renfield’s room",
     "to": "Carfax",
     "via": [
-      [856,734], [854,684], [824,656], [776,654], [714,676], [648,680], [590,662], [552,628], [538,588], [538,588],
-      [500,545], [430,518], [300,508], [150,507], [60,504]
+      [830,688], [786,792], [716,804], [648,802], [609,590], [546,782], [446,780], [392,782], [276,780], [212,784],
+      [178,786]
     ],
     "mode": "land"
   },
-  { "from": "Dr. Seward’s study", "to": "The typed papers", "via": [[1334,618]], "mode": "land" },
-  { "from": "Dr. Seward’s study", "to": "The study fire", "via": [[1300,616]], "mode": "land" },
-  { "from": "The study fire", "to": "The safe", "via": [[1258,624]], "mode": "land" },
-  { "from": "The safe", "to": "The typed papers", "via": [[1290,610]], "mode": "land" }
+  { "from": "Dr. Seward’s study", "to": "The typed papers", "via": [[1292,712]], "mode": "land" },
+  { "from": "Dr. Seward’s study", "to": "The study fire", "via": [[1248,722]], "mode": "land" },
+  { "from": "The study fire", "to": "The safe", "via": [[1212,774]], "mode": "land" },
+  { "from": "The safe", "to": "The typed papers", "via": [[1248,742]], "mode": "land" }
 ]

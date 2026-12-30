@@ -1,0 +1,1116 @@
+{
+  "version": 2,
+  "custody_chains": [
+    {
+      "id": "chain-captains-sea-chest",
+      "item_name": "The Captain's Sea-Chest",
+      "category": "container",
+      "origin_locator": "I",
+      "final_state": "Ransacked upstairs at the Admiral Benbow by Pew's raiders after Jim and his mother remove part of the owed coins and Flint's oilskin packet.",
+      "transitions": [
+        {
+          "from": {
+            "kind": "place",
+            "place_id": "royal-george-on-the-heath",
+            "label": "Royal George on the Heath"
+          },
+          "to": {
+            "id": "billy-bones",
+            "label": "Billy Bones"
+          },
+          "event": "brought-to-inn",
+          "note": "Billy Bones has his heavy sea-chest trundled behind him in a hand-barrow to his upstairs front room at the Admiral Benbow.",
+          "refs": [
+            "ti-u0002"
+          ],
+          "locator": "I"
+        },
+        {
+          "from": {
+            "id": "billy-bones",
+            "label": "Billy Bones"
+          },
+          "to": {
+            "id": "jim-hawkins",
+            "label": "Jim Hawkins and Mrs. Hawkins"
+          },
+          "event": "unlocked",
+          "note": "After Bones collapses dead, Jim cuts the key from his neck and unlocks the chest with his mother to take her lawful dues and the oilcloth packet.",
+          "refs": [
+            "ti-u0005"
+          ],
+          "locator": "IV"
+        },
+        {
+          "from": {
+            "id": "jim-hawkins",
+            "label": "Jim Hawkins and Mrs. Hawkins"
+          },
+          "to": {
+            "id": "pews-buccaneers",
+            "label": "Pew's buccaneers"
+          },
+          "event": "ransacked",
+          "note": "Pew's raiding gang break into the inn, overturn the opened chest upstairs, and carry off the remaining bag of foreign gold before scattering.",
+          "refs": [
+            "ti-u0006"
+          ],
+          "locator": "V"
+        }
+      ],
+      "refs": [
+        "ti-u0002",
+        "ti-u0006"
+      ]
+    },
+    {
+      "id": "chain-jolly-roger",
+      "item_name": "Jolly Roger on the Hispaniola",
+      "category": "emblem",
+      "origin_locator": "XIX",
+      "final_state": "Hauled down from the Hispaniola's peak by Jim Hawkins and thrown overboard into the sea.",
+      "transitions": [
+        {
+          "from": {
+            "id": "mutineers",
+            "label": "The mutineers"
+          },
+          "to": {
+            "kind": "place",
+            "place_id": "hispaniola",
+            "label": "The Hispaniola"
+          },
+          "event": "hoisted",
+          "note": "The rebellious crew fly the black Jolly Roger from the Hispaniola's peak in Captain Kidd's Anchorage while bombarding the stockade.",
+          "refs": [
+            "ti-u0020",
+            "ti-u0023"
+          ],
+          "locator": "XIX; XXII"
+        },
+        {
+          "from": {
+            "kind": "place",
+            "place_id": "hispaniola",
+            "label": "The Hispaniola"
+          },
+          "to": {
+            "kind": "lost",
+            "label": "Thrown into the sea by Jim Hawkins"
+          },
+          "event": "struck-and-discarded",
+          "note": "Taking possession of the drifting schooner, Jim Hawkins hauls down the black pirate colours and pitches them overboard for King George.",
+          "refs": [
+            "ti-u0026"
+          ],
+          "locator": "XXV"
+        }
+      ],
+      "refs": [
+        "ti-u0020",
+        "ti-u0023",
+        "ti-u0026"
+      ]
+    },
+    {
+      "id": "chain-silvers-crutch",
+      "item_name": "Silver's Crutch",
+      "category": "equipment",
+      "origin_locator": "VIII",
+      "final_state": "Retained by Long John Silver throughout the stockade parley, treasure march, and final escape in Spanish America.",
+      "transitions": [
+        {
+          "from": {
+            "kind": "place",
+            "place_id": "spy-glass-tavern",
+            "label": "The Spy-glass Tavern"
+          },
+          "to": {
+            "id": "long-john-silver",
+            "label": "Long John Silver"
+          },
+          "event": "carried-in-bristol",
+          "note": "Long John Silver moves nimbly on his crutch inside the Spy-glass Tavern and later rigs it on a neck lanyard aboard the Hispaniola.",
+          "refs": [
+            "ti-u0009",
+            "ti-u0011"
+          ],
+          "locator": "VIII; X"
+        },
+        {
+          "from": {
+            "id": "long-john-silver",
+            "label": "Long John Silver"
+          },
+          "to": {
+            "kind": "place",
+            "place_id": "live-oak-thicket",
+            "label": "Thrown to strike down Tom"
+          },
+          "event": "hurled-at-tom",
+          "note": "When honest Tom refuses to join the mutiny, Silver hurls his heavy wooden crutch through the air, striking Tom squarely between the shoulders.",
+          "refs": [
+            "ti-u0015"
+          ],
+          "locator": "XIV"
+        },
+        {
+          "from": {
+            "kind": "place",
+            "place_id": "live-oak-thicket",
+            "label": "Recovered beside slain Tom"
+          },
+          "to": {
+            "id": "long-john-silver",
+            "label": "Long John Silver"
+          },
+          "event": "recovered-for-parley",
+          "note": "After stabbing Tom, Silver recovers his crutch before blowing his whistle, and later throws it over the stockade palisade before climbing the fence under truce.",
+          "refs": [
+            "ti-u0015",
+            "ti-u0021"
+          ],
+          "locator": "XIV; XX"
+        }
+      ],
+      "refs": [
+        "ti-u0009",
+        "ti-u0015",
+        "ti-u0021"
+      ]
+    },
+    {
+      "id": "chain-flints-treasure-map",
+      "item_name": "Flint's Treasure Map",
+      "category": "document",
+      "origin_locator": "III",
+      "final_state": "Rendered moot once Ben Gunn empties the cache and yielded by Dr. Livesey to Long John Silver under truce.",
+      "transitions": [
+        {
+          "from": {
+            "id": "captain-flint",
+            "label": "Captain Flint"
+          },
+          "to": {
+            "id": "billy-bones",
+            "label": "Billy Bones"
+          },
+          "event": "given-at-savannah",
+          "note": "Dying at Savannah, Captain Flint passes his sealed chart of Treasure Island to his first mate Billy Bones.",
+          "refs": [
+            "ti-u0004",
+            "ti-u0007"
+          ],
+          "locator": "III; VI"
+        },
+        {
+          "from": {
+            "id": "billy-bones",
+            "label": "Billy Bones"
+          },
+          "to": {
+            "id": "jim-hawkins",
+            "label": "Jim Hawkins"
+          },
+          "event": "taken-from-chest",
+          "note": "Before Pew's raiders burst into the Admiral Benbow, Jim Hawkins lifts the oilcloth packet from the bottom of Bones's sea-chest.",
+          "refs": [
+            "ti-u0005"
+          ],
+          "locator": "IV"
+        },
+        {
+          "from": {
+            "id": "jim-hawkins",
+            "label": "Jim Hawkins"
+          },
+          "to": {
+            "id": "dr-livesey",
+            "label": "Dr. Livesey"
+          },
+          "event": "unsealed-at-hall",
+          "note": "Jim delivers the sewn oilskin packet to Dr. Livesey in Trelawney Hall library, where the doctor snips it open to reveal the three red crosses.",
+          "refs": [
+            "ti-u0007"
+          ],
+          "locator": "VI"
+        },
+        {
+          "from": {
+            "id": "dr-livesey",
+            "label": "Dr. Livesey"
+          },
+          "to": {
+            "id": "long-john-silver",
+            "label": "Long John Silver"
+          },
+          "event": "ceded-under-truce",
+          "note": "Having learned that Ben Gunn already moved the gold to his cave, Dr. Livesey gives the now-worthless chart to Silver to secure peace and escape the stockade.",
+          "refs": [
+            "ti-u0029",
+            "ti-u0030",
+            "ti-u0034"
+          ],
+          "locator": "XXVIII; XXIX; XXXIII"
+        }
+      ],
+      "refs": [
+        "ti-u0004",
+        "ti-u0007",
+        "ti-u0030",
+        "ti-u0034"
+      ]
+    }
+  ],
+  "epistemic_threads": [
+    {
+      "id": "rd-seafaring-man-with-one-leg",
+      "title": "Is Long John Silver the one-legged seafarer feared by Billy Bones?",
+      "kind": "riddle",
+      "planted_locator": "VII; VIII; IX; X; XI; XII",
+      "payoff_locator": "XI",
+      "surface_claim": "Squire Trelawney hires the genial one-legged Bristol tavern-keeper Long John Silver as ship's cook by apparent dockside coincidence right after the treasure hunt leaks.",
+      "textual_evidence": "Confirmed from inside the apple barrel: Jim overhears Silver boast of serving as Captain Flint's quartermaster, losing his leg in the same broadside that blinded Pew, and having his wife sell the Spy-glass and withdraw his savings after they sailed.",
+      "certainty": "canonical",
+      "refs": [
+        "ti-u0008",
+        "ti-u0009",
+        "ti-u0010",
+        "ti-u0011",
+        "ti-u0012",
+        "ti-u0013"
+      ]
+    },
+    {
+      "id": "rd-flint-chest-and-map",
+      "title": "What secret did Billy Bones guard inside his unopened sea-chest?",
+      "kind": "riddle",
+      "planted_locator": "I; III; IV; V; VI",
+      "payoff_locator": "VI",
+      "surface_claim": "Billy Bones guards his battered sea-chest with paranoid terror, and blind Pew's raiders tear the inn apart looking for 'Flint's fist' rather than the gold.",
+      "textual_evidence": "Inside the chest's sewn oilskin packet Dr. Livesey and Squire Trelawney discover Billy Bones's twenty-year plunder ledger and Captain Flint's sealed island chart marked with three red crosses and cache bearings signed J.F.",
+      "certainty": "canonical",
+      "refs": [
+        "ti-u0002",
+        "ti-u0004",
+        "ti-u0005",
+        "ti-u0006",
+        "ti-u0007",
+        "ti-u0030"
+      ]
+    },
+    {
+      "id": "rd-billy-bones-name",
+      "title": "Is Billy Bones the dead captain's true name despite his denial?",
+      "kind": "riddle",
+      "planted_locator": "II",
+      "payoff_locator": "Never settled",
+      "surface_claim": "When Dr. Livesey addresses the stricken captain as Billy Bones after an old buccaneer of his acquaintance, the captain hotly denies that it is his name.",
+      "textual_evidence": "The captain's forearm tattoo ('Billy Bones his fancy'), the opening leaves of his account-book, and the later testimony of former shipmates Silver and Ben Gunn all name him Billy Bones, pointing to an evasive bluff rather than a false identity.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0003",
+        "ti-u0007",
+        "ti-u0012"
+      ]
+    },
+    {
+      "id": "rd-mr-arrow-liquor-and-death",
+      "title": "How did Mr. Arrow get secret liquor, and was his fall overboard murder?",
+      "kind": "riddle",
+      "planted_locator": "X",
+      "payoff_locator": "Never settled",
+      "surface_claim": "First mate Mr. Arrow repeatedly staggers on deck drunk during the Atlantic crossing from an unexplained source of drink, before vanishing overboard on a dark night.",
+      "textual_evidence": "In the apple barrel Jim overhears Silver give Dick a key to a private gauged rum keg and deduces Silver supplied Arrow's fatal drinking, though nobody witnesses whether Arrow stumbled or was pushed overboard.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0011",
+        "ti-u0012"
+      ]
+    },
+    {
+      "id": "rd-crew-island-coordinates",
+      "title": "How did the Hispaniola's crew know Treasure Island's exact coordinates?",
+      "kind": "riddle",
+      "planted_locator": "VI; IX",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Before sailing from Bristol, Captain Smollett warns that every forecastle hand already knows the treasure mission and the island's latitude and longitude, even though Squire Trelawney swears he never disclosed the coordinates.",
+      "textual_evidence": "Trelawney's loose talk in Bristol exposed the voyage and drew in Flint's former quartermaster Silver, who recruited veteran buccaneers already acquainted with Treasure Island and Captain Kidd's Anchorage from their Walrus days.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0007",
+        "ti-u0010",
+        "ti-u0008",
+        "ti-u0012",
+        "ti-u0014"
+      ]
+    },
+    {
+      "id": "rd-who-moved-flints-treasure",
+      "title": "Why did Dr. Livesey give Silver the chart, and where did Flint's treasure go?",
+      "kind": "riddle",
+      "planted_locator": "XV; XXVIII; XXIX; XXX; XXXI; XXXII; XXXIII",
+      "payoff_locator": "XXXIII",
+      "surface_claim": "Jim returns to find Silver holding the block house and Flint's genuine yellow chart, Allardyce's skeleton stripped clean, and the pit beneath the tall pine completely dug out and empty.",
+      "textual_evidence": "Dr. Livesey explains after the ambush that marooned Ben Gunn had already stripped the skeleton, dug up all 700,000 pounds alone, and hauled it to his dry north-east cave; learning this, Livesey happily traded the useless chart and malarial stockade to protect the hoard.",
+      "certainty": "canonical",
+      "refs": [
+        "ti-u0016",
+        "ti-u0029",
+        "ti-u0030",
+        "ti-u0031",
+        "ti-u0032",
+        "ti-u0033",
+        "ti-u0034"
+      ]
+    },
+    {
+      "id": "rd-flint-six-seamen",
+      "title": "How did Captain Flint single-handedly kill six strong seamen ashore?",
+      "kind": "riddle",
+      "planted_locator": "XV",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Ben Gunn recounts that Captain Flint went ashore with six stout Walrus hands for nearly a week to bury his gold and came back out to the ship entirely alone.",
+      "textual_evidence": "The novel leaves the method unexplained: neither Ben Gunn nor Silver knows how one man overpowered six strong seamen, though Allardyce's posed skeleton confirms Flint slew them and used at least one body as a compass pointer.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0016",
+        "ti-u0032"
+      ]
+    },
+    {
+      "id": "rd-mutineers-secret-muskets",
+      "title": "Where did the mutineers obtain the muskets seen on the island shore?",
+      "kind": "riddle",
+      "planted_locator": "XVIII",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Before abandoning the Hispaniola, Dr. Livesey's party threw all surplus ship's arms and powder overboard into two and a half fathoms of water to deprive the pirates of firearms.",
+      "textual_evidence": "The book never resolves the source: Dr. Livesey merely notes with surprise that every mutineer wading out to Silver's gig carries a musket obtained from some hidden magazine.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0019",
+        "ti-u0017"
+      ]
+    },
+    {
+      "id": "rd-silver-fate-and-remaining-treasure",
+      "title": "What became of Long John Silver, and does Flint's bar silver remain buried?",
+      "kind": "riddle",
+      "planted_locator": "I; XI; XXXIV",
+      "payoff_locator": "Never settled",
+      "surface_claim": "In the closing chapter, Long John Silver vanishes overnight in Spanish America with a sack of three or four hundred guineas, while only Flint's gold hoard was lifted from the island.",
+      "textual_evidence": "Left deliberately open: Jim hears nothing more of Silver and only supposes he rejoined his wife and parrot in comfort, while declaring that Flint's bar silver and arms still lie buried on Treasure Island where he will never return.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0002",
+        "ti-u0012",
+        "ti-u0035"
+      ]
+    },
+    {
+      "id": "rd-blind-man-clock-contradiction",
+      "title": "Did blind Pew deliver the black spot at three o'clock or four o'clock?",
+      "kind": "riddle",
+      "planted_locator": "III",
+      "payoff_locator": "Never settled",
+      "surface_claim": "On the afternoon after Mr. Hawkins's funeral, Jim notes the hour of Pew's arrival and minutes later hears Billy Bones read out how many hours remain until ten o'clock.",
+      "textual_evidence": "Unreconciled textual contradiction: Jim states Pew arrived at about three o'clock, yet immediately afterward Bones reads the ten-o'clock deadline on the black spot and cries that he has six hours left, which implies four o'clock.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0004"
+      ]
+    },
+    {
+      "id": "rd-ben-gunns-clothing-contradiction",
+      "title": "Was Ben Gunn dressed in tattered ship's canvas or in goatskins?",
+      "kind": "riddle",
+      "planted_locator": "XV",
+      "payoff_locator": "Never settled",
+      "surface_claim": "When Jim first encounters marooned Ben Gunn on the Two-Peaked Hill, he describes the wild man's ragged attire in detail, yet characterizes his dress differently before the chapter ends.",
+      "textual_evidence": "Unreconciled textual contradiction: in his initial portrait Jim states Ben Gunn wore tatters of ship's canvas and sea-cloth fastened with brass buttons and bits of stick, yet later in the same chapter calls him the marooned man in goatskins.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0016"
+      ]
+    },
+    {
+      "id": "rd-gig-vs-jolly-boat-contradiction",
+      "title": "Was Silver's boat beside the Hispaniola a gig or the wrecked jolly-boat?",
+      "kind": "riddle",
+      "planted_locator": "XXII",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Watching the anchorage at sunset from the sandy spit, Jim observes Silver leaving the Hispaniola in a ship's boat even though the jolly-boat was previously swamped and axed on the beach.",
+      "textual_evidence": "Unreconciled textual contradiction: Jim first identifies the craft alongside the schooner as one of the gigs, yet in the very next paragraph refers to it as the jolly-boat despite watching mutineers demolish the jolly-boat with axes earlier.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0023",
+        "ti-u0020"
+      ]
+    },
+    {
+      "id": "rd-west-coast-current-contradiction",
+      "title": "Does the current along Treasure Island's west coast run north or south?",
+      "kind": "riddle",
+      "planted_locator": "XXIV",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Drifting in Ben Gunn's coracle off Haulbowline Head, Jim recalls Silver's northward-current description to aim for Cape of the Woods, before later stating the current carries both coracle and Hispaniola southward.",
+      "textual_evidence": "Unreconciled textual contradiction: both Silver earlier and Jim upon waking state the west-coast current runs northward past Haulbowline Head and Cape of the Woods, yet later in the same chapter Jim states the current carries both boats southward.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0025",
+        "ti-u0013"
+      ]
+    },
+    {
+      "id": "rd-blandly-honesty",
+      "title": "Did Mr. Blandly secure the Hispaniola honestly or overcharge the squire?",
+      "kind": "riddle",
+      "planted_locator": "VII",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Squire Trelawney writes enthusiastically from Bristol praising his friend Mr. Blandly for procuring a splendid two-hundred-ton schooner for a trifle, while admitting some locals speak ill of him.",
+      "textual_evidence": "Conflicting accounts remain unsettled: Trelawney insists Blandly acted as an unselfish friend willing to risk a rescue consort, whereas envious Bristol critics allege Blandly owned the Hispaniola himself and sold her to Trelawney at an absurdly high price.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0008"
+      ]
+    },
+    {
+      "id": "rd-palm-key-and-shells",
+      "title": "Who 'got it' off Palm Key, and why did Bones keep West Indian shells?",
+      "kind": "riddle",
+      "planted_locator": "IV; VI",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Searching Billy Bones's chest and opening leaf of his account-book, Jim notices five or six curious West Indian shells and a cryptic note about someone 'getting it' off Palm Key.",
+      "textual_evidence": "The novel never explains either detail: the cryptic Palm Key margin note and the shells remain suggestive fragments of Bones's piratical past.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0005",
+        "ti-u0007"
+      ]
+    },
+    {
+      "id": "rd-silvers-loyalty-and-escape",
+      "title": "Was Long John Silver genuinely switching sides, and why did Ben Gunn let him escape?",
+      "kind": "riddle",
+      "planted_locator": "XXVIII; XXXI; XXXIV",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Once Jim falls into his hands, Silver shields the boy from Morgan's knife, strikes a survival pact, and passes him a pistol at the empty pit—yet escapes with gold in Spanish America with Ben Gunn's connivance.",
+      "textual_evidence": "Textual clues pull both ways: Silver risks his crew's fury to protect Jim and save himself from the gallows, yet Jim sees murderous gold fever flash on Silver's face nearing the pine and notes Ben Gunn's lingering dread of his old quartermaster when Gunn lets him slip away.",
+      "certainty": "disputed",
+      "refs": [
+        "ti-u0029",
+        "ti-u0032",
+        "ti-u0035",
+        "ti-u0033"
+      ]
+    },
+    {
+      "id": "rd-why-raiders-abandoned-pew",
+      "title": "Did the inn raiders abandon blind Pew out of panic or spite?",
+      "kind": "riddle",
+      "planted_locator": "V",
+      "payoff_locator": "Never settled",
+      "surface_claim": "When revenue riders gallop down the moonlit hill toward the Admiral Benbow, Pew's gang bolt in half a minute and leave their blind leader screaming in the road.",
+      "textual_evidence": "Jim explicitly leaves their motive unresolved, noting that he never knew whether the buccaneers deserted Pew purely from terror at the riders or in revenge for his furious blows with his stick.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0006"
+      ]
+    },
+    {
+      "id": "rd-who-killed-sleeping-pirate",
+      "title": "Who stoved in the sleeping mutineer's head in the shore camp?",
+      "kind": "riddle",
+      "planted_locator": "XX",
+      "payoff_locator": "XX",
+      "surface_claim": "Arriving under a flag of truce, Long John Silver accuses Captain Smollett's stockade garrison of creeping into the pirates' camp at night and killing a sleeping man.",
+      "textual_evidence": "Captain Smollett and the garrison are genuinely mystified, while Jim recalls Ben Gunn's parting hint that there would be widows in the morning—strongly implying the maroon raided the drunken camp alone.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0021"
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "systems_and_motifs": [
+    {
+      "id": "pirate-black-spot-custom",
+      "name": "Pirate Black Spot Custom",
+      "category": "pirate-custom",
+      "textual_mechanics": "Formal pirate summons delivered on a blackened paper disc that sets a fixed deadline or brings charges against a captain; the deputation delivering it enjoys immunity and the accused retains command until the council hears his defence.",
+      "refs": [
+        "ti-u0004",
+        "ti-u0030"
+      ],
+      "locator": "III; XXIX"
+    },
+    {
+      "id": "pirate-crew-articles",
+      "name": "Pirate Crew Articles",
+      "category": "pirate-custom",
+      "textual_mechanics": "Buccaneer self-government under which gentlemen of fortune elect their captain, settle challenges to authority by cutlass combat, and grant any accused leader a hearing in council.",
+      "refs": [
+        "ti-u0029"
+      ],
+      "locator": "XXVIII"
+    },
+    {
+      "id": "buccaneer-marooning-punishment",
+      "name": "Buccaneer Marooning Punishment",
+      "category": "pirate-custom",
+      "textual_mechanics": "Pirate punishment of setting an offending comrade ashore on a desolate island with minimal supplies—such as powder, shot, and basic tools—leaving him to survive or perish alone.",
+      "refs": [
+        "ti-u0016"
+      ],
+      "locator": "XV"
+    },
+    {
+      "id": "pirate-superstition-bibles-and-ghosts",
+      "name": "Pirate Superstition on Bibles and Spirits",
+      "category": "superstition",
+      "textual_mechanics": "Sailors' dread that cutting pages from a Bible curses the culprit and voids an oath, paired with Silver's earthy rebuttal that a real ghost casts no shadow and raises no echo.",
+      "refs": [
+        "ti-u0030",
+        "ti-u0033"
+      ],
+      "locator": "XXIX; XXXII"
+    },
+    {
+      "id": "pirate-ship-naming-superstition",
+      "name": "Pirate Ship-Naming Superstition",
+      "category": "superstition",
+      "textual_mechanics": "Seafaring belief cited by Silver that a vessel must retain her christened name to stay lucky, whereas renaming captured ships—as Roberts's crew did—invites disaster.",
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "pirate-flag-custom",
+      "name": "Pirate Flag Custom",
+      "category": "pirate-custom",
+      "textual_mechanics": "Buccaneer practice of flying the black Jolly Roger rather than national colours when taking possession of a vessel or harbour.",
+      "refs": [
+        "ti-u0020"
+      ],
+      "locator": "XIX"
+    },
+    {
+      "id": "maritime-law-and-honour",
+      "name": "Maritime Law and Seamanly Honour",
+      "category": "law",
+      "textual_mechanics": "British naval code upheld by Captain Smollett: mutineers who surrender unarmed are clapped in irons for trial in England, and a captain refuses to strike British colours under enemy cannon fire.",
+      "refs": [
+        "ti-u0019",
+        "ti-u0021"
+      ],
+      "locator": "XVIII; XX"
+    },
+    {
+      "id": "shipboard-command-and-discipline",
+      "name": "Shipboard Command and Discipline",
+      "category": "seamanship",
+      "textual_mechanics": "Captain Smollett's strict merchant-service rule holding that a master answers for every life aboard, a mate must keep aloof from the forecastle hands, and pampering sailors with extra grog or treats breeds slackness and mutiny.",
+      "refs": [
+        "ti-u0010",
+        "ti-u0011"
+      ],
+      "locator": "IX; X"
+    },
+    {
+      "id": "flag-of-truce-and-parole",
+      "name": "Flag of Truce and Gentleman's Parole",
+      "category": "honour",
+      "textual_mechanics": "Codes of honour observed even across enemy lines: an envoy under a white flag receives safe passage and one minute to clear the stockade, and a gentleman who gives his word not to escape refuses flight when urged by friends.",
+      "refs": [
+        "ti-u0021",
+        "ti-u0031"
+      ],
+      "locator": "XX; XXX"
+    },
+    {
+      "id": "magisterial-justice-and-accountability",
+      "name": "Magisterial Justice and Revenue Duty",
+      "category": "law",
+      "textual_mechanics": "Eighteenth-century legal obligations binding Dr. Livesey, Squire Trelawney, and Supervisor Dance: holding unruly men to account in the magistrate's district, reporting any fatal revenue encounter, and weighing judicial duty against promised immunity.",
+      "refs": [
+        "ti-u0002",
+        "ti-u0006",
+        "ti-u0034"
+      ],
+      "locator": "I; V; XXXIII"
+    },
+    {
+      "id": "consort-rescue-arrangement",
+      "name": "Consort Rescue Arrangement",
+      "category": "expedition-plan",
+      "textual_mechanics": "Contingency compact under which Bristol backer Mr. Blandly is instructed to fit out and dispatch a consort search vessel if the Hispaniola fails to return by the end of August.",
+      "refs": [
+        "ti-u0008",
+        "ti-u0019"
+      ],
+      "locator": "VII; XVIII"
+    },
+    {
+      "id": "medical-duty-and-practice",
+      "name": "Eighteenth-Century Medical Duty and Practice",
+      "category": "medicine",
+      "textual_mechanics": "Dr. Livesey's professional principles: a physician treats fever-stricken foes despite mutiny, warns that marshland camps breed malaria, and relies on bloodletting to revive stroke victims while warning that more rum proves fatal.",
+      "refs": [
+        "ti-u0003",
+        "ti-u0031",
+        "ti-u0035"
+      ],
+      "locator": "II; XXX; XXXIV"
+    },
+    {
+      "id": "chart-navigation-bearing",
+      "name": "Chart Navigation Bearing",
+      "category": "seamanship",
+      "textual_mechanics": "Compass-triangulation method recorded on the back of Flint's map, requiring observers on the Spy-glass shoulder to sight along a tall pine on an exact compass bearing toward Skeleton Island.",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "small-craft-and-beaching-seamanship",
+      "name": "Small-Craft and Beaching Seamanship",
+      "category": "seamanship",
+      "textual_mechanics": "Practical sailing craft governing the island episodes: rounding into North Inlet ahead of high water to beach gently, kedging a grounded ship off with a tree-turned hawser, trimming a tippy coracle, pointing an overloaded boat against cross-tide, and respecting hawser whiplash.",
+      "refs": [
+        "ti-u0018",
+        "ti-u0024",
+        "ti-u0025",
+        "ti-u0026",
+        "ti-u0027"
+      ],
+      "locator": "XXVII (1); XXIII; XXIV; XXV; XXVI"
+    },
+    {
+      "id": "stockade-siege-defense",
+      "name": "Stockade Siege Defense",
+      "category": "tactics",
+      "textual_mechanics": "Defensive plan for holding the loopholed block house and six-foot palisade: keeping every face manned against flank climbers while using clear ground, spring water, and stored rations to outlast a larger attacking force.",
+      "refs": [
+        "ti-u0017",
+        "ti-u0022"
+      ],
+      "locator": "XVI; XXI"
+    },
+    {
+      "id": "ben-gunns-parley-protocol",
+      "name": "Ben Gunn's Parley Protocol",
+      "category": "honour",
+      "textual_mechanics": "Cautious meeting terms set by marooned Ben Gunn, who agrees to parley only with the squire or doctor coming alone bearing a white token to the spot where he first met Jim.",
+      "refs": [
+        "ti-u0020"
+      ],
+      "locator": "XIX"
+    }
+  ],
+  "items": [
+    {
+      "id": "captains-brass-telescope",
+      "name": "The Captain's Brass Telescope",
+      "category": "equipment",
+      "note": "Brass telescope carried daily by Billy Bones along the cove and cliffs above Black Hill Cove to watch passing ships.",
+      "refs": [
+        "ti-u0002",
+        "ti-u0003"
+      ],
+      "locator": "I; II"
+    },
+    {
+      "id": "captains-sea-chest",
+      "name": "The Captain's Sea-Chest",
+      "category": "container",
+      "note": "Heavy seaman's chest branded with the letter B on its lid, hauled upstairs at the Admiral Benbow and unlocked by Jim and his mother with the key from dead Bones's neck to yield his mixed coins and oilskin map packet.",
+      "refs": [
+        "ti-u0002",
+        "ti-u0004",
+        "ti-u0005"
+      ],
+      "locator": "I; III; IV"
+    },
+    {
+      "id": "jolly-roger-on-the-hispaniola",
+      "name": "Jolly Roger on the Hispaniola",
+      "category": "emblem",
+      "note": "Black pirate banner flown from the Hispaniola's peak during the mutineers' bombardment and later hauled down and pitched into the sea by Jim Hawkins in honour of King George.",
+      "refs": [
+        "ti-u0020",
+        "ti-u0023",
+        "ti-u0026"
+      ],
+      "locator": "XIX; XXII; XXV"
+    },
+    {
+      "id": "silvers-compass",
+      "name": "Silver's Compass",
+      "category": "equipment",
+      "note": "Pocket compass used by Long John Silver beside Allardyce's bones and atop Spy-glass Plateau to sight the E.S.E. and by E. line toward Skeleton Island and Flint's tall pine.",
+      "refs": [
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "XXXI; XXXII"
+    },
+    {
+      "id": "silvers-crutch",
+      "name": "Silver's Crutch",
+      "category": "equipment",
+      "note": "Stout wooden crutch carried under Long John Silver's left shoulder—slung on a neck lanyard at sea and hurled to fell honest Tom from behind on Treasure Island.",
+      "refs": [
+        "ti-u0009",
+        "ti-u0011",
+        "ti-u0015",
+        "ti-u0021"
+      ],
+      "locator": "VIII; X; XIV; XX"
+    },
+    {
+      "id": "flints-treasure-map",
+      "name": "Flint's Treasure Map",
+      "category": "document",
+      "note": "Sewn oilskin packet recovered from Billy Bones's chest containing Captain Flint's yellow, thimble-sealed chart marked with three red crosses, J. F.'s signature, and reverse compass bearings; later handed by Dr. Livesey to Silver once the gold is already safely moved to Ben Gunn's cave.",
+      "refs": [
+        "ti-u0005",
+        "ti-u0006",
+        "ti-u0007",
+        "ti-u0010",
+        "ti-u0021",
+        "ti-u0023",
+        "ti-u0025",
+        "ti-u0029",
+        "ti-u0030",
+        "ti-u0031",
+        "ti-u0032"
+      ],
+      "locator": "IV; V; VI; IX; XX; XXII; XXIV; XXVIII; XXIX; XXX; XXXI"
+    },
+    {
+      "id": "billy-boness-account-book",
+      "name": "Billy Bones's Account-Book",
+      "category": "document",
+      "note": "Twenty-year pirate ledger kept inside Bones's oilskin packet, opening with scraps naming Billy Bones and Palm Key and recording ship captures, latitude entries, and sums of plunder.",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "captain-smolletts-unmarked-chart",
+      "name": "Captain Smollett's Unmarked Island Chart",
+      "category": "document",
+      "note": "Exact copy of the Treasure Island chart omitting the red treasure crosses, consulted by Silver and Captain Smollett on the companion while entering Captain Kidd's Anchorage.",
+      "refs": [
+        "ti-u0013",
+        "ti-u0014"
+      ],
+      "locator": "XII; XIII"
+    },
+    {
+      "id": "flints-treasure-hoard",
+      "name": "Flint's Treasure Hoard",
+      "category": "treasure",
+      "note": "Seven hundred thousand pounds in gold bars and mixed European and Oriental coins unearthed alone by Ben Gunn from beneath the tall pine and carried to his cave, leaving one two-guinea piece in the rifled pit while Flint's bar silver and arms remain buried on the island.",
+      "refs": [
+        "ti-u0033",
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXXII; XXXIII; XXXIV"
+    },
+    {
+      "id": "black-spot",
+      "name": "The Black Spot",
+      "category": "emblem",
+      "note": "Pirate summons of blackened paper: first pressed into Billy Bones's palm by Pew with a ten o'clock deadline, and later cut from the final page of Dick's Bible to depose Silver—a curiosity Jim still keeps years afterward.",
+      "refs": [
+        "ti-u0004",
+        "ti-u0005",
+        "ti-u0030"
+      ],
+      "locator": "III; IV; XXIX"
+    },
+    {
+      "id": "dicks-mutilated-bible",
+      "name": "Dick's Mutilated Bible",
+      "category": "document",
+      "note": "Pocket Bible belonging to young Dick Johnson whose closing leaf from Revelation is cut out to fashion Silver's black spot, leaving Dick terrified of bad luck as malaria grips him.",
+      "refs": [
+        "ti-u0030",
+        "ti-u0033"
+      ],
+      "locator": "XXIX; XXXII"
+    },
+    {
+      "id": "british-colours",
+      "name": "British Colours (Union Jack)",
+      "category": "emblem",
+      "note": "Pair of British flags brought ashore in Captain Smollett's pockets: one hoisted atop a felled fir pole at the block house and later flown leaving North Inlet, the second draped over dead Tom Redruth.",
+      "refs": [
+        "ti-u0016",
+        "ti-u0019",
+        "ti-u0020",
+        "ti-u0035"
+      ],
+      "locator": "XV; XVIII; XIX; XXXIV"
+    },
+    {
+      "id": "ben-gunns-coracle-item",
+      "name": "Ben Gunn's Goat-Skin Coracle",
+      "category": "vessel",
+      "note": "Light, lop-sided tough-wood frame covered in goat-skin hidden under a small skin tent beneath the white rock; Jim paddles it out to cut the Hispaniola's hawser before stamping it underwater as he leaps onto the jib-boom.",
+      "refs": [
+        "ti-u0023",
+        "ti-u0025"
+      ],
+      "locator": "XXII; XXIV"
+    },
+    {
+      "id": "long-nine-swivel-cannon",
+      "name": "The Long Brass Nine-Pounder Swivel Gun",
+      "category": "weapon",
+      "note": "Brass nine-pounder swivel cannon mounted amidships on the Hispaniola, unjacketed by Israel Hands to sink the fleeing jolly-boat and bombard the Union Jack above the stockade.",
+      "refs": [
+        "ti-u0010",
+        "ti-u0018",
+        "ti-u0019",
+        "ti-u0027"
+      ],
+      "locator": "IX; XXVII (1); XVIII; XXVI"
+    },
+    {
+      "id": "captains-cutlass",
+      "name": "The Captain's Cutlass",
+      "category": "weapon",
+      "note": "Heavy hanger carried beneath Billy Bones's blue coat and laid bare across the parlour table, with which he slashes Black Dog's shoulder and notches the Admiral Benbow signboard.",
+      "refs": [
+        "ti-u0003",
+        "ti-u0004"
+      ],
+      "locator": "II; III"
+    },
+    {
+      "id": "jims-brace-of-pistols",
+      "name": "Jim Hawkins's Brace of Pistols",
+      "category": "weapon",
+      "note": "Brace of pistols carried by Jim Hawkins on his sea adventure (after a pistol ashore); damp priming causes one to misfire before he reprimes one, reloads the other on the cross-trees, and shoots Israel Hands dead.",
+      "refs": [
+        "ti-u0016",
+        "ti-u0023",
+        "ti-u0027"
+      ],
+      "locator": "XV; XXII; XXVI"
+    },
+    {
+      "id": "israel-handss-dirk",
+      "name": "Israel Hands's Bloody Dirk",
+      "category": "weapon",
+      "note": "Nine- or ten-inch bloodstained dagger hidden by Israel Hands in a scupper rope coil after killing O'Brien, hurled aloft in North Inlet to pin Jim's shoulder to the mast.",
+      "refs": [
+        "ti-u0027",
+        "ti-u0028"
+      ],
+      "locator": "XXVI; XXVII (2)"
+    },
+    {
+      "id": "doctors-parmesan-cheese",
+      "name": "Doctor Livesey's Parmesan Cheese and Snuff-Box",
+      "category": "provision",
+      "note": "Snuff-box in which Dr. Livesey carries nutritious Italian Parmesan cheese instead of snuff, immediately earmarked to seal his alliance with cheese-starved Ben Gunn.",
+      "refs": [
+        "ti-u0020"
+      ],
+      "locator": "XIX"
+    },
+    {
+      "id": "hispaniolas-anchor-hawser",
+      "name": "Hispaniola's Anchor Hawser",
+      "category": "equipment",
+      "note": "Taut anchor cable severed strand by strand by Jim Hawkins with his pocket gully during brief wind puffs, setting the schooner adrift and later serving as his lifeline into North Inlet.",
+      "refs": [
+        "ti-u0024",
+        "ti-u0028"
+      ],
+      "locator": "XXIII; XXVII (2)"
+    },
+    {
+      "id": "jolly-boat-and-smashed-gig",
+      "name": "The Jolly-Boat and Smashed Ship's Gig",
+      "category": "vessel",
+      "note": "Small craft disabled during the island struggle: the loyalists' overloaded jolly-boat swamped under cannon fire and axed by pirates on the beach, and one pirate gig later stove in by Dr. Livesey with an abandoned pick-axe.",
+      "refs": [
+        "ti-u0018",
+        "ti-u0020",
+        "ti-u0034"
+      ],
+      "locator": "XXVII (1); XIX; XXXIII"
+    },
+    {
+      "id": "smolletts-log-and-pocket-stores",
+      "name": "Captain Smollett's Log-Book and Pocket Stores",
+      "category": "document",
+      "note": "Salvaged kit turned out of Smollett's pockets at the stockade—rope, pen, ink, Bible, tobacco, colours, and the ship's log-book recording the loyal remnant and ten days of short rations.",
+      "refs": [
+        "ti-u0019"
+      ],
+      "locator": "XVIII"
+    },
+    {
+      "id": "squire-trelawneys-letters",
+      "name": "Squire Trelawney's Bristol Letter and Note",
+      "category": "document",
+      "note": "March 1 letter from the Old Anchor Inn announcing the purchase of the Hispaniola and hiring of Silver, together with the dockside note Jim delivers to Silver at the Spy-glass Tavern.",
+      "refs": [
+        "ti-u0008",
+        "ti-u0009"
+      ],
+      "locator": "VII; VIII"
+    },
+    {
+      "id": "captains-gold-coins",
+      "name": "Billy Bones's Foreign Gold Coins",
+      "category": "treasure",
+      "note": "Canvas bag of mixed doubloons, louis d'ors, guineas, and pieces of eight from Billy Bones's chest; interrupted while counting her due, Mrs. Hawkins takes only part, and Pew's raiders snatch the rest.",
+      "refs": [
+        "ti-u0002",
+        "ti-u0005",
+        "ti-u0006"
+      ],
+      "locator": "I; IV; V"
+    },
+    {
+      "id": "silvers-bank-savings-and-tavern",
+      "name": "Silver's Bank Savings and Tavern Lease",
+      "category": "treasure",
+      "note": "Nine hundred pounds from Captain England and two thousand from Flint deposited safely in Bristol banks, withdrawn together with the proceeds of the Spy-glass Tavern lease by Silver's wife.",
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "deck-apple-barrel",
+      "name": "Deck Apple Barrel",
+      "category": "container",
+      "note": "Broached barrel of apples kept on the Hispaniola's waist by Squire Trelawney's generosity, inside which Jim curls up after dusk and overhears Silver's mutiny plot.",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
+    },
+    {
+      "id": "ships-powder-and-arms",
+      "name": "Ship's Powder, Muskets, and Cutlasses",
+      "category": "weapon",
+      "note": "Expedition's arsenal of powder, muskets, pistols, and cutlasses shifted aft on Smollett's orders, partly ferried to the stockade, partly dumped overboard or lost in the swamped jolly-boat, and countered by the mutineers' hidden magazine.",
+      "refs": [
+        "ti-u0010",
+        "ti-u0014",
+        "ti-u0017",
+        "ti-u0018",
+        "ti-u0019",
+        "ti-u0022"
+      ],
+      "locator": "IX; XIII; XVI; XXVII (1); XVIII; XXI"
+    },
+    {
+      "id": "key-to-silvers-rum-keg",
+      "name": "Key to Silver's Gauged Rum Keg",
+      "category": "equipment",
+      "note": "Private key lent by Silver to Dick to draw a celebratory pannikin of rum during the apple-barrel talk, revealing to Jim how Mr. Arrow obtained his fatal secret drink.",
+      "refs": [
+        "ti-u0012"
+      ],
+      "locator": "XI"
+    },
+    {
+      "id": "ben-gunns-marooning-kit",
+      "name": "Ben Gunn's Marooning Kit and Walrus Boards",
+      "category": "equipment",
+      "note": "Musket, spade, and pick-axe left with Ben Gunn three years earlier—the snapped pick shaft later discovered alongside WALRUS-branded packing boards in the emptied treasure pit.",
+      "refs": [
+        "ti-u0016",
+        "ti-u0033"
+      ],
+      "locator": "XV; XXXII"
+    },
+    {
+      "id": "admiral-benbow-signboard",
+      "name": "Admiral Benbow Signboard",
+      "category": "landmark",
+      "note": "Large hanging tavern frame that intercepts Billy Bones's parting slash at Black Dog and keeps a deep notch along its lower edge.",
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "narrators-monthly-fourpenny",
+      "name": "Jim's Monthly Silver Fourpenny",
+      "category": "treasure",
+      "note": "Monthly silver fourpenny coin paid to Jim Hawkins by Billy Bones to keep a sharp weather eye out for a one-legged seafaring man.",
+      "refs": [
+        "ti-u0002"
+      ],
+      "locator": "I"
+    },
+    {
+      "id": "tom-morgans-knife",
+      "name": "Tom Morgan's Knife",
+      "category": "weapon",
+      "note": "Seaman's blade—both the knife Morgan lent dead Allardyce that inexplicably vanished from his skeleton and the knife Morgan draws against Jim inside the block house.",
+      "refs": [
+        "ti-u0029",
+        "ti-u0032"
+      ],
+      "locator": "XXVIII; XXXI"
+    },
+    {
+      "id": "silvers-weapons-and-whistle",
+      "name": "Silver's Weapons and Pocket Whistle",
+      "category": "weapon",
+      "note": "Equipment carried by Long John Silver on the island: the knife that stabs Tom, the modulated pocket whistle summoning shore mutineers, his full marching arsenal and leash on Jim, and the double-barrelled pistol slipped to Jim at the empty pit.",
+      "refs": [
+        "ti-u0015",
+        "ti-u0032",
+        "ti-u0034"
+      ],
+      "locator": "XIV; XXXI; XXXIII"
+    },
+    {
+      "id": "pews-tapping-stick",
+      "name": "Pew's Tapping Stick",
+      "category": "equipment",
+      "note": "Tapping stick tapped along the coast road by blind Pew and swung angrily at his own men during the inn raid.",
+      "refs": [
+        "ti-u0004",
+        "ti-u0006"
+      ],
+      "locator": "III; V"
+    },
+    {
+      "id": "silk-handkerchief-of-mrs-hawkins",
+      "name": "Mrs. Hawkins's Silk Handkerchief",
+      "category": "equipment",
+      "note": "Soft silk handkerchief of Jim's mother kept in his chest below deck and fetched to bind Israel Hands's bleeding thigh wound.",
+      "refs": [
+        "ti-u0026"
+      ],
+      "locator": "XXV"
+    },
+    {
+      "id": "marooned-mutineers-stores",
+      "name": "Marooned Mutineers' Survival Stores",
+      "category": "provision",
+      "note": "Stock of powder, shot, salt goat, medicines, tools, clothing, spare sail, rope, and tobacco left ashore by the departing loyalists so the three marooned pirates might survive.",
+      "refs": [
+        "ti-u0035"
+      ],
+      "locator": "XXXIV"
+    }
+  ]
+}

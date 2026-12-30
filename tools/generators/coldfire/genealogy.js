@@ -1,138 +1,414 @@
-// "One Is Always Left": a black tree before a mountain that burns. The trunk is Gerald Tarrant, and the blade in his hands
-// has cut back his own family again and again. One shoot goes on, bare for nine centuries, and flowers at its end. The
-// right side of the tree bears what he made and did not beget. Over the crater stands another tree, all smoke and colour,
-// with the Iezu for its fruit. Names, notes, tours and citations come from sources/coldfire.
-//
-// Cold blue is his blade and nothing else. A death is a cut in wood and never a body. The youth on the ridge has no face,
-// belongs to neither tree and is not named, not even here. Keep it so.
+// Standard-3 museum-print archival pedigree plate for coldfire-genealogy ("One Is Always Left").
+// Renders The Tarrants of Merentha alongside The Iezu of Mount Shaitan on chart: "elevation"
+// (horizon: 960, sOf = 0, tOf = 0, zero cast.js roundels, 1-to-1 keyed archival symbols,
+// high-contrast Folio/Blueprint/Ink rendering, and open-gutter non-overlapping tour routing).
 "use strict";
 
 const path = require("node:path");
 const K = require("../../kit/shapes");
-const { tidy, merge, weigh } = require("../../kit/write");
-const { tagSheet, sheetWords } = require("../../kit/source");
-const { loadColdfireGroup, loadColdfireSheet, buildSourceIndex, sheetTours, resolveSheetDir, writeCompactJSON, writeStage } = require("./common");
-const C = require("./cast");
-const W = require("./genealogy-wood");
-const T = require("./genealogy-tree");
-const M = require("./genealogy-man");
-const F = require("./genealogy-fire");
-const H = require("./genealogy-people");
-const { group, belongs } = K;
-const { flat, l } = W;
-const { GOLD, STEEL } = C.TINT;
+const { tidy, lean, faults, weigh } = require("../../kit/write");
+const { misdrawn } = require("../../kit/sheets/cutaway");
+const { outBase, sheetWords, tagSheet, tellNames } = require("../../kit/source");
+const {
+  loadColdfireGroup,
+  loadColdfireSheet,
+  buildSourceIndex,
+  sheetTours,
+  resolveSheetDir,
+  writeCompactJSON,
+  writeStage,
+} = require("./common");
+const { scene } = require("./genealogy-scene");
 
 const SHEET = "coldfire-genealogy";
-const TINT = ["#4f9fd0", "#d9823a", "#7fae4c", "#c05a86"];
 
-// ---- who stands where: x, y, radius ----
-const AT = {
-  almea: [186, 738, 40], tory: [100, 862, 27], alix: [262, 852, 27], eric: [212, 468, 29], reginal: [446, 206, 25], andrys: [386, 104, 42], narilka: [482, 100, 36],
-  samiel: [648, 64, 27], betrise: [752, 64, 25], dianna: [700, 172, 25], imelia: [806, 160, 25], mark: [786, 268, 25], abechar: [640, 288, 24],
-  riven: [806, 520, 37], karril: [934, 232, 36], saris: [1270, 196, 36], calesta: [1294, 318, 34],
-};
-const CUT = {
-  tory: { kind: "child", hair: "curls", flip: true }, alix: { kind: "child", hair: "tied", flip: true }, eric: { kind: "child", hair: "mop", flip: true }, reginal: { hair: "short", beard: true }, samiel: { hair: "short", band: true },
-  betrise: { kind: "woman", bust: "broad", hair: "long" }, imelia: { kind: "woman", hair: "knot" }, dianna: { kind: "woman", hair: "tied" }, mark: { hair: "curls" }, abechar: { hair: "short", beard: true },
-};
-// Seven men, as the portraits in the hall show them (Crown of Shadows, Prologue, p. 16).
-const SEVEN = [{ hair: "short", beard: "pointed", ruff: true }, { hair: "curls", beard: true }, { hair: "bald", beard: "great" }, { hair: "short", hat: "cap" }, { hair: "cropped", beard: true, ruff: true }, { hair: "curls", beard: "great" }, { hair: "cropped", beard: "pointed" }];
-const disc = (id, more) => { const [x, y, r] = AT[id]; return C.roundel(more.who, { x, y, r, rim: GOLD.leaf, light: "lamp", ...more }); };
-const cold = (...ids) => ids.map((id) => H.cut({ x: AT[id][0], y: AT[id][1], r: AT[id][2], ...CUT[id], tint: H.COLDER })), warm = (...ids) => ids.map((id) => H.cut({ x: AT[id][0], y: AT[id][1], r: AT[id][2], ...CUT[id] }));
+// High-contrast archival tour tints legible against parchment, blueprint navy, and ink.
+const TINT = ["#0d355e", "#8c430c", "#185930", "#731e4a"];
 
-// ---- the picture ----
-const dashes = (line, tint, w = 4.6) => { const pts = K.smooth(line, 5), out = []; for (let i = 0; i + 3 < pts.length; i += 5) out.push(l(pts.slice(i, i + 4), w, tint, [0.9, 0.9])); return out; };
-const thread = (a, b, sag = 0) => l([a, [(a[0] + b[0]) / 2 + sag, (a[1] + b[1]) / 2], b], 1.9, "#fff0c4", [1, 1]);
-const CLIMB = [[892, 582, 1.25, [912, 262], -8], [956, 522, 1.1, [944, 334], 4], [1000, 476, 0.95], [1206, 512, 1.05], [1252, 562, 1.1], [1322, 626, 1.25, [1319, 342], 12], [1372, 668, 1.3, "saris", 34]];
-// Over the centuries hundreds of them went up there. Their road runs along the flank of the mountain.
-const ROAD = [[610, 800], [676, 776], [742, 742], [800, 716], [846, 680], [890, 652], [930, 612], [966, 566], [1000, 520]];
-const QUEUE = [0.03, 0.12, 0.17, 0.27, 0.34, 0.4, 0.5, 0.56, 0.63, 0.72, 0.79, 0.88];
-const LITTLE = [[944, 316, 17, 0, 0], [1088, 150, 18, 2, 1], [1010, 178, 17, 4, 2], [1168, 168, 17, 6, 3], [1180, 262, 16, 1, 1], [1010, 268, 15, 3, 3]];
-const LEAVES = [[250, 486, 0.6, 22], [262, 478, -0.7, 22], [160, 462, -2.2, 22], [172, 470, 2.3, 21], [150, 458, 2.6, 17], [238, 446, -0.6, 19], [184, 446, -2.4, 18]];
-const SPRAY = [[340, 78, -2.4, 19], [336, 122, 2.7, 18], [420, 60, -1, 18], [522, 124, 0.5, 18], [522, 78, -0.4, 18], [470, 140, 1.6, 18], [446, 62, -1.8, 17], [436, 164, 0.5, 18], [444, 184, -0.3, 17], [430, 150, 2.7, 15], [350, 144, 2.2, 16]];
-const BLOOM = [[346, 72, 13], [334, 104, 12], [350, 134, 13], [424, 146, 12], [434, 62, 12], [522, 104, 12], [508, 134, 12], [514, 68, 12], [464, 144, 10]];
-const RIDGE = [[1172, 964], [1190, 900], [1222, 868], [1262, 842], [1296, 822], [1330, 812], [1366, 816], [1404, 800], [1404, 964]];
-
-function scene([price, east, spared, mother]) {
-  const all = [price, east, spared, mother], of = belongs, man = M.man(), [ax, ay] = AT.andrys, [nx, ny] = AT.narilka;
-  return group(
-    F.sky(), of([east, mother], F.smoke(), F.wisps(), F.boughs(), F.glow()), F.mountain(), of(mother, F.lava()), of([east, mother], F.crater()),
-    flat([[-4, 878], [120, 866], [300, 858], [620, 862], [900, 852], [1100, 858], [1404, 840], [1404, 964], [-4, 964]], "#1f1720"),
-    of(price, T.brothers()),
-    of([east, mother], LITTLE.map(([x, y, r, hue, i]) => H.nameless(x, y, r, F.HUE[hue], i))),
-    of(mother, crowd(), CLIMB.map(([x, y, s, to, sag]) => group(to && thread([x + (x > 1100 ? -4 : 4), y - 30 * s], AT[to] ? [AT[to][0] + sag * 0.6, AT[to][1] + AT[to][2]] : to, sag), H.climber(x, y, s, { flip: x > 1100 })))),
-    of([east, mother], disc("karril", { who: "karril", ground: "#1d4a3a", light: "fire", from: [1, 0.3] })), of([east, mother], H.saris(...AT.saris), H.calesta(...AT.calesta)),
-    of(mother, dashes([[764, 392], [796, 426], [806, 478]], "#1a1118"), dashes([[1034, 452], [964, 470], [900, 494], [848, 512]], "#1a1118"), H.outline(...AT.riven)),
-    of(spared, T.house()), of(all, T.old()),
-    of(spared, T.life(1)), of([east, spared], T.life(0), W.leaves(LEAVES)), of(all, T.almea()), of(spared, T.survivorsCuts(), T.flowering(), W.leaves(SPRAY)),
-    of(all, man.back), of(all, T.trunk()), of(price, T.fallen()), of(all, man.front), of([price, mother], T.crown()), of(price, H.graft(566, 452, 24, 38), H.church(690, 486, 0.92), H.graft(584, 611, 10, 33), H.wolf(652, 632, 0.86), H.wolf(714, 630, 0.8, { howl: true })),
-    of([east, spared], warm("eric")), of(spared, T.SEVEN.map(([x, y], i) => H.cut({ x, y, r: 19.5, ...SEVEN[i], flip: x < 150 })), H.cut({ x: AT.reginal[0], y: AT.reginal[1], r: AT.reginal[2], ...CUT.reginal, tint: H.FATHER }), cold("samiel", "betrise", "dianna", "imelia", "mark", "abechar")),
-    of(price, disc("almea", { who: "almea-tarrant", rim: STEEL.dark, ground: "#5f7f9c", light: "cold", from: [0.6, -0.8] }), cold("tory", "alix")),
-    of(spared, disc("narilka", { who: "narilka-lessing", flip: true, ground: "#8a5a45" }), disc("andrys", { who: "andrys-tarrant", ground: "#8a5a45" }), M.coronet([[399, 92.6], [388, 90.6], [373, 94]], 4, [394.6, 88.4, 6.4], { tint: "#e9eff4", dark: "#6b7788", core: "#ffffff" }), W.flowers(BLOOM), rings((ax + 42 + nx - 36) / 2, 101)),
-    flat(RIDGE, "#0c0a0f"), l([[1190, 900], [1222, 868], [1262, 842], [1296, 822], [1330, 812], [1366, 816], [1404, 800]], 3, "#7a3c2c", [1, 1]), of(mother, C.youth({ x: 1338, y: 814, scale: 1.24, fill: "#2a1a22", w: 1.3 })), key());
-}
-function crowd() {
-  const pts = K.smooth(ROAD, 6), n = pts.length - 1;
-  return group(l(pts, 9, "#6a3630", [0.9, 0.2]), QUEUE.map((t, i) => { const p = pts[Math.round(t * n)]; return H.climber(p[0], p[1] + 1, 1.12 - t * 0.42, { up: false, tint: i % 3 ? "#d99a63" : "#f0c48a" }); }));
-}
-// Two rings, one through the other.
-const rings = (x, y) => [[-6, GOLD.leaf], [6, "#eef4f8"]].map(([d, t]) => W.f([...K.ring(x + d, y, 10, 10, 16), [x + d + 10, y], [x + d + 7, y], ...K.ring(x + d, y, 7, 7, 16).reverse()], t));
-const KEY = [[990, 890], [990, 928], [1190, 890], [1190, 928]];
-const key = () => { const [a, b, c, d] = KEY; return group(W.stub([a[0] - 20, a[1] + 5], [a[0] + 8, a[1] - 3], 17), W.timber([{ line: [[b[0] - 20, b[1]], [b[0], b[1]], [b[0] + 16, b[1]]], w: [12, 10] }], { tint: "#3a2f3a", grain: 0 }), H.graft(b[0] - 2, b[1], 0, 14), [-22, -7, 8].map((d) => l([[c[0] + d, c[1]], [c[0] + d + 10, c[1]]], 4, "#fbe7c2", [1, 1])), l([[d[0] - 22, d[1] + 4], [d[0], d[1] - 5], [d[0] + 16, d[1] + 3]], 2.4, "#fff0c4", [1, 1])); };
-
-// ---- the words ----
-// A name takes a heavy outline where the ground under it changes, so each stands where the ground is even.
-const NAMES = { // entity: where its name stands
-  almea: ["almea-tarrant", [260, 744]], tory: ["tory", [100, 903]], alix: ["alix", [262, 893]], eric: ["eric-tarrant", [212, 517]], reginal: ["reginal-tarrant", [446, 247]], samiel: ["samiel-tarrant", [648, 108]], betrise: ["betrise-tarrant", [752, 107]], dianna: ["dianna", [696, 213]], imelia: ["imelia", [806, 202]], mark: ["mark", [786, 310]], abechar: ["abechar", [702, 298]],
-  andrys: ["andrys-tarrant", [382, 42]], narilka: ["narilka-lessing", [482, 42]], church: ["unified-church", [684, 524]], beasts: ["forest-beasts", [664, 674]], riven: ["riven-forrest", [806, 576]], karril: ["karril", [954, 286]], saris: ["saris", [1268, 254]], calesta: ["calesta", [1294, 372]], mother: ["mother-iezu", [1216, 404]], seekers: ["seekers-of-shaitans-power", [812, 768]],
-};
-const FULL = new Set(["church", "beasts", "riven", "mother", "seekers"]), WRAP = { church: 15, beasts: 18, mother: 12 };
-const CAPTIONS = { eldest: [92, 502, 12], brothers: [776, 808], massacre: [838, 74, 18], wedding: [374, 174], centuries: [226, 330, 18], family: [110, 660, 19], story: [1216, 448], riven: [806, 599], ridge: [1250, 792] };
-function words(sheet, { byId }, say) {
-  const out = {}, put = (text, at, size, kind = "plain", more = {}) => { if (out[text]) throw Error(`${SHEET}: "${text}" stands on the sheet twice`); out[text] = { at: at.map(K.round), size, kind, ...more }; };
-  put(sheet.name, [182, 70], 38, "polity", { wrap: 11 });
-  put(sheet.subtitle, [182, 124], 17, "plain", { wrap: 30 });
-  put(`${sheet.title} · ${sheet.author}`, [182, 168], 15.6);
-  put(byId.entities.get("gerald-tarrant").name, [444, 716], 26, "polity", { wrap: 8 });
-  for (const [id, [entity, at]] of Object.entries(NAMES)) { const name = byId.entities.get(entity).name; put(FULL.has(id) ? name : name.split(" ")[0], at, ["andrys", "narilka", "almea", "eric", "mother"].includes(id) ? 19 : 17, "plain", WRAP[id] && { wrap: WRAP[id] }); }
-  for (const [key, [x, y, wrap]] of Object.entries(CAPTIONS)) put(say(key), [x, y], 16.5, "warning", wrap ? { wrap } : {});
-  ["keyCut", "keyGraft", "keyOpen", "keyThread"].forEach((k, i) => { const text = say(k); put(text, [KEY[i][0] + 28 + text.length * 3.5, KEY[i][1] + 1], 15.6); });
-  return out;
-}
-
-// Where a visit goes: beside the person that it is about.
+// Every tour stop seated cleanly in an unobstructed margin/gutter anchor beside its subject card
+// (never sitting ambiguously on marriage stems or colliding with card typography!).
 const STOPS = {
-  "price/night": [272, 618], "price/brothers": [752, 842], "price/prophet": [726, 440], "price/face": [318, 384],
-  "east/maker": [1088, 420], "east/kind": [972, 208], "east/eldest": [242, 452],
-  "spared/massacre": [614, 169], "spared/eighth": [676, 50], "spared/likeness": [336, 90], "spared/armor": [342, 132], "spared/two": [386, 156], "spared/head": [426, 160], "spared/wedding": [436, 84], "spared/title": [404, 56],
-  "mother/restless": [1140, 430], "mother/gather": [960, 500], "mother/story": [1110, 300], "mother/alive": [1050, 440], "mother/proposal": [1240, 176], "mother/riven": [850, 508], "mother/ridge": [1290, 734],
+  // Tour 1: What the first Neocount paid
+  "price/night": [154, 276],
+  "price/brothers": [694, 276],
+  "price/prophet": [694, 398],
+  "price/face": [466, 294],
+  // Tour 2: Two things told in the east
+  "east/maker": [1134, 286],
+  "east/kind": [980, 554],
+  "east/eldest": [386, 396],
+  // Tour 3: The one who is spared
+  "spared/massacre": [422, 608],
+  "spared/eighth": [286, 500],
+  "spared/likeness": [88, 798],
+  "spared/armor": [148, 798],
+  "spared/two": [208, 798],
+  "spared/head": [242, 818],
+  "spared/wedding": [278, 868],
+  "spared/title": [148, 902],
+  // Tour 4: The mother on the mountain
+  "mother/restless": [1196, 286],
+  "mother/gather": [1134, 650],
+  "mother/story": [1134, 406],
+  "mother/alive": [1072, 286],
+  "mother/proposal": [1057, 562],
+  "mother/riven": [692, 798],
+  "mother/ridge": [1134, 798],
 };
-const between = (a, b) => [K.round((a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.12), K.round((a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.12)];
+
+// Explicit clean open-gutter routing for every tour leg so NO selected journey line EVER slices
+// across GERALD TARRANT, The Church of the Unification, or any other pedigree card!
+const TOUR_WAYS = {
+  // Tour 1: What the first Neocount paid (clean open clockwise loop — ZERO overlapping tracks!)
+  "price/night>price/brothers": [[386, 276], [540, 276]],
+  "price/brothers>price/prophet": [[838, 276], [838, 398]],
+  "price/prophet>price/face": [[526, 398], [526, 304]],
+  // Tour 2: Two things told in the east
+  "east/maker>east/kind": [[936, 304], [936, 450]],
+  "east/kind>east/eldest": [[888, 554], [888, 396], [620, 396]],
+  // Tour 3: The one who is spared
+  "spared/massacre>spared/eighth": [[348, 594], [320, 504]],
+  "spared/eighth>spared/likeness": [[88, 594], [88, 710]],
+  "spared/likeness>spared/armor": [[118, 794]],
+  "spared/armor>spared/two": [[178, 794]],
+  "spared/two>spared/head": [[228, 804]],
+  "spared/head>spared/wedding": [[262, 846]],
+  "spared/wedding>spared/title": [[222, 902]],
+  // Tour 4: The mother on the mountain
+  "mother/restless>mother/gather": [[1346, 396], [1346, 574], [1234, 608]],
+  "mother/gather>mother/story": [[1016, 574], [1016, 412]],
+  "mother/story>mother/alive": [[964, 396], [964, 302]],
+  "mother/alive>mother/proposal": [[1057, 412]],
+  "mother/proposal>mother/riven": [[888, 574], [888, 798]],
+  "mother/riven>mother/ridge": [[888, 798]],
+};
+
+// Entity name plaques centered cleanly inside their cards (all >= 16.0u).
+const NAME_PLAQUES = [
+  ["gerald-tarrant", [386, 234], 19.5, "tier", true],
+  ["almea-tarrant", [126, 232], 17.5, "plain", false],
+  ["neocounts-brothers", [695, 232], 16.0, "plain", true],
+  ["tory", [102, 356], 16.5, "plain", false],
+  ["alix", [208, 356], 16.5, "plain", false],
+  ["eric-tarrant", [386, 356], 17.5, "plain", false],
+  ["unified-church", [695, 352], 16.0, "plain", true],
+  ["forest-beasts", [695, 450], 16.2, "plain", true],
+  ["survivors-of-the-tarrants", [286, 454], 17.5, "plain", true],
+  ["reginal-tarrant", [286, 550], 17.5, "plain", false],
+  ["samiel-tarrant", [422, 668], 16.5, "plain", false],
+  ["betrise-tarrant", [578, 668], 16.5, "plain", false],
+  ["imelia", [734, 668], 16.5, "plain", false],
+  ["dianna", [422, 756], 16.5, "plain", false],
+  ["mark", [578, 756], 16.5, "plain", false],
+  ["abechar", [734, 756], 16.5, "plain", false],
+  ["andrys-tarrant", [149, 854], 18.5, "tier", false],
+  ["narilka-lessing", [407, 854], 18.5, "tier", false],
+  ["riven-forrest", [692, 852], 17.5, "plain", true],
+  ["mother-iezu", [1134, 236], 18.2, "tier", true],
+  ["seekers-of-shaitans-power", [1134, 358], 17.0, "plain", true],
+  ["karril", [980, 504], 17.5, "plain", false],
+  ["saris", [1134, 504], 17.5, "plain", false],
+  ["calesta", [1288, 504], 17.5, "plain", false],
+  ["black-ridge-stranger", [1134, 852], 17.0, "plain", true],
+];
+
+const between = (a, b) => [
+  K.round((a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.1),
+  K.round((a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.1),
+];
+
+function buildTitles(source, sheet, say) {
+  const { byId } = source;
+  const titles = {};
+  const ids = {};
+  const put = (text, at, size, kind = "plain", extra = {}) => {
+    if (titles[text]) throw new Error(`${SHEET}: duplicate resting title "${text}"`);
+    titles[text] = { at: at.map(K.round), size, kind, ...extra };
+  };
+
+  put(sheet.name, [323, 52], 27, "tier");
+  put(sheet.subtitle, [323, 82], 15.8, "plain");
+  put(`${sheet.title} · ${sheet.author}`, [323, 104], 15.6, "plain");
+
+  // Four 1-to-1 archival key labels (verbatim from wording.captions)
+  put(say("keyCut"), [806, 54], 15.6, "plain");
+  put(say("keyGraft"), [800, 90], 15.6, "plain");
+  put(say("keyOpen"), [1166, 54], 15.6, "plain");
+  put(say("keyThread"), [1186, 90], 15.6, "plain");
+
+  // Wing header banners
+  const tarrantHouse = byId.houses.get("tarrant");
+  const iezuHouse = byId.houses.get("iezu");
+  put(tarrantHouse.name, [454, 160], 19.5, "tier");
+  ids[tarrantHouse.name] = "tarrant";
+  put(iezuHouse.name, [1134, 160], 19.5, "tier");
+  ids[iezuHouse.name] = "iezu";
+
+  // Framed Mount Shaitan landmark plaque inside Right Wing (replaces opaque arcade!)
+  const shaitanPlace = byId.places.get("mount-shaitan");
+  put(shaitanPlace.name, [1134, 716], 17.5, "tier");
+  ids[shaitanPlace.name] = "mount-shaitan";
+
+  // All 25 canonical entity name-plaques
+  for (const [eid, at, size, kind, full] of NAME_PLAQUES) {
+    const ent = byId.entities.get(eid);
+    if (!ent) throw new Error(`${SHEET}: unknown entity "${eid}"`);
+    const label = full ? ent.name : ent.name.split(" ")[0];
+    put(label, at, size, kind);
+    ids[label] = eid;
+  }
+
+  return { titles, ids };
+}
+
+function buildOverlays(source, sheet) {
+  const { byId } = source;
+  const tarrantHouse = byId.houses.get("tarrant");
+  const iezuHouse = byId.houses.get("iezu");
+  const sparedTour = sheet.tours.find((t) => t.id === "kin-spared");
+  const motherTour = sheet.tours.find((t) => t.id === "kin-mother");
+
+  return [
+    {
+      id: "tarrant-cuts-and-survival",
+      label: tarrantHouse.name,
+      note: sparedTour.note,
+      defaultOn: false,
+      kind: "fault",
+      color: "#c83228",
+      lines: [
+        // Unbroken survival spine (Gerald -> Eric -> Survivors -> Reginal -> Andrys = Narilka)
+        {
+          points: [[386, 268], [386, 326], [386, 418], [286, 486], [286, 518], [286, 608], [148, 608], [148, 812]],
+          width: 2.8,
+        },
+        {
+          points: [[242, 850], [314, 850]],
+          width: 2.6,
+        },
+        // Three generational Merentha slaughters (Almea + Tory/Alix, 8 brothers, 6 murdered heirs)
+        {
+          points: [[196, 230], [248, 230], [102, 326], [208, 326]],
+          width: 2.0,
+          dash: [5, 3],
+        },
+        {
+          points: [[496, 230], [562, 230]],
+          width: 2.2,
+          dash: [5, 3],
+        },
+        {
+          points: [[422, 608], [734, 608], [734, 728], [422, 728]],
+          width: 2.0,
+          dash: [5, 3],
+        },
+      ],
+      markers: [
+        { at: [214, 230], r: 4.8, kind: "cross" },
+        { at: [102, 313], r: 4.4, kind: "cross" },
+        { at: [208, 313], r: 4.4, kind: "cross" },
+        { at: [529, 230], r: 4.8, kind: "cross" },
+        { at: [422, 624], r: 4.6, kind: "cross" },
+        { at: [578, 624], r: 4.4, kind: "cross" },
+        { at: [734, 624], r: 4.4, kind: "cross" },
+        { at: [149, 850], r: 5.0, kind: "ring" },
+        { at: [407, 850], r: 4.8, kind: "ring" },
+      ],
+    },
+    {
+      id: "iezu-mountain-progeny",
+      label: iezuHouse.name,
+      note: motherTour.note,
+      defaultOn: false,
+      kind: "current",
+      color: "#1b5c82",
+      polygons: [
+        {
+          points: [[920, 192], [1348, 192], [1348, 750], [920, 750]],
+          opacity: 0.1,
+          hatch: "dots",
+        },
+      ],
+      lines: [
+        {
+          points: [[1134, 358], [1134, 236], [1036, 432], [980, 504]],
+          width: 2.2,
+          smooth: true,
+        },
+        {
+          points: [[1134, 236], [1134, 504]],
+          width: 2.2,
+        },
+        {
+          points: [[1134, 236], [1232, 432], [1288, 504]],
+          width: 2.2,
+          smooth: true,
+        },
+        {
+          points: [[960, 250], [888, 250], [888, 852], [818, 852], [960, 870]],
+          width: 2.1,
+          dash: [6, 3.5],
+        },
+      ],
+      markers: [
+        { at: [1134, 236], r: 5.0, kind: "ring" },
+        { at: [1134, 358], r: 4.5, kind: "ring" },
+        { at: [980, 504], r: 4.5, kind: "diamond" },
+        { at: [1134, 504], r: 4.5, kind: "diamond" },
+        { at: [1288, 504], r: 4.5, kind: "diamond" },
+        { at: [692, 852], r: 4.6, kind: "diamond" },
+        { at: [1134, 852], r: 4.6, kind: "diamond" },
+      ],
+    },
+  ];
+}
 
 function buildGenealogy(out) {
-  const dir = resolveSheetDir(SHEET, out), source = loadColdfireGroup(), { sheet } = loadColdfireSheet(SHEET), { say } = sheetWords(source, SHEET), { byId } = source;
-  const about = buildSourceIndex(source, sheet.sources), settlements = {}, passages = new Map(), tours = sheetTours(source, SHEET), src = sheet.books.map(() => buildSourceIndex(source));
+  const dir = resolveSheetDir(SHEET, out);
+  const source = loadColdfireGroup();
+  const { sheet } = loadColdfireSheet(SHEET);
+  const { say } = sheetWords(source, SHEET);
+  const { byId } = source;
+
+  const about = buildSourceIndex(source, sheet.sources);
+  const settlements = {};
+  const passages = new Map();
+  const tours = sheetTours(source, SHEET);
+  const srcByBook = sheet.books.map(() => buildSourceIndex(source));
+
   const routes = tours.map((tour, i) => {
-    const list = src[sheet.books.findIndex((b) => b.work_id === sheet.tours[i].work_id)];
+    const list = srcByBook[sheet.books.findIndex((b) => b.work_id === sheet.tours[i].work_id)];
     const visits = tour.stops.map((stop) => {
-      const it = stop.item_id ? byId.items.get(stop.item_id) : stop.event_id ? byId.events.get(stop.event_id) : byId.entities.get(stop.entity_id);
-      if (!STOPS[stop.id]) throw Error(`${SHEET}: ${stop.id} has no place on the sheet`);
+      const it = stop.item_id
+        ? byId.items.get(stop.item_id)
+        : stop.event_id
+          ? byId.events.get(stop.event_id)
+          : byId.entities.get(stop.entity_id);
+      if (!STOPS[stop.id]) throw new Error(`${SHEET}: ${stop.id} has no place on the sheet`);
       settlements[stop.place] = { at: STOPS[stop.id], minZoom: 16, kind: "illustrated" };
-      return { id: stop.id, place: stop.place, label: stop.heading || it.title || it.name, locator: stop.locator || it.locator, note: stop.note || it.note || it.role_summary, refs: list.refs(stop.refs || it.refs) };
+      return {
+        id: stop.id,
+        place: stop.place,
+        label: stop.heading || it.title || it.name,
+        locator: stop.locator || it.locator,
+        note: stop.note || it.note || it.role_summary,
+        refs: list.refs(stop.refs || it.refs),
+      };
     });
-    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; if (!passages.has(`${to}>${from}`)) passages.set(`${from}>${to}`, { from, to, via: [between(settlements[from].at, settlements[to].at)], mode: "sea" }); });
-    return { name: tour.name, tint: TINT[i], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
+    visits.slice(1).forEach((v, n) => {
+      const prev = visits[n];
+      const from = prev.place;
+      const to = v.place;
+      const wayKey = `${prev.id}>${v.id}`;
+      const via = TOUR_WAYS[wayKey] || [between(settlements[from].at, settlements[to].at)];
+      if (!passages.has(`${to}>${from}`)) {
+        passages.set(`${from}>${to}`, { from, to, via, mode: "sea" });
+      }
+    });
+    return {
+      name: tour.name,
+      tint: TINT[i],
+      ...(tour.major ? { major: true } : {}),
+      note: tour.note,
+      refs: [...new Set(visits.flatMap((v) => v.refs))],
+      stops: visits.map((v) => v.place),
+      visits,
+    };
   });
-  const art = tidy(merge(scene(tours.map((t) => t.name)), { crisp: 20, reach: 0.3 })), titles = words(sheet, source, say);
-  const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
-  const books = sheet.books.map((v, b) => ({ title: v.title, series: v.series, limits: v.limits, sources: src[b].list, routes: routes.filter((_, i) => sheet.tours[i].work_id === v.work_id) }));
-  const places = { settlements, titles }, files = books.map((_, i) => `book-0${i + 1}.json`);
-  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.tier && { tier: sheet.tier }), ...(sheet.kind && { kind: sheet.kind }), ...(sheet.former && { former: sheet.former }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: files };
-  tagSheet(source, SHEET, { geography, places, books });
-  for (const [file, data] of [["map.json", map], ["geography.json", geography], ["places.json", places], ["passages.json", [...passages.values()]], ...files.map((name, i) => [name, books[i]])]) writeCompactJSON(path.join(dir, file), data);
+
+  const art = tidy(lean(scene(), { off: 0.22, under: 42 }));
+  if (art.structures.some((s) => s.of) || art.lines.some((l) => l.of)) {
+    throw new Error(`${SHEET}: reference pedigree must keep sOf = 0`);
+  }
+  const { titles, ids } = buildTitles(source, sheet, say);
+  if (Object.values(titles).some((t) => t.of)) {
+    throw new Error(`${SHEET}: reference pedigree must keep tOf = 0`);
+  }
+
+  const geography = {
+    chart: "elevation",
+    horizon: 960,
+    brief: sheet.brief,
+    note: sheet.note,
+    sources: about.list,
+    overlays: buildOverlays(source, sheet),
+    structures: art.structures,
+    lines: art.lines,
+  };
+
+  const books = sheet.books.map((v, b) => ({
+    title: v.title,
+    series: v.series,
+    limits: v.limits,
+    sources: srcByBook[b].list,
+    routes: routes.filter((_, i) => sheet.tours[i].work_id === v.work_id),
+  }));
+
+  const places = { settlements, titles, ids };
+  const tagGroup = {
+    ...source,
+    sheets: {
+      ...source.sheets,
+      [SHEET]: { ...sheet, wording: { ...sheet.wording, tells: {} } },
+    },
+  };
+  tagSheet(tagGroup, SHEET, { geography, places, books });
+  Object.assign(places.ids, ids);
+  tellNames(tagGroup, SHEET, places, books);
+
+  const errs = faults({
+    id: SHEET,
+    name: sheet.name,
+    note: geography.note,
+    sources: geography.sources,
+    geography,
+    places,
+    passages: [...passages.values()],
+    books,
+  });
+  if (errs.length) throw new Error(`${SHEET} faults:\n  - ${errs.join("\n  - ")}`);
+
+  const buildings = [[34, 130, 840, 798], [902, 130, 464, 798]];
+  const bad = misdrawn({ geography, places, buildings }).filter((m) => /plain rectangle/.test(m));
+  if (bad.length) throw new Error(`${SHEET} misdrawn:\n  - ${bad.join("\n  - ")}`);
+
+  const files = books.map((_, i) => `book-0${i + 1}.json`);
+  const mapDoc = {
+    version: 1,
+    id: sheet.sheet_id,
+    name: sheet.name,
+    title: sheet.title,
+    author: sheet.author,
+    category: sheet.category,
+    tier: sheet.tier || "relations",
+    ...(sheet.kind ? { kind: sheet.kind } : {}),
+    ...(sheet.former ? { former: sheet.former } : {}),
+    standard: 3,
+    layout: "dense",
+    preview: [14, 14, 1372, 932],
+    ...(sheet.companion ? { companion: sheet.companion } : {}),
+    geography: "geography.json",
+    places: "places.json",
+    passages: "passages.json",
+    books: files,
+  };
+
+  for (const [file, data] of [
+    ["map.json", mapDoc],
+    ["geography.json", geography],
+    ["places.json", places],
+    ["passages.json", [...passages.values()]],
+    ...files.map((name, i) => [name, books[i]]),
+  ]) {
+    writeCompactJSON(path.join(dir, file), data);
+  }
   writeStage(dir, "live");
   return weigh(path.join(dir, "map.json"));
 }
 
 module.exports = { buildGenealogy };
-if (require.main === module) { const { bytes, limit } = buildGenealogy(process.argv[2]); console.log(`${(bytes / 1024).toFixed(1)} KiB of ${(limit / 1024).toFixed(0)}`); }
+
+if (require.main === module) {
+  const { bytes, limit } = buildGenealogy(outBase());
+  console.log(`${SHEET}: ${(bytes / 1024).toFixed(1)} KiB of ${(limit / 1024).toFixed(0)}`);
+}

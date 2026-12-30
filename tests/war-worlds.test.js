@@ -37,8 +37,13 @@ test("the two brothers live through the same days in different places", () => {
 
 test("one Martian dies in the river and two at sea", () => {
   inOrder("ev-shepperton-kill", "ev-thunder-child");
+  const tc = sheet("war-worlds-thunder-child");
+  assert.equal(tc.geography.horizon, 960);
+  assert.equal(tc.geography.overlays.length, 2);
   const words = printed("war-worlds-thunder-child");
-  for (const caption of ["It runs on without a head", "The first, cut down", "The second, at sea"]) assert.ok(words.includes(caption), caption);
+  for (const name of ["Shepperton", "Weybridge", "HMS Thunder Child"]) assert.ok(words.includes(name), name);
+  const tour = stops("war-worlds-thunder-child", "Sunday on the river, Wednesday at sea");
+  assert.ok(tour.some((v) => /head|cylinder|falls/i.test(`${v.label} ${v.note}`)));
 });
 
 test("he is fifteen days in the house, and the curate dies on the ninth", () => {

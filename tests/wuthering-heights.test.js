@@ -107,12 +107,13 @@ test("the reference parish map stays strictly reference-only at rest with canoni
   assert.ok(byName.get("Thrushcross Grange Household")?.members?.includes("Cathy Linton"));
 });
 
-test("the window sheet owns each pane and stop caption by single stop so stops dim cleanly", () => {
+test("the window sheet uses the reference-only standard-3 museum cutaway plate with toggleable overlays", () => {
   const w = sheet("wuthering-heights-window");
-  const stopOwners = Object.values(w.places.titleOwners || {}).flat();
-  assert.ok(stopOwners.length >= 13, "all stop captions carry stop-level titleOwners");
-  assert.ok(stopOwners.every((id) => id.includes("/")), "every caption owner is a single stop id");
-  assert.ok((w.geography.owners || []).every((id) => id.includes("/")), "every geometry owner is a single stop id");
+  assert.equal(w.geography.horizon, 960);
+  assert.equal(Object.keys(w.places.titleOwners || {}).length, 0, "no resting stop-caption titleOwners");
+  assert.equal((w.geography.owners || []).length, 0, "no resting story-owned geometry");
+  assert.equal((w.geography.overlays || []).length, 2, "two toggleable canonical overlays");
+  assert.ok(w.geography.overlays.every((o) => o.defaultOn === false), "overlays default off on resting plate");
 });
 
 test("the years run from the harvest of 1771 to September 1802, and Lockwood hears them in another order", () => {

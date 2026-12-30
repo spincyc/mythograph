@@ -727,6 +727,128 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 8,
+      "picture": "74f7cf3f9e83edd4",
+      "words": "ac00a0b7734fafd5",
+      "maker": "Maeve",
+      "judge": "Otis",
+      "scores": {
+        "composition": 7,
+        "craft": 5,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Selected protagonist route ('Sir Able of the High Heart') forms an untraceable crossing web over Aelfrice and the Tower of Glas, turns back at a sharp hairpin in blank open sky beneath the 'A' of AELFRICE with no drawn landmark or mark visible at that zoom, and slices diagonally through solid rock walls, world ceilings and floors, and right across the unused eastern zigzag stairwell and Parka's Cave stair instead of following the drawn passages between worlds.",
+          "where": "Desktop and phone selected-journey views (Aelfrice center, Parka's Cave, eastern zigzag stairwell, and Mountain of Fire)",
+          "misleads": true
+        },
+        {
+          "what": "Terrain hill polygons inside both left inset boxes ('Dream' and 'the cabin in America') are unclipped and protrude past both the left and right double-line borders of their frames across Parchment, Blueprint, and Ink.",
+          "where": "NW and SW quarters ('Dream' inset and 'the cabin in America' inset, all three plate styles)",
+          "misleads": false
+        },
+        {
+          "what": "The pale landmass ribbon on the right side of SKAI overshoots Skai's vertical right outer wall and juts roughly 35–40 units into the empty margin as a sharp floating wedge directly above 'Mountain of Fire' across Parchment, Blueprint, and Ink.",
+          "where": "NE quarter (right edge of Skai above 'Mountain of Fire', all three plate styles)",
+          "misleads": false
+        },
+        {
+          "what": "Geometric octagonal lollipop trees on thin straight sticks appear in four areas ('the cabin in America', 'Isle of Glas', 'Mythgarthr', and 'Aelfrice'), diverging from the unified architectural museum-print cutaway standard.",
+          "where": "NW, NE, SW, and SE quarters (America inset, Isle of Glas, Mythgarthr foothills, and Aelfrice forest)",
+          "misleads": false
+        },
+        {
+          "what": "Stepped stair treads visible in the static plates (eastern zigzag stairwell and the leaning stair on the Tower of Glas) collapse into bare diagonal lines in the desktop and phone interactive reader views even at 268% zoom.",
+          "where": "Desktop resting view and phone resting view (eastern stairwell and Tower of Glas stair)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wizard-knight-worlds-parchment.png": "003f4baff3cbfdaa",
+        "wizard-knight-worlds-parchment-nw.png": "be4c5b5d19fc290b",
+        "wizard-knight-worlds-parchment-ne.png": "5d0cd916bdcc3679",
+        "wizard-knight-worlds-parchment-sw.png": "d7d79a865ac1858b",
+        "wizard-knight-worlds-parchment-se.png": "8f358ced26ca2b79",
+        "wizard-knight-worlds-relief.png": "09e7166dbdc64457",
+        "wizard-knight-worlds-ink.png": "5f3adbdfefe1c419",
+        "wizard-knight-worlds-reader-desktop.png": "6a88179295f7c4c8",
+        "wizard-knight-worlds-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "67934263eb7fb9ec",
+        "wizard-knight-worlds-reader-phone.png": "a41f53f6f0fe05c5",
+        "wizard-knight-worlds-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "0af50bc854ee58f4"
+      }
+    },
+    {
+      "round": 9,
+      "picture": "806cf979b1cddf18",
+      "words": "ac00a0b7734fafd5",
+      "maker": "Alden",
+      "judge": "Aldous",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "Selected protagonist route ('Sir Able of the High Heart') forms an untraceable crossing web over Aelfrice and the Tower of Glas, turns back at a sharp hairpin in blank open sky beneath the 'A' of AELFRICE with no drawn landmark or mark visible at that zoom, and slices diagonally through solid rock walls, world ceilings and floors, and right across the unused eastern zigzag stairwell and Parka's Cave stair instead of following the drawn passages between worlds.",
+          "now": "Fixed. In the desktop journey view, the crossing web over Aelfrice, the blank-sky hairpin under 'AELFRICE', and all diagonal cuts through solid walls, ceilings, floors, and unused stairs are gone. The green route places Stop 1 cleanly on 'the cabin in America', uses clean narrative breaks between non-adjacent realms, follows the Aelfrice sea onto the leaning stair and vertically inside the Tower of Glas shaft to a tidy loop over the Isle of Glas, tracks Muspel's floor straight into and up the curved volcanic flue of the Mountain of Fire, and runs horizontally along Skai to Valfather's Castle."
+        },
+        {
+          "fault": "Terrain hill polygons inside both left inset boxes ('Dream' and 'the cabin in America') are unclipped and protrude past both the left and right double-line borders of their frames across Parchment, Blueprint, and Ink.",
+          "now": "Fixed. Across Parchment, Blueprint (relief), Ink, and the zoomed crops, both the green hill in 'Dream' and the grassy ground in 'the cabin in America' are cleanly bounded inside their inner chamfered borders with even whitespace around the corners and zero protrusion."
+        },
+        {
+          "fault": "The pale landmass ribbon on the right side of SKAI overshoots Skai's vertical right outer wall and juts roughly 35–40 units into the empty margin as a sharp floating wedge directly above 'Mountain of Fire' across Parchment, Blueprint, and Ink.",
+          "now": "Fixed. Across Parchment, Blueprint (relief), Ink, and the NE quadrant crop, Skai's right landmass ribbon tapers cleanly to meet Skai's vertical right outer wall flush at the lower-right corner, with zero overhang into the margin above 'Mountain of Fire'."
+        },
+        {
+          "fault": "Geometric octagonal lollipop trees on thin straight sticks appear in four areas ('the cabin in America', 'Isle of Glas', 'Mythgarthr', and 'Aelfrice'), diverging from the unified architectural museum-print cutaway standard.",
+          "now": "Fixed. All trees in 'the cabin in America', 'Isle of Glas', 'Mythgarthr', and 'Aelfrice' now use organic scalloped multi-lobed foliage crowns with interior shadow shading and tapered woody trunks that fit the archival cutaway craft across Parchment, Blueprint, and Ink."
+        },
+        {
+          "fault": "Stepped stair treads visible in the static plates (eastern zigzag stairwell and the leaning stair on the Tower of Glas) collapse into bare diagonal lines in the desktop and phone interactive reader views even at 268% zoom.",
+          "now": "Fixed. Individual notched stair treads render sharply across the eastern zigzag stairwell, the leaning stair on the Tower of Glas, Parka's Cave stair, and the Muspel descent in the desktop reader at 100% and 119% zoom as well as the phone reader at 268% zoom."
+        }
+      ],
+      "faults": [
+        {
+          "what": "At 268% zoom in the phone interactive reader, the zoom-gated label 'the forest of Aelfrice' sits directly across the top canopy edge of the tallest tree in the Aelfrice grove; the pale halo keeps it readable, but nudging the label upward by ~6–8 units would leave clean clearance.",
+          "where": "wizard-knight-worlds-reader-phone.png (lower-right Aelfrice forest)",
+          "misleads": false
+        },
+        {
+          "what": "In the selected desktop journey view, the green route segment in Aelfrice begins abruptly in open water west of the Tower of Glas leaning stair without a visible landmark or stop dot at 119% zoom, and the Muspel segment crosses horizontally over the open central chasm above Niflheim before entering the volcanic flue.",
+          "where": "wizard-knight-worlds-reader-desktop-journey-Sir-Able-of-the-High-Heart.png (Aelfrice sea and Muspel floor)",
+          "misleads": false
+        },
+        {
+          "what": "The bottom edges of Skai's left and right landmass polygons extend a few units below Skai's straight horizontal floor line, forming subtle overlapping slivers at their inner ends against the pale-blue central sky gap.",
+          "where": "wizard-knight-worlds-parchment-nw.png, wizard-knight-worlds-parchment-ne.png, and wizard-knight-worlds-ink.png (bottom floor of SKAI)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "wizard-knight-worlds-parchment.png": "4cda703dbbd4a650",
+        "wizard-knight-worlds-parchment-nw.png": "b89f9b6a8460f4bc",
+        "wizard-knight-worlds-parchment-ne.png": "e34afc34beef9c71",
+        "wizard-knight-worlds-parchment-sw.png": "d6df4906f43b9496",
+        "wizard-knight-worlds-parchment-se.png": "19860db7b3e34edb",
+        "wizard-knight-worlds-relief.png": "562e15c0ccbd8f92",
+        "wizard-knight-worlds-ink.png": "3e49f3c95001dd2b",
+        "wizard-knight-worlds-reader-desktop.png": "a0342db3c41ac0db",
+        "wizard-knight-worlds-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "3886ec463784ab9a",
+        "wizard-knight-worlds-reader-phone.png": "8acd959f5d80a1f0",
+        "wizard-knight-worlds-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "a311fc4f4981cecc"
+      }
     }
   ]
 }

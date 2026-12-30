@@ -1,146 +1,83 @@
 {
   "settlements": {
-    "Elysion": { "at": [700, 24], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Kleos": { "at": [640, 66], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Old Night": { "at": [1106, 912], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Skai": { "at": [876, 164], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Valfather’s Castle": { "at": [440, 92], "offset": [9, 4], "major": false, "kind": "fortress", "minZoom": 12 },
-    "Dream": { "at": [206, 296], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "the cabin in America": { "at": [116, 700], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Bluestone Island": { "at": [186, 366], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Parka’s Cave": { "at": [206, 505], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Isle of Glas": { "at": [640, 324], "offset": [10, 6], "major": true, "minZoom": 1.7 },
-    "the garden on the Isle of Glas": { "at": [546, 297], "offset": [-9, 4], "major": false, "minZoom": 1.7 },
-    "Tower of Glas": { "at": [602, 470], "offset": [9, 4], "major": false, "kind": "fortress", "minZoom": 12 },
-    "Aelfrice": { "at": [860, 474], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "the forest of Aelfrice": { "at": [930, 540], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "the sea of Aelfrice": { "at": [344, 592], "offset": [8, -8], "major": false, "minZoom": 1.7 },
-    "the shore of Aelfrice": { "at": [896, 590], "offset": [9, 12], "major": false, "minZoom": 1.7 },
-    "Kulili’s deep": { "at": [350, 734], "offset": [8, -6], "major": false, "minZoom": 1.7 },
-    "the crevice": { "at": [1066, 646], "offset": [6, 16], "major": false, "minZoom": 1.7 },
-    "Muspel": { "at": [950, 808], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Niflheim": { "at": [836, 918], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "the winged man’s pool": { "at": [872, 303], "offset": [0, 18], "major": false, "minZoom": 1.7 },
-    "Mountain of Fire": { "at": [1254, 262], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Thortower": { "at": [1191, 389], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "the twelfth level": { "at": [1172, 484], "offset": [-10, 4], "major": false, "minZoom": 1.7 },
-    "Grotto of the Griffin": { "at": [1028, 300], "offset": [9, 4], "major": false, "minZoom": 12 },
-    "Bold Berthold’s Hut": { "at": [754, 299], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "Garvaon’s pavilion": { "at": [926, 290], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "the stair of the Tower of Glas": { "at": [500, 566], "offset": [-10, -4], "major": false, "minZoom": 1.7 },
-    "the pool on the Isle of Glas": { "at": [565, 303], "offset": [9, 4], "major": false, "minZoom": 1.7 }
+    "Kleos": { "at": [700, 102], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Old Night": { "at": [1230, 868], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Skai": { "at": [780, 178], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Valfather’s Castle": { "at": [494, 178], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Dream": { "at": [100, 326], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "the cabin in America": { "at": [120, 718], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Parka’s Cave": { "at": [192, 526], "offset": [10, 4], "minZoom": 16, "kind": "illustrated" },
+    "the garden on the Isle of Glas": { "at": [526, 358], "offset": [-10, -10], "minZoom": 2.6, "kind": "landmark" },
+    "Tower of Glas": { "at": [568, 558], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Aelfrice": { "at": [828, 608], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "the forest of Aelfrice": { "at": [902, 586], "offset": [0, -34], "major": true, "minZoom": 2.4, "kind": "landmark" },
+    "the sea of Aelfrice": { "at": [388, 616], "offset": [0, -12], "major": true, "minZoom": 2.4, "kind": "port" },
+    "the shore of Aelfrice": { "at": [796, 610], "offset": [0, 22], "major": true, "minZoom": 2.4, "kind": "port" },
+    "Kulili’s deep": { "at": [340, 720], "offset": [10, 4], "minZoom": 16, "kind": "illustrated" },
+    "the crevice": { "at": [1054, 646], "offset": [10, 10], "minZoom": 2.4, "kind": "pass" },
+    "Muspel": { "at": [700, 774], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Niflheim": { "at": [700, 900], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "the winged man’s pool": { "at": [816, 366], "offset": [0, -16], "minZoom": 3.2, "kind": "landmark" },
+    "the crater of the Mountain of Fire": { "at": [1238, 288], "offset": [-10, -8], "minZoom": 2.6, "kind": "pass" },
+    "Thortower": { "at": [1106, 358], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "the twelfth level": { "at": [1174, 496], "offset": [-12, 4], "minZoom": 2.4, "kind": "pass" },
+    "Grotto of the Griffin": { "at": [994, 354], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "the well in the grotto": { "at": [966, 372], "offset": [-12, 10], "minZoom": 2.6, "kind": "pass" },
+    "Bold Berthold’s Hut": { "at": [726, 362], "offset": [0, -14], "minZoom": 3.2, "kind": "landmark" },
+    "Garvaon’s pavilion": { "at": [896, 355], "offset": [0, -14], "minZoom": 3.2, "kind": "landmark" },
+    "the spring Mimir": { "at": [242, 186], "offset": [10, 4], "minZoom": 16, "kind": "illustrated" },
+    "the stair of the Tower of Glas": { "at": [496, 580], "offset": [-10, -8], "minZoom": 2.6, "kind": "pass" },
+    "the stairs inside the Tower of Glas": { "at": [568, 476], "offset": [12, 4], "minZoom": 2.8, "kind": "pass" },
+    "the pool on the Isle of Glas": { "at": [604, 364], "offset": [10, -10], "minZoom": 2.6, "kind": "port" }
   },
   "estimates": {},
   "details": {
-    "the crater of the Mountain of Fire": { "at": [1284, 256], "offset": [0, -8], "minZoom": 1.7 },
-    "the well in the grotto": { "at": [950, 318], "offset": [-9, 6], "minZoom": 1.7 },
-    "the spring Mimir": { "at": [204, 160], "offset": [0, -9], "minZoom": 12 },
-    "the stairs inside the Tower of Glas": { "at": [572, 356], "offset": [9, 4], "minZoom": 1.7 },
-    "Garsecg’s cave": { "at": [250, 702], "offset": [9, 4], "minZoom": 1.7 },
-    "Disiri’s garden": { "at": [1050, 584], "offset": [0, 14], "minZoom": 1.7 }
+    "Elysion": { "at": [700, 56], "offset": [10, 4], "minZoom": 16, "kind": "landmark" },
+    "Bluestone Island": { "at": [268, 354], "offset": [10, 4], "minZoom": 16, "kind": "landmark" },
+    "Isle of Glas": { "at": [568, 366], "offset": [10, 4], "minZoom": 16, "kind": "landmark" },
+    "Mountain of Fire": { "at": [1238, 344], "offset": [10, 4], "minZoom": 16, "kind": "landmark" },
+    "Garsecg’s cave": { "at": [284, 676], "offset": [12, 4], "minZoom": 2.6, "kind": "landmark" },
+    "Disiri’s garden": { "at": [1014, 598], "offset": [0, -12], "minZoom": 2.8, "kind": "landmark" }
   },
   "titles": {
-    "Skai": {
-      "at": [700, 137.2],
-      "size": 24,
-      "kind": "tier",
-      "along": [
-        [620,137.8], [640,137.6], [660,137.4], [680,137.3], [700,137.2], [720,137.3], [740,137.4], [760,137.6],
-        [780,137.8]
-      ]
-    },
-    "Mythgarthr": {
-      "at": [445, 233.9],
-      "size": 30,
-      "kind": "tier",
-      "along": [
-        [310,250.6], [343.75,245.5], [377.5,241], [411.25,237.2], [445,233.9], [478.75,231], [512.5,228.6],
-        [546.25,226.7], [580,225.2]
-      ]
-    },
-    "Aelfrice": {
-      "at": [718, 448],
-      "size": 40,
-      "kind": "tier",
-      "along": [
-        [602,449.7], [631,448.9], [660,448.4], [689,448.1], [718,448], [747,448.2], [776,448.6], [805,449.3],
-        [834,450.3]
-      ]
-    },
-    "Muspel": {
-      "at": [700, 655.8],
-      "size": 28,
-      "kind": "tier",
-      "along": [
-        [600,660.3], [625,658.3], [650,656.9], [675,656.1], [700,655.8], [725,656.1], [750,656.9], [775,658.3],
-        [800,660.3]
-      ]
-    },
-    "Niflheim": { "at": [645, 931], "size": 19, "kind": "tier", "along": [[570,931], [645,931], [720,931]] },
-    "Elysion": [700, 38, 0, 19, "tier"],
-    "Kleos": [700, 63, 0, 19, "tier"],
-    "Valfather’s Castle": [278, 84, 0, 17.4, "plain"],
-    "the spring Mimir": {
-      "at": [332, 152],
-      "size": 17.4,
-      "kind": "plain",
-      "along": [
-        [264,158.5], [281,156.7], [298,155], [315,153.5], [332,152], [349,150.6], [366,149.4], [383,148.2],
-        [400,147.1]
-      ]
-    },
-    "Dream": [236, 292, 0, 17.4, "plain"],
-    "Bluestone Island": [182, 416, 0, 17.4, "plain"],
-    "Parka’s Cave": [176, 534, 0, 17.4, "plain"],
-    "the cabin in America": [97, 746, 0, 17.4, "plain"],
-    "Tower of Glas": [656, 492, 0, 17.4, "plain"],
-    "Grotto of the Griffin": [957, 232, 0, 17.4, "plain"],
-    "Mountain of Fire": [1188, 226, 0, 17.4, "plain"],
-    "Thortower": [1186, 279, 0, 17.4, "plain"],
-    "Old Night": [1106, 922, 0, 17.4, "plain"],
-    "Michael and Parka come from Kleos": { "at": [700, 89], "size": 15.4, "kind": "warning" },
-    "Alvit catches Able as he falls": { "at": [1062, 88], "size": 15.4, "kind": "warning" },
-    "The tower’s top is an island for sailors": { "at": [398, 264], "size": 15.4, "kind": "warning" },
-    "Sunlight shows who Garsecg is": { "at": [730, 180], "size": 15.4, "kind": "warning" },
-    "Michael": { "at": [832, 234], "size": 17.4, "kind": "warning" },
-    "Grengarm": { "at": [1096, 272], "size": 17.4, "kind": "warning" },
-    "Pouk is thrown in here": { "at": [1184, 248], "size": 15.4, "kind": "warning" },
-    "Mythgarthr is the sky of Aelfrice": { "at": [716, 386], "size": 15.4, "kind": "warning" },
-    "Its foot stands in the sea below": { "at": [700, 524], "size": 15.4, "kind": "warning" },
-    "The stairs that the guards never finish": { "at": [1084, 450], "size": 15.4, "kind": "warning", "wrap": 20 },
-    "Escan could stay here forever": {
-      "at": [985.3676129833194, 585.6176540821766],
-      "size": 15.4,
-      "kind": "warning",
-      "along": [
-        [874.3,565.6], [892,567.8], [909.1,570.3], [925.7,573], [941.7,575.9], [956.9,578.9], [971.5,582.2],
-        [985.4,585.6], [998.4,589.2], [1010.7,593], [1022,596.9], [1032.6,600.9], [1042.1,605], [1050.8,609.3]
-      ]
-    },
-    "Kulili made the Aelf": { "at": [304, 692], "size": 17.4, "kind": "warning" },
-    "The most low god": { "at": [782, 834], "size": 17.4, "kind": "warning", "wrap": 9 },
-    "The deeper the world, the slower the time": {
-      "at": [1345, 543],
-      "size": 20,
-      "kind": "warning",
-      "along": [[1246,738], [1279,692], [1305,644], [1327,594], [1345,543], [1360,492], [1371,441], [1378,396]]
-    },
-    "One World Is": { "at": [195, 834.7], "size": 27.115384615384613, "kind": "polity" },
-    "Another’s Sky": { "at": [195, 865.1], "size": 27.115384615384613, "kind": "polity" },
-    "The Wizard Knight": { "at": [195, 887.3], "size": 15.4, "kind": "plain" },
-    "Gene Wolfe": { "at": [195, 904.3], "size": 15.4, "kind": "plain" }
+    "Elysion": { "at": [700, 46], "size": 19.5, "kind": "tier" },
+    "Kleos": { "at": [700, 88], "size": 19.5, "kind": "tier" },
+    "Skai": { "at": [700, 152], "size": 23, "kind": "tier" },
+    "Valfather’s Castle": { "at": [374, 144], "size": 16.8, "kind": "plain" },
+    "the spring Mimir": { "at": [242, 148], "size": 16.5, "kind": "plain" },
+    "Dream": { "at": [100, 274], "size": 17, "kind": "plain" },
+    "Bluestone Island": { "at": [272, 310], "size": 16.5, "kind": "plain" },
+    "Isle of Glas": { "at": [568, 304], "size": 16.8, "kind": "plain" },
+    "Grotto of the Griffin": { "at": [966, 294], "size": 16.5, "kind": "plain" },
+    "Thortower": { "at": [1106, 250], "size": 16.8, "kind": "plain" },
+    "Mountain of Fire": { "at": [1282, 240], "size": 16.5, "kind": "plain", "wrap": 12 },
+    "Parka’s Cave": { "at": [192, 502], "size": 16.5, "kind": "plain" },
+    "Tower of Glas": { "at": [444, 488], "size": 16.8, "kind": "plain" },
+    "Aelfrice": { "at": [766, 466], "size": 27, "kind": "tier" },
+    "the cabin in America": { "at": [120, 650], "size": 16.5, "kind": "plain", "wrap": 14 },
+    "Kulili’s deep": { "at": [340, 750], "size": 16.5, "kind": "plain" },
+    "Muspel": { "at": [700, 706], "size": 24, "kind": "tier" },
+    "Niflheim": { "at": [700, 846], "size": 20.5, "kind": "tier" },
+    "Old Night": { "at": [1230, 836], "size": 18, "kind": "tier" },
+    "Mythgarthr": { "at": [474, 250], "size": 25, "kind": "tier" },
+    "One World Is Another’s Sky": { "at": [205, 868], "size": 19.5, "kind": "tier" },
+    "The Wizard Knight": { "at": [205, 902], "size": 16.5, "kind": "plain" },
+    "Gene Wolfe": { "at": [205, 922], "size": 16, "kind": "plain" }
+  },
+  "regions": {
+    "The upper worlds": [110, 22, 1180, 198],
+    "The Tower of Glas and the sea of Aelfrice": [240, 286, 610, 504],
+    "The Mountain of Fire and Muspel": [410, 224, 920, 588],
+    "From Thortower down to Niflheim": [536, 234, 710, 704]
   },
   "ids": {
-    "Elysion": "elysion-zenith",
     "Kleos": "kleos-threshold",
     "Old Night": "old-night-void",
     "Skai": "skai",
     "Valfather’s Castle": "valfathers-castle",
     "Dream": "dream-meadow",
     "the cabin in America": "america-cabin",
-    "Bluestone Island": "bluestone-island",
     "Parka’s Cave": "parkas-cave",
-    "Isle of Glas": "isle-of-glas",
     "the garden on the Isle of Glas": "isle-of-glas-roof",
     "Tower of Glas": "tower-of-glas",
     "Aelfrice": "aelfrice",
@@ -152,75 +89,47 @@
     "Muspel": "muspel-fire-floor",
     "Niflheim": "niflheim-ice-throne",
     "the winged man’s pool": "michaels-pool",
-    "Mountain of Fire": "mountain-of-fire",
+    "the crater of the Mountain of Fire": "mountain-of-fire-rim",
     "Thortower": "thortower",
     "Grotto of the Griffin": "grotto-of-the-griffin",
+    "the well in the grotto": "well-of-the-grotto",
     "Bold Berthold’s Hut": "bold-bertholds-hut",
     "Garvaon’s pavilion": "garvaons-pavilion",
-    "the stair of the Tower of Glas": "detail-fire-opal-stair",
-    "the pool on the Isle of Glas": "detail-valley-water-gate",
-    "the crater of the Mountain of Fire": "mountain-of-fire-rim",
-    "the well in the grotto": "well-of-the-grotto",
     "the spring Mimir": "spring-mimir",
+    "the stair of the Tower of Glas": "detail-fire-opal-stair",
     "the stairs inside the Tower of Glas": "glas-inside-stairs",
+    "the pool on the Isle of Glas": "detail-valley-water-gate",
+    "Elysion": "elysion-zenith",
+    "Bluestone Island": "bluestone-island",
+    "Isle of Glas": "isle-of-glas",
+    "Mountain of Fire": "mountain-of-fire",
     "Garsecg’s cave": "garsecgs-cave",
     "Disiri’s garden": "disiris-garden",
-    "the twelfth level": "thortower-level-12",
-    "Michael and Parka come from Kleos": "kleos-threshold",
-    "Alvit catches Able as he falls": "wk-k-alvit-catches",
-    "The tower’s top is an island for sailors": "wk-k-garden-on-glas",
-    "Sunlight shows who Garsecg is": "wk-k-setr-sun",
-    "Michael": "wk-k-michael-pool",
-    "Grengarm": "wk-k-battle-of-the-grotto",
-    "Pouk is thrown in here": "wk-k-pouk-pushed",
-    "Mythgarthr is the sky of Aelfrice": "aelfrice",
-    "Its foot stands in the sea below": "wk-k-isle-of-glas",
-    "The stairs that the guards never finish": "w-stairs-down-to-aelfrice",
-    "Escan could stay here forever": "w-escan-left-by-the-sea",
-    "Kulili made the Aelf": "wk-k-kulili-voice",
-    "The most low god": "wk-w-down-niflheim",
-    "The deeper the world, the slower the time": "time-between-the-worlds"
+    "the twelfth level": "thortower-level-12"
   },
   "told": {
-    "Skai": "the-knight/ch03",
-    "Mythgarthr": "the-knight/ch10",
-    "Aelfrice": "the-knight/ch24",
-    "Muspel": "the-knight/ch22",
-    "Niflheim": "the-wizard/ch35",
     "Elysion": "the-knight/ch56",
     "Kleos": "the-knight/ch44",
+    "Skai": "the-knight/ch03",
     "Valfather’s Castle": "the-knight/ch01",
     "the spring Mimir": "the-wizard/ch05",
     "Dream": "the-wizard/ch05",
     "Bluestone Island": "the-knight/ch01",
-    "Parka’s Cave": "the-knight/ch01",
-    "the cabin in America": "the-knight/ch01",
-    "Tower of Glas": "the-knight/ch22",
+    "Isle of Glas": "the-knight/ch24",
     "Grotto of the Griffin": "the-knight/ch68",
-    "Mountain of Fire": "the-knight/ch28",
     "Thortower": "the-knight/ch41",
+    "Mountain of Fire": "the-knight/ch28",
+    "Parka’s Cave": "the-knight/ch01",
+    "Tower of Glas": "the-knight/ch22",
+    "Aelfrice": "the-knight/ch24",
+    "the cabin in America": "the-knight/ch01",
+    "Kulili’s deep": "the-knight/ch24",
+    "Muspel": "the-knight/ch22",
+    "Niflheim": "the-wizard/ch35",
     "Old Night": "the-wizard/ch03",
-    "Michael and Parka come from Kleos": "the-knight/ch44",
-    "Alvit catches Able as he falls": "the-knight/ch69",
-    "The tower’s top is an island for sailors": "the-knight/ch24",
-    "Sunlight shows who Garsecg is": "the-knight/ch26",
-    "Michael": "the-knight/ch44",
-    "Grengarm": "the-knight/ch69",
-    "Pouk is thrown in here": "the-knight/ch30",
-    "Mythgarthr is the sky of Aelfrice": "the-knight/ch24",
-    "Its foot stands in the sea below": "the-knight/ch22",
-    "The stairs that the guards never finish": "the-wizard/ch35",
-    "Escan could stay here forever": "the-wizard/ch35",
-    "Kulili made the Aelf": "the-knight/ch27",
-    "The most low god": "the-wizard/ch35",
-    "The deeper the world, the slower the time": "the-knight/ch03"
+    "Mythgarthr": "the-knight/ch10"
   },
   "about": {
-    "Elysion": {
-      "note": "The highest world, where the Most High God reigns. The most low god claims that his own world is the same place.",
-      "locator": "The Knight, Ch. 56, p. 353; The Wizard, Ch. 7, p. 510; Ch. 33, p. 827; Ch. 35, pp. 851–854",
-      "told": { "from": "the-knight/ch56", "through": "the-wizard/ch35" }
-    },
     "Kleos": {
       "note": "The World of Fair Report. Michael and Parka belong to it. Able thinks it will be years before he tries to go there.",
       "locator": "The Knight, Glossary, p. 21; Ch. 44, p. 279; The Wizard, Glossary, p. 439; Ch. 4, p. 473; Ch. 26, p. 756; Ch. 35, p. 855",
@@ -252,22 +161,10 @@
       "locator": "The Knight, Ch. 1, pp. 25–26; Ch. 3, p. 38; Ch. 43, p. 271",
       "told": { "from": "the-knight/ch01", "through": "the-knight/ch43" }
     },
-    "Bluestone Island": {
-      "note": "A high, rocky island off the mainland. Able comes out of the cave below it, wakes in the ruins on top, and is taken off by two fishermen.",
-      "locator": "The Knight, Glossary, p. 20; Ch. 1, p. 29; Ch. 2, pp. 30–31",
-      "told": { "from": "the-knight/ch01", "through": "the-knight/ch02" },
-      "holds": ["Parka’s Cave"]
-    },
     "Parka’s Cave": {
       "note": "The cave by the sea where Able wakes after his time in Aelfrice. Parka sits spinning there, gives him the name Able of the High Heart and a string for his bow.",
       "locator": "The Knight, Ch. 1, pp. 26–29; Ch. 2, p. 30; Ch. 68, p. 420",
       "told": { "from": "the-knight/ch01", "through": "the-knight/ch68" }
-    },
-    "Isle of Glas": {
-      "note": "An island sailors tell of and few believe in. It is really the top of the tower that Setr built in Aelfrice. Able reaches it by the stairs inside, sees it once from Kerl’s ship, and swims to it from Parka’s shore in the Room of Lost Loves.",
-      "locator": "The Knight, Ch. 24, pp. 157–158; Ch. 25, pp. 163–164; Ch. 31, p. 202; The Wizard, Glossary, p. 439; Ch. 22, p. 692",
-      "told": { "from": "the-knight/ch24", "through": "the-wizard/ch22" },
-      "holds": ["the garden on the Isle of Glas", "the pool on the Isle of Glas"]
     },
     "the garden on the Isle of Glas": {
       "note": "Uri and Baki lose the shapes Setr gave them when the sun of Mythgarthr falls on them here. Under the lime tree Able finds bones, a goblet and a glass tube with Mag’s letter.",
@@ -279,8 +176,8 @@
       "locator": "The Knight, Ch. 22, p. 147; Ch. 23, p. 150; Ch. 25, p. 163; The Wizard, Ch. 10, p. 541; Ch. 26, pp. 745–750",
       "told": { "from": "the-knight/ch22", "through": "the-wizard/ch26" },
       "holds": [
-        "Isle of Glas", "the garden on the Isle of Glas", "the stair of the Tower of Glas",
-        "the pool on the Isle of Glas", "the stairs inside the Tower of Glas"
+        "the garden on the Isle of Glas", "the stair of the Tower of Glas", "the stairs inside the Tower of Glas",
+        "the pool on the Isle of Glas", "Isle of Glas"
       ]
     },
     "Aelfrice": {
@@ -288,7 +185,6 @@
       "locator": "The Knight, Glossary, p. 19; Ch. 67, p. 412; The Wizard, Ch. 3, p. 464; Ch. 35, p. 851; Ch. 36, p. 856; Ch. 40, p. 909",
       "told": { "from": "the-knight/ch67", "through": "the-wizard/ch40" },
       "holds": [
-        "Isle of Glas",
         "the garden on the Isle of Glas",
         "Tower of Glas",
         "the forest of Aelfrice",
@@ -297,8 +193,9 @@
         "Kulili’s deep",
         "the crevice",
         "the stair of the Tower of Glas",
-        "the pool on the Isle of Glas",
         "the stairs inside the Tower of Glas",
+        "the pool on the Isle of Glas",
+        "Isle of Glas",
         "Garsecg’s cave",
         "Disiri’s garden"
       ]
@@ -313,13 +210,13 @@
       "locator": "The Knight, Ch. 22, pp. 143–145; Ch. 27, p. 175; Ch. 63, p. 394; The Wizard, Ch. 35, p. 851",
       "told": { "from": "the-knight/ch22", "through": "the-wizard/ch35" },
       "holds": [
-        "Isle of Glas",
         "the garden on the Isle of Glas",
         "Tower of Glas",
         "Kulili’s deep",
         "the stair of the Tower of Glas",
-        "the pool on the Isle of Glas",
         "the stairs inside the Tower of Glas",
+        "the pool on the Isle of Glas",
+        "Isle of Glas",
         "Garsecg’s cave"
       ]
     },
@@ -354,11 +251,10 @@
       "locator": "The Knight, Ch. 44, pp. 278–280; Ch. 45, p. 282; Ch. 66, p. 407",
       "told": { "from": "the-knight/ch44", "through": "the-knight/ch66" }
     },
-    "Mountain of Fire": {
-      "note": "A gate to Muspel. The Osterlings threw people into it, and Arnthor took it from them and left a garrison. Able climbs down inside it after Pouk. In the last war Arnthor holds it a while, then gives it up.",
-      "locator": "The Knight, Glossary, p. 22; Ch. 28, p. 183; Ch. 29, pp. 184–186; The Wizard, Ch. 37, pp. 869–870",
-      "told": { "from": "the-knight/ch28", "through": "the-wizard/ch37" },
-      "holds": ["the crater of the Mountain of Fire"]
+    "the crater of the Mountain of Fire": {
+      "note": "Thunrolf has Pouk chained to a rock and pushes him in. Able climbs in after him, chained by the wrist to Thunrolf, and the two of them carry Pouk back out of Muspel.",
+      "locator": "The Knight, Ch. 30, pp. 191–196; Ch. 31, p. 197",
+      "told": { "from": "the-knight/ch30", "through": "the-knight/ch31" }
     },
     "Thortower": {
       "note": "Arnthor’s castle. Able fights in its tournament, is thrown into its dungeon twice, and walks down out of it into Aelfrice. In the war the Osterlings hold it, and Org hunts them there by night.",
@@ -372,6 +268,11 @@
       "told": { "from": "the-knight/ch68", "through": "the-wizard/ch07" },
       "holds": ["the well in the grotto"]
     },
+    "the well in the grotto": {
+      "note": "Able falls into it in his mail and finds he cannot drown. Grengarm bursts up out of it.",
+      "locator": "The Knight, Ch. 68, pp. 418–422",
+      "told": { "from": "the-knight/ch68" }
+    },
     "Bold Berthold’s Hut": {
       "note": "Bold Berthold takes Able for his lost brother and shares his hut with him. Able comes back with Disira’s baby to find a ring of smoking ash.",
       "locator": "The Knight, Ch. 2, p. 33; Ch. 4, p. 46; Ch. 9, p. 78; Ch. 10, pp. 82–83",
@@ -382,35 +283,48 @@
       "locator": "The Knight, Ch. 48, p. 305; Ch. 51, p. 323; Ch. 57, p. 354",
       "told": { "from": "the-knight/ch48", "through": "the-knight/ch57" }
     },
+    "the spring Mimir": {
+      "note": "Able drinks here with the Valfather beside him, and remembers Toug, Gylf and much else that he had forgotten in Skai. Afterward the Valfather sets the condition on which he may go back.",
+      "locator": "The Wizard, Glossary, p. 440; Ch. 5, p. 483",
+      "told": { "from": "the-wizard/ch05" }
+    },
     "the stair of the Tower of Glas": {
       "note": "Khimairae attack Able here. He takes Uri and Baki captive and carries them inside.",
       "locator": "The Knight, Ch. 22, p. 147; Ch. 23, pp. 149–153",
       "told": { "from": "the-knight/ch22", "through": "the-knight/ch23" }
+    },
+    "the stairs inside the Tower of Glas": {
+      "note": "Able takes Uri and Baki up here to the sunlight against Garsecg’s wish, and asks them about Setr and Kulili. Why the Aelf hate her he does not find out.",
+      "locator": "The Knight, Ch. 23, p. 156; Ch. 24, pp. 157–158",
+      "told": { "from": "the-knight/ch23", "through": "the-knight/ch24" }
     },
     "the pool on the Isle of Glas": {
       "note": "A gate to Aelfrice. Able dives in because Disiri is there, meets Kulili in the deep, and comes up three years later in the open sea. A white statue stands by the pool, left there by night, as Mag’s scroll tells.",
       "locator": "The Knight, Ch. 27, pp. 174–175; Ch. 63, p. 394; Ch. 68, p. 421; The Wizard, Ch. 22, p. 693",
       "told": { "from": "the-knight/ch27", "through": "the-wizard/ch22" }
     },
-    "the crater of the Mountain of Fire": {
-      "note": "Thunrolf has Pouk chained to a rock and pushes him in. Able climbs in after him, chained by the wrist to Thunrolf, and the two of them carry Pouk back out of Muspel.",
-      "locator": "The Knight, Ch. 30, pp. 191–196; Ch. 31, p. 197",
-      "told": { "from": "the-knight/ch30", "through": "the-knight/ch31" }
+    "Elysion": {
+      "note": "The highest world, where the Most High God reigns. The most low god claims that his own world is the same place.",
+      "locator": "The Knight, Ch. 56, p. 353; The Wizard, Ch. 7, p. 510; Ch. 33, p. 827; Ch. 35, pp. 851–854",
+      "told": { "from": "the-knight/ch56", "through": "the-wizard/ch35" }
     },
-    "the well in the grotto": {
-      "note": "Able falls into it in his mail and finds he cannot drown. Grengarm bursts up out of it.",
-      "locator": "The Knight, Ch. 68, pp. 418–422",
-      "told": { "from": "the-knight/ch68" }
+    "Bluestone Island": {
+      "note": "A high, rocky island off the mainland. Able comes out of the cave below it, wakes in the ruins on top, and is taken off by two fishermen.",
+      "locator": "The Knight, Glossary, p. 20; Ch. 1, p. 29; Ch. 2, pp. 30–31",
+      "told": { "from": "the-knight/ch01", "through": "the-knight/ch02" },
+      "holds": ["Parka’s Cave"]
     },
-    "the spring Mimir": {
-      "note": "Able drinks here with the Valfather beside him, and remembers Toug, Gylf and much else that he had forgotten in Skai. Afterward the Valfather sets the condition on which he may go back.",
-      "locator": "The Wizard, Glossary, p. 440; Ch. 5, p. 483",
-      "told": { "from": "the-wizard/ch05" }
+    "Isle of Glas": {
+      "note": "An island sailors tell of and few believe in. It is really the top of the tower that Setr built in Aelfrice. Able reaches it by the stairs inside, sees it once from Kerl’s ship, and swims to it from Parka’s shore in the Room of Lost Loves.",
+      "locator": "The Knight, Ch. 24, pp. 157–158; Ch. 25, pp. 163–164; Ch. 31, p. 202; The Wizard, Glossary, p. 439; Ch. 22, p. 692",
+      "told": { "from": "the-knight/ch24", "through": "the-wizard/ch22" },
+      "holds": ["the garden on the Isle of Glas", "the pool on the Isle of Glas"]
     },
-    "the stairs inside the Tower of Glas": {
-      "note": "Able takes Uri and Baki up here to the sunlight against Garsecg’s wish, and asks them about Setr and Kulili. Why the Aelf hate her he does not find out.",
-      "locator": "The Knight, Ch. 23, p. 156; Ch. 24, pp. 157–158",
-      "told": { "from": "the-knight/ch23", "through": "the-knight/ch24" }
+    "Mountain of Fire": {
+      "note": "A gate to Muspel. The Osterlings threw people into it, and Arnthor took it from them and left a garrison. Able climbs down inside it after Pouk. In the last war Arnthor holds it a while, then gives it up.",
+      "locator": "The Knight, Glossary, p. 22; Ch. 28, p. 183; Ch. 29, pp. 184–186; The Wizard, Ch. 37, pp. 869–870",
+      "told": { "from": "the-knight/ch28", "through": "the-wizard/ch37" },
+      "holds": ["the crater of the Mountain of Fire"]
     },
     "Garsecg’s cave": {
       "note": "The Kelpies bring the wounded Able here to the old man who calls himself Garsecg. Gylf is kept chained in it until he breaks his chain.",
@@ -426,36 +340,6 @@
       "note": "Gaynor has Able chained up here. When he is freed he drives Escan at sword’s point down the stairs below it, and they come out in Aelfrice.",
       "locator": "The Wizard, Ch. 35, pp. 847–850",
       "told": { "from": "the-wizard/ch35" }
-    },
-    "Michael and Parka come from Kleos": { "place": "Kleos" },
-    "Alvit catches Able as he falls": { "stop": "down-and-up/skai" },
-    "The tower’s top is an island for sailors": { "stop": "down-and-up/garden" },
-    "Sunlight shows who Garsecg is": {
-      "note": "Able goes to look for the sea, and Garsecg will not let him out of his sight. Where sun falls through the leaves, something vast and dark and beautiful walks beside him, not quite a snake and not quite a bird. Able calls him Setr, from the world below Aelfrice, and he admits it.",
-      "locator": "The Knight, Ch. 26, pp. 172–173",
-      "told": { "from": "the-knight/ch26" }
-    },
-    "Michael": { "stop": "down-and-up/michael" },
-    "Grengarm": { "stop": "down-and-up/grotto" },
-    "Pouk is thrown in here": {
-      "note": "Chained to a rock, Pouk is pushed over the edge, and Able goes for Thunrolf until pikes stop him. He will go down for his friend. Thunrolf wants to see which of his knights will be chained to Able, and not one dares. So he closes the iron on his own wrist and climbs down with him.",
-      "locator": "The Knight, Ch. 30, pp. 191–193",
-      "told": { "from": "the-knight/ch30" }
-    },
-    "Mythgarthr is the sky of Aelfrice": { "place": "Aelfrice" },
-    "Its foot stands in the sea below": {
-      "note": "They climb out on an isle of fire opal under a tower higher than any mountain. Able’s wound has closed to a scar. The builder came from Muspel, says Garsecg: Setr, who gathered all the great weapons of Aelfrice here, was driven out, and still returns at times.",
-      "locator": "The Knight, Ch. 22, pp. 146–148",
-      "told": { "from": "the-knight/ch22" }
-    },
-    "The stairs that the guards never finish": { "stop": "most-low/stairs" },
-    "Escan could stay here forever": { "stop": "most-low/shore" },
-    "Kulili made the Aelf": { "stop": "gods/made" },
-    "The most low god": { "stop": "most-low/god" },
-    "The deeper the world, the slower the time": {
-      "note": "Starving, the Earl Marshal thinks of going to Aelfrice to eat, and Able warns him that they might lose a year over the meal. Able and Disiri can be children there for days at a time.",
-      "locator": "The Knight, Ch. 3, p. 42; Ch. 14, p. 104; Ch. 21, p. 139; Ch. 30, p. 195; The Wizard, Ch. 3, p. 464; Ch. 5, p. 482; Ch. 36, pp. 856–860; Ch. 40, p. 909",
-      "told": { "from": "the-knight/ch03", "through": "the-wizard/ch40" }
     },
     "Mythgarthr": {
       "note": "Celidon is longer than it is wide and lies on the west coast of the mainland. Irringsmouth, Forcetti, Yens and Kingsdoom follow one another down the coast. The War Way goes north through the mountains into Jotunland. No map stands in the book, so places without a told distance are set by estimate.",

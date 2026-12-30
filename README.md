@@ -64,7 +64,7 @@ This section counts all sheets, on the site or not.
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **790 sheets** with 2,454 named regions and zones. Explore the 287 geographical sheets below, the [164 timelines](docs/chronology.md), or the [77 genealogies and 262 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **790 sheets** with 2,481 named regions and zones. Explore the 287 geographical sheets below, the [164 timelines](docs/chronology.md), or the [77 genealogies and 262 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **673 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1569 local records, including 720 geographical selections, 459 timeline selections, 117 genealogy guides and 273 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 399 entries.
 
@@ -129,7 +129,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Chronicles of Thomas Covenant](data/covenant/map.json) | Land | 10 | 19 | 211 | 29 | 15 | 693 |
 | [Coldfire and prequels](data/coldfire/map.json) | Land | 3 | 3 | 20 | 3 | 0 | 72 |
 | [The Coldfire Trilogy · A Ring of Lamps](data/coldfire-camp/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
-| [The Coldfire Trilogy · What the Water Shows](data/coldfire-east/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
+| [The Coldfire Trilogy · What the Water Shows](data/coldfire-east/map.json) | Elevation | 1 | 2 | 8 | 0 | 0 | 33 |
 | [The Coldfire Trilogy · Under the Roof of the Forest](data/coldfire-forest/map.json) | Elevation | 3 | 0 | 3 | 0 | 0 | 12 |
 | [The Coldfire Trilogy · One Longmonth from Today](data/coldfire-longmonth/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
 | [The Coldfire Trilogy · One Carries the Other](data/coldfire-bond/map.json) | Elevation | 3 | 0 | 4 | 0 | 0 | 15 |
@@ -166,12 +166,12 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
 | [The Sun Eater · Worlds of the Imperium](data/sun-eater-worlds/map.json) | Land (6-Planet Atlas) | 7 | 6 | 106 | 21 | 15 | 339 |
 | [The Wheel of Time](data/wheel-of-time/map.json) | Land | 15 | 18 | 352 | 49 | 63 | 1,113 |
+| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 7 | 17 | 2 | 0 | 75 |
+| [The Wizard Knight · Small People in the House of the Giants](data/wizard-knight-utgard/map.json) | Elevation | 1 | 1 | 4 | 0 | 0 | 18 |
+| [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 4 | 11 | 0 | 0 | 48 |
 | [The Wizard Knight · Children of Two Worlds](data/wizard-knight-genealogy/map.json) | Elevation | 2 | 0 | 4 | 0 | 0 | 15 |
 | [The Wizard Knight · Through the Old Helm](data/wizard-knight-helm/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
-| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 7 | 17 | 2 | 0 | 75 |
 | [The Wizard Knight · The Black Sword and the Gray](data/wizard-knight-oaths/map.json) | Elevation | 2 | 0 | 3 | 0 | 0 | 12 |
-| [The Wizard Knight · Small People in the House of the Giants](data/wizard-knight-utgard/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
-| [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 0 | 4 | 0 | 0 | 15 |
 | [Ulysses](data/ulysses/map.json) | Urban Survey (1904) | 6 | 9 | 59 | 11 | 10 | 207 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [A Brightness Long Ago · The fourth errand](data/a-brightness-long-ago/map.json) | Urban Survey | 1 | 7 | 17 | 0 | 0 | 75 |
@@ -308,9 +308,9 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Signal-Man · Down the cutting](data/signal-man/map.json) | Elevation | 1 | 4 | 4 | 0 | 0 | 27 |
 | [The Adventurous Simplicissimus · The book at sea](data/simplicissimus/map.json) | Land | 1 | 3 | 11 | 0 | 0 | 45 |
 | [Snow Crash · One pizza, two couriers](data/snow-crash/map.json) | Urban Survey | 1 | 0 | 12 | 0 | 0 | 39 |
-| [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
-| [The Sorcerer’s House · Strangers and Kin](data/sorcerers-house-genealogy/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
+| [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 4 | 14 | 0 | 0 | 57 |
 | [The Sorcerer’s House · Medicine Man & the River Valley](data/sorcerers-house-medicine-man/map.json) | Land | 1 | 5 | 15 | 2 | 0 | 63 |
+| [The Sorcerer’s House · Strangers and Kin](data/sorcerers-house-genealogy/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Space Trilogy · The fourth ring](data/space-trilogy/map.json) | Star Chart | 3 | 4 | 4 | 0 | 0 | 27 |
 | [The Sprawl trilogy · Where the body goes](data/sprawl-crossings/map.json) | Land | 3 | 5 | 9 | 0 | 0 | 45 |
 | [New Rose Hotel · Who went where?](data/sprawl-escape/map.json) | Land | 1 | 6 | 8 | 0 | 0 | 45 |
@@ -345,19 +345,19 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Under Heaven · Two forts, one cabin](data/under-heaven/map.json) | Land | 1 | 6 | 12 | 0 | 0 | 57 |
 | [War and Peace · The roads of 1812](data/war-and-peace-roads/map.json) | Land | 1 | 5 | 12 | 3 | 0 | 54 |
 | [The War of the Worlds · One Sunday apart](data/war-worlds/map.json) | Land | 1 | 6 | 10 | 3 | 0 | 51 |
-| [The War of the Worlds · The Voice in the Empty City](data/war-worlds-dead-london/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
-| [The War of the Worlds · Ruined House at Sheen](data/war-worlds-sheen/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
+| [The War of the Worlds · The Voice in the Empty City](data/war-worlds-dead-london/map.json) | Elevation | 1 | 1 | 2 | 0 | 0 | 12 |
+| [The War of the Worlds · Ruined House at Sheen](data/war-worlds-sheen/map.json) | Elevation | 1 | 4 | 5 | 0 | 0 | 30 |
 | [The War of the Worlds · One in the River, Two at Sea](data/war-worlds-thunder-child/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [Water Margin · Up to Liangshan](data/water-margin-land/map.json) | Land | 1 | 6 | 11 | 0 | 0 | 54 |
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 13 | 0 | 0 | 42 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
-| [Wuthering Heights · Two Families and a Stranger](data/wuthering-heights/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
-| [Wuthering Heights · The House on the Hill Top](data/wuthering-heights-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
+| [Wuthering Heights · The House on the Hill Top](data/wuthering-heights-house/map.json) | Elevation | 1 | 1 | 4 | 0 | 0 | 18 |
 | [Wuthering Heights · Gimmerton and the Moors](data/wuthering-heights-map/map.json) | Land | 1 | 4 | 14 | 2 | 0 | 57 |
-| [Wuthering Heights · The Yorkshire Moors & Estates](data/wuthering-heights-moors/map.json) | Elevation | 1 | 0 | 9 | 0 | 0 | 30 |
-| [Wuthering Heights · Let Me In](data/wuthering-heights-window/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
+| [Wuthering Heights · The Yorkshire Moors & Estates](data/wuthering-heights-moors/map.json) | Elevation | 1 | 4 | 9 | 0 | 0 | 42 |
+| [Wuthering Heights · Two Families and a Stranger](data/wuthering-heights/map.json) | Elevation | 1 | 3 | 4 | 0 | 0 | 24 |
+| [Wuthering Heights · Let Me In](data/wuthering-heights-window/map.json) | Elevation | 1 | 3 | 3 | 0 | 0 | 21 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **720** | **1,667** | **9,730** | **1,417** | **1,098** | **35,052** |
+| **Total** |  | **720** | **1,694** | **9,755** | **1,417** | **1,098** | **35,208** |
 
 <!-- /guide -->
 

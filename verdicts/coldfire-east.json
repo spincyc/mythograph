@@ -391,6 +391,137 @@
         "coldfire-east-ink-crop-1250-540-140-90.png": "1a30bbe064a588c7"
       },
       "changed": 0.02392
+    },
+    {
+      "round": 6,
+      "picture": "9c90c2741e31856a",
+      "words": "5f752d68347de0e0",
+      "maker": "Lorcan",
+      "judge": "Gareth",
+      "scores": {
+        "composition": 6,
+        "craft": 5,
+        "legibility": 4,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "All seven lower-band landmark labels ('The gates of the inland sea', 'The cathedral of Mercia', 'Kierstaad’s keep', 'The island of the Terata', 'Hellsport', 'The chasm', and 'The chamber underground') render in dark ink on medium-dark slate-blue earth fill in Blueprint/Relief mode, making the entire bottom label row murky and barely readable compared to the crisp white upper headings.",
+          "where": "Blueprint/Relief plate (coldfire-east-relief.png), entire lower earth stratum",
+          "misleads": false
+        },
+        {
+          "what": "Zoom-LOD labels collide directly with geometry and with one another on phone (268%–413%): 'The Matria’s Sanctuary' is sliced through by Mercia’s thick black mountain contour and golden dome; 'The Regent’s Manor' sits directly across roof lines; 'Penitencia' overlaps pine trees, the building roof, and the mountain edge; and at the right edge above the hilltop cottage 'Iselda’s...' collides directly with overlapping label text.",
+          "where": "Phone reader resting and selected-journey views (coldfire-east-reader-phone.png, coldfire-east-reader-phone-journey-Damien-Vryce.png)",
+          "misleads": false
+        },
+        {
+          "what": "In Damien Vryce’s selected journey, Stop 1 ('The gates of the inland sea') is anchored halfway up the dry stone cliff of the left gate tower rather than in the strait water even though the stop card states four warships turn east through a guarded strait, and the route slices straight through the solid stone of the right gate tower, climbs vertically over mountain summits and waterfall cliffs, pierces straight through the solid crystalline towers of the Crystal Palace to reach the high balcony, and knots into crossing loops around the Protectorates.",
+          "where": "Desktop and phone selected-journey views (coldfire-east-reader-desktop-journey-Damien-Vryce.png, phone-journey)",
+          "misleads": true
+        },
+        {
+          "what": "Five above-water coastal landmarks ('The gates of the inland sea', 'The cathedral of Mercia', 'Kierstaad’s keep', 'The island of the Terata', and 'Hellsport') are labeled deep inside the subterranean bedrock cross-section directly alongside two genuinely underground features ('The chasm' and 'The chamber underground') with no column rules or leader lines, while sea labels ('The inland sea', 'The Sea of Dreams') float high in the sky above land region headers ('ESPERANOVA', 'THE WASTING').",
+          "where": "Full plate across Parchment, Relief, and Ink (lower bedrock strata and upper sky)",
+          "misleads": true
+        },
+        {
+          "what": "Un-outlined grey blocks (apparently leaked bluff reflections) extend past the black seabed contour into the hatched earth strata beneath The Wasting and flanking the chasm mouth; three pale grey triangles overlap the seabed below Hellsport; and in monochrome Ink mode the un-outlined white mist ovals at the Valley of the Terata erase the black mountain contours behind them while the vertical dashed shaft down to the underground chamber nearly disappears.",
+          "where": "Seabed and lower-right earth strata (coldfire-east-parchment-se.png) and Ink plate (coldfire-east-ink.png)",
+          "misleads": false
+        },
+        {
+          "what": "Roughly the upper third of the center-right canvas is unmotivated blank sky, and the region/water headers step up and down erratically without a coherent typographic baseline.",
+          "where": "Upper-center and upper-right sky across Parchment, Relief, and Ink plates (NW and NE quarters)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-east-parchment.png": "b0ac1ab8dd847951",
+        "coldfire-east-parchment-nw.png": "86c4f08aae66a6a2",
+        "coldfire-east-parchment-ne.png": "7940d90a6cfca819",
+        "coldfire-east-parchment-sw.png": "5e26c394bf51a41d",
+        "coldfire-east-parchment-se.png": "df13e95d92b3339c",
+        "coldfire-east-relief.png": "c089edc6b4ba8da2",
+        "coldfire-east-ink.png": "e78c43f5d4ca9f46",
+        "coldfire-east-reader-desktop.png": "f4f56f93ce86aa48",
+        "coldfire-east-reader-desktop-journey-Damien-Vryce.png": "6ba63158ef1e6d92",
+        "coldfire-east-reader-phone.png": "27ded789a541a1f1",
+        "coldfire-east-reader-phone-journey-Damien-Vryce.png": "b69b211a4e40fecf"
+      }
+    },
+    {
+      "round": 7,
+      "picture": "0e75e22f0e63636c",
+      "words": "5f752d68347de0e0",
+      "maker": "Lorcan",
+      "judge": "Phoebe",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "All seven lower-band landmark labels ('The gates of the inland sea', 'The cathedral of Mercia', 'Kierstaad’s keep', 'The island of the Terata', 'Hellsport', 'The chasm', and 'The chamber underground') render in dark ink on medium-dark slate-blue earth fill in Blueprint/Relief mode, making the entire bottom label row murky and barely readable compared to the crisp white upper headings.",
+          "now": "Resolved. Every landmark, sea, and subterranean label now renders in crisp white italic against deep navy sky, blue water, or dark bedrock in Blueprint/Relief mode, matching the crisp contrast of Parchment and monochrome Ink."
+        },
+        {
+          "fault": "Zoom-LOD labels collide directly with geometry and with one another on phone (268%–413%): 'The Matria’s Sanctuary' is sliced through by Mercia’s thick black mountain contour and golden dome; 'The Regent’s Manor' sits directly across roof lines; 'Penitencia' overlaps pine trees, the building roof, and the mountain edge; and at the right edge above the hilltop cottage 'Iselda’s...' collides directly with overlapping label text.",
+          "now": "Mostly resolved. At 268%–413% phone zoom, 'The Matria’s Sanctuary' sits cleanly above the golden dome and inside the green hollow, 'The Regent’s Manor' sits cleanly above the manor roof (its final 'r' only barely grazing the right arch line), 'Penitencia' is clear of trees and roofs in open water below the shore building, and the overlapping label tangle above the right-edge hilltop cottage is gone. A minor zoom-LOD overlap remains at Mercia’s peak where the opening letters 'Gu' of 'Guardian Mountain' cross the black right-hand mountain contour."
+        },
+        {
+          "fault": "In Damien Vryce’s selected journey, Stop 1 ('The gates of the inland sea') is anchored halfway up the dry stone cliff of the left gate tower rather than in the strait water even though the stop card states four warships turn east through a guarded strait, and the route slices straight through the solid stone of the right gate tower, climbs vertically over mountain summits and waterfall cliffs, pierces straight through the solid crystalline towers of the Crystal Palace to reach the high balcony, and knots into crossing loops around the Protectorates.",
+          "now": "Substantially resolved. Stop 1 ('The gates of the inland sea') is now anchored in the strait water between the twin gate towers, the route sails cleanly past the right gate tower along the waterline without climbing Guardian Mountain or Esperanova’s waterfall cliff, ascends The Wasting via the drawn cliff ladder, and reaches the Crystal Palace balcony along the drawn central vertical shaft. Minor visual crowding remains at 118% full-route overview where converging land and sea legs cluster tightly around the Protectorates/Terata shoreline with a short diagonal valley spur and where the return sea leg grazes 'The Sea of Dreams'."
+        },
+        {
+          "fault": "Five above-water coastal landmarks ('The gates of the inland sea', 'The cathedral of Mercia', 'Kierstaad’s keep', 'The island of the Terata', and 'Hellsport') are labeled deep inside the subterranean bedrock cross-section directly alongside two genuinely underground features ('The chasm' and 'The chamber underground') with no column rules or leader lines, while sea labels ('The inland sea', 'The Sea of Dreams') float high in the sky above land region headers ('ESPERANOVA', 'THE WASTING').",
+          "now": "Resolved. All five above-water landmarks are now placed directly above their corresponding structures, both sea labels sit squarely inside the water band, and only the two genuinely underground features ('The chasm' and 'The chamber underground') remain in the subterranean bedrock cross-section."
+        },
+        {
+          "fault": "Un-outlined grey blocks (apparently leaked bluff reflections) extend past the black seabed contour into the hatched earth strata beneath The Wasting and flanking the chasm mouth; three pale grey triangles overlap the seabed below Hellsport; and in monochrome Ink mode the un-outlined white mist ovals at the Valley of the Terata erase the black mountain contours behind them while the vertical dashed shaft down to the underground chamber nearly disappears.",
+          "now": "Resolved. All leaked grey blocks and pale grey triangles below the seabed are gone, the white mist ovals at the Valley of the Terata are removed so black mountain contours stay crisp in monochrome Ink, and the dashed drop line has been replaced by a crisp double-railed ladder shaft clearly legible in Parchment, Blueprint, and Ink."
+        },
+        {
+          "fault": "Roughly the upper third of the center-right canvas is unmotivated blank sky, and the region/water headers step up and down erratically without a coherent typographic baseline.",
+          "now": "Resolved. All six uppercase region headers now sit on one unified horizontal baseline directly beneath the title cartouche band, sea labels sit in the water, and landmark labels follow the architectural silhouette cleanly, leaving only a modest, balanced archival sky margin across the top right."
+        }
+      ],
+      "faults": [
+        {
+          "what": "At 268% phone zoom, the zoom-LOD label 'Guardian Mountain' sits with its opening letters 'Gu' crossing the black right-hand mountain contour, the final 'r' of 'The Regent’s Manor' barely grazes the right arch line of Mercia’s hollow, and 'Penitencia' places its anchor dot slightly offshore in open water below the waterfront building.",
+          "where": "Phone resting view (268%), Mercia mountain peak, Regent's Manor arch edge, and Mercia eastern waterfront",
+          "misleads": false
+        },
+        {
+          "what": "In Damien Vryce’s 32-stop full-route desktop overview (118%), converging coastal and sea-voyage legs crowd tightly around the Protectorates/Valley of the Terata shoreline with a short diagonal out-and-back valley spur, and the westbound sea return line grazes the lower line of 'The Sea of Dreams'.",
+          "where": "Desktop selected-journey view (118%), Protectorates/Terata shoreline junction and Sea of Dreams water band",
+          "misleads": false
+        },
+        {
+          "what": "A faint thin pale-green arc line floats slightly above the arched roof contour of Mercia’s hollow inside Guardian Mountain, and the top-right sky margin above 'ESPERANOVA' and 'THE WASTING' remains slightly more open than the cartouche-weighted upper left.",
+          "where": "NW quarter inside Guardian Mountain above Mercia’s hollow; NE quarter above upper region headers",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "coldfire-east-parchment.png": "982d48f09a917665",
+        "coldfire-east-parchment-nw.png": "ba7598d9667e0374",
+        "coldfire-east-parchment-ne.png": "668432d2c8c12650",
+        "coldfire-east-parchment-sw.png": "90dcdc7ab5c5022b",
+        "coldfire-east-parchment-se.png": "f47b18a1593915ea",
+        "coldfire-east-relief.png": "7bf68122db1655ee",
+        "coldfire-east-ink.png": "46f2127cbd5b49fa",
+        "coldfire-east-reader-desktop.png": "6fb3ffd508735fe2",
+        "coldfire-east-reader-desktop-journey-Damien-Vryce.png": "864e5286bdccde6f",
+        "coldfire-east-reader-phone.png": "ef21824396cc8cd5",
+        "coldfire-east-reader-phone-journey-Damien-Vryce.png": "7f1e294578a359de"
+      }
     }
   ]
 }

@@ -1,0 +1,958 @@
+{
+  "version": 2,
+  "custody_chains": [
+    {
+      "id": "cust-phileas-foggs-carpet-bag",
+      "item_name": "Phileas Fogg's carpet-bag",
+      "category": "clothing",
+      "origin_locator": "CHAPTER IV.",
+      "final_state": "Carried back to No. 7, Saville Row after financing the entire eighty-day circuit.",
+      "transitions": [
+        {
+          "from": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "to": {
+            "id": "passepartout",
+            "label": "Passepartout"
+          },
+          "event": "entrusted, Ch. IV",
+          "note": "Phileas Fogg slips twenty thousand pounds in Bank of England notes into the carpet-bag and hands it to Passepartout for the journey.",
+          "refs": [
+            "awed-u0004"
+          ],
+          "locator": "CHAPTER IV."
+        },
+        {
+          "from": {
+            "id": "passepartout",
+            "label": "Passepartout"
+          },
+          "to": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "event": "reclaimed, Ch. XX",
+          "note": "After Fix drugs Passepartout at the Hong Kong opium-house, Fogg retains possession of the carpet-bag and funds while searching for his servant.",
+          "refs": [
+            "awed-u0020"
+          ],
+          "locator": "CHAPTER XX."
+        },
+        {
+          "from": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "to": {
+            "id": "aouda",
+            "label": "Aouda"
+          },
+          "event": "entrusted, Ch. XXX",
+          "note": "Before marching south with thirty Fort Kearney soldiers to rescue Passepartout from the Sioux, Fogg places the carpet-bag in Aouda's care.",
+          "refs": [
+            "awed-u0030"
+          ],
+          "locator": "CHAPTER XXX."
+        }
+      ],
+      "refs": [
+        "awed-u0004",
+        "awed-u0020",
+        "awed-u0030",
+        "awed-u0035"
+      ]
+    },
+    {
+      "id": "cust-henrietta-wooden-upperworks",
+      "item_name": "Henrietta's wooden upperworks",
+      "category": "vessel-part",
+      "origin_locator": "CHAPTER XXXIII.",
+      "final_state": "Entirely chopped up and burned in the Henrietta's furnaces between 18th and 20th December to reach Queenstown.",
+      "transitions": [
+        {
+          "from": {
+            "id": "captain-speedy",
+            "label": "Captain Speedy"
+          },
+          "to": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "event": "sold, Ch. XXXIII",
+          "note": "Captain Speedy sells Phileas Fogg every wooden deck-house, cabin, mast, and spar of the Henrietta for sixty thousand dollars while keeping the iron hull.",
+          "refs": [
+            "awed-u0033"
+          ],
+          "locator": "CHAPTER XXXIII."
+        },
+        {
+          "from": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "to": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "event": "burned, Ch. XXXIII",
+          "note": "Fogg directs Passepartout and the crew to chop up and burn the cabins, bunks, spare deck, masts, and fittings to keep up steam across the Atlantic.",
+          "refs": [
+            "awed-u0033"
+          ],
+          "locator": "CHAPTER XXXIII."
+        }
+      ],
+      "refs": [
+        "awed-u0033"
+      ]
+    },
+    {
+      "id": "cust-fixs-warrant-of-arrest",
+      "item_name": "Fix's warrant of arrest",
+      "category": "document",
+      "origin_locator": "CHAPTER XXIV.",
+      "final_state": "Executed against Phileas Fogg on Liverpool quay and invalidated hours later when news arrives that James Strand was already arrested in Edinburgh.",
+      "transitions": [
+        {
+          "from": {
+            "id": "london-police",
+            "label": "London police"
+          },
+          "to": {
+            "id": "french-and-english-consuls-at-yokohama",
+            "label": "English consul at Yokohama"
+          },
+          "event": "forwarded, Ch. XXIV",
+          "note": "Dispatched from London after Fix's Suez telegram, the arrest warrant misses Fogg at Bombay and Hong Kong before reaching the English consulate in Yokohama.",
+          "refs": [
+            "awed-u0020",
+            "awed-u0024"
+          ],
+          "locator": "CHAPTER XX.; CHAPTER XXIV."
+        },
+        {
+          "from": {
+            "id": "french-and-english-consuls-at-yokohama",
+            "label": "English consul at Yokohama"
+          },
+          "to": {
+            "id": "fix",
+            "label": "Fix"
+          },
+          "event": "collected, Ch. XXIV",
+          "note": "Detective Fix retrieves the warrant at the Yokohama consulate on 14th November, only to find it holds no force outside British territory until Fogg returns to Liverpool.",
+          "refs": [
+            "awed-u0024",
+            "awed-u0033"
+          ],
+          "locator": "CHAPTER XXIV.; CHAPTER XXXIII."
+        }
+      ],
+      "refs": [
+        "awed-u0020",
+        "awed-u0024",
+        "awed-u0033",
+        "awed-u0034"
+      ]
+    },
+    {
+      "id": "cust-phileas-foggs-wager-cheque",
+      "item_name": "Phileas Fogg's twenty-thousand-pound wager cheque",
+      "category": "document",
+      "origin_locator": "CHAPTER III.",
+      "final_state": "Uncollected at Barings after Phileas Fogg enters the Reform Club saloon three seconds before 8:45 p.m. on 21st December.",
+      "transitions": [
+        {
+          "from": {
+            "id": "phileas-fogg",
+            "label": "Phileas Fogg"
+          },
+          "to": {
+            "id": "five-antagonists-of-phileas-fogg",
+            "label": "Five antagonists of Phileas Fogg"
+          },
+          "event": "deposited, Ch. III",
+          "note": "Phileas Fogg draws a twenty-thousand-pound cheque on Barings and hands it to his five Reform Club whist partners to back his eighty-day wager.",
+          "refs": [
+            "awed-u0003"
+          ],
+          "locator": "CHAPTER III."
+        },
+        {
+          "from": {
+            "id": "five-antagonists-of-phileas-fogg",
+            "label": "Five antagonists of Phileas Fogg"
+          },
+          "to": {
+            "id": "five-antagonists-of-phileas-fogg",
+            "label": "Five antagonists of Phileas Fogg"
+          },
+          "event": "held for presentation, Ch. XXXVI",
+          "note": "On Saturday evening, 21st December, Gauthier Ralph prepares to present the cheque at Barings the next day until Fogg walks into the saloon at 8:44:57 p.m.",
+          "refs": [
+            "awed-u0036"
+          ],
+          "locator": "CHAPTER XXXVI."
+        }
+      ],
+      "refs": [
+        "awed-u0003",
+        "awed-u0036"
+      ]
+    }
+  ],
+  "epistemic_threads": [
+    {
+      "id": "rd-fogg-fortune-and-travels",
+      "title": "How did Phileas Fogg acquire his fortune, and had he ever travelled before 1872?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER I.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Chapter 1 portrays Phileas Fogg as inexplicably rich, without known profession or kin, and rumoured to know distant lands despite never being seen to leave London.",
+      "textual_evidence": "The novel leaves Fogg's biography, the origin of his forty-thousand-pound fortune, and whether he ever travelled abroad before 1872 permanently unresolved.",
+      "certainty": "canonical",
+      "refs": [
+        "awed-u0001"
+      ]
+    },
+    {
+      "id": "rd-who-robbed-the-bank-of-england",
+      "title": "Who stole £55,000 from the Bank of England, and was Phileas Fogg the thief?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER III.; CHAPTER V.; CHAPTER VIII.; CHAPTER XIX.",
+      "payoff_locator": "CHAPTER XXXVI.",
+      "surface_claim": "Because Fogg departs London suddenly with £20,000 in crisp banknotes days after the robbery and matches Scotland Yard's description, Detective Fix suspects him of the crime.",
+      "textual_evidence": "Phileas Fogg is wholly innocent; the actual Bank of England robber is James Strand, arrested in Edinburgh on 17th December, clearing Fogg's name at Liverpool and on 'Change.",
+      "certainty": "canonical",
+      "refs": [
+        "awed-u0003",
+        "awed-u0005",
+        "awed-u0008",
+        "awed-u0019"
+      ]
+    },
+    {
+      "id": "rd-can-fogg-circle-the-world-in",
+      "title": "How does Phileas Fogg reach the Reform Club by 8:45 p.m. on Saturday, 21st December?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER III.; CHAPTER XXXVI.",
+      "payoff_locator": "CHAPTER XXXVII.",
+      "surface_claim": "Fogg appears to arrive in London five minutes too late after Fix's arrest in Liverpool, yet walks calmly into the Reform Club saloon three seconds before the deadline.",
+      "textual_evidence": "By travelling continuously eastward across 360 degrees of longitude, Fogg gained twenty-four hours without adjusting his diary, reaching London on Friday, 20th December rather than Saturday.",
+      "certainty": "canonical",
+      "refs": [
+        "awed-u0003",
+        "awed-u0036",
+        "awed-u0037"
+      ]
+    },
+    {
+      "id": "rd-suez-and-london-date-slips",
+      "title": "Do the novel's early October London and Suez dates remain internally consistent?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER V.; CHAPTER VII.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Early chapters date Fogg's Suez arrival to both Wednesday and Friday 9th October and place a five-day bond slide after 7th October ahead of a telegram arriving one week after 2nd October.",
+      "textual_evidence": "Fogg's notebook records reaching Suez on Wednesday, 9th October after 158½ hours (called six and a half days), while paragraph 40 of chapter 7 calls that same date Friday, 9th October; in chapter 5 bonds fall five days after a 7th October article (12th October) before a telegram dated one week after Fogg's 2nd October departure. The edition preserves both readings without reconciling them.",
+      "certainty": "disputed",
+      "refs": [
+        "awed-u0005",
+        "awed-u0007"
+      ]
+    },
+    {
+      "id": "rd-passepartout-on-the-pyre-narrator-misdirection",
+      "title": "Why does the narrator place Passepartout beside Fogg watching the rajah rise?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XIII.",
+      "payoff_locator": "CHAPTER XIII.",
+      "surface_claim": "As the supposedly dead rajah bears Aouda from the Pillaji pyre, paragraph 45 notes Fogg and Sir Francis standing erect and the Parsee bowing, adding that Passepartout was no doubt scarcely less stupefied.",
+      "textual_evidence": "Two paragraphs later (chapter 13, paragraph 47) the narrative reveals that Passepartout himself had slipped onto the pyre to impersonate the rajah and rescue Aouda—a brief narrative misdirection or slip left standing in the text.",
+      "certainty": "canonical",
+      "refs": [
+        "awed-u0013"
+      ]
+    },
+    {
+      "id": "rd-carnatic-sailing-date-contradiction",
+      "title": "Was the Carnatic originally due to sail from Hong Kong on 5th or 6th November?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XVIII.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Approaching Hong Kong on the morning of 6th November, the pilot says the Carnatic ought to have left yesterday (5th November), yet a few paragraphs later the narrator says she would have sailed on 6th November.",
+      "textual_evidence": "Chapter 18 paragraphs 15–16 have the pilot confirm the Carnatic should have sailed the previous day (5th November), whereas paragraph 21 states that without boiler repairs she would have departed on 6th November; the text leaves both dates unreconciled.",
+      "certainty": "disputed",
+      "refs": [
+        "awed-u0018"
+      ]
+    },
+    {
+      "id": "rd-pacific-crossing-and-shanghai-arithmetic",
+      "title": "Do the Shanghai final-hour speeds and Pacific day counts from 14th November align?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XXI.; CHAPTER XXIV.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Nearing Shanghai in dying winds the Tankadere jumps from twenty-two miles out at 6:00 p.m. to three miles out at 7:00 p.m., and the General Grant's twenty-one-day Pacific crossing spans 14th November to 3rd December.",
+      "textual_evidence": "Chapter 21 paragraphs 50–51 record the Tankadere covering nineteen miles in one hour despite failing wind, and chapter 24 logs a twenty-one-day crossing from 14th November to 3rd December (nineteen elapsed dates, or twenty counting an unmentioned repeated meridian day). Both arithmetic quirks remain unreconciled in the text.",
+      "certainty": "disputed",
+      "refs": [
+        "awed-u0021",
+        "awed-u0024"
+      ]
+    },
+    {
+      "id": "rd-transcontinental-rail-and-atlantic-time-slips",
+      "title": "Do the American railway layovers, China sailing hour, and Henrietta Atlantic logs match?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XXVI.; CHAPTER XXVII.; CHAPTER XXXI.; CHAPTER XXXIII.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Across chapters 26–33, Reno's midday breakfast precedes a noon buffalo halt, Ogden's six-hour stop ends at four, the China's sailing shifts from 9:00 to 10:30 p.m., and the Henrietta passes Newfoundland on 13th December.",
+      "textual_evidence": "The 1873 text leaves multiple clock and distance slips unreconciled: Reno midday breakfast vs. noon buffalo blockade (ch. 26); Ogden six-hour pause vs. 4:00 p.m. boarding (ch. 27); Fix subtracting 12 instead of 11 from 20 to leave 8 (ch. 31); China leaving at 9:00 p.m. vs. 10:30 p.m. (ch. 31); and the Henrietta sailing 12th December yet logging 30 hours and passing Newfoundland on 13th December (ch. 33). Separately, the Union Pacific conductor is shot in chapter 29 yet commands the train in chapter 30.",
+      "certainty": "disputed",
+      "refs": [
+        "awed-u0026",
+        "awed-u0027",
+        "awed-u0031",
+        "awed-u0033"
+      ]
+    },
+    {
+      "id": "rd-fix-motives-at-fort-kearney-and",
+      "title": "Why does Detective Fix stay at Fort Kearney and hold off arresting Fogg in Ireland?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XXX.; CHAPTER XXXIII.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Fix lets the eastbound train leave without him while Fogg rescues Passepartout, and later resists arresting Fogg on Irish soil at Queenstown despite his valid British warrant.",
+      "textual_evidence": "At Fort Kearney an irresistible influence, anger, and resolve to struggle on hold Fix back; at Queenstown the narrator leaves his restraint unexplained, asking only what inner struggle or doubt stopped him.",
+      "certainty": "canonical",
+      "refs": [
+        "awed-u0030",
+        "awed-u0033"
+      ]
+    },
+    {
+      "id": "rd-fogg-private-project-in-saville-row",
+      "title": "What desperate project is Phileas Fogg meditating behind closed doors in Saville Row?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XXXV.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Believing himself ruined on returning to London, Fogg shuts himself inside his room to settle his affairs while Passepartout watches outside fearing he means to end his life.",
+      "textual_evidence": "Both Passepartout and Aouda dread that Fogg contemplates suicide or some fatal step (ch. 35, paragraphs 6–7), though Fogg never voices his intention before Aouda's marriage proposal alters his fate.",
+      "certainty": "inferred",
+      "refs": [
+        "awed-u0035"
+      ]
+    },
+    {
+      "id": "rd-final-london-clocks-and-gas-bill",
+      "title": "Do the closing London clocks and Passepartout's 1,920-hour gas bill match a 79-day return?",
+      "kind": "riddle",
+      "planted_locator": "CHAPTER XXXIV.; CHAPTER XXXVI.; CHAPTER XXXVII.",
+      "payoff_locator": "Never settled",
+      "surface_claim": "In the finale, 11:40 a.m. to 8:45 p.m. is called nine and a quarter hours, London clocks strike ten minutes to nine, and Passepartout is billed for 1,920 hours (eighty full days) of gas.",
+      "textual_evidence": "Chapters 34–37 preserve eighty-day figures alongside loose clock arithmetic: 11:40 a.m.–8:45 p.m. (9 h 5 m) is called nine and a quarter hours; London clocks strike 8:50 p.m. (mocked in George M. Towle's wry footnote); Stuart and Passepartout miscount final minutes; and Fogg charges Passepartout 1,920 hours (80 full days) of gas even though he extinguished the jet on day 79.",
+      "certainty": "disputed",
+      "refs": [
+        "awed-u0034",
+        "awed-u0036",
+        "awed-u0037"
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "systems_and_motifs": [
+    {
+      "id": "bank-of-england-robbery-reward",
+      "name": "Bank of England robbery reward",
+      "category": "law",
+      "textual_mechanics": "The Bank offers two thousand pounds plus five per cent of any recovered portion of the stolen fifty-five thousand pounds to stimulate detectives.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0003"
+      ],
+      "locator": "CHAPTER III."
+    },
+    {
+      "id": "british-indian-arrest-warrant-jurisdiction",
+      "name": "British Indian arrest warrant jurisdiction",
+      "category": "law",
+      "textual_mechanics": "Bombay police cannot issue an arrest order for a London robbery; only the London office may legally deliver the warrant.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0010"
+      ],
+      "locator": "CHAPTER X."
+    },
+    {
+      "id": "eastward-circumnavigation-calendar-gain",
+      "name": "Eastward circumnavigation calendar gain",
+      "category": "timekeeping",
+      "textual_mechanics": "Travelling constantly eastward toward the sun shortens each day by four minutes per degree of longitude, accumulating twenty-four hours (one full day gained) over 360 degrees, whereas travelling westward loses a day.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0037"
+      ],
+      "locator": "CHAPTER XXXVII."
+    },
+    {
+      "id": "eastward-meridian-time-shift",
+      "name": "Eastward meridian time shift",
+      "category": "timekeeping",
+      "textual_mechanics": "Travelling eastward into the sun shortens each day by four minutes per degree of longitude, requiring clocks to be reset at each meridian.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0011"
+      ],
+      "locator": "CHAPTER XI."
+    },
+    {
+      "id": "english-arrest-warrant-versus-extradition-jurisdiction",
+      "name": "British warrant versus foreign extradition jurisdiction",
+      "category": "law",
+      "textual_mechanics": "A simple arrest warrant can be executed on English soil up to Hong Kong, whereas beyond Hong Kong in China, Japan, or America an extradition warrant is required.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0016"
+      ],
+      "locator": "CHAPTER XVI."
+    },
+    {
+      "id": "english-law-on-indian-religious-offences-and",
+      "name": "British law on Indian temple offences and bail",
+      "category": "law",
+      "textual_mechanics": "English law sternly protects Indian religions, holds a master liable for his paid servant's offences, and grants convicted prisoners the right to release on bail refundable upon completion of jail time.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0015"
+      ],
+      "locator": "CHAPTER XV."
+    },
+    {
+      "id": "indian-railway-ticket-policy-at-kholby",
+      "name": "Unfinished Kholby–Allahabad railway ticket policy",
+      "category": "transport",
+      "textual_mechanics": "Tickets are sold through from Bombay to Calcutta, yet passengers must furnish their own transport across the unfinished fifty-mile Kholby–Allahabad gap.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0011"
+      ],
+      "locator": "CHAPTER XI."
+    },
+    {
+      "id": "london-speculative-betting-market",
+      "name": "Phileas Fogg bonds and London wagering market",
+      "category": "finance",
+      "textual_mechanics": "Public wagers on Phileas Fogg's tour trade as negotiable 'Phileas Fogg bonds' quoted below par or at a premium on 'Change.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0036"
+      ],
+      "locator": "CHAPTER XXXVI."
+    },
+    {
+      "id": "meridian-time-difference",
+      "name": "180th meridian time alignment",
+      "category": "timekeeping",
+      "textual_mechanics": "At the 180th meridian, local time differs from London time by twelve hours, so a twelve-hour watch kept on London time reads nine o'clock in agreement with ship chronometers even though London is at the twenty-first hour after midnight.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0024"
+      ],
+      "locator": "CHAPTER XXIV."
+    },
+    {
+      "id": "peninsular-and-oriental-company-steamer-incentives",
+      "name": "Peninsular and Oriental steamer speed incentives",
+      "category": "transport",
+      "textual_mechanics": "The company awards a speed prize to steamers arriving ahead of its timetable regulations.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0006"
+      ],
+      "locator": "CHAPTER VI."
+    },
+    {
+      "id": "peninsular-company-voyage-allowances",
+      "name": "Peninsular Company voyage timetable allowances",
+      "category": "transport",
+      "textual_mechanics": "Steamers are allotted 138 hours from Suez to Aden and 168 hours from Aden to Bombay, with a four-hour coaling stop at Steamer Point.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0009"
+      ],
+      "locator": "CHAPTER IX."
+    },
+    {
+      "id": "phileas-foggs-eighty-day-wager",
+      "name": "Phileas Fogg's eighty-day wager",
+      "category": "wager-rule",
+      "textual_mechanics": "Fogg must depart on the 8:45 p.m. Dover train on Wednesday, 2nd October and return to the Reform Club reading-room by 8:45 p.m. on Saturday, 21st December (eighty days, 1,920 hours, or 115,200 minutes).",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0003"
+      ],
+      "locator": "CHAPTER III."
+    },
+    {
+      "id": "phileas-foggs-household-expense-accountability",
+      "name": "Bedroom gas expense accountability",
+      "category": "routine",
+      "textual_mechanics": "Gas left burning through Passepartout's haste during their absence burns at Passepartout's own expense.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0004",
+        "awed-u0037"
+      ],
+      "locator": "CHAPTER IV.; CHAPTER XXXVII."
+    },
+    {
+      "id": "rolling-train-duel-protocol",
+      "name": "Rolling-train duel protocol",
+      "category": "custom",
+      "textual_mechanics": "Duellists locked inside a cleared 50-foot car with two six-barrelled revolvers each begin firing at the first locomotive whistle, and seconds reopen the car after two minutes.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0029"
+      ],
+      "locator": "CHAPTER XXIX."
+    },
+    {
+      "id": "saville-row-household-timetable",
+      "name": "Saville Row household timetable",
+      "category": "routine",
+      "textual_mechanics": "Fogg wakes at 8:00 a.m., takes tea and toast at 8:23, requires shaving-water at 9:37, performs his toilet at 9:40, departs for the Reform Club at 11:30, and retires at midnight, with every intervening service duty scheduled.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0002"
+      ],
+      "locator": "CHAPTER II."
+    },
+    {
+      "id": "steam-and-rail-connection-chain",
+      "name": "Tight steam-and-rail connection chain",
+      "category": "transport",
+      "textual_mechanics": "Missing a single ocean steamer by even an hour forces a traveller to await the next vessel and ruins the minimum schedule.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0005"
+      ],
+      "locator": "CHAPTER V."
+    },
+    {
+      "id": "suttee-and-treatment-of-surviving-widows-in",
+      "name": "Bundelcund suttee and widow customs",
+      "category": "custom",
+      "textual_mechanics": "Widows who do not burn with their husbands have their hair shaved, receive scanty rice, and are shunned as unclean until death; British authorities suppress suttee where they govern but lack power in independent Bundelcund.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0012"
+      ],
+      "locator": "CHAPTER XII."
+    },
+    {
+      "id": "transatlantic-irish-mail-relay",
+      "name": "Queenstown-to-Liverpool Irish mail relay",
+      "category": "transport",
+      "textual_mechanics": "Steamers offload mails at Queenstown onto ready express trains to Dublin and fast boats to Liverpool, saving twelve hours over steaming straight to Liverpool.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0033"
+      ],
+      "locator": "CHAPTER XXXIII."
+    },
+    {
+      "id": "winter-prairie-sailing-sledges",
+      "name": "Winter prairie sailing-sledge transit",
+      "category": "transport",
+      "textual_mechanics": "When winter snow blocks rail lines, sloop-rigged sailing sledges carry passengers over hardened prairie snow between stations at speeds matching or exceeding express trains, provided the wind holds and nothing breaks.",
+      "work_ids": [
+        "around-the-world-in-eighty-days"
+      ],
+      "refs": [
+        "awed-u0031"
+      ],
+      "locator": "CHAPTER XXXI."
+    }
+  ],
+  "items": [
+    {
+      "id": "aoudas-revolver",
+      "name": "Aouda's revolver",
+      "category": "weapon",
+      "note": "Revolver Aouda fires courageously through broken windows at attacking Sioux.",
+      "refs": [
+        "awed-u0029"
+      ],
+      "locator": "CHAPTER XXIX."
+    },
+    {
+      "id": "scotland-yard-description-of-the-bank-robber",
+      "name": "Scotland Yard description of the bank robber",
+      "category": "document",
+      "note": "Received by Fix two days before 9th October; looks remarkably like an honest man and matches the passport Fix inspects. Description of the 28th September thief matching Phileas Fogg, displayed by Fix to Passepartout.",
+      "refs": [
+        "awed-u0006",
+        "awed-u0019"
+      ],
+      "locator": "CHAPTER VI.; CHAPTER XIX."
+    },
+    {
+      "id": "fixs-telegraphic-dispatch-from-suez-to-rowan",
+      "name": "Fix's telegraphic dispatch from Suez to Rowan",
+      "category": "document",
+      "note": "Telegram claiming Fogg is the bank robber and urging that a warrant of arrest be dispatched to Bombay. Dispatched from Suez telegraph office requesting an arrest warrant sent immediately to Bombay.",
+      "refs": [
+        "awed-u0005",
+        "awed-u0008"
+      ],
+      "locator": "CHAPTER V.; CHAPTER VIII."
+    },
+    {
+      "id": "fixs-warrant-of-arrest",
+      "name": "Fix's warrant of arrest",
+      "category": "document",
+      "note": "Scotland Yard arrest warrant for Phileas Fogg that arrives too late at Bombay and Hong Kong, is collected by Fix at Yokohama's English consulate where it holds no force, and is executed on Liverpool quay.",
+      "refs": [
+        "awed-u0020",
+        "awed-u0024",
+        "awed-u0030",
+        "awed-u0033"
+      ],
+      "locator": "CHAPTER XX.; CHAPTER XXIV.; CHAPTER XXX.; CHAPTER XXXIII."
+    },
+    {
+      "id": "gas-company-bill-in-the-saville-row",
+      "name": "Gas company bill in the Saville Row letter-box",
+      "category": "document",
+      "note": "Utility bill discovered by Passepartout after his bedroom gas burner had stayed lit for eighty days.",
+      "refs": [
+        "awed-u0035"
+      ],
+      "locator": "CHAPTER XXXV."
+    },
+    {
+      "id": "henrietta-wooden-upperworks",
+      "name": "Henrietta's wooden upperworks",
+      "category": "vessel-part",
+      "note": "Deck-houses, bunks, cabins, spare deck, masts, and spars bought from Captain Speedy for sixty thousand dollars and chopped up to fire the Henrietta's furnaces to Queenstown.",
+      "refs": [
+        "awed-u0033"
+      ],
+      "locator": "CHAPTER XXXIII."
+    },
+    {
+      "id": "house-daily-routine-programme-card",
+      "name": "House daily routine programme card",
+      "category": "document",
+      "note": "Card hanging above Passepartout's clock detailing every timed household duty from 8:00 a.m. to midnight.",
+      "refs": [
+        "awed-u0002"
+      ],
+      "locator": "CHAPTER II."
+    },
+    {
+      "id": "lumps-of-sugar-for-kiouni",
+      "name": "Lumps of sugar for Kiouni",
+      "category": "provision",
+      "note": "Passepartout repeatedly drops sugar pieces from his pocket into Kiouni's trunk while trotting. Farewell treat fed by Passepartout before Kiouni gently lifts him with his trunk.",
+      "refs": [
+        "awed-u0012",
+        "awed-u0014"
+      ],
+      "locator": "CHAPTER XII.; CHAPTER XIV."
+    },
+    {
+      "id": "memorandum-of-the-eighty-day-wager",
+      "name": "Memorandum of the eighty-day wager",
+      "category": "document",
+      "note": "Written record of the twenty-thousand-pound bet drawn up and signed by Fogg, Stuart, Fallentin, Sullivan, Flanagan, and Ralph.",
+      "refs": [
+        "awed-u0003"
+      ],
+      "locator": "CHAPTER III."
+    },
+    {
+      "id": "passepartouts-bombay-shoes",
+      "name": "Passepartout's Bombay shoes",
+      "category": "clothing",
+      "note": "Produced on the clerk's desk as proof of the Malabar Hill sacrilege and returned to Passepartout after bail is posted.",
+      "refs": [
+        "awed-u0010",
+        "awed-u0015"
+      ],
+      "locator": "CHAPTER X.; CHAPTER XV."
+    },
+    {
+      "id": "passepartouts-religiously-preserved-indian-shoes",
+      "name": "Passepartout's religiously preserved Indian shoes",
+      "category": "clothing",
+      "note": "Purchased by Passepartout at Burhampoor to replace his lost Bombay shoes, though too frail for walking fifty miles. Shoes Passepartout is ready to wager that Fix will stay with them past Hong Kong.",
+      "refs": [
+        "awed-u0011",
+        "awed-u0017"
+      ],
+      "locator": "CHAPTER XI.; CHAPTER XVII."
+    },
+    {
+      "id": "passepartouts-six-six-barrelled-revolvers",
+      "name": "Passepartout's six six-barrelled revolvers",
+      "category": "weapon",
+      "note": "Half a dozen six-barrelled revolvers Passepartout acquires while waiting at the hotel. Revolvers Passepartout longs to discharge at the buffaloes blocking the railway.",
+      "refs": [
+        "awed-u0025",
+        "awed-u0026"
+      ],
+      "locator": "CHAPTER XXV.; CHAPTER XXVI."
+    },
+    {
+      "id": "passepartouts-vari-coloured-wings-and-six-foot",
+      "name": "Passepartout's vari-coloured wings and six-foot bamboo nose",
+      "category": "clothing",
+      "note": "Costume donned for the Car of Juggernaut pyramid and still worn in haste when boarding the American steamer. Within an hour Passepartout cuts off his false nose and parts with his wings.",
+      "refs": [
+        "awed-u0023",
+        "awed-u0024"
+      ],
+      "locator": "CHAPTER XXIII.; CHAPTER XXIV."
+    },
+    {
+      "id": "passepartouts-watch",
+      "name": "Passepartout's family watch",
+      "category": "tool",
+      "note": "Enormous heirloom silver pocket watch handed down from Passepartout's great-grandfather that he stubbornly keeps on London time across Suez, India, Japan, and the 180th meridian; had it shown days alongside hours, it would have exposed the gained day.",
+      "refs": [
+        "awed-u0001",
+        "awed-u0008",
+        "awed-u0011",
+        "awed-u0024",
+        "awed-u0037"
+      ],
+      "locator": "CHAPTER I.; CHAPTER VIII.; CHAPTER XI.; CHAPTER XXIV.; CHAPTER XXXVII."
+    },
+    {
+      "id": "phileas-fogg-bonds",
+      "name": "Phileas Fogg bonds",
+      "category": "money",
+      "note": "Speculative bonds issued on 'Change, initially traded at par or premium before collapsing into bulk packages. Speculative wager bonds traded on 'Change, rebounding from 100 below par to 20, 10, and 5 below par.",
+      "refs": [
+        "awed-u0005",
+        "awed-u0036"
+      ],
+      "locator": "CHAPTER V.; CHAPTER XXXVI."
+    },
+    {
+      "id": "phileas-foggs-banknotes",
+      "name": "Phileas Fogg's twenty-thousand-pound banknote roll",
+      "category": "money",
+      "note": "Crisp roll of twenty thousand pounds in Bank of England notes slipped into the carpet-bag on departure to finance Fogg's journey, bail, charters, and bribes across the globe.",
+      "refs": [
+        "awed-u0004",
+        "awed-u0008"
+      ],
+      "locator": "CHAPTER IV.; CHAPTER VIII."
+    },
+    {
+      "id": "phileas-foggs-bradshaw",
+      "name": "Phileas Fogg's Bradshaw timetable",
+      "category": "document",
+      "note": "Red-bound Bradshaw's Continental Railway Steam Transit and General Guide tucked under Fogg's arm on leaving London and consulted in New York after missing the China.",
+      "refs": [
+        "awed-u0004",
+        "awed-u0032"
+      ],
+      "locator": "CHAPTER IV.; CHAPTER XXXII."
+    },
+    {
+      "id": "phileas-foggs-carpet-bag",
+      "name": "Phileas Fogg's carpet-bag",
+      "category": "clothing",
+      "note": "Single travelling carpet-bag holding minimal clothing and twenty thousand pounds in Bank of England notes, carried by Passepartout from London, retrieved by Fogg in Hong Kong, and entrusted to Aouda at Fort Kearney.",
+      "refs": [
+        "awed-u0004",
+        "awed-u0020",
+        "awed-u0030"
+      ],
+      "locator": "CHAPTER IV.; CHAPTER XX.; CHAPTER XXX."
+    },
+    {
+      "id": "phileas-foggs-complicated-clock",
+      "name": "Phileas Fogg's complicated clock",
+      "category": "tool",
+      "note": "Calendar-clock in Fogg's apartment showing hours, minutes, seconds, days, months, and years.",
+      "refs": [
+        "awed-u0001"
+      ],
+      "locator": "CHAPTER I."
+    },
+    {
+      "id": "phileas-foggs-hat",
+      "name": "Phileas Fogg's hat",
+      "category": "clothing",
+      "note": "Fogg picks it up with his left hand and puts it on automatically before walking out. Pierced by a ball fired as the fugitives escape into the woods.",
+      "refs": [
+        "awed-u0001",
+        "awed-u0013"
+      ],
+      "locator": "CHAPTER I.; CHAPTER XIII."
+    },
+    {
+      "id": "phileas-foggs-passport",
+      "name": "Phileas Fogg's passport",
+      "category": "document",
+      "note": "British passport carried by Phileas Fogg to gather consular visas at Suez, Aden, Bombay, and San Francisco as proof of his route, whose bearer description matches Scotland Yard's bank-robber notice.",
+      "refs": [
+        "awed-u0004",
+        "awed-u0006",
+        "awed-u0007",
+        "awed-u0009",
+        "awed-u0010",
+        "awed-u0025"
+      ],
+      "locator": "CHAPTER IV.; CHAPTER VI.; CHAPTER VII.; CHAPTER IX.; CHAPTER X.; CHAPTER XXV."
+    },
+    {
+      "id": "phileas-foggs-travel-journal",
+      "name": "Phileas Fogg's travel journal",
+      "category": "document",
+      "note": "Tabular pocket notebook recording scheduled and actual arrival dates, gains, and losses across Fogg's eleven principal cities from 2nd October through his Liverpool entry on what he thinks is Saturday, 21st December.",
+      "refs": [
+        "awed-u0007",
+        "awed-u0009",
+        "awed-u0014",
+        "awed-u0017",
+        "awed-u0034"
+      ],
+      "locator": "CHAPTER VII.; CHAPTER IX.; CHAPTER XIV.; CHAPTER XVII.; CHAPTER XXXIV."
+    },
+    {
+      "id": "phileas-foggs-wager-cheque",
+      "name": "Phileas Fogg's twenty-thousand-pound wager cheque",
+      "category": "document",
+      "note": "Cheque drawn on Barings and left in the hands of Fogg's five Reform Club antagonists to settle his twenty-thousand-pound wager if he fails to return by 8:45 p.m. on 21st December.",
+      "refs": [
+        "awed-u0003",
+        "awed-u0035",
+        "awed-u0036"
+      ],
+      "locator": "CHAPTER III.; CHAPTER XXXV.; CHAPTER XXXVI."
+    },
+    {
+      "id": "remaining-one-thousand-pounds-divided-between-passepartout",
+      "name": "Remaining one thousand pounds divided between Passepartout and Fix",
+      "category": "money",
+      "note": "Split equally between Passepartout and Fix, minus 1,920 hours of gas deducted from Passepartout's share for regularity.",
+      "refs": [
+        "awed-u0037"
+      ],
+      "locator": "CHAPTER XXXVII."
+    },
+    {
+      "id": "sixty-thousand-dollars-in-bank-bills-for",
+      "name": "Sixty thousand dollars in bank-bills for the Henrietta",
+      "category": "money",
+      "note": "Roll of bank-bills handed by Fogg to Andrew Speedy at noon on 18th December to buy the wooden upperworks of the Henrietta.",
+      "refs": [
+        "awed-u0033"
+      ],
+      "locator": "CHAPTER XXXIII."
+    },
+    {
+      "id": "stolen-bank-of-england-banknotes",
+      "name": "Stolen Bank of England banknotes",
+      "category": "money",
+      "note": "Package of banknotes worth fifty-five thousand pounds taken three days earlier from the principal cashier's table.",
+      "refs": [
+        "awed-u0003"
+      ],
+      "locator": "CHAPTER III."
+    },
+    {
+      "id": "tankadere-brass-signal-cannon",
+      "name": "Tankadere brass signal cannon",
+      "category": "weapon",
+      "note": "Small brass fog-signal cannon mounted on the forward deck, loaded to the muzzle and fired with a red-hot coal at Fogg's order.",
+      "refs": [
+        "awed-u0021"
+      ],
+      "locator": "CHAPTER XXI."
+    },
+    {
+      "id": "train-safety-chains-and-yoking-bar",
+      "name": "Train safety chains and yoking-bar",
+      "category": "tool",
+      "note": "Coupling hardware between baggage-car and tender loosened by Passepartout until a concussion jolts the bar free.",
+      "refs": [
+        "awed-u0029"
+      ],
+      "locator": "CHAPTER XXIX."
+    },
+    {
+      "id": "twenty-thousand-pound-reform-club-wager-prize",
+      "name": "Twenty-thousand-pound Reform Club wager prize",
+      "category": "money",
+      "note": "Wager won by Fogg on completing the tour in eighty days, nearly offset by £19,000 in expenses.",
+      "refs": [
+        "awed-u0037"
+      ],
+      "locator": "CHAPTER XXXVII."
+    },
+    {
+      "id": "two-thousand-pounds-bail-in-bank-bills",
+      "name": "Two thousand pounds bail in bank-bills",
+      "category": "money",
+      "note": "Drawn by Fogg from the carpet-bag Passepartout carries and placed on the clerk's desk (one thousand pounds each for Fogg and Passepartout).",
+      "refs": [
+        "awed-u0015"
+      ],
+      "locator": "CHAPTER XV."
+    },
+    {
+      "id": "two-thousand-pounds-in-banknotes-for-kiouni",
+      "name": "Two thousand pounds in banknotes for Kiouni",
+      "category": "money",
+      "note": "Drawn from Fogg's carpet-bag to purchase Kiouni outright at Kholby.",
+      "refs": [
+        "awed-u0011"
+      ],
+      "locator": "CHAPTER XI."
+    }
+  ]
+}

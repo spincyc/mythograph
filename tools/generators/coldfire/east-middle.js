@@ -1,88 +1,211 @@
-// The middle of "What the Water Shows": the green shore with a grave, the valley of the Terata, and Esperanova.
-// Citations: When True Night Falls.
+// Central Coast of coldfire-east ("What the Water Shows", standard: 3):
+// Lifted broad coastal highlands linking The Protectorates (Iseldas's House ridge manor,
+// Kierstaad's Keep atop its tall granite sea-cliff with crystal glass garden & uniform
+// Prussian-ready cutaway windowless inner chamber, grounded granite overhang ledge & coastal
+// pine grove, silent Dead Village), low navigable mountain saddle Pass into the dramatic
+// twin-walled Valley of the Terata (delicate engraved mist wisps -> ZERO contour-erasing white
+// ovals in Ink!, boulder Island & obsidian monolith plinth), and the tall terraced 200-foot
+// escarpment, stepped waterfall, coastal road bench, manufactories & honest faded-brick church
+// of Esperanova.
+// Strictly reference-only: ZERO cartoon figures/beasts/dancers, ZERO K.belongs() story layers.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const C = require("./cast");
-const W = require("./east-water");
-const { many, quad } = require("./east-north");
-const { f, flat, l, SHORE, LIGHT, STONE, CLAY, GREEN, WATER, sunk } = W;
-const { group, times, dice } = K;
-const { strokes } = P;
-const { GOLD, LAMP } = C.TINT;
+const { PAL, SHORE, broadRidge, pineTree } = require("./east-water");
+const { group, smooth, ring, box, times, shape, line, opening } = K;
+const { facet, pen, strokes, joined } = P;
 
-// ---- the green shore ----
-// A mile or more down the coast from the burned keep, among green trees (Ch. 49, pp. 632 and 633). Damien kneels, and
-// Tarrant's hand is on his shoulder.
-const crown = (x, y, r) => K.rough(K.ring(x, y, r, r * 0.86, 11), 0.1, x);
-function grave() {
-  const trees = [[790, 398, 24], [812, 378, 26], [838, 392, 22]];
-  return group(flat([[770, SHORE], [784, 462], [812, 456], [846, 462], [862, SHORE]], GREEN.mid), many(trees.map(([x, y]) => [[x - 2.4, 466], [x - 1.4, y], [x + 1.4, y], [x + 2.4, 466]]), "#5a3a2b"),
-    trees.map(([x, y, r]) => [f(crown(x, y, r), GREEN.mid), f(crown(x - r * 0.28, y - r * 0.24, r * 0.62), GREEN.light)]),
-    f([[788, 467], [792, 459], [801, 456], [811, 458], [816, 467]], "#5a3a2b"), f([[790, 462], [796, 457], [804, 456], [800, 462]], GREEN.light),
-    C.person(DAMIEN, { x: 827, y: 467, scale: 0.46, flip: true, light: "day", from: [0.6, -1], hip: [-2, -28], chest: [2, -60], feet: [[13, -4], [-22, -4]], knees: [1, 1], hands: [[12, -58], [11, -55]], head: 22, fine: false }),
-    C.person("gerald-tarrant", { state: "silk", x: 844, y: 468, scale: 0.46, flip: true, light: "moon", from: [0.6, -1], hands: [[25, -66], [-3, -50]], head: 12, fine: false }));
-}
-// He has let his beard grow on the way (Ch. 32, p. 418).
-const DAMIEN = { ...C.LOOKS["damien-vryce"], beard: "#6d4d32", top: "#7a5236", collar: "#b79a6c", tail: 0.32 };
+// 1. The Protectorates, Iseldas's House, Kierstaad's Keep, Glass Garden, Pine Shore & Dead Village (x=526..782).
+function drawProtectoratesAndKierstaad() {
+  const parts = [];
 
-// ---- the valley of the Terata ----
-// A deep crease with steep walls, filled with white mist, and in the lake an island of boulders and crooked trees (Ch. 22).
-const PEAK = [896, 440];
-function valley() {
-  const R = { lit: "#c39d7c", mid: "#9a7a68", dark: "#6d5150" };
-  return group(flat([[830, SHORE], [834, 408], [844, 352], [854, 312], [866, 306], [874, 318], [872, 350], [880, 372], [878, 410], [890, SHORE]], R.mid), flat([[854, 312], [866, 306], [874, 318], [872, 350], [880, 372], [878, 410], [890, SHORE], [876, SHORE], [868, 400], [866, 352]], R.dark), flat([[904, SHORE], [916, 404], [912, 372], [924, 344], [922, 306], [936, 286], [950, 292], [960, 326], [964, 384], [974, SHORE]], R.mid), flat([[904, SHORE], [916, 404], [912, 372], [924, 344], [922, 306], [936, 286], [934, 340], [926, 380], [930, SHORE]], R.lit), flat([[950, 292], [960, 326], [964, 384], [974, SHORE], [956, SHORE], [952, 380], [946, 330]], R.dark),
-    flat([[842, 360], [852, 312], [864, 300], [878, 316], [868, 322], [860, 330]], GREEN.mid), flat([[920, 310], [934, 280], [952, 288], [964, 332], [950, 316], [938, 312]], GREEN.mid),
-    [[862, 402, 26, 10], [896, 392, 40, 13], [936, 404, 32, 11], [876, 422, 40, 14], [922, 428, 44, 14]].map(([x, y, a, b]) => f(K.ring(x, y, a, b, 14), y > 415 ? "#f4e6d0" : "#dcc3ae")), flat([[838, 430], [966, 430], [968, SHORE], [838, SHORE]], "#f4e6d0"));
-}
-// Black obsidian, the crude shape of a man with his arms held out, large faceted eyes like a fly's (Ch. 23, p. 299).
-function idol(dead) {
-  const [x, y] = PEAK, g = dead ? ["#0b0f14", "#36525b", "#8fc4c0"] : ["#15131b", "#453c58", "#c9b7d9"], half = (s) => [[0, -64], [s * 12, -63], [s * 22, -62], [s * 50, -80], [s * 59, -76], [s * 57, -66], [s * 48, -62], [s * 24, -44], [s * 17, -24], [s * 23, 16], [s * 8, 16], [s * 3, -8], [0, -10]].map(([a, b]) => [x + a, y + b]);
-  return group(flat(half(1), g[0]), flat(half(-1), g[1]), flat([[x, y - 58], [x - 13, y - 64], [x - 15, y - 82], [x - 7, y - 92], [x + 7, y - 92], [x + 15, y - 82], [x + 13, y - 64]], g[0]),
-    [-1, 1].map((s) => { const c = [x + s * 9, y - 78], rim = times(6, (i) => [c[0] + Math.cos(K.rad(i * 60 + 8)) * 8, c[1] + Math.sin(K.rad(i * 60 + 8)) * 9.4]); return [flat(rim, g[2]), strokes(times(3, (i) => [rim[i], rim[i + 3]]), 1.1, g[0])]; }));
-}
-const rocks = () => group(f([[848, SHORE], [854, 468], [866, 460], [878, 454], [892, 450], [908, 452], [922, 458], [938, 460], [950, 470], [956, SHORE]], "#6d5a63"), f([[878, 454], [892, 450], [908, 452], [902, 464], [884, 466]], "#a08a8c"), f([[938, 460], [950, 470], [956, SHORE], [936, SHORE], [930, 468]], "#463a47"),
-  strokes([[[858, 466], [853, 444]], [[854, 450], [846, 440]], [[855, 452], [861, 436]], [[948, 468], [952, 446]], [[951, 452], [960, 440]], [[951, 450], [945, 436]]], 2.2, "#2a3f36"));
-// Children in war paint, with spears, dancing in a ring and touching the stone (Ch. 23, pp. 299 to 301).
-const YOUNG = { s: 0.72, w: [17, 12, 13], arm: 0.8, thigh: 0.76, skin: ["#c98f62", "#8d5d3e"], style: "matted", headScale: 1.24, face: "soft", tail: 0.3, ragged: true, stands: {} };
-const KIDS = [["#e9d9bd", "#8b6540", "cropped", 862, 1, [22, -82], [4, -92], 0], ["#a8443f", "#1d1412", "matted", 880, 1, [22, -86], [-13, -70], 1], ["#5f8f98", "#c98a4a", "cropped", 913, -1, [21, -86], [-12, -74], 0], ["#d9a94e", "#5b3a20", "matted", 933, -1, [24, -78], [-14, -82], 1]];
-function dance() {
-  return group(KIDS.map(([top, hair, style, x, s, a, b, up], i) => C.person({ ...YOUNG, style, top, hose: "#4a3428", hair, sheen: hair }, { x, y: i % 3 ? 465 : 474, scale: 0.62, flip: s < 0, light: "fire", from: [0.4, -1], hip: [0, -46], chest: [3, -78], feet: up ? [[13, -16], [-5, -4]] : [[8, -4], [-13, -12]], knees: [1, 1], hands: [a, b], head: -12, fine: false, hold: i % 2 ? undefined : { far: ["spear", -24, 70] } })));
-}
-// Seen as they are, most of them are men and women who grew old and ill there and never knew it (Ch. 27).
-const OLD = { s: 0.92, w: [13, 9, 9], arm: 0.56, thigh: 0.54, skin: ["#b9c4bd", "#6a7f80"], hair: "#dfe8e4", sheen: "#ffffff", style: "matted", face: "fine", top: "#4c636a", hose: "#30454e", tail: 0.4, ragged: true, torn: true, stands: {} };
-function old() {
-  return group([[862, 1], [881, 1], [912, -1], [933, -1]].map(([x, s], i) => C.person({ ...OLD, beard: i % 2 ? "#dfe8e4" : null }, { x, y: i % 3 ? 465 : 474, scale: 0.56, flip: s < 0, light: "moon", from: [-0.4, -1], hip: [-6, -40], chest: [9, -64], feet: [[5, -4], [-9, -4]], hands: i % 2 ? [[22, -30], [16, -26]] : [[20, -46], [8, -34]], head: 34, fine: false, hold: i % 2 ? undefined : { near: ["spear", 4, 58] } })));
+  // Broad lifted coastal highland behind the Protectorates & Kierstaad (x=526..776)
+  parts.push(
+    broadRidge([
+      [526, SHORE], [548, 444], [576, 404], [608, 424], [648, 406], [704, 452], [750, 496], [780, SHORE],
+    ], SHORE, 31),
+    // Iseldas's House stone manor on the northern Protectorate ridge crest (x=576, y=404)
+    shape(box(566, 388, 20, 18), "masonry", PAL.stoneLit, "brick"),
+    shape([[563, 388], [576, 376], [589, 388]], "roof", PAL.clayMid, null),
+    pineTree(546, SHORE - 48, 32, 14, PAL.leafDk),
+    pineTree(562, SHORE - 72, 30, 13, PAL.leafMd),
+    pineTree(596, SHORE - 76, 32, 14, PAL.leafDk),
+  );
+
+  // Towering battered granite sea-cliff carrying KIERSTAAD'S KEEP (x=602..704, crest y=342)
+  const cliff = [
+    [600, SHORE], [608, 446], [614, 384], [614, 350], [624, 340],
+    [684, 338], [694, 356], [694, 434], [702, 488], [708, SHORE],
+  ];
+  parts.push(
+    shape(cliff, "foundation", PAL.graniteLt, "diagonal"),
+    facet([[684, 338], [694, 356], [694, 434], [702, 488], [708, SHORE], [678, SHORE], [676, 418]], PAL.graniteMd, false),
+    shape(smooth([[582, SHORE], [600, SHORE - 12], [628, SHORE - 9], [634, SHORE]], 10, true), "interior", PAL.stoneLit, null),
+  );
+
+  // Crenellated stone towers of Kierstaad's Keep atop the cliff (x=646..686, y=268..340)
+  parts.push(
+    shape(box(646, 288, 40, 52), "masonry", PAL.stoneLit, "brick"),
+    shape(box(648, 268, 18, 20), "masonry", PAL.stoneMid, "brick"),
+    facet(joined([
+      box(647, 263, 4.5, 5), box(654.5, 263, 4.5, 5), box(662, 263, 4.5, 5),
+      box(668, 283, 4.5, 5), box(675, 283, 4.5, 5), box(682, 283, 4.5, 5),
+    ]), PAL.stoneShd, false),
+    facet(joined([box(654, 274, 4.5, 8), box(658, 302, 4.5, 9), box(672, 302, 4.5, 9)]), PAL.barkDk, false),
+  );
+
+  // Crystalline GLASS GARDEN along the western cliff parapet (x=612..644)
+  const glassFronds = times(6, (i) => {
+    const gx = 616 + i * 5.0;
+    const gh = 14 + ((i * 5) % 4) * 4.5;
+    return [[gx, 340], [gx - 2.3, 340 - gh * 0.58], [gx, 340 - gh], [gx + 2.3, 340 - gh * 0.58]];
+  });
+  parts.push(
+    shape(joined(glassFronds), "glass", PAL.glassTint, null),
+    pen([[612, 340], [646, 340]], 1.4, { press: [1, 1] }),
+  );
+
+  // Architectural CUTAWAY INNER VAULT inside the granite cliff face (windowless chamber, x=622..680)
+  parts.push(
+    shape(opening(618, 434, 66, 94, "vault"), "masonry", null, "brick"),
+    shape(opening(624, 440, 54, 82, "vault"), "cutaway", null, null),
+    pen(opening(629, 446, 44, 72, "vault"), 0.55, { tint: PAL.stoneDk, press: [0.4, 0.4], curved: false }),
+    shape(opening(644, 486, 14, 36, "round"), "interior", null, null),
+    line([[662, 342], [662, 438]], 1.1, "stair"),
+  );
+
+  // Grounded granite hiding overhang anchored into the eastern cliff slope (x=698..740), coastal pines & grave knoll
+  parts.push(
+    shape([[698, SHORE - 24], [696, SHORE - 80], [716, SHORE - 86], [736, SHORE - 74], [740, SHORE - 60], [724, SHORE - 60], [718, SHORE - 46], [728, SHORE - 24]], "masonry", PAL.graniteLt, "diagonal"),
+    shape(opening(716, SHORE - 60, 14, 24, "vault"), "interior", null, null),
+    shape(smooth([[696, SHORE], [708, SHORE - 26], [724, SHORE - 30], [738, SHORE - 20], [744, SHORE]], 10, true), "interior", PAL.leafMd, null),
+    pineTree(702, SHORE - 22, 34, 15, PAL.leafDk),
+    pineTree(718, SHORE - 28, 38, 16, PAL.leafMd),
+    pineTree(732, SHORE - 20, 30, 13, PAL.leafDk),
+    shape(smooth([[708, SHORE - 14], [714, SHORE - 20], [722, SHORE - 19], [726, SHORE - 13]], 6, true), "interior", PAL.leafLt, null),
+    shape(box(715, SHORE - 24, 3.5, 5), "glass", PAL.glassTint, null),
+  );
+
+  // THE DEAD VILLAGE (x=742..782): silent weathered pitched-roof cottages with dark open doorways
+  const cottages = [[744, 12, 16], [757, 14, 21], [772, 11, 14]];
+  for (const [vx, vw, vh] of cottages) {
+    parts.push(
+      shape(box(vx, SHORE - 6 - vh, vw, vh), "masonry", PAL.stoneMid, null),
+      shape([[vx - 2, SHORE - 6 - vh], [vx + vw * 0.5, SHORE - 14 - vh], [vx + vw + 2, SHORE - 6 - vh]], "roof", PAL.graniteDk, null),
+      shape(box(vx + vw * 0.3, SHORE - 6 - vh * 0.45, vw * 0.38, vh * 0.45), "interior", PAL.barkDk, null),
+    );
+  }
+  parts.push(shape(box(740, SHORE - 6, 46, 6), "masonry", PAL.stoneShd, null));
+
+  return group(parts);
 }
 
-// ---- Esperanova ----
-// A ridge two hundred feet high, a waterfall that comes down in steps, a crescent of lights at the foot (Ch. 29). The sunset
-// is rose and mauve with the gold of the Core in it (Ch. 30).
-const RIDGE = [[944, SHORE], [956, 356], [966, 322], [990, 312], [1024, 318], [1040, 344], [1046, 400], [1056, SHORE]];
-function ridge() {
-  return group(flat(RIDGE, "#8f5a58"), flat([[944, SHORE], [956, 356], [966, 322], [990, 312], [984, 360], [970, 410], [962, SHORE]], "#b8765f"), flat([[1024, 318], [1040, 344], [1046, 400], [1056, SHORE], [1036, SHORE], [1030, 380]], "#5f3e4e"),
-    flat([[1008, 315], [1018, 316], [1016, 344], [1024, 348], [1021, 380], [1030, 386], [1028, 440], [1008, 440], [1012, 388], [1004, 384], [1008, 350], [1002, 346]], "#f4e6d0"), flat([[1014, 316], [1018, 316], [1016, 344], [1024, 348], [1021, 380], [1030, 386], [1028, 440], [1020, 440], [1021, 390], [1014, 384], [1017, 350], [1011, 346]], "#cfa9a0"));
-}
-// The village lay on their way in the Protectorates, and everything in it was dead (Ch. 16 and 17). Dark doors, no smoke.
-function village() {
-  return group([[784, 24, 26], [806, 30, 38], [834, 24, 24]].map(([x, w, h]) => [flat(quad(x, SHORE - 6, w, h), "#5f767a"), flat(quad(x + w * 0.62, SHORE - 6, w * 0.38, h), "#30454e"), flat([[x - 3, SHORE - 6 - h], [x + w * 0.4, SHORE - 18 - h], [x + w * 0.62, SHORE - 6 - h]], "#30454e"), flat([[x + w * 0.62, SHORE - 6 - h], [x + w * 0.4, SHORE - 18 - h], [x + w * 0.7, SHORE - 18 - h], [x + w + 3, SHORE - 6 - h]], "#1c2d36"), flat([[x + w * 0.16, SHORE - 6], [x + w * 0.16, SHORE - 21], [x + w * 0.46, SHORE - 21], [x + w * 0.46, SHORE - 6]], "#050b0d"), flat([[x + w * 0.16, SHORE - 6], [x + w * 0.16, SHORE - 21], [x - w * 0.02, SHORE - 18], [x - w * 0.02, SHORE - 3]], "#8fa3a2")]), flat([[776, SHORE], [782, SHORE - 7], [862, SHORE - 7], [868, SHORE]], "#22343c"));
-}
-function town() {
-  const rnd = dice(8), homes = times(13, (i) => [948 + i * 7.6 + rnd(-2, 2), SHORE - rnd(1, 20) - (i % 3) * 5, rnd(6, 9), rnd(7, 11)]);
-  return group(many(homes.map(([x, y, w, h]) => [[x, y], [x + w, y], [x + w, y - h], [x + w / 2, y - h - 4], [x, y - h]]), "#5a3a44"), many(homes.map(([x, y, w, h]) => quad(x + w * 0.34, y - h * 0.4, 2.6, 3)), LAMP.light));
-}
-// A little church of faded brick on a narrow lot, an iron fence, and few windows of colored glass (Ch. 30, pp. 395 to 397).
-function church(sunken) {
-  const f = flat, x = 996, y = SHORE, b = sunken ? ["#e8a05c", "#b8663c", "#6d3426"] : ["#d99a72", "#b06a50", "#6d3f3a"], win = (cx, by, w, h) => [[cx - w, by], [cx - w, by - h * 0.6], [cx, by - h], [cx + w, by - h * 0.6], [cx + w, by]];
-  return group(sunken && [[72, "#7a4a24"], [54, "#c9833a"]].map(([r, t]) => P.glow(K.arc(x, y, r * 0.86, r * 1.5, 180, 360, 18), t)), f([[x - 20, y], [x - 20, y - 42], [x, y - 62], [x + 20, y - 42], [x + 20, y]], b[0]), f([[x + 6, y], [x + 6, y - 56], [x + 20, y - 42], [x + 20, y]], b[1]), l([[x - 23, y - 40], [x, y - 64], [x + 23, y - 40]], 3.4, b[2], [1, 1]), f([[x - 6, y - 56], [x - 6, y - 76], [x, y - 90], [x + 6, y - 76], [x + 6, y - 56]], b[0]), f([[x + 1, y - 58], [x + 1, y - 88], [x + 6, y - 76], [x + 6, y - 56]], b[1]), f(win(x, y - 66, 2.6, 10), b[2]),
-    f(win(x, y, 6, 20), b[2]), f(win(x, y, 3.6, 15), LAMP.white), [[-13, "#3f7f93"], [13, "#c8503c"]].map(([a, t]) => f(win(x + a, y - 14, 3, 15), sunken ? LAMP.white : t)), f(P.circle(x, y - 34, 5, 9), sunken ? LAMP.white : GOLD.light), l([[x - 5, y - 34], [x + 5, y - 34]], 1.2, b[2], [1, 1]), l([[x, y - 39], [x, y - 29]], 1.2, b[2], [1, 1]),
-    strokes([...times(5, (i) => [[x - 40 + i * 4.4, y], [x - 40 + i * 4.4, y - 14]]), ...times(5, (i) => [[x + 23 + i * 4.4, y], [x + 23 + i * 4.4, y - 14]]), [[x - 42, y - 10], [x - 21, y - 10]], [[x + 21, y - 10], [x + 43, y - 10]]], 1.6, sunken ? "#1b0f0a" : "#2a1b22"));
+// 2. Low Mountain Saddle Pass & Dramatic Twin-Walled Valley of the Terata, Boulder Island & Monolith (x=770..948).
+function drawTerataValley() {
+  const parts = [];
+
+  // Natural broad twin mountain walls enclosing the Valley of the Terata, with a clear low saddle pass at x=798
+  parts.push(
+    broadRidge([
+      [768, SHORE], [778, 488], [794, 470], [804, 404], [816, 336], [834, 402], [848, SHORE],
+    ], SHORE, 41),
+    broadRidge([
+      [878, SHORE], [892, 404], [912, 326], [930, 344], [944, 424], [956, SHORE],
+    ], SHORE, 47),
+    pineTree(812, 354, 18, 9, PAL.leafDk),
+    pineTree(820, 350, 20, 9, PAL.leafMd),
+    pineTree(906, 344, 18, 9, PAL.leafMd),
+    pineTree(916, 338, 20, 10, PAL.leafDk),
+    pineTree(926, 350, 17, 8, PAL.leafMd),
+    // Delicate horizontal engraved mist wisps ONLY inside the open valley gap (ZERO solid white ovals erasing Ink contours!)
+    strokes([
+      [[836, 466], [854, 466]], [[874, 466], [890, 466]],
+      [[838, 476], [852, 476]], [[876, 476], [888, 476]],
+      [[840, 486], [850, 486]], [[878, 486], [888, 486]],
+    ], 0.65, PAL.stoneDk),
+  );
+
+  // Wave-hatched valley lake basin & boulder ISLAND OF THE TERATA (x=826..902)
+  parts.push(
+    shape([
+      [826, SHORE - 14], [844, SHORE - 16], [864, SHORE - 14], [884, SHORE - 16], [902, SHORE - 14],
+      [902, SHORE], [826, SHORE],
+    ], "water", null, "wave"),
+    shape(smooth([[840, SHORE], [846, SHORE - 28], [864, SHORE - 36], [882, SHORE - 28], [888, SHORE]], 10, true), "masonry", PAL.graniteMd, "diagonal"),
+    // Stepped stone plinth & tapered faceted obsidian obelisk/monolith
+    shape(box(856, SHORE - 42, 16, 8), "masonry", PAL.lavaMid, null),
+    shape([[860, SHORE - 42], [858, SHORE - 72], [864, SHORE - 84], [870, SHORE - 72], [868, SHORE - 42]], "masonry", PAL.lavaDk, null),
+    facet([[860, SHORE - 42], [858, SHORE - 72], [864, SHORE - 84], [864, SHORE - 42]], PAL.lavaLit, false),
+    strokes([
+      [[846, SHORE - 26], [842, SHORE - 44]], [[843, SHORE - 38], [837, SHORE - 44]],
+      [[882, SHORE - 26], [886, SHORE - 42]], [[885, SHORE - 36], [891, SHORE - 42]],
+    ], 1.4, PAL.barkDk),
+    pineTree(906, SHORE - 36, 22, 10, PAL.leafDk),
+    pineTree(916, SHORE - 30, 18, 9, PAL.leafMd),
+  );
+
+  return group(parts);
 }
 
-// ---- in the water ----
-const island = () => group(sunk(valley(), 0.2), sunk(group(flat([[842, SHORE], [848, 424], [868, 392], [896, 380], [924, 392], [946, 424], [954, SHORE]], WATER.pale), rocks()), 0.55), sunk(group(idol(true), old()), 1));
-const clean = () => group(sunk(group(ridge(), town()), 0.2), W.deeper(RIDGE, 545), sunk(church(true), 1));
-const dead = () => sunk(village(), 1);
+// 3. Tall Terraced 200-Foot Escarpment, Stepped Waterfall, Esperanova & Honest Faded-Brick Church (x=924..1046).
+function drawEsperanova() {
+  const parts = [];
 
-module.exports = { grave, valley, idol, rocks, dance, ridge, town, church, island, clean, village: dead, DAMIEN };
+  // Tall broad coastal escarpment descending smoothly toward Esperanova harbor (crest y=288)
+  parts.push(
+    broadRidge([
+      [924, SHORE], [936, 368], [956, 294], [984, 288], [1012, 314], [1032, 396], [1046, SHORE],
+    ], SHORE, 59),
+    // Stepped white waterfall cascading cleanly down the terraced cliff face (x=954..978)
+    shape([
+      [958, 294], [967, 294], [965, 344], [973, 350], [971, 412],
+      [978, 420], [976, SHORE - 34], [958, SHORE - 34], [961, 422], [953, 416], [956, 350], [951, 344],
+    ], "water", null, "wave"),
+    pen([[962, 298], [963, SHORE - 38]], 0.75, { tint: PAL.waterDeep, press: [0.6, 0.6] }),
+  );
+
+  // Upper-terrace walled house of Esperanova's Matria (x=974..1000)
+  parts.push(
+    shape(box(976, SHORE - 82, 24, 18), "masonry", PAL.stoneLit, "brick"),
+    shape([[973, SHORE - 82], [988, SHORE - 92], [1003, SHORE - 82]], "roof", PAL.clayMid, null),
+  );
+
+  // Long featureless gabled factory buildings along Esperanova's crescent waterfront
+  const factories = [[940, 22, 18], [965, 20, 16], [1020, 20, 18]];
+  for (const [fx, fw, fh] of factories) {
+    parts.push(
+      shape(box(fx, SHORE - fh, fw, fh), "masonry", PAL.stoneShd, "brick"),
+      shape([[fx - 1, SHORE - fh], [fx + fw * 0.5, SHORE - fh - 6], [fx + fw + 1, SHORE - fh]], "roof", PAL.graniteDk, null),
+      facet(joined([box(fx + 4, SHORE - fh + 5, 3, 4), box(fx + fw - 7, SHORE - fh + 5, 3, 4)]), PAL.ochreWarm, false),
+    );
+  }
+
+  // THE HONEST FADED-BRICK CHURCH OF ESPERANOVA (x=1002, y=SHORE)
+  const cx = 1002, cy = SHORE;
+  parts.push(
+    shape([[cx - 16, cy], [cx - 16, cy - 34], [cx, cy - 50], [cx + 16, cy - 34], [cx + 16, cy]], "masonry", PAL.clayLit, "brick"),
+    facet([[cx + 4, cy], [cx + 4, cy - 46], [cx + 16, cy - 34], [cx + 16, cy]], PAL.clayMid, false),
+    pen([[cx - 18, cy - 32], [cx, cy - 51], [cx + 18, cy - 32]], 2.0, { tint: PAL.clayDk, press: [1, 1] }),
+    shape([[cx - 5, cy - 46], [cx - 5, cy - 64], [cx, cy - 78], [cx + 5, cy - 64], [cx + 5, cy - 46]], "masonry", PAL.clayLit, null),
+    shape(opening(cx - 2.2, cy - 60, 4.4, 9, "pointed"), "interior", PAL.clayDk, null),
+    shape(opening(cx - 4.5, cy - 17, 9, 17, "pointed"), "interior", PAL.ochreWarm, null),
+    shape(opening(cx - 11.5, cy - 26, 4.2, 12, "pointed"), "glass", PAL.waterDeep, null),
+    shape(opening(cx + 7.3, cy - 26, 4.2, 12, "pointed"), "glass", PAL.crimson, null),
+    shape(ring(cx, cy - 30, 4.2, 4.2, 10), "glass", PAL.ochreWarm, null),
+    strokes([
+      ...times(4, (i) => [[cx - 27 + i * 3.2, cy], [cx - 27 + i * 3.2, cy - 10]]),
+      ...times(4, (i) => [[cx + 18 + i * 3.2, cy], [cx + 18 + i * 3.2, cy - 10]]),
+      [[cx - 29, cy - 7], [cx - 16, cy - 7]],
+      [[cx + 16, cy - 7], [cx + 29, cy - 7]],
+    ], 1.0, PAL.barkDk),
+  );
+
+  return group(parts);
+}
+
+module.exports = {
+  drawProtectoratesAndKierstaad,
+  drawTerataValley,
+  drawEsperanova,
+};

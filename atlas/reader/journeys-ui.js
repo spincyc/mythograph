@@ -882,6 +882,8 @@
       (everything ? `<button type="button" class="more-here" data-place="${esc(name)}">All that happens here (${everything}) →</button>` : "") + actionsHtml;
     setPlace("");
     placeCallout(badge.x, badge.y);
+    $("visits").scrollTop = 0;
+    syncCalloutScroll();
   }
 
   const alsoBlock = (rows) => rows.length ? `<div class="also-on"><h3>Also on</h3>${rows.join("")}</div>` : "";
@@ -918,8 +920,25 @@
     setPlace(name);
     placeCallout(pt[0], pt[1], painted ? Math.max(70, title ? Math.min(name.length, title[6] || 99) * title[3] * 0.34 : 0) : 0);
     $("visits").scrollTop = 0;
+    syncCalloutScroll();
     if (focus) $("hideVisit").focus({ preventScroll: true });
     return true;
+  }
+
+  function hasCalloutOverflowBelow(visitsEl) {
+    if (!visitsEl) return false;
+    const ch = visitsEl.clientHeight || 0;
+    const sh = visitsEl.scrollHeight || 0;
+    if (ch <= 0 || sh <= ch + 2) return false;
+    return (visitsEl.scrollTop || 0) + ch < sh - 2;
+  }
+
+  function syncCalloutScroll() {
+    const el = $("callout");
+    if (!el) return false;
+    const more = !el.hidden && hasCalloutOverflowBelow($("visits"));
+    el.classList?.toggle("has-scroll-more", more);
+    return more;
   }
 
   // Compute safe vertical bounds for floating #callout so it scrolls internally instead of
@@ -957,6 +976,7 @@
     el.style.left = placedLeft + "px";
     el.style.top = clamp(sy - 24, topToggle, maxTop) + "px";
     liftAbove(el, sy);
+    syncCalloutScroll();
   }
 
   // On a phone a card is a sheet along the bottom edge. Move the picture up
@@ -1579,11 +1599,16 @@
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
     $("visits").scrollTop = 0;
-    if (fitBox) return MR.fit(fitBox, false, el);
+    if (fitBox) {
+      MR.fit(fitBox, false, el);
+      syncCalloutScroll();
+      return;
+    }
     const box = hit.geom?.sceneMeta?.geometry?.focusBox;
     if (box && hit.item?.meta?.clickPatch && hit.item.id === MR.dynamicView?.focusId) {
       if (window.innerWidth <= 720) setDrawerCollapsed(true);
       MR.fit(box, false, el);
+      syncCalloutScroll();
       return;
     }
     const { bottomReserve } = calloutVerticalBounds(el);
@@ -1618,6 +1643,7 @@
     const top = beside ? sy - 24 : above >= topToggle ? above : below;
     el.style.top = clamp(top, topToggle, maxTop) + "px";
     liftAbove(el, sy);
+    syncCalloutScroll();
   }
 
   function bindJourneyEvents() {
@@ -1916,6 +1942,7 @@
       const hadDiag = Boolean(MR.selectedDiagHit);
       const hadHover = Boolean(MR.hoveredHit);
       $("callout").hidden = true;
+      syncCalloutScroll();
       setPlace("");
       MR.selectedDiagHit = null;
       MR.hoveredHit = null;
@@ -1949,8 +1976,19 @@
       renderNotes();
       showStop(+btn.dataset.index, true);
       $("callout").hidden = true;
+      syncCalloutScroll();
       if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "center" });
     };
+
+    const visitsEl = $("visits");
+    if (visitsEl) {
+      visitsEl.addEventListener?.("scroll", syncCalloutScroll, { passive: true });
+      visitsEl.addEventListener?.("toggle", syncCalloutScroll, true);
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(syncCalloutScroll).observe(visitsEl);
+      }
+    }
+    window.addEventListener?.("resize", syncCalloutScroll, { passive: true });
 
     $("dockAlso").onclick = (e) => {
       const btn = e.target.closest("[data-xref-action]");
@@ -2027,6 +2065,8 @@
   MR.showStop = showStop;
   MR.stopPlayback = stopPlayback;
   MR.openCallout = openCallout;
+  MR.hasCalloutOverflowBelow = hasCalloutOverflowBelow;
+  MR.syncCalloutScroll = syncCalloutScroll;
   MR.openCurrentStop = openCurrentStop;
   MR.openPlace = openPlace;
   MR.openJourneys = openJourneys;

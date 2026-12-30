@@ -261,6 +261,11 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
   }
 
   for (const v of source.manifest.volumes) {
+    if (v.locator_mode === "unavailable" || !(v.units && v.units.length)) {
+      report.volumes.push({ work_id: v.work_id, answered_by: [], unavailable: true });
+      report.notes.push(`${v.title} (${v.work_id}) is marked unavailable in the source manifest (mark as limited in data/site.json).`);
+      continue;
+    }
     const by = admitted.filter(c => c.work_ids.includes(v.work_id)).flatMap(c => {
       if (c.work_ids.length === 1) return [{ sheet: c.id }];
       const part = c._parts.has(v.work_id) && c.parts.find(p => p.work_id === v.work_id);
