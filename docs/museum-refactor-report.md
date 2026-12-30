@@ -109,7 +109,12 @@ Beyond Tiers 1–4 (`timeline`, `atlas`, `relations`, `structure`), six strictly
 | 5 | **Canonical Calendars, Almanacs & Astronomical Systems** | Tier 1/4 | Named moons, eras, seasonal cycles, feast days, tides, and era-conversion scales stated in-world. | *Coldfire* (3 moons, Erna eras), *Solar Cycle* (Whorl window cycle), *Malazan* (Burn’s Sleep) |
 | 6 | **Canonical Terminology & Glossary Concordances** | Tier 4 | Structured cross-volume index of author-defined terms, titles, and spelling/dialect variants linked to chapter citations. | *Solar Cycle*, *Malazan*, *Coldfire* |
 
-Feedback requested: confirm which (if any) of candidates #1–#6 should be promoted into formal `sheet.schema.json` kinds before Phase 2 expansion.
+**Decision settled (30 December 2026):** Keep the four-tier taxonomy and `diagram:board` + kit helpers without adding new top-level schema tiers or bespoke diagram renderers:
+
+- **`#1` Custody**, **`#3` Rosters/Ranks**, and **`#5` Calendars** are settled as supported today (`malazan-relics` on `diagram:board`, `malazan-houses` on `genealogy:relations`, and existing `calendar_seam_ids` / `custody_chain_ids` scopes).
+- **`#2` Narrative / POV / Epistolary Discourse** stays on existing `reading-2d` timelines and `diagram:board` (`correspondenceComb`, `frame_interruption_ids`).
+- **`#4` Quantitative Logistics, Force Strengths & Ledgers** is approved for structured `sources/` and `sheet.schema.json` `scope` support when Research Queue Batch 2 (`iliad`, `anabasis`, `gallic-war`) needs it.
+- **`#6` Terminology & Glossary Concordances** is skipped as standalone framed plates (served by interactive reader Search and entity cards instead).
 
 ---
 
