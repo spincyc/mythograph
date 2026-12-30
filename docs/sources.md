@@ -213,11 +213,10 @@ sheet.json: version sheet_id group title name subtitle? kind? former? kicker? au
     # idea: The one thing the sheet should teach, in a sentence.
     # canon_only: When true (enforced unconditionally on standard-3 sheets), drawing engines filter to canonical facts only and omit hypotheses and epistemic threads.
     # character_groups: Per-character-group route collections shown on or split from the canonical map.
-scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids?
-    epistemic_thread_ids? era_ids? estimate_place_ids? event_ids? event_link_ids?
-    frame_interruption_ids? house_ids? hypothesis_ids? item_ids? place_ids? region_ids?
-    relationship_ids? road_ids? settlement_place_ids? span_ids? system_ids? theater_ids?
-    title_place_ids? track_ids? union_ids?
+scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids? era_ids?
+    estimate_place_ids? event_ids? event_link_ids? frame_interruption_ids? house_ids? item_ids?
+    place_ids? region_ids? relationship_ids? road_ids? settlement_place_ids? span_ids? system_ids?
+    theater_ids? title_place_ids? track_ids? union_ids?
 wording: volumes? tells?
     # volumes: By work id, the captions that this volume is the first to tell.
     # tells: By caption or printed name, the id of the event, stop, place, person or thing that it speaks of.
@@ -226,9 +225,9 @@ route: itinerary_id name? aliases? major? time? note? refs?
 tour: id? work_id? name role? kind? major? time? note refs? stops
 stop: id? event_id? item_id? entity_id? heading? label? locator? note? refs? links?
 preset: id label note? locator? refs? default? mode? projection? domain? fit_axes? lens_id?
-    hypothesis_id? focus_id? entity_id? loop_id? band_id? edge_lens? direction? depth? era?
-    era_mode? show_forms? readings? entity_ids? union_ids? relationship_ids? house_ids? era_ids?
-    track_ids? event_ids? link_ids? item_ids?
+    focus_id? entity_id? loop_id? band_id? edge_lens? direction? depth? era? era_mode? show_forms?
+    readings? entity_ids? union_ids? relationship_ids? house_ids? era_ids? track_ids? event_ids?
+    link_ids? item_ids?
 mode: id label summary_title summary_text note refs
 actor: id entity_id label kind? track_id?
     # id: The key used in addresses.

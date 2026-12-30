@@ -116,10 +116,20 @@ test("the window sheet owns each pane and stop caption by single stop so stops d
 });
 
 test("the years run from the harvest of 1771 to September 1802, and Lockwood hears them in another order", () => {
-  const names = sheet("wuthering-heights-timeline").books[0].routes.map((r) => r.name);
+  const tl = sheet("wuthering-heights-timeline");
+  const g = tl.geography;
+  assert.equal(g.chart, "timeline");
+  assert.equal(g.standard, 3);
+  assert.equal(tl.tier, "timeline");
+  assert.ok(!g.horizon && !(g.structures || []).length, "no painted-poster horizon or structures");
+  assert.equal(g.events.length, 98);
+  assert.equal(g.events.filter((e) => e.place_ids?.length).length, 98);
+  assert.equal(Object.keys(g.placeParents || {}).length, 50);
+  assert.deepEqual(g.dynamic.projections, ["story", "reading-2d", "characters"]);
+  const names = tl.books[0].routes.map((r) => r.name);
   assert.ok(names.includes("In the order in which Lockwood hears it"));
   assert.equal(stops("wuthering-heights-timeline", "Three moons").length, 4);
-  const words = printed("wuthering-heights-timeline").join(" | ");
+  const words = [...g.eras.map((e) => `${e.label} ${e.dates}`), ...g.events.map((e) => e.date || "")].join(" | ");
   for (const year of ["1771", "1784", "1801", "1802"]) assert.match(words, new RegExp(year));
 });
 

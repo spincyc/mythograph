@@ -1,8 +1,8 @@
 # Unified Museum-Print & Four-Tier Canonical Refactor Report
 
-**Date:** 29 December 2026  
-**Scope:** Shared visual system (`engine/styles/*.json`), 2D multi-axis zoom-LOD timelines, reference-only maps with toggleable `geography.overlays[]`, independent-zoom Timeline ↔ Map split-view reader, 4-tier non-speculative canonical taxonomy, guidance supersession & legacy-plan removal, and Phase 1 prototypes for *The Coldfire Trilogy* (plus prequels) and *The Solar Cycle*.  
-**Repository state:** Rebased cleanly onto `origin/main` (`1935f039`, preserving the upstream Malazan Stage 1–3 research register intact).
+**Date:** 29–30 December 2026  
+**Scope:** Shared visual system (`engine/styles/*.json`), 2D multi-axis zoom-LOD timelines across all 8 published books, reference-only maps & architectural cutaways with toggleable `geography.overlays[]`, independent-zoom Timeline ↔ Map split-view reader, 4-tier non-speculative canonical taxonomy, Malazan-scale timeline optimization, Solar Cycle claims closure (`46,006 / 46,006`), and guidance supersession.  
+**Repository state:** Built cleanly atop `1935f039` (with Malazan fourth-review reconciliation Steps 1–3 applied).
 
 ---
 
@@ -18,10 +18,10 @@ This refactor establishes a single **archival museum-print standard** across the
   2. **Tier 2 `atlas`** — strictly reference-only base maps and architectural cutaways at rest, with world phenomena layered as toggleable `geography.overlays[]` and journeys layered via `books[].routes` / `character_groups`.
   3. **Tier 3 `relations`** — canonical genealogies, character bonds, and progressions.
   4. **Tier 4 `structure`** — non-speculative canonical book structures (institutions, hierarchies, magic/physical systems).
-- **D3 — No speculative visuals:** The `"speculative"` tier is removed. `epistemic_threads`, `hypotheses`, and `riddles` remain strictly archival in `sources/<group>/structures.json` and never appear on visual plates. The three legacy Solar Cycle speculative sheets (`solar-cycle-epistemic`, `solar-new-sun-loops`, `solar-whorl-pantheon`) are retired (`STAGE=off`) and removed from `sources/registry.json`, `sources/solar-cycle/manifest.json`, and `sources/solar-cycle/fitness.json`.
+- **D3 — No speculative visuals:** The `"speculative"` tier is removed. `epistemic_threads`, `hypotheses`, and `riddles` remain strictly archival in `sources/<group>/structures.json` and never appear on visual plates. All five legacy speculative/riddle sheets (`solar-cycle-epistemic`, `solar-new-sun-loops`, `solar-whorl-pantheon`, `pirate-freedom-board`, `sorcerers-house-letters`) are retired (`STAGE=off`) and removed from `sources/registry.json` and group manifests/fitness specs.
 - **D4 — Superseding guidance & legacy-plan pruning:** Public guidance, schemas, and checkers are rewritten around D1–D3, and superseded historical plan trees (`research/plans/`, legacy baseline audit docs, legacy pre-algorithm subject briefs, `tools/briefs.js`, `tools/review/alike.js`) are removed.
 
-All four Phase 1 prototype sheets (`coldfire-timeline`, `coldfire`, `solar-cycle-timeline`, `urth`) and all sibling sheets across the 8 published books passed independent cold review (**55 of 55 active sheets accepted**, `node tools/check-verdicts.js` exit `0`).
+All 8 published books now open on unified Standard-3 museum-print Tier 1 timelines (`sheets[0]`), `solar-whorl` is modernized to an engraved architectural cutaway, `war-worlds` carries 3 Martian campaign overlays, and all **50 of 50 active sheets** stand accepted by independent blind review (`5` retired verified; `node tools/check-verdicts.js` exit `0`).
 
 ---
 
@@ -32,21 +32,27 @@ All four Phase 1 prototype sheets (`coldfire-timeline`, `coldfire`, `solar-cycle
 | Capability | Key Files | Summary |
 | --- | --- | --- |
 | **2D multi-axis zoom-LOD timelines** | `atlas/render/timeline-layout.js`, `atlas/render/timeline.js`, `atlas/canvas/timeline.js`, `atlas/canvas/hit.js`, `tools/kit/sheets/timeline.js`, `tools/kit/timeline.js` | Shared Standard-3 engraved multi-track timeline renderer supporting 5 projections (`calendar-worlds`, `reading-2d`, `theaters`, `volumes`, `characters`), 3-tier semantic zoom LOD (`0` milestones → `1` major arcs → `2` full scene beats), strict axis-locked X coordinates, word-boundary label wrapping, and unique hit targets for every visible event. |
-| **Dynamic map overlays** | `atlas/render/overlays.js`, `atlas/render/{terrain,elevation,sky}.js`, `atlas/canvas/{land,elevation,sky}.js`, `atlas/reader/overlays-ui.js` | Style-adaptive SVG + Canvas2D overlay renderer for `geography.overlays[]` (`area`, `band`, `line`, `markers`) with automatic Parchment / Relief / Ink palettes, resting-clean default (`defaultOn: false`), and docked controls inside `<header class="reader-hdr">` (`#overlayBar`) for zero plate occlusion. |
-| **Independent-zoom Timeline ↔ Map split-view & cross-highlighting** | `atlas/reader/crosslink.js`, `atlas/reader/split.js`, `atlas/reader/split.css`, `atlas/index.html`, `atlas/reader/{render,interaction,sheet,state}.js` | Side-by-side reader with independent pan/zoom/overlay cameras per pane, bidirectional hover/click cross-highlighting (`resolveEventOnSheet`, `resolvePlaceOnTimeline`), `geography.placeParents` ancestry resolution without mutating verbatim `place_ids[]`, `Follow` multi-map auto-switching across multi-world works, and custom accessible sheet picker (no raw `<select>`). |
-| **Schema, fitness, review & build gates** | `schemas/{manifest,fitness,sheet}.schema.json`, `tools/check-fitness.js`, `tools/check-sources.js`, `tools/review.js`, `tools/review/{strict,lineage}.js`, `tools/check-verdicts.js` | Enforces 4-tier taxonomy, disallows `"speculative"`, validates `geography.overlays[]` & `placeParents`, and removes the anti-uniformity frame penalty. |
+| **Dynamic map overlays** | `atlas/render/overlays.js`, `atlas/render/{terrain,elevation,sky}.js`, `atlas/canvas/{land,elevation,sky}.js`, `atlas/reader/split.js` | Style-adaptive SVG + Canvas2D overlay renderer for `geography.overlays[]` (`polygons`, `lines`, `markers`) with automatic Parchment / Relief / Ink palettes, resting-clean default (`defaultOn: false`), `ov:` URL hash persistence, and compact dark-chrome controls inside `<header class="reader-hdr">` (`#overlayBar`) for zero plate occlusion. |
+| **Independent-zoom Timeline ↔ Map split-view & cross-highlighting** | `atlas/reader/crosslink.js`, `atlas/reader/split.js`, `atlas/reader/split.css`, `atlas/index.html`, `atlas/reader/{compositor,explorer,state,main,dynamic-ui,journeys-ui}.js` | Side-by-side reader with independent pan/zoom/overlay cameras per pane, bidirectional hover/click cross-highlighting (`resolveEventOnSheet`, `resolvePlaceOnTimeline`), `geography.placeParents` ancestry resolution without mutating verbatim `place_ids[]`, `Follow` multi-map auto-switching across multi-world works, mobile horizontal split divider, and ARIA listbox sheet picker (no raw `<select>`). |
+| **Schema, fitness, review & build gates** | `sources/schema/{manifest,fitness,sheet}.schema.json`, `tools/check-fitness.js`, `tools/check-sources.js`, `tools/review.js`, `tools/review/{strict,lineage}.js`, `tools/check-verdicts.js`, `tools/kit/source.js` | Enforces 4-tier taxonomy, disallows `"speculative"` and `epistemic_thread_ids`/`hypothesis_ids`, validates `geography.overlays[]` & `placeParents`, enforces `sliceSource` referential integrity, and closes `strict.js` B4 baked-art linter checks. |
 
-### 2.2 Phase 1 Prototypes (*Coldfire* & *The Solar Cycle*)
+### 2.2 Site-Wide Rollout Across All 8 Published Books
 
 | Sheet | Tier | Data & Features | Cold Review Verdict |
 | --- | --- | --- | --- |
-| `coldfire-timeline` | `timeline` | `582` events (`40` LOD 0 / `150` LOD 1 / `392` LOD 2), 5 axes (`calendar-worlds`, `reading-2d`, `theaters`, `volumes`, `characters`), `565/582` (`97.1%`) `place_ids[]`, `84` `placeParents` → **`529/582` (`90.9%`)** live spatial map match (up from `72.5%` direct-only). | **Accept** R12 (`Marta`, mean **7.88**: comp 8, craft 8, legib 7.5, insight 8; 0 MUST FIX) |
-| `coldfire` | `atlas` | Unified museum Parchment / Relief / Ink continental base map (`13 KiB` geography) + 3 toggleable canonical overlays (`earth-fae`, `canopy`, `tectonic-rifts`, all `defaultOn: false`). | **Accept** R16 (`Cora`, mean **8.25**: comp 8, craft 9, legib 8, insight 8) |
-| `solar-cycle-timeline` | `timeline` | `1,721` events (`58` LOD 0 / `245` LOD 1 / `1,418` LOD 2) across 12 volumes, 5 axes (`calendar-worlds`, `reading-2d`, `theaters`, `volumes`, `characters`), `1,675/1,721` (`97.3%`) `place_ids[]`, `920` `placeParents` → **`1,477/1,721` (`85.8%`)** live spatial map match across 7 maps (up from `45.3%` direct-only). | **Accept** R9 (`Selma`, mean **8.50**: comp 8.5, craft 8.5, legib 8, insight 9; 0 MUST FIX) |
-| `urth` | `atlas` | Reference-only continental plate + 2 toggleable canonical overlays (`ascian-war-theater`, `commonwealth-gyoll-corridor`, both `defaultOn: false`). | **Accept** R3 (`Maren`, mean **8.00**: comp 8, craft 8, legib 8, insight 8) |
-| `solar-viron` + 6 sibling Solar Cycle sheets | `atlas` / `relations` | Updated 4-tier metadata and retired speculative references cleanly; all re-verified via `--words` rounds (`solar-viron` R9 `Cora`; `solar-whorl`, `solar-blue-green`, `solar-nessus`, `solar-house-absolute`, `solar-tzadkiel-ship`, `solar-cycle-genealogy` by `Maren`). | **Accept** (all 7 sheets; full-plate means **7.50–8.00**) |
-| 7 sibling Coldfire sheets (`coldfire-{forest,east,camp,longmonth,bond,genealogy,phase}`) | `atlas` / `relations` / `structure` | Tagged with canonical 4-tier taxonomy; retain accepted prior-wave plates pending Phase 2 cutaway modernization. | **Accept** (means **8.13–8.63**) |
-| 3 retired speculative sheets (`solar-cycle-epistemic`, `solar-new-sun-loops`, `solar-whorl-pantheon`) | *(retired)* | Set `STAGE=off`, removed from `sources/registry.json`, `sources/solar-cycle/manifest.json`, and `sources/solar-cycle/fitness.json`. | Retired per D3 |
+| `solar-cycle-timeline` | `timeline` | `1,721` events across 12 volumes, 5 axes, `placeParents`, plain year ticks, progressive `reading-2d` zoom un-culling. | **Accept** R10 (`Soren`, mean **9.00**) + `--words` (`Hester`) |
+| `coldfire-timeline` | `timeline` | `582` events across 5 volumes, 5 axes, `placeParents`, crisp year ruler & Era 2–3 de-congestion. | **Accept** R14 (`Gideon`, mean **8.75**) |
+| `urth` | `atlas` | Reference-only continental plate + 2 toggleable overlays (`ascian-war-theater`, `commonwealth-gyoll-corridor`), curved `Gyoll` label, gated estimate symbol. | **Accept** R4 (`Soren`, mean **8.75**) |
+| `war-worlds` | `atlas` | Reference-only Surrey–London map + 3 Martian campaign overlays (`martian-cylinders`, `black-smoke`, `red-weed`) & 3 `character_groups`. | **Accept** R5 (`Bramwell`, mean **8.75**) |
+| `wizard-knight-timeline` | `timeline` | `429` events across 2 volumes, 3-tier zoom-LOD, multi-axis projections, 100% place-linked. | **Accept** R5 (`Helena`, mean **8.50**) |
+| `solar-whorl` | `atlas` | Modernized engraved archival cutaway (`109.2 KiB` raw / `28.5 KiB` gzip, `0` route-owned art at rest) + 2 canonical overlays (`skylands-atmosphere`, `mainframe-tunnels`). | **Accept** R10 (`Nora`, mean **8.25**) + `--words` (`Hester`) |
+| `war-worlds-timeline` | `timeline` | `86` events, 5 columns with `//` Epilogue break, 3-tier zoom-LOD, 100% place-linked. | **Accept** R5 (`Mabel`, mean **8.25**) |
+| `wuthering-heights-timeline` | `timeline` | `98` events, pure 2-estate Y-axis (`At the Heights` / `At the Grange`) across all 5 eras, 3-tier zoom-LOD, 100% place-linked. | **Accept** R7 (`Arthur`, mean **8.25**) |
+| `coldfire` | `atlas` | Unified museum Parchment / Relief / Ink continental base map + 3 toggleable overlays (`earth-fae`, `canopy`, `tectonic-rifts`), legible `Ganji-on-the-Cliffs` & Forest roads. | **Accept** R18 (`Gideon`, mean **8.00**) |
+| `dracula-timeline` | `timeline` | `204` events across May–November 1893 + 1900 Note, 3-tier zoom-LOD, 100% place-linked. | **Accept** R5 (`Bramwell`, mean **8.00**) |
+| `sorcerers-house-timeline` | `timeline` | `137` events across 44 letters + backstory, 3-tier zoom-LOD, 100% place-linked. | **Accept** R14 (`Petra`, mean **8.00**) |
+| `pirate-freedom-timeline` | `timeline` | `132` events across two time frames, 3-tier zoom-LOD, 100% place-linked. | **Accept** R12 (`Clara`, mean **7.75**) |
+| 5 retired speculative sheets (`solar-cycle-epistemic`, `solar-new-sun-loops`, `solar-whorl-pantheon`, `pirate-freedom-board`, `sorcerers-house-letters`) | *(retired)* | Set `STAGE=off`, removed from `sources/registry.json`, group manifests, `fitness.json`, `comparisons.json`, and `memory.json`. | Retired per D3 |
 
 ### 2.3 Guidance Supersession & Legacy Pruning
 
@@ -74,18 +80,19 @@ An independent Code & Guidance Auditor (3 blockers, 8 highs, 8 mediums — all r
 
 ## 4. Verification Summary
 
-Post-rebase verification covers the reconciled `main` branch (including upstream `sources/malazan/*`):
+Post-rollout verification covers all 8 published books and Malazan sources:
 
-- `node tools/check-verdicts.js` — **55 of 55 active sheets accepted** (exit `0`).
+- `node tools/check-verdicts.js` — **50 of 50 active sheets accepted (5 retired verified)** (exit `0`).
 - `node tools/guide.js --check` — PASS.
-- `node tools/check-sources.js` — PASS across all published groups and upstream Malazan sources.
-- `node tools/check-fitness.js --group coldfire` & `--group solar-cycle` — PASS.
-- `node tools/lint-canon.js` — PASS (`0` errors across 792 sheets).
-- `make site budgets` — PASS (all bundle & size budgets green: `_site/index.html`, `manifest.json`, `search.json`, `_site` total).
-- Automated unit & integration tests (`tests/*.test.js`, including `timeline-std3`, `timeline-lod-axes`, `crosslink-split`, `overlays`, `fitness`, `sources`, `guide`, `verdicts`, `coldfire`, `solar-cycle`) — PASS (`0` failures; 5 environment-gated tests skipped).
-- Live headless Chromium CDP captures across desktop and mobile viewports for all four refactored sheets, 5 timeline projections, 2×/4× LOD zoom, overlay toggles, and split-view `Follow` — `0` console errors, `0` uncaught page errors.
-- Full public-repository anti-leakage firewall — **0 leaks**.
-- **Environment caveat:** `make browser-checks` (and 2 browser screenshot tests in `tests/review.test.js`) require Python’s `playwright` package, which is not installed in this sandbox environment.
+- `node tools/depth.js --check` — PASS (`790` live sheets).
+- `node tools/check-sources.js` — PASS (`0` errors, `0` warnings across all 8 published groups + Malazan).
+- `node tools/check-fitness.js` — PASS across all 8 published groups (`0` issues).
+- `node tools/lint-canon.js` — PASS (`0` errors across `790` sheets).
+- `make check` & `make site budgets` — PASS (all bundle & size budgets green; `0` unit/integration test failures).
+- Malazan-scale timeline benchmark (`sources/malazan/chronology.json`, `16,965` events, `2,795` links, `32` volumes): `prepare(default)` **`531 ms`** (down from `33.3 s`), `prepare(volumes)` **`432 ms`** engraved, `hitTest` @ 4× **`0.186 ms/call`**.
+- Live headless Chromium CDP captures across `_site/` homepage, split-view desktop, `reading-2d` 4× zoom, overlay toggles, and mobile `390×844` resting & split-view — `0` console errors, `0` uncaught page errors.
+- Full public-repository anti-leakage firewall (`check_leakage.py --require-complete`) — **0 leaks** across `611` texts.
+- **Environment caveat:** `make browser-checks` (and 2 Playwright-gated tests in `tests/review.test.js`) require Python’s `playwright` package, which is not installed in this sandbox environment.
 
 ---
 
@@ -110,8 +117,6 @@ Feedback requested: confirm which (if any) of candidates #1–#6 should be promo
 
 | Priority | Step | Exit Criterion |
 | --- | --- | --- |
-| **1** | **Review prototypes & settle Phase 2 design choices** — Owner inspects `coldfire-timeline`, `coldfire`, `solar-cycle-timeline`, `urth`, and split-view `Follow`; decide on (a) `reading-2d` 1× resting label density (sparse + hover/zoom vs. side-margin callouts) and (b) which candidate canonical artifact types (#1–#6) to admit. | Written design sign-off before Phase 2 starts. |
-| **2** | **Finish remaining Solar Cycle claims (`119` open across `15` homes)** — Complete the last two blind reader passes, apply any resulting wording edits, re-run affected `--words` verdicts, and stamp `publish/solar-cycle`. | `claims.py check --group solar-cycle` passes (`0` open) and `check-verdicts.js` remains green. |
-| **3** | **Phase 2 cutaway & cross-book museum modernization** — Migrate the 7 sibling Coldfire cutaways (`coldfire-{forest,east,camp,longmonth,bond,genealogy,phase}`) and remaining dark-ground cutaways (e.g., `solar-whorl`, earlier published works) onto the unified Parchment / Relief / Ink museum family and add canonical `geography.overlays[]` where evidenced. | All published books share the unified museum aesthetic and pass cold visual review. |
-| **4** | **Close non-blocking `strict.js` linter gaps** — Add automated checks for unowned baked character figures in `structures` and baked trails within 8u of roads, and run `make browser-checks` in a Playwright-enabled environment. | Regression tests green in `tests/` + `make browser-checks` clean. |
-| **5** | **Malazan continuation (owner-coordinated, separate lane)** — Resume Malazan claims/review from the rebased upstream register (`1935f039`) only with explicit owner go-ahead; when Malazan reaches Stage 4–6, produce its sheets natively under D1–D3 (Tier 1 timeline → Tier 2 atlas → Tier 3 relations → Tier 4 structure). | Owner-scheduled; untouched until authorized. |
+| **1** | **Owner visual verification & push of the live site rollout** — Inspect the rebuilt `_site/` library (all 8 books now open on unified museum-print timelines, modernized `solar-whorl` cutaway, `war-worlds` Martian overlays, and split-view desktop/mobile UX) and confirm which (if any) candidate canonical artifact types (#1–#6) to admit. | Owner approval to push both repositories on `main`. |
+| **2** | **Phase 2B cutaway modernization** — Migrate the 7 sibling Coldfire cutaways (`coldfire-{forest,east,camp,longmonth,bond,genealogy,phase}`) and remaining older dark-ground cutaways (`solar-house-absolute`, `solar-tzadkiel-ship`, earlier books) onto the unified Parchment / Relief / Ink museum cutaway standard established by `solar-whorl`. | All published cutaways share the unified museum aesthetic and pass cold visual review. |
+| **3** | **Malazan remaining claims & Stage 4–6 planning (owner-coordinated)** — Review the `3` remaining hand-fix notes and close the `535` remaining open chapter homes (`1,983` claims after Steps 1–3 reconciliation); when Malazan reaches Stage 4–6, produce its sheets natively under D1–D3. | `claims.py check --group malazan` passes (`0` open) and owner authorizes Stage 4–6. |

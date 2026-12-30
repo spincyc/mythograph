@@ -90,3 +90,19 @@ test("the sunset elevation is no longer labelled Map, and Whitby dims Demeter ca
   assert.ok(demeter.length > 0 && demeter.every((o) => o.startsWith("dr-whitby-ship/")));
   assert.ok(!demeter.some((o) => /Mina|dr-whitby-run/.test(o)));
 });
+
+test("dracula-timeline is a Standard-3 museum-print 2D multi-axis zoom-LOD timeline linked to dracula-map", () => {
+  const tl = sheet("dracula-timeline");
+  const g = tl.geography;
+  assert.equal(g.chart, "timeline");
+  assert.equal(g.standard, 3);
+  assert.equal(tl.tier, "timeline");
+  assert.ok(!g.horizon && !(g.structures || []).length, "no painted-poster horizon or structures");
+  assert.equal(g.events.length, 204);
+  assert.ok(g.events.filter((e) => e.lod === 0).length >= 28 && g.events.filter((e) => e.lod === 0).length <= 36);
+  assert.ok(g.events.filter((e) => e.lod === 1).length >= 60);
+  assert.ok(g.events.filter((e) => e.lod === 2).length >= 80);
+  assert.ok(g.events.filter((e) => e.place_ids?.length).length >= 199);
+  assert.equal(Object.keys(g.placeParents || {}).length, 152);
+  assert.deepEqual(g.dynamic.projections, ["story", "reading-2d", "theaters", "characters"]);
+});

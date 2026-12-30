@@ -30,10 +30,21 @@
   }
 
   function hasOpenPopover() {
-    return false;
+    return Boolean(
+      MR.isSplitSheetMenuOpen?.() ||
+        $("mapSwitch")?.classList.contains("is-expanded"),
+    );
   }
 
-  function closePopovers() {}
+  function closePopovers(restoreFocus = false) {
+    if (MR.isSplitSheetMenuOpen?.()) {
+      MR.closeSplitSheetMenu?.({ restoreFocus });
+    }
+    if ($("mapSwitch")?.classList.contains("is-expanded")) {
+      setSheetMenuExpanded(false);
+      if (restoreFocus) $("sheetMenuBtn")?.focus?.({ preventScroll: true });
+    }
+  }
 
   function toggleDisclosure(btn, panel, forceState) {
     if (!btn || !panel) return false;
@@ -365,6 +376,8 @@
     MR.hoveredHit = null;
     MR.selectedDiagHit = null;
     MR.hoveredRouteIdx = -1;
+    MR.primaryPeerHighlights = null;
+    MR.onPrimarySelectChange?.(null);
     MR.lastTooltipKey = "";
     MR.expandedGroup = null;
 
@@ -379,7 +392,21 @@
 
     $("library").hidden = true;
     MR.dom.header.hidden = MR.dom.main.hidden = false;
-    MR.updateUrlHash(item.id);
+    const preserveParams = {};
+    const ovParam = MR.serializeOverlayParam?.(MR.data);
+    if (ovParam) preserveParams.overlays = ovParam;
+    if (
+      MR.splitActive &&
+      MR.splitSheetId &&
+      MR.splitSheetId !== item.id &&
+      prevTitle === item.title
+    ) {
+      preserveParams.with = MR.splitSheetId;
+    }
+    MR.updateUrlHash(
+      item.id,
+      Object.keys(preserveParams).length ? { params: preserveParams } : undefined,
+    );
     MR.renderNavBackPill?.();
     MR.renderCompanions?.();
     MR.updateViewMetrics();
@@ -664,7 +691,7 @@
       btn.setAttribute("aria-selected", String(sel));
       btn.tabIndex = sel ? 0 : -1;
       if (sel && !$("mapSwitch")?.classList.contains("is-expanded")) {
-        btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+        btn.scrollIntoView?.({ block: "nearest", inline: window.innerWidth <= 720 ? "center" : "nearest" });
       }
     }
     requestAnimationFrame?.(syncSheetOverflow);

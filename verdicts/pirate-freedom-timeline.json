@@ -544,6 +544,114 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 11,
+      "picture": "1994d80ae753ae4f",
+      "words": "0e56fe3a7fcb8d34",
+      "maker": "Wolfe-Tier1",
+      "judge": "Helena",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 8
+      },
+      "faults": [
+        {
+          "what": "Colliding and superimposed arrowheads at two key milestones: at Brother Ignacio eats chicken, and is hired to guard Novia, the red dashed Loop in time arrow (When he needs someone in Veracruz) and the brown dotted Foretells or echoes arrow (One chicken owing) overlap arrowheads on the exact same pixels at the right of the paradox glyph; at The wristwatches go, and the monastery grows calmer, the red dashed Loop in time and blue dashed Leap in time run 2–3 px apart down the entire left margin and bottom leg, with the red arrowhead landing directly on top of the blue dashed line beside the diamond.",
+          "where": "Era 4 bottom (parchment-se, Brother Ignacio eats chicken) and Era 1 left margin (parchment-sw, The wristwatches go)",
+          "misleads": false
+        },
+        {
+          "what": "Monochrome Ink fails to distinguish Leap in time from Loop in time: both use the identical medium-dashed stroke pattern in the legend and on the plate (unlike a dash-dot pattern for loops), making Somewhere behind the walls indistinguishable from The lay brother in the garden and When he needs someone in Veracruz in Ink and fusing the twin left-margin dashed paths into one ambiguous double-dashed stripe.",
+          "where": "Bottom legend and left/top/right link rails in pirate-freedom-timeline-ink.png",
+          "misleads": false
+        },
+        {
+          "what": "Severe multi-line congestion in both inter-era gutters and right margin: in the Era 4/5 gutter, four lines — the thick blue At sea among pirates span plunging ~460 px straight down into Era 5, the red dashed loop, the brown dotted echo, and the track borders — are packed into a ~12 px corridor that reads as an untraceable tangle at framed-print distance; in the Era 1/2 gutter, Somewhere behind the walls crosses over both One chicken owing and He takes her for the maid under // and drops inside the SHIPS, RAIDS & PACIFIC border; on the right margin, two red dashed loops exit stacked 2 px apart from What he means to do when the monastery opens again; and at top center, the descender of g in One chicken owing nearly touches the brown dotted line.",
+          "where": "Era 4/5 gutter (parchment-ne, parchment-se), Era 1/2 gutter (parchment-nw), right margin (parchment-ne, parchment-se), and top center (One chicken owing)",
+          "misleads": false
+        },
+        {
+          "what": "Interactive reader selection produces a duplicate link pill and label collision: opening Stop 1 of One life, in the order he lives it renders two identical He did not come pills above and below Father’s silence and places the amber callout bar (His father never comes for him again · His first year as a novice) directly on top of the underlying zoomed-in event text while grazing the selected turning-point ring; on desktop, the bottom BEFORE AND AFTER entry inside the floating note card is also clipped at the card’s lower edge.",
+          "where": "Desktop and phone reader with journey=One life, in the order he lives it selected (Era 1, CHRIS IN HIS OWN TIME)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "pirate-freedom-timeline-parchment.png": "a09cff38cf292228",
+        "pirate-freedom-timeline-parchment-nw.png": "a3e66c1aa9a47e7d",
+        "pirate-freedom-timeline-parchment-ne.png": "579c62d51dc5a7c1",
+        "pirate-freedom-timeline-parchment-sw.png": "056604ff87002740",
+        "pirate-freedom-timeline-parchment-se.png": "39ad12e43b88eeb7",
+        "pirate-freedom-timeline-relief.png": "50eadcaff3bcfce3",
+        "pirate-freedom-timeline-ink.png": "afe5cb5cd6134e7e",
+        "pirate-freedom-timeline-reader-desktop.png": "6df613d4e8270fdb",
+        "pirate-freedom-timeline-reader-desktop-journey-One-life--in-the-order-he-lives-it.png": "d60cd1b3a85024e5",
+        "pirate-freedom-timeline-reader-phone.png": "6fb53548881ff694",
+        "pirate-freedom-timeline-reader-phone-journey-One-life--in-the-order-he-lives-it.png": "d6641094e9da4b41"
+      }
+    },
+    {
+      "round": 12,
+      "picture": "c609b5210409baa9",
+      "words": "c9809ef9bfd394d3",
+      "maker": "Wolfe-Tier1-Fix",
+      "judge": "Clara",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Colliding and superimposed arrowheads at two key milestones: at Brother Ignacio eats chicken, and is hired to guard Novia, the red dashed Loop in time arrow (When he needs someone in Veracruz) and the brown dotted Foretells or echoes arrow (One chicken owing) overlap arrowheads on the exact same pixels at the right of the paradox glyph; at The wristwatches go, and the monastery grows calmer, the red dashed Loop in time and blue dashed Leap in time run 2–3 px apart down the entire left margin and bottom leg, with the red arrowhead landing directly on top of the blue dashed line beside the diamond.",
+          "now": "Fixed. At 1× rest, only three primary links remain (Somewhere behind the walls, The empty musket, When he needs someone in Veracruz). Brother Ignacio eats chicken, and is hired to guard Novia now receives a single solitary red dash-dot-dot arrowhead cleanly to the right of its paradox glyph, and The wristwatches go, and the monastery grows calmer now has only the single blue dashed Leap in time line ascending alone up the left margin, with zero superimposed arrowheads or parallel twin paths."
+        },
+        {
+          "fault": "Monochrome Ink fails to distinguish Leap in time from Loop in time: both use the identical medium-dashed stroke pattern in the legend and on the plate (unlike a dash-dot pattern for loops), making Somewhere behind the walls indistinguishable from The lay brother in the garden and When he needs someone in Veracruz in Ink and fusing the twin left-margin dashed paths into one ambiguous double-dashed stripe.",
+          "now": "Fixed. Loop in time now uses a crisp dash-dot-dot pattern in both the legend and on the plate (When he needs someone in Veracruz), cleanly distinct in monochrome Ink from the even medium-dashed Leap in time (Somewhere behind the walls) and the solid thin Leads to (The empty musket). The twin left-margin stripe is gone."
+        },
+        {
+          "fault": "Severe multi-line congestion in both inter-era gutters and right margin: in the Era 4/5 gutter, four lines — the thick blue At sea among pirates span plunging ~460 px straight down into Era 5, the red dashed loop, the brown dotted echo, and the track borders — are packed into a ~12 px corridor that reads as an untraceable tangle at framed-print distance; in the Era 1/2 gutter, Somewhere behind the walls crosses over both One chicken owing and He takes her for the maid under // and drops inside the SHIPS, RAIDS & PACIFIC border; on the right margin, two red dashed loops exit stacked 2 px apart from What he means to do when the monastery opens again; and at top center, the descender of g in One chicken owing nearly touches the brown dotted line.",
+          "now": "Resolved on the resting plate. At sea among pirates now terminates cleanly inside Era 4 instead of plunging into Era 5, leaving When he needs someone in Veracruz as the sole link in the Era 4/5 gutter (only a minor ~3 px pinch remains where the rising blue bottom border of SHIPS, RAIDS & PACIFIC hugs and crosses it below A sloop, a storm, and a radio). The Era 1/2 gutter is completely clear with Somewhere behind the walls descending outside SHIPS, RAIDS & PACIFIC without crossing any line. The right margin carries only one loop line cleanly, and all three remaining top link labels clear their arcs cleanly with no descender grazes."
+        },
+        {
+          "fault": "Interactive reader selection produces a duplicate link pill and label collision: opening Stop 1 of One life, in the order he lives it renders two identical He did not come pills above and below Father’s silence and places the amber callout bar (His father never comes for him again · His first year as a novice) directly on top of the underlying zoomed-in event text while grazing the selected turning-point ring; on desktop, the bottom BEFORE AND AFTER entry inside the floating note card is also clipped at the card’s lower edge.",
+          "now": "Partially fixed. The duplicate He did not come pill and the selected-ring graze are gone (only one pill appears, and the callout bar sits lower down). However, on both desktop and phone the dark curved causal spotlight stem crosses the a of and and Fr of From in Stop 1’s subtitle, the He did not come pill and amber callout bar still sit directly over the dimmed milestone Pigs with Brother Ignacio, stars with Father Patrizio / Years in the monastery (covering its left letters and burying its subtitle), and on desktop the bottom BEFORE AND AFTER (1) entry inside the floating note card is still clipped mid-phrase at the lower border (again · Causal link · He did not, cutting off come)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In the interactive reader with Stop 1 of One life, in the order he lives it selected, the dark curved spotlight link crosses the a of and and Fr of From in the selected milestone’s lines 2–3, the He did not come pill and amber callout bar (His father never comes for him again · His first year as a novice) sit directly over the dimmed background milestone Pigs with Brother Ignacio, stars with Father Patrizio / Years in the monastery (obscuring its left letters and burying its subtitle on both desktop and phone), and on desktop the scrollable floating note card clips the final word come off its bottom BEFORE AND AFTER (1) entry (reading again · Causal link · He did not).",
+          "where": "Interactive reader desktop and phone selected views (Stop 1, Boyhood in Cuba / floating note card bottom edge)",
+          "misleads": false
+        },
+        {
+          "what": "In the Era 4/5 gutter, the steeply rising thin bottom border of SHIPS, RAIDS & PACIFIC hugs within ~3 px of and crosses the When he needs someone in Veracruz dash-dot-dot loop just below A sloop, a storm, and a radio (tightest in monochrome Ink), and the thick terracotta Novia, Azuka and the maid span bar begins unlabeled in Era 2 before climbing to its Era 3 label.",
+          "where": "Era 4/5 gutter (NE/SE quarters, especially monochrome Ink) and Era 2 HOUSEHOLDS, MASKS & CREW (SW quarter)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "pirate-freedom-timeline-parchment.png": "c3143add0f68a6a7",
+        "pirate-freedom-timeline-parchment-nw.png": "a4b1cc5b4d9dd3a2",
+        "pirate-freedom-timeline-parchment-ne.png": "44edf9f6a680ddc2",
+        "pirate-freedom-timeline-parchment-sw.png": "46595ff22e9c94bc",
+        "pirate-freedom-timeline-parchment-se.png": "796e33089f84eb5a",
+        "pirate-freedom-timeline-relief.png": "5a1fec5cad73ea18",
+        "pirate-freedom-timeline-ink.png": "13bc86be53df9bb0",
+        "pirate-freedom-timeline-reader-desktop.png": "a40bd9a08ba8113e",
+        "pirate-freedom-timeline-reader-desktop-journey-One-life--in-the-order-he-lives-it.png": "38e92b8e4bf0a6a4",
+        "pirate-freedom-timeline-reader-phone.png": "0062c62b196b0e6f",
+        "pirate-freedom-timeline-reader-phone-journey-One-life--in-the-order-he-lives-it.png": "313eacd68d6077ef"
+      }
     }
   ]
 }

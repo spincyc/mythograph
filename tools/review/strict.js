@@ -595,6 +595,106 @@ function captionRule(ctx) {
   }
 }
 
+// Detect unowned baked character figures (kit figures.js silhouettes/crowds/dressed figures,
+// cast.js painted figures, or explicit figure/person structure kinds) on land/stars base maps.
+function bakedFiguresOf(g) {
+  const hits = [];
+  const structs = (g.structures || []).filter(s => !s.of?.length && s.points?.length >= 3);
+  const lines = (g.lines || []).filter(l => !l.of?.length && l.points?.length >= 2);
+  const stats = pts => {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, area = 0, perim = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const [x, y] = pts[i], [nx, ny] = pts[(i + 1) % pts.length];
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+      area += x * ny - nx * y;
+      perim += Math.hypot(nx - x, ny - y);
+    }
+    area = Math.abs(area) / 2;
+    const w = maxX - minX, h = maxY - minY;
+    return { box: [minX, minY, maxX, maxY], w, h, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, Q: perim > 0 ? (4 * Math.PI * area) / (perim * perim) : 0, n: pts.length };
+  };
+  const isSkin = hex => {
+    if (typeof hex !== "string") return false;
+    const m = /^#([0-9a-f]{6})$/i.exec(hex);
+    if (!m) return false;
+    const v = parseInt(m[1], 16), r = (v >> 16) & 255, gr = (v >> 8) & 255, b = v & 255;
+    return r >= 75 && r <= 248 && r > gr && gr > b && (r - b) >= 24 && (r - gr) >= 14 && (r - gr) <= 80 && (r - gr) >= 0.65 * (gr - b);
+  };
+  // 1. Explicit figure/person/character structure kind.
+  for (const s of structs) {
+    if (/figure|person|character|silhouette|crowd|rider/i.test(s.kind || "")) {
+      hits.push(`"${s.kind}" structure at ${Math.round(s.points[0][0])},${Math.round(s.points[0][1])}`);
+    }
+  }
+  // 2. Plain ink silhouette polyline (tools/kit/figures.js silhouette()) in lines or pen structures.
+  const checkSilhouette = (pts, src) => {
+    if (pts.length < 18 || pts.length > 32) return;
+    const st = stats(pts), ratio = st.h / (st.w || 1);
+    if (st.h < 7 || st.h > 110 || st.w < 3 || st.w > 110 || ratio < 0.55 || ratio > 5.0) return;
+    let reversals = 0;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const d1 = dist(pts[i], pts[i - 1]), d2 = dist(pts[i + 1], pts[i]), back = dist(pts[i + 1], pts[i - 1]);
+      if (d1 > 0.8 && d2 > 0.8 && back < Math.min(d1, d2) * 0.25) reversals++;
+    }
+    const headClosed = dist(pts[0], pts[5]) < 0.8;
+    const shoulderClosed = dist(pts[6], pts[pts.length - 1]) < 0.8;
+    if (!headClosed || !shoulderClosed || reversals < 3) return;
+    const ls = stats(pts.slice(0, 6));
+    if (ls.cy < st.box[1] + st.h * 0.35 && ls.h < st.h * 0.35 && ls.Q > 0.5) {
+      hits.push(`ink silhouette (${src}) at ${Math.round(st.cx)},${Math.round(st.cy)}`);
+    }
+  };
+  for (const l of lines) checkSilhouette(l.points, "lines");
+  for (const s of structs) if (s.kind === "pen") checkSilhouette(s.points, "structures");
+  // 3. Multi-figure crowd silhouette polygon (tools/kit/figures.js crowd()).
+  for (const s of structs) {
+    if (s.kind !== "interior" || s.points.length < 48) continue;
+    const st = stats(s.points);
+    if (st.h < 8 || st.h > 60 || st.w < st.h * 1.5) continue;
+    let peaks = 0;
+    for (let i = 1; i < s.points.length - 1; i++) {
+      const y = s.points[i][1];
+      if (y <= st.box[1] + st.h * 0.3 && y <= s.points[i - 1][1] && y <= s.points[i + 1][1] && (y < s.points[i - 1][1] || y < s.points[i + 1][1])) peaks++;
+    }
+    if (peaks >= 4 && s.points.filter(p => p[1] <= st.box[1] + st.h * 0.35).length >= 12) {
+      hits.push(`crowd silhouette at ${Math.round(st.cx)},${Math.round(st.cy)}`);
+    }
+  }
+  // 4. Dressed figure cluster: skin-toned oval head directly above multi-part clothed body.
+  const measured = structs.map(s => ({ s, ...stats(s.points) }));
+  const heads = measured.filter(m =>
+    ["interior", "facet"].includes(m.s.kind) && isSkin(m.s.tint) &&
+    m.n >= 8 && m.n <= 24 && m.w >= 1.5 && m.w <= 22 && m.h >= 1.8 && m.h <= 26 &&
+    m.Q >= 0.62 && m.w / m.h >= 0.6 && m.w / m.h <= 1.45,
+  );
+  const seenCenters = [];
+  for (const head of heads) {
+    if (seenCenters.some(c => dist(c, [head.cx, head.cy]) < Math.max(12, head.h * 2))) continue;
+    const reachX = Math.max(10, head.w * 2.5), bodyTop = head.box[1] - head.h * 0.6, bodyBot = head.box[3] + head.h * 7.5;
+    const bodyParts = measured.filter(m =>
+      m !== head && ["interior", "facet", "metal"].includes(m.s.kind) &&
+      m.box[2] >= head.cx - reachX && m.box[0] <= head.cx + reachX &&
+      m.box[3] >= bodyTop && m.box[1] <= bodyBot &&
+      m.w <= head.w * 8 && m.h <= head.h * 8,
+    );
+    const belowParts = bodyParts.filter(m => m.cy > head.cy + head.h * 0.35);
+    const tints = new Set(bodyParts.map(m => m.s.tint).filter(Boolean));
+    if (belowParts.length >= 4 && bodyParts.length >= 6 && tints.size >= 3) {
+      const inBigFrame = measured.some(m =>
+        m.w > head.w * 12 && m.h > head.h * 12 &&
+        head.cx >= m.box[0] && head.cx <= m.box[2] && head.cy >= m.box[1] && head.cy <= m.box[3] &&
+        m.Q > 0.75 && m.s.kind === "facet",
+      );
+      if (!inBigFrame) {
+        seenCenters.push([head.cx, head.cy]);
+        hits.push(`figure cluster at ${Math.round(head.cx)},${Math.round(head.cy)}`);
+      }
+    }
+  }
+  return hits;
+}
+
 // Base maps (land, city, stars) render only the geographic reference layer at rest so each
 // character’s path and world overlays can be added dynamically in the reader. Clean architectural
 // cutaways (elevation) may also keep 0 baked story captions at rest while layering routes & overlays.
@@ -628,21 +728,23 @@ function storyRule(ctx) {
   const bakedOwners = (g.owners || []).filter(o => routeKeys.has(o));
   for (const [name, own] of Object.entries(world.places.titleOwners || {}))
     if (own.some(o => routeKeys.has(o)) && !bakedCaptions.includes(name)) bakedCaptions.push(name);
-  // 3. Baked journey strokes along off-road/off-river stretches of a route on a land or city map.
-  // Match only real segments (excluding P.joined zero-width bridges) running parallel to the leg.
+  // 3. Unowned baked character figures or silhouettes in structures/lines on a land/stars base map.
+  const bakedFigures = bakedFiguresOf(g);
+  // 4. Baked journey strokes along off-road stretches AND dedicated non-road trail strokes
+  // parallel to roads/rivers (even within 8u of permanent roads/rivers).
   const bakedRoutes = [];
   if (chart === "land") {
     const polyArea = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; };
     const polyPerim = pts => { let l = 0; for (let i = 0; i < pts.length; i++) l += dist(pts[i], pts[(i + 1) % pts.length]); return l; };
     const thin = s => !s.points || s.points.length < 3 || ["pen", "thread"].includes(s.kind) || (2 * polyArea(s.points)) / (polyPerim(s.points) || 1) < 8;
-    const realEdges = (pts, closed) => {
+    const realEdges = (pts, closed, pad = 5) => {
       const n = closed ? pts.length : pts.length - 1, key = (a, b) => `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}>${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
       const seen = new Set(), out = [];
       for (let i = 0; i < n; i++) seen.add(key(pts[i], pts[(i + 1) % pts.length]));
       for (let i = 0; i < n; i++) {
         const a = pts[i], b = pts[(i + 1) % pts.length], l = dist(a, b);
         if (l < 3 || seen.has(key(b, a))) continue;
-        out.push({ a, b, ux: (b[0] - a[0]) / l, uy: (b[1] - a[1]) / l, box: [Math.min(a[0], b[0]) - 5, Math.min(a[1], b[1]) - 5, Math.max(a[0], b[0]) + 5, Math.max(a[1], b[1]) + 5] });
+        out.push({ a, b, ux: (b[0] - a[0]) / l, uy: (b[1] - a[1]) / l, box: [Math.min(a[0], b[0]) - pad, Math.min(a[1], b[1]) - pad, Math.max(a[0], b[0]) + pad, Math.max(a[1], b[1]) + pad] });
       }
       return out;
     };
@@ -652,6 +754,11 @@ function storyRule(ctx) {
           ...(g.structures || []).filter(thin).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, true)),
           ...(g.lines || []).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, false)),
         ];
+    // Dedicated non-road trail strokes (g.lines thread/guide or all lines on non-survey, plus pen/thread structures).
+    const trailSegs = [
+      ...(g.lines || []).filter(s => (!g.survey || ["thread", "guide"].includes(s.kind)) && s.points?.length > 1).flatMap(s => realEdges(s.points, false, 7)),
+      ...(g.structures || []).filter(s => ["pen", "thread"].includes(s.kind) && s.points?.length > 1).flatMap(s => realEdges(s.points, true, 7)),
+    ];
     const roads = [...(world.land?.roads || []).map(r => r.points), ...(world.land?.rivers || []).map(r => r.points || r)].filter(p => p?.length > 1);
     const onPermanent = p => roads.some(l => near(p, l, 8));
     const segDist = (px, py, a, b) => {
@@ -660,26 +767,36 @@ function storyRule(ctx) {
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
     };
-    for (const r of routes.filter(x => new Set(x.stops).size > 2)) {
-      let all = 0, on = 0;
+    const matchesEdge = (list, ax, ay, ux, uy, tol) => list.some(e =>
+      ax >= e.box[0] && ax <= e.box[2] && ay >= e.box[1] && ay <= e.box[3] &&
+      Math.abs(ux * e.ux + uy * e.uy) > 0.90 && segDist(ax, ay, e.a, e.b) < tol,
+    );
+    for (const r of routes.filter(x => new Set(x.stops).size >= 2)) {
+      const stopCount = new Set(r.stops).size;
+      let all = 0, on = 0, total = 0, onTrail = 0;
       for (const leg of journeys.legs(world, r)) for (const [p, q] of runs([leg])) {
         const d = dist(p, q), ux = (q[0] - p[0]) / d, uy = (q[1] - p[1]) / d;
         for (let s = 4; s < d; s += 8) {
           const ax = p[0] + ux * s, ay = p[1] + uy * s;
+          total++;
+          if (trailSegs.length && matchesEdge(trailSegs, ax, ay, ux, uy, 6.5)) onTrail++;
           if (onPermanent([ax, ay])) continue;
           all++;
-          if (segs.some(e => ax >= e.box[0] && ax <= e.box[2] && ay >= e.box[1] && ay <= e.box[3] && Math.abs(ux * e.ux + uy * e.uy) > 0.90 && segDist(ax, ay, e.a, e.b) < 4.5)) on++;
+          if (matchesEdge(segs, ax, ay, ux, uy, 4.5)) on++;
         }
       }
-      if (all >= 12 && on / all > 0.55) bakedRoutes.push(r.name);
+      if ((stopCount > 2 && all >= 12 && on / all > 0.55) || (total >= 12 && onTrail / total > 0.55)) {
+        if (!bakedRoutes.includes(r.name)) bakedRoutes.push(r.name);
+      }
     }
   }
   const reasons = [];
   if (bakedCaptions.length) reasons.push(`${bakedCaptions.length} story caption${bakedCaptions.length === 1 ? "" : "s"} at rest (${list(bakedCaptions.map(quote), 4)})`);
   if (bakedOwners.length) reasons.push(`route-owned art (${list(bakedOwners.map(quote), 4)})`);
+  if (bakedFigures.length) reasons.push(`${bakedFigures.length} unowned character figure${bakedFigures.length === 1 ? "" : "s"} (${list(bakedFigures, 4)})`);
   if (bakedRoutes.length) reasons.push(`baked path${bakedRoutes.length === 1 ? "" : "s"} for ${list(bakedRoutes.map(quote), 4)}`);
   if (reasons.length) add("must", "Baked story on base map", `base reference map holds ${reasons.join("; ")}`,
-    "Keep the base map strictly a geographic reference map (no baked paths, story-moment visuals, route owners, or story captions); let the reader add each character’s path dynamically from books[].routes.");
+    "Keep the base map strictly a geographic reference map (no baked paths, story-moment visuals, character figures, route owners, or story captions); let the reader add each character’s path dynamically from books[].routes.");
 }
 
 // ── Places on their own ground ─────────────────────────────────────────────
@@ -828,12 +945,15 @@ function wordRules({ world, g, texts, drawn, said, laid, add, quote }) {
 // ── No speculative visuals ─────────────────────────────────────────────────
 
 function canonOnlyRule({ world, g, facts, add, list, quote }) {
-  const sheet = facts?.sheets?.[world.id];
+  const sheet = world.sheet || facts?.sheets?.[world.id];
   // Enforce zero speculative items/hypotheses unconditionally on standard-3 sheets
   // (and any explicitly canon_only sheet); legacy non-standard-3 sheets keep baseline.json intact.
   if (g.standard !== 3 && !sheet?.canon_only) return;
   const bad = [];
   if (world.tier === "speculative") bad.push(`tier is "speculative"`);
+  if (typeof world.kind === "string" && /^riddles?$/i.test(world.kind.trim())) {
+    bad.push(`kind is ${quote(world.kind)} (speculative riddle visual)`);
+  }
   if (g.hypotheses?.length) bad.push(`${g.hypotheses.length} hypothesis band${g.hypotheses.length === 1 ? "" : "s"}`);
   const spec = v => v === "speculative" || v === "hypothesis";
   for (const [label, rows, field] of [
@@ -843,6 +963,48 @@ function canonOnlyRule({ world, g, facts, add, list, quote }) {
     ["edge", g.edges || [], "certainty"],
   ]) {
     for (const r of rows) if (spec(r[field])) bad.push(`${label} ${quote(r.name || r.label || r.id || `${r.from}->${r.to}`)} (${r[field]})`);
+  }
+  if (g.chart === "diagram") {
+    if (g.archetype === "epistemic") bad.push(`diagram archetype is "epistemic"`);
+    if (Array.isArray(g.spec)) {
+      for (const m of g.spec) {
+        if (!m || typeof m !== "object") continue;
+        if (m.hypothesis || m.when?.hypothesis) {
+          bad.push(`diagram mark ${quote(m.name || m.title || m.id || "mark")} (hypothesis ${quote(m.hypothesis || m.when.hypothesis)})`);
+        } else if (spec(m.certainty) || spec(m.status)) {
+          bad.push(`diagram mark ${quote(m.name || m.title || m.id || "mark")} (${m.certainty || m.status})`);
+        }
+      }
+    } else if (g.spec && typeof g.spec === "object") {
+      if (Array.isArray(g.spec.hypotheses) && g.spec.hypotheses.length) {
+        bad.push(`${g.spec.hypotheses.length} speculative diagram hypotheses`);
+      }
+      const scanSpec = (node, depth = 0) => {
+        if (!node || typeof node !== "object" || depth > 8) return;
+        if (Array.isArray(node)) { node.forEach(x => scanSpec(x, depth + 1)); return; }
+        if (spec(node.certainty) || spec(node.status)) {
+          bad.push(`diagram spec ${quote(node.name || node.label || node.title || node.id || "item")} (${node.certainty || node.status})`);
+        }
+        for (const v of Object.values(node)) if (v && typeof v === "object") scanSpec(v, depth + 1);
+      };
+      scanSpec(g.spec);
+    }
+  }
+  for (const pr of g.dynamic?.presets || []) {
+    if (pr?.hypothesis || pr?.hypothesisGroup) {
+      bad.push(`preset ${quote(pr.label || pr.id)} references hypothesis`);
+    }
+  }
+  if (sheet?.scope) {
+    if (sheet.scope.epistemic_thread_ids?.length) {
+      bad.push(`sheet scope lists ${sheet.scope.epistemic_thread_ids.length} epistemic_thread_ids`);
+    }
+    if (sheet.scope.hypothesis_ids?.length) {
+      bad.push(`sheet scope lists ${sheet.scope.hypothesis_ids.length} hypothesis_ids`);
+    }
+  }
+  if ((sheet?.presets || []).some(p => p?.hypothesis_id)) {
+    bad.push("sheet preset references hypothesis_id");
   }
   if (bad.length) add("must", "Speculative content on canon-only sheet", list(bad, 5),
     "Remove hypotheses and speculative items from visual sheets; speculative visuals are disallowed and textual doubts remain archival in sources/<group>/structures.json.");

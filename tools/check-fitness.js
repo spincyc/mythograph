@@ -309,7 +309,11 @@ function print(r) {
 function main() {
   const { values } = parseArgs({ options: { group: { type: "string" }, json: { type: "boolean" }, draft: { type: "boolean" }, blind: { type: "boolean" }, key: { type: "boolean" }, help: { type: "boolean" } } });
   if (values.help) return console.log("node tools/check-fitness.js [--group GROUP] [--json | --draft | --blind | --key]");
-  const groups = values.group ? [values.group] : Object.keys(loadRegistry().groups);
+  const groups = values.group
+    ? [values.group]
+    : Object.entries(loadRegistry().groups)
+        .filter(([, entry]) => entry.status !== "pending")
+        .map(([group]) => group);
   if (!groups.length) throw new Error("There is no group to check.");
   if (values.draft) {
     if (!values.group) throw new Error("--draft needs --group.");

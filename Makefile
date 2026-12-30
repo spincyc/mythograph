@@ -119,7 +119,9 @@ check-register: $(WORLDS)
 	$(EMIT) register
 	$(NODE) tools/lint-canon.js
 	$(NODE) tools/check-sources.js
+	$(NODE) tools/check-fitness.js
 	$(NODE) tools/check-verdicts.js
+	$(NODE) tools/depth.js --check
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
 # Stages 4 to 6 of docs/algorithm.md for one group: make check-fitness GROUP=coldfire
 check-fitness:

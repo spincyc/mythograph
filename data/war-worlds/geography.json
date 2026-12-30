@@ -3,7 +3,7 @@
   "climate": "none",
   "symbolScale": 0.62,
   "forestDensity": 0.72,
-  "note": "Real southern England from Ordnance Survey outlines, north at the top and on one scale from Surrey across London to the Essex coast. Horsell Common, Woking, the Thames crossings, Victorian London’s streets and parks, Barnet, Chelmsford, and the Blackwater Estuary stand at their true places; Ostend lies farther east across the North Sea and is marked at the eastern edge along the steamer bearing. Character journeys and the seven cylinder falls are layered dynamically over the reference map.",
+  "note": "Real southern England from Ordnance Survey outlines, north at the top and on one scale from Surrey across London to the Essex coast. Horsell Common, Woking, the Thames crossings, Victorian London’s streets and parks, Barnet, Chelmsford, and the Blackwater Estuary stand at their true places; Ostend lies farther east across the North Sea and is marked at the eastern edge along the steamer bearing. Character journeys, companion parties, the seven cylinder falls, the Black Smoke advance, and the Red Weed spread layer dynamically over the reference map.",
   "sources": [
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2",
@@ -28,6 +28,84 @@
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
     "H. W. Brewer and W. L. Wyllie, Bird’s-eye View of London as Seen from a Balloon (The Graphic, 1884). Osher Map Library, https://oshermaps.org/browse-maps?id=115220",
     "Ordnance Survey, OS VectorMap District and OS Open Rivers, https://www.ordnancesurvey.co.uk/products/os-vectormap-district. Contains OS data © Crown copyright and database right 2026. Heights from the Mapzen terrain tiles, https://registry.opendata.aws/terrain-tiles/"
+  ],
+  "overlays": [
+    {
+      "id": "martian-cylinders",
+      "label": "Seven Martian cylinders",
+      "note": "Seven text-fixed landing craters fall night after night across Surrey and London, from Horsell Common to Primrose Hill; the last three landing sites are left unstated.",
+      "defaultOn": false,
+      "kind": "annotation",
+      "color": "#1f7a3e",
+      "markers": [
+        { "at": [137.6, 686.7], "r": 5.8, "kind": "ring", "label": "I" },
+        { "at": [159.1, 678.4], "r": 5.8, "kind": "ring" },
+        { "at": [167.6, 694.9], "r": 5.8, "kind": "ring" },
+        { "at": [274.8, 601.1], "r": 5.8, "kind": "ring", "label": "IV" },
+        { "at": [323, 547.3], "r": 5.8, "kind": "ring", "label": "V" },
+        { "at": [363.9, 592], "r": 5.8, "kind": "ring", "label": "VI" },
+        { "at": [390.9, 466.3], "r": 5.8, "kind": "ring", "label": "VII" },
+        { "at": [159.1, 678.4], "r": 5.8, "kind": "ring", "label": "II", "minZoom": 2 },
+        { "at": [167.6, 694.9], "r": 5.8, "kind": "ring", "label": "III", "minZoom": 2.2 }
+      ]
+    },
+    {
+      "id": "black-smoke-advance",
+      "label": "Black Smoke advance",
+      "note": "Martian Heat-Rays and heavy Black Smoke clouds sweep from Horsell Common across Weybridge, Esher, Sunbury, Kingston, Richmond, and Wimbledon into southern London on Sunday night and Monday morning.",
+      "defaultOn": false,
+      "kind": "front",
+      "color": "#3b3248",
+      "polygons": [
+        {
+          "points": [
+            [116.9,685.9], [171,628.9], [228,584.3], [289.8,536.8], [332.5,482.6], [394.3,467.4], [456,489.3],
+            [494,536.8], [484.5,596.6], [437,631.8], [363.8,638.4], [285,663.1], [206.2,698.3], [142.5,714.4]
+          ],
+          "opacity": 0.12,
+          "hatch": "diag",
+          "smooth": true
+        }
+      ],
+      "lines": [
+        { "points": [[285,660.3], [253.7,625.1], [218.5,600.4], [177.7,587.1]], "width": 1.85, "smooth": true },
+        {
+          "points": [[451.3,634.6], [494,590.9], [500.7,536.8], [465.5,490.2], [399,463.6], [332.5,476.9]],
+          "width": 2.2,
+          "smooth": true,
+          "label": "Black Smoke front"
+        }
+      ]
+    },
+    {
+      "id": "red-weed-spread",
+      "label": "Spread of the Red Weed",
+      "note": "Scarlet Martian creeper chokes the River Wey and Thames valley from Woking and Byfleet past Richmond, East Sheen, Putney Bridge, and Fulham before terrestrial bacteria kill it.",
+      "defaultOn": false,
+      "kind": "zone",
+      "color": "#9c2b2b",
+      "polygons": [
+        {
+          "points": [
+            [128.3,710.6], [175.8,669.8], [206.2,630.8], [249.9,617.5], [289.8,581.4], [305,539.6], [342,533.9],
+            [377.2,522.5], [405.7,507.3], [401.8,530.1], [363.8,549.1], [329.7,558.6], [301.2,577.6], [278.4,611.8],
+            [229,644.1], [180.5,657.4], [145.4,689.7]
+          ],
+          "opacity": 0.16,
+          "hatch": "dots",
+          "smooth": true
+        }
+      ],
+      "lines": [
+        {
+          "points": [[142.5,698.3], [191,657.4], [228,638.4], [268.9,621.3], [301.2,577.6]],
+          "width": 1.5,
+          "dash": [4, 3],
+          "smooth": true,
+          "label": "Red Weed belt"
+        }
+      ]
+    }
   ],
   "structures": [
     { "points": [[952,759], [1288,759], [1288,925], [952,925]], "kind": "shade" },

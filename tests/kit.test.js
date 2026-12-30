@@ -24,7 +24,7 @@ test("a part can belong to journeys, and the compiler numbers them", () => {
   const lines = tidy(K.group(K.belongs("Ada", K.line([[0, 0], [50, 0]])), K.belongs("Ben", K.line([[50, 0], [99, 0]])))).lines;
   assert.deepEqual(lines.map((l) => l.of), ["Ada", "Ben"], "strokes of two people are not run together");
   assert.deepEqual(K.place(part, 5, 5).structures.map((s) => s.of), ["Ada", ["Ada", "Ben"], undefined]);
-  const ropes = require("../engine/spec").compile({ ids: ["pirate-freedom-board"] }).worlds[0];
+  const ropes = require("../engine/spec").compile({ ids: ["pirate-freedom-castillo-blanco"] }).worlds[0];
   const { owners, structures } = ropes.geography, travellers = ropes.books.flatMap((b) => b.routes.map((r) => r.name));
   assert.ok(owners.length > 1 && owners.every((n) => travellers.includes(n)));
   assert.ok(structures.some((s) => s.of?.length > 1) && structures.every((s) => !s.of || s.of.every((n) => owners[n])));

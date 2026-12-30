@@ -198,6 +198,7 @@
         if (Math.abs(nextDpr - MR.lastSeenDpr) > 1e-3) {
           MR.onDprChange();
         }
+        MR.onSplitViewportResize?.();
       });
     });
 
@@ -475,10 +476,21 @@
     const restore = (replace || fromHash) && top?.hash === hash ? top : null;
     const opened = MR.commitReading(() => {
       const same = !MR.dom.main.hidden && MR.data?.id === worldId;
+      const rawOv = params.overlays ?? params.ov;
+      if (rawOv !== undefined) {
+        MR.hydrateOverlaysFromParam?.(target, rawOv);
+      } else if (fromHash && target.geography?.overlays?.length) {
+        MR.activeOverlaysBySheet?.delete(target.id);
+      }
       if (!same && !MR.dom.main.hidden && MR.shelfItems.some(w => w.id === worldId)) {
         MR.selectCompanion(target);
       } else if (!same) {
         MR.displayShelf(target, null, { preserveReturnStack });
+      } else if (target.geography?.overlays?.length && (rawOv !== undefined || fromHash)) {
+        MR.renderPrimaryOverlayBar?.();
+        MR.clearPlateCache?.();
+        MR.sharpBox = null;
+        MR.schedule?.(true);
       }
       $("callout").hidden = true;
       MR.selectedDiagHit = MR.hoveredHit = null;

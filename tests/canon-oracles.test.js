@@ -435,9 +435,6 @@ const destinations = {
     ...onSheet("wizard-knight-timeline", "wk-letter"),
     scope: `${geography("wizard-knight-timeline").calendar} · Primary witness`,
   },
-  // Both cards lead to a letter on the painted sheet. The last letter stays under the name that it is signed with.
-  "frames/3": { chart: "elevation", route: "#sorcerers-house-letters?visit=order%2Fl01", visit: "Your Old Cellmate", label: "Your Old Cellmate (Letter 1)" },
-  "frames/4": { chart: "elevation", route: "#sorcerers-house-letters?visit=george%2Fletter", visit: "Home" },
 };
 
 // A valid link can still be the wrong witness. Keep the resolved target
@@ -535,7 +532,7 @@ test("Wave 21 · live comparison witnesses reject all substitutions (skipping re
   const entries = originals.flatMap(a => a.entries);
   assert.equal(entries.length, liveFixtureCards.length);
   // Flight cards 3 and 4 share the DX3906 event; retired speculative sheets drop cleanly.
-  assert.equal(new Set(entries.map(e => e.deepLinkHash)).size, 132);
+  assert.equal(new Set(entries.map(e => e.deepLinkHash)).size, 130);
   const rejected = new Map(comparisons.mutations.map(({ id }) => [id, 0]));
   function reject(id, reason, run) {
     assert.throws(run, { name: "AssertionError", message: `${id} ${reason}` });

@@ -639,7 +639,7 @@ function checkLives(g, report) {
 // A sheet is read whole. These keys hold what the reader never sees: ids, addresses, files and
 // drawing. A key that is not here counts as read, so a new field cannot carry a new fact unseen.
 const UNSEEN = new Set((
-  "id ids kind entity_id place_ids roles actor actors event eventId eventIds era eras focusId loopId loopGroups panelId trackId trackIds track lens lenses edgeLens lens_ids hypothesis hypotheses house houses world region region_id members partners children from to parent within causalRoots "
+  "id ids kind entity_id place_ids present_ids roles actor actors event eventId eventIds era eras focusId loopId loopGroups panelId trackId trackIds track lens lenses edgeLens lens_ids hypothesis hypotheses house houses world region region_id members partners children from to parent within causalRoots "
   + "hash geography land passages places file brief companion collection group "
   + "align anchor arrow bend channel color dash direction fill font form hatch layer layout line mark motif onFocus orient path rule shape show side stroke style symbol texture tint weight composition "
   + "stop holds "
@@ -695,9 +695,10 @@ function checkSheets(g, stands, opts, report) {
       report.fail(`sheets/${id}.json: tier "speculative" is disallowed; speculative visuals are not admitted`);
     }
     if ((sheetMeta.scope?.epistemic_thread_ids?.length || 0) > 0 || (sheetMeta.scope?.hypothesis_ids?.length || 0) > 0) {
-      const msg = `sheets/${id}.json: admitted visual sheets may not scope epistemic_thread_ids or hypothesis_ids; keep them strictly archival in structures.json`;
-      if (sheetMeta.tier || sheetMeta.canon_only) report.fail(msg);
-      else report.warn(msg);
+      report.fail(`sheets/${id}.json: admitted visual sheets may not scope epistemic_thread_ids or hypothesis_ids; keep them strictly archival in structures.json`);
+    }
+    if ((sheetMeta.presets || []).some((p) => p.hypothesis_id)) {
+      report.fail(`sheets/${id}.json: admitted visual sheet presets may not reference hypothesis_id; keep speculative hypotheses archival in structures.json`);
     }
     report.counts.sheets++;
     const captions = Object.values(g.sheets[id].wording?.captions || {}).map(flat);

@@ -125,30 +125,26 @@ test("Valentin is found dead between Tortuga and Portobello, and Ignacio was nev
 
   assert.deepEqual(routeOf("pirate-freedom", "Brother Ignacio").stops, ["Our Lady of Bethlehem", "Havana", "Veracruz"]);
 
-  // Who fired is never told, and the last word on it names no one.
+  // Who fired is never told, and the archival thread stays disputed in structures.json.
   assert.equal(thread("th-valentin-cave-forensics").certainty, "disputed");
-  assert.match(visitOf("pirate-freedom-board", "last/th-valentin-cave-forensics").note, /Chris does not know/);
+  assert.match(thread("th-valentin-cave-forensics").textual_evidence, /musket/i);
 });
 
-test("the riddles keep apart what the book answers, hints at and leaves open", () => {
-  const { wording, scope } = facts.sheets["pirate-freedom-board"];
-  assert.deepEqual(Object.keys(wording.answered).sort(), [...scope.epistemic_thread_ids].sort());
-  const having = (state) => Object.keys(wording.answered).filter((id) => wording.answered[id] === state);
-  // An answer in the book rests on the page. A riddle that is not sure may never be tied up.
-  for (const id of having("tied")) assert.equal(thread(id).certainty, "canonical", id);
-  for (const id of scope.epistemic_thread_ids) if (thread(id).certainty === "disputed") assert.equal(wording.answered[id], "loose", id);
-  for (const id of ["th-valentin-cave-forensics", "th-who-told-the-spaniards", "th-our-child", "rd-how-does-he-cross-the-ages"]) {
-    assert.ok(having("loose").includes(id), `${id} stays open`);
+test("speculative riddle threads remain archival in structures.json while pirate-freedom-board is retired", () => {
+  assert.equal(fs.readFileSync(path.join(ROOT, "data/pirate-freedom-board/STAGE"), "utf8").trim(), "off");
+  assert.equal(facts.sheets["pirate-freedom-board"], undefined, "retired board has no active sheet view");
+  for (const id of ["th-valentin-cave-forensics", "th-who-told-the-spaniards"]) {
+    assert.equal(thread(id).certainty, "disputed", `${id} stays disputed in structures.json`);
   }
-  // Brother Ignacio and the two men named Lesage are only hinted at.
-  for (const id of ["th-why-ignacio-wept", "th-two-lesages"]) assert.ok(having("thread").includes(id), id);
+  assert.equal(thread("th-why-ignacio-wept").certainty, "inferred");
+  for (const id of ["th-our-child", "rd-how-does-he-cross-the-ages", "th-two-lesages"]) {
+    assert.ok(thread(id), `${id} remains archived in structures.json`);
+  }
   assert.notEqual(tie("lesage-the-hunter", "lesage").certainty, "canonical");
-
-  // Every riddle can be read from its first clue to its last word.
-  const first = routeOf("pirate-freedom-board", "The first clues"), last = routeOf("pirate-freedom-board", "The last words");
-  for (const id of scope.epistemic_thread_ids) {
-    assert.equal(first.visits.find((v) => v.id === `clue/${id}`)?.locator, thread(id).planted_locator, id);
-    assert.equal(last.visits.find((v) => v.id === `last/${id}`)?.locator, thread(id).payoff_locator, id);
+  for (const id of ids) {
+    const scope = facts.sheets[id].scope || {};
+    assert.equal(scope.epistemic_thread_ids, undefined, `${id} scopes no epistemic_thread_ids`);
+    assert.equal(scope.hypothesis_ids, undefined, `${id} scopes no hypothesis_ids`);
   }
 });
 

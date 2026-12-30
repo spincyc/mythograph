@@ -190,12 +190,16 @@ test("the timeline lets Able look back on himself and keeps the letter at the en
   const w = worldOf("wizard-knight-timeline");
   const g = w.geography;
   assert.equal(g.archetype, "chronicle");
+  assert.equal(w.tier, "timeline");
   assert.deepEqual(new Set(g.events.map((e) => e.id)), new Set(facts.sheets[w.id].scope.event_ids));
   const shown = new Map(g.events.map((e) => [e.id, e]));
   for (const e of g.events) assert.equal(e.locator, event(e.id).locator, e.id);
   const compared = JSON.stringify(require("../data/comparisons.json")).match(/#wizard-knight-timeline\?event=([\w-]+)/)[1];
   assert.ok(shown.has(compared), `${compared} is the target of a comparison`);
-  assert.equal([...g.events].sort((a, b) => a.t - b.t).at(-1).id, "wk-letter");
+  assert.equal(shown.get("wk-letter").lod, 0, "wk-letter remains a Tier-0 resting milestone");
+  const resting = g.events.filter((e) => !(e.minZoom > 1)).sort((a, b) => a.t - b.t);
+  assert.equal(resting.at(-1).id, "wk-letter");
+  assert.equal([...g.events].sort((a, b) => a.t - b.t).at(-1).id, "wk-w-glossary");
 
   // From the spring in Skai he comes to the boy on Bluestone Island, who is himself.
   const back = g.links.find((l) => l.kind === "retrograde");

@@ -150,7 +150,37 @@ test("Urth, Whorl, and Blue & Green uphold primary-text canon repairs and readin
 
   const whorl = byWorld.get("solar-whorl");
   const whorlText = JSON.stringify([whorl.geography, whorl.places, whorl.books]);
-  assert.equal(whorl.geography.chart, "elevation", "solar-whorl renders as illuminated O’Neill cutaway elevation");
+  assert.equal(whorl.geography.chart, "elevation", "solar-whorl renders as museum-print architectural cutaway elevation");
+  assert.notEqual(whorl.geography.horizon, 958, "solar-whorl retires dark-ground horizon: 958");
+  assert.equal((whorl.geography.structures || []).filter(s => s.of).length, 0, "solar-whorl base cutaway has sOf = 0");
+  assert.equal((whorl.geography.lines || []).filter(l => l.of).length, 0, "solar-whorl base cutaway has zero of-owned lines");
+  assert.equal(Object.values(whorl.places.titles || {}).filter(t => Array.isArray(t) ? t[5] : t.of).length, 0, "solar-whorl base cutaway has tOf = 0");
+  assert.ok(
+    Object.values(whorl.places.titles || {}).every(t => (Array.isArray(t) ? t[3] : t.size) >= 16),
+    "solar-whorl resting cutaway titles stay >= 16u (>= 15u after style titleScale)",
+  );
+  const whorlOverlays = whorl.geography.overlays || [];
+  assert.deepEqual(whorlOverlays.map(o => o.id), ["long-sun-shade", "mainframe-tunnel-network"]);
+  assert.ok(whorlOverlays.every(o => o.defaultOn === false), "solar-whorl overlays default off at rest");
+  for (const style of Object.keys(whorl.styles)) {
+    const resting = plate({ ...whorl, assets: { grain: "", font: "" } }, style);
+    assert.doesNotMatch(resting.ground, /data-overlay=/, `solar-whorl ${style} omits defaultOn:false overlays at rest`);
+    const active = plate(
+      {
+        ...whorl,
+        assets: { grain: "", font: "" },
+        geography: { ...whorl.geography, overlays: whorlOverlays.map(o => ({ ...o, defaultOn: true })) },
+      },
+      style,
+    );
+    assert.match(active.ground, /data-overlay="long-sun-shade"/, `solar-whorl ${style} renders long-sun-shade overlay`);
+    assert.match(active.ground, /data-overlay="mainframe-tunnel-network"/, `solar-whorl ${style} renders mainframe-tunnel-network overlay`);
+    assert.doesNotMatch(active.ground + active.labels, /\bNaN\b/, `solar-whorl ${style} renders without NaN`);
+  }
+  const gyollTitle = urth.places.titles?.Gyoll;
+  assert.equal(Array.isArray(gyollTitle) ? gyollTitle[4] : gyollTitle?.kind, "river", "urth labels the River Gyoll");
+  const wobEst = urth.places.estimates?.["Western Ocean Beach"];
+  assert.ok((Array.isArray(wobEst) ? wobEst[2] : wobEst?.minZoom || 0) >= 1.5, "urth gates Western Ocean Beach estimate marker with its zoom label");
   assert.doesNotMatch(whorlText, /"Stop \d+"/, "no placeholder Stop N locators remain");
   assert.doesNotMatch(whorlText, /Sphigx’s Shrine|Sphigx's Shrine/, "Sphigx’s Shrine error stays gone");
   assert.ok(whorl.places.settlements["Shrine of Scylla"], "Shrine of Scylla is placed on Lake Limna");
@@ -234,9 +264,18 @@ test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events,
   assert.equal(geom.lodEvents.length, 1663);
   assert.equal(geom.lodLinks.length, 12);
 
-  // Place linkage (including within_id ancestor expansion) & multi-axis 2D projections
+  // Place linkage (including within_id ancestor expansion), present_ids, plain ruler ticks & multi-axis 2D projections
   const placeLinked = tl.events.filter(e => Array.isArray(e.place_ids) && e.place_ids.length > 0).length;
   assert.ok(placeLinked >= 1675, `place_ids linked across Solar Cycle maps (${placeLinked}/1721)`);
+  assert.equal(tl.events.filter(e => Array.isArray(e.present_ids)).length, 1721, "all 1,721 events emit present_ids for timeline->genealogy links");
+  assert.equal(eventById.get("sc-green-pit-silkhorn").theater, "blue-green", "Horn Dies on Green belongs to Blue & Green theater");
+  assert.equal(eventById.get("sc-quadrifons-viron").theater, "whorl", "Quadrifons' Door belongs to The Whorl theater");
+  assert.equal(eventById.get("sc-severian-cilinia").theater, "urth", "Dream-Travel to Severian belongs to Urth theater");
+  const tickLabels = (tl.axis?.ticks || []).map(t => t.label);
+  assert.ok(tickLabels.includes("Viron") && tickLabels.includes("Blue & Green") && tickLabels.includes("Yesod"), "temporal ruler uses plain book landmarks");
+  for (const jargon of ["Whorl drift", "Mint slips", "Dorp oral", "G.W. stars", "Dilation"]) {
+    assert.ok(!tickLabels.includes(jargon), `temporal ruler omits internal workshop shorthand "${jargon}"`);
+  }
   const crossSandbox = {
     window: {
       _MR: {

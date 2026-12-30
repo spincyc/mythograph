@@ -425,35 +425,387 @@ function unitCoverage(g) {
 /**
  * The part of a group that rests on some of its volumes, for work on one book of a long series.
  * When canonicalOnly is true, strips speculative/interpretive layers (epistemic_threads, hypotheses)
- * and non-canonical certainty records (inferred, disputed, false-belief) so any visual engine can
- * consume a strictly non-speculative canon-tracking slice.
+ * and non-canonical certainty records (inferred, disputed, false-belief) — including nested claims
+ * inside entities, itineraries, custody chains, and events — while closing contextual ID references
+ * and pruning dangling edges so every ID in the returned slice resolves cleanly.
  */
 function sliceSource(g, { work_ids: workIds = null, canonicalOnly = false } = {}) {
   const keep = workIds ? new Set(workIds) : null;
   if (keep) for (const id of keep) if (!g.byId.volumes.has(id)) throw new Error(`sliceSource: unknown work_id "${id}"`);
-  // A record with no volume of its own, such as a track, is kept.
+
   const isCanon = (r) => !canonicalOnly || !r?.certainty || r.certainty === "canonical";
-  const holds = (r) => {
-    if (!isCanon(r)) return false;
+  const holdsWork = (r) => {
     if (!keep) return true;
     const own = [...(r.work_ids || []), ...(r.work_id ? [r.work_id] : [])];
     const works = own.length ? own : (r.refs || []).map((ref) => g.unitOf.get(ref)?.work_id).filter(Boolean);
     return !works.length || works.some((id) => keep.has(id));
   };
-  const out = { ...g, manifest: { ...g.manifest, volumes: keep ? g.manifest.volumes.filter((v) => keep.has(v.work_id)) : [...g.manifest.volumes] } };
+  const isSpeculativeOnly = (r) => canonicalOnly && Boolean(r?.only_hypothesis_id);
+  const holds = (r) => isCanon(r) && !isSpeculativeOnly(r) && holdsWork(r);
+
   const SPECULATIVE_KINDS = new Set(["epistemic_threads", "hypotheses"]);
+  const indexNameOf = (file, kind) => INDEX_NAMES[`${file}.${kind}`] || kind;
+
+  const sanitizeRecord = (file, kind, rec, { isStub = false } = {}) => {
+    let r = { ...rec };
+    if (canonicalOnly && isStub && r.certainty && r.certainty !== "canonical") {
+      if (file === "entities" && kind === "entities") {
+        r = {
+          id: r.id,
+          name: r.name,
+          kind: r.kind,
+          world: r.world,
+          ...(r.aliases ? { aliases: [...r.aliases] } : {}),
+          ...(r.route_names ? { route_names: [...r.route_names] } : {}),
+          ...(r.epithet ? { epithet: r.epithet } : {}),
+          ...(r.house_id ? { house_id: r.house_id } : {}),
+          ...(r.era_id ? { era_id: r.era_id } : {}),
+          role_summary: r.role_summary,
+          locator: r.locator,
+          refs: [...(r.refs || [])],
+        };
+      } else if (file === "geography" && kind === "places") {
+        r = {
+          id: r.id,
+          name: r.name,
+          theater_id: r.theater_id,
+          ...(r.also_theater_ids ? { also_theater_ids: [...r.also_theater_ids] } : {}),
+          ...(r.layer_id ? { layer_id: r.layer_id } : {}),
+          ...(r.within_id ? { within_id: r.within_id } : {}),
+          ...(r.aliases ? { aliases: [...r.aliases] } : {}),
+          kind: r.kind,
+          estimated: r.estimated,
+          visited_in_text: r.visited_in_text,
+          ...(r.major !== undefined ? { major: r.major } : {}),
+          ...(r.real_geo ? { real_geo: { ...r.real_geo } } : {}),
+          note: r.note,
+          locator: r.locator,
+          refs: [...(r.refs || [])],
+        };
+      } else if (file === "structures" && kind === "items") {
+        r = {
+          id: r.id,
+          name: r.name,
+          category: r.category,
+          ...(r.title ? { title: r.title } : {}),
+          ...(r.label ? { label: r.label } : {}),
+          ...(r.entity_ids ? { entity_ids: [...r.entity_ids] } : {}),
+          note: r.note,
+          locator: r.locator,
+          refs: [...(r.refs || [])],
+        };
+      } else {
+        delete r.certainty;
+        delete r.witness;
+      }
+    }
+    if (file === "entities" && kind === "entities") {
+      if (Array.isArray(r.forms)) r.forms = r.forms.filter(isCanon).map((f) => ({ ...f }));
+      if (Array.isArray(r.volume_states)) {
+        r.volume_states = r.volume_states.filter((s) => isCanon(s) && (!keep || keep.has(s.work_id))).map((s) => ({ ...s }));
+      }
+    }
+    if (file === "itineraries" && kind === "itineraries" && Array.isArray(r.visits)) {
+      r.visits = r.visits.filter((v) => isCanon(v) && (!keep || !v.work_id || keep.has(v.work_id))).map((v) => ({ ...v }));
+    }
+    if (file === "structures" && kind === "custody_chains" && Array.isArray(r.transitions)) {
+      r.transitions = r.transitions
+        .filter((t) => isCanon(t) && (!keep || holdsWork(t)))
+        .map((t) => ({ ...t, from: { ...t.from }, to: { ...t.to } }));
+    }
+    if (((file === "chronology" && kind === "events") || (file === "scenes" && kind === "scenes")) && Array.isArray(r.people)) {
+      r.people = r.people.filter(isCanon).map((p) => ({ ...p }));
+    }
+    if (canonicalOnly && file === "structures") {
+      delete r.hypothesis_ids;
+      delete r.only_hypothesis_id;
+      delete r.hide_hypothesis_id;
+      delete r.highlight_hypothesis_id;
+      delete r.thread_ids;
+    }
+    if (keep && Array.isArray(r.work_ids)) {
+      const keptWorks = r.work_ids.filter((id) => keep.has(id));
+      if (keptWorks.length) {
+        r.work_ids = keptWorks;
+        if (r.books) r.books = keptWorks.map((id) => g.byId.volumes.get(id).title);
+      } else {
+        delete r.work_ids;
+        delete r.books;
+      }
+    }
+    return r;
+  };
+
+  // Phase A: initial record selection per domain list.
+  const retained = Object.create(null);
+  for (const [file, kinds] of Object.entries(RECORDS)) {
+    for (const kind of kinds) {
+      const idxName = indexNameOf(file, kind);
+      const map = new Map();
+      retained[idxName] = map;
+      if (!g[file]?.[kind]) continue;
+      if (canonicalOnly && SPECULATIVE_KINDS.has(kind)) continue;
+      for (const rec of g[file][kind]) {
+        if (holds(rec)) map.set(rec.id, sanitizeRecord(file, kind, rec));
+      }
+    }
+  }
+
+  // Phase B: fixed-point contextual ID closure over non-edge records.
+  let changed = true;
+  const ensure = (file, kind, id) => {
+    if (!id) return;
+    const idxName = indexNameOf(file, kind);
+    const map = retained[idxName];
+    if (!map || map.has(id)) return;
+    if (canonicalOnly && SPECULATIVE_KINDS.has(kind)) return;
+    const orig = g.byId[idxName]?.get(id);
+    if (!orig) return;
+    map.set(id, sanitizeRecord(file, kind, orig, { isStub: true }));
+    changed = true;
+  };
+  const ensureAll = (file, kind, ids) => {
+    for (const id of ids || []) ensure(file, kind, id);
+  };
+
+  while (changed) {
+    changed = false;
+    for (const s of retained.scenes.values()) {
+      ensureAll("entities", "entities", s.entity_ids);
+      ensure("geography", "places", s.place_id);
+      ensureAll("geography", "places", s.place_ids);
+      for (const p of s.people || []) ensure("entities", "entities", p.entity_id);
+    }
+    for (const e of retained.events.values()) {
+      for (const p of e.people || []) ensure("entities", "entities", p.entity_id);
+      ensure("geography", "places", e.place_id);
+      ensureAll("geography", "places", e.place_ids);
+      ensure("chronology", "eras", e.era_id);
+      ensure("chronology", "tracks", e.track_id);
+      ensure("entities", "entities", e.witness);
+    }
+    for (const sp of retained.spans.values()) {
+      ensure("chronology", "tracks", sp.track_id);
+      ensure("chronology", "eras", sp.era_id);
+      ensureAll("entities", "entities", sp.entity_ids);
+    }
+    for (const it of retained.itineraries.values()) {
+      ensureAll("entities", "entities", it.traveler_ids);
+      ensure("entities", "entities", it.lead_id);
+      ensure("entities", "entities", it.group_id);
+      for (const v of it.visits || []) {
+        ensure("geography", "places", v.place_id);
+        ensure("geography", "theaters", v.theater_id);
+        ensure("entities", "entities", v.witness);
+      }
+    }
+    for (const pl of retained.places.values()) {
+      ensure("geography", "places", pl.within_id);
+      ensure("geography", "theaters", pl.theater_id);
+      ensureAll("geography", "theaters", pl.also_theater_ids);
+      ensure("entities", "entities", pl.witness);
+    }
+    for (const kind of ["regions", "named_features", "named_roads"]) {
+      for (const rec of retained[kind].values()) ensure("geography", "theaters", rec.theater_id);
+    }
+    for (const ent of retained.entities.values()) {
+      ensure("entities", "houses", ent.house_id);
+      ensure("entities", "eras", ent.era_id);
+      ensure("entities", "entities", ent.witness);
+      for (const f of ent.forms || []) {
+        ensure("entities", "eras", f.era_id);
+        ensure("entities", "entities", f.witness);
+      }
+    }
+    for (const h of retained.houses.values()) ensure("entities", "eras", h.era_id);
+    for (const ch of retained.custody_chains.values()) {
+      for (const t of ch.transitions || []) {
+        ensure("entities", "entities", t.from?.id);
+        ensure("entities", "entities", t.to?.id);
+        ensure("geography", "places", t.from?.place_id);
+        ensure("geography", "places", t.to?.place_id);
+        ensure("entities", "entities", t.witness);
+      }
+    }
+    for (const item of retained.items.values()) {
+      ensureAll("entities", "entities", item.entity_ids);
+      ensure("entities", "entities", item.witness);
+      ensureAll("structures", "lenses", item.lens_ids);
+      ensureAll("structures", "custody_chains", item.custody_chain_ids);
+      ensure("structures", "items", item.focus_item_id);
+      if (!canonicalOnly) {
+        ensureAll("structures", "hypotheses", item.hypothesis_ids);
+        ensure("structures", "hypotheses", item.only_hypothesis_id);
+        ensure("structures", "hypotheses", item.hide_hypothesis_id);
+        ensure("structures", "hypotheses", item.highlight_hypothesis_id);
+        ensureAll("structures", "epistemic_threads", item.thread_ids);
+      }
+    }
+    for (const sys of retained.systems_and_motifs.values()) {
+      ensureAll("structures", "lenses", sys.lens_ids);
+      if (!canonicalOnly) ensureAll("structures", "hypotheses", sys.hypothesis_ids);
+    }
+    for (const seam of retained.calendar_seams.values()) ensure("entities", "entities", seam.witness);
+    if (!canonicalOnly) {
+      for (const th of retained.epistemic_threads.values()) ensure("entities", "entities", th.witness);
+    }
+  }
+
+  // Phase C: prune dangling edges/links and normalize optional references on retained records.
+  for (const [id, r] of [...retained.relationships]) {
+    if (!retained.entities.has(r.from_id) || !retained.entities.has(r.to_id)) {
+      retained.relationships.delete(id);
+    } else if (r.witness && !retained.entities.has(r.witness)) {
+      delete r.witness;
+    }
+  }
+  for (const [id, u] of [...retained.unions]) {
+    if (!(u.partner_ids || []).every((pid) => retained.entities.has(pid))) {
+      retained.unions.delete(id);
+    } else {
+      if (Array.isArray(u.child_ids)) {
+        u.child_ids = u.child_ids.filter((cid) => retained.entities.has(cid));
+        if (!u.child_ids.length) delete u.child_ids;
+      }
+      if (u.witness && !retained.entities.has(u.witness)) delete u.witness;
+    }
+  }
+  for (const [id, c] of [...retained.connections]) {
+    if (!retained.places.has(c.from_id) || !retained.places.has(c.to_id)) {
+      retained.connections.delete(id);
+    } else {
+      if (Array.isArray(c.traveler_ids)) {
+        c.traveler_ids = c.traveler_ids.filter((tid) => retained.entities.has(tid));
+        if (!c.traveler_ids.length) delete c.traveler_ids;
+      }
+      if (c.witness && !retained.entities.has(c.witness)) delete c.witness;
+    }
+  }
+  for (const [id, l] of [...retained.event_links]) {
+    if (!retained.events.has(l.from_id) || !retained.events.has(l.to_id)) {
+      retained.event_links.delete(id);
+    } else if (l.witness && !retained.entities.has(l.witness)) {
+      delete l.witness;
+    }
+  }
+  for (const [id, f] of [...retained.frame_interruptions]) {
+    if (!retained.events.has(f.interrupts_event_id)) retained.frame_interruptions.delete(id);
+  }
+  for (const [id, l] of [...retained.item_links]) {
+    const hasEnd = (eid) => retained.items.has(eid) || retained.systems_and_motifs.has(eid);
+    if (!hasEnd(l.from_id) || !hasEnd(l.to_id)) {
+      retained.item_links.delete(id);
+    } else {
+      if (l.focus_item_id && !retained.items.has(l.focus_item_id)) delete l.focus_item_id;
+      if (l.witness && !retained.entities.has(l.witness)) delete l.witness;
+      ensureAll("structures", "lenses", l.lens_ids);
+      if (!canonicalOnly) {
+        ensureAll("structures", "hypotheses", l.hypothesis_ids);
+        ensure("structures", "hypotheses", l.only_hypothesis_id);
+      }
+    }
+  }
+  for (const ev of retained.events.values()) {
+    if (ev.scene_id && !retained.scenes.has(ev.scene_id)) delete ev.scene_id;
+  }
+  for (const it of retained.itineraries.values()) {
+    for (const v of it.visits || []) {
+      if (v.scene_id && !retained.scenes.has(v.scene_id)) delete v.scene_id;
+    }
+  }
+  for (const ch of retained.custody_chains.values()) {
+    for (const t of ch.transitions || []) {
+      if (t.scene_id && !retained.scenes.has(t.scene_id)) delete t.scene_id;
+    }
+  }
+  for (const item of retained.items.values()) {
+    if (item.scene_id && !retained.scenes.has(item.scene_id)) delete item.scene_id;
+  }
+  for (const [id, reg] of [...retained.regions]) {
+    if (Array.isArray(reg.place_ids)) {
+      const keptPlaces = reg.place_ids.filter((pid) => retained.places.has(pid));
+      if (!keptPlaces.length && reg.place_ids.length) retained.regions.delete(id);
+      else reg.place_ids = keptPlaces;
+    }
+  }
+
+  // Assemble sliced domain files preserving deterministic source order.
+  const keptVolumes = keep ? g.manifest.volumes.filter((v) => keep.has(v.work_id)) : [...g.manifest.volumes];
+  const keptArcIds = new Set(keptVolumes.map((v) => v.arc_id).filter(Boolean));
+  const out = {
+    ...g,
+    manifest: {
+      ...g.manifest,
+      volumes: keptVolumes,
+      ...(g.manifest.arcs ? { arcs: keep ? g.manifest.arcs.filter((a) => keptArcIds.has(a.id)) : [...g.manifest.arcs] } : {}),
+    },
+  };
   for (const [file, kinds] of Object.entries(RECORDS)) {
     out[file] = { ...g[file] };
     for (const kind of kinds) {
-      if (!g[file][kind]) continue;
-      if (canonicalOnly && SPECULATIVE_KINDS.has(kind)) { out[file][kind] = []; continue; }
-      out[file][kind] = g[file][kind].filter(holds).map((r) => (
-        canonicalOnly && kind === "itineraries" && Array.isArray(r.visits)
-          ? { ...r, visits: r.visits.filter(isCanon) }
-          : r
-      ));
+      if (!g[file]?.[kind]) continue;
+      const map = retained[indexNameOf(file, kind)];
+      out[file][kind] = g[file][kind].filter((r) => map.has(r.id)).map((r) => map.get(r.id));
     }
   }
+
+  // Filter shared_names to retained IDs (only entries that remain ambiguous with >1 ID).
+  const filterShared = (list, map) => (list || [])
+    .map((entry) => ({ ...entry, ids: (entry.ids || []).filter((id) => map.has(id)) }))
+    .filter((entry) => entry.ids.length > 1);
+  if (g.entities.shared_names) out.entities.shared_names = filterShared(g.entities.shared_names, retained.entities);
+  if (g.geography.shared_names) out.geography.shared_names = filterShared(g.geography.shared_names, retained.places);
+
+  // Filter chronology.refs and chronology.loops to retained volumes/events/links.
+  if (keep && Array.isArray(out.chronology.refs)) {
+    out.chronology.refs = out.chronology.refs.filter((ref) => {
+      const u = g.unitOf.get(ref);
+      return !u || keep.has(u.work_id);
+    });
+  }
+  if (g.chronology.loops) {
+    const loops = (g.chronology.loops.loops || [])
+      .map((lp) => {
+        const event_ids = (lp.event_ids || []).filter((eid) => retained.events.has(eid));
+        const link_ids = (lp.link_ids || []).filter((lid) => retained.event_links.has(lid) || retained.item_links.has(lid));
+        return { ...lp, event_ids, link_ids };
+      })
+      .filter((lp) => lp.event_ids.length > 0);
+    out.chronology.loops = {
+      ...g.chronology.loops,
+      root_event_ids: (g.chronology.loops.root_event_ids || []).filter((eid) => retained.events.has(eid)),
+      loops,
+    };
+  }
+
+  // Phase D: filter citations strictly to units and refs referenced by the slice.
+  const usedCitations = new Set();
+  for (const v of out.manifest.volumes) for (const u of v.units || []) if (u.cite_id) usedCitations.add(u.cite_id);
+  const collectRefs = (node) => {
+    if (Array.isArray(node)) { node.forEach(collectRefs); return; }
+    if (!node || typeof node !== "object") return;
+    for (const [k, v] of Object.entries(node)) {
+      if (k === "refs" && Array.isArray(v)) for (const id of v) usedCitations.add(id);
+      else if (k !== "ext" && k !== "allow") collectRefs(v);
+    }
+  };
+  for (const file of Object.keys(RECORDS)) collectRefs(out[file]);
+  out.citations = {
+    ...g.citations,
+    sources: Object.fromEntries(Object.entries(g.citations.sources || {}).filter(([id]) => usedCitations.has(id))),
+  };
+
+  // Phase E: rebuild all derived lookup indexes strictly from the sliced arrays.
+  out.byId = { volumes: new Map(out.manifest.volumes.map((v) => [v.work_id, v])) };
+  for (const [file, kinds] of Object.entries(RECORDS)) {
+    for (const kind of kinds) out.byId[indexNameOf(file, kind)] = indexById(out[file][kind]);
+  }
+  out.unitOf = new Map();
+  for (const v of out.manifest.volumes) {
+    v.units.forEach((u, i) => out.unitOf.set(u.cite_id, { ...u, work_id: v.work_id, position: v.order * 1000 + i }));
+  }
+  out.placeByName = nameIndex(out.geography.places, out.geography.shared_names, `sources/${g.group}/geography.json`);
+  out.entityByName = nameIndex(out.entities.entities, out.entities.shared_names, `sources/${g.group}/entities.json`);
   return out;
 }
 
@@ -467,12 +819,12 @@ function groupItineraries(g, { work_ids: workIds = null, canonicalOnly = false }
   const byGroup = new Map();
   for (const it of sliced.itineraries.itineraries || []) {
     const lead = it.lead_id || it.traveler_ids?.[0] || it.id;
-    const ent = g.byId.entities.get(lead);
+    const ent = sliced.byId.entities.get(lead) || g.byId.entities.get(lead);
     if (!byCharacter.has(lead)) byCharacter.set(lead, { entity_id: lead, name: ent?.name || it.name, itineraries: [] });
     byCharacter.get(lead).itineraries.push(it);
     const gid = it.group_id || (it.group_label ? `group:${plainText(it.group_label).replace(/\s+/g, "-")}` : null);
     if (gid) {
-      const gent = it.group_id ? g.byId.entities.get(it.group_id) : null;
+      const gent = it.group_id ? (sliced.byId.entities.get(it.group_id) || g.byId.entities.get(it.group_id)) : null;
       const glabel = it.group_label || gent?.name || gid;
       if (!byGroup.has(gid)) byGroup.set(gid, { id: gid, entity_id: it.group_id || null, label: glabel, itineraries: [] });
       byGroup.get(gid).itineraries.push(it);
@@ -551,10 +903,24 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
   for (const event of geography.events || []) {
     const e = g.byId.events.get(event.id);
     if (!e) continue;
-    // actors holds who is there. The others keep their role, so no reader takes a teller for a witness.
-    const roles = (e.people || []).filter((p) => p.entity_id && !isPresent(p)).map((p) => [p.entity_id, p.role]);
+    // actors holds the visual timeline filter/lane roster; present_ids holds all canonical present
+    // entity_ids (for cross-sheet genealogy linking), and roles holds those who are only told about.
+    const presentIds = [...new Set(
+      (e.people || [])
+        .filter((p) => p.entity_id && isPresent(p) && (!p.certainty || p.certainty === "canonical"))
+        .map((p) => p.entity_id),
+    )];
+    const roles = (e.people || [])
+      .filter((p) => p.entity_id && !isPresent(p) && (!p.certainty || p.certainty === "canonical"))
+      .map((p) => [p.entity_id, p.role]);
     if (event.actors && !event.actors.length) delete event.actors;
-    Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, roles.length ? { roles: Object.fromEntries(roles) } : {}, told(e));
+    Object.assign(
+      event,
+      e.place_ids?.length ? { place_ids: e.place_ids } : {},
+      presentIds.length ? { present_ids: presentIds } : {},
+      roles.length ? { roles: Object.fromEntries(roles) } : {},
+      told(e),
+    );
   }
   for (const mark of geography.chart === "diagram" ? geography.spec : []) {
     const item = mark.id && ["items", "item_links", "systems_and_motifs", "hypotheses"].map((kind) => g.byId[kind].get(mark.id)).find(Boolean);

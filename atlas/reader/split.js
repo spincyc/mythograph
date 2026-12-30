@@ -1,7 +1,7 @@
 // Side-by-side Split-View Pane Controller (independent pan/zoom, bidirectional Timeline <-> Map cross-highlighting,
-// draggable divider, multi-map Auto-Follow, and dynamic overlay toggles for both primary and companion panes).
+// draggable divider, multi-map Auto-Follow, ARIA listbox navigation, and dynamic overlay toggles + accessible notes).
 ((MR) => {
-  const { $, esc, clamp, world, map, labelsMod, renderer } = MR;
+  const { $, clamp, world, map, labelsMod, renderer } = MR;
   const ZOOM_TIERS = [1.0, 1.35, 1.85, 2.5, 3.5, 5.0, 7.5, 12.0];
 
   function quantizeZoom(z) {
@@ -16,6 +16,9 @@
   MR.activeOverlaysBySheet = MR.activeOverlaysBySheet || new Map();
 
   function activeOverlaysFor(sheet) {
+    if (typeof MR.activeOverlaysFor === "function" && MR.activeOverlaysFor !== activeOverlaysFor) {
+      return MR.activeOverlaysFor(sheet);
+    }
     const list = sheet?.geography?.overlays;
     if (!Array.isArray(list) || !list.length) return null;
     let state = MR.activeOverlaysBySheet.get(sheet.id);
@@ -34,12 +37,83 @@
     return list.map((ov) => (state[ov.id] !== false ? "1" : "0")).join("");
   }
 
-  function renderOverlayBarInto(barEl, sheet, onToggle) {
+  const overlayNotesUi = new WeakMap();
+
+  function renderOverlayNotes(noteBarEl, toggleBtn, sheet, state, onVisibilityChange) {
+    if (!noteBarEl) return;
+    const list = sheet?.geography?.overlays || [];
+    const withNotes = list.filter((ov) => ov.note);
+    if (!withNotes.length) {
+      noteBarEl.hidden = true;
+      noteBarEl.replaceChildren();
+      if (toggleBtn) toggleBtn.hidden = true;
+      return;
+    }
+    let ui = overlayNotesUi.get(noteBarEl);
+    if (!ui || ui.sheetId !== sheet.id) {
+      ui = { sheetId: sheet.id, dismissed: false, forceOpen: false };
+      overlayNotesUi.set(noteBarEl, ui);
+    }
+    const activeWithNotes = withNotes.filter((ov) => state[ov.id] !== false);
+    const shouldShow = ui.forceOpen || (activeWithNotes.length > 0 && !ui.dismissed);
+    const shownItems = activeWithNotes.length ? activeWithNotes : withNotes;
+    const wasHidden = noteBarEl.hidden;
+
+    if (toggleBtn) {
+      toggleBtn.hidden = false;
+      toggleBtn.setAttribute("aria-expanded", String(shouldShow));
+    }
+
+    if (!shouldShow) {
+      noteBarEl.hidden = true;
+      noteBarEl.replaceChildren();
+      if (wasHidden !== noteBarEl.hidden) onVisibilityChange?.();
+      return;
+    }
+
+    noteBarEl.hidden = false;
+    noteBarEl.replaceChildren();
+    const listWrap = document.createElement("div");
+    listWrap.className = "overlay-note-list";
+    for (const ov of shownItems) {
+      const row = document.createElement("div");
+      row.className = "overlay-note-item";
+      const sw = document.createElement("span");
+      sw.className = "overlay-swatch";
+      if (ov.color) sw.style.background = ov.color;
+      const strong = document.createElement("strong");
+      strong.textContent = ov.label + ":";
+      const txt = document.createElement("span");
+      txt.className = "overlay-note-text";
+      txt.textContent = ov.note;
+      row.append(sw, strong, txt);
+      listWrap.append(row);
+    }
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "overlay-note-close";
+    closeBtn.setAttribute("aria-label", "Hide overlay notes");
+    closeBtn.title = "Hide overlay notes";
+    closeBtn.textContent = "×";
+    closeBtn.onclick = () => {
+      ui.dismissed = true;
+      ui.forceOpen = false;
+      renderOverlayNotes(noteBarEl, toggleBtn, sheet, state, onVisibilityChange);
+    };
+    noteBarEl.append(listWrap, closeBtn);
+    if (wasHidden !== noteBarEl.hidden) onVisibilityChange?.();
+  }
+
+  function renderOverlayBarInto(barEl, noteBarEl, sheet, onToggle, onLayoutChange) {
     if (!barEl) return;
     const list = sheet?.geography?.overlays;
     if (!Array.isArray(list) || !list.length) {
       barEl.hidden = true;
       barEl.replaceChildren();
+      if (noteBarEl) {
+        noteBarEl.hidden = true;
+        noteBarEl.replaceChildren();
+      }
       return;
     }
     const state = activeOverlaysFor(sheet);
@@ -49,6 +123,20 @@
     lbl.className = "overlay-bar-title";
     lbl.textContent = "Overlays";
     barEl.append(lbl);
+
+    let noteToggleBtn = null;
+    const hasNotes = list.some((ov) => Boolean(ov.note));
+    if (hasNotes && noteBarEl) {
+      noteToggleBtn = document.createElement("button");
+      noteToggleBtn.type = "button";
+      noteToggleBtn.className = "overlay-note-toggle";
+      noteToggleBtn.setAttribute("aria-expanded", "false");
+      noteToggleBtn.setAttribute("aria-controls", noteBarEl.id);
+      noteToggleBtn.setAttribute("aria-label", "Show or hide overlay notes");
+      noteToggleBtn.title = "Show or hide overlay notes";
+      noteToggleBtn.textContent = "ⓘ Notes";
+    }
+
     for (const ov of list) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -62,27 +150,68 @@
       if (ov.color) swatch.style.background = ov.color;
       btn.append(swatch, document.createTextNode(ov.label));
       btn.onclick = () => {
-        state[ov.id] = !(state[ov.id] !== false);
-        btn.setAttribute("aria-pressed", String(state[ov.id]));
+        const nextOn = !(state[ov.id] !== false);
+        state[ov.id] = nextOn;
+        btn.setAttribute("aria-pressed", String(nextOn));
+        if (noteBarEl) {
+          let ui = overlayNotesUi.get(noteBarEl);
+          if (!ui || ui.sheetId !== sheet.id) {
+            ui = { sheetId: sheet.id, dismissed: false, forceOpen: false };
+            overlayNotesUi.set(noteBarEl, ui);
+          }
+          if (nextOn && ov.note) {
+            ui.dismissed = false;
+            ui.forceOpen = false;
+          }
+          renderOverlayNotes(noteBarEl, noteToggleBtn, sheet, state, onLayoutChange);
+        }
         onToggle?.();
       };
       barEl.append(btn);
     }
+
+    if (noteToggleBtn && noteBarEl) {
+      noteToggleBtn.onclick = () => {
+        let ui = overlayNotesUi.get(noteBarEl);
+        if (!ui || ui.sheetId !== sheet.id) {
+          ui = { sheetId: sheet.id, dismissed: false, forceOpen: false };
+          overlayNotesUi.set(noteBarEl, ui);
+        }
+        const currentlyOpen = !noteBarEl.hidden;
+        if (currentlyOpen) {
+          ui.dismissed = true;
+          ui.forceOpen = false;
+        } else {
+          ui.dismissed = false;
+          ui.forceOpen = true;
+        }
+        renderOverlayNotes(noteBarEl, noteToggleBtn, sheet, state, onLayoutChange);
+      };
+      barEl.append(noteToggleBtn);
+      renderOverlayNotes(noteBarEl, noteToggleBtn, sheet, state, onLayoutChange);
+    }
   }
 
-  MR.activeOverlaysFor = activeOverlaysFor;
+  if (!MR.activeOverlaysFor) MR.activeOverlaysFor = activeOverlaysFor;
   MR.overlayMaskFor = overlayMaskFor;
   MR.renderPrimaryOverlayBar = function renderPrimaryOverlayBar() {
     const bar = $("overlayBar");
+    const noteBar = $("overlayNoteBar");
     const wasHidden = bar ? bar.hidden : true;
-    renderOverlayBarInto(bar, MR.data, () => {
-      MR.clearPlateCache?.();
-      MR.sharpBox = null;
-      MR.schedule?.(true);
-    });
-    if (bar && bar.hidden !== wasHidden) {
-      requestAnimationFrame(() => MR.updateViewMetrics?.());
-    }
+    const notifyMetrics = () => requestAnimationFrame(() => MR.updateViewMetrics?.());
+    renderOverlayBarInto(
+      bar,
+      noteBar,
+      MR.data,
+      () => {
+        MR.clearPlateCache?.();
+        MR.sharpBox = null;
+        MR.syncOverlayUrlHash?.({ replace: true });
+        MR.schedule?.(true);
+      },
+      notifyMetrics,
+    );
+    if (bar && bar.hidden !== wasHidden) notifyMetrics();
   };
 
   function clearSplitPlateCache() {
@@ -100,6 +229,7 @@
     active: false,
     follow: true,
     splitRatio: 0.52,
+    userSized: false,
     data: null,
     style: null,
     x: 0,
@@ -128,6 +258,7 @@
     hoveredHit: null,
     pinnedPeer: null,
     hoverPeer: null,
+    primaryPinnedPeer: null,
     resizeObserver: null,
     settleTimer: 0,
     sharpBox: null,
@@ -148,11 +279,19 @@
   function getSplitGeom() {
     if (!SP.data) return null;
     const chart = SP.data.geography?.chart || "land";
-    const key = `${SP.data.id}|${chart}`;
+    const key = `${SP.data.id}|${chart}|${chart === "diagram" ? SP.style || "" : ""}`;
     if (SP.lastGeom && SP.lastGeomKey === key) return SP.lastGeom;
-    SP.lastGeom = map.prepareWorld(SP.data, chart, { maxLod: 0 });
+    const geom = map.prepareWorld(SP.data, chart, { maxLod: 0 });
+    if (chart === "diagram" && typeof AtlasDiagram !== "undefined" && !geom.hits?.length) {
+      const c = SP.data.styles?.[SP.style] || Object.values(SP.data.styles || {})[0];
+      if (c) {
+        const scene = AtlasDiagram.buildScene(c, SP.data.geography, geom, SP.data, { displayOpts: MR.displayOpts });
+        if (scene?.meta) geom.sceneMeta = scene.meta;
+      }
+    }
+    SP.lastGeom = geom;
     SP.lastGeomKey = key;
-    return SP.lastGeom;
+    return geom;
   }
 
   async function ensureSplitRelief(worldObj, { hd = false } = {}) {
@@ -294,6 +433,130 @@
     return cv;
   }
 
+  // Deterministic vertical de-overlap for pinned multi-place badges (e.g. Sun Street Manteion & Sun Street Palaestra).
+  function deoverlapPeerBadges(boxes, bounds, gap = 4) {
+    if (!Array.isArray(boxes) || boxes.length <= 1) return boxes || [];
+    const [vx0, vy0, vx1, vy1] = bounds;
+    const padY = Math.max(4, gap);
+    const sorted = boxes.map((b, i) => ({ ...b, _origOrder: i })).sort((a, b) => {
+      if (Boolean(a.primary) !== Boolean(b.primary)) return a.primary ? -1 : 1;
+      return a.y - b.y || a.x - b.x;
+    });
+    const overlaps = (a, b) =>
+      a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+
+    const placed = [];
+    for (const box of sorted) {
+      const minY = vy0 + padY;
+      const maxY = Math.max(minY, vy1 - box.h - padY);
+      const baseY = clamp(box.y, minY, maxY);
+      const testAt = (candY) => {
+        const y = clamp(candY, minY, maxY);
+        const probe = { ...box, y };
+        return placed.some((p) => overlaps(probe, p)) ? null : y;
+      };
+      let chosenY = testAt(baseY);
+      if (chosenY === null) {
+        const cands = [];
+        if (Number.isFinite(box.belowPinY)) cands.push(box.belowPinY);
+        for (const p of placed) {
+          cands.push(p.y - box.h - gap, p.y + p.h + gap);
+        }
+        for (let step = 1; step <= 6; step++) {
+          const off = (box.h + gap) * step;
+          cands.push(baseY - off, baseY + off);
+        }
+        cands.sort((u, v) => Math.abs(u - baseY) - Math.abs(v - baseY));
+        for (const cy of cands) {
+          const ok = testAt(cy);
+          if (ok !== null) {
+            chosenY = ok;
+            break;
+          }
+        }
+        if (chosenY === null) chosenY = baseY;
+      }
+      placed.push({ ...box, y: chosenY });
+    }
+    return placed.sort((a, b) => a._origOrder - b._origOrder);
+  }
+
+  function drawSplitPeerBadges(hc, c, places, viewBox, unit) {
+    if (!hc || !places?.length) return;
+    const ctx = hc.getContext("2d");
+    if (!ctx) return;
+    const hlCol = c.dark ? "#ffca64" : "#b83a22";
+    const vx0 = viewBox[0], vy0 = viewBox[1], vx1 = viewBox[0] + viewBox[2], vy1 = viewBox[1] + viewBox[3];
+    const rOuter = 16 * unit;
+    const fs = 11.2 * unit;
+    const hasRoundRect = typeof ctx.roundRect === "function";
+
+    ctx.save();
+    ctx.setTransform(SP.dpr, 0, 0, SP.dpr, 0, 0);
+    ctx.translate(SP.x, SP.y);
+    ctx.scale(SP.scale, SP.scale);
+    ctx.beginPath();
+    ctx.rect(0, 0, world[2], world[3]);
+    ctx.clip();
+    ctx.font = `700 ${fs}px ${c.font.face}`;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "center";
+
+    const boxes = [];
+    for (const pl of places) {
+      const inBounds = pl.x >= vx0 + 8 * unit && pl.x <= vx1 - 8 * unit && pl.y >= vy0 + 8 * unit && pl.y <= vy1 - 8 * unit;
+      const txt = pl.label || pl.name;
+      if (!inBounds || !txt) continue;
+      const tw = typeof ctx.measureText === "function" ? ctx.measureText(txt).width : txt.length * fs * 0.56;
+      const pw = tw + 14 * unit;
+      const ph = fs + 8 * unit;
+      const px = clamp(pl.x - pw / 2, vx0 + 8 * unit, Math.max(vx0 + 8 * unit, vx1 - pw - 8 * unit));
+      const py = clamp(pl.y - rOuter - ph - 6 * unit, vy0 + 8 * unit, Math.max(vy0 + 8 * unit, vy1 - ph - 8 * unit));
+      boxes.push({
+        x: px,
+        y: py,
+        w: pw,
+        h: ph,
+        idealY: py,
+        belowPinY: pl.y + rOuter + 6 * unit,
+        anchorX: pl.x,
+        anchorY: pl.y,
+        primary: Boolean(pl.primary),
+        txt,
+      });
+    }
+
+    const laid = deoverlapPeerBadges(boxes, [vx0, vy0, vx1, vy1], 4 * unit);
+    for (const b of laid) {
+      if (Math.abs(b.y - b.idealY) > 2 * unit) {
+        const targetY = b.y + b.h < b.anchorY ? b.y + b.h : b.y > b.anchorY ? b.y : b.y + b.h / 2;
+        const targetX = clamp(b.anchorX, b.x + 6 * unit, b.x + b.w - 6 * unit);
+        ctx.beginPath();
+        ctx.moveTo(b.anchorX, b.anchorY + (targetY < b.anchorY ? -rOuter : rOuter));
+        ctx.lineTo(targetX, targetY);
+        ctx.strokeStyle = hlCol;
+        ctx.lineWidth = 1.15 * unit;
+        ctx.globalAlpha = 0.78;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      if (hasRoundRect) ctx.roundRect(b.x, b.y, b.w, b.h, 4 * unit);
+      else ctx.rect(b.x, b.y, b.w, b.h);
+      ctx.fillStyle = c.dark ? "rgba(14,24,36,0.94)" : "rgba(251,246,234,0.96)";
+      ctx.globalAlpha = 0.96;
+      ctx.fill();
+      ctx.strokeStyle = hlCol;
+      ctx.lineWidth = 1.25 * unit;
+      ctx.stroke();
+      ctx.fillStyle = c.pen;
+      ctx.globalAlpha = 1;
+      ctx.fillText(b.txt, b.x + b.w / 2, b.y + b.h - 5.2 * unit);
+    }
+    ctx.restore();
+  }
+
   function drawSplitHover() {
     if (!SP.active || !SP.data || !SP.style) return;
     const hc = el("splitHoverCanvas");
@@ -308,6 +571,11 @@
     const vy1 = clamp((SP.viewH - SP.y) / SP.scale, 0, world[3]);
     const viewBox = [vx0, vy0, Math.max(1, vx1 - vx0), Math.max(1, vy1 - vy0)];
     const peer = SP.hoverPeer || SP.pinnedPeer;
+    // Let hoverFn draw target rings/crosshairs/edge-arrows cleanly while split.js renders collision-free pill badges.
+    const ringOnlyPeer =
+      peer?.places?.length
+        ? { ...peer, places: peer.places.map((pl) => ({ ...pl, name: "", label: "" })) }
+        : peer;
     hoverFn(
       hc,
       c,
@@ -325,9 +593,12 @@
         geom: getSplitGeom(),
         viewBox,
         zoomRatio,
-        peerHighlights: peer,
+        peerHighlights: ringOnlyPeer,
       },
     );
+    if (peer?.places?.length) {
+      drawSplitPeerBadges(hc, c, peer.places, viewBox, SP.lastFactor);
+    }
   }
 
   function renderSplitFrame(ts) {
@@ -483,31 +754,77 @@
     if (!SP.raf && SP.active) SP.raf = requestAnimationFrame(renderSplitFrame);
   }
 
+  // ── #splitSheetMenu ARIA Listbox Helpers ──────────────────────────────────
+  function isSplitSheetMenuOpen() {
+    const menu = el("splitSheetMenu");
+    return Boolean(SP.active && menu && !menu.hidden);
+  }
+
+  function focusSplitSheetOption(opts, index) {
+    if (!opts.length) return;
+    const clamped = ((index % opts.length) + opts.length) % opts.length;
+    for (let i = 0; i < opts.length; i++) opts[i].tabIndex = i === clamped ? 0 : -1;
+    opts[clamped].focus({ preventScroll: true });
+    opts[clamped].scrollIntoView?.({ block: "nearest" });
+  }
+
+  function openSplitSheetMenu({ focus = "selected" } = {}) {
+    const menu = el("splitSheetMenu");
+    const btn = el("splitSheetBtn");
+    if (!menu || !btn || !SP.active) return false;
+    menu.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const opts = [...menu.querySelectorAll('[role="option"]')];
+    if (opts.length) {
+      let targetIdx = 0;
+      if (focus === "last") targetIdx = opts.length - 1;
+      else if (focus === "selected") {
+        const selIdx = opts.findIndex((o) => o.getAttribute("aria-selected") === "true");
+        targetIdx = selIdx >= 0 ? selIdx : 0;
+      }
+      focusSplitSheetOption(opts, targetIdx);
+    }
+    return true;
+  }
+
+  function closeSplitSheetMenu({ restoreFocus = false } = {}) {
+    const menu = el("splitSheetMenu");
+    const btn = el("splitSheetBtn");
+    const wasOpen = Boolean(menu && !menu.hidden);
+    if (menu) menu.hidden = true;
+    btn?.setAttribute("aria-expanded", "false");
+    if (restoreFocus && wasOpen) btn?.focus({ preventScroll: true });
+    return wasOpen;
+  }
+
   function populateSplitPicker() {
     const menu = el("splitSheetMenu");
     const lbl = el("splitSheetLabel");
-    const btn = el("splitSheetBtn");
     if (lbl) lbl.textContent = SP.data ? (MR.shortMapLabel ? MR.shortMapLabel(SP.data) : SP.data.name) : "";
     if (menu) {
       menu.replaceChildren();
+      let firstOpt = null;
+      let anySelected = false;
       for (const w of MR.shelfItems || []) {
         if (w.id === MR.data?.id) continue;
         const opt = document.createElement("button");
         opt.type = "button";
-        opt.role = "option";
+        opt.setAttribute("role", "option");
         opt.className = "split-sheet-opt";
         opt.dataset.sheetId = w.id;
         opt.textContent = MR.shortMapLabel ? MR.shortMapLabel(w) : w.name;
         const active = Boolean(SP.data && w.id === SP.data.id);
         opt.setAttribute("aria-selected", active ? "true" : "false");
+        opt.tabIndex = active ? 0 : -1;
+        if (active) anySelected = true;
+        if (!firstOpt) firstOpt = opt;
         opt.addEventListener("click", () => {
-          menu.hidden = true;
-          btn?.setAttribute("aria-expanded", "false");
+          closeSplitSheetMenu({ restoreFocus: true });
           setSplitSheet(w);
-          MR.syncDynamicUrlHash?.({ preserveView: true });
         });
         menu.append(opt);
       }
+      if (!anySelected && firstOpt) firstOpt.tabIndex = 0;
     }
     const role = el("splitPane")?.querySelector(".split-pane-role");
     if (role && SP.data) {
@@ -534,6 +851,7 @@
     btn.className = "split-notice-btn";
     btn.textContent = "Switch map";
     btn.onclick = () => {
+      updatePeerNotice([], "");
       setSplitSheet(top.sheet, { keepPeer: true });
       if (MR.selectedDiagHit?.event) syncSplitFromEvent(MR.selectedDiagHit.event, { pin: true, allowSwitch: false });
     };
@@ -548,6 +866,10 @@
     }
     const route = MR.parseHashRoute?.();
     const params = route && route.worldId === MR.data.id ? { ...route.params } : {};
+    const ovParam = MR.serializeOverlayParam?.(MR.data);
+    delete params.ov;
+    if (ovParam) params.overlays = ovParam;
+    else delete params.overlays;
     if (SP.active && MR.splitSheetId) params.with = MR.splitSheetId;
     else delete params.with;
     MR.updateUrlHash?.(MR.data.id, { replace, params });
@@ -565,15 +887,36 @@
     if (!keepPeer) {
       SP.hoverPeer = null;
       SP.pinnedPeer = null;
+      SP.primaryPinnedPeer = null;
+      MR.setPrimaryPeerHighlights?.(null);
       updatePeerNotice([], "");
     }
     populateSplitPicker();
-    renderOverlayBarInto(el("splitOverlayBar"), SP.data, () => {
-      clearSplitPlateCache();
-      scheduleSplit(true);
-    });
+    renderOverlayBarInto(
+      el("splitOverlayBar"),
+      el("splitOverlayNoteBar"),
+      SP.data,
+      () => {
+        clearSplitPlateCache();
+        scheduleSplit(true);
+      },
+      () => {
+        if (SP.active) {
+          requestAnimationFrame(() => {
+            updateSplitMetrics();
+            scheduleSplit(true);
+          });
+        }
+      },
+    );
     fitSplit(world, false);
     if (syncUrl) syncSplitHash({ replace: true });
+  }
+
+  function syncHandleOrientation() {
+    const handle = el("splitHandle");
+    if (!handle) return;
+    handle.setAttribute("aria-orientation", window.innerWidth <= 1023 ? "horizontal" : "vertical");
   }
 
   function applySplitRatio() {
@@ -584,6 +927,7 @@
     } else {
       stage.style.removeProperty("--split-primary");
     }
+    syncHandleOrientation();
   }
 
   function bindSplitEvents() {
@@ -616,6 +960,7 @@
 
     vp.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 || SP.pointers.size >= 2) return;
+      if (isSplitSheetMenuOpen()) closeSplitSheetMenu({ restoreFocus: false });
       SP.anim = null;
       const p = localP(e);
       const wx = (p.x - SP.x) / SP.scale, wy = (p.y - SP.y) / SP.scale;
@@ -654,8 +999,8 @@
     });
 
     vp.addEventListener("pointerup", (e) => {
-      if (SP.tap?.hit && SP.pointers.has(e.pointerId)) {
-        syncPrimaryFromSplitHit(SP.tap.hit, true);
+      if (SP.tap && SP.pointers.has(e.pointerId)) {
+        syncPrimaryFromSplitHit(SP.tap.hit || null, true);
       }
       SP.tap = null;
       SP.pointers.delete(e.pointerId);
@@ -671,24 +1016,68 @@
         SP.hoveredHit = null;
         vp.classList.remove("pointer");
         drawSplitHover();
-        MR.setPrimaryPeerHighlights?.(null);
+        MR.setPrimaryPeerHighlights?.(SP.primaryPinnedPeer || null);
       }
     });
 
-    el("splitSheetBtn")?.addEventListener("click", (e) => {
+    const sheetBtn = el("splitSheetBtn");
+    const sheetMenu = el("splitSheetMenu");
+    sheetBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
-      const menu = el("splitSheetMenu");
-      if (!menu) return;
-      const open = menu.hidden;
-      menu.hidden = !open;
-      e.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+      if (isSplitSheetMenuOpen()) closeSplitSheetMenu({ restoreFocus: true });
+      else openSplitSheetMenu({ focus: "selected" });
+    });
+    sheetBtn?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        openSplitSheetMenu({ focus: "selected" });
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        openSplitSheetMenu({ focus: "last" });
+      } else if (e.key === "Escape" && isSplitSheetMenuOpen()) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSplitSheetMenu({ restoreFocus: true });
+      }
+    });
+    sheetMenu?.addEventListener("keydown", (e) => {
+      const opts = [...sheetMenu.querySelectorAll('[role="option"]')];
+      if (!opts.length) return;
+      const curIdx = Math.max(0, opts.indexOf(document.activeElement));
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        focusSplitSheetOption(opts, curIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        focusSplitSheetOption(opts, curIdx - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        focusSplitSheetOption(opts, 0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        focusSplitSheetOption(opts, opts.length - 1);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        opts[curIdx]?.click();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSplitSheetMenu({ restoreFocus: true });
+      } else if (e.key === "Tab") {
+        closeSplitSheetMenu({ restoreFocus: false });
+      }
     });
     document.addEventListener("click", (e) => {
       const wrap = el("splitSheetSelect");
-      const menu = el("splitSheetMenu");
-      if (menu && !menu.hidden && wrap && !wrap.contains(e.target)) {
-        menu.hidden = true;
-        el("splitSheetBtn")?.setAttribute("aria-expanded", "false");
+      if (isSplitSheetMenuOpen() && wrap && !wrap.contains(e.target)) {
+        closeSplitSheetMenu({ restoreFocus: false });
       }
     });
 
@@ -719,12 +1108,13 @@
       e.stopPropagation();
     });
 
-    // Draggable divider (horizontal on desktop, vertical on <=1023px tablet) + keyboard resizing
+    // Draggable divider (horizontal on desktop, vertical on <=1023px tablet/mobile) + keyboard resizing
     if (handle) {
       let dragging = false;
       const isVertical = () => window.innerWidth <= 1023;
       const resizeByRatio = (next) => {
         SP.splitRatio = clamp(next, 0.3, 0.7);
+        SP.userSized = true;
         applySplitRatio();
         MR.updateViewMetrics?.();
         MR.schedule?.(true);
@@ -754,13 +1144,13 @@
       };
       handle.addEventListener("pointerup", stopDrag);
       handle.addEventListener("pointercancel", stopDrag);
-      handle.addEventListener("dblclick", () => resizeByRatio(0.52));
+      handle.addEventListener("dblclick", () => resizeByRatio(window.innerWidth <= 720 ? 0.48 : 0.52));
       handle.addEventListener("keydown", (e) => {
         if (!SP.active) return;
         const delta = e.shiftKey ? 0.08 : 0.03;
         if (e.key === "ArrowLeft" || e.key === "ArrowUp") resizeByRatio(SP.splitRatio - delta);
         else if (e.key === "ArrowRight" || e.key === "ArrowDown") resizeByRatio(SP.splitRatio + delta);
-        else if (e.key === "Home") resizeByRatio(0.52);
+        else if (e.key === "Home") resizeByRatio(window.innerWidth <= 720 ? 0.48 : 0.52);
         else return;
         e.preventDefault();
         e.stopPropagation();
@@ -796,29 +1186,37 @@
     });
   }
 
-  // Bidirectional highlighting: Pane B -> Pane A
-  function syncPrimaryFromSplitHit(hit, clicked) {
-    if (!SP.active || !SP.data || !MR.data) return;
-    if (!hit) {
-      MR.setPrimaryPeerHighlights?.(null);
-      return;
-    }
+  // Bidirectional highlighting: Pane B -> Pane A (supports click-pinning + clean fallback when hit lacks a name)
+  function resolvePrimaryPeerForSplitHit(hit) {
+    if (!hit || !SP.data || !MR.data) return null;
     const primaryChart = MR.data.geography?.chart || "land";
     const splitChart = SP.data.geography?.chart || "land";
     if (primaryChart === "timeline" && splitChart !== "timeline") {
-      const name = (hit.settlement || hit.detail || hit.title)?.name;
-      if (name) {
-        const peer = MR.resolvePlaceOnTimeline?.(name, SP.data, MR.data);
-        MR.setPrimaryPeerHighlights?.(peer?.eventIds?.size ? peer : null);
-      }
-    } else if (primaryChart !== "timeline" && splitChart === "timeline" && hit.kind === "tevent" && hit.event) {
+      const name = (hit.settlement || hit.detail || hit.title || hit.badge)?.name;
+      if (!name) return null;
+      const peer = MR.resolvePlaceOnTimeline?.(name, SP.data, MR.data);
+      return peer?.eventIds?.size ? peer : null;
+    }
+    if (primaryChart !== "timeline" && splitChart === "timeline" && hit.kind === "tevent" && hit.event) {
       const res = MR.resolveEventOnSheet?.(hit.event, MR.data, MR.routes);
-      MR.setPrimaryPeerHighlights?.(res?.places?.length || res?.routeIndices?.size ? res : null);
-      if (clicked && res?.places?.length) {
-        const p = res.places[0];
+      return res?.places?.length || res?.routeIndices?.size ? res : null;
+    }
+    return null;
+  }
+
+  function syncPrimaryFromSplitHit(hit, clicked) {
+    if (!SP.active || !SP.data || !MR.data) return;
+    const peer = resolvePrimaryPeerForSplitHit(hit);
+    if (clicked) {
+      SP.primaryPinnedPeer = peer;
+      MR.setPrimaryPeerHighlights?.(SP.primaryPinnedPeer);
+      if (peer?.places?.length) {
+        const p = peer.places[0];
         MR.panToWorldPoint?.(p.x, p.y);
       }
+      return;
     }
+    MR.setPrimaryPeerHighlights?.(peer || SP.primaryPinnedPeer || null);
   }
 
   // Bidirectional highlighting: Pane A -> Pane B
@@ -828,7 +1226,7 @@
     if (!events.length) {
       if (pin) SP.pinnedPeer = null;
       else SP.hoverPeer = null;
-      updatePeerNotice([], "");
+      if (!SP.pinnedPeer) updatePeerNotice([], "");
       drawSplitHover();
       return;
     }
@@ -863,12 +1261,11 @@
       syncSplitFromEvent(hit.event, { pin, allowSwitch: pin });
     } else if (primaryChart !== "timeline" && splitChart === "timeline") {
       const name = (hit.settlement || hit.detail || hit.title || hit.badge)?.name;
-      if (name) {
-        const peer = MR.resolvePlaceOnTimeline?.(name, MR.data, SP.data);
-        if (pin) SP.pinnedPeer = peer?.eventIds?.size ? peer : null;
-        else SP.hoverPeer = peer?.eventIds?.size ? peer : null;
-        drawSplitHover();
-      }
+      const peer = name ? MR.resolvePlaceOnTimeline?.(name, MR.data, SP.data) : null;
+      const resolved = peer?.eventIds?.size ? peer : null;
+      if (pin) SP.pinnedPeer = resolved;
+      else SP.hoverPeer = resolved;
+      drawSplitHover();
     }
   }
 
@@ -882,12 +1279,13 @@
     SP.active = true;
     MR.splitActive = true;
     MR.splitSheetId = partner.id;
+    if (!SP.userSized) SP.splitRatio = window.innerWidth <= 720 ? 0.48 : 0.52;
     el("stage")?.classList.add("split-active");
-    el("splitHandle").hidden = false;
-    el("splitPane").hidden = false;
+    if (el("splitHandle")) el("splitHandle").hidden = false;
+    if (el("splitPane")) el("splitPane").hidden = false;
     // Auto-collapse inspector drawer below 1360px so both museum plates get generous width
     if (window.innerWidth < 1360 && !el("drawer")?.classList.contains("collapsed")) {
-      MR.setDrawerOpen?.(false);
+      MR.setDrawerCollapsed?.(true);
     }
     applySplitRatio();
     setSplitSheet(partner, { syncUrl: !fromHash });
@@ -908,18 +1306,54 @@
     SP.active = false;
     MR.splitActive = false;
     MR.splitSheetId = null;
+    splitReliefGen++;
+    if (SP.raf) {
+      cancelAnimationFrame(SP.raf);
+      SP.raf = 0;
+    }
+    if (SP.settleTimer) {
+      clearTimeout(SP.settleTimer);
+      SP.settleTimer = 0;
+    }
+    SP.anim = null;
+    SP.pointers.clear();
+    SP.tap = null;
     SP.data = null;
     SP.hoverPeer = null;
     SP.pinnedPeer = null;
+    SP.primaryPinnedPeer = null;
     SP.hoveredHit = null;
+    closeSplitSheetMenu({ restoreFocus: false });
+    updatePeerNotice([], "");
+    const splitOv = el("splitOverlayBar");
+    if (splitOv) {
+      splitOv.hidden = true;
+      splitOv.replaceChildren();
+    }
+    const splitOvNote = el("splitOverlayNoteBar");
+    if (splitOvNote) {
+      splitOvNote.hidden = true;
+      splitOvNote.replaceChildren();
+    }
     MR.setPrimaryPeerHighlights?.(null);
     el("stage")?.classList.remove("split-active");
+    el("stage")?.classList.remove("is-resizing-split");
     applySplitRatio();
     if (el("splitHandle")) el("splitHandle").hidden = true;
     if (el("splitPane")) el("splitPane").hidden = true;
     updateSplitButton();
     clearSplitPlateCache();
-    if (SP.activeRelief.bitmap) { SP.activeRelief.bitmap.close?.(); SP.activeRelief = { worldId: null, bitmap: null, url: null, isHd: false }; }
+    for (const cid of ["splitBaseCanvas", "splitOverlayCanvas", "splitHoverCanvas"]) {
+      const cv = el(cid);
+      if (cv) {
+        cv.width = 0;
+        cv.height = 0;
+      }
+    }
+    if (SP.activeRelief.bitmap) {
+      SP.activeRelief.bitmap.close?.();
+      SP.activeRelief = { worldId: null, bitmap: null, url: null, isHd: false };
+    }
     if (!fromHash) syncSplitHash({ replace: true });
     requestAnimationFrame(() => {
       MR.updateViewMetrics?.();
@@ -933,6 +1367,11 @@
     const oldSplit = SP.data;
     SP.swapping = true;
     try {
+      SP.pinnedPeer = null;
+      SP.hoverPeer = null;
+      SP.primaryPinnedPeer = null;
+      MR.setPrimaryPeerHighlights?.(null);
+      MR.onPrimarySelectChange?.(null);
       MR.selectCompanion?.(oldSplit);
       setSplitSheet(oldPrimary, { syncUrl: true });
     } finally {
@@ -949,8 +1388,11 @@
     btn.setAttribute("aria-pressed", String(SP.active));
     if (canSplit) {
       const isTl = MR.data.geography?.chart === "timeline";
+      const text = SP.active ? "Close split" : isTl ? "Side-by-side map" : "Side-by-side timeline";
       const lbl = btn.querySelector(".split-btn-label");
-      if (lbl) lbl.textContent = SP.active ? "Close split" : isTl ? "Side-by-side map" : "Side-by-side timeline";
+      if (lbl) lbl.textContent = text;
+      btn.setAttribute("aria-label", text);
+      btn.title = SP.active ? "Close side-by-side view" : "View timeline and map side by side with independent zoom";
     }
     if (SP.swapping) return;
     if (SP.active && (!canSplit || SP.data?.title !== MR.data?.title)) {
@@ -973,6 +1415,21 @@
   MR.closeSplit = closeSplit;
   MR.swapSplit = swapSplit;
   MR.updateSplitButton = updateSplitButton;
+  MR.isSplitSheetMenuOpen = isSplitSheetMenuOpen;
+  MR.closeSplitSheetMenu = closeSplitSheetMenu;
+  MR.onSplitViewportResize = function onSplitViewportResize() {
+    if (!SP.active) return;
+    syncHandleOrientation();
+    if (!SP.userSized) {
+      const targetRatio = window.innerWidth <= 720 ? 0.48 : 0.52;
+      if (Math.abs(SP.splitRatio - targetRatio) > 0.001) {
+        SP.splitRatio = targetRatio;
+        applySplitRatio();
+      }
+    }
+    updateSplitMetrics();
+    scheduleSplit(true);
+  };
   MR.clearSplitCaches = function clearSplitCaches() {
     clearSplitPlateCache();
     SP.lastGeom = null;
@@ -1002,4 +1459,5 @@
     scheduleSplit(true);
   };
   MR.getSplitState = () => SP;
+  MR._deoverlapPeerBadges = deoverlapPeerBadges;
 })(window._MR);

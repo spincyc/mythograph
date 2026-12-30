@@ -3,31 +3,6 @@
   "group": "wizard-knight",
   "candidates": [
     {
-      "id": "wizard-knight-worlds",
-      "level": "series",
-      "work_ids": [
-        "the-knight",
-        "the-wizard"
-      ],
-      "question": "How do the seven worlds hang together, and by what ways does anyone get from one to the next?",
-      "form": "elevation",
-      "idea": "The worlds hang one inside another like a great well that is cut open from its mouth to its bottom. Light without end fills the mouth. Each world below is a smaller ring of land and sky and has the world above for its heaven, down to one cold speck where the most low god waits. A few ways go through: the Tower of Glas, whose foot stands in the sea of Aelfrice and whose top is an island in Mythgarthr, the Mountain of Fire, the stairs under Thortower, and the flight up to Skai.",
-      "decision": "admitted",
-      "reason": "Everything else in both volumes depends on which world lies over which, and only a cut from Skai down to Niflheim can show that the Tower of Glas stands in two of them."
-    },
-    {
-      "id": "wizard-knight-helm",
-      "level": "volume",
-      "work_ids": [
-        "the-wizard"
-      ],
-      "question": "What are the people around Able when he looks at them through the old helm?",
-      "form": "elevation",
-      "idea": "The sheet is the inside of an old iron helm, black and close. One long eye slit runs across it, and in its light stand the people whom Able looks at: a thing of fire and filth, a dog of gold, a princess who is a snake below the skirt, a queen who is a puppet of leaves, a king who is a bright shadow. Scratched into the iron under each is the same one as everybody else sees them. Where Bold Berthold sat beside Gerda, the man in the light is only an outline.",
-      "decision": "admitted",
-      "reason": "The old helm settles what Uri, Gylf, Morcaine and Disiri are, and leaves Ben in Bold Berthold’s place unexplained. No map or tree can show somebody twice at one glance, and a view through the slit can."
-    },
-    {
       "id": "wizard-knight-timeline",
       "level": "series",
       "work_ids": [
@@ -36,7 +11,8 @@
       ],
       "question": "How much of Sir Able is still the boy who ran into the woods?",
       "form": "timeline:chronicle",
-      "idea": "A long river runs from an autumn wood in America to the last battlefield. On its bank stands Able as the world sees him: a boy with a branch, a boy with the size of a man, kept in Disiri’s cave, a knight caught as he falls out of the sky, a hero with twenty years of Skai behind him, a sword at a fat man’s back, a healer. In the water under every one of them stands the same boy, because that is what he calls himself. Where the years are lost the bank breaks off. Only at the last dawn does the water show a grim warrior.",
+      "tier": "timeline",
+      "idea": "A multi-world chronicle across five eras and four realm tracks—Skai, Mythgarthr, the lower worlds of Aelfrice, Muspel, and Niflheim, and the frame of America and the letter to Ben—from the cabin and Disiri’s cave through the lost years in Glas and Muspel, twenty years in Skai, Utgard, and the Greenflood to Able’s closing farewell, with story time set against reading order, theaters, volumes, and character lifelines.",
       "decision": "admitted",
       "reason": "Able loses years under Glas and in Muspel and lives through twenty in Skai. A reader cannot add that up while reading, and the boy who stays the same in the water says what it means.",
       "parts": [
@@ -53,31 +29,6 @@
       ]
     },
     {
-      "id": "wizard-knight-utgard",
-      "level": "volume",
-      "work_ids": [
-        "the-wizard"
-      ],
-      "question": "Who stabs the king of the giants in the dark, and how do a few small people stay alive in his castle?",
-      "form": "elevation",
-      "idea": "The castle of the giants stands cut open, and the people in it are no bigger than mice. In the yard two knights fight two giants while the torches go out one by one, and somebody without a face stands behind the king. Inside the keep the king bleeds in a bed as large as a house, knights hold one iron door, and a boy climbs down an icy wall. One narrow pale door stands ajar, and behind it lies a manor among marigolds, with a way down to the sea.",
-      "decision": "admitted",
-      "reason": "A third of the second volume is spent in Utgard, and nobody who reads it knows where Toug climbs, where the king bleeds and who stood behind him. A cutaway shows the giants at their true size."
-    },
-    {
-      "id": "wizard-knight-oaths",
-      "level": "series",
-      "work_ids": [
-        "the-knight",
-        "the-wizard"
-      ],
-      "question": "Who has borne the sword Eterne, and why do the dead come when she is drawn?",
-      "form": "elevation",
-      "idea": "Two naked swords lie crossed over the whole sheet. The broad black one is Eterne, and out of her edge rise the dead knights who once bore her, faint at the back and nearly solid in front. The narrow one shines gray and is covered with small letters. Along each blade stand those who carry it, from the smith with the white-hot steel and from the chest with seven chains, until the two cross in the king’s tent and Able and Arnthor give each other what they have.",
-      "decision": "admitted",
-      "reason": "The promise of Eterne runs from Disiri to the king’s tent, and two crossed swords show the exchange with Arnthor better than any list of owners."
-    },
-    {
       "id": "wizard-knight-mythgarthr",
       "level": "series",
       "work_ids": [
@@ -86,6 +37,7 @@
       ],
       "question": "By what way does Able go from the island where he wakes to the giants in the ice, and from there to the last river?",
       "form": "land",
+      "tier": "atlas",
       "idea": "We look at the land from the western sea, with the north on our left. One coast runs across the whole sheet, from the frozen plain and the blue towers of Utgard at one end to a mountain with snow on it and fire in it at the other, and the last river lies beyond. His way is one unbroken thread. In the first volume it goes from the sea up into the ice, and in the second from the ice down to the fire.",
       "decision": "admitted",
       "reason": "The book has no map and speaks of directions all the time. Only a land seen whole shows that the first volume climbs to Utgard and the second goes from there to the Greenflood.",
@@ -105,6 +57,33 @@
       ]
     },
     {
+      "id": "wizard-knight-worlds",
+      "level": "series",
+      "work_ids": [
+        "the-knight",
+        "the-wizard"
+      ],
+      "question": "How do the seven worlds hang together, and by what ways does anyone get from one to the next?",
+      "form": "elevation",
+      "tier": "atlas",
+      "idea": "The worlds hang one inside another like a great well that is cut open from its mouth to its bottom. Light without end fills the mouth. Each world below is a smaller ring of land and sky and has the world above for its heaven, down to one cold speck where the most low god waits. A few ways go through: the Tower of Glas, whose foot stands in the sea of Aelfrice and whose top is an island in Mythgarthr, the Mountain of Fire, the stairs under Thortower, and the flight up to Skai.",
+      "decision": "admitted",
+      "reason": "Everything else in both volumes depends on which world lies over which, and only a cut from Skai down to Niflheim can show that the Tower of Glas stands in two of them."
+    },
+    {
+      "id": "wizard-knight-utgard",
+      "level": "volume",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "question": "Who stabs the king of the giants in the dark, and how do a few small people stay alive in his castle?",
+      "form": "elevation",
+      "tier": "atlas",
+      "idea": "The castle of the giants stands cut open, and the people in it are no bigger than mice. In the yard two knights fight two giants while the torches go out one by one, and somebody without a face stands behind the king. Inside the keep the king bleeds in a bed as large as a house, knights hold one iron door, and a boy climbs down an icy wall. One narrow pale door stands ajar, and behind it lies a manor among marigolds, with a way down to the sea.",
+      "decision": "admitted",
+      "reason": "A third of the second volume is spent in Utgard, and nobody who reads it knows where Toug climbs, where the king bleeds and who stood behind him. A cutaway shows the giants at their true size."
+    },
+    {
       "id": "wizard-knight-genealogy",
       "level": "series",
       "work_ids": [
@@ -113,9 +92,37 @@
       ],
       "question": "Whose brother is Able, and who else in the story is a child of two worlds?",
       "form": "elevation",
+      "tier": "relations",
       "idea": "Three old trees stand in one meadow, and each carries a branch that was cut in another world and bound into it. On the tree of Griffinsford the strange branch is spiny orange, and Able sits on it; the branch that had to make room for it lies in the grass of America. On the kings’ tree one limb burns, for the mother was a dragon of Muspel. On the giants’ tree of ice one twig is green, because a woman of Griffinsford bore Hela and Heimir. A mother or a brother whom the book leaves in doubt is only an outline.",
       "decision": "admitted",
       "reason": "Able, Arnthor, Morcaine, Setr, Hela and Heimir have one thing in common, and a tree with strange branches says it at once. Lines of descent show a changed child as no scene can."
+    },
+    {
+      "id": "wizard-knight-helm",
+      "level": "volume",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "question": "What are the people around Able when he looks at them through the old helm?",
+      "form": "elevation",
+      "tier": "structure",
+      "idea": "The sheet is the inside of an old iron helm, black and close. One long eye slit runs across it, and in its light stand the people whom Able looks at: a thing of fire and filth, a dog of gold, a princess who is a snake below the skirt, a queen who is a puppet of leaves, a king who is a bright shadow. Scratched into the iron under each is the same one as everybody else sees them. Where Bold Berthold sat beside Gerda, the man in the light is only an outline.",
+      "decision": "admitted",
+      "reason": "The old helm settles what Uri, Gylf, Morcaine and Disiri are, and leaves Ben in Bold Berthold’s place unexplained. No map or tree can show somebody twice at one glance, and a view through the slit can."
+    },
+    {
+      "id": "wizard-knight-oaths",
+      "level": "series",
+      "work_ids": [
+        "the-knight",
+        "the-wizard"
+      ],
+      "question": "Who has borne the sword Eterne, and why do the dead come when she is drawn?",
+      "form": "elevation",
+      "tier": "structure",
+      "idea": "Two naked swords lie crossed over the whole sheet. The broad black one is Eterne, and out of her edge rise the dead knights who once bore her, faint at the back and nearly solid in front. The narrow one shines gray and is covered with small letters. Along each blade stand those who carry it, from the smith with the white-hot steel and from the chest with seven chains, until the two cross in the king’s tent and Able and Arnthor give each other what they have.",
+      "decision": "admitted",
+      "reason": "The promise of Eterne runs from Disiri to the king’s tent, and two crossed swords show the exchange with Arnthor better than any list of owners."
     },
     {
       "id": "wizard-knight-glas",
@@ -324,7 +331,7 @@
         ]
       },
       "decision": "rejected",
-      "reason": "The set for Pirate Freedom has such a sheet already. Here each great riddle has a place where it can be seen: the killer without a face, Ben in the helm, the mother in outline."
+      "reason": "Unreliable-narrator riddle boards stay strictly archival in structures.json rather than visual plates; each canonical scene already stands on the castle, helm, and kinship plates."
     },
     {
       "id": "wizard-knight-thortower",

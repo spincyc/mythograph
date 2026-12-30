@@ -32,7 +32,7 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.doesNotMatch(next.readme, /\b0 in studies/);
   const local = model.worlds.reduce((n, w) => n + w.books.length, 0);
   assert.match(next.readme, new RegExp(`673 distinct selections.*${local} local records`));
-  assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*401 entries/);
+  assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*399 entries/);
   const spatial = model.worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
   const spatialRoutes = spatial.flatMap(w => w.books.flatMap(b => b.routes));
   const spatialEntries = spatialRoutes.length;

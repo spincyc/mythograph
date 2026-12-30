@@ -31,23 +31,23 @@ const AtlasOverlays = ((base) => {
   };
 
   const INK_DASH = {
-    current: [6, 3],
-    barrier: [2, 2.5],
-    fault: [8, 2.5, 1.5, 2.5],
-    front: [5, 2],
-    zone: [3, 3],
-    route: [4, 2],
-    annotation: [2, 3],
+    current: [9, 3.2],
+    barrier: [1.4, 2.6],
+    fault: [10, 2.4, 1.6, 2.4],
+    front: [6, 2.2, 6, 2.2, 1.4, 2.2],
+    zone: [3.5, 3.5],
+    route: [12, 2.5, 3, 2.5],
+    annotation: [1.2, 4.2],
   };
 
   const INK_HATCH = {
     current: "dots",
-    barrier: "diag",
+    barrier: "vert",
     fault: "cross",
     front: "diag",
     zone: "horiz",
     route: "dots",
-    annotation: "dots",
+    annotation: "horiz",
   };
 
   const KIND_DEFAULTS = {
@@ -131,9 +131,18 @@ const AtlasOverlays = ((base) => {
     const kd = KIND_DEFAULTS[kind];
     const ink = Boolean(c?.ink);
     const dark = Boolean(c?.dark);
+    const relief = Boolean(!ink && !dark && (c?.usesRelief || c?.base === "raster"));
+    const reliefBoost = relief && (kind === "barrier" || kind === "route" || kind === "front" || kind === "zone");
     const baseColor = ov?.color || LIGHT_PALETTE[kind] || LIGHT_PALETTE.current;
-    const color = adaptColor(c, baseColor, LIGHT_PALETTE[kind]);
-    const halo = c?.paper || (dark ? "#0f2942" : "#f7e9c4");
+    let color = adaptColor(c, baseColor, LIGHT_PALETTE[kind]);
+    if (relief) {
+      // Deepen muted mid-tones subtly so overlays cut cleanly across shaded hillshade without clashing.
+      const rgb = parseHex(color);
+      if (rgb && luma(rgb) > 0.34) {
+        color = rgbToHex(rgb[0] * 0.82, rgb[1] * 0.82, rgb[2] * 0.82);
+      }
+    }
+    const halo = relief ? "#fbf8ef" : c?.paper || (dark ? "#0f2942" : "#f7e9c4");
     let dash = null;
     if (Array.isArray(ov?.dash) && ov.dash.length) {
       dash = ov.dash.slice();
@@ -142,10 +151,35 @@ const AtlasOverlays = ((base) => {
     } else if (kd.dash) {
       dash = kd.dash.slice();
     }
-    const fillOpacity = ink ? 0.07 : dark ? opRound(Math.min(0.22, kd.fillOpacity * 1.18)) : kd.fillOpacity;
-    const lineOpacity = ink ? 0.84 : dark ? opRound(Math.min(0.92, kd.lineOpacity + 0.08)) : kd.lineOpacity;
-    const strokeOpacity = ink ? 0.72 : dark ? opRound(Math.min(0.88, kd.strokeOpacity + 0.1)) : kd.strokeOpacity;
-    const hatchOpacity = ink ? 0.11 : dark ? 0.2 : 0.16;
+    const fillOpacity = ink
+      ? 0.07
+      : dark
+        ? opRound(Math.min(0.22, kd.fillOpacity * 1.18))
+        : reliefBoost
+          ? opRound(Math.min(0.26, kd.fillOpacity * 1.55))
+          : relief
+            ? opRound(Math.min(0.22, kd.fillOpacity * 1.3))
+            : kd.fillOpacity;
+    const lineOpacity = ink
+      ? 0.86
+      : dark
+        ? opRound(Math.min(0.92, kd.lineOpacity + 0.08))
+        : reliefBoost
+          ? opRound(Math.min(0.96, Math.max(0.9, kd.lineOpacity + 0.14)))
+          : relief
+            ? opRound(Math.min(0.92, kd.lineOpacity + 0.1))
+            : kd.lineOpacity;
+    const strokeOpacity = ink
+      ? 0.74
+      : dark
+        ? opRound(Math.min(0.88, kd.strokeOpacity + 0.1))
+        : reliefBoost
+          ? opRound(Math.min(0.94, Math.max(0.84, kd.strokeOpacity + 0.18)))
+          : relief
+            ? opRound(Math.min(0.88, kd.strokeOpacity + 0.12))
+            : kd.strokeOpacity;
+    const hatchOpacity = ink ? 0.11 : dark ? 0.2 : reliefBoost ? 0.28 : relief ? 0.22 : 0.16;
+    const width = reliefBoost ? round(Math.max(2.35, kd.width * 1.24)) : relief ? round(kd.width * 1.12) : kd.width;
     return {
       kind,
       color,
@@ -153,7 +187,7 @@ const AtlasOverlays = ((base) => {
       fill: color,
       halo,
       dash,
-      width: kd.width,
+      width,
       lineOpacity,
       fillOpacity,
       strokeOpacity,
@@ -163,6 +197,8 @@ const AtlasOverlays = ((base) => {
       labelHalo: halo,
       ink,
       dark,
+      relief,
+      reliefBoost,
     };
   }
 
@@ -327,17 +363,18 @@ const AtlasOverlays = ((base) => {
     return null;
   }
 
-  function lineLabelPlacement(samples, totalLen, scale) {
+  function lineLabelPlacement(samples, totalLen, scale, labelLen = 0) {
     const mid = sampleAtDist(samples, totalLen * 0.5);
     if (!mid) return null;
     let angle = (Math.atan2(mid.ty, mid.tx) * 180) / Math.PI;
     if (angle > 90) angle -= 180;
     else if (angle < -90) angle += 180;
-    // Keep very steep lines readable horizontally rather than upside-down/cramped.
-    const flat = Math.abs(angle) > 64;
+    // Keep steep or long route labels horizontal so they remain crisp and readable on-map.
+    const maxAngle = labelLen > 18 ? 42 : 58;
+    const flat = Math.abs(angle) > maxAngle;
     const nx = flat ? 0 : mid.ny > 0 ? -mid.nx : mid.nx;
     const ny = flat ? -1 : mid.ny > 0 ? -mid.ny : mid.ny;
-    const off = 6.2 * scale;
+    const off = 9.2 * scale;
     return {
       x: mid.x + nx * off,
       y: mid.y + ny * off,
@@ -424,9 +461,10 @@ const AtlasOverlays = ((base) => {
   function svgHatchPattern(id, hatch, strokeColor, opacity) {
     const op = opRound(opacity);
     if (hatch === "diag") {
+      // Width 10.61 at +45deg matches Canvas2D 15x15 diagonal tile pitch (15 / sqrt(2) = 10.61) and direction (\).
       return (
-        `<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
-        `<path d="M0 6H12" stroke="${strokeColor}" stroke-width=".58" opacity="${op}"/></pattern>`
+        `<pattern id="${id}" width="10.61" height="10.61" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+        `<path d="M0 5.31H10.61" stroke="${strokeColor}" stroke-width=".48" opacity="${op}"/></pattern>`
       );
     }
     if (hatch === "cross") {
@@ -511,16 +549,29 @@ const AtlasOverlays = ((base) => {
   }
 
   function svgLabel(label, x, y, size, st, scale, angle = 0, tracking = 0.35) {
-    const haloW = round((st.ink ? 2.8 : 2.5) * scale);
-    const haloOp = st.dark ? 0.86 : st.ink ? 0.96 : 0.88;
+    const haloW = round((st.ink ? 3.2 : st.relief ? 3.4 : 2.9) * scale);
+    const haloOp = st.dark ? 0.9 : st.ink ? 0.98 : st.relief ? 0.95 : 0.9;
     const rot = Math.abs(angle) > 0.5 ? ` transform="rotate(${round(angle)} ${round(x)} ${round(y)})"` : "";
     const track = tracking > 0 ? ` letter-spacing="${round(tracking * scale)}"` : "";
-    return text(
-      label,
-      x,
-      y,
-      size,
-      `font-style="italic" font-weight="600" text-anchor="middle" fill="${st.labelColor}" paint-order="stroke" stroke="${st.labelHalo}" stroke-width="${haloW}" stroke-opacity="${haloOp}" stroke-linejoin="round" opacity=".92"${track}${rot}`,
+    const estW = Math.max(size * 2.2, String(label).length * (size * 0.54 + tracking * scale) + 12 * scale);
+    const pillH = size * 1.34;
+    const rx = round(pillH * 0.34);
+    const px = round(x - estW * 0.5);
+    const py = round(y - size * 0.95);
+    const pillOp = st.dark ? 0.8 : st.ink ? 0.88 : st.relief ? 0.86 : 0.78;
+    const borderOp = st.ink ? 0.42 : st.relief ? 0.52 : 0.36;
+    const pill =
+      `<rect x="${px}" y="${py}" width="${round(estW)}" height="${round(pillH)}" rx="${rx}"` +
+      ` fill="${st.labelHalo}" fill-opacity="${pillOp}" stroke="${st.stroke}" stroke-width="${round(0.65 * scale)}" stroke-opacity="${borderOp}"${rot}/>`;
+    return (
+      pill +
+      text(
+        label,
+        x,
+        y,
+        size,
+        `font-style="italic" font-weight="600" text-anchor="middle" fill="${st.labelColor}" paint-order="stroke" stroke="${st.labelHalo}" stroke-width="${haloW}" stroke-opacity="${haloOp}" stroke-linejoin="round" opacity=".96"${track}${rot}`,
+      )
     );
   }
 
@@ -530,7 +581,7 @@ const AtlasOverlays = ((base) => {
     const visible = filterOverlays(overlays, opts);
     if (!visible.length) return "";
     const zoomRatio = Math.max(1, opts.zoomRatio ?? 1);
-    const ss = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.56) : 1;
+    const ss = zoomRatio > 1 ? 1 / Math.pow(zoomRatio, 0.56) : 1;
     const hatchDefs = new Map();
     const ensureHatchId = (hatch, color, op) => {
       const safeCol = String(color).replace(/[^a-z0-9]/gi, "");
@@ -551,6 +602,9 @@ const AtlasOverlays = ((base) => {
       let lineOut = "";
       let markerOut = "";
       let labelOut = "";
+      let hasExplicitLabel = false;
+      let bestLine = null;
+      let bestPoly = null;
 
       // 1. Polygons (underneath lines & markers)
       if (Array.isArray(ov.polygons)) {
@@ -558,11 +612,18 @@ const AtlasOverlays = ((base) => {
           const pg = ov.polygons[pi];
           if (!pg || !pg.points || pg.points.length < 3) continue;
           if ((pg.minZoom ?? 1) > zoomRatio) continue;
+          if (!bestPoly) bestPoly = pg;
           const d = pg.smooth ? smoothPolyPath(pg.points, true) : pointsToPath(pg.points, true);
           const fillCol = pg.fill ? adaptColor(c, pg.fill, st.fill) : st.fill;
           const strokeCol = pg.stroke ? adaptColor(c, pg.stroke, st.stroke) : st.stroke;
           const rawFillOp = pg.opacity !== undefined ? pg.opacity : st.fillOpacity;
-          const fillOp = st.ink ? opRound(Math.min(0.12, Math.min(rawFillOp * 0.5, 0.08))) : opRound(rawFillOp);
+          const fillOp = st.ink
+            ? opRound(Math.min(0.12, Math.min(rawFillOp * 0.5, 0.08)))
+            : st.reliefBoost
+              ? opRound(Math.min(0.3, Math.max(rawFillOp * 1.85, 0.17)))
+              : st.relief
+                ? opRound(Math.min(0.24, Math.max(rawFillOp * 1.35, 0.13)))
+                : opRound(rawFillOp);
           if (fillOp > 0) {
             polyOut += path(d, `fill="${fillCol}" fill-opacity="${fillOp}" stroke="none"`);
           }
@@ -573,19 +634,28 @@ const AtlasOverlays = ((base) => {
             const patId = ensureHatchId(hatch, hCol, hOp);
             if (patId) polyOut += path(d, `fill="url(#${patId})" stroke="none"`);
           }
-          const strokeW = round((pg.width ?? st.width * 0.72) * ss);
+          const rawStrokeW = pg.width ?? st.width * 0.72;
+          const strokeW = round((st.reliefBoost ? Math.max(rawStrokeW * 1.35, 1.8) : rawStrokeW) * ss);
           const dash = pg.dash ?? st.dash;
           const dashAttr = dash && dash.length ? ` stroke-dasharray="${formatDash(dash, ss)}"` : "";
-          const strokeOp = pg.stroke
+          const baseStrokeOp = pg.stroke
             ? opRound(pg.opacity !== undefined ? Math.min(0.92, Math.max(st.strokeOpacity, pg.opacity * 2.2)) : st.strokeOpacity)
             : st.strokeOpacity;
+          const strokeOp = st.reliefBoost ? opRound(Math.max(baseStrokeOp, 0.84)) : baseStrokeOp;
+          if (st.relief) {
+            polyOut += path(
+              d,
+              `fill="none" stroke="${st.halo}" stroke-width="${round(strokeW + 1.8 * ss)}" stroke-opacity="0.72" stroke-linejoin="round" stroke-linecap="round"`,
+            );
+          }
           polyOut += path(
             d,
             `fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-opacity="${strokeOp}" stroke-linejoin="round" stroke-linecap="round"${dashAttr}`,
           );
           if (pg.label) {
+            hasExplicitLabel = true;
             const [lx, ly] = polygonLabelPoint(pg.points);
-            labelOut += svgLabel(pg.label, lx, ly + 3 * ss, 9.4 * ss, st, ss, 0, 0.5);
+            labelOut += svgLabel(pg.label, lx, ly + 4 * ss, 12.6 * ss, st, ss, 0, 0.45);
           }
         }
       }
@@ -600,10 +670,13 @@ const AtlasOverlays = ((base) => {
           const { cubics, samples, totalLen } = lineSamples(ln.points, Boolean(ln.smooth), closed);
           const d = ln.smooth ? cubicsToPath(cubics, closed) : pointsToPath(ln.points, closed);
           if (!d) continue;
-          const w = round((ln.width ?? st.width) * ss);
-          const haloW = round(w + 1.45 * ss);
-          const op = opRound(ln.opacity !== undefined ? ln.opacity : st.lineOpacity);
-          const haloOp = opRound((st.dark ? 0.34 : st.ink ? 0.72 : 0.48) * Math.min(1, op / 0.65));
+          if (!bestLine || totalLen > bestLine.totalLen) bestLine = { samples, totalLen };
+          const rawW = ln.width ?? st.width;
+          const w = round((st.reliefBoost ? Math.max(rawW * 1.25, 2.3) : st.relief ? rawW * 1.12 : rawW) * ss);
+          const haloW = round(w + (st.relief ? 2.6 : 1.55) * ss);
+          const rawOp = ln.opacity !== undefined ? ln.opacity : st.lineOpacity;
+          const op = opRound(st.reliefBoost ? Math.min(0.96, Math.max(rawOp, 0.9)) : st.relief ? Math.min(0.94, rawOp + 0.1) : rawOp);
+          const haloOp = opRound((st.dark ? 0.38 : st.ink ? 0.76 : st.relief ? 0.84 : 0.52) * Math.min(1, op / 0.65));
           const dash = ln.dash ?? st.dash;
           const dashAttr = dash && dash.length ? ` stroke-dasharray="${formatDash(dash, ss)}"` : "";
           lineOut +=
@@ -612,7 +685,7 @@ const AtlasOverlays = ((base) => {
 
           const acc = lineAccents(st.kind, samples, totalLen, ss);
           if (acc) {
-            const accOp = opRound(Math.min(0.95, op * 0.9));
+            const accOp = opRound(Math.min(0.96, op * 0.92));
             if (acc.type === "chevrons") {
               let cd = "";
               for (let k = 0; k < acc.items.length; k++) {
@@ -644,9 +717,10 @@ const AtlasOverlays = ((base) => {
           }
 
           if (ln.label) {
-            const place = lineLabelPlacement(samples, totalLen, ss);
+            hasExplicitLabel = true;
+            const place = lineLabelPlacement(samples, totalLen, ss, ln.label.length);
             if (place) {
-              labelOut += svgLabel(ln.label, place.x, place.y, 8.6 * ss, st, ss, place.angle, 0.35);
+              labelOut += svgLabel(ln.label, place.x, place.y, 11.8 * ss, st, ss, place.angle, 0.32);
             }
           }
         }
@@ -663,8 +737,20 @@ const AtlasOverlays = ((base) => {
           const shape = resolveMarkerShape(mk.kind, st.kind);
           markerOut += markerSVG(shape, mx, my, r, st, ss);
           if (mk.label) {
-            labelOut += svgLabel(mk.label, mx, my - r - 4.8 * ss, 8.5 * ss, st, ss, 0, 0.25);
+            hasExplicitLabel = true;
+            labelOut += svgLabel(mk.label, mx, my - r - 6.4 * ss, 11.4 * ss, st, ss, 0, 0.24);
           }
+        }
+      }
+
+      // 4. Route fallback label: render ov.label on-map when a route overlay has no child label
+      if (!hasExplicitLabel && st.kind === "route" && ov.label) {
+        if (bestLine && bestLine.totalLen >= 36) {
+          const place = lineLabelPlacement(bestLine.samples, bestLine.totalLen, ss, ov.label.length);
+          if (place) labelOut += svgLabel(ov.label, place.x, place.y, 11.8 * ss, st, ss, place.angle, 0.32);
+        } else if (bestPoly) {
+          const [lx, ly] = polygonLabelPoint(bestPoly.points);
+          labelOut += svgLabel(ov.label, lx, ly + 4 * ss, 12.2 * ss, st, ss, 0, 0.4);
         }
       }
 
@@ -812,7 +898,9 @@ const AtlasOverlays = ((base) => {
             ? [8, 10]
             : hatch === "dots"
               ? [10, 10]
-              : [12, 12];
+              : hatch === "diag"
+                ? [15, 15]
+                : [12, 12];
       const tile = document.createElement("canvas");
       tile.width = Math.max(1, Math.round(dims[0] * patScale));
       tile.height = Math.max(1, Math.round(dims[1] * patScale));
@@ -824,13 +912,14 @@ const AtlasOverlays = ((base) => {
       tctx.globalAlpha = op;
       tctx.beginPath();
       if (hatch === "diag") {
-        tctx.lineWidth = 0.58;
-        tctx.moveTo(0, dims[1]);
-        tctx.lineTo(dims[0], 0);
-        tctx.moveTo(-dims[0], dims[1]);
-        tctx.lineTo(dims[0], -dims[1]);
-        tctx.moveTo(0, dims[1] * 2);
-        tctx.lineTo(dims[0] * 2, 0);
+        // +45deg top-left -> bottom-right (\) matching SVG rotate(45) & Canvas core.js diagonal tile
+        tctx.lineWidth = 0.48;
+        tctx.moveTo(-dims[0], -dims[1]);
+        tctx.lineTo(dims[0] * 2, dims[1] * 2);
+        tctx.moveTo(0, -dims[1]);
+        tctx.lineTo(dims[0] * 2, dims[1]);
+        tctx.moveTo(-dims[0], 0);
+        tctx.lineTo(dims[0], dims[1] * 2);
         tctx.stroke();
       } else if (hatch === "cross") {
         tctx.lineWidth = 0.48;
@@ -893,7 +982,7 @@ const AtlasOverlays = ((base) => {
       }
       ctx.fill();
     } else {
-      ctx.lineWidth = (hatch === "cross" ? 0.48 : 0.54) * strokeScale;
+      ctx.lineWidth = (hatch === "cross" ? 0.48 : hatch === "diag" ? 0.48 : 0.52) * strokeScale;
       ctx.beginPath();
       if (hatch === "horiz") {
         for (let y = Math.floor(y0 / 8) * 8; y <= y1 + 8; y += 8) {
@@ -906,14 +995,15 @@ const AtlasOverlays = ((base) => {
           ctx.lineTo(x, y1);
         }
       } else {
-        const span = Math.max(x1 - x0, y1 - y0) + 24;
-        const step = 12;
+        const span = Math.max(x1 - x0, y1 - y0) + 30;
+        const step = hatch === "cross" ? 12 : 15;
         for (let d = -span; d <= span * 2; d += step) {
+          // +45deg (\) matching SVG rotate(45)
           ctx.moveTo(x0 + d, y0);
-          ctx.lineTo(x0 + d - span, y0 + span);
+          ctx.lineTo(x0 + d + span, y0 + span);
           if (hatch === "cross") {
-            ctx.moveTo(x0 + d - span, y0);
-            ctx.lineTo(x0 + d, y0 + span);
+            ctx.moveTo(x0 + d, y0);
+            ctx.lineTo(x0 + d - span, y0 + span);
           }
         }
       }
@@ -1046,8 +1136,8 @@ const AtlasOverlays = ((base) => {
   function drawLabelCanvas(ctx, c, label, x, y, size, st, scale, angle = 0, tracking = 0.35) {
     const face = c?.font?.face || "Cartographer, Georgia, serif";
     const hasLS = "letterSpacing" in ctx;
-    const haloW = (st.ink ? 2.8 : 2.5) * scale;
-    const haloOp = (st.dark ? 0.86 : st.ink ? 0.96 : 0.88) * 0.92;
+    const haloW = (st.ink ? 3.2 : st.relief ? 3.4 : 2.9) * scale;
+    const haloOp = (st.dark ? 0.9 : st.ink ? 0.98 : st.relief ? 0.95 : 0.9) * 0.96;
     ctx.save();
     ctx.translate(x, y);
     if (Math.abs(angle) > 0.5) ctx.rotate((angle * Math.PI) / 180);
@@ -1057,12 +1147,34 @@ const AtlasOverlays = ((base) => {
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     if (hasLS) ctx.letterSpacing = round(tracking * scale) + "px";
+    const measuredW = typeof ctx.measureText === "function" ? ctx.measureText(label).width : 0;
+    const estW = Math.max(
+      size * 2.2,
+      (measuredW > 0 ? measuredW : String(label).length * (size * 0.54 + tracking * scale)) + 12 * scale,
+    );
+    const pillH = size * 1.34;
+    const pillR = pillH * 0.34;
+    const px = -estW * 0.5;
+    const py = -size * 0.95;
+    const pillOp = st.dark ? 0.8 : st.ink ? 0.88 : st.relief ? 0.86 : 0.78;
+    const borderOp = st.ink ? 0.42 : st.relief ? 0.52 : 0.36;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") ctx.roundRect(px, py, estW, pillH, pillR);
+    else ctx.rect(px, py, estW, pillH);
+    ctx.fillStyle = st.labelHalo;
+    ctx.globalAlpha = pillOp;
+    ctx.fill();
+    ctx.strokeStyle = st.stroke;
+    ctx.lineWidth = 0.65 * scale;
+    ctx.globalAlpha = borderOp;
+    ctx.stroke();
+
     ctx.strokeStyle = st.labelHalo;
     ctx.lineWidth = haloW;
     ctx.globalAlpha = haloOp;
     ctx.strokeText(label, 0, 0);
     ctx.fillStyle = st.labelColor;
-    ctx.globalAlpha = 0.92;
+    ctx.globalAlpha = 0.96;
     ctx.fillText(label, 0, 0);
     if (hasLS) ctx.letterSpacing = "0px";
     ctx.restore();
@@ -1078,7 +1190,7 @@ const AtlasOverlays = ((base) => {
     if (ac) registerClearHook(ac);
 
     const zoomRatio = Math.max(1, opts.zoomRatio ?? 1);
-    const strokeScale = opts.strokeScale ?? 1 / Math.pow(zoomRatio, 0.56);
+    const strokeScale = opts.strokeScale ?? (zoomRatio > 1 ? 1 / Math.pow(zoomRatio, 0.56) : 1);
     const pxPerWorld = opts.pxPerWorld || 2;
     const view = opts.view || opts.viewBox || null;
     const tracePolyFn = opts.tracePoly || ac?.tracePoly || fallbackTracePoly;
@@ -1095,6 +1207,9 @@ const AtlasOverlays = ((base) => {
       const ov = visible[oi];
       const st = resolveStyle(c, ov);
       const pendingLabels = [];
+      let hasExplicitLabel = false;
+      let bestLine = null;
+      let bestPoly = null;
 
       // 1. Polygons
       if (Array.isArray(ov.polygons)) {
@@ -1104,11 +1219,18 @@ const AtlasOverlays = ((base) => {
           if ((pg.minZoom ?? 1) > zoomRatio) continue;
           const box = polyBox(pg.points);
           if (view && !boxVisFn(box, view, 24)) continue;
+          if (!bestPoly) bestPoly = pg;
 
           const fillCol = pg.fill ? adaptColor(c, pg.fill, st.fill) : st.fill;
           const strokeCol = pg.stroke ? adaptColor(c, pg.stroke, st.stroke) : st.stroke;
           const rawFillOp = pg.opacity !== undefined ? pg.opacity : st.fillOpacity;
-          const fillOp = st.ink ? opRound(Math.min(0.12, Math.min(rawFillOp * 0.5, 0.08))) : opRound(rawFillOp);
+          const fillOp = st.ink
+            ? opRound(Math.min(0.12, Math.min(rawFillOp * 0.5, 0.08)))
+            : st.reliefBoost
+              ? opRound(Math.min(0.3, Math.max(rawFillOp * 1.85, 0.17)))
+              : st.relief
+                ? opRound(Math.min(0.24, Math.max(rawFillOp * 1.35, 0.13)))
+                : opRound(rawFillOp);
 
           const tracePg = () => {
             if (pg.smooth) traceSmoothFn(ctx, pg.points, true);
@@ -1139,11 +1261,22 @@ const AtlasOverlays = ((base) => {
             }
           }
 
-          const strokeW = (pg.width ?? st.width * 0.72) * strokeScale;
+          const rawStrokeW = pg.width ?? st.width * 0.72;
+          const strokeW = (st.reliefBoost ? Math.max(rawStrokeW * 1.35, 1.8) : rawStrokeW) * strokeScale;
           const dash = pg.dash ?? st.dash;
-          const strokeOp = pg.stroke
+          const baseStrokeOp = pg.stroke
             ? opRound(pg.opacity !== undefined ? Math.min(0.92, Math.max(st.strokeOpacity, pg.opacity * 2.2)) : st.strokeOpacity)
             : st.strokeOpacity;
+          const strokeOp = st.reliefBoost ? opRound(Math.max(baseStrokeOp, 0.84)) : baseStrokeOp;
+          if (st.relief) {
+            ctx.beginPath();
+            tracePg();
+            if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
+            ctx.strokeStyle = st.halo;
+            ctx.lineWidth = strokeW + 1.8 * strokeScale;
+            ctx.globalAlpha = 0.72;
+            ctx.stroke();
+          }
           ctx.beginPath();
           tracePg();
           ctx.strokeStyle = strokeCol;
@@ -1154,9 +1287,10 @@ const AtlasOverlays = ((base) => {
           if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
 
           if (pg.label) {
+            hasExplicitLabel = true;
             const [lx, ly] = polygonLabelPoint(pg.points);
             if (!view || ptVisFn(lx, ly, 80, view)) {
-              pendingLabels.push({ label: pg.label, x: lx, y: ly + 3 * strokeScale, size: 9.4 * strokeScale, angle: 0, tracking: 0.5 });
+              pendingLabels.push({ label: pg.label, x: lx, y: ly + 4 * strokeScale, size: 12.6 * strokeScale, angle: 0, tracking: 0.45 });
             }
           }
         }
@@ -1173,22 +1307,25 @@ const AtlasOverlays = ((base) => {
 
           const closed = Boolean(ln.closed);
           const { cubics, samples, totalLen } = lineSamples(ln.points, Boolean(ln.smooth), closed);
+          if (!bestLine || totalLen > bestLine.totalLen) bestLine = { samples, totalLen };
           const traceLn = () => {
             ctx.beginPath();
             if (ln.smooth && cubics.length) traceCubicsFn(ctx, cubics, closed);
             else tracePolyFn(ctx, ln.points, closed);
           };
 
-          const w = (ln.width ?? st.width) * strokeScale;
-          const op = opRound(ln.opacity !== undefined ? ln.opacity : st.lineOpacity);
-          const haloOp = opRound((st.dark ? 0.34 : st.ink ? 0.72 : 0.48) * Math.min(1, op / 0.65));
+          const rawW = ln.width ?? st.width;
+          const w = (st.reliefBoost ? Math.max(rawW * 1.25, 2.3) : st.relief ? rawW * 1.12 : rawW) * strokeScale;
+          const rawOp = ln.opacity !== undefined ? ln.opacity : st.lineOpacity;
+          const op = opRound(st.reliefBoost ? Math.min(0.96, Math.max(rawOp, 0.9)) : st.relief ? Math.min(0.94, rawOp + 0.1) : rawOp);
+          const haloOp = opRound((st.dark ? 0.38 : st.ink ? 0.76 : st.relief ? 0.84 : 0.52) * Math.min(1, op / 0.65));
           const dash = ln.dash ?? st.dash;
 
-          // Subtle paper halo
+          // Subtle paper halo (brighter & wider on Relief to cut through shaded terrain)
           traceLn();
           if (typeof ctx.setLineDash === "function") ctx.setLineDash([]);
           ctx.strokeStyle = st.halo;
-          ctx.lineWidth = w + 1.45 * strokeScale;
+          ctx.lineWidth = w + (st.relief ? 2.6 : 1.55) * strokeScale;
           ctx.globalAlpha = haloOp;
           ctx.stroke();
 
@@ -1204,7 +1341,7 @@ const AtlasOverlays = ((base) => {
           // Kind-specific subtle cartographic accents
           const acc = lineAccents(st.kind, samples, totalLen, strokeScale);
           if (acc) {
-            const accOp = opRound(Math.min(0.95, op * 0.9));
+            const accOp = opRound(Math.min(0.96, op * 0.92));
             if (acc.type === "chevrons") {
               ctx.beginPath();
               for (let k = 0; k < acc.items.length; k++) {
@@ -1244,15 +1381,16 @@ const AtlasOverlays = ((base) => {
           }
 
           if (ln.label) {
-            const place = lineLabelPlacement(samples, totalLen, strokeScale);
+            hasExplicitLabel = true;
+            const place = lineLabelPlacement(samples, totalLen, strokeScale, ln.label.length);
             if (place && (!view || ptVisFn(place.x, place.y, 80, view))) {
               pendingLabels.push({
                 label: ln.label,
                 x: place.x,
                 y: place.y,
-                size: 8.6 * strokeScale,
+                size: 11.8 * strokeScale,
                 angle: place.angle,
-                tracking: 0.35,
+                tracking: 0.32,
               });
             }
           }
@@ -1271,19 +1409,49 @@ const AtlasOverlays = ((base) => {
           const shape = resolveMarkerShape(mk.kind, st.kind);
           drawMarkerCanvas(ctx, shape, mx, my, r, st, strokeScale);
           if (mk.label) {
+            hasExplicitLabel = true;
             pendingLabels.push({
               label: mk.label,
               x: mx,
-              y: my - r - 4.8 * strokeScale,
-              size: 8.5 * strokeScale,
+              y: my - r - 6.4 * strokeScale,
+              size: 11.4 * strokeScale,
               angle: 0,
-              tracking: 0.25,
+              tracking: 0.24,
             });
           }
         }
       }
 
-      // 4. Overlay labels (drawn above polygons, lines, and markers for maximum legibility)
+      // 4. Route fallback label when a route overlay has ov.label but no child label
+      if (!hasExplicitLabel && st.kind === "route" && ov.label) {
+        if (bestLine && bestLine.totalLen >= 36) {
+          const place = lineLabelPlacement(bestLine.samples, bestLine.totalLen, strokeScale, ov.label.length);
+          if (place && (!view || ptVisFn(place.x, place.y, 80, view))) {
+            pendingLabels.push({
+              label: ov.label,
+              x: place.x,
+              y: place.y,
+              size: 11.8 * strokeScale,
+              angle: place.angle,
+              tracking: 0.32,
+            });
+          }
+        } else if (bestPoly) {
+          const [lx, ly] = polygonLabelPoint(bestPoly.points);
+          if (!view || ptVisFn(lx, ly, 80, view)) {
+            pendingLabels.push({
+              label: ov.label,
+              x: lx,
+              y: ly + 4 * strokeScale,
+              size: 12.2 * strokeScale,
+              angle: 0,
+              tracking: 0.4,
+            });
+          }
+        }
+      }
+
+      // 5. Overlay labels (drawn above polygons, lines, and markers for maximum legibility)
       for (let i = 0; i < pendingLabels.length; i++) {
         const lb = pendingLabels[i];
         drawLabelCanvas(ctx, c, lb.label, lb.x, lb.y, lb.size, st, strokeScale, lb.angle, lb.tracking);

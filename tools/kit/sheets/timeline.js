@@ -92,7 +92,150 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   const reading = sheet.wording?.reading_segments || {};
   const cited = [...list(ch.refs), ...pick(ch.calendar_seams, scope.calendar_seam_ids || []).flatMap((s) => list(s.refs)), ...pick(ch.frame_interruptions, scope.frame_interruption_ids || []).flatMap((s) => list(s.refs)), ...spans.flatMap((s) => list(s.refs))];
 
-  let geographyRestingSet = null;
+  // Automatic canonical within_id parent pointers from source.geography.places for side-by-side map sync.
+  const placeParents = {};
+  for (const pl of list(group.geography?.places)) {
+    if (pl.id && pl.within_id && pl.id !== pl.within_id) placeParents[pl.id] = pl.within_id;
+  }
+  const sourceTheaters = list(layout.theaters).length ? list(layout.theaters) : list(group.geography?.theaters);
+  const validTheaterIds = new Set(sourceTheaters.map((th) => th.id).filter(Boolean));
+  const resolveTheater = (ev) => {
+    if (ev.theater_id && validTheaterIds.has(ev.theater_id)) return ev.theater_id;
+    if (ev.theater && validTheaterIds.has(ev.theater)) return ev.theater;
+    if (!validTheaterIds.size) return undefined;
+    const sc = ev.scene_id ? group.byId.scenes?.get(ev.scene_id) : null;
+    const pids = list(ev.place_ids).length ? list(ev.place_ids) : [...new Set([...(sc?.place_id ? [sc.place_id] : []), ...(ev.place_id ? [ev.place_id] : []), ...list(sc?.place_ids)])];
+    for (const pid of pids) {
+      let cur = pid;
+      for (let depth = 0; cur && depth < 8; depth++) {
+        const th = group.byId.places?.get(cur)?.theater_id;
+        if (th && validTheaterIds.has(th)) return th;
+        cur = placeParents[cur] || group.byId.places?.get(cur)?.within_id || null;
+      }
+    }
+    return undefined;
+  };
+  const booksOf = (r) => {
+    if (list(r.books).length) return list(r.books);
+    return list(r.work_ids).map((w) => group.byId.volumes?.get(w)?.title).filter(Boolean);
+  };
+
+  // 3-tier semantic zoom LOD stratification (Tier 0 = 1x resting milestones, Tier 1 = 1.6x chapter/arc beats, Tier 2 = 2.8x scene detail).
+  const lodCap = !braid && !art && (events.length > 80 || Boolean(layout.tier0) || Boolean(layout.lod));
+  const restingSet = lodCap ? new Set() : null;
+  const tier1Set = lodCap ? new Set() : null;
+  if (lodCap) {
+    if (layout.tier0) {
+      for (const eid of layout.tier0) if (shown.has(eid)) restingSet.add(eid);
+    } else {
+      const cap = layout.restingCap || 36;
+      const perEra = Math.max(2, Math.floor(cap / Math.max(1, eras.length)));
+      const byEra = new Map(eras.map((era) => [era.id, []]));
+      for (const ev of events) {
+        const bucket = byEra.get(ev.era_id);
+        if (bucket) bucket.push(ev);
+      }
+      for (const era of eras) {
+        const inEra = byEra.get(era.id) || [];
+        if (!inEra.length) continue;
+        const majors = inEra.filter((e) => (large ? large.has(e.id) : e.major));
+        const pool = (majors.length ? majors : inEra).slice().sort((a, b) => a.t - b.t);
+        const step = Math.max(1, Math.ceil(pool.length / perEra));
+        let added = 0;
+        for (let i = 0; i < pool.length && added < perEra; i += step) {
+          restingSet.add(pool[i].id);
+          added++;
+        }
+      }
+    }
+    if (layout.tier1) {
+      for (const eid of layout.tier1) if (shown.has(eid) && !restingSet.has(eid)) tier1Set.add(eid);
+    } else {
+      const linkDeg = new Map();
+      for (const l of links) {
+        linkDeg.set(l.from_id, (linkDeg.get(l.from_id) || 0) + 1);
+        linkDeg.set(l.to_id, (linkDeg.get(l.to_id) || 0) + 1);
+      }
+      const byBucket = new Map();
+      let remainingCount = 0;
+      for (const ev of events) {
+        if (restingSet.has(ev.id)) continue;
+        remainingCount++;
+        const key = list(ev.work_ids)[0] || ev.era_id || "__all__";
+        let arr = byBucket.get(key);
+        if (!arr) byBucket.set(key, (arr = []));
+        arr.push(ev);
+      }
+      const tier1Target = layout.tier1Cap || Math.min(240, Math.max(48, Math.round(remainingCount * 0.28)));
+      for (const pool of byBucket.values()) {
+        const quota = Math.min(pool.length, Math.max(4, Math.round((pool.length / Math.max(1, remainingCount)) * tier1Target)));
+        if (pool.length <= quota) {
+          for (const ev of pool) tier1Set.add(ev.id);
+          continue;
+        }
+        pool.sort((a, b) => a.t - b.t || (a.reading_order ?? 0) - (b.reading_order ?? 0));
+        const score = (e) => ((large ? large.has(e.id) : e.major) ? 10 : 0) + Math.min(8, linkDeg.get(e.id) || 0) * 1.5;
+        for (let b = 0; b < quota; b++) {
+          const i0 = Math.floor((b * pool.length) / quota);
+          const i1 = Math.max(i0 + 1, Math.floor(((b + 1) * pool.length) / quota));
+          let best = pool[i0], bestScore = -1;
+          for (let i = i0; i < i1; i++) {
+            const s = score(pool[i]);
+            if (s > bestScore) { best = pool[i]; bestScore = s; }
+          }
+          if (best) tier1Set.add(best.id);
+        }
+      }
+    }
+  }
+  const lodOf = (eid) => (!lodCap ? 0 : restingSet.has(eid) ? 0 : tier1Set.has(eid) ? 1 : 2);
+
+  const usedTheaters = new Set();
+  const usedActors = new Set();
+  const builtEvents = events.map((e) => {
+    const lod = lodOf(e.id);
+    const minZoom = !lodCap || lod === 0 ? undefined : lod === 1 ? 1.6 : 2.8;
+    const theater = braid || art ? undefined : resolveTheater(e);
+    if (theater) usedTheaters.add(theater);
+    const evActors = here(e);
+    for (const a of evActors) usedActors.add(a);
+    const sc = e.scene_id ? group.byId.scenes?.get(e.scene_id) : null;
+    const placeIds = list(e.place_ids).length ? list(e.place_ids) : [...new Set([...(sc?.place_id ? [sc.place_id] : []), ...(e.place_id ? [e.place_id] : []), ...list(sc?.place_ids)])];
+    return clean({
+      id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
+      ...(lodCap ? { lod } : {}),
+      minZoom,
+      theater,
+      place_ids: placeIds.length ? placeIds : undefined,
+      books: booksOf(e), actors: evActors, readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
+      locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
+    });
+  });
+
+  const bookOrder = list(sheet.book_order).length
+    ? list(sheet.book_order).map((w) => group.byId.volumes.get(w)?.title).filter(Boolean)
+    : (() => {
+        const present = new Set(builtEvents.flatMap((e) => e.books || []));
+        const ordered = list(group.manifest?.volumes).map((v) => v.title).filter((t) => present.has(t));
+        return ordered.length >= 2 ? ordered : [];
+      })();
+  const theaterDefs = !braid && !art && usedTheaters.size >= 2
+    ? sourceTheaters
+        .filter((th) => usedTheaters.has(th.id))
+        .map((th, i) => clean({ id: th.id, label: th.label || th.name, color: layout.tints?.[th.id] || th.color || PALETTE[i % PALETTE.length] }))
+    : [];
+  const defaultProjection = layout.defaultProjection || sheet.default_projection || "story";
+  const computedProjections = (() => {
+    if (braid || art) return undefined;
+    if (layout.projections) return layout.projections;
+    if (sheet.projections) return sheet.projections;
+    const projs = [defaultProjection, "reading-2d"];
+    if (theaterDefs.length >= 2) projs.push("theaters");
+    if (bookOrder.length >= 2) projs.push("volumes");
+    if (usedActors.size >= 2) projs.push("characters");
+    return [...new Set(projs)];
+  })();
+
   const geography = clean({
     chart: "timeline", archetype: form, calendar: sheet.calendar_title || ch.calendar_label || sheet.subtitle, note: sheet.note, keyLabels: sheet.key_labels,
     eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind, ...art?.eras[e.id] })),
@@ -100,47 +243,33 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
     axis: list(sheet.axis_marks).length && !braid && !art ? { label: sheet.axis_title, ticks: sheet.axis_marks.filter((m) => eraIds.has(m.era_id)).map((m) => clean({ t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined })) } : undefined,
     [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({ id: t.id, label: named(t, t.label), sublabel: t.sublabel, kind: TRACK_KIND[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length] })),
     ribbons: braid?.ribbons, sessions: braid?.sessions,
-    spans: spans.map((s) => clean({ id: s.id, label: named(s, s.label), track: s.track_id, t0: s.t0, t1: s.t1, kind: SPAN_KIND[s.kind] || s.kind, certainty: CERTAINTY[s.certainty], books: s.books, actors: here(s), note: s.note })),
+    spans: spans.map((s) => clean({ id: s.id, label: named(s, s.label), track: s.track_id, t0: s.t0, t1: s.t1, kind: SPAN_KIND[s.kind] || s.kind, certainty: CERTAINTY[s.certainty], books: booksOf(s), actors: here(s), note: s.note })),
     cycle: form === "cycle" && ch.loops ? clean({
       closedLoop: ch.loops.closed || undefined, causalRoots: list(ch.loops.root_event_ids).filter((e) => shown.has(e)),
       loops: list(ch.loops.loops).map((l) => clean({ id: l.id, label: l.label, kind: l.kind, closed: l.closed, eventIds: l.event_ids.filter((e) => shown.has(e)), note: l.note })).filter((l) => list(l.eventIds).length > 1),
     }) : undefined,
-    events: (() => {
-      const lodCap = !braid && !art && events.length > 80;
-      const restingSet = lodCap ? new Set() : null;
-      if (lodCap) {
-        const cap = 32;
-        const perEra = Math.max(2, Math.floor(cap / Math.max(1, eras.length)));
-        for (const era of eras) {
-          const inEra = events.filter((e) => e.era_id === era.id);
-          const majors = inEra.filter((e) => (large ? large.has(e.id) : e.major));
-          const pool = majors.length ? majors : inEra;
-          const step = Math.max(1, Math.ceil(pool.length / perEra));
-          for (let i = 0; i < pool.length && inEra.filter((e) => restingSet.has(e.id)).length < perEra; i += step) restingSet.add(pool[i].id);
-        }
-      }
-      geographyRestingSet = restingSet;
-      return events.map((e) => clean({
-        id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
-        minZoom: restingSet && !restingSet.has(e.id) ? 1.6 : undefined,
-        books: e.books, actors: here(e), readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
-        locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
-      }));
-    })(),
+    events: builtEvents,
     links: (() => {
       const linkCap = !braid && !art && (events.length > 80 || links.length > 12);
       let restLinks = 0;
       return links.map((l) => {
-        const endsRest = !geographyRestingSet || (geographyRestingSet.has(l.from_id) && geographyRestingSet.has(l.to_id));
+        const endsRest = !restingSet || (restingSet.has(l.from_id) && restingSet.has(l.to_id));
         const atRest = !linkCap || lead.has(l.id) || (endsRest && restLinks < 6 && l.from_id !== l.to_id);
         if (atRest) restLinks++;
-        return clean({ from: l.from_id, to: l.to_id, kind: LINK_KIND[l.kind] || l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, minZoom: atRest ? undefined : 2, ...layout.picture?.links?.[l.id], certainty: CERTAINTY[l.certainty], books: l.books, locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) });
+        const maxLod = Math.max(lodOf(l.from_id), lodOf(l.to_id));
+        const linkMinZoom = atRest ? undefined : lodCap ? (maxLod <= 1 ? 1.8 : 2.8) : 2;
+        return clean({ from: l.from_id, to: l.to_id, kind: LINK_KIND[l.kind] || l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, minZoom: linkMinZoom, ...layout.picture?.links?.[l.id], certainty: CERTAINTY[l.certainty], books: booksOf(l), locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) });
       });
     })(),
     chronology: ch.calendar_basis && clean({ basis: ch.calendar_basis, uncertainty: ch.uncertainty_note, travel: ch.travel_note, refs: src.refs([...new Set(cited)]) }),
+    placeParents: Object.keys(placeParents).length ? placeParents : undefined,
     dynamic: clean({
-      defaultProjection: sheet.default_projection || "calendar-worlds", projections: braid || art ? undefined : sheet.projections || ["calendar-worlds", "reading"], timeUnit: sheet.time_unit,
-      bookOrder: list(sheet.book_order).map((w) => group.byId.volumes.get(w).title),
+      defaultProjection,
+      projections: computedProjections,
+      projectionLabels: sheet.projection_labels,
+      timeUnit: sheet.time_unit,
+      bookOrder,
+      theaters: theaterDefs,
       actors: braid ? undefined : actors.map((a, i) => clean({ id: a.id, label: a.label, color: layout.tints?.[a.id] || PALETTE[i % PALETTE.length], kind: a.kind, trackId: a.track_id })),
       presets: braid ? undefined : list(sheet.presets).map((p) => clean({ id: p.id, label: p.label, note: p.note, projection: art ? undefined : p.projection, trackIds: p.track_ids, domain: p.domain, loopId: p.loop_id, fitAxes: art ? undefined : p.fit_axes })),
     }),

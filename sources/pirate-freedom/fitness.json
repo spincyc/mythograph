@@ -10,7 +10,8 @@
       ],
       "question": "Could the brother who weeps at the monastery gate be Chris himself, grown old?",
       "form": "timeline:cycle",
-      "idea": "Two ages lie side by side, Cuba in our own time and Havana among the pirates. One life passes from the monastery through its gate into the past and comes back out of a storm, and from the plane a dashed line turns to the weeping brother, the stolen chicken and the table in Veracruz, and breaks off before it arrives.",
+      "tier": "timeline",
+      "idea": "A two-century coordinate chronicle across five eras and four tracks—Chris’s modern boyhood and seminary, his writing days, the seventeenth-century voyages and fleet, and the households and masks of Novia and Azuka—linking Havana, Veracruz, Portobello, Maracaibo, and Miami, with open inferred loop arcs from Father Chris’s plan on the plane back to Brother Ignacio.",
       "decision": "admitted",
       "reason": "This is what readers of the book argue about: one man may stand twice in the same garden. Only a picture of both ages shows at a glance that his way back is planned and not closed."
     },
@@ -22,6 +23,7 @@
       ],
       "question": "By what way does Chris come from the monastery near Havana to the altar in Veracruz, and where does he cross the road of the gold?",
       "form": "land",
+      "tier": "atlas",
       "idea": "One unbroken line runs from the gate near Havana by Port Royal, Tortuga and Maracaibo round the foot of South America to Río Hato and overland to Veracruz. A road of gold runs up from Callao through Panama toward the same town, and the two touch at Portobello, Santa Maria, off Callao and at Río Hato.",
       "decision": "admitted",
       "reason": "He crosses half the Atlantic world, and nobody can hold the way in mind. The old map had no journey and no gold on it. With both it shows that he comes back to the town through which he first passed."
@@ -34,9 +36,23 @@
       ],
       "question": "What kills on the white ship, and where aboard her can it hide?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "The Castillo Blanco lies cut open from her toy of a quarterdeck down to the keel. Lamplit cabins with Novia, Estrellita and the Guzmans’ gold stand over a black hold where Don José sits tied to a timber, and deep below him, in broken lines, is the space where Chris thinks that Jaime lay.",
       "decision": "admitted",
       "reason": "Nine chapters of murder play in a few low rooms, and the answer is a matter of where a man can lie. No other sheet can show that, and it is the one place in the book that can be drawn from inside."
+    },
+    {
+      "id": "pirate-freedom-genealogy",
+      "level": "volume",
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "question": "Who sails with Chris from ship to ship, and what becomes of each of them?",
+      "form": "elevation",
+      "tier": "relations",
+      "idea": "The ships that Chris commands stand in a row from the New Ark to a sloop for one man, and his people run through their hulls as threads. Ben and Pete stop short on the white ship, and Willy at a river. Six threads end off Callao on the broken Sabina. Chris names Azuka among the dead and will not list the others, so the ends of those five stay open. At Río Hato Lesage turns on him, and only Novia and Mahu go on with him to Veracruz.",
+      "decision": "admitted",
+      "reason": "It stands where the family tree stood, because this book has shipmates and hardly any kin. It is the sheet for the reader who has forgotten who Bouton was, and it shows how few are left at the end."
     },
     {
       "id": "pirate-freedom-board",
@@ -47,20 +63,34 @@
       "question": "Which riddles does Father Chris leave open, and in which chapters are their clues?",
       "form": "elevation",
       "idea": "The chapters stand along a ship’s rail like belaying pins. From each clue a rope runs to the pin where the answer is made fast, as with Novia’s name and Jaime’s hiding place. The ropes of Valentin’s cave and of the warning to Maracaibo end frayed in the air, and the one of Ignacio’s tears hangs by a thread.",
-      "decision": "admitted",
-      "reason": "Wolfe’s readers read him twice for the clues. This sheet gives them the page of each clue, tells a settled riddle from an open one, and takes the place of a table of boxes."
-    },
-    {
-      "id": "pirate-freedom-genealogy",
-      "level": "volume",
-      "work_ids": [
-        "pirate-freedom"
-      ],
-      "question": "Who sails with Chris from ship to ship, and what becomes of each of them?",
-      "form": "elevation",
-      "idea": "The ships that Chris commands stand in a row from the New Ark to a sloop for one man, and his people run through their hulls as threads. Ben and Pete stop short on the white ship, and Willy at a river. Six threads end off Callao on the broken Sabina. Chris names Azuka among the dead and will not list the others, so the ends of those five stay open. At Río Hato Lesage turns on him, and only Novia and Mahu go on with him to Veracruz.",
-      "decision": "admitted",
-      "reason": "It stands where the family tree stood, because this book has shipmates and hardly any kin. It is the sheet for the reader who has forgotten who Bouton was, and it shows how few are left at the end."
+      "shows": {
+        "entity_ids": [
+          "chris",
+          "ignacio",
+          "novia",
+          "jaime",
+          "valentin"
+        ],
+        "place_ids": [
+          "maracaibo"
+        ],
+        "item_ids": [
+          "cl-preface-michet",
+          "cl-sabina-swap",
+          "cl-jaime-stowaway",
+          "cl-valentin-musket"
+        ],
+        "epistemic_thread_ids": [
+          "th-why-ignacio-wept",
+          "th-sabina-estrellita-swap",
+          "th-jaime-stowaway-fire",
+          "th-valentin-cave-forensics",
+          "th-who-told-the-spaniards",
+          "th-two-lesages"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Unreliable-narrator riddle boards stay strictly archival in structures.json rather than visual plates; the chronology, voyage map, white ship cutaway, and ship’s company carry the canonical record cleanly."
     },
     {
       "id": "pirate-freedom-kin",
@@ -593,18 +623,23 @@
     },
     {
       "better": "pirate-freedom-castillo-blanco",
-      "worse": "pirate-freedom-board",
-      "reason": "A reader would rather walk through the ship and find the hiding place than be shown a chart of clues."
+      "worse": "pirate-freedom-genealogy",
+      "reason": "Walking the decks of the white ship settles nine chapters of murder before turning to the roster of shipmates across seven vessels."
     },
     {
-      "better": "pirate-freedom-board",
-      "worse": "pirate-freedom-genealogy",
-      "reason": "People come back to Wolfe for what he does not say, and only then for who served as second mate."
+      "better": "pirate-freedom-castillo-blanco",
+      "worse": "pirate-freedom-board",
+      "reason": "A reader would rather walk through the ship and find the hiding place than be shown a speculative board of clues."
+    },
+    {
+      "better": "pirate-freedom-genealogy",
+      "worse": "pirate-freedom-board",
+      "reason": "Tracing every named shipmate’s canonical fate across Chris’s vessels grounds the novel better than a visual board of open narrator riddles."
     },
     {
       "better": "pirate-freedom-timeline",
       "worse": "pirate-freedom-board",
-      "reason": "The riddle of Ignacio is the greatest of them, and it is worth a sheet where it can be seen whole."
+      "reason": "The chronology anchors both centuries canonically while keeping unreliable-narrator riddle threads archival in structures.json."
     },
     {
       "better": "pirate-freedom-genealogy",
@@ -632,14 +667,14 @@
       "reason": "The gate matters for what lies on its two sides, and the building behind it is hardly described."
     },
     {
-      "better": "pirate-freedom-board",
+      "better": "pirate-freedom-timeline",
       "worse": "pirate-freedom-out-of-time",
-      "reason": "The riddles that Chris sets are worth more than dates that do not fit."
+      "reason": "Tracing the full two-century sequence gives far stronger temporal orientation than isolating scattered historical anachronisms."
     },
     {
-      "better": "pirate-freedom-board",
+      "better": "pirate-freedom-castillo-blanco",
       "worse": "pirate-freedom-novia",
-      "reason": "The exchange of the two women is one riddle of ten, and it gains by standing among the others."
+      "reason": "The white ship cutaway shows the cabins where Novia and Estrellita trade places in full spatial context rather than as a thin five-person board."
     },
     {
       "better": "pirate-freedom-killings",

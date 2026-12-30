@@ -11,9 +11,9 @@ const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
 const M = require("../../kit/map");
 const { weigh, writeJSON: writeText } = require("../../kit/write");
-const { sheetWords, tagSheet } = require("../../kit/source");
+const { sheetWords, tagSheet, toldOf } = require("../../kit/source");
 const {
-  getGroup, scopeFilter, resolveSheetDir, writeStage, buildSourceIndex, sheetBooks, sheetTours,
+  getGroup, scopeFilter, resolveSheetDir, writeStage, buildSourceIndex, sheetBooks, sheetTours, curly,
 } = require("./common");
 const G = require("./land-geo");
 
@@ -41,6 +41,135 @@ const TOUR_TINT = {
   "ww-ink": "#3b3248",
   "ww-stars": "#1f7a3e",
 };
+const GROUP_TINT = {
+  "ww-narrator-curate": "#6a327c",
+  "ww-narrator-artilleryman": "#a85512",
+  "ww-brother-elphinstones": "#1c5496",
+};
+const GROUP_PLACES = {
+  "ww-narrator-curate": ["walton", "halliford", "sunbury", "hampton-court", "richmond", "kew", "east-sheen"],
+  "ww-narrator-artilleryman": ["maybury-hill", "byfleet", "weybridge", "shepperton-lock", "wimbledon-common", "putney-hill"],
+  "ww-brother-elphinstones": ["high-barnet", "chipping-barnet", "east-barnet", "chipping-ongar", "chelmsford", "tillingham", "blackwater-estuary", "ostend"],
+};
+
+// Strictly text-evidenced toggleable world overlays (defaultOn: false so the resting base map
+// remains 100% reference-only at rest, while layering Martian invasion phenomena on demand).
+function buildOverlays(say, spot) {
+  const gPts = (...pts) => pts.map((p) => G.to(p));
+  const cylSites = [
+    ["horsell-common", "ov-cyl-1", 1.0],
+    ["byfleet-golf-links", "ov-cyl-2", 2.0],
+    ["pyrford", "ov-cyl-3", 2.2],
+    ["bushey-park", "ov-cyl-4", 1.0],
+    ["east-sheen", "ov-cyl-5", 1.0],
+    ["wimbledon", "ov-cyl-6", 1.0],
+    ["primrose-hill", "ov-cyl-7", 1.0],
+  ];
+  return [
+    {
+      id: "martian-cylinders",
+      label: say("ov-cylinders-label"),
+      note: say("ov-cylinders-note"),
+      defaultOn: false,
+      kind: "annotation",
+      color: "#1f7a3e",
+      markers: [
+        // All 7 text-fixed crater rings visible immediately at zoom 1; crowded II/III callout pills reveal on zoom.
+        ...cylSites.map(([pid, key, lblZoom]) => ({
+          at: spot[pid],
+          r: 5.8,
+          kind: "ring",
+          ...(lblZoom <= 1 ? { label: say(key) } : {}),
+        })),
+        ...cylSites
+          .filter(([, , lblZoom]) => lblZoom > 1)
+          .map(([pid, key, lblZoom]) => ({
+            at: spot[pid],
+            r: 5.8,
+            kind: "ring",
+            label: say(key),
+            minZoom: lblZoom,
+          })),
+      ],
+    },
+    {
+      id: "black-smoke-advance",
+      label: say("ov-smoke-label"),
+      note: say("ov-smoke-note"),
+      defaultOn: false,
+      kind: "front",
+      color: "#3b3248",
+      polygons: [
+        {
+          // Broad Sunday-night & Monday-morning Black Smoke sweep across Surrey, Thames crossings, Wimbledon, and South London
+          points: gPts(
+            [-31.2, -19.2], [-25.5, -13.2], [-19.5, -8.5], [-13.0, -3.5],
+            [-8.5, 2.2], [-2.0, 3.8], [4.5, 1.5], [8.5, -3.5],
+            [7.5, -9.8], [2.5, -13.5], [-5.2, -14.2], [-13.5, -16.8],
+            [-21.8, -20.5], [-28.5, -22.2],
+          ),
+          opacity: 0.12,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          // Sunday dusk Thames-bank smoke line (oriented SE -> NW so front teeth point NE across the Thames)
+          points: gPts(
+            [-13.5, -16.5], [-16.8, -12.8], [-20.5, -10.2], [-24.8, -8.8],
+          ),
+          width: 1.85,
+          smooth: true,
+        },
+        {
+          // Monday morning London encirclement front (oriented SE -> NW so front teeth face NE toward London & Essex)
+          points: gPts(
+            [4.0, -13.8], [8.5, -9.2], [9.2, -3.5], [5.5, 1.4], [-1.5, 4.2], [-8.5, 2.8],
+          ),
+          width: 2.2,
+          smooth: true,
+          label: say("ov-smoke-front"),
+        },
+      ],
+    },
+    {
+      id: "red-weed-spread",
+      label: say("ov-weed-label"),
+      note: say("ov-weed-note"),
+      defaultOn: false,
+      kind: "zone",
+      color: "#9c2b2b",
+      polygons: [
+        {
+          // Watercourse-bound Red Weed growth choking the River Wey and Thames valley from Woking/Byfleet to Fulham & Chelsea
+          points: gPts(
+            [-30.0, -21.8], [-25.0, -17.5], [-21.8, -13.4], [-17.2, -12.0],
+            [-13.0, -8.2], [-11.4, -3.8], [-7.5, -3.2], [-3.8, -2.0],
+            [-0.8, -0.4], [-1.2, -2.8], [-5.2, -4.8], [-8.8, -5.8],
+            [-11.8, -7.8], [-14.2, -11.4], [-19.4, -14.8], [-24.5, -16.2],
+            [-28.2, -19.6],
+          ),
+          opacity: 0.16,
+          hatch: "dots",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          // Wey-to-Thames watercourse spine (midpoint sits over open Surrey-Thames meadow clear of Halliford & Leatherhead)
+          points: gPts(
+            [-28.5, -20.5], [-23.4, -16.2], [-19.5, -14.2], [-15.2, -12.4], [-11.8, -7.8],
+          ),
+          width: 1.5,
+          dash: [4, 3],
+          smooth: true,
+          label: say("ov-weed-zone"),
+        },
+      ],
+    },
+  ];
+}
 
 // Resting vs zoomed settlement hierarchy.
 // Resting places (minZoom omitted) carry major: true (14.8u crisp typography) and well-spaced labels.
@@ -51,7 +180,7 @@ const REST = {
   halliford: { offset: [-11, -6], kind: "city" },
   "east-sheen": { offset: [-11, 5], kind: "city" },
   wimbledon: { offset: [11, 8], kind: "city" },
-  "primrose-hill": { offset: [-11, -8], kind: "city" },
+  "primrose-hill": { offset: [-12, 4], kind: "city" },
   "waterloo-station": { offset: [12, 6], kind: "city" },
   edgware: { offset: [-11, 4], kind: "city" },
   "high-barnet": { offset: [11, -6], kind: "city" },
@@ -266,6 +395,20 @@ function buildLand(out) {
     "conn-blackwater-off": [G.to([76.8, 26.8])],
   };
 
+  // Map legacy #war-worlds-timeline?visit=<stopId> cross-links cleanly onto the Tier-1 timeline ?event=<eventId>.
+  const tlStopToEvent = new Map();
+  for (const tour of groupData.sheets["war-worlds-timeline"]?.tours || []) {
+    for (const st of tour.stops || []) {
+      if (st.id && st.event_id) tlStopToEvent.set(st.id, st.event_id);
+    }
+  }
+  const normalizeLink = (l) => {
+    const m = /^#war-worlds-timeline\?visit=(.+)$/.exec(l.hash);
+    if (!m) return l;
+    const evId = tlStopToEvent.get(decodeURIComponent(m[1]));
+    return evId ? { ...l, hash: `#war-worlds-timeline?event=${encodeURIComponent(evId)}` } : l;
+  };
+
   // Build character routes from books[].routes (preserving all cross-sheet timeline links).
   const stops = new Set(scoped.filter((p) => !DETAILS[p.id]).map((p) => p.id));
   const books = sheetBooks(groupData, SHEET);
@@ -273,12 +416,13 @@ function buildLand(out) {
   const bookSrc = buildSourceIndex(groupData, [], { autoAdd: true });
   const usedWays = new Set();
   const missing = [];
+  const soloByItId = new Map();
 
   const routes = books[0].routes.map((rt) => {
     const visits = rt.visits.flatMap((v) => {
       const at = stopOf(groupData, stops, v);
       if (!at) return [];
-      const links = (v.links || []).filter((l) => /\?(visit|event|item)=/.test(l.hash));
+      const links = (v.links || []).filter((l) => /\?(visit|event|item)=/.test(l.hash)).map(normalizeLink);
       return [{
         at: at.id,
         id: v.id,
@@ -307,7 +451,7 @@ function buildLand(out) {
       if (!way) missing.push(`${rt.name}: ${a} -> ${b}`);
       else usedWays.add(way.id);
     });
-    return {
+    const built = {
       name: rt.name,
       ...(rt.major && { major: true }),
       tint: TINT[rt.traveler_ids[0]] || "#2b5a86",
@@ -317,6 +461,8 @@ function buildLand(out) {
       refs: [...new Set(dedup.flatMap((v) => v.refs))],
       visits: dedup.map(({ at, ...v }) => v),
     };
+    soloByItId.set(rt.id, built);
+    return built;
   });
   if (missing.length) throw Error(`${SHEET}: missing connections for ${missing.join("; ")}`);
 
@@ -452,6 +598,7 @@ function buildLand(out) {
     return [round(x0), round(y0), round(x1 - x0), round(y1 - y0)];
   };
 
+  const overlays = buildOverlays(say, spot);
   const geography = {
     chart: "land",
     climate: "none",
@@ -459,6 +606,7 @@ function buildLand(out) {
     forestDensity: 0.72,
     note: sheet.note,
     sources: geoSrc.list,
+    overlays,
     structures: drawn.structures
       .map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) }))
       .filter((s) => s.points.length > 2),
@@ -485,9 +633,39 @@ function buildLand(out) {
 
   tagSheet(groupData, SHEET, { geography, places, books: [book] });
 
+  // Append canonical members-backed character_groups after tagSheet using verified geographic stops.
+  for (const cg of sheet.character_groups || []) {
+    const matched = cg.itinerary_ids.map((id) => soloByItId.get(id)).filter(Boolean);
+    if (!matched.length) continue;
+    const placeIds = GROUP_PLACES[cg.id] || [];
+    const visits = placeIds.map((pid) => {
+      const p = byId.get(pid);
+      return {
+        id: `${cg.id}/${pid}`,
+        place: p.name,
+        label: p.name,
+        locator: curly(p.locator),
+        note: curly(p.note),
+        refs: bookSrc.refs(p.refs),
+        ...(toldOf(groupData, p) ? { told: toldOf(groupData, p) } : {}),
+      };
+    });
+    book.routes.push({
+      name: curly(cg.label),
+      tint: GROUP_TINT[cg.id] || matched[0].tint,
+      ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+      note: curly(cg.note),
+      stops: visits.map((v) => v.place),
+      refs: [...new Set([...matched.flatMap((m) => m.refs), ...visits.flatMap((v) => v.refs)])],
+      members: [...new Set(matched.map((m) => m.name))],
+      visits,
+    });
+  }
+
   const map = {
     version: 1,
     standard: 3,
+    tier: sheet.tier || "atlas",
     id: SHEET,
     name: sheet.name,
     title: sheet.title,

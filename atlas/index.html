@@ -133,7 +133,7 @@
   </div>
   <nav id="mapSwitch" class="sheet-bar" hidden aria-label="Collection artifacts">
     <div class="sheet-bar-head">
-      <button id="sheetMenuBtn" class="sheet-menu-btn" type="button" aria-expanded="false" aria-controls="sheetNavPanel" title="Show all visuals in this collection">
+      <button id="sheetMenuBtn" class="sheet-menu-btn" type="button" aria-expanded="false" aria-controls="sheetNavPanel" aria-label="Show all visuals in this collection" title="Show all visuals in this collection">
         <span class="sheet-menu-title">Visuals</span>
         <span id="mapCount" class="sheet-count"></span>
         <span id="sheetOverflowBadge" class="sheet-overflow-badge" hidden></span>
@@ -156,6 +156,7 @@
     </div>
   </nav>
   <div id="overlayBar" class="overlay-bar" hidden aria-label="Dynamic map overlays"></div>
+  <div id="overlayNoteBar" class="overlay-note-bar" hidden role="region" aria-label="Active overlay notes"></div>
 </header>
 
 <main hidden>
@@ -172,7 +173,7 @@
       <header class="split-pane-head">
         <span class="split-pane-role">Map</span>
         <div id="splitSheetSelect" class="split-sheet-picker">
-          <button id="splitSheetBtn" class="split-sheet-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Companion sheet"><span id="splitSheetLabel"></span><span aria-hidden="true">▾</span></button>
+          <button id="splitSheetBtn" class="split-sheet-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="splitSheetMenu" aria-label="Companion sheet"><span id="splitSheetLabel"></span><span aria-hidden="true">▾</span></button>
           <div id="splitSheetMenu" class="split-sheet-menu" role="listbox" aria-label="Companion sheet" hidden></div>
         </div>
         <div class="split-pane-actions">
@@ -182,6 +183,7 @@
         </div>
       </header>
       <div id="splitOverlayBar" class="split-overlay-bar" hidden aria-label="Companion map overlays"></div>
+      <div id="splitOverlayNoteBar" class="overlay-note-bar split-overlay-note-bar" hidden role="region" aria-label="Active companion overlay notes"></div>
       <div id="splitPeerNotice" class="split-peer-notice" hidden></div>
       <div id="splitViewport" class="split-viewport" tabindex="0" role="region" aria-label="Companion interactive view. Drag to pan, scroll or pinch to zoom independently.">
         <div id="splitCameraLayer" class="split-camera-layer">

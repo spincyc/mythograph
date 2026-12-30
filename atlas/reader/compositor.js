@@ -512,10 +512,19 @@
     }
   }
 
+  // Mobile-anchored LOD zoom shared consistently across drawTimelineLOD, hitOpts, drawHover, and renderSharpBase.
+  function timelineLodZoom() {
+    const lodBase = MR.viewW < 640 ? Math.max(MR.fitted, (MR.viewH - 24) / world[3]) : MR.fitted;
+    return Math.max(1, MR.scale / Math.max(1e-4, lodBase));
+  }
+
   function renderSharpBase() {
     if (!MR.data || !MR.style || !needsSharpBase() || MR.anim || MR.pointers.size || MR.wheelActive) return;
     maybeUpgradeReliefHd();
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio =
+      MR.data.geography?.chart === "timeline"
+        ? timelineLodZoom()
+        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
     if (!MR.rendered.valid || MR.rendered.x !== MR.x || MR.rendered.y !== MR.y || MR.rendered.scale !== MR.scale) {
       commitFrame(false);
     }
@@ -596,11 +605,28 @@
     const dynView = isDyn ? MR.dynamicView : null;
     const dynGeom = isDyn ? getCurrentGeom() : null;
     const activeHit = MR.hoveredHit || MR.selectedDiagHit;
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio =
+      MR.data.geography?.chart === "timeline"
+        ? timelineLodZoom()
+        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
     const hvx0 = clamp(-MR.x / MR.scale, 0, world[2]);
     const hvy0 = clamp(-MR.y / MR.scale, 0, world[3]);
-    const hvx1 = clamp((MR.viewW - MR.x) / MR.scale, 0, world[2]);
-    const hvy1 = clamp((MR.viewH - MR.y) / MR.scale, 0, world[3]);
+    let effRightCss = MR.viewW;
+    let effBotCss = MR.viewH;
+    const calloutEl = $("callout");
+    if (calloutEl && !calloutEl.hidden && MR.dom.stage) {
+      const sr = MR.dom.stage.getBoundingClientRect();
+      const cr = calloutEl.getBoundingClientRect();
+      if (cr.width > 20 && cr.height > 20) {
+        if (cr.left - sr.left > MR.viewW * 0.45 && cr.width < MR.viewW * 0.6) {
+          effRightCss = Math.max(MR.viewW * 0.35, cr.left - sr.left - 8);
+        } else if (cr.top - sr.top > MR.viewH * 0.45) {
+          effBotCss = Math.max(MR.viewH * 0.3, cr.top - sr.top - 8);
+        }
+      }
+    }
+    const hvx1 = clamp((effRightCss - MR.x) / MR.scale, 0, world[2]);
+    const hvy1 = clamp((effBotCss - MR.y) / MR.scale, 0, world[3]);
     const hoverViewBox = [hvx0, hvy0, Math.max(1, hvx1 - hvx0), Math.max(1, hvy1 - hvy0)];
     hoverFn(
       MR.dom.hoverCanvas,
@@ -850,14 +876,32 @@
     if (MR.data.geography?.chart === "timeline" && typeof renderer.drawTimelineLOD === "function") {
       const tlGeom = getCurrentGeom();
       const lodBox = [viewBox[0], viewBox[1], Math.max(1, viewBox[2] - viewBox[0]), Math.max(1, viewBox[3] - viewBox[1])];
-      const lodBase = MR.viewW < 640 ? Math.max(MR.fitted, (MR.viewH - 24) / world[3]) : MR.fitted;
-      const lodZoom = Math.max(1, MR.scale / Math.max(1e-4, lodBase));
+      let visRightCss = MR.viewW, visBotCss = MR.viewH;
+      const calloutEl = $("callout");
+      if (calloutEl && !calloutEl.hidden && MR.dom.stage) {
+        const sr = MR.dom.stage.getBoundingClientRect();
+        const cr = calloutEl.getBoundingClientRect();
+        if (cr.width > 20 && cr.height > 20) {
+          if (cr.left - sr.left > MR.viewW * 0.45 && cr.width < MR.viewW * 0.6) {
+            visRightCss = Math.max(MR.viewW * 0.35, cr.left - sr.left - 8);
+          } else if (cr.top - sr.top > MR.viewH * 0.45) {
+            visBotCss = Math.max(MR.viewH * 0.3, cr.top - sr.top - 8);
+          }
+        }
+      }
+      const vx0 = clamp(-MR.x / MR.scale, 0, world[2]);
+      const vy0 = clamp(-MR.y / MR.scale, 0, world[3]);
+      const vx1 = clamp((visRightCss - MR.x) / MR.scale, 0, world[2]);
+      const vy1 = clamp((visBotCss - MR.y) / MR.scale, 0, world[3]);
+      const visibleViewBox = [vx0, vy0, Math.max(1, vx1 - vx0), Math.max(1, vy1 - vy0)];
+      const lodZoom = timelineLodZoom();
       const focusIds = [MR.hoveredHit?.event?.id, MR.selectedDiagHit?.event?.id].filter(Boolean);
       const stats = renderer.drawTimelineLOD(octx, c, MR.data, tlGeom, lodBox, {
         zoomRatio: lodZoom,
         activeBooks: activeTimelineBookSet(),
         displayOpts: MR.displayOpts,
         focusEventIds: focusIds.length ? new Set(focusIds) : null,
+        visibleViewBox,
       });
       if (stats && tlGeom?.lodEvents?.length) {
         const pct = Math.round((100 * MR.scale) / MR.fitted) + "%";
@@ -1283,7 +1327,10 @@
 
   function hitOpts() {
     const geom = MR.isDynamicChart() ? getCurrentGeom() : null;
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio =
+      MR.data?.geography?.chart === "timeline"
+        ? timelineLodZoom()
+        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
     const dynamicView = MR.isDynamicChart() ? MR.dynamicView : null;
     return geom ? { ...MR.displayOpts, geom, zoomRatio, dynamicView } : MR.displayOpts;
   }
@@ -1490,6 +1537,7 @@
   MR.ensureReliefBitmap = ensureReliefBitmap;
   MR.computePlateKey = computePlateKey;
   MR.getCurrentGeom = getCurrentGeom;
+  MR.timelineLodZoom = timelineLodZoom;
   MR.hitOpts = hitOpts;
   MR.visibleRoutes = visibleRoutes;
   MR.cancelDeferredRender = cancelDeferredRender;

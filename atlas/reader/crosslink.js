@@ -151,9 +151,9 @@
   function resolveEventOnSheet(evOrList, targetSheet, activeRoutes = []) {
     const events = Array.isArray(evOrList) ? evOrList.filter(Boolean) : evOrList ? [evOrList] : [];
     const empty = { places: [], routeIndices: new Set(), otherSheets: [], label: "" };
-    if (!events.length || !targetSheet) return empty;
+    if (!events.length) return empty;
     const idx = getCrossIndex();
-    const sheetRec = idx.bySheet.get(targetSheet.id);
+    const sheetRec = targetSheet ? idx.bySheet.get(targetSheet.id) : null;
     const seenPlace = new Set();
     const places = [];
     const otherBySheet = new Map();
@@ -163,6 +163,7 @@
       let matchedHere = false;
       for (let i = 0; i < pids.length; i++) {
         const pid = pids[i];
+        const isPrimary = i === 0;
         if (sheetRec) {
           const m = idx.resolveOnOne(sheetRec, pid);
           if (m) {
@@ -173,21 +174,47 @@
                 name: m.placeName,
                 x: m.x,
                 y: m.y,
-                primary: i === 0,
+                primary: isPrimary,
                 label: m.placeName,
                 depth: m.depth,
+                placeIdx: i,
               });
+            } else if (isPrimary) {
+              const existing = places.find((p) => p.name === m.placeName);
+              if (existing) {
+                existing.primary = true;
+                existing.placeIdx = 0;
+              }
             }
           }
         }
         const allTargets = idx.placeIdToTargets.get(pid) || [];
         for (const t of allTargets) {
-          if (t.sheet.id === targetSheet.id) continue;
+          if (targetSheet && t.sheet.id === targetSheet.id) continue;
           let rec = otherBySheet.get(t.sheet.id);
-          if (!rec) otherBySheet.set(t.sheet.id, (rec = { sheet: t.sheet, places: [], bestDepth: t.depth }));
+          if (!rec) {
+            rec = {
+              sheet: t.sheet,
+              places: [],
+              bestDepth: t.depth,
+              hasPrimary: false,
+              primaryDepth: Infinity,
+              bestPlaceIdx: i,
+            };
+            otherBySheet.set(t.sheet.id, rec);
+          }
           if (t.depth < rec.bestDepth) rec.bestDepth = t.depth;
-          if (!rec.places.some((p) => p.name === t.placeName)) {
-            rec.places.push({ name: t.placeName, x: t.x, y: t.y, primary: i === 0, label: t.placeName });
+          if (i < rec.bestPlaceIdx) rec.bestPlaceIdx = i;
+          if (isPrimary) {
+            rec.hasPrimary = true;
+            if (t.depth < rec.primaryDepth) rec.primaryDepth = t.depth;
+          }
+          const existingOther = rec.places.find((p) => p.name === t.placeName);
+          if (!existingOther) {
+            rec.places.push({ name: t.placeName, x: t.x, y: t.y, primary: isPrimary, label: t.placeName, depth: t.depth, placeIdx: i });
+          } else if (isPrimary) {
+            existingOther.primary = true;
+            existingOther.placeIdx = 0;
           }
         }
       }
@@ -199,13 +226,19 @@
             const pt = placeCoordOf(targetSheet, name);
             if (pt) {
               seenPlace.add(name);
-              places.push({ name, x: pt.x, y: pt.y, primary: true, label: name, depth: 0 });
+              places.push({ name, x: pt.x, y: pt.y, primary: true, label: name, depth: 0, placeIdx: 0 });
               break;
             }
           }
         }
       }
     }
+
+    places.sort((a, b) => {
+      if (a.primary !== b.primary) return a.primary ? -1 : 1;
+      if ((a.placeIdx ?? 99) !== (b.placeIdx ?? 99)) return (a.placeIdx ?? 99) - (b.placeIdx ?? 99);
+      return (a.depth ?? 0) - (b.depth ?? 0);
+    });
 
     // Match participating character routes on the map sheet via entity_id or actor names
     const routeIndices = new Set();
@@ -214,12 +247,14 @@
       const evActorNames = new Set();
       for (const ev of events) {
         for (const a of ev.actors || []) evActorNames.add(fold(a));
+        for (const eid of ev.present_ids || []) evEntityIds.add(eid);
         for (const eid of Object.keys(ev.roles || {})) evEntityIds.add(eid);
       }
       activeRoutes.forEach((r, rIdx) => {
         if (r.hidden) return;
         const orig = r._origIdx ?? rIdx;
-        if (r.entity_id && evEntityIds.has(r.entity_id)) {
+        const routeIds = Array.isArray(r.entity_id) ? r.entity_id : r.entity_id ? [r.entity_id] : [];
+        if (routeIds.some((id) => evEntityIds.has(id))) {
           routeIndices.add(orig);
         } else if (evActorNames.size && evActorNames.has(fold(r.name))) {
           routeIndices.add(orig);
@@ -230,7 +265,11 @@
       });
     }
 
+    // Prioritize sheets matching place_ids[0] (the event's primary location) ahead of generic chart-type tie-breaking.
     const otherSheets = [...otherBySheet.values()].sort((a, b) => {
+      if (a.hasPrimary !== b.hasPrimary) return a.hasPrimary ? -1 : 1;
+      if (a.primaryDepth !== b.primaryDepth) return a.primaryDepth - b.primaryDepth;
+      if (a.bestPlaceIdx !== b.bestPlaceIdx) return a.bestPlaceIdx - b.bestPlaceIdx;
       if (a.bestDepth !== b.bestDepth) return a.bestDepth - b.bestDepth;
       const rank = (w) => (w.geography?.chart === "land" && !w.geography?.survey ? 0 : w.geography?.chart === "elevation" ? 1 : 2);
       return rank(a.sheet) - rank(b.sheet) || b.places.length - a.places.length;
@@ -247,8 +286,10 @@
   // Pick the best companion map sheet for an event when Auto-Follow is active in multi-map works.
   function bestCompanionMapForEvent(ev, currentSheet) {
     if (!ev) return null;
-    const res = resolveEventOnSheet(ev, currentSheet);
-    if (res.places.length) return currentSheet;
+    const res = resolveEventOnSheet(ev, currentSheet || null);
+    if (currentSheet && res.places.some((p) => p.primary)) return currentSheet;
+    if (res.otherSheets.length && res.otherSheets[0].hasPrimary) return res.otherSheets[0].sheet;
+    if (currentSheet && res.places.length) return currentSheet;
     return res.otherSheets[0]?.sheet || null;
   }
 

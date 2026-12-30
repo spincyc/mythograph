@@ -498,6 +498,296 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 10,
+      "picture": "8bc418471434a4b5",
+      "words": "a282ccf2652b1a95",
+      "maker": "Wolfe-Tier1",
+      "judge": "Helena",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 8
+      },
+      "faults": [
+        {
+          "what": "Italic descenders collide with or sit directly on top of the stacked dotted link lines across the top link lanes: vertical lane spacing (~14 px) is too tight, so y in Whose babies they were intersects the dotted line beneath it, g/f in Two girls in a silver frame graze the line below, g in How the land was bought sits on its line, and g in The fox is the girl sits directly on top of its dotted line.",
+          "where": "Top link-label stack across Eras 1–2 (parchment-nw and parchment-ne)",
+          "misleads": false
+        },
+        {
+          "what": "Untraceable multi-line vertical braid in the Era 2/3 gutter: three identical brown dotted Foretells or echoes paths (Two girls in a silver frame, How the land was bought, The fox is the girl) drop ~3 px apart through one narrow vertical corridor where The fox is the girl crosses over How the land was bought, the thick blue The house grows span cuts horizontally across all three dotted lines, and the thick gold Forty-four letters without dates span plunges ~160 px straight down through the same bundle alongside steeply curving band borders. At framed-print distance across Parchment, Blueprint, and monochrome Ink, readers cannot visually trace which top label connects to Bax is taken for the heir of Skotos, Mrs. Naber’s lost twin was a Martha, or Winker gives her name.",
+          "where": "Era 2/3 boundary corridor (parchment-ne, parchment-se, relief, and ink)",
+          "misleads": false
+        },
+        {
+          "what": "Inconsistent spelling of the fox’s name across two directly linked milestones — Era 2 reads Bax frees Winkle (The afternoon of Letter 5) while Era 3, connected directly by The fox is the girl, reads Winker gives her name (The same day, in the forest) — leaving the character’s canonical spelling ambiguous on the plate.",
+          "where": "FAERIE AND THOSE WHO COME FROM IT band in Eras 2 and 3 (parchment-se)",
+          "misleads": false
+        },
+        {
+          "what": "The thick gold duration bar for Forty-four letters without dates begins in Era 2 directly above Bax writes to his friend in prison with no label, plunges ~160 px down through the Era 2/3 gutter, and only displays its label far over in Era 3, leaving the Era 2 bar visually orphaned as an unlabeled rule.",
+          "where": "THE OTHER WRITERS band across Eras 2–3 (parchment-ne and parchment-se)",
+          "misleads": false
+        },
+        {
+          "what": "In the interactive reader with journey=As it happened selected, the floating desktop pill Two girls in a silver frame sits directly over the dimmed event caption under Nicholas is dismissed, and the house stands empty (obscuring its final words), and on phone at 413% zoom the selected event title and subtitle clip past the right edge of the viewport.",
+          "where": "Desktop and phone reader with journey=As it happened selected (Era 1)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "sorcerers-house-timeline-parchment.png": "8454279b70fc38f1",
+        "sorcerers-house-timeline-parchment-nw.png": "bffc3594a0c5b31f",
+        "sorcerers-house-timeline-parchment-ne.png": "e423554f2f5540e8",
+        "sorcerers-house-timeline-parchment-sw.png": "27ac97169484adef",
+        "sorcerers-house-timeline-parchment-se.png": "8281d193a79e820e",
+        "sorcerers-house-timeline-relief.png": "69c957cfc33b28f8",
+        "sorcerers-house-timeline-ink.png": "670dcc0e39711670",
+        "sorcerers-house-timeline-reader-desktop.png": "3820fbfc3e6fb361",
+        "sorcerers-house-timeline-reader-desktop-journey-As-it-happened.png": "877906f518c6d85e",
+        "sorcerers-house-timeline-reader-phone.png": "3a074ce8bef93be6",
+        "sorcerers-house-timeline-reader-phone-journey-As-it-happened.png": "211bb32c8689bc80"
+      }
+    },
+    {
+      "round": 11,
+      "picture": "1f97f0ffa99bd677",
+      "words": "a282ccf2652b1a95",
+      "maker": "Wolfe-Tier1-Fix",
+      "judge": "Clara",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 6,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Italic descenders collide with or sit directly on top of the stacked dotted link lines across the top link lanes: vertical lane spacing (~14 px) is too tight, so y in Whose babies they were intersects the dotted line beneath it, g/f in Two girls in a silver frame graze the line below, g in How the land was bought sits on its line, and g in The fox is the girl sits directly on top of its dotted line.",
+          "now": "Fixed. The top link corridor is reduced to two clean lanes (The man whom Thelma never saw and The fox is the girl) with generous inter-lane spacing (~18 px) and a clean visible gap beneath the italic f and g descenders of The fox is the girl across Parchment, Blueprint, and monochrome Ink."
+        },
+        {
+          "fault": "Untraceable multi-line vertical braid in the Era 2/3 gutter: three identical brown dotted Foretells or echoes paths (Two girls in a silver frame, How the land was bought, The fox is the girl) drop ~3 px apart through one narrow vertical corridor where The fox is the girl crosses over How the land was bought, the thick blue The house grows span cuts horizontally across all three dotted lines, and the thick gold Forty-four letters without dates span plunges ~160 px straight down through the same bundle alongside steeply curving band borders. At framed-print distance across Parchment, Blueprint, and monochrome Ink, readers cannot visually trace which top label connects to Bax is taken for the heir of Skotos, Mrs. Naber’s lost twin was a Martha, or Winker gives her name.",
+          "now": "Fixed. Only a single brown dotted path (The fox is the girl) now runs through the Era 2/3 gutter, Forty-four letters without dates steps gently down by ~25 px instead of plunging ~160 px, and The house grows crosses the single vertical dotted line cleanly once. Both resting links trace effortlessly from start to finish in Parchment, Blueprint, and monochrome Ink."
+        },
+        {
+          "fault": "Inconsistent spelling of the fox’s name across two directly linked milestones — Era 2 reads Bax frees Winkle (The afternoon of Letter 5) while Era 3, connected directly by The fox is the girl, reads Winker gives her name (The same day, in the forest) — leaving the character’s canonical spelling ambiguous on the plate.",
+          "now": "Visually unbraided, though the labels themselves are unchanged. With The fox is the girl now isolated as a solo dotted arc directly joining Bax frees Winkle (The afternoon of Letter 5) to Winker gives her name (The same day, in the forest), the connection is visually clear and canonically faithful to the novel’s fox-to-woman name shift (not misleading). However, because neither milestone mentions fox or girl, a framed-print reader who does not recall Wolfe’s one-letter wordplay can still briefly pause over Winkle vs. Winker unless the Era 2 label or link names the fox explicitly."
+        },
+        {
+          "fault": "The thick gold duration bar for Forty-four letters without dates begins in Era 2 directly above Bax writes to his friend in prison with no label, plunges ~160 px down through the Era 2/3 gutter, and only displays its label far over in Era 3, leaving the Era 2 bar visually orphaned as an unlabeled rule.",
+          "now": "Fixed. Forty-four letters without dates is now labeled cleanly right at its start in Era 2 directly above Bax writes to his friend in prison, and steps smoothly across Era 2/3 into Era 3 and Era 4 without plunging or stranding an unlabeled segment."
+        },
+        {
+          "fault": "In the interactive reader with journey=As it happened selected, the floating desktop pill Two girls in a silver frame sits directly over the dimmed event caption under Nicholas is dismissed, and the house stands empty (obscuring its final words), and on phone at 413% zoom the selected event title and subtitle clip past the right edge of the viewport.",
+          "now": "Both specific prior symptoms are fixed (the pill no longer obscures Nicholas is dismissed, and on phone at 413% zoom The Murray twins are photographed and its subtitle fit cleanly inside the viewport). However, removing Two girls in a silver frame from the resting routed lanes introduced a severe new selection regression: when Stop 1 (The Murray twins are photographed) is selected, the heavy dark dashed interactive spotlight link slashes horizontally straight across all five words of the selected event’s own title on both desktop and phone, slices straight through the neighboring title The Skotos Strip is put together on desktop, and leaves the Two girls in a silver frame pill floating ~90 px below the dashed line on phone."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In the interactive reader with Stop 1 of As it happened selected, the heavy dark dashed spotlight link (Two girls in a silver frame) exits The Murray twins are photographed horizontally to the right and slashes directly across every word of the active selected event title on both desktop and phone, continues straight through the neighboring milestone title The Skotos Strip is put together on desktop, and leaves the Two girls in a silver frame pill floating disconnected ~90 px below the dashed line over the FAERIE track border on phone.",
+          "where": "Interactive reader desktop and phone selected views (Stop 1, Era 1 THE TOWN AND THE ESTATE OF SKOTOS)",
+          "misleads": false
+        },
+        {
+          "what": "While Bax frees Winkle (Era 2) and Winker gives her name (Era 3) are now cleanly linked by the solo dotted arc The fox is the girl and faithfully reflect the novel’s fox-to-woman name shift, neither milestone label mentions fox or girl, so the one-letter difference (Winkle vs. Winker) can still momentarily read as an unexplained shift to a framed-print viewer without clicking the note.",
+          "where": "Era 2 and Era 3 FAERIE AND THOSE WHO COME FROM IT (SE quarter)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "sorcerers-house-timeline-parchment.png": "02db906f0225d90e",
+        "sorcerers-house-timeline-parchment-nw.png": "63e76d6293204c2a",
+        "sorcerers-house-timeline-parchment-ne.png": "bc27eca8c1de124d",
+        "sorcerers-house-timeline-parchment-sw.png": "f531a87511fbf122",
+        "sorcerers-house-timeline-parchment-se.png": "bfa63f33e49e63ec",
+        "sorcerers-house-timeline-relief.png": "e8202d9a3ef239e3",
+        "sorcerers-house-timeline-ink.png": "c93784aac0e972b3",
+        "sorcerers-house-timeline-reader-desktop.png": "8c87897e5fac86a9",
+        "sorcerers-house-timeline-reader-desktop-journey-As-it-happened.png": "5dbaf40c000bea5c",
+        "sorcerers-house-timeline-reader-phone.png": "d3df97081b4385d7",
+        "sorcerers-house-timeline-reader-phone-journey-As-it-happened.png": "77cfb2be615fcd60"
+      }
+    },
+    {
+      "round": 12,
+      "picture": "5d4d55795767e7a7",
+      "words": "5d70214ece63d5c6",
+      "maker": "Wolfe-Tier1-Fix2",
+      "judge": "Felix",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 6,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In the interactive reader with Stop 1 of As it happened selected, the heavy dark dashed spotlight link (Two girls in a silver frame) exits The Murray twins are photographed horizontally to the right and slashes directly across every word of the active selected event title on both desktop and phone, continues straight through the neighboring milestone title The Skotos Strip is put together on desktop, and leaves the Two girls in a silver frame pill floating disconnected ~90 px below the dashed line over the FAERIE track border on phone.",
+          "now": "Partially fixed, still broken. The dark dashed spotlight arc now bows upward out of The Murray twins are photographed so it cleanly clears both The Murray twins are photographed and The Skotos Strip is put together on desktop and phone. However, two clear defects remain in the same selected views: (1) the raised apex of the dashed arc now slashes horizontally straight through the span label Zwart in town as Alexander Skotos on desktop (and clips Zwa at the right viewport edge on phone), and (2) on phone, the Two girls in a silver frame pill still floats completely disconnected over the horizontal border above FAERIE AND THOSE WHO COME FROM IT—now separated vertically by ~314 screenshot px (~157 CSS px) across two intervening milestone rows below the raised dashed arc."
+        },
+        {
+          "fault": "While Bax frees Winkle (Era 2) and Winker gives her name (Era 3) are now cleanly linked by the solo dotted arc The fox is the girl and faithfully reflect the novel’s fox-to-woman name shift, neither milestone label mentions fox or girl, so the one-letter difference (Winkle vs. Winker) can still momentarily read as an unexplained shift to a framed-print viewer without clicking the note.",
+          "now": "Unchanged. Both resting milestone labels remain Bax frees Winkle (The afternoon of Letter 5) and Winker gives her name (The same day, in the forest), with neither mentioning fox or girl; the solo dotted arc The fox is the girl still connects them cleanly via the top margin, though a framed-print reader scanning the bottom Faerie band must trace up across three tracks and back down to resolve the one-letter shift."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In the interactive reader with Stop 1 of As it happened selected (The Murray twins are photographed), the raised dark dashed spotlight arc now clears the active event title and The Skotos Strip is put together, but its apex slashes horizontally across the span label Zwart in town as Alexander Skotos on desktop (striking through Zwart in town as Alexander and clipping Zwa on phone), while on phone the outlined Two girls in a silver frame pill remains completely detached ~314 screenshot px (~157 CSS px) below the arc, stranded across the horizontal border between THE TOWN AND THE ESTATE OF SKOTOS and FAERIE AND THOSE WHO COME FROM IT.",
+          "where": "Interactive reader (desktop and phone) with journey=As it happened selected, Era 1, THE TOWN AND THE ESTATE OF SKOTOS / FAERIE border",
+          "misleads": false
+        },
+        {
+          "what": "The newly added top-axis letter ticks in Era 2 (Letter 1 at x≈620, Letter 5 at x≈729, Letter 19 at x≈838) sit at even 109 px intervals rather than matching the plotted letter coordinates beneath them: Bax frees Winkle (subtitled The afternoon of Letter 5) sits at x≈686, 43 px left of the Letter 5 tick; Bax turns Nick out (subtitled The day of Letter 17) sits at x≈835, directly under the Letter 19 tick; and Bax meets Lupine by the river sits at x≈862, 24 px past the Letter 19 tick even though Era 2 ends at Letter 19. Similarly in Era 4, the Compiler’s Note tick (x≈1312) sits almost directly above George vanishes (Two years before the Compiler’s Note, x≈1301) while The compiler arranges the letters sits 22 px to its right (x≈1334).",
+          "where": "Top time axis ruler in Era 2 (THE EMPTY HOUSE AND ITS HEIR) and Era 4 (AFTER THE FIGHT), across Chronicle, Blueprint, and Ink",
+          "misleads": true
+        },
+        {
+          "what": "In the bottom Faerie track, Bax frees Winkle (Era 2) and Winker gives her name (Era 3) still omit any mention of fox or girl in their resting labels, so a framed-print viewer scanning the bottom band must trace the dotted arc The fox is the girl 600+ px up to the top margin and back down across three tracks (crossing three span bars in the era gutters) to connect the one-letter name shift.",
+          "where": "FAERIE AND THOSE WHO COME FROM IT track across Eras 2 and 3, and top-margin arc The fox is the girl (all three resting styles)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "sorcerers-house-timeline-parchment.png": "1fd9f4291981a78d",
+        "sorcerers-house-timeline-parchment-nw.png": "65c557acd3b4beb8",
+        "sorcerers-house-timeline-parchment-ne.png": "a72d2b1f730315a8",
+        "sorcerers-house-timeline-parchment-sw.png": "d1276378230f462e",
+        "sorcerers-house-timeline-parchment-se.png": "2d2e8f949f52cf62",
+        "sorcerers-house-timeline-relief.png": "fb885394e85eb034",
+        "sorcerers-house-timeline-ink.png": "0ae6d91a6fe82085",
+        "sorcerers-house-timeline-reader-desktop.png": "4e6bec16b9826139",
+        "sorcerers-house-timeline-reader-desktop-journey-As-it-happened.png": "77898e9de3c96ff1",
+        "sorcerers-house-timeline-reader-phone.png": "47f58f757bd640d6",
+        "sorcerers-house-timeline-reader-phone-journey-As-it-happened.png": "9053a7a4d5aa34da"
+      }
+    },
+    {
+      "round": 13,
+      "picture": "fc36b52e33c2f411",
+      "words": "a282ccf2652b1a95",
+      "maker": "Wolfe-Tier1-Fix3",
+      "judge": "Oscar",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 6,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In the interactive reader with Stop 1 of As it happened selected (The Murray twins are photographed), the raised dark dashed spotlight arc now clears the active event title and The Skotos Strip is put together, but its apex slashes horizontally across the span label Zwart in town as Alexander Skotos on desktop (striking through Zwart in town as Alexander and clipping Zwa on phone), while on phone the outlined Two girls in a silver frame pill remains completely detached ~314 screenshot px (~157 CSS px) below the arc, stranded across the horizontal border between THE TOWN AND THE ESTATE OF SKOTOS and FAERIE AND THOSE WHO COME FROM IT.",
+          "now": "Not fixed. On desktop with Stop 1 selected (223% zoom), the bold dark dashed spotlight stroke is gone, but a faint dotted arc from The Murray twins are photographed still runs horizontally straight across the dimmed span label Zwart in town as Alexander Skotos (cutting through Zwart in town as Alexander and crossing its right bar endcap), while the dark-brown-outlined Two girls in a silver frame pill sits completely detached ~260 px below the arc (x=1194..1349, y=675..699), peeking out from beneath the bottom-right corner of the white info card directly across the dimmed title Bax is taken for the heir of Skotos. On phone with Stop 1 selected (413% zoom), no arc renders at all (zero arc pixels anywhere around or above The Murray twins are photographed), yet the dark-brown-outlined Two girls in a silver frame pill (x=539..767, y=686..724) still floats completely detached near the bottom right of the canvas—shifted slightly up from the band border so that it now sits directly on top of and obscures Three years before the letters beneath the unrelated event Zwart comes to his own funeral."
+        },
+        {
+          "fault": "The newly added top-axis letter ticks in Era 2 (Letter 1 at x≈620, Letter 5 at x≈729, Letter 19 at x≈838) sit at even 109 px intervals rather than matching the plotted letter coordinates beneath them: Bax frees Winkle (subtitled The afternoon of Letter 5) sits at x≈686, 43 px left of the Letter 5 tick; Bax turns Nick out (subtitled The day of Letter 17) sits at x≈835, directly under the Letter 19 tick; and Bax meets Lupine by the river sits at x≈862, 24 px past the Letter 19 tick even though Era 2 ends at Letter 19. Similarly in Era 4, the Compiler’s Note tick (x≈1312) sits almost directly above George vanishes (Two years before the Compiler’s Note, x≈1301) while The compiler arranges the letters sits 22 px to its right (x≈1334).",
+          "now": "Fixed. All four misaligned top-axis text tick labels (Letter 1, Letter 5, Letter 19, and Compiler’s Note) have been removed. The top axis now carries only the four era headings with their letter ranges, the two // epoch breaks, and the event-aligned chapter and scene cadence rug ticks (e.g., tall ticks at x≈676 aligned directly above A fox in a cage in the attic and Bax frees Winkle, x≈870 above Bax meets Lupine by the river, and x≈1335 above The compiler arranges the letters)."
+        },
+        {
+          "fault": "In the bottom Faerie track, Bax frees Winkle (Era 2) and Winker gives her name (Era 3) still omit any mention of fox or girl in their resting labels, so a framed-print viewer scanning the bottom band must trace the dotted arc The fox is the girl 600+ px up to the top margin and back down across three tracks (crossing three span bars in the era gutters) to connect the one-letter name shift.",
+          "now": "Partially addressed. A newly promoted resting milestone—A fox in a cage in the attic (The afternoon of Letter 5)—now sits in the top BAX AND THE BLACK HOUSE track at x≈673, aligned vertically above Bax frees Winkle (The afternoon of Letter 5, x≈678), giving the resting plate an explicit fox anchor without crowding. However, it sits ~380 px and two tracks above Bax frees Winkle with no direct tie, and neither Bax frees Winkle nor Winker gives her name mentions fox or girl in its own resting label, so a framed-print viewer must still trace the top-margin dotted arc The fox is the girl ~600 px up and down through the Era 1/2 and Era 2/3 gutters (crossing three horizontal span bars) to connect the fox-to-girl shift."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In the interactive reader with Stop 1 of As it happened selected (The Murray twins are photographed), the echo link’s dark-brown-outlined Two girls in a silver frame pill remains completely detached from its arc on both desktop and phone. On phone (413% zoom), no arc renders at all, leaving the orphaned Two girls in a silver frame pill floating at x=539..767, y=686..724 directly on top of and obscuring Three years before the letters beneath Zwart comes to his own funeral—visually attaching the photograph label to Zwart’s funeral instead of the Murray twins. On desktop (223% zoom), the faint dotted arc from The Murray twins are photographed still slices horizontally across the dimmed span label Zwart in town as Alexander Skotos (cutting through Zwart in town as Alexander and crossing its right bar endcap), while the detached Two girls in a silver frame pill sits ~260 px below the arc (x=1194..1349, y=675..699), peeking out from beneath the bottom-right corner of the white info card directly over the dimmed title Bax is taken for the heir of Skotos.",
+          "where": "Interactive reader with Stop 1 of As it happened selected: phone canvas bottom right over Zwart comes to his own funeral (x=539..767, y=686..724) and desktop canvas across Zwart in town as Alexander Skotos (y≈370..405) and beneath the info card over Bax is taken for the heir of Skotos (x=1194..1349, y=675..699)",
+          "misleads": true
+        },
+        {
+          "what": "Although promoting A fox in a cage in the attic (The afternoon of Letter 5) in the top track adds a resting fox anchor vertically aligned above Bax frees Winkle (The afternoon of Letter 5), the two milestones sit ~380 px and two tracks apart without a direct connector, and neither Bax frees Winkle nor Winker gives her name mentions fox or girl in its own resting label, so a framed-print reader must still trace the dotted arc The fox is the girl ~600 px up to the top margin and back down across three tracks and three span bars to connect the one-letter shift.",
+          "where": "Resting plate across Era 2 and Era 3, from A fox in a cage in the attic (top track) and Bax frees Winkle (Faerie track) via the top-margin arc The fox is the girl to Winker gives her name",
+          "misleads": false
+        },
+        {
+          "what": "In Era 2 of the bottom Faerie track, Bax meets Lupine by the river carries the relative subtitle The same day, on the Skotos Strip immediately beneath Goldwurm’s Spire from the attic window (The day on which Emlyn explains the triannulus, ~120 px left) and 28 px right of Bax turns Nick out (The day of Letter 17, three tracks above), leaving a resting print viewer uncertain which earlier day ‘The same day’ refers to without opening its note.",
+          "where": "Resting plate, Era 2, bottom Faerie track at x≈868, y≈872 (Bax meets Lupine by the river)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "sorcerers-house-timeline-parchment.png": "aee68e8ba35ca3f4",
+        "sorcerers-house-timeline-parchment-nw.png": "328ace2ba82098a6",
+        "sorcerers-house-timeline-parchment-ne.png": "bc8eaa9bb1ab2823",
+        "sorcerers-house-timeline-parchment-sw.png": "fae3b129c07b831b",
+        "sorcerers-house-timeline-parchment-se.png": "9a1a09181e740e8a",
+        "sorcerers-house-timeline-relief.png": "567cd1ee6b40f97c",
+        "sorcerers-house-timeline-ink.png": "c71721ad67114370",
+        "sorcerers-house-timeline-reader-desktop.png": "6c0211c343dd663c",
+        "sorcerers-house-timeline-reader-desktop-journey-As-it-happened.png": "4b7e8843e27c9e35",
+        "sorcerers-house-timeline-reader-phone.png": "f87758f12ce23b2d",
+        "sorcerers-house-timeline-reader-phone-journey-As-it-happened.png": "655ddb6d34f3703d"
+      }
+    },
+    {
+      "round": 14,
+      "picture": "5bc21ca2c6713962",
+      "words": "a282ccf2652b1a95",
+      "maker": "Wolfe-Tier1-Fix4",
+      "judge": "Petra",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In the interactive reader with Stop 1 of As it happened selected (The Murray twins are photographed), the echo link’s dark-brown-outlined Two girls in a silver frame pill remains completely detached from its arc on both desktop and phone. On phone (413% zoom), no arc renders at all, leaving the orphaned Two girls in a silver frame pill floating at x=539..767, y=686..724 directly on top of and obscuring Three years before the letters beneath Zwart comes to his own funeral—visually attaching the photograph label to Zwart’s funeral instead of the Murray twins. On desktop (223% zoom), the faint dotted arc from The Murray twins are photographed still slices horizontally across the dimmed span label Zwart in town as Alexander Skotos (cutting through Zwart in town as Alexander and crossing its right bar endcap), while the detached Two girls in a silver frame pill sits ~260 px below the arc (x=1194..1349, y=675..699), peeking out from beneath the bottom-right corner of the white info card directly over the dimmed title Bax is taken for the heir of Skotos.",
+          "now": "Resolved on the canvas in both desktop (223% zoom) and phone (413% zoom) selected views for The Murray twins are photographed: neither the orphaned Two girls in a silver frame pill (previously obscuring Three years before the letters on phone and peeking beneath the info card over Bax is taken for the heir of Skotos on desktop) nor the faint dotted arc cutting across Zwart in town as Alexander Skotos renders on the canvas. The echo link to Mrs. Naber’s lost twin was a Martha now appears only in the info card’s BEFORE AND AFTER (1) section, where on desktop its trailing phrase is clipped after Echo / Prophecy · Two at the bottom edge of the card."
+        },
+        {
+          "fault": "Although promoting A fox in a cage in the attic (The afternoon of Letter 5) in the top track adds a resting fox anchor vertically aligned above Bax frees Winkle (The afternoon of Letter 5), the two milestones sit ~380 px and two tracks apart without a direct connector, and neither Bax frees Winkle nor Winker gives her name mentions fox or girl in its own resting label, so a framed-print reader must still trace the dotted arc The fox is the girl ~600 px up to the top margin and back down across three tracks and three span bars to connect the one-letter shift.",
+          "now": "Unchanged at rest: A fox in a cage in the attic (The afternoon of Letter 5, x≈646, y≈363 in Track 1) still sits ~450 px above Bax frees Winkle (The afternoon of Letter 5, x≈654, y≈812 in Track 4) without a direct connector, neither Bax frees Winkle nor Winker gives her name mentions fox or girl in its resting label, and the dotted arc The fox is the girl still routes ~600 px up to the top gutter and back down across three tracks and three span bars (Bax in prison, more than three years; The house grows; Forty-four letters without dates). Retained as a non-misleading composition and craft fault."
+        },
+        {
+          "fault": "In Era 2 of the bottom Faerie track, Bax meets Lupine by the river carries the relative subtitle The same day, on the Skotos Strip immediately beneath Goldwurm’s Spire from the attic window (The day on which Emlyn explains the triannulus, ~120 px left) and 28 px right of Bax turns Nick out (The day of Letter 17, three tracks above), leaving a resting print viewer uncertain which earlier day ‘The same day’ refers to without opening its note.",
+          "now": "Resolved at rest: Bax meets Lupine by the river has been demoted off the 1× resting plate (Era 2 of the bottom Faerie track now displays only Bax frees Winkle and Goldwurm’s Spire from the attic window), eliminating the ambiguous relative subtitle in Era 2. A milder version of cross-track relative dating remains in Era 3 on Winker gives her name, Bax inherits everything, and Bax shoots a wolf on the lake road."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The dotted echo arc The fox is the girl routes ~600 px up from Bax frees Winkle to the top gutter and ~600 px back down to Winker gives her name—crossing all four tracks and three horizontal span bars (Bax in prison, more than three years; The house grows; Forty-four letters without dates, most conspicuous in monochrome Ink)—even though both endpoints sit ~286 px apart in the same bottom Faerie track. Meanwhile A fox in a cage in the attic sits ~450 px above Bax frees Winkle unlinked, and neither bottom-track resting label mentions fox or girl, asking a static-print viewer to trace the long perimeter detour to connect the Winkle-to-Winker shift.",
+          "where": "Resting plate across all three styles (Parchment, Relief, Ink), Eras 2–3 spanning Tracks 1–4 (x≈542–940, y≈194–812)",
+          "misleads": false
+        },
+        {
+          "what": "In Era 3, Winker gives her name (The same day, in the forest, Track 4), Bax inherits everything (The same evening, Track 3), and Bax shoots a wolf on the lake road (The same night, on the way home, Track 4) rely on relative subtitles whose only explicit day anchor—Bax hires Nick (The morning of the day on which the will is read)—sits ~400–545 px higher in Track 1 across two intervening tracks, asking a framed-print reader scanning the lower tracks to hunt vertically across the sheet to identify which day is meant.",
+          "where": "Resting plate across all three styles (Parchment, Relief, Ink), Era 3 left column spanning Tracks 1, 3, and 4 (x≈930–980, y≈260–860)",
+          "misleads": false
+        },
+        {
+          "what": "In the desktop selected reader view for The Murray twins are photographed, the BEFORE AND AFTER (1) link at the bottom of the floating info card cuts off mid-phrase after ‘Martha · Echo / Prophecy · Two’ (clipping the trailing ‘girls in a silver frame’ below the card’s bottom fold without a visible scroll indicator).",
+          "where": "Interactive reader desktop selected view (sorcerers-house-timeline-reader-desktop-event-sh-murray-photograph.png), bottom of the right-hand info card",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "sorcerers-house-timeline-parchment.png": "40badf138b3a122a",
+        "sorcerers-house-timeline-parchment-nw.png": "d2179ee7e178019d",
+        "sorcerers-house-timeline-parchment-ne.png": "c7c98ea0c52e8950",
+        "sorcerers-house-timeline-parchment-sw.png": "278f5fcb877444e9",
+        "sorcerers-house-timeline-parchment-se.png": "9447532c3701447c",
+        "sorcerers-house-timeline-relief.png": "01a98dc5edd549e5",
+        "sorcerers-house-timeline-ink.png": "abcc99e459fd32b7",
+        "sorcerers-house-timeline-reader-desktop.png": "22e1fd680d313acd",
+        "sorcerers-house-timeline-reader-desktop-event-sh-murray-photograph.png": "99f84802c6db7658",
+        "sorcerers-house-timeline-reader-phone.png": "5713b147907827c2",
+        "sorcerers-house-timeline-reader-phone-event-sh-murray-photograph.png": "5bbaebd9e241161e"
+      }
     }
   ]
 }

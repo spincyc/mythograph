@@ -907,7 +907,7 @@
         const xR = tr.xRight ?? geom.plotRight;
         const h = tr.yBottom - tr.yTop;
         const fill = tr.tint || c.track;
-        const op = tr.tint ? (c.dark ? 0.12 : 0.1) : c.ink ? 0.22 : c.dark ? 0.32 : 0.36;
+        const op = tr.tint ? (c.dark ? 0.18 : 0.1) : c.ink ? 0.22 : c.dark ? 0.38 : 0.36;
         const accent = !c.ink && tr.tint ? tr.tint : c.trim;
         ctx.save();
         roundRectPath(ctx, xL, tr.yTop, xR - xL, h, 4);
@@ -1913,30 +1913,82 @@
     ctx.restore();
   }
 
-  function drawHoverPill(ctx, c, label, ax, ay, col, hasLS, placedBoxes, size = 8.1) {
-    if (!label) return;
+  function drawHoverPill(ctx, c, label, ax, ay, col, hasLS, placedBoxes, size = 8.1, pillOpts = null) {
+    if (!label) return false;
+    const strictNoOverlap = Boolean(pillOpts?.strictNoOverlap);
     ctx.save();
     ctx.font = `italic 600 ${size}px ${c.font.face}`;
     if (hasLS) ctx.letterSpacing = "0px";
-    const tw = ctx.measureText(label).width;
+    const vb = pillOpts?.viewBox;
+    const maxAvailW = vb && vb.length >= 4 ? Math.max(84, Math.min(1364, vb[2] - 16)) : 1364;
+    let textStr = String(label);
+    let tw = ctx.measureText(textStr).width;
+    if (tw + 14 > maxAvailW) {
+      const words = textStr.split(/\s+/);
+      let fitted = "";
+      for (let wi = 0; wi < words.length; wi++) {
+        const next = fitted ? fitted + " " + words[wi] : words[wi];
+        if (ctx.measureText(next + "…").width + 14 <= maxAvailW) fitted = next;
+        else break;
+      }
+      if (!fitted) {
+        fitted = textStr;
+        while (fitted.length > 6 && ctx.measureText(fitted + "…").width + 14 > maxAvailW) fitted = fitted.slice(0, -1);
+      }
+      textStr = fitted.replace(/[,;:–—-]+$/, "") + "…";
+      tw = ctx.measureText(textStr).width;
+    }
     const pw = Math.ceil(tw + 14);
     const ph = size + 7.9;
-    let px = Math.max(18, Math.min(1382 - pw, ax - pw / 2));
-    let py = Math.max(18, Math.min(930 - ph, ay - ph - 8));
+    let minX = 18, minY = 18, maxX = 1382, maxY = 930;
+    if (vb && vb.length >= 4) {
+      const vx0 = Math.max(18, vb[0] + 6);
+      const vy0 = Math.max(18, vb[1] + 6);
+      const vx1 = Math.min(1382, vb[0] + vb[2] - 6);
+      const vy1 = Math.min(930, vb[1] + vb[3] - 6);
+      if (vx1 - vx0 >= pw + 4) { minX = vx0; maxX = vx1; }
+      if (vy1 - vy0 >= ph + 4) { minY = vy0; maxY = vy1; }
+    }
+    const clampX = (x) => Math.max(minX, Math.min(Math.max(minX, maxX - pw), x));
+    const clampY = (y) => Math.max(minY, Math.min(Math.max(minY, maxY - ph), y));
+    let px = clampX(ax - pw / 2);
+    let py = clampY(ay - ph - 8);
     const overlaps = (x0, y0, x1, y1) => {
-      for (const b of placedBoxes) {
+      for (let i = 0; i < placedBoxes.length; i++) {
+        const b = placedBoxes[i];
         if (x0 < b[2] + 3 && x1 > b[0] - 3 && y0 < b[3] + 3 && y1 > b[1] - 3) return true;
       }
       return false;
     };
-    for (const [dx, dy] of [[0, 0], [0, 24], [0, -20], [0, 44], [0, -40], [pw * 0.5, 0], [-pw * 0.5, 0]]) {
-      const cx0 = Math.max(18, Math.min(1382 - pw, px + dx));
-      const cy0 = Math.max(18, Math.min(930 - ph, py + dy));
+    const stepY = Math.max(18, Math.ceil(ph + 4));
+    const halfW = Math.ceil(pw * 0.55);
+    const offsets = strictNoOverlap
+      ? [
+          [0, 0], [0, stepY + 4], [0, -stepY],
+          [halfW, 0], [-halfW, 0], [halfW, stepY + 4], [-halfW, stepY + 4],
+          [halfW, -stepY], [-halfW, -stepY],
+        ]
+      : [
+          [0, 0], [0, stepY + 6], [0, -stepY], [0, stepY * 2 + 6], [0, -stepY * 2],
+          [halfW, 0], [-halfW, 0], [halfW, stepY + 6], [-halfW, stepY + 6],
+          [halfW, -stepY], [-halfW, -stepY], [0, stepY * 3 + 6], [0, -stepY * 3],
+          [pw, 0], [-pw, 0],
+        ];
+    let found = false;
+    for (let i = 0; i < offsets.length; i++) {
+      const [dx, dy] = offsets[i];
+      const cx0 = clampX(px + dx);
+      const cy0 = clampY(py + dy);
       if (!overlaps(cx0, cy0, cx0 + pw, cy0 + ph)) {
         px = cx0;
         py = cy0;
+        found = true;
         break;
       }
+    }
+    if (!found && strictNoOverlap) {
+      ctx.restore();
+      return false;
     }
     placedBoxes.push([px, py, px + pw, py + ph]);
     roundRectPath(ctx, px, py, pw, ph, 4);
@@ -1949,16 +2001,19 @@
     ctx.fillStyle = c.pen;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(label, px + pw / 2, py + size + 3.1);
+    ctx.fillText(textStr, px + pw / 2, py + size + 3.1);
     ctx.restore();
+    return true;
   }
 
   // 60fps Hover Veil + Multi-Hop Causal-Chain BFS Illumination (tevent, tlink, tspan, tribbon)
-  function drawTimelineHover(ctx, c, hit, unit) {
+  function drawTimelineHover(ctx, c, hit, unit, opts = {}) {
     const geom = hit?.geom;
     if (!geom) return;
     const hasLS = "letterSpacing" in ctx;
     const hlCol = c.dark ? "#ffca64" : "#d98218";
+    const vb = opts?.viewBox || null;
+    const inView = (pt) => !vb || !pt || (pt[0] >= vb[0] && pt[0] <= vb[0] + vb[2] && pt[1] >= vb[1] && pt[1] <= vb[1] + vb[3]);
 
     const focusEvents = new Set();
     const focusLinks = new Set();
@@ -2062,30 +2117,74 @@
     }
 
     // 4. Illuminated causal/temporal links at 1.0 opacity with halo (including incident zoom-LOD links at 60fps!).
-    const incidentLodLinks =
-      primaryEv && geom.lodLinks?.length
-        ? geom.lodLinks.filter((l) => l.d && (l.from === primaryEv.id || l.to === primaryEv.id)).slice(0, 14)
-        : [];
-    const allFocusLinks = hit.lit ? [] : [...focusLinks, ...incidentLodLinks];
-    for (const l of allFocusLinks) {
+    const hoverZoom = Math.max(1, opts.zoomRatio || 1);
+    const skipZoomedLodLink = (l) => {
+      if (!l?._lodDetail || !primaryEv || hoverZoom <= 1.35 || !vb) return false;
+      const other = l.from === primaryEv.id ? l.toEv : l.fromEv;
+      return Boolean(other?.at && !inView(other.at));
+    };
+    const incidentLodLinks = [];
+    if (primaryEv && geom.lodLinks?.length) {
+      for (let i = 0; i < geom.lodLinks.length; i++) {
+        const l = geom.lodLinks[i];
+        if (l.d && (l.from === primaryEv.id || l.to === primaryEv.id)) {
+          if (skipZoomedLodLink(l)) continue;
+          incidentLodLinks.push(l);
+          if (incidentLodLinks.length >= 24) break;
+        }
+      }
+    }
+    const directLinkSet = new Set();
+    const directNeighborIds = new Set();
+    if (primaryEv) {
+      for (const l of focusLinks) {
+        if (l.from === primaryEv.id || l.to === primaryEv.id) {
+          if (skipZoomedLodLink(l)) continue;
+          directLinkSet.add(l);
+          directNeighborIds.add(l.from === primaryEv.id ? l.to : l.from);
+        }
+      }
+      for (const l of incidentLodLinks) {
+        directLinkSet.add(l);
+        directNeighborIds.add(l.from === primaryEv.id ? l.to : l.from);
+      }
+    } else if (hit.kind === "tlink" && hit.link) {
+      directLinkSet.add(hit.link);
+      if (hit.link.from) directNeighborIds.add(hit.link.from);
+      if (hit.link.to) directNeighborIds.add(hit.link.to);
+    }
+    // Stroke all direct 1-hop links plus loop links in focusLinks (keeps dim/highlight stroke legible on all direct connections).
+    const strokedLinks = hit.lit ? [] : [...new Set([...focusLinks, ...incidentLodLinks])];
+    const strokedLinkSet = new Set();
+    const strokedEventIds = new Set();
+    if (primaryEv?.id) strokedEventIds.add(primaryEv.id);
+    for (const l of strokedLinks) {
       const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
       const col = timelineMod.linkColor(c, l.kind);
       const p2 = getPath2D(l.d);
       if (!p2) continue;
+      const isDirect = !primaryEv || directLinkSet.has(l);
+      const isLodArc = Boolean(l._lodDetail);
+      // Skip off-screen zoomed LOD arcs and non-direct LOD arcs so depth-2 LOD curves never clutter zoomed views.
+      if (isLodArc && skipZoomedLodLink(l)) continue;
+      if (geom.engraving && isLodArc && primaryEv && !isDirect && l.kind !== "time-loop" && l.kind !== "bootstrap") continue;
+      strokedLinkSet.add(l);
+      if (l.from) strokedEventIds.add(l.from);
+      if (l.to) strokedEventIds.add(l.to);
       ctx.save();
       ctx.strokeStyle = c.dark ? c.paper : "#ffffff";
-      ctx.lineWidth = meta.width + 4.2 * unit;
-      ctx.globalAlpha = 0.86;
+      ctx.lineWidth = meta.width + (isLodArc ? 1.8 : isDirect ? 4.2 : 2.6) * unit;
+      ctx.globalAlpha = isLodArc ? 0.52 : isDirect ? 0.86 : 0.45;
       ctx.setLineDash([]);
       ctx.stroke(p2);
       ctx.strokeStyle = col;
-      ctx.lineWidth = meta.width + 0.9 * unit;
-      ctx.globalAlpha = 1;
+      ctx.lineWidth = meta.width * (isLodArc ? 0.92 : 1) + (isLodArc ? 0.25 : isDirect ? 0.9 : 0.2) * unit;
+      ctx.globalAlpha = isLodArc ? 0.68 : isDirect ? 1 : 0.48;
       if (meta.dash) ctx.setLineDash(meta.dash);
       ctx.stroke(p2);
       ctx.setLineDash([]);
       if (meta.arrow) drawArrow(ctx, l.end, l.angle, col, geom.scene ? 9 : 5.8, l._tip ?? (l._highway ? 2.5 : 7.5));
-      if (meta.glyph) {
+      if (meta.glyph && isDirect) {
         ctx.beginPath();
         ctx.arc(l.mid[0], l.mid[1], 6.4, 0, Math.PI * 2);
         ctx.fillStyle = c.paper;
@@ -2102,10 +2201,14 @@
       ctx.restore();
     }
 
-    // 5. Illuminated events at 1.0 opacity + focus rings
+    // 5. Illuminated events at 1.0 opacity + focus rings (uses pre-indexed _engravedSignByEvent)
     const placedBoxes = [];
-    // On an engraved chart nothing the reader asks for is set smaller than the plate itself.
-    const pillSize = geom.engraving ? 11 : undefined;
+    // On an engraved chart scale hover pills gracefully under zoom so narrow phone viewports never clip.
+    const pillSize = geom.engraving ? Math.max(5.8, Math.min(11, 11 / Math.pow(hoverZoom, 0.48))) : undefined;
+    if (primaryEv?.at) {
+      const pr = geom.course ? (primaryEv._r || 5) + 7 : 12 * unit;
+      placedBoxes.push([primaryEv.at[0] - pr, primaryEv.at[1] - pr, primaryEv.at[0] + pr, primaryEv.at[1] + pr]);
+    }
     const drawEngravedFocusText = (ev) => {
       if (!ev._lines?.length) return;
       ctx.save();
@@ -2142,9 +2245,21 @@
       }
       ctx.restore();
     };
+    if (geom.engraving && !geom._engravedSignByEvent) {
+      const idxMap = new Map();
+      for (let i = 0; i < geom.engraving.length; i++) {
+        const it = geom.engraving[i];
+        if (it.layer === "events" && it.text === undefined && it.of?.[0] === "event" && it.of[1]) {
+          let list = idxMap.get(it.of[1]);
+          if (!list) idxMap.set(it.of[1], (list = []));
+          list.push(it);
+        }
+      }
+      geom._engravedSignByEvent = idxMap;
+    }
     const drawEngravedFocusSign = (ev) => {
-      const signRaw = (geom.engraving || []).filter((it) => it.layer === "events" && it.text === undefined && it.of?.[0] === "event" && it.of[1] === ev);
-      if (!signRaw.length || !timelineMod.engravedItems) {
+      const signRaw = geom._engravedSignByEvent?.get(ev);
+      if (!signRaw?.length || !timelineMod.engravedItems) {
         drawEventMarker(ctx, c, ev);
         return;
       }
@@ -2168,10 +2283,60 @@
       }
       ctx.restore();
     };
-    for (const ev of hit.lit ? [primaryEv] : focusEvents) {
-      if (geom.engraving && (ev._clusterNo || ev._lodDetail)) {
-        drawEventMarker(ctx, c, ev);
-        drawHoverPill(ctx, c, [ev.name, ev.date].filter(Boolean).join(" · "), ev.at[0], ev.at[1], hlCol, hasLS, placedBoxes, pillSize);
+
+    const drawLodFocusMarker = (ev) => {
+      const [x, y] = ev.at;
+      const col = timelineMod.eventColor(c, ev.kind);
+      const r = Math.max(2.0, 4.4 / Math.pow(hoverZoom, 0.52));
+      ctx.save();
+      ctx.fillStyle = col;
+      ctx.strokeStyle = c.paper;
+      ctx.lineWidth = Math.max(0.55, r * 0.36);
+      ctx.beginPath();
+      if (ev.kind === "discovery" || ev.kind === "revelation") {
+        const dr = r * 1.35, ir = r * 0.48;
+        ctx.moveTo(x, y - dr); ctx.lineTo(x + ir, y - ir); ctx.lineTo(x + dr, y); ctx.lineTo(x + ir, y + ir);
+        ctx.lineTo(x, y + dr); ctx.lineTo(x - ir, y + ir); ctx.lineTo(x - dr, y); ctx.lineTo(x - ir, y - ir);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (ev.kind === "jump" || ev.kind === "paradox" || ev.kind === "divergence" || ev.kind === "convergence") {
+        const dr = r * 1.25;
+        ctx.moveTo(x, y - dr); ctx.lineTo(x + dr, y); ctx.lineTo(x, y + dr); ctx.lineTo(x - dr, y);
+        ctx.closePath();
+        ctx.fillStyle = c.paper; ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.75, r * 0.4); ctx.stroke();
+      } else if (ev.kind === "death") {
+        ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.85, r * 0.46);
+        ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x, y + r * 1.35);
+        ctx.moveTo(x - r * 0.8, y - r * 0.4); ctx.lineTo(x + r * 0.8, y - r * 0.4);
+        ctx.stroke();
+      } else {
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    const orderedFocusEvents = hit.lit
+      ? [primaryEv]
+      : [...focusEvents].sort((a, b) => (a === primaryEv ? -1 : b === primaryEv ? 1 : Number(directNeighborIds.has(b.id)) - Number(directNeighborIds.has(a.id)) || Number(b.major || 0) - Number(a.major || 0)));
+    const pendingNeighborPills = [];
+    for (const ev of orderedFocusEvents) {
+      if (!ev || !ev.at) continue;
+      // Never stamp unlinked depth-2 LOD markers over zoomed LOD text on engraved charts!
+      if (geom.engraving && ev._lodDetail && ev !== primaryEv && !strokedEventIds.has(ev.id)) continue;
+      const needsPill = Boolean(geom.engraving && (ev._clusterNo || ev._lodDetail || !ev._labelBox));
+      if (needsPill) {
+        if (!ev._lodDetail && !ev._clusterNo && !geom.scene) drawEngravedFocusSign(ev);
+        else if (geom.engraving && ev._lodDetail) drawLodFocusMarker(ev);
+        else drawEventMarker(ctx, c, ev);
+        if (ev === primaryEv) {
+          drawHoverPill(ctx, c, [ev.name, ev.date].filter(Boolean).join(" · "), ev.at[0], ev.at[1], hlCol, hasLS, placedBoxes, pillSize, { viewBox: vb });
+        } else if (!primaryEv || directNeighborIds.has(ev.id)) {
+          pendingNeighborPills.push(ev);
+        }
       } else if (geom.engraving && !geom.scene) {
         drawEngravedFocusSign(ev);
         drawEngravedFocusText(ev);
@@ -2181,33 +2346,87 @@
         if (ev._labelBox) placedBoxes.push(ev._labelBox);
       }
       if (ev === primaryEv) {
+        const ringR = geom.engraving && ev._lodDetail
+          ? Math.max(4.4, 8.2 / Math.pow(hoverZoom, 0.45)) * unit
+          : geom.course ? ev._r + 5 : 10.5 * unit;
         ctx.beginPath();
-        ctx.arc(ev.at[0], ev.at[1], geom.course ? ev._r + 5 : 10.5 * unit, 0, Math.PI * 2);
+        ctx.arc(ev.at[0], ev.at[1], ringR, 0, Math.PI * 2);
         ctx.strokeStyle = c.dark ? c.paper : "#ffffff";
-        ctx.lineWidth = 3.8 * unit;
+        ctx.lineWidth = (geom.engraving && ev._lodDetail ? 2.4 : 3.8) * unit;
         ctx.globalAlpha = 0.88;
         ctx.stroke();
         ctx.strokeStyle = hlCol;
-        ctx.lineWidth = 2.2 * unit;
+        ctx.lineWidth = (geom.engraving && ev._lodDetail ? 1.45 : 2.2) * unit;
         ctx.globalAlpha = 1;
         ctx.stroke();
       } else {
+        const ringR = geom.engraving && ev._lodDetail
+          ? Math.max(3.6, 6.6 / Math.pow(hoverZoom, 0.45)) * unit
+          : geom.course ? ev._r + 4 : 8 * unit;
         ctx.beginPath();
-        ctx.arc(ev.at[0], ev.at[1], geom.course ? ev._r + 4 : 8 * unit, 0, Math.PI * 2);
+        ctx.arc(ev.at[0], ev.at[1], ringR, 0, Math.PI * 2);
         ctx.strokeStyle = hlCol;
-        ctx.lineWidth = 1.6 * unit;
-        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = (geom.engraving && ev._lodDetail ? 1.2 : 1.6) * unit;
+        ctx.globalAlpha = !primaryEv || directNeighborIds.has(ev.id) ? 0.85 : 0.45;
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
     }
 
-    // 6. Floating full unwrapped link caption pills (de-collided!)
-    for (const l of focusLinks) {
+    // 6. Floating direct 1-hop link caption pills — ONLY for actually-stroked arcs with an in-view anchor!
+    const MAX_LINK_PILLS = hoverZoom > 1.5 ? 4 : 6;
+    const MAX_TOTAL_EXTRA_PILLS = hoverZoom > 1.5 ? 6 : 8;
+    let drawnExtraPills = 0;
+    const linkCandidates = [];
+    const seenLinkSig = new Set();
+    for (const l of directLinkSet) {
+      if (!strokedLinkSet.has(l)) continue;
+      if (geom.course && l._labelBox) continue; // its words stand on the plate
+      if (!l.mid) continue;
       const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
       const lbl = [l.label || meta.label, l.method].filter(Boolean).join(" · ");
-      if (geom.course && l._labelBox) continue; // its words stand on the plate
-      if (lbl) drawHoverPill(ctx, c, lbl, l.mid[0], l.mid[1], timelineMod.linkColor(c, l.kind), hasLS, placedBoxes, pillSize);
+      if (!lbl) continue;
+      const sig = `${l.from || ""}|${l.to || ""}|${lbl}`;
+      if (seenLinkSig.has(sig)) continue;
+      seenLinkSig.add(sig);
+      const other = primaryEv ? (l.from === primaryEv.id ? l.toEv : l.fromEv) : l.toEv;
+      const special = l.kind !== "causal" && l.kind !== "foreshadow";
+      const dist = primaryEv && other?.at ? Math.hypot(other.at[0] - primaryEv.at[0], other.at[1] - primaryEv.at[1]) : 0;
+      const pri =
+        (inView(l.mid) || inView(other?.at) ? 100 : 0) +
+        (l.major || other?.major ? 40 : 0) +
+        (other && !other._lodDetail ? 20 : 0) +
+        (special ? 15 : 0) -
+        dist * 0.01;
+      linkCandidates.push({ l, lbl, pri });
+    }
+    linkCandidates.sort((a, b) => b.pri - a.pri);
+    let drawnLinkPills = 0;
+    const anchorOnCurve = (l) => {
+      if (l.mid && inView(l.mid)) return l.mid;
+      if (l.pts?.length) {
+        const vis = l.pts.filter((p) => inView(p));
+        if (vis.length) return vis[Math.floor(vis.length / 2)];
+      }
+      return vb ? null : l.mid;
+    };
+    for (let i = 0; i < linkCandidates.length && drawnLinkPills < MAX_LINK_PILLS && drawnExtraPills < MAX_TOTAL_EXTRA_PILLS; i++) {
+      const { l, lbl } = linkCandidates[i];
+      const anchor = anchorOnCurve(l);
+      if (anchor && drawHoverPill(ctx, c, lbl, anchor[0], anchor[1], timelineMod.linkColor(c, l.kind), hasLS, placedBoxes, pillSize, { strictNoOverlap: true, viewBox: vb })) {
+        drawnLinkPills++;
+        drawnExtraPills++;
+      }
+    }
+    // Fill any remaining budget (up to MAX_TOTAL_EXTRA_PILLS) with unlabeled direct-neighbor event pills, strictly collision-packed.
+    if (pendingNeighborPills.length && drawnExtraPills < MAX_TOTAL_EXTRA_PILLS) {
+      pendingNeighborPills.sort((a, b) => (inView(b.at) ? 100 : 0) - (inView(a.at) ? 100 : 0) || Number(b.major || b._rawMajor || 0) - Number(a.major || a._rawMajor || 0));
+      for (let i = 0; i < pendingNeighborPills.length && drawnExtraPills < MAX_TOTAL_EXTRA_PILLS; i++) {
+        const ev = pendingNeighborPills[i];
+        if (drawHoverPill(ctx, c, [ev.name, ev.date].filter(Boolean).join(" · "), ev.at[0], ev.at[1], hlCol, hasLS, placedBoxes, pillSize, { strictNoOverlap: true, viewBox: vb })) {
+          drawnExtraPills++;
+        }
+      }
     }
 
     ctx.restore();
@@ -2491,7 +2710,9 @@
         ctx.stroke();
       }
       for (const ev of sample.activeEvents || []) {
-        drawEventFull(ctx, c, ev, hasLS, 1);
+        if (geom.engraving && ev._lodDetail && ev._liveVisible === false) continue;
+        if (!geom.engraving) drawEventFull(ctx, c, ev, hasLS, 1);
+        else if (ev._lodDetail) drawEventMarker(ctx, c, ev);
         ctx.beginPath();
         ctx.arc(ev.at[0], ev.at[1], 8.5 * unit, 0, Math.PI * 2);
         ctx.strokeStyle = hlCol;
@@ -2559,7 +2780,8 @@
       }
       // Chain events + numbered step badges
       chainEvs.forEach((ev, idx) => {
-        drawEventFull(ctx, c, ev, hasLS, 1);
+        if (!geom.engraving) drawEventFull(ctx, c, ev, hasLS, 1);
+        else if (ev._lodDetail) drawEventMarker(ctx, c, ev);
         const bx = ev.at[0] + 9, by = ev.at[1] - 9;
         ctx.beginPath();
         ctx.arc(bx, by, 6.2, 0, Math.PI * 2);
@@ -2663,21 +2885,77 @@
       ctx.lineWidth = 1.6 * unit;
       ctx.stroke();
     }
-    // Active event focus rings
+    // Active event focus rings (never paint un-collision-checked V2 labels or full-size 1x markers over zoomed LOD text)
     for (const ev of sample.activeEvents || []) {
-      drawEventFull(ctx, c, ev, hasLS, 1);
+      if (geom.engraving && ev._lodDetail && ev._liveVisible === false) continue;
+      if (!geom.engraving) drawEventFull(ctx, c, ev, hasLS, 1);
       ctx.beginPath();
-      ctx.arc(ev.at[0], ev.at[1], 8.8 * unit, 0, Math.PI * 2);
+      ctx.arc(ev.at[0], ev.at[1], (geom.engraving && ev._lodDetail ? 5.2 : 8.8) * unit, 0, Math.PI * 2);
       ctx.strokeStyle = hlCol;
-      ctx.lineWidth = 2.0 * unit;
+      ctx.lineWidth = (geom.engraving && ev._lodDetail ? 1.3 : 2.0) * unit;
       ctx.stroke();
     }
     drawReadoutChip(sample.readout || sample.primaryLabel, sample.x, Math.max(24, yTop - 16), hlCol);
     ctx.restore();
   }
 
-  // Semantic-zoom LOD overlay renderer: progressively reveals chapter & scene events,
-  // zoom-unlocked links, and subdivided axis ticks with inverse-zoom collision-free typography.
+  // Spatial index for O(1) viewport culling & O(log N) zoom-tier counting on 16k+ Malazan timelines.
+  function ensureLodIndex(geom) {
+    const lodEvents = geom.lodEvents || [];
+    if (geom._lodSpatialGrid && geom._lodSpatialGrid.len === lodEvents.length) return geom._lodSpatialGrid;
+    const CELL = 40;
+    const gW = Math.ceil(world[2] / CELL) + 1;
+    const gH = Math.ceil(world[3] / CELL) + 1;
+    const buckets = new Array(gW * gH);
+    const minZooms = new Float32Array(lodEvents.length);
+    for (let i = 0; i < lodEvents.length; i++) {
+      const ev = lodEvents[i];
+      minZooms[i] = ev._effMinZoom ?? ev.minZoom ?? 1;
+      if (!ev.at) continue;
+      const gx = Math.max(0, Math.min(gW - 1, Math.floor(ev.at[0] / CELL)));
+      const gy = Math.max(0, Math.min(gH - 1, Math.floor(ev.at[1] / CELL)));
+      const bi = gy * gW + gx;
+      let b = buckets[bi];
+      if (!b) buckets[bi] = [ev];
+      else b.push(ev);
+    }
+    minZooms.sort();
+    const idx = { CELL, gW, gH, buckets, minZooms, len: lodEvents.length };
+    geom._lodSpatialGrid = idx;
+    return idx;
+  }
+
+  function countZoomEligible(minZooms, zoom) {
+    let lo = 0, hi = minZooms.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (minZooms[mid] <= zoom) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function wrapMicroFallback(txt, maxPerLine = 28, maxLines = 2) {
+    const str = String(txt || "").trim();
+    if (!str) return [];
+    if (str.length <= maxPerLine) return [str];
+    const words = str.split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (let wi = 0; wi < words.length; wi++) {
+      const w = words[wi];
+      if (!cur) cur = w;
+      else if (cur.length + 1 + w.length <= maxPerLine) cur += " " + w;
+      else if (lines.length < maxLines - 1) { lines.push(cur); cur = w; }
+      else if (cur.length + 1 + w.length <= maxPerLine + 6) cur += " " + w;
+      else { if (!cur.endsWith("…")) cur = cur.replace(/[,;:–—-]+$/, "") + "…"; break; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  // Semantic-zoom LOD overlay renderer: progressively un-culls resting milestones (e.g. reading-2d),
+  // reveals chapter & scene events, zoom-unlocked links, and subdivided axis ticks at 60fps.
   function drawTimelineLOD(ctx, c, data, geom, viewBox, opts = {}) {
     if (!timelineMod || !geom) return null;
     const zoom = Math.max(1, opts.zoomRatio || 1);
@@ -2685,14 +2963,44 @@
     const lodLinks = geom.lodLinks || [];
     const totalEvents = (geom.events || []).length;
     const restingCount = geom.restingEventCount ?? (totalEvents - lodEvents.length);
-    for (let i = 0; i < lodEvents.length; i++) {
-      lodEvents[i]._liveLabelBox = null;
-      lodEvents[i]._liveVisible = false;
+
+    // Initialize or cleanly reset previous live visibility flags in O(visible) after first frame.
+    if (!geom._lodStateInit || geom._lodStateLen !== lodEvents.length) {
+      for (let i = 0; i < lodEvents.length; i++) {
+        lodEvents[i]._liveLabelBox = null;
+        lodEvents[i]._liveVisible = false;
+      }
+      for (let i = 0; i < lodLinks.length; i++) {
+        lodLinks[i]._liveVisible = false;
+      }
+      geom._lodStateInit = true;
+      geom._lodStateLen = lodEvents.length;
+    } else {
+      const prevEvs = geom._liveEventsList;
+      if (prevEvs) {
+        for (let i = 0; i < prevEvs.length; i++) {
+          prevEvs[i]._liveVisible = false;
+          prevEvs[i]._liveLabelBox = null;
+        }
+      }
+      const prevLbl = geom._liveLabeledEvents;
+      if (prevLbl) {
+        for (let i = 0; i < prevLbl.length; i++) prevLbl[i]._liveLabelBox = null;
+      }
+      const prevLks = geom._liveLodLinks;
+      if (prevLks) {
+        for (let i = 0; i < prevLks.length; i++) prevLks[i]._liveVisible = false;
+      }
     }
-    for (let i = 0; i < lodLinks.length; i++) {
-      lodLinks[i]._liveVisible = false;
-    }
-    if (zoom <= 1.05 || (!lodEvents.length && !lodLinks.length)) {
+    const liveEvents = [];
+    const liveLabeled = [];
+    const liveLinks = [];
+    geom._liveEventsList = liveEvents;
+    geom._liveLabeledEvents = liveLabeled;
+    geom._liveLodLinks = liveLinks;
+
+    const hasCulledResting = zoom >= 1.35 && (geom.events || []).some((e) => !e._lodDetail && !e._labelBox && !e._clusterNo && !e._hidden && e.at);
+    if (zoom <= 1.05 || (!lodEvents.length && !lodLinks.length && !hasCulledResting)) {
       geom._liveLodStats = { visibleTotal: restingCount, labeledTotal: restingCount, allTotal: totalEvents, zoomRatio: zoom };
       return geom._liveLodStats;
     }
@@ -2706,10 +3014,20 @@
     const pad = 44 / zoom;
     const vx0 = vb[0] - pad, vy0 = vb[1] - pad, vx1 = vb[0] + vb[2] + pad, vy1 = vb[1] + vb[3] + pad;
     const hasLS = "letterSpacing" in ctx;
-    const fs = Math.max(2.1, Math.min(10.8, 10.6 / Math.pow(zoom, 0.74)));
-    const subFs = fs * 0.82;
+    const fs = Math.max(2.8, Math.min(11.4, 12.2 / Math.pow(zoom, 0.68)));
+    const subFs = Math.max(2.2, fs * 0.84);
     const mr = Math.max(1.05, 3.8 / Math.pow(zoom, 0.65));
     const sw = Math.max(0.45, 1.05 / Math.pow(zoom, 0.56));
+    const wrapMicro = timelineMod.wrapMicro || wrapMicroFallback;
+    const formatSub = timelineMod.formatLodSublabel || ((ev, z) => {
+      if (z < 2.35) return "";
+      let subRaw = ev.date && ev.date.length <= 28 ? ev.date : ev.locator || "";
+      if (subRaw && /^Ch\.\s*\d+/i.test(subRaw) && ev.books?.[0]) {
+        const bk = ev.books[0].replace(/^(?:The\s+)?(?:Book\s+of\s+the\s+)?/i, "").split(/[\s:’']+/).find((w) => w.length > 2) || "";
+        if (bk) subRaw = `${bk}, ${subRaw}`;
+      }
+      return subRaw.length <= 34 ? subRaw : "";
+    });
 
     ctx.save();
     ctx.lineJoin = "round";
@@ -2732,7 +3050,7 @@
           if (tx < vx0 || tx > vx1) continue;
           ctx.strokeStyle = c.axis;
           ctx.lineWidth = sw * 0.7;
-          ctx.globalAlpha = 0.45;
+          ctx.globalAlpha = c.dark ? 0.62 : 0.45;
           ctx.beginPath();
           ctx.moveTo(tx, ay + 2.4);
           ctx.lineTo(tx, ay + 2.4 + 4.5 / Math.pow(zoom, 0.55));
@@ -2742,9 +3060,11 @@
     }
 
     // 2. Zoom-unlocked detail links: keep idle zoomed views crisp (zero curved arcs slicing resting 1x
-    // titles); draw only links incident to a hovered/selected event here (also illuminated on hoverCanvas).
+    // titles); draw only links incident to a hovered/selected event whose endpoints are both in view.
     if (showLinks && lodLinks.length && opts.focusEventIds?.size) {
       const focusSet = opts.focusEventIds;
+      const lvb = opts.visibleViewBox || vb;
+      const inLinkVb = (pt) => pt && pt[0] >= lvb[0] && pt[0] <= lvb[0] + lvb[2] && pt[1] >= lvb[1] && pt[1] <= lvb[1] + lvb[3];
       for (let i = 0; i < lodLinks.length; i++) {
         const l = lodLinks[i];
         const minZ = l._effMinZoom ?? l.minZoom ?? 1;
@@ -2752,10 +3072,12 @@
         if (!focusSet.has(l.from) && !focusSet.has(l.to)) continue;
         const a = l.fromEv?.at, b = l.toEv?.at;
         if (!a || !b) continue;
+        if (zoom > 1.35 && (!inLinkVb(a) || !inLinkVb(b))) continue;
         if ((a[0] < vx0 || a[0] > vx1 || a[1] < vy0 || a[1] > vy1) && (b[0] < vx0 || b[0] > vx1 || b[1] < vy0 || b[1] > vy1)) continue;
         const p2 = getPath2D(l.d);
         if (!p2) continue;
         l._liveVisible = true;
+        liveLinks.push(l);
         const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
         const col = timelineMod.linkColor(c, l.kind);
         const dim = isDim("link", l);
@@ -2772,20 +3094,40 @@
     // 3. Semantic-zoom event markers & priority-ordered collision-free labels
     let visibleExtra = 0;
     let labeledExtra = 0;
-    if (showEvents && lodEvents.length) {
-      const taken = [];
-      const restPad = 3.2 / Math.pow(zoom, 0.55);
+    if (showEvents && (lodEvents.length || hasCulledResting)) {
+      // Fast 2D spatial hash grid for `taken` boxes so overlap checks stay O(1) at Malazan scale.
+      const TCELL = 48;
+      const tGrid = new Map();
+      const restObstacles = [];
+      const addTaken = (b, isRest = false) => {
+        if (isRest) restObstacles.push(b);
+        const gx0 = Math.floor(b[0] / TCELL), gx1 = Math.floor(b[2] / TCELL);
+        const gy0 = Math.floor(b[1] / TCELL), gy1 = Math.floor(b[3] / TCELL);
+        for (let gy = gy0; gy <= gy1; gy++) {
+          for (let gx = gx0; gx <= gx1; gx++) {
+            const k = (gx << 16) ^ gy;
+            let list = tGrid.get(k);
+            if (!list) tGrid.set(k, (list = []));
+            list.push(b);
+          }
+        }
+      };
+
+      const restPad = 2.8 / Math.pow(zoom, 0.55);
+      const culledMilestones = [];
       for (const ev of geom.events || []) {
-        if (!ev._lodDetail) {
+        if (!ev._lodDetail && !ev._hidden) {
           if (ev._labelBox) {
             const b = ev._labelBox;
             if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) {
-              taken.push([b[0] - restPad, b[1] - restPad, b[2] + restPad, b[3] + restPad]);
+              addTaken([b[0] - restPad, b[1] - restPad, b[2] + restPad, b[3] + restPad, ev], true);
             }
+          } else if (zoom >= 1.35 && !ev._clusterNo && ev.at && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1) {
+            culledMilestones.push(ev);
           }
           if (ev.at && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1) {
-            const rr = (ev._r || 5) + 5;
-            taken.push([ev.at[0] - rr, ev.at[1] - rr, ev.at[0] + rr, ev.at[1] + rr]);
+            const rr = (ev._r || 5) + 1.8 / Math.pow(zoom, 0.55);
+            addTaken([ev.at[0] - rr, ev.at[1] - rr, ev.at[0] + rr, ev.at[1] + rr, ev], true);
           }
         }
       }
@@ -2793,7 +3135,7 @@
         if (sp._box) {
           const b = sp._box;
           if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) {
-            taken.push([b[0] - 4, b[1] - 4, b[2] + 4, b[3] + 4]);
+            addTaken([b[0] - 4, b[1] - 4, b[2] + 4, b[3] + 4, null], true);
           }
         }
       }
@@ -2803,33 +3145,42 @@
         const sz = item.size || 11;
         const twEst = item.text.length * sz * 0.62;
         const x0 = item.anchor === "end" ? item.x - twEst : item.anchor === "start" ? item.x : item.x - twEst / 2;
-        const b = [x0 - 3, item.y - sz - 2, x0 + twEst + 3, item.y + 4];
-        if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) taken.push(b);
+        const b = [x0 - 3, item.y - sz - 2, x0 + twEst + 3, item.y + 4, null];
+        if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) addTaken(b, true);
       }
-      // Reserve resting 1x link polylines so zoomed micro-labels never sit astride a resting causal/loop arc.
-      const linkSegs = [];
-      for (const l of geom.links || []) {
-        if (l._hidden || l._lodDetail || !l.pts || l.pts.length < 2) continue;
-        for (let pi = 1; pi < l.pts.length; pi++) {
-          const a = l.pts[pi - 1], b = l.pts[pi];
-          const sx0 = Math.min(a[0], b[0]), sx1 = Math.max(a[0], b[0]);
-          const sy0 = Math.min(a[1], b[1]), sy1 = Math.max(a[1], b[1]);
-          if (sx1 >= vx0 - 6 && sx0 <= vx1 + 6 && sy1 >= vy0 - 6 && sy0 <= vy1 + 6) {
-            linkSegs.push([a[0], a[1], b[0], b[1], sx0, sy0, sx1, sy1]);
-          }
+      // Reserve focused event marker/ring area so zoomed LOD micro-labels never collide with the selected sign.
+      if (opts.focusEventIds?.size) {
+        const fr = Math.max(5.5, 9.5 / Math.pow(zoom, 0.45));
+        for (const fid of opts.focusEventIds) {
+          const fev = geom.eventById?.get(fid);
+          if (fev?.at) addTaken([fev.at[0] - fr, fev.at[1] - fr, fev.at[0] + fr, fev.at[1] + fr, fev], true);
         }
       }
-      const segHitsBox = (b, pad) => {
-        const x0 = b[0] - pad, y0 = b[1] - pad, x1 = b[2] + pad, y1 = b[3] + pad;
+      // Reserve resting 1x link polylines & reading-2d trajectory lines so zoomed labels NEVER get sliced!
+      const linkSegs = [];
+      const addSeg = (a, b) => {
+        const sx0 = Math.min(a[0], b[0]), sx1 = Math.max(a[0], b[0]);
+        const sy0 = Math.min(a[1], b[1]), sy1 = Math.max(a[1], b[1]);
+        if (sx1 >= vx0 - 6 && sx0 <= vx1 + 6 && sy1 >= vy0 - 6 && sy0 <= vy1 + 6) {
+          linkSegs.push([a[0], a[1], b[0], b[1], sx0, sy0, sx1, sy1]);
+        }
+      };
+      for (const l of geom.links || []) {
+        if (l._hidden || l._lodDetail || !l.pts || l.pts.length < 2) continue;
+        for (let pi = 1; pi < l.pts.length; pi++) addSeg(l.pts[pi - 1], l.pts[pi]);
+      }
+      for (const seg of geom.readingSegments || []) {
+        if (seg?.[0] && seg?.[1]) addSeg(seg[0], seg[1]);
+      }
+      const segHitsBox = (b, segPad) => {
+        const x0 = b[0] - segPad, y0 = b[1] - segPad, x1 = b[2] + segPad, y1 = b[3] + segPad;
         for (let i = 0; i < linkSegs.length; i++) {
           const s = linkSegs[i];
           if (s[6] < x0 || s[4] > x1 || s[7] < y0 || s[5] > y1) continue;
-          // Orthogonal / general segment-AABB intersection (Liang-Barsky)
           const dx = s[2] - s[0], dy = s[3] - s[1];
-          let t0 = 0, t1 = 1;
+          let t0 = 0, t1 = 1, hit = true;
           const p = [-dx, dx, -dy, dy];
           const q = [s[0] - x0, x1 - s[0], s[1] - y0, y1 - s[1]];
-          let hit = true;
           for (let k = 0; k < 4; k++) {
             if (Math.abs(p[k]) < 1e-9) { if (q[k] < 0) { hit = false; break; } }
             else {
@@ -2842,85 +3193,39 @@
         }
         return false;
       };
-      const restObstacles = taken.slice();
+      const dotSegPad = Math.max(0.5, 1.8 / Math.pow(zoom, 0.7));
+      const lblSegPad = Math.max(0.65, 2.2 / Math.pow(zoom, 0.72));
       const dotBlocked = (px, py) => {
         for (let i = 0; i < restObstacles.length; i++) {
           const t = restObstacles[i];
           if (px >= t[0] && px <= t[2] && py >= t[1] && py <= t[3]) return true;
         }
-        if (segHitsBox([px - mr, py - mr, px + mr, py + mr], 2.5)) return true;
-        return false;
+        return segHitsBox([px - mr, py - mr, px + mr, py + mr], dotSegPad);
       };
-      const boxPadX = 2.6 / Math.pow(zoom, 0.6);
-      const boxPadY = 1.8 / Math.pow(zoom, 0.6);
-      const overlaps = (b) => {
-        for (let i = 0; i < taken.length; i++) {
-          const t = taken[i];
-          if (b[0] < t[2] + boxPadX && b[2] > t[0] - boxPadX && b[1] < t[3] + boxPadY && b[3] > t[1] - boxPadY) return true;
-        }
-        if (segHitsBox(b, 3.0)) return true;
-        return false;
-      };
-      const eligible = [];
-      for (let i = 0; i < lodEvents.length; i++) {
-        const ev = lodEvents[i];
-        const minZ = ev._effMinZoom ?? ev.minZoom ?? 1;
-        if (minZ <= zoom && ev.at) {
-          visibleExtra++;
-          if (ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1 && !dotBlocked(ev.at[0], ev.at[1])) eligible.push(ev);
-        }
-      }
-      eligible.sort((a, b) => (a._effMinZoom ?? 2) - (b._effMinZoom ?? 2) || Number(b._rawMajor || 0) - Number(a._rawMajor || 0) || a.t - b.t);
-      const dCol = timelineMod.dateColor(c);
-      const gap = mr + 3.2 / Math.pow(zoom, 0.58);
-      const stemOff = fs * 1.15;
-      const drawnDots = [];
-      const minDotDistSq = Math.pow(11 / Math.pow(zoom, 0.65), 2);
-
-      for (let i = 0; i < eligible.length; i++) {
-        const ev = eligible[i];
-        const [x, y] = ev.at;
-        if (overlaps([x - mr - 1, y - mr - 1, x + mr + 1, y + mr + 1])) continue;
-        const minZ = ev._effMinZoom ?? ev.minZoom ?? 1.5;
-        const dim = isDim("event", ev);
-        const alpha = Math.min(1, 0.35 + (zoom - minZ) / 0.45) * (dim ? 0.2 : 1);
-        const col = timelineMod.eventColor(c, ev.kind);
-
-        // Priority collision-free label placement with clean word-boundary wrapping (zero mid-word ellipsis).
-        const wrapMicro = (txt, maxPerLine) => {
-          if (txt.length <= maxPerLine) return [txt];
-          const words = txt.split(/\s+/);
-          const lines = [];
-          let cur = "";
-          for (let wi = 0; wi < words.length; wi++) {
-            const w = words[wi];
-            if (!cur) cur = w;
-            else if (cur.length + 1 + w.length <= maxPerLine) cur += " " + w;
-            else if (lines.length === 0) { lines.push(cur); cur = w; }
-            else { cur += " " + w; }
+      const boxPadX = 2.0 / Math.pow(zoom, 0.6);
+      const boxPadY = 1.5 / Math.pow(zoom, 0.6);
+      const overlaps = (b, skipEv = null) => {
+        const x0 = b[0] - boxPadX, y0 = b[1] - boxPadY, x1 = b[2] + boxPadX, y1 = b[3] + boxPadY;
+        const gx0 = Math.floor(x0 / TCELL), gx1 = Math.floor(x1 / TCELL);
+        const gy0 = Math.floor(y0 / TCELL), gy1 = Math.floor(y1 / TCELL);
+        for (let gy = gy0; gy <= gy1; gy++) {
+          for (let gx = gx0; gx <= gx1; gx++) {
+            const list = tGrid.get((gx << 16) ^ gy);
+            if (!list) continue;
+            for (let i = 0; i < list.length; i++) {
+              const t = list[i];
+              if (skipEv && t[4] === skipEv) continue;
+              if (x0 < t[2] && x1 > t[0] && y0 < t[3] && y1 > t[1]) return true;
+            }
           }
-          if (cur) lines.push(cur);
-          if (lines.length === 2 && lines[1].length > maxPerLine + 10) return null;
-          return lines;
-        };
-        const lblLines = wrapMicro(ev.name, 28);
-        ctx.font = `${ev._rawMajor ? 700 : 600} ${fs}px ${c.font.face}`;
-        const tw = lblLines ? Math.max(...lblLines.map((ln) => ctx.measureText(ln).width)) : 0;
-        const showSub = zoom >= 2.35 && (ev.date || ev.locator);
-        let subRaw = showSub ? (ev.date && ev.date.length <= 28 ? ev.date : ev.locator || "") : "";
-        if (subRaw && /^Ch\.\s*\d+/i.test(subRaw) && ev.books?.[0]) {
-          const bk = ev.books[0].replace(/^(?:The\s+)?(?:Book\s+of\s+the\s+)?/i, "").split(/[\s:’']+/).find((w) => w.length > 2) || "";
-          if (bk) subRaw = `${bk}, ${subRaw}`;
         }
-        const subStr = subRaw.length <= 34 ? subRaw : "";
-        let subW = 0;
-        if (subStr) {
-          ctx.font = `italic 600 ${subFs}px ${c.font.face}`;
-          subW = ctx.measureText(subStr).width;
-        }
-        const lineStep = fs * 1.16;
-        const bw = Math.max(tw, subW) * 1.18 + 4;
-        const bh = (lblLines ? lblLines.length * lineStep : fs) + (subStr ? subFs * 1.15 : 0);
+        return segHitsBox(b, lblSegPad);
+      };
+
+      const dCol = timelineMod.dateColor(c);
+
+      const placeLabel = (ev, lblFs, isBold, isMilestone, dotR) => {
+        const [x, y] = ev.at;
         const era = ev._col;
         const tr = ev._trackObj;
         const cell = tr?._cells?.find((cl) => cl.era === era?.i);
@@ -2928,98 +3233,260 @@
         const maxX = era ? era.x1 - 2 : 1384;
         const minY = cell ? Math.max(84, cell.box[1] + 2) : tr ? Math.max(84, tr.yTop + 2) : 84;
         const maxY = cell ? Math.min(936, cell.box[3] - 2) : tr ? Math.min(936, tr.yBottom - 2) : 936;
-        const cands = lblLines ? [
-          [x + gap, y + fs * 0.34 - (lblLines.length - 1) * lineStep * 0.4, "left", x + gap, false],
-          [x - gap, y + fs * 0.34 - (lblLines.length - 1) * lineStep * 0.4, "right", x - gap - bw, false],
-          [x + gap, y - stemOff - (lblLines.length - 1) * lineStep, "left", x + gap, true],
-          [x + gap, y + stemOff + fs * 0.5, "left", x + gap, true],
-          [x - gap, y - stemOff - (lblLines.length - 1) * lineStep, "right", x - gap - bw, true],
-          [x - gap, y + stemOff + fs * 0.5, "right", x - gap - bw, true],
-        ] : [];
-        let placed = null;
-        for (let k = 0; k < cands.length; k++) {
-          const [lx, ly, align, bx0, stemmed] = cands[k];
-          const box = [bx0, ly - fs * 0.9, bx0 + bw, ly - fs * 0.9 + bh + fs * 0.25];
-          if (box[0] < minX || box[2] > maxX || box[1] < minY || box[3] > maxY || overlaps(box)) continue;
-          placed = { lx, ly, align, stemmed, box };
-          break;
+        const rowH = Math.max(12, maxY - minY);
+        const rawSubStr = formatSub(ev, zoom);
+        const effSubFs = isMilestone ? Math.max(2.4, lblFs * 0.82) : subFs;
+        let rawSubW = 0;
+        if (rawSubStr) {
+          ctx.font = `italic 600 ${effSubFs}px ${c.font.face}`;
+          rawSubW = ctx.measureText(rawSubStr).width;
         }
-        if (!placed) {
-          let tooClose = false;
-          for (let d = 0; d < drawnDots.length; d++) {
-            const dx = drawnDots[d][0] - x, dy = drawnDots[d][1] - y;
-            if (dx * dx + dy * dy < minDotDistSq) { tooClose = true; break; }
+        const gap = dotR + 2.4 / Math.pow(zoom, 0.55);
+        const maxShiftY = isMilestone ? Math.min(54, Math.max(28, rowH * 0.82)) : Math.max(26, lblFs * 3.4);
+        const attempts = rawSubStr
+          ? [
+              [30, true, 2],
+              [22, true, 3],
+              [32, false, 2],
+              [24, false, 3],
+              [18, false, 2],
+            ]
+          : [
+              [32, false, 2],
+              [24, false, 3],
+              [18, false, 2],
+            ];
+        for (let ai = 0; ai < attempts.length; ai++) {
+          const [maxPerLine, useSub, maxLines] = attempts[ai];
+          const lblLines = wrapMicro(ev.name, maxPerLine, maxLines);
+          if (!lblLines.length) continue;
+          if (maxPerLine === 18 && lblLines.length === 1) continue;
+          const subStr = useSub ? rawSubStr : "";
+          const subW = useSub ? rawSubW : 0;
+          ctx.font = `${isBold ? 700 : 600} ${lblFs}px ${c.font.face}`;
+          let tw = 0;
+          for (let li = 0; li < lblLines.length; li++) {
+            const w = ctx.measureText(lblLines[li]).width;
+            if (w > tw) tw = w;
           }
-          if (tooClose) continue;
+          const lineStep = lblFs * 1.15;
+          const bw = Math.max(tw, subW) * 1.05 + 2.5;
+          const bh = lblLines.length * lineStep + (subStr ? effSubFs * 1.15 : 0);
+          const clampLy = (ly) => Math.max(minY + lblFs * 0.9, Math.min(maxY - bh + lblFs * 0.9, ly));
+          const baseY = clampLy(y + lblFs * 0.34 - (lblLines.length - 1) * lineStep * 0.4);
+          const centeredX = Math.max(minX, Math.min(maxX - bw, x - bw / 2));
+          const aboveY = y - gap - bh + lblFs * 0.88;
+          const belowY = y + gap + lblFs * 0.92;
+          const cands = [
+            [x + gap, baseY, "left", x + gap, false],
+            [x - gap, baseY, "right", x - gap - bw, false],
+            [centeredX, aboveY, "left", centeredX, false],
+            [centeredX, belowY, "left", centeredX, false],
+            [x + 2, aboveY, "left", x + 2, false],
+            [x - 2, aboveY, "right", x - 2 - bw, false],
+            [x + 2, belowY, "left", x + 2, false],
+            [x - 2, belowY, "right", x - 2 - bw, false],
+          ];
+          const stemMults = isMilestone ? [1.15, 2.0, 2.9, 3.8] : [1.15, 2.0];
+          for (let sm = 0; sm < stemMults.length; sm++) {
+            const off = lblFs * stemMults[sm];
+            const upY = y - off - (lblLines.length - 1) * lineStep;
+            const dnY = y + off + lblFs * 0.5;
+            cands.push(
+              [x + gap, upY, "left", x + gap, true],
+              [x - gap, dnY, "right", x - gap - bw, true],
+              [x + gap, dnY, "left", x + gap, true],
+              [x - gap, upY, "right", x - gap - bw, true],
+              [centeredX, upY, "left", centeredX, true],
+              [centeredX, dnY, "left", centeredX, true],
+            );
+          }
+          if (isMilestone) {
+            const topY = minY + lblFs * 0.92;
+            const botY = maxY - bh + lblFs * 0.85;
+            const shR = Math.min(maxX - bw, x + bw * 0.45);
+            const shL = Math.max(minX, x - bw * 1.45);
+            cands.push(
+              [x + gap, topY, "left", x + gap, true],
+              [x - gap, topY, "right", x - gap - bw, true],
+              [centeredX, topY, "left", centeredX, true],
+              [shR, topY, "left", shR, true],
+              [shL, topY, "left", shL, true],
+              [x + gap, botY, "left", x + gap, true],
+              [x - gap, botY, "right", x - gap - bw, true],
+              [centeredX, botY, "left", centeredX, true],
+              [shR, botY, "left", shR, true],
+              [shL, botY, "left", shL, true],
+            );
+          }
+          for (let k = 0; k < cands.length; k++) {
+            const [lx, ly, align, bx0, stemmed] = cands[k];
+            const box = [bx0, ly - lblFs * 0.9, bx0 + bw, ly - lblFs * 0.9 + bh + lblFs * 0.18];
+            if (box[0] < minX || box[2] > maxX || box[1] < minY || box[3] > maxY) continue;
+            if (Math.abs(ly - y) > maxShiftY) continue;
+            if (overlaps(box, isMilestone ? ev : null)) continue;
+            return { lx, ly, align, stemmed, box, lblLines, lineStep, subStr, effSubFs };
+          }
         }
-        drawnDots.push([x, y]);
-        taken.push([x - mr - 1.5, y - mr - 1.5, x + mr + 1.5, y + mr + 1.5]);
-        ev._liveVisible = true;
+        return null;
+      };
 
-        // Crisp museum event sign (scaled semantically)
-        ctx.globalAlpha = placed ? alpha : alpha * 0.62;
-        ctx.fillStyle = col;
+      const drawPlacedText = (ev, placed, lblFs, isBold, alpha) => {
+        const [x, y] = ev.at;
+        const { lx, ly, align, stemmed, lblLines, lineStep, subStr, effSubFs } = placed;
+        if (stemmed) {
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = sw * 0.55;
+          ctx.globalAlpha = alpha * (c.dark ? 0.72 : 0.55);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(lx, ly - lblFs * 0.3);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = alpha;
+        ctx.font = `${isBold ? 700 : 600} ${lblFs}px ${c.font.face}`;
+        ctx.textAlign = align;
         ctx.strokeStyle = c.paper;
-        ctx.lineWidth = Math.max(0.35, mr * 0.36);
-        ctx.beginPath();
-        if (ev.kind === "jump" || ev.kind === "paradox") {
-          ctx.moveTo(x, y - mr * 1.25);
-          ctx.lineTo(x + mr * 1.25, y);
-          ctx.lineTo(x, y + mr * 1.25);
-          ctx.lineTo(x - mr * 1.25, y);
-          ctx.closePath();
-          ctx.fillStyle = c.paper;
-          ctx.fill();
-          ctx.strokeStyle = col;
-          ctx.lineWidth = Math.max(0.45, mr * 0.42);
-          ctx.stroke();
-        } else if (ev.kind === "death") {
-          ctx.strokeStyle = col;
-          ctx.lineWidth = Math.max(0.55, mr * 0.46);
-          ctx.moveTo(x, y - mr * 1.25);
-          ctx.lineTo(x, y + mr * 1.35);
-          ctx.moveTo(x - mr * 0.8, y - mr * 0.4);
-          ctx.lineTo(x + mr * 0.8, y - mr * 0.4);
-          ctx.stroke();
-        } else {
-          ctx.arc(x, y, ev._rawMajor ? mr * 1.15 : mr, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+        ctx.lineWidth = Math.max(0.9, lblFs * 0.26);
+        for (let li = 0; li < lblLines.length; li++) {
+          const lineY = ly + li * lineStep;
+          ctx.strokeText(lblLines[li], lx, lineY);
+          ctx.fillStyle = c.pen;
+          ctx.fillText(lblLines[li], lx, lineY);
         }
+        if (subStr) {
+          const subY = ly + (lblLines.length - 1) * lineStep + effSubFs * 1.18;
+          ctx.font = `italic 600 ${effSubFs}px ${c.font.face}`;
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = Math.max(0.7, effSubFs * 0.24);
+          ctx.strokeText(subStr, lx, subY);
+          ctx.fillStyle = dCol;
+          ctx.fillText(subStr, lx, subY);
+        }
+      };
 
-        if (placed) {
-          const { lx, ly, align, stemmed, box } = placed;
-          taken.push(box);
-          ev._liveLabelBox = box;
+      // Priority 0: Un-cull resting LOD-0 milestones whose resting _labelBox was culled (e.g. reading-2d) FIRST!
+      if (culledMilestones.length) {
+        culledMilestones.sort((a, b) => Number(b.major || 0) - Number(a.major || 0) || a.t - b.t);
+        for (let i = 0; i < culledMilestones.length; i++) {
+          const ev = culledMilestones[i];
+          const dim = isDim("event", ev);
+          const alpha = Math.min(1, 0.55 + (zoom - 1.35) / 0.45) * (dim ? 0.2 : 1);
+          const mFs = Math.min(12.5, fs * (ev.major ? 1.18 : 1.08));
+          const placed = placeLabel(ev, mFs, true, true, ev._r || (ev.major ? 5.2 : 4.0));
+          if (!placed) continue;
+          addTaken([...placed.box, ev], false);
+          ev._liveLabelBox = placed.box;
+          liveLabeled.push(ev);
           labeledExtra++;
-          if (stemmed) {
-            ctx.strokeStyle = c.grid;
-            ctx.lineWidth = sw * 0.55;
-            ctx.globalAlpha = alpha * 0.55;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(lx, ly - fs * 0.3);
+          drawPlacedText(ev, placed, mFs, true, alpha);
+        }
+      }
+
+      // Priority 1 & 2: Viewport-queried LOD-1 & LOD-2 events via cached spatial grid (O(viewport) at Malazan scale!)
+      if (lodEvents.length) {
+        const idx = ensureLodIndex(geom);
+        visibleExtra = countZoomEligible(idx.minZooms, zoom);
+        const eligible = [];
+        const gx0 = Math.max(0, Math.min(idx.gW - 1, Math.floor(vx0 / idx.CELL)));
+        const gx1 = Math.max(0, Math.min(idx.gW - 1, Math.floor(vx1 / idx.CELL)));
+        const gy0 = Math.max(0, Math.min(idx.gH - 1, Math.floor(vy0 / idx.CELL)));
+        const gy1 = Math.max(0, Math.min(idx.gH - 1, Math.floor(vy1 / idx.CELL)));
+        for (let gy = gy0; gy <= gy1; gy++) {
+          const rowOff = gy * idx.gW;
+          for (let gx = gx0; gx <= gx1; gx++) {
+            const b = idx.buckets[rowOff + gx];
+            if (!b) continue;
+            for (let i = 0; i < b.length; i++) {
+              const ev = b[i];
+              if ((ev._effMinZoom ?? ev.minZoom ?? 1) > zoom) continue;
+              const x = ev.at[0], y = ev.at[1];
+              if (x < vx0 || x > vx1 || y < vy0 || y > vy1) continue;
+              if (!dotBlocked(x, y)) eligible.push(ev);
+            }
+          }
+        }
+        eligible.sort((a, b) => (a._effMinZoom ?? 2) - (b._effMinZoom ?? 2) || Number(b._rawMajor || 0) - Number(a._rawMajor || 0) || a.t - b.t);
+
+        const dotCell = Math.max(2, 8.5 / Math.pow(zoom, 0.68));
+        const minDotDistSq = dotCell * dotCell;
+        const dotGrid = new Map();
+        const dotTooClose = (px, py) => {
+          const dgx = Math.floor(px / dotCell), dgy = Math.floor(py / dotCell);
+          for (let oy = -1; oy <= 1; oy++) {
+            for (let ox = -1; ox <= 1; ox++) {
+              const b = dotGrid.get(((dgx + ox) << 16) ^ (dgy + oy));
+              if (!b) continue;
+              for (let i = 0; i < b.length; i += 2) {
+                const dx = b[i] - px, dy = b[i + 1] - py;
+                if (dx * dx + dy * dy < minDotDistSq) return true;
+              }
+            }
+          }
+          return false;
+        };
+        const addDot = (px, py) => {
+          const k = (Math.floor(px / dotCell) << 16) ^ Math.floor(py / dotCell);
+          let b = dotGrid.get(k);
+          if (!b) dotGrid.set(k, (b = []));
+          b.push(px, py);
+        };
+
+        const MAX_VIEWPORT_LABELS = 140;
+        const MAX_VIEWPORT_DOTS = 1800;
+        for (let i = 0; i < eligible.length && liveEvents.length < MAX_VIEWPORT_DOTS; i++) {
+          const ev = eligible[i];
+          const [x, y] = ev.at;
+          if (overlaps([x - mr - 1, y - mr - 1, x + mr + 1, y + mr + 1])) continue;
+          const minZ = ev._effMinZoom ?? ev.minZoom ?? 1.5;
+          const dim = isDim("event", ev);
+          const alpha = Math.min(1, 0.35 + (zoom - minZ) / 0.45) * (dim ? 0.2 : 1);
+          const col = timelineMod.eventColor(c, ev.kind);
+          const dotR = ev._rawMajor ? mr * 1.15 : mr;
+          const placed = labeledExtra < MAX_VIEWPORT_LABELS ? placeLabel(ev, fs, Boolean(ev._rawMajor), false, dotR) : null;
+          if (!placed && dotTooClose(x, y)) continue;
+          addDot(x, y);
+          addTaken([x - dotR - 1.2, y - dotR - 1.2, x + dotR + 1.2, y + dotR + 1.2, ev], false);
+          ev._liveVisible = true;
+          liveEvents.push(ev);
+
+          // Crisp museum event sign (scaled semantically)
+          ctx.globalAlpha = placed ? alpha : alpha * (c.dark ? 0.78 : 0.65);
+          ctx.fillStyle = col;
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = Math.max(0.35, dotR * 0.36);
+          ctx.beginPath();
+          if (ev.kind === "jump" || ev.kind === "paradox") {
+            ctx.moveTo(x, y - dotR * 1.25);
+            ctx.lineTo(x + dotR * 1.25, y);
+            ctx.lineTo(x, y + dotR * 1.25);
+            ctx.lineTo(x - dotR * 1.25, y);
+            ctx.closePath();
+            ctx.fillStyle = c.paper;
+            ctx.fill();
+            ctx.strokeStyle = col;
+            ctx.lineWidth = Math.max(0.45, dotR * 0.42);
+            ctx.stroke();
+          } else if (ev.kind === "death") {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = Math.max(0.55, dotR * 0.46);
+            ctx.moveTo(x, y - dotR * 1.25);
+            ctx.lineTo(x, y + dotR * 1.35);
+            ctx.moveTo(x - dotR * 0.8, y - dotR * 0.4);
+            ctx.lineTo(x + dotR * 0.8, y - dotR * 0.4);
+            ctx.stroke();
+          } else {
+            ctx.arc(x, y, dotR, 0, Math.PI * 2);
+            ctx.fill();
             ctx.stroke();
           }
-          ctx.globalAlpha = alpha;
-          ctx.font = `${ev._rawMajor ? 700 : 600} ${fs}px ${c.font.face}`;
-          ctx.textAlign = align;
-          ctx.strokeStyle = c.paper;
-          ctx.lineWidth = Math.max(0.9, fs * 0.26);
-          for (let li = 0; li < lblLines.length; li++) {
-            const lineY = ly + li * lineStep;
-            ctx.strokeText(lblLines[li], lx, lineY);
-            ctx.fillStyle = c.pen;
-            ctx.fillText(lblLines[li], lx, lineY);
-          }
-          if (subStr) {
-            const subY = ly + (lblLines.length - 1) * lineStep + subFs * 1.18;
-            ctx.font = `italic 600 ${subFs}px ${c.font.face}`;
-            ctx.strokeStyle = c.paper;
-            ctx.lineWidth = Math.max(0.7, subFs * 0.24);
-            ctx.strokeText(subStr, lx, subY);
-            ctx.fillStyle = dCol;
-            ctx.fillText(subStr, lx, subY);
+
+          if (placed) {
+            addTaken([...placed.box, ev], false);
+            ev._liveLabelBox = placed.box;
+            liveLabeled.push(ev);
+            labeledExtra++;
+            drawPlacedText(ev, placed, fs, Boolean(ev._rawMajor), alpha);
           }
         }
       }
@@ -3036,55 +3503,88 @@
   }
 
   // Highlight timeline events linked to a hovered/selected map place in side-by-side split view.
-  function drawTimelinePeerHighlights(ctx, c, geom, peer, unit = 1, zoomRatio = 1) {
+  // Filters target rings strictly to currently visible events (!ev._lodDetail || ev._liveVisible === true),
+  // pulsing subtle axis rug ticks for hidden LOD events without painting 180 rings over empty whitespace!
+  function drawTimelinePeerHighlights(ctx, c, geom, peer, unit = 1, zoomRatio = 1, opts = {}) {
     if (!geom || !peer || !peer.eventIds || !peer.eventIds.size) return;
     const hlCol = c.dark ? "#ffca64" : "#b83a22";
     const halo = c.dark ? c.paper : "#ffffff";
     const hasLS = "letterSpacing" in ctx;
     const placedPills = [];
+    const vb = opts?.viewBox || null;
     ctx.save();
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     const r = Math.max(2.6, 7.2 / Math.pow(Math.max(1, zoomRatio), 0.55));
     const sw = Math.max(0.7, 2.0 / Math.pow(Math.max(1, zoomRatio), 0.55));
-    let count = 0;
+    let visibleCount = 0;
+    let hiddenCount = 0;
+    let pillCount = 0;
+    const rugTickSeen = new Set();
+    const axisY = geom.axis?.y;
     for (const evId of peer.eventIds) {
       const ev = geom.eventById?.get(evId);
       if (!ev || !ev.at) continue;
       const [x, y] = ev.at;
-      const isZoomedOut = (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio;
+      const isVisible = !ev._lodDetail || ev._liveVisible === true;
+      if (!isVisible) {
+        hiddenCount++;
+        // Subtle axis rug pulse on the ruler for LOD-hidden events (zero target rings on empty bands!)
+        if (axisY !== undefined) {
+          const rx = Math.round(x * 0.5) * 2;
+          if (!rugTickSeen.has(rx)) {
+            rugTickSeen.add(rx);
+            ctx.strokeStyle = hlCol;
+            ctx.lineWidth = Math.max(0.9, 1.3 * unit);
+            ctx.globalAlpha = 0.72;
+            ctx.beginPath();
+            ctx.moveTo(x, axisY - 6 * unit);
+            ctx.lineTo(x, axisY + 2 * unit);
+            ctx.stroke();
+          }
+        }
+        continue;
+      }
+      visibleCount++;
       // Subtle vertical axis guide so the user sees every era that visits this place
-      if (geom.axis) {
+      if (axisY !== undefined) {
         ctx.strokeStyle = hlCol;
         ctx.lineWidth = Math.max(0.45, 0.9 * unit);
-        ctx.globalAlpha = isZoomedOut ? 0.24 : 0.42;
+        ctx.globalAlpha = 0.42;
         ctx.setLineDash([2.5 * unit, 2.5 * unit]);
         ctx.beginPath();
-        ctx.moveTo(x, geom.axis.y);
+        ctx.moveTo(x, axisY);
         ctx.lineTo(x, y);
         ctx.stroke();
         ctx.setLineDash([]);
       }
       ctx.beginPath();
-      ctx.arc(x, y, isZoomedOut ? r * 0.65 : r, 0, Math.PI * 2);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = halo;
-      ctx.globalAlpha = isZoomedOut ? 0.62 : 0.9;
+      ctx.globalAlpha = 0.9;
       ctx.fill();
       ctx.strokeStyle = hlCol;
-      ctx.lineWidth = isZoomedOut ? sw * 0.75 : sw;
-      ctx.globalAlpha = isZoomedOut ? 0.78 : 0.98;
+      ctx.lineWidth = sw;
+      ctx.globalAlpha = 0.98;
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(x, y, isZoomedOut ? r * 0.28 : r * 0.36, 0, Math.PI * 2);
+      ctx.arc(x, y, r * 0.36, 0, Math.PI * 2);
       ctx.fillStyle = hlCol;
       ctx.fill();
-      if (!isZoomedOut && count < 4) {
-        drawHoverPill(ctx, c, ev.name, x, y - r - 2, hlCol, hasLS, placedPills, Math.max(3.5, 8.2 / Math.pow(Math.max(1, zoomRatio), 0.62)));
-        count++;
+      if (pillCount < 4) {
+        if (drawHoverPill(ctx, c, ev.name, x, y - r - 2, hlCol, hasLS, placedPills, Math.max(3.5, 8.2 / Math.pow(Math.max(1, zoomRatio), 0.62)), { strictNoOverlap: true, viewBox: vb })) {
+          pillCount++;
+        }
       }
     }
-    if (peer.label && geom.axis) {
-      drawHoverPill(ctx, c, `${peer.label} · ${peer.eventIds.size} event${peer.eventIds.size === 1 ? "" : "s"}`, 700, Math.max(30, geom.axis.y - 10), hlCol, hasLS, placedPills, Math.max(4.5, 9.2 / Math.pow(Math.max(1, zoomRatio), 0.5)));
+    if (peer.label && axisY !== undefined) {
+      const summary =
+        hiddenCount > 0 && visibleCount > 0
+          ? `${peer.label} · ${visibleCount} shown (+${hiddenCount} in zoom)`
+          : hiddenCount > 0
+            ? `${peer.label} · ${hiddenCount} event${hiddenCount === 1 ? "" : "s"} (zoom to reveal)`
+            : `${peer.label} · ${visibleCount} event${visibleCount === 1 ? "" : "s"}`;
+      drawHoverPill(ctx, c, summary, 700, Math.max(30, axisY - 10), hlCol, hasLS, placedPills, Math.max(4.5, 9.2 / Math.pow(Math.max(1, zoomRatio), 0.5)), { viewBox: vb });
     }
     ctx.restore();
   }

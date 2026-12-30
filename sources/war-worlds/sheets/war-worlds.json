@@ -12,8 +12,10 @@
   "brief": "war-worlds",
   "reader_question": "How do the narrator, his brother, the artilleryman, the curate, and the Elphinstones cross Surrey, London, and Essex from Horsell Common to the North Sea?",
   "recommended_form": "land",
+  "tier": "atlas",
+  "canon_only": true,
   "idea": "A geographic reference map of Victorian Surrey, London, the Thames valley, and the Essex coast to Ostend, showing real hills, pine woods, rivers, railways, and high roads so each traveller’s route and the cylinder falls can be layered cleanly over the ground.",
-  "note": "Real southern England from Ordnance Survey outlines, north at the top and on one scale from Surrey across London to the Essex coast. Horsell Common, Woking, the Thames crossings, Victorian London’s streets and parks, Barnet, Chelmsford, and the Blackwater Estuary stand at their true places; Ostend lies farther east across the North Sea and is marked at the eastern edge along the steamer bearing. Character journeys and the seven cylinder falls are layered dynamically over the reference map.",
+  "note": "Real southern England from Ordnance Survey outlines, north at the top and on one scale from Surrey across London to the Essex coast. Horsell Common, Woking, the Thames crossings, Victorian London’s streets and parks, Barnet, Chelmsford, and the Blackwater Estuary stand at their true places; Ostend lies farther east across the North Sea and is marked at the eastern edge along the steamer bearing. Character journeys, companion parties, the seven cylinder falls, the Black Smoke advance, and the Red Weed spread layer dynamically over the reference map.",
   "scale_label": "10 miles",
   "sources": [
     "ww-b1-ch01",
@@ -375,10 +377,55 @@
       "name-end": "& the Essex Coast",
       "book": "The War of the Worlds",
       "by": "by H. G. Wells",
-      "sea": "North Sea"
+      "sea": "North Sea",
+      "ov-cylinders-label": "Seven Martian cylinders",
+      "ov-cylinders-note": "Seven text-fixed landing craters fall night after night across Surrey and London, from Horsell Common to Primrose Hill; the last three landing sites are left unstated.",
+      "ov-cyl-1": "I",
+      "ov-cyl-2": "II",
+      "ov-cyl-3": "III",
+      "ov-cyl-4": "IV",
+      "ov-cyl-5": "V",
+      "ov-cyl-6": "VI",
+      "ov-cyl-7": "VII",
+      "ov-smoke-label": "Black Smoke advance",
+      "ov-smoke-note": "Martian Heat-Rays and heavy Black Smoke clouds sweep from Horsell Common across Weybridge, Esher, Sunbury, Kingston, Richmond, and Wimbledon into southern London on Sunday night and Monday morning.",
+      "ov-smoke-front": "Black Smoke front",
+      "ov-weed-label": "Spread of the Red Weed",
+      "ov-weed-note": "Scarlet Martian creeper chokes the River Wey and Thames valley from Woking and Byfleet past Richmond, East Sheen, Putney Bridge, and Fulham before terrestrial bacteria kill it.",
+      "ov-weed-zone": "Red Weed belt"
     },
     "breaks": {
       "conn-shepperton-putney": "Lost in the steam at Shepperton Lock, he slips south past Walton across the fields before turning back north; the narrator meets him over two weeks later on Wimbledon Common."
     }
-  }
+  },
+  "character_groups": [
+    {
+      "id": "ww-narrator-curate",
+      "label": "Narrator & Curate",
+      "itinerary_ids": [
+        "the-war-of-the-worlds/narrator",
+        "the-war-of-the-worlds/curate"
+      ],
+      "note": "The narrator and the curate of Weybridge fleeing together from Walton through Halliford, Sunbury, Hampton Court, Richmond, and Kew into the ruined house at East Sheen."
+    },
+    {
+      "id": "ww-narrator-artilleryman",
+      "label": "Narrator & Artilleryman",
+      "itinerary_ids": [
+        "the-war-of-the-worlds/narrator",
+        "the-war-of-the-worlds/artilleryman"
+      ],
+      "note": "The narrator and the runaway gun driver retreating from Maybury Hill past Byfleet and Weybridge to Shepperton Lock before meeting again two weeks later on Wimbledon Common and Putney Hill."
+    },
+    {
+      "id": "ww-brother-elphinstones",
+      "label": "Brother & Elphinstone Party",
+      "entity_id": "elphinstone-ladies",
+      "itinerary_ids": [
+        "the-war-of-the-worlds/narrator-brother",
+        "the-war-of-the-worlds/mrs-elphinstone"
+      ],
+      "note": "The narrator’s brother, Mrs. Elphinstone, and Miss Elphinstone forcing the Barnet crush and fleeing across Essex through Chipping Ongar, Chelmsford, and Tillingham to the Ostend steamer."
+    }
+  ]
 }

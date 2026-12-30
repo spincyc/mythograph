@@ -16,7 +16,7 @@ const ids = rows => new Set((rows ?? []).map(row => row.id));
 // Published hashes must survive the reader unchanged. It also accepts
 // convenience spellings and clamps input when a reader types a URL.
 const linkFields = {
-  timeline: ["preset", "proj", "event"],
+  timeline: ["preset", "proj", "event", "visit"],
   genealogy: ["preset", "mode", "focus", "depth", "lens", "node"],
   diagram: ["preset", "mode", "focus", "lens", "step", "item"],
   elevation: ["visit"],

@@ -225,7 +225,31 @@ test("nothing examined is no pass when something was named, and is said when not
   assert.match(run("--picture", "treasure-island").stdout, /^[0-9a-f]{16}\n$/);
   assert.match(run("--blank", "treasure-island", "--maker", "Hand One").stdout, /"round": 1,[\s\S]*"maker": "Hand One"/);
   const all = run();
-  assert.match(all.stdout, /Verdicts: not run\.|\d+ of \d+ sheets? accepted\./);
+  assert.match(all.stdout, /Verdicts: not run\.|\d+ of \d+ active sheets? accepted(?: \(\d+(?: of \d+)? retired verified\))?\./);
+});
+
+test("CLI output and --json cleanly separate active and retired (STAGE=off) verdicts", () => {
+  const run = (...args) => spawnSync(process.execPath, ["tools/check-verdicts.js", ...args], { cwd: root, encoding: "utf8" });
+  const jsonRun = run("--json");
+  assert.equal(jsonRun.status, 0, jsonRun.stderr || jsonRun.stdout);
+  const parsed = JSON.parse(jsonRun.stdout);
+  assert.ok(Array.isArray(parsed.active), "--json returns active array");
+  assert.ok(Array.isArray(parsed.retired), "--json returns retired array");
+  assert.ok(parsed.active.every(r => r.retired === false), "all active rows have retired: false");
+  assert.ok(parsed.retired.every(r => r.retired === true), "all retired rows have retired: true");
+  assert.equal(parsed.summary.active_total, parsed.active.length);
+  assert.equal(parsed.summary.retired_total, parsed.retired.length);
+  assert.equal(parsed.summary.active_accepted, parsed.active.filter(r => r.state === "accepted").length);
+  assert.equal(parsed.summary.retired_verified, parsed.retired.filter(r => r.state === "accepted").length);
+
+  const cliRun = run();
+  assert.equal(cliRun.status, 0, cliRun.stderr || cliRun.stdout);
+  if (parsed.retired.length > 0) {
+    assert.match(cliRun.stdout, /\[retired\]/, "retired rows are tagged with [retired]");
+    assert.match(cliRun.stdout, new RegExp(`${parsed.summary.active_accepted} of ${parsed.summary.active_total} active sheets? accepted \\(${parsed.summary.retired_verified} retired verified\\)\\.`));
+  } else {
+    assert.match(cliRun.stdout, new RegExp(`${parsed.summary.active_accepted} of ${parsed.summary.active_total} active sheets? accepted\\.`));
+  }
 });
 
 test("each caption that tells of an event is held against its record", t => {

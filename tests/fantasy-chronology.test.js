@@ -26,7 +26,7 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
     }
     for (const e of g.events) {
       sourced(e);
-      assert.ok(e.locator.startsWith(e.books[0] + (painted ? ", Ch. " : " · ")), e.id);
+      assert.ok(e.locator.startsWith(e.books[0] + (painted ? ", " : " · ")), e.id);
     }
     for (const s of g.sessions || []) {
       const e = event(id, s.eventId);

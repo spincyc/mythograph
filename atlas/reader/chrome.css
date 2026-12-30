@@ -669,18 +669,22 @@ main {
 #callout {
   position: absolute;
   z-index: 29;
+  display: flex;
+  flex-direction: column;
   min-width: 220px;
-  max-width: min(290px, calc(100vw - 24px));
+  max-width: min(310px, calc(100vw - 24px));
+  max-height: calc(100% - 76px);
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
-#hideVisit { position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 5px; color: var(--muted); }
+#hideVisit { position: absolute; top: 7px; right: 7px; width: 26px; height: 26px; border-radius: 5px; color: var(--muted); z-index: 2; }
 #hideVisit:hover { background: rgba(0, 0, 0, 0.06); }
-#visitName { font: 700 20px/1.15 var(--display); padding-right: 24px; margin-bottom: 6px; }
-#visits { max-height: 42dvh; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 3px; }
+#visitName { flex: none; font: 700 20px/1.15 var(--display); padding-right: 24px; margin-bottom: 6px; }
+#visits { flex: 1 1 auto; min-height: 0; max-height: min(48dvh, 420px); overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 3px; }
 #visits > * { flex: none; }
 #visits button {
   justify-content: flex-start;
@@ -753,11 +757,14 @@ main {
   .reader-hdr .icon-btn, .reader-hdr .accent-btn { height: 30px; min-width: 30px; padding: 0 7px; }
   .reader-hdr #export .btn-label { display: none; }
   .reader-hdr .hdr-right .accent-btn { margin-left: 1px; }
-  .sheet-bar { min-height: 46px; padding: 0 8px; }
+  .sheet-bar { min-height: 46px; padding: 0 8px; gap: 6px; }
   .sheet-bar-head { padding-right: 6px; gap: 4px; }
-  .sheet-menu-btn { height: 32px; padding: 0 8px; }
-  .sheet-step-btn { width: 26px; height: 30px; }
-  .sheet-strip { gap: 5px; }
+  .sheet-menu-btn { height: 32px; padding: 0 7px; gap: 4px; }
+  .sheet-menu-title { display: none; }
+  .sheet-overflow-badge { display: none !important; }
+  .sheet-step-btn { width: 24px; height: 30px; }
+  .sheet-strip { gap: 5px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sheet-strip::-webkit-scrollbar { display: none; }
   /* The form of a sheet is what a reader looks for. Its title comes second. */
   .sheet-strip button {
     display: grid;
@@ -767,9 +774,11 @@ main {
     align-content: center;
     column-gap: 6px;
     row-gap: 1px;
-    height: 42px;
-    max-width: 136px;
-    padding: 0 11px;
+    flex: 0 0 auto;
+    height: 40px;
+    min-width: 92px;
+    max-width: 176px;
+    padding: 0 10px;
     text-align: left;
   }
   .sheet-strip .chart-dot { grid-area: 1 / 1; }
@@ -803,6 +812,7 @@ main {
   #callout {
     inset: auto 0 calc(48px + env(safe-area-inset-bottom)) !important;
     max-width: none;
+    max-height: min(52dvh, calc(100% - 64px - env(safe-area-inset-bottom)));
     padding: 13px 16px 12px;
     border-width: 1px 0 0;
     border-radius: 14px 14px 0 0;

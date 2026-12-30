@@ -319,6 +319,28 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 4,
+      "picture": "844c7250b571f0ea",
+      "words": "29cc47fb25dd4e72",
+      "maker": "Solar-Claims-Closure",
+      "judge": "Hester",
+      "read": "Read all five updated visit notes in books/short-03.json (SilkHorn and Jahlee at Mucor’s Rock, SilkHorn and Hoof in New Viron, Oreb at the Grand Manteion of New Viron) and all three updated passage breaks in passages.json (Mora’s Palaestra to Stagnant Jungle Pool, Stagnant Jungle Pool to Soldo, Pajarocu to Gaon), held against Return to the Whorl Ch. 15, 17, 19–20, In Green’s Jungles Ch. 5 and 9–10, and On Blue’s Waters Ch. 1.",
+      "faults": [
+        {
+          "what": "In the Mora’s Palaestra-to-Stagnant Jungle Pool break, the opening participial clause ('After earlier visiting Mora’s palaestra, SilkHorn, Mora, Fava, and Torda gather in his guest bedroom...') reads loosely because only SilkHorn visited the palaestra earlier as an outsider while Torda is Inclito’s maid, and 'his' precedes the 'at Inclito’s farm' anchor.",
+          "where": "passages.json [64] (Mora’s Palaestra -> Stagnant Jungle Pool)",
+          "misleads": false
+        },
+        {
+          "what": "Oreb’s Grand Manteion note telescopes his window entry during SilkHorn’s waterhorse augury and his cry of warning when inhumi raid the hall after Hide and Vadsig’s vows into a single clause; concise and readable, though mildly compressed.",
+          "where": "books/short-03.json, Oreb visit at Grand Manteion of New Viron (Ch. 20)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

@@ -40,27 +40,30 @@ const SCALE_CHROME = {
 };
 
 const SEGMENT_LAYOUT = {
-  "epoch-deep-time": { t0: 0, weight: 2.26, mode: "linear", breakAfter: true },
+  "epoch-deep-time": { t0: 0, weight: 2.26, mode: "log", logKnee: 30, breakAfter: true },
   "epoch-new-sun": { weight: 3.00, mode: "linear", breakAfter: false },
   "epoch-ushas": { weight: 2.28, mode: "linear", breakAfter: true },
   "epoch-long-sun": { weight: 2.18, mode: "linear", breakAfter: true },
-  "epoch-short-sun": { weight: 2.54, mode: "linear", breakAfter: false },
+  "epoch-short-sun": { weight: 2.54, mode: "log", logKnee: 105, breakAfter: false },
 };
 
-// Twelve commission calendar seams surfaced individually along the epoch axis ruler.
+// Plain-English narrative landmarks along the epoch axis ruler.
 const SEAM_TICKS = [
-  { t: 52, segment: "epoch-deep-time", label: "Whorl drift" },
-  { t: 108, segment: "epoch-new-sun", label: "Katharine" },
-  { t: 145, segment: "epoch-new-sun", label: "Gurloes" },
-  { t: 185, segment: "epoch-new-sun", label: "Lazaret" },
-  { t: 222, segment: "epoch-new-sun", label: "Last House" },
-  { t: 254, segment: "epoch-new-sun", label: "Ziggurat" },
-  { t: 274, segment: "epoch-ushas", label: "Dilation" },
-  { t: 310, segment: "epoch-ushas", label: "Drafts" },
-  { t: 344, segment: "epoch-ushas", label: "G.W. stars" },
-  { t: 410, segment: "epoch-long-sun", label: "Mint slips" },
-  { t: 515, segment: "epoch-short-sun", label: "Braid" },
-  { t: 580, segment: "epoch-short-sun", captionKey: "tick-dorp-oral" },
+  { t: 12, segment: "epoch-deep-time", label: "Antiquity" },
+  { t: 52, segment: "epoch-deep-time", label: "Whorl launch" },
+  { t: 127, segment: "epoch-new-sun", label: "Exile" },
+  { t: 165, segment: "epoch-new-sun", label: "Saltus" },
+  { t: 200, segment: "epoch-new-sun", label: "Thrax" },
+  { t: 242, segment: "epoch-new-sun", label: "Northern war" },
+  { t: 285, segment: "epoch-ushas", label: "Yesod" },
+  { t: 316, segment: "epoch-ushas", label: "Flood" },
+  { t: 342, segment: "epoch-ushas", label: "Ushas" },
+  { t: 374, segment: "epoch-long-sun", label: "Viron" },
+  { t: 416, segment: "epoch-long-sun", label: "Revolt" },
+  { t: 455, segment: "epoch-long-sun", label: "Exodus" },
+  { t: 493, segment: "epoch-short-sun", label: "Blue & Green" },
+  { t: 532, segment: "epoch-short-sun", label: "Return" },
+  { t: 585, segment: "epoch-short-sun", label: "Afterword" },
 ];
 
 // Headline major events in denser columns so all 58 spine dates fit cleanly at 1x
@@ -277,12 +280,15 @@ function selectTier1SceneIds(sceneEvents, targetTotal = 240) {
 }
 
 function resolveEventTheater(group, ev, canonicalTrack) {
+  if (canonicalTrack && TRACK_TO_THEATER[canonicalTrack]) {
+    return TRACK_TO_THEATER[canonicalTrack];
+  }
   const pids = ev.place_ids || (ev.place_id ? [ev.place_id] : []);
   for (const pid of pids) {
     const th = group.byId.places.get(pid)?.theater_id;
     if (th && THEATER_COLORS[th]) return th;
   }
-  return TRACK_TO_THEATER[canonicalTrack] || "urth";
+  return "urth";
 }
 
 function generate(outBase) {
@@ -320,6 +326,7 @@ function generate(outBase) {
         t1,
         weight: lay.weight,
         mode: lay.mode,
+        ...(lay.logKnee ? { logKnee: lay.logKnee } : {}),
         ...(lay.breakAfter ? { breakAfter: true } : {}),
       };
     }),

@@ -316,12 +316,12 @@ test("engine/geography.js validates geography.overlays[] on land, elevation, and
     assert.equal(out.overlays[0].polygons.length, 5);
   }
 
-  // Default values: defaultOn -> true, kind -> "current"
+  // Default values: defaultOn -> false (reference base plate at rest), kind -> "current"
   const minimal = geometry(
     { geography: { chart: "land", overlays: [{ id: "simple", label: "Simple", lines: [{ points: [[10, 10], [50, 50]] }] }] } },
     "min.json",
   ).geography;
-  assert.equal(minimal.overlays[0].defaultOn, true);
+  assert.equal(minimal.overlays[0].defaultOn, false);
   assert.equal(minimal.overlays[0].kind, "current");
 
   // Rejections: duplicate id, invalid kind, invalid hatch, unsupported chart
@@ -774,4 +774,102 @@ test("concatenated browser bundle compiles with vm.Script and executes Land, Ele
 
   // Ensure AC.clearCaches also runs cleanly without throwing
   assert.doesNotThrow(() => vmAC.clearCaches());
+});
+
+test("overlay readability, Relief contrast, route auto-labeling, Ink distinctness, and SVG/Canvas2D hatch & zoom parity", () => {
+  const parch = ALL_STYLES.land.parchment;
+  const relief = ALL_STYLES.land.relief;
+  const ink = ALL_STYLES.land.ink;
+
+  // 1. All 7 Ink kinds have unique dash patterns and barrier vs front use distinct hatch patterns
+  const allInkDashes = new Set(AtlasOverlays.KINDS.map((k) => AtlasOverlays.INK_DASH[k].join(",")));
+  assert.equal(allInkDashes.size, AtlasOverlays.KINDS.length, "all 7 overlay kinds have distinct Ink dash signatures");
+  assert.notEqual(AtlasOverlays.INK_HATCH.barrier, AtlasOverlays.INK_HATCH.front, "Ink barrier and front hatches do not collide");
+
+  // 2. Relief-mode boosts stroke width, opacity, fill contrast & light halo for barrier/route/front/zone
+  for (const kind of ["barrier", "route", "front", "zone"]) {
+    const pSt = AtlasOverlays.resolveStyle(parch, { id: kind, label: kind, kind });
+    const rSt = AtlasOverlays.resolveStyle(relief, { id: kind, label: kind, kind });
+    assert.ok(rSt.width > pSt.width, `Relief widens ${kind} (${rSt.width} > ${pSt.width})`);
+    assert.ok(rSt.lineOpacity > pSt.lineOpacity, `Relief boosts ${kind} lineOpacity`);
+    assert.ok(rSt.fillOpacity > pSt.fillOpacity, `Relief boosts ${kind} fillOpacity`);
+    assert.ok(rSt.hatchOpacity > pSt.hatchOpacity, `Relief boosts ${kind} hatchOpacity`);
+  }
+
+  // 3. Route overlay with ov.label and no child line labels renders its label on-map at >=11 world units with pill backing
+  const routeOv = [
+    {
+      id: "commonwealth-gyoll-corridor",
+      label: "Commonwealth highways & Gyoll corridor",
+      note: "Primary river and post-road spine",
+      defaultOn: true,
+      kind: "route",
+      color: "#2b6782",
+      lines: [{ points: [[900, 286], [854, 412], [782, 536], [682, 736]], smooth: true }],
+    },
+  ];
+  const svgRoute = AtlasOverlays.renderSVG(relief, routeOv, { zoomRatio: 1 });
+  assert.match(svgRoute, /Commonwealth highways &amp; Gyoll corridor/, "route overlay renders ov.label on-map in SVG");
+  assert.match(svgRoute, /<rect [^>]*rx="/, "SVG overlay label includes subtle pill backing");
+  const fontMatch = svgRoute.match(/font-size="([0-9.]+)"/);
+  assert.ok(fontMatch && Number(fontMatch[1]) >= 11, `on-map overlay label >= 11 world units (got ${fontMatch?.[1]})`);
+
+  const ctxRoute = makeMockCtx();
+  AtlasOverlays.drawCanvas(ctxRoute, relief, routeOv, { zoomRatio: 1 });
+  assert.equal(ctxRoute.depth, 0);
+  assert.ok(ctxRoute.texts.includes("Commonwealth highways & Gyoll corridor"), "route overlay renders ov.label on-map in Canvas2D");
+
+  // 4. SVG <-> Canvas2D zoom stroke scaling parity from zoomRatio > 1 (no 1.45x deadzone!)
+  const svgZ1 = AtlasOverlays.renderSVG(parch, routeOv, { zoomRatio: 1 });
+  const svgZ125 = AtlasOverlays.renderSVG(parch, routeOv, { zoomRatio: 1.25 });
+  const sw1 = Number(svgZ1.match(/stroke-width="([0-9.]+)"[^>]*opacity="0\.78"/)?.[1] || svgZ1.match(/stroke-width="([0-9.]+)"/)?.[1]);
+  const sw125 = Number(svgZ125.match(/stroke-width="([0-9.]+)"[^>]*opacity="0\.78"/)?.[1] || svgZ125.match(/stroke-width="([0-9.]+)"/)?.[1]);
+  assert.ok(sw125 < sw1, `SVG stroke scales smoothly from zoomRatio > 1 (1.25x=${sw125} < 1x=${sw1})`);
+
+  // 5. SVG <-> Canvas2D diagonal hatch parity (+45deg '\' direction, 10.61 pitch, 0.48 stroke width)
+  const diagOv = [
+    {
+      id: "diag-parity",
+      label: "Diag Parity",
+      defaultOn: true,
+      kind: "zone",
+      polygons: [{ points: [[100, 100], [260, 100], [260, 220], [100, 220]], hatch: "diag" }],
+    },
+  ];
+  const svgDiag = AtlasOverlays.renderSVG(parch, diagOv);
+  assert.match(svgDiag, /<pattern id="ovHatch_diag_[^"]+" width="10\.61" height="10\.61" patternUnits="userSpaceOnUse" patternTransform="rotate\(45\)">/, "SVG diag uses 10.61 pitch at +45deg");
+  assert.match(svgDiag, /stroke-width="\.48"/, "SVG diag uses 0.48 stroke width");
+
+  // Capture Canvas2D tile strokes for diagonal hatch in both overlays.js local cache and core.js getHatchPattern
+  const segs = [];
+  const origDoc = globalThis.document;
+  globalThis.document = {
+    createElement: () => {
+      let curX = 0, curY = 0;
+      const tctx = {
+        ...makeMockCtx(),
+        moveTo(x, y) { curX = x; curY = y; },
+        lineTo(x, y) { segs.push([curX, curY, x, y]); curX = x; curY = y; },
+      };
+      return { width: 0, height: 0, getContext: () => tctx };
+    },
+  };
+  try {
+    AtlasOverlays.clearCaches();
+    AtlasOverlays.drawCanvas(makeMockCtx(), parch, diagOv, { zoomRatio: 1 });
+    assert.ok(segs.length >= 3, "Canvas2D local diag tile draws diagonal strokes");
+    for (const [x0, y0, x1, y1] of segs) {
+      assert.ok((x1 - x0) * (y1 - y0) > 0, `Canvas2D diag tile segment has +45deg positive slope (\): (${x0},${y0})->(${x1},${y1})`);
+    }
+    const coreSrc = fs.readFileSync(path.join(ROOT, "atlas/canvas/core.js"), "utf8");
+    assert.match(coreSrc, /hatch === "diagonal"[\s\S]{0,220}lineTo\(dims\[0\] \* 2, dims\[1\] \* 2\)/, "core.js diagonal hatch aligns to +45deg (\)");
+  } finally {
+    AtlasOverlays.clearCaches();
+    if (origDoc === undefined) delete globalThis.document;
+    else globalThis.document = origDoc;
+  }
+
+  // Ink check passes cleanly with pill backing & distinct styles
+  const svgInk = AtlasOverlays.renderSVG(ink, routeOv);
+  assert.match(svgInk, /stroke-dasharray="12 2\.5 3 2\.5"/, "Ink route uses distinct long-short dash pattern");
 });

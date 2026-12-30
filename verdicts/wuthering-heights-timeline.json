@@ -415,6 +415,178 @@
         "wuthering-heights-timeline-reader-phone-journey-In-the-order-in-which-Lockwood-hears-it-7.png": "f3be147355a7bc6f"
       },
       "changed": 0.03813
+    },
+    {
+      "round": 5,
+      "picture": "409fe0f90f1baf2b",
+      "words": "36bc9f04c2b5b1e1",
+      "maker": "Classics-Tier1",
+      "judge": "Bramwell",
+      "scores": {
+        "composition": 6,
+        "craft": 6,
+        "legibility": 5,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Six strokes compress and overlap inside a narrow ~18px vertical chute between Era 4 and Era 5 (thick green 'Nelly at the Grange' span bar, green and red track borders, two solid causal links, and two dotted echo links), merging the two dotted links over the green span so endpoints become untraceable in monochrome Ink while the incoming solid arrowhead and outgoing dotted stem collide at the left tip of 'The hand at the broken pane'",
+          "where": "Resting plate NE and SE quarters across Chronicle, Blueprint, and Ink (vertical gutter between The Children's Turn and The Winter of the Telling)",
+          "misleads": false
+        },
+        {
+          "what": "Selecting an event with causal links renders the link pill 'Marriage scheme reverses on Heathcliff' twice in stacked boxes colliding with the target pill over 'Three stones under one moon', clips the active event pill past both left and right edges on phone, and reveals truncated LOD-2/3 labels where 'The same room...' overlaps a red span bar in the lower middle",
+          "where": "Zoomed reader desktop (223%) and phone (413%) with event=ev-wh-heathcliff-marriage-plan selected",
+          "misleads": false
+        },
+        {
+          "what": "Y-axis tracks mix narrative witnesses (What Nelly Sees, Told by Others, What Lockwood Sees) with physical houses (At the Heights, At the Grange), leaving What Nelly Sees as an empty headerless ribbon in Era 4 while At the Heights drops its track label in Eras 2, 3, and 5",
+          "where": "Full resting plate across all five eras in Chronicle, Blueprint, and Ink",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wuthering-heights-timeline-parchment.png": "6609db4a344ed19b",
+        "wuthering-heights-timeline-parchment-nw.png": "242009c90f96ba1d",
+        "wuthering-heights-timeline-parchment-ne.png": "eaf80bb9af85c2d7",
+        "wuthering-heights-timeline-parchment-sw.png": "6cd1ca2424ba6cd9",
+        "wuthering-heights-timeline-parchment-se.png": "804c067fcc8eeaaa",
+        "wuthering-heights-timeline-relief.png": "6ed8f94206893406",
+        "wuthering-heights-timeline-ink.png": "a7d97d8d1d62dec8",
+        "wuthering-heights-timeline-reader-desktop.png": "1b33eb613720f9c4",
+        "wuthering-heights-timeline-reader-desktop-event-ev-wh-heathcliff-marriage-plan.png": "e778d456ec4582e7",
+        "wuthering-heights-timeline-reader-phone.png": "8e1fac64c5d5914d",
+        "wuthering-heights-timeline-reader-phone-event-ev-wh-heathcliff-marriage-plan.png": "616a401b6f823738"
+      }
+    },
+    {
+      "round": 6,
+      "picture": "ef0f4704c008c3b0",
+      "words": "0a3218c92956c56f",
+      "maker": "Classics-Tier1-Fix",
+      "judge": "Mabel",
+      "scores": {
+        "composition": 6,
+        "craft": 7,
+        "legibility": 6,
+        "insight": 6
+      },
+      "answered": [
+        {
+          "fault": "Six strokes compress and overlap inside a narrow ~18px vertical chute between Era 4 and Era 5 (thick green 'Nelly at the Grange' span bar, green and red track borders, two solid causal links, and two dotted echo links), merging the two dotted links over the green span so endpoints become untraceable in monochrome Ink while the incoming solid arrowhead and outgoing dotted stem collide at the left tip of 'The hand at the broken pane'",
+          "now": "Resolved. The Era 4–5 vertical gutter now carries only the single solid link ('the diary, then the dream') cleanly into the left tip of 'The hand at the broken pane', while the green 'Nelly at the Grange' span bar curves down inside its lower ribbon well clear of the link; every stroke is separated and traceable across Parchment, Relief, and monochrome Ink."
+        },
+        {
+          "fault": "Selecting an event with causal links renders the link pill 'Marriage scheme reverses on Heathcliff' twice in stacked boxes colliding with the target pill over 'Three stones under one moon', clips the active event pill past both left and right edges on phone, and reveals truncated LOD-2/3 labels where 'The same room...' overlaps a red span bar in the lower middle",
+          "now": "Partially resolved, with remaining desktop selection and LOD-2/3 legibility defects. 'Marriage scheme reverses on Heathcliff' now renders once without duplication, phone pills fit inside the viewport without horizontal clipping, and 'The same room...' no longer overlaps a red span bar. However, in the desktop 223% selected view, LOD-2/3 star markers stamp directly on top of the words of 'Heathcliff confesses he / has lost all will for revenge' (Era 5, At the Heights) and 'Edgar’s autumn cold and / Heathcliff’s ambush by the park...' (Era 4, At the Grange), the selected star and dashed arc sit over 'marriage...' of 'Heathcliff / discloses his marriage...', several LOD-2/3 labels still truncate with '...', and the floating right-hand details drawer occludes the right end ('September 1802') of the active target event pill."
+        },
+        {
+          "fault": "Y-axis tracks mix narrative witnesses (What Nelly Sees, Told by Others, What Lockwood Sees) with physical houses (At the Heights, At the Grange), leaving What Nelly Sees as an empty headerless ribbon in Era 4 while At the Heights drops its track label in Eras 2, 3, and 5",
+          "now": "Unresolved in its core axis-taxonomy defect. 'What Nelly Sees' is no longer empty in Era 4 (it now holds 'Nelly catches Cathy' alongside the span bar) and 'At the Heights' and 'At the Grange' repeat their headers in Era 4, but the Y-axis still mixes physical houses ('At the Heights', 'At the Grange') with narrative witnesses ('What Nelly Sees', 'Told by Others, or Written Down', 'What Lockwood Sees'), arbitrarily splitting Nelly-witnessed Heights and Grange events across house and witness tracks while 'What Nelly Sees' stays headerless in Eras 3–4 and 'At the Heights' drops its header in Eras 2, 3, and 5."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Y-axis tracks still mix two incompatible taxonomies — physical houses ('At the Heights', 'At the Grange') alongside narrative witnesses ('What Nelly Sees', 'Told by Others, or Written Down', 'What Lockwood Sees') — splitting Nelly-witnessed house events (such as 'The old master dies by the fire', 'One Catherine is born, one dies', 'The door is locked', and 'The window swings open' vs. 'A young lady comes home', 'The last embrace', and 'A book in white paper') across conflicting axes, replacing 'At the Grange' with 'What Lockwood Sees' for events set at Wuthering Heights, and leaving 'What Nelly Sees' headerless in Eras 3–4 and 'At the Heights' headerless in Eras 2, 3, and 5",
+          "where": "Full plate Y-axis track structure across Eras 1–5 (Parchment, Relief, Ink)",
+          "misleads": false
+        },
+        {
+          "what": "In the desktop selected 223% zoom view, revealed LOD-2/3 star markers collide directly over label words on 'Heathcliff confesses he / has lost all will for revenge' and 'Edgar’s autumn cold and / Heathcliff’s ambush by the park...', the selected marker and arc cross 'Heathcliff / discloses his marriage...', multiple LOD-2/3 labels truncate with '...', and the floating right-hand details panel covers the right end ('September 1802') of the active target event pill",
+          "where": "Desktop reader selected view (event=ev-wh-heathcliff-marriage-plan, 223% zoom, Eras 4–5)",
+          "misleads": false
+        },
+        {
+          "what": "On the resting 1× plate, 'He hears half of it' carries the orphaned relative date subtitle 'The same evening, 1780' even though no earlier 1780 event is visible at rest (the nearest visible dates are Christmas 1777 and June 1778), leaving framed-print readers without a referent",
+          "where": "Era 2 ('Savages, and a Young Lady'), What Nelly Sees track (Parchment SW, Relief, Ink)",
+          "misleads": false
+        },
+        {
+          "what": "The vertical ascent of the solid link 'the diary, then the dream' runs tightly through the narrow Era 1–2 gutter, crossing the steep rising S-curves of the red and purple track borders and brushing within ~2px of the rising purple curve",
+          "where": "Era 1–2 transition gutter between 'Mrs. Earnshaw dies' and 'Two children at the Grange window' (Parchment NW/SW, Ink)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wuthering-heights-timeline-parchment.png": "fe7e21e2b9226a74",
+        "wuthering-heights-timeline-parchment-nw.png": "e707137b61c37e23",
+        "wuthering-heights-timeline-parchment-ne.png": "963a2677e4b48a24",
+        "wuthering-heights-timeline-parchment-sw.png": "499095de5c1c6723",
+        "wuthering-heights-timeline-parchment-se.png": "15f0636175ca48a4",
+        "wuthering-heights-timeline-relief.png": "0a49536456f483f5",
+        "wuthering-heights-timeline-ink.png": "f88071d71ae8871b",
+        "wuthering-heights-timeline-reader-desktop.png": "70d8fdc99822e324",
+        "wuthering-heights-timeline-reader-desktop-event-ev-wh-heathcliff-marriage-plan.png": "0953a1efe4ce6e47",
+        "wuthering-heights-timeline-reader-phone.png": "8584e55216da2012",
+        "wuthering-heights-timeline-reader-phone-event-ev-wh-heathcliff-marriage-plan.png": "dd42dc110f4185d7"
+      }
+    },
+    {
+      "round": 7,
+      "picture": "c248587c3f156d66",
+      "words": "5f222968c6497459",
+      "maker": "Classics-Tier1-Fix2",
+      "judge": "Arthur",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "Y-axis tracks still mix two incompatible taxonomies — physical houses ('At the Heights', 'At the Grange') alongside narrative witnesses ('What Nelly Sees', 'Told by Others, or Written Down', 'What Lockwood Sees') — splitting Nelly-witnessed house events (such as 'The old master dies by the fire', 'One Catherine is born, one dies', 'The door is locked', and 'The window swings open' vs. 'A young lady comes home', 'The last embrace', and 'A book in white paper') across conflicting axes, replacing 'At the Grange' with 'What Lockwood Sees' for events set at Wuthering Heights, and leaving 'What Nelly Sees' headerless in Eras 3–4 and 'At the Heights' headerless in Eras 2, 3, and 5",
+          "now": "Resolved. The five mixed house/witness tracks have been consolidated into two pure physical-location bands ('AT THE HEIGHTS' above and 'AT THE GRANGE' below), removing 'What Nelly Sees', 'Told by Others, or Written Down', and 'What Lockwood Sees' completely. Every resting event now sits in its matching house band—including 'The old master dies by the fire', 'A young lady comes home', 'The door is locked', and Lockwood’s Heights visits in 'AT THE HEIGHTS', and 'The last embrace', 'One Catherine is born, one dies', 'Cathy comes home in time', and Lockwood’s Grange invitation in 'AT THE GRANGE'—with continuous two-tone fills, double-ruled borders, and repeated uppercase track headers in Era 1 and Eras 3–4."
+        },
+        {
+          "fault": "In the desktop selected 223% zoom view, revealed LOD-2/3 star markers collide directly over label words on 'Heathcliff confesses he / has lost all will for revenge' and 'Edgar’s autumn cold and / Heathcliff’s ambush by the park...', the selected marker and arc cross 'Heathcliff / discloses his marriage...', multiple LOD-2/3 labels truncate with '...', and the floating right-hand details panel covers the right end ('September 1802') of the active target event pill",
+          "now": "Substantially resolved. In the 223% desktop selected view for 'ev-wh-heathcliff-marriage-plan', all revealed LOD-2 labels ('The coffin is opened', 'Heathcliff shows Linton’s will and Cathy clashes with Hareton', 'Rides in the moonlight', 'Heathcliff confesses he has lost all will for revenge', and 'A boy who will not pass') render cleanly without marker-over-word collisions or '...' truncation, the selected diamond sits in open vertical space with no colliding arc, and the active event pill clears the right-hand details panel completely (only minor transient overlap remains where the floating pill covers the dimmed resting title 'The door is locked' and the bottom link in the desktop details card clips mid-phrase)."
+        },
+        {
+          "fault": "On the resting 1× plate, 'He hears half of it' carries the orphaned relative date subtitle 'The same evening, 1780' even though no earlier 1780 event is visible at rest (the nearest visible dates are Christmas 1777 and June 1778), leaving framed-print readers without a referent",
+          "now": "Resolved. 'The child over the banister' ('A summer evening in 1780') is now visible on the resting 1× plate directly above 'He hears half of it' ('The same evening, 1780') at the same x-coordinate, supplying a clear, immediate referent for framed-print readers."
+        },
+        {
+          "fault": "The vertical ascent of the solid link 'the diary, then the dream' runs tightly through the narrow Era 1–2 gutter, crossing the steep rising S-curves of the red and purple track borders and brushing within ~2px of the rising purple curve",
+          "now": "Resolved. 'the diary, then the dream' now exits cleanly leftward from 'Catherine writes in her Testament', rises straight through the open Era 1–2 gutter well above the 'AT THE GRANGE' divider without crossing any track S-curves, runs horizontally through a dedicated overhead corridor above 'AT THE HEIGHTS', and drops cleanly down the Era 4–5 gutter to arrow into 'The hand at the broken pane'."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The duration bars 'Nelly at the Grange' and 'Cathy inside the park' follow the resizing track ribbon through steep ~135–145 px vertical drops at the Era 3–4 and Era 4–5 transitions (and 'Heathcliff is away' carries a small mid-bar S-kink around the Era 2–3 transition); their thick strokes visually outweigh the track borders and causal arrows—especially in monochrome Ink—while their unlabeled left segments sit in an open upper hollow of Era 3 before the labels appear in Era 4.",
+          "where": "Center of the plate across Eras 2–5 in Parchment, Relief, and Ink ('AT THE GRANGE' upper margin and 'AT THE HEIGHTS' Era 2–3)",
+          "misleads": false
+        },
+        {
+          "what": "Linear year spacing inside Era 4 devotes the left two-thirds of the era (~200 px) to the quiet 1784–1797 span while packing the 1800–1801 climax ('Larks on Cathy’s birthday' through 'Cathy alone with the dying') into a ~35 px strip near the Era 4–5 boundary; additionally, the crossed-swords 'Battle' glyph on 'A young lady comes home' and the 'Revelation' star on 'Catherine marries Edgar' feel stylistically mismatched to their titles.",
+          "where": "Era 4 ('THE CHILDREN’S TURN', 1784–1801) on the full plate, plus Era 2 ('A young lady comes home') and Era 3 ('Catherine marries Edgar')",
+          "misleads": false
+        },
+        {
+          "what": "When 'ev-wh-heathcliff-marriage-plan' is selected (desktop 223% and phone 413%), the wide orange-bordered canvas callout pill sits directly over the dimmed resting title 'The door is locked' (leaving only its italic subtitle protruding below) while the vertical time hairline passes across three adjacent labels; in the desktop details panel, the 'BEFORE AND AFTER (1)' button text ('→ New Year’s wedding news and') clips mid-phrase at the bottom border without a visible scroll cue and 'marriage' nearly touches the close button.",
+          "where": "Desktop (223%) and phone (413%) selected reader views for 'event=ev-wh-heathcliff-marriage-plan'",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "wuthering-heights-timeline-parchment.png": "1af4f38922e21575",
+        "wuthering-heights-timeline-parchment-nw.png": "48e69a9d0a054a14",
+        "wuthering-heights-timeline-parchment-ne.png": "1862f41e331c35e3",
+        "wuthering-heights-timeline-parchment-sw.png": "0867b3b1c06c956e",
+        "wuthering-heights-timeline-parchment-se.png": "cfb0180166701cf2",
+        "wuthering-heights-timeline-relief.png": "d9e47a5688f5bf66",
+        "wuthering-heights-timeline-ink.png": "bc5b9000322074b2",
+        "wuthering-heights-timeline-reader-desktop.png": "87fa723595a2e0a9",
+        "wuthering-heights-timeline-reader-desktop-event-ev-wh-heathcliff-marriage-plan.png": "c22aa9fab359896d",
+        "wuthering-heights-timeline-reader-phone.png": "24b7a6fdfd1f230d",
+        "wuthering-heights-timeline-reader-phone-event-ev-wh-heathcliff-marriage-plan.png": "493150cb3ee28c7b"
+      }
     }
   ]
 }

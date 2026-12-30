@@ -227,15 +227,17 @@ function roundsOf(sheet, dir) {
 
 function check(sheet, { dataDir = DATA, dir = DIR, picture } = {}) {
   const { rounds, problems } = roundsOf(sheet, dir), lost = dropped(dir).filter(r => r.sheet === sheet);
+  const hasMap = fs.existsSync(path.join(dataDir, sheet, "map.json"));
+  const stage = hasMap ? readStage(path.join(dataDir, sheet)) : "off";
+  const retired = hasMap ? stage === "off" : Boolean(rounds.length || lost.length);
   if (lost.length) problems.push(`has lost ${count(lost.length, "round")} that the last commit had`);
   if (!rounds.length && !problems.length) {
     const gone = sealed(sheet, [], dir);
-    return gone.length ? { sheet, state: "broken", problems: gone } : { sheet, state: "missing", problems: ["has no verdict"] };
+    return gone.length ? { sheet, state: "broken", retired, problems: gone } : { sheet, state: "missing", retired: false, problems: ["has no verdict"] };
   }
   if (!problems.length) problems.push(...sealed(sheet, rounds, dir));
   if (!problems.length) problems.push(...inOrder(rounds));
-  if (problems.length) return { sheet, state: "broken", problems };
-  const stage = fs.existsSync(path.join(dataDir, sheet, "map.json")) ? readStage(path.join(dataDir, sheet)) : "off";
+  if (problems.length) return { sheet, state: "broken", retired, problems };
   if (stage === "off") {
     const v = rounds.at(-1), scored = rounds.findLast(r => r.scores);
     if (v.verdict === "return") return { sheet, state: "returned", retired: true, problems: [`was returned to ${v.return_to} in round ${v.round} before retirement`], round: v.round };
@@ -243,11 +245,11 @@ function check(sheet, { dataDir = DATA, dir = DIR, picture } = {}) {
   }
   const pic = picture ?? pictureOf(sheet, dataDir);
   const v = rounds.at(-1);
-  if (v.picture !== pic) return { sheet, state: "stale", problems: [`looks different from the picture of round ${v.round} (${v.picture} then, ${pic} now). A small mend needs a short look, --blank ${sheet} --mend, and anything more a new round`] };
-  if (v.verdict === "return") return { sheet, state: "returned", problems: [`was returned to ${v.return_to} in round ${v.round}: ${v.faults.slice(0, 3).map(f => f.what).join("; ")}`] };
+  if (v.picture !== pic) return { sheet, state: "stale", retired: false, problems: [`looks different from the picture of round ${v.round} (${v.picture} then, ${pic} now). A small mend needs a short look, --blank ${sheet} --mend, and anything more a new round`] };
+  if (v.verdict === "return") return { sheet, state: "returned", retired: false, problems: [`was returned to ${v.return_to} in round ${v.round}: ${v.faults.slice(0, 3).map(f => f.what).join("; ")}`] };
   // Until December 2026 a round did not mark what a sheet says of its limits.
-  if (v.words !== wordsOf(sheet, dataDir) && v.words !== wordsOf(sheet, dataDir, { limits: false })) return { sheet, state: "reread", problems: [`has other words than in round ${v.round}, and the same picture. Someone who did not write them reads the new ones: --blank ${sheet} --words`] };
-  return { sheet, state: "accepted", problems: [], round: v.round, mean: mean(rounds.findLast(r => r.scores).scores) };
+  if (v.words !== wordsOf(sheet, dataDir) && v.words !== wordsOf(sheet, dataDir, { limits: false })) return { sheet, state: "reread", retired: false, problems: [`has other words than in round ${v.round}, and the same picture. Someone who did not write them reads the new ones: --blank ${sheet} --words`] };
+  return { sheet, state: "accepted", retired: false, problems: [], round: v.round, mean: mean(rounds.findLast(r => r.scores).scores) };
 }
 
 // words: a short round, for a sheet whose picture stands accepted and whose notes changed.
@@ -332,13 +334,36 @@ function main() {
   // Nothing examined is no pass.
   if (named && !ids.length) throw new Error(`The group ${values.group} has no drawn sheet, so nothing was examined.`);
   const results = ids.map(id => {
-    try { return check(id); } catch (e) { return { sheet: id, state: "broken", problems: [e.message] }; }
+    try { return check(id); } catch (e) { return { sheet: id, state: "broken", retired: false, problems: [e.message] }; }
   });
-  if (values.json) console.log(JSON.stringify(results, null, 2));
-  else {
-    for (const r of results) console.log(r.problems.length ? `  ${r.sheet} ${r.problems.join("\n    ")}` : `  ${r.sheet} accepted in round ${r.round}, mean ${r.mean.toFixed(2)}`);
-    if (ids.length) console.log(`${results.filter(r => r.state === "accepted").length} of ${count(results.length, "sheet")} accepted.`);
-    else console.log("Verdicts: not run. No published sheet needs one yet, and none has been written.");
+  const active = results.filter(r => !r.retired);
+  const retired = results.filter(r => r.retired);
+  const activeOk = active.filter(r => r.state === "accepted").length;
+  const retiredOk = retired.filter(r => r.state === "accepted").length;
+  if (values.json) {
+    console.log(JSON.stringify({
+      active,
+      retired,
+      summary: {
+        active_accepted: activeOk,
+        active_total: active.length,
+        retired_verified: retiredOk,
+        retired_total: retired.length,
+      },
+    }, null, 2));
+  } else {
+    for (const r of results) {
+      const tag = r.retired ? " [retired]" : "";
+      console.log(r.problems.length ? `  ${r.sheet}${tag} ${r.problems.join("\n    ")}` : `  ${r.sheet}${tag} accepted in round ${r.round}, mean ${r.mean.toFixed(2)}`);
+    }
+    if (ids.length) {
+      const retPart = retired.length
+        ? ` (${retiredOk === retired.length ? `${retiredOk} retired verified` : `${retiredOk} of ${retired.length} retired verified`})`
+        : "";
+      console.log(`${activeOk} of ${count(active.length, "active sheet")} accepted${retPart}.`);
+    } else {
+      console.log("Verdicts: not run. No published sheet needs one yet, and none has been written.");
+    }
     if (!named && drafts.length) console.log(`${count(drafts.length, "draft")} will need a verdict before it is published: ${drafts.slice(0, 8).join(", ")}${drafts.length > 8 ? ` and ${drafts.length - 8} more` : ""}.`);
   }
   if (results.some(r => r.state !== "accepted")) process.exitCode = 1;

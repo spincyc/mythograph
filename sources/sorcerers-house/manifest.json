@@ -484,35 +484,33 @@
   ],
   "sheets": [
     {
-      "sheet_id": "sorcerers-house",
-      "chart": "elevation",
-      "name": "The Black House",
-      "file": "sheets/sorcerers-house.json"
-    },
-    {
-      "sheet_id": "sorcerers-house-letters",
-      "chart": "elevation",
-      "name": "Who Comes Home?",
-      "file": "sheets/sorcerers-house-letters.json"
-    },
-    {
-      "sheet_id": "sorcerers-house-genealogy",
-      "chart": "elevation",
-      "name": "Strangers and Kin",
-      "file": "sheets/sorcerers-house-genealogy.json"
-    },
-    {
       "sheet_id": "sorcerers-house-timeline",
       "chart": "timeline",
       "archetype": "chronicle",
+      "tier": "timeline",
       "name": "The Past Comes Last",
       "file": "sheets/sorcerers-house-timeline.json"
     },
     {
+      "sheet_id": "sorcerers-house",
+      "chart": "elevation",
+      "tier": "atlas",
+      "name": "The Black House",
+      "file": "sheets/sorcerers-house.json"
+    },
+    {
       "sheet_id": "sorcerers-house-medicine-man",
       "chart": "land",
+      "tier": "atlas",
       "name": "The River and the Far Bank",
       "file": "sheets/sorcerers-house-medicine-man.json"
+    },
+    {
+      "sheet_id": "sorcerers-house-genealogy",
+      "chart": "elevation",
+      "tier": "relations",
+      "name": "Strangers and Kin",
+      "file": "sheets/sorcerers-house-genealogy.json"
     }
   ],
   "revisions": [

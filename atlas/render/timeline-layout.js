@@ -7332,7 +7332,7 @@ const AtlasTimelineLayout = ((base) => {
     "time-jump": { name: "Leap in time", ink: "jump", width: 1.3, dash: [7, 3] },
     hibernation: { name: "Sleep through time", ink: "jump", width: 1.3, dash: [2, 3] },
     "world-hop": { name: "Crossing between worlds", ink: "worldHop", width: 1.3, dash: [5, 3] },
-    "time-loop": { name: "Loop in time", ink: "loop", width: 1.5, dash: [9, 2.5] },
+    "time-loop": { name: "Loop in time", ink: "loop", width: 1.5, dash: [8, 2.5, 2, 2.5, 2, 2.5] },
     bootstrap: { name: "Loop with no beginning", ink: "loop", width: 1.5 },
     retrograde: { name: "Back in time", ink: "retrograde", width: 1.3, dash: [7, 2.5, 1.5, 2.5] },
     divergence: { name: "Paths part", ink: "worldHop", width: 1.2 },
@@ -7801,7 +7801,8 @@ const AtlasTimelineLayout = ((base) => {
     const restingIds = new Set(events.map((e) => e.id));
     const links = (geo.links || []).map((l, i) => ({ ...l, _idx: l._idx ?? i, fromEv: eventById.get(l.from), toEv: eventById.get(l.to) })).filter((l) => l.fromEv && l.toEv);
     const arcs = links.filter((l) => !((l.minZoom ?? 1) > 1) && restingIds.has(l.from) && restingIds.has(l.to));
-    const lodLinks = links.filter((l) => !arcs.includes(l));
+    const arcSet = new Set(arcs);
+    const lodLinks = links.filter((l) => !arcSet.has(l));
     for (const l of arcs) l.fromEv._linked = l.toEv._linked = true;
     const spans = (geo.spans || []).map((s, i) => ({ ...s, _idx: s._idx ?? i, _trackObj: trackOf(s) }));
     const geoForKey = detailEvents.length ? { ...geo, _hasLodDetails: true } : geo;
@@ -8225,12 +8226,22 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     const breaks = columns.slice(0, -1).filter((c) => c.gapAfter).map((c) => ({ x: round((c.x1 + columns[c.i + 1].x0) / 2), x0: c.x1, x1: columns[c.i + 1].x0, afterId: c.id }));
+    const detailTrackCols = new Map();
+    for (const ev of detailEvents) {
+      const tid = ev._trackObj?.id;
+      if (!tid) continue;
+      let cols = detailTrackCols.get(tid);
+      if (!cols) detailTrackCols.set(tid, (cols = []));
+      cols.push(ev._col);
+    }
     const builtTracks = tracks.map((t) => {
       const cells = columns.flatMap((c) => c.cells.filter((k) => k.track === t));
+      const detCols = cells.length ? null : detailTrackCols.get(t.id);
       return { ...t, yTop: cells.length ? Math.min(...cells.map((c) => c.y0)) : plotTop, yBottom: cells.length ? Math.max(...cells.map((c) => c.y1)) : plotBottom,
-        xLeft: cells[0]?.col.x0 ?? columns[0].x0, xRight: cells.at(-1)?.col.x1 ?? columns.at(-1).x1,
+        xLeft: cells[0]?.col.x0 ?? (detCols?.length ? Math.min(...detCols.map((c) => c.x0)) : columns[0].x0),
+        xRight: cells.at(-1)?.col.x1 ?? (detCols?.length ? Math.max(...detCols.map((c) => c.x1)) : columns.at(-1).x1),
         _cells: cells.map((c) => ({ era: c.col.i, box: [c.col.x0, c.y0, c.col.x1, c.y1] })) };
-    }).filter((t) => t._cells.length || detailEvents.some((e) => e._trackObj === t));
+    }).filter((t) => t._cells.length || detailTrackCols.has(t.id));
 
     // Place semantic-zoom detail events (minZoom > 1) deterministically inside their era & track band,
     // emit a fine archival density rug along the bottom of each band cell, and curve-route zoom links.
@@ -8252,20 +8263,20 @@ const AtlasTimelineLayout = ((base) => {
       const PHI = 0.61803398875;
       for (const group of byCellKey.values()) {
         group.list.sort((a, b) => a.t - b.t || a._origIdx - b._origIdx);
-        // Gather resting 1x obstacles in this cell so zoomed detail dots never land on milestone headlines or span bars.
+        // Gather resting 1x obstacles in this cell (or column for LOD-only tracks) so zoomed detail dots never land on milestone headlines or span bars.
         const obstacles = [];
-        if (group.cell) {
-          if (group.cell.nameBox) obstacles.push(group.cell.nameBox);
-          for (const sp of group.cell.spans || []) {
+        const obsCells = group.cell ? [group.cell] : group.col.cells || [];
+        for (const oc of obsCells) {
+          if (oc.nameBox) obstacles.push(oc.nameBox);
+          for (const sp of oc.spans || []) {
             if (sp.y !== undefined) obstacles.push([Math.min(sp.x0, sp.lx) - 4, sp.y - 6 - sp.lines.length * 13, Math.max(sp.x1, sp.lx + sp.w) + 4, sp.y + 6]);
           }
-          for (const m of group.cell.marks || []) {
+          for (const m of oc.marks || []) {
             const mev = m.ev;
             if (mev?._labelBox) obstacles.push([mev._labelBox[0] - 5, mev._labelBox[1] - 4, mev._labelBox[2] + 5, mev._labelBox[3] + 4]);
             if (mev?.at) obstacles.push([mev.at[0] - 10, mev.at[1] - 10, mev.at[0] + 10, mev.at[1] + 10]);
           }
         }
-        const hitsObs = (px, py) => obstacles.some((b) => px + 8.5 >= b[0] && px - 8.5 <= b[2] && py + 8.5 >= b[1] && py - 8.5 <= b[3]);
         const spanY = Math.max(12, group.y1 - group.y0);
         // Collect open horizontal alleys between consecutive resting lanes so dense columns still reveal scene beats on 4x zoom.
         const alleyYs = [];
@@ -8279,51 +8290,160 @@ const AtlasTimelineLayout = ((base) => {
           const lastEnd = sortedLanes.at(-1).y + sortedLanes.at(-1).h;
           if (group.y1 - lastEnd >= 6) alleyYs.push(round((lastEnd + group.y1) / 2));
         }
+        // Per-cell 2D spatial hash grid (CELL = 7 covers max separation radius sqrt(42.25) = 6.5 in 3x3 O(1) lookup).
+        const CELL = 7;
+        const gx0 = group.col.x0;
+        const gy0 = group.y0;
+        const gW = Math.max(1, Math.ceil((group.col.x1 - gx0) / CELL) + 2);
+        const gH = Math.max(1, Math.ceil(spanY / CELL) + 2);
+        const buckets = new Array(gW * gH);
+        const colCounts = new Int32Array(gW);
+        const BUCKET_CAP = 12;
+        const addDetailPt = (px, py) => {
+          const gx = clamp(Math.floor((px - gx0) / CELL), 0, gW - 1);
+          const gy = clamp(Math.floor((py - gy0) / CELL), 0, gH - 1);
+          colCounts[gx]++;
+          const bi = gy * gW + gx;
+          const b = buckets[bi];
+          if (!b) buckets[bi] = [px, py];
+          else if (b.length < BUCKET_CAP * 2) b.push(px, py);
+        };
+        const nearDetail = (px, py, sepSq = 42.25) => {
+          const gx = clamp(Math.floor((px - gx0) / CELL), 0, gW - 1);
+          const gy = clamp(Math.floor((py - gy0) / CELL), 0, gH - 1);
+          const xLo = gx > 0 ? gx - 1 : 0, xHi = gx + 1 < gW ? gx + 1 : gW - 1;
+          const yLo = gy > 0 ? gy - 1 : 0, yHi = gy + 1 < gH ? gy + 1 : gH - 1;
+          for (let cy = yLo; cy <= yHi; cy++) {
+            const rowOff = cy * gW;
+            for (let cx = xLo; cx <= xHi; cx++) {
+              const b = buckets[rowOff + cx];
+              if (!b) continue;
+              if (sepSq >= 4 && b.length >= BUCKET_CAP * 2 && cx === gx && cy === gy) return true;
+              for (let i = 0; i < b.length; i += 2) {
+                const dx = b[i] - px, dy = b[i + 1] - py;
+                if (dx * dx + dy * dy < sepSq) return true;
+              }
+            }
+          }
+          return false;
+        };
         const rugSeen = new Set();
         let rugD = "";
-        const placedDetailPts = [];
-        const nearDetail = (px, py, sepSq = 42.25) => placedDetailPts.some((p) => (p[0] - px) ** 2 + (p[1] - py) ** 2 < sepSq);
-        group.list.forEach((ev, idx) => {
+        const activeObs = [];
+        const activeRawObs = [];
+        const listLen = group.list.length;
+        const cellBottomY = group.cell ? group.cell.y1 - 2.2 : group.y1;
+        const findFreeIntervalY = (obsList, padY, frac, yLo, yHi) => {
+          const blocked = [];
+          for (let oi = 0; oi < obsList.length; oi++) {
+            const b = obsList[oi];
+            const a0 = Math.max(yLo, b[1] - padY), a1 = Math.min(yHi, b[3] + padY);
+            if (a1 > a0) blocked.push([a0, a1]);
+          }
+          if (!blocked.length) return round(yLo + frac * Math.max(1, yHi - yLo));
+          blocked.sort((p, q) => p[0] - q[0]);
+          const free = [];
+          let cur = yLo;
+          for (let i = 0; i < blocked.length; i++) {
+            if (blocked[i][0] > cur + 0.5) free.push([cur, blocked[i][0]]);
+            if (blocked[i][1] > cur) cur = blocked[i][1];
+          }
+          if (yHi > cur + 0.5) free.push([cur, yHi]);
+          if (!free.length) return null;
+          let totalFree = 0;
+          for (let i = 0; i < free.length; i++) totalFree += free[i][1] - free[i][0];
+          let target = frac * totalFree;
+          for (let i = 0; i < free.length; i++) {
+            const len = free[i][1] - free[i][0];
+            if (target <= len || i === free.length - 1) return round(free[i][0] + Math.min(len, target));
+            target -= len;
+          }
+          return round(free[0][0]);
+        };
+        for (let idx = 0; idx < listLen; idx++) {
+          const ev = group.list[idx];
           // Keep X strictly faithful to chronological time t (never jitter X past neighboring dates).
           const x = columnX(group.col, ev.t);
+          activeObs.length = 0;
+          activeRawObs.length = 0;
+          for (let oi = 0; oi < obstacles.length; oi++) {
+            const b = obstacles[oi];
+            if (x + 8.5 >= b[0] && x - 8.5 <= b[2]) activeObs.push(b);
+            if (x + 1.5 >= b[0] && x - 1.5 <= b[2]) activeRawObs.push(b);
+          }
+          const hitsObsX = (py, padY = 8.5, list = activeObs) => {
+            for (let oi = 0; oi < list.length; oi++) {
+              const b = list[oi];
+              if (py + padY >= b[1] && py - padY <= b[3]) return true;
+            }
+            return false;
+          };
+          const gx = clamp(Math.floor((x - gx0) / CELL), 0, gW - 1);
+          const localPts = (gx > 0 ? colCounts[gx - 1] : 0) + colCounts[gx] + (gx + 1 < gW ? colCounts[gx + 1] : 0);
           const u = ((idx + 0.5) * PHI) % 1;
           let y = round(group.y0 + u * spanY);
-          const bad = (py, sepSq = 42.25) => (obstacles.length && hitsObs(x, py)) || nearDetail(x, py, sepSq);
-          if (bad(y)) {
+          const ultraDense = localPts * 6.5 >= spanY * 3.5;
+          const bad = (py, sepSq = 42.25) => (activeObs.length > 0 && hitsObsX(py, 8.5, activeObs)) || nearDetail(x, py, sepSq);
+          if (!ultraDense) {
+            if (bad(y, 42.25)) {
+              let found = null;
+              if (alleyYs.length) {
+                for (let k = 0; k < alleyYs.length; k++) {
+                  const candY = alleyYs[(idx + k) % alleyYs.length];
+                  if (candY >= group.y0 && candY <= group.y1 && !bad(candY, 42.25)) { found = candY; break; }
+                }
+              }
+              const steps = Math.max(18, Math.min(48, Math.floor(spanY / 4)));
+              if (found === null) {
+                for (let k = 0; k <= steps; k++) {
+                  const candY = round(group.y0 + (((idx * 7 + k) % (steps + 1)) / Math.max(1, steps)) * spanY);
+                  if (!bad(candY, 42.25)) { found = candY; break; }
+                }
+              }
+              if (found === null) {
+                for (const [sepSq, probes] of [[16, 36], [4, 36], [0.8, 32], [0.04, 24]]) {
+                  for (let k = 0; k < probes; k++) {
+                    const candY = round(group.y0 + 2 + (((idx * 11 + k) * PHI) % 1) * Math.max(1, spanY - 4));
+                    if (!bad(candY, sepSq)) { found = candY; break; }
+                  }
+                  if (found !== null) break;
+                }
+              }
+              if (found !== null) y = found;
+              else {
+                // Sample strictly from exact obstacle-free intervals (wide -> tight -> bottom rug strip) so NO detail dot ever lands inside a resting label!
+                const freeY =
+                  findFreeIntervalY(activeObs, 8.5, u, group.y0, cellBottomY) ??
+                  findFreeIntervalY(activeRawObs, 2.0, u, Math.max((group.cell ? group.cell.y0 : plotTop) + 4, group.y0 - 6), cellBottomY) ??
+                  findFreeIntervalY(activeRawObs, 0.5, u, Math.max((group.cell ? group.cell.y0 : plotTop) + 3, group.y0 - 8), cellBottomY);
+                y = freeY !== null ? freeY : round(cellBottomY);
+              }
+            }
+          } else {
+            // Ultra-dense column (e.g. Malazan 8k-event cell): O(1) bounded probing strictly clear of resting obstacles.
             let found = null;
-            if (alleyYs.length) {
-              for (let k = 0; k < alleyYs.length; k++) {
-                const candY = alleyYs[(idx + k) % alleyYs.length];
-                if (candY >= group.y0 && candY <= group.y1 && !bad(candY)) { found = candY; break; }
-              }
-            }
-            const steps = Math.max(18, Math.min(60, Math.floor(spanY / 4)));
-            if (found === null) {
-              for (let k = 0; k <= steps; k++) {
-                const candY = round(group.y0 + (((idx * 7 + k) % (steps + 1)) / Math.max(1, steps)) * spanY);
-                if (!bad(candY)) { found = candY; break; }
-              }
-            }
-            // Progressively relax vertical inter-detail spacing (still strictly clear of resting 1x obstacles and strictly unique y).
-            if (found === null) {
-              for (const sepSq of [16, 4, 0.8, 0.04]) {
-                for (let sy = round(group.y0 + 2); sy <= group.y1 - 2; sy = round(sy + (sepSq >= 4 ? 2.5 : 0.7))) {
-                  if (!bad(sy, sepSq)) { found = sy; break; }
+            if (localPts < spanY * 1.4) {
+              for (const [sepSq, probes] of [[4, 20], [0.64, 20]]) {
+                for (let k = 0; k < probes; k++) {
+                  const candY = round(group.y0 + 2 + (((idx * 13 + k) * PHI) % 1) * Math.max(1, spanY - 4));
+                  if (!bad(candY, sepSq)) { found = candY; break; }
                 }
                 if (found !== null) break;
               }
             }
             if (found !== null) y = found;
-            else {
-              // Last-resort strictly unique y on the bottom rug strip (never inside a resting label).
-              let sy = round(group.y1 - 2.5);
-              while (nearDetail(x, sy, 0.04) && sy > group.y0 + 2) sy = round(sy - 0.5);
-              y = sy;
+            else if (activeObs.length && hitsObsX(y, 8.5, activeObs)) {
+              const freeY =
+                findFreeIntervalY(activeObs, 8.5, u, group.y0, cellBottomY) ??
+                findFreeIntervalY(activeRawObs, 2.0, u, Math.max((group.cell ? group.cell.y0 : plotTop) + 4, group.y0 - 6), cellBottomY) ??
+                findFreeIntervalY(activeRawObs, 0.5, u, Math.max((group.cell ? group.cell.y0 : plotTop) + 3, group.y0 - 8), cellBottomY);
+              y = freeY !== null ? freeY : round(cellBottomY);
             }
           }
-          placedDetailPts.push([round(x), y]);
+          const rx = round(x);
+          addDetailPt(rx, y);
           Object.assign(ev, {
-            at: [round(x), y],
+            at: [rx, y],
             _lines: [ev.name],
             _lx: round(x + 6),
             _ly: y,
@@ -8342,7 +8462,7 @@ const AtlasTimelineLayout = ((base) => {
             const ry = round(group.cell.y1 - 1.2);
             rugD += `M${round(bx)} ${ry}V${round(ry - 4)}`;
           }
-        });
+        }
         if (rugD) ink.line("grid", rugD, group.tr?.tint || "grid", 0.55, { op: 0.36 });
       }
     }
@@ -8351,14 +8471,24 @@ const AtlasTimelineLayout = ((base) => {
       const a = l.fromEv?.at, b = l.toEv?.at;
       if (!a || !b) continue;
       const dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy) || 1;
-      const bow = Math.min(48, Math.max(14, dist * 0.16)) * (dy >= 0 ? -1 : 1);
-      const ctrl = [round((a[0] + b[0]) / 2 - (dy / dist) * bow * 0.35), round(Math.min(a[1], b[1]) - Math.abs(bow) * 0.55)];
-      const pts = sampleQuad(a, ctrl, b, 14).map((p) => [round(p[0]), round(p[1])]);
-      const d = `M${round(a[0])} ${round(a[1])}Q${ctrl[0]} ${ctrl[1]} ${round(b[0])} ${round(b[1])}`;
+      // Exit steeply above (or below near the top edge) so LOD spotlight curves arch clear of same-row resting titles.
+      const dir = Math.min(a[1], b[1]) < 210 ? 1 : -1;
+      const arch = Math.min(110, Math.max(34, Math.abs(dx) * 0.16 + 22));
+      const c1 = [round(a[0] + dx * 0.12), round(a[1] + dir * arch)];
+      const c2 = [round(b[0] - dx * 0.12), round(b[1] + dir * arch)];
+      const pts = [];
+      const steps = 16;
+      for (let si = 0; si <= steps; si++) {
+        const u = si / steps, v = 1 - u;
+        const px = v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * b[0];
+        const py = v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * b[1];
+        pts.push([round(px), round(py)]);
+      }
+      const d = `M${round(a[0])} ${round(a[1])}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${round(b[0])} ${round(b[1])}`;
       const fromPt = pts[pts.length - 2] || a;
       builtLodLinks.push({
         ...l,
-        d, pts, end: b, mid: pts[Math.floor(pts.length / 2)] || ctrl,
+        d, pts, end: b, mid: pts[Math.floor(pts.length / 2)] || c1,
         angle: Math.atan2(b[1] - fromPt[1], b[0] - fromPt[0]),
         _lodDetail: true,
         _effMinZoom: Math.max(l.minZoom ?? 1, l.fromEv._effMinZoom ?? 1, l.toEv._effMinZoom ?? 1),
@@ -8438,11 +8568,33 @@ const AtlasTimelineLayout = ((base) => {
     const plotH = Math.max(120, plotBottom - plotTop);
 
     // Compute calibrated reading-order rank for every event, grouped by earliest publication-order appearance.
+    // For massive multi-cycle series (> 12 volumes, e.g. Malazan's 31-32 volumes), group consecutive volumes into 8 clean rows.
+    const bookIndexMap = new Map(bookList.map((title, i) => [title, i]));
+    const perBand = bookList.length > 12 ? Math.ceil(bookList.length / 8) : 1;
+    const bandDefs = [];
+    for (let i = 0; i < bookList.length; i += perBand) {
+      const slice = bookList.slice(i, i + perBand);
+      const b0 = i + 1, b1 = i + slice.length;
+      bandDefs.push({
+        id: `book-${bandDefs.length + 1}`,
+        label: slice.length === 1 ? slice[0] : `Vols. ${b0}–${b1}`,
+        idx: bandDefs.length,
+        items: [],
+      });
+    }
     const bookIdxOf = (ev) => {
-      const indices = (ev.books || []).map((b) => bookList.indexOf(b)).filter((i) => i >= 0);
-      return indices.length ? Math.min(...indices) : 0;
+      let best = Infinity;
+      const bks = ev.books;
+      if (bks?.length) {
+        for (let i = 0; i < bks.length; i++) {
+          const idx = bookIndexMap.get(bks[i]);
+          if (idx !== undefined && idx < best) best = idx;
+        }
+      }
+      const rawIdx = best === Infinity ? 0 : best;
+      return Math.min(bandDefs.length - 1, Math.floor(rawIdx / perBand));
     };
-    const byBook = bookList.map((title, i) => ({ id: `book-${i + 1}`, label: title, idx: i, items: [] }));
+    const byBook = bandDefs;
     for (const ev of allEvents) byBook[bookIdxOf(ev)].items.push(ev);
     const rowWeights = byBook.map((b) => Math.max(0.75, Math.sqrt(Math.max(1, b.items.length))));
     const rowSum = rowWeights.reduce((a, b) => a + b, 0);
@@ -8486,14 +8638,30 @@ const AtlasTimelineLayout = ((base) => {
       ev.at = [columnX(ev._col, ev.t), readingY(ev)];
     }
 
-    // Faint micro-dot scatter for all LOD detail events so the 2D reading curve shape is visible even at 1x!
+    // Faint micro-dot scatter for LOD detail events so the 2D reading curve shape is visible even at 1x.
+    // Quantize & cap resting SVG dots when detailEvents > 3000 so Malazan-scale plates stay within SVG budgets
+    // while Canvas2D drawTimelineLOD still renders every viewport-culled detail event cleanly on zoom.
     if (detailEvents.length) {
       let dotsD = "";
-      for (const ev of detailEvents) {
-        dotsD += discPath(ev.at[0], ev.at[1], 1.15);
+      const capSvg = detailEvents.length > 3000;
+      const qStep = capSvg ? 2.5 : 1.0;
+      const maxSvgDots = capSvg ? 1600 : Infinity;
+      const stride = capSvg ? Math.max(1, Math.floor(detailEvents.length / (maxSvgDots * 2))) : 1;
+      const seenDot = new Set();
+      let emitted = 0;
+      for (let di = 0; di < detailEvents.length; di++) {
+        const ev = detailEvents[di];
         Object.assign(ev, { _lines: [ev.name], _lx: ev.at[0] + 6, _ly: ev.at[1], _align: "start", _fontSize: REST_TYPE, _lineH: REST_TYPE + 1.5, _dateSize: REST_TYPE, _labelBox: null, _stem: null, _r: ev._rawMajor ? 4.2 : 3.0 });
+        if (emitted >= maxSvgDots || (stride > 1 && di % stride !== 0)) continue;
+        const qx = Math.round(ev.at[0] / qStep);
+        const qy = Math.round(ev.at[1] / qStep);
+        const qk = (qx << 12) ^ qy;
+        if (seenDot.has(qk)) continue;
+        seenDot.add(qk);
+        dotsD += discPath(ev.at[0], ev.at[1], 1.15);
+        emitted++;
       }
-      ink.fill("grid", dotsD, "axis", { op: 0.28 });
+      if (dotsD) ink.fill("grid", dotsD, "axis", { op: 0.28 });
     }
 
     // Reading trajectory line connecting Tier-0 events strictly top-to-bottom (Book 1 -> N); backward X jumps in retrograde ink!
@@ -8550,18 +8718,25 @@ const AtlasTimelineLayout = ((base) => {
       const clampY = (ly) => clamp(ly, bMinY + size * 0.92, bMaxY - (lines.length - 1) * lineH - 2);
       const baseCy = clampY(y + size * 0.34 - (lines.length - 1) * (lineH * 0.5));
       const centeredX = clamp(x - w / 2, bMinX, Math.max(bMinX, bMaxX - w));
+      const gapX = r + 5.5;
+      const aboveY = y - r - 5 - (lines.length - 1) * lineH;
+      const belowY = y + r + size + 3.5;
       const cands = [
         // Tight directly adjacent left/right at the dot's own height
-        [x + r + 7, baseCy, "start", x + r + 7],
-        [x - r - 7, baseCy, "end", x - r - 7 - w],
+        [x + gapX, baseCy, "start", x + gapX],
+        [x - gapX, baseCy, "end", x - gapX - w],
         // Tight micro-nudged right/left (<= 5px vertical shift, zero leaping across neighbors)
-        [x + r + 7, clampY(baseCy - 5), "start", x + r + 7],
-        [x + r + 7, clampY(baseCy + 5), "start", x + r + 7],
-        [x - r - 7, clampY(baseCy - 5), "end", x - r - 7 - w],
-        [x - r - 7, clampY(baseCy + 5), "end", x - r - 7 - w],
-        // Directly above or below the marker (horizontally centered over the marker only; never shift diagonally onto a neighbor's row)
-        [centeredX, y - r - 6 - (lines.length - 1) * lineH, "start", centeredX],
-        [centeredX, y + r + size + 4, "start", centeredX],
+        [x + gapX, clampY(baseCy - 5), "start", x + gapX],
+        [x + gapX, clampY(baseCy + 5), "start", x + gapX],
+        [x - gapX, clampY(baseCy - 5), "end", x - gapX - w],
+        [x - gapX, clampY(baseCy + 5), "end", x - gapX - w],
+        // Directly above or below the marker (centered or left/right margin-adjacent so diagonal reading lines stay clear)
+        [centeredX, aboveY, "start", centeredX],
+        [centeredX, belowY, "start", centeredX],
+        [x + 3, aboveY, "start", x + 3],
+        [x - 3, aboveY, "end", x - 3 - w],
+        [x + 3, belowY, "start", x + 3],
+        [x - 3, belowY, "end", x - 3 - w],
       ];
       let chosen = null;
       for (const [lx, ly, anchor, bx0] of cands) {
@@ -8577,7 +8752,7 @@ const AtlasTimelineLayout = ((base) => {
         // Guard C: hard zero reading-sequence line slicing across label text
         if (readingSegs.some((seg) => lineHitsBox(seg, box))) continue;
         // Guard D: strict nearest-owner invariant (no other resting dot may be closer to this label)
-        if (events.some((o) => o !== ev && distPtToBox(o.at[0], o.at[1], box) <= ownDist + 8)) continue;
+        if (events.some((o) => o !== ev && distPtToBox(o.at[0], o.at[1], box) <= ownDist + 3.5)) continue;
         // Guard E: monotonic vertical reading order inside the same book row & nearby column
         const midY = (box[1] + box[3]) / 2;
         if (placedLabels.some((p) => p.tr === tr && p.col === ev._col && Math.abs(p.ev.at[0] - x) < 160 && ((y > p.ev.at[1] + 1.5 && midY < p.midY) || (y < p.ev.at[1] - 1.5 && midY > p.midY)))) continue;
@@ -8599,13 +8774,14 @@ const AtlasTimelineLayout = ((base) => {
     return engravedGeom(geo, view, {
       ink, columns, tracks, spans: [], events: allEvents, eventById, links: [],
       lodEvents: detailEvents, lodLinks: [], restingEventCount: events.length,
+      readingSegments: readingSegs,
       clusters: [], key: foot.entries.map(({ id, kinds, label, box }) => ({ id, kinds, label, box })), breaks,
       axis: { y: head.axis, xLeft: columns[0].x0, xRight: columns.at(-1).x1, label: "Story Time × Reading Order", ticks: [] }, plotTop, plotBottom,
     });
   }
 
   // Re-axes a standard-3 engraved timeline onto Geographic Theaters, Volumes, or Character Lanes.
-  function reaxisEngraved(geo, proj) {
+  function reaxisEngraved(geo, proj, opts = {}) {
     const PAL = ["#8c3b2e", "#2c688a", "#2a7556", "#9c6a22", "#6b4c7a", "#5c6f46", "#8a4258", "#386e82"];
     if (proj === "theaters") {
       const defs = geo.dynamic?.theaters?.length
@@ -8622,9 +8798,35 @@ const AtlasTimelineLayout = ((base) => {
         ? geo.dynamic.bookOrder
         : [...new Set((geo.events || []).map((e) => e.books?.[0]).filter(Boolean))];
       if (!titles.length) return null;
-      const tracks = titles.map((title, i) => ({ id: `vol-${i + 1}`, label: title, kind: "book", tint: PAL[i % PAL.length] }));
-      const byTitle = new Map(titles.map((t, i) => [t, `vol-${i + 1}`]));
-      const events = (geo.events || []).map((e) => ({ ...e, track: byTitle.get(e.books?.[0]) || tracks[0].id }));
+      const maxTracks = opts.maxTracks || 12;
+      let tracks, byTitle;
+      if (titles.length > maxTracks) {
+        const targetGroups = Math.min(maxTracks, opts.maxTracks ? opts.maxTracks : 8);
+        const perGroup = Math.ceil(titles.length / Math.max(1, targetGroups));
+        tracks = [];
+        byTitle = new Map();
+        for (let i = 0; i < titles.length; i += perGroup) {
+          const slice = titles.slice(i, i + perGroup);
+          const b0 = i + 1, b1 = i + slice.length;
+          const id = `vol-grp-${tracks.length + 1}`;
+          const label = slice.length === 1 ? slice[0] : `Vols. ${b0}–${b1}`;
+          tracks.push({ id, label, kind: "book", tint: PAL[tracks.length % PAL.length] });
+          for (const title of slice) byTitle.set(title, id);
+        }
+      } else {
+        tracks = titles.map((title, i) => ({ id: `vol-${i + 1}`, label: title, kind: "book", tint: PAL[i % PAL.length] }));
+        byTitle = new Map(titles.map((t, i) => [t, `vol-${i + 1}`]));
+      }
+      const events = (geo.events || []).map((e) => {
+        let tid = null;
+        if (e.books?.length) {
+          for (let i = 0; i < e.books.length; i++) {
+            tid = byTitle.get(e.books[i]);
+            if (tid) break;
+          }
+        }
+        return { ...e, track: tid || tracks[0].id };
+      });
       return { ...geo, tracks, events, spans: [] };
     }
     if (proj === "characters") {
@@ -8660,6 +8862,14 @@ const AtlasTimelineLayout = ((base) => {
     if (scale) p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
     const trackById = new Map(p.tracks.map((t) => [t.id, t]));
     for (const e of p.events) if (e._trackObj) e._trackObj = trackById.get(e._trackObj.id) || e._trackObj;
+    const engravedSignByEvent = new Map();
+    for (const it of p.ink.items) {
+      if (it.layer === "events" && it.text === undefined && it.of?.[0] === "event" && it.of[1]) {
+        let list = engravedSignByEvent.get(it.of[1]);
+        if (!list) engravedSignByEvent.set(it.of[1], (list = []));
+        list.push(it);
+      }
+    }
     const geom = {
       archetype: geo.archetype || "chronicle", isV2: true, railLeft: PAGE.left, railRight: PAGE.left, plotLeft: p.axis.xLeft, plotRight: p.axis.xRight,
       cartouche: null, calendar: geo.calendar || "", axis: p.axis, secondaryAxes: [], scaleBreaks: p.breaks, eras, tracks: p.tracks, trackById,
@@ -8668,6 +8878,8 @@ const AtlasTimelineLayout = ((base) => {
       roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
       clusters: p.clusters, crossings: p.crossings, key: p.key, engraving: p.ink.items, scale, trackBreaks: [],
       lodEvents: p.lodEvents || [], lodLinks: p.lodLinks || [], restingEventCount: p.restingEventCount ?? p.events.length,
+      readingSegments: p.readingSegments || [],
+      _engravedSignByEvent: engravedSignByEvent,
     };
     // On a painted course nothing is measured from left to right, and no rail stands at the side.
     if (p.course) Object.assign(geom, { course: p.course, isV2: false, railLeft: 0, railRight: 0, plotLeft: 0, plotRight: 1400 });
@@ -9355,6 +9567,7 @@ const AtlasTimelineLayout = ((base) => {
     };
     if (keep && geo.eras?.length) kept.eras = geo.eras.filter((era) => kept.events.some((e) => (e.segment ? e.segment === (era.segment || era.id) || e.segment === era.id : e.era === era.id || (e.t >= era.t0 && e.t <= era.t1))));
     let activeLay = lay;
+    const baseKept = kept;
     if (norm.projection === "reading-2d") {
       activeLay = prepareEngravedReading2D;
     } else if (norm.projection === "theaters" || norm.projection === "volumes" || norm.projection === "characters") {
@@ -9363,11 +9576,23 @@ const AtlasTimelineLayout = ((base) => {
       kept = remapped;
       activeLay = prepareEngravedBands;
     }
-    let geom;
+    let geom = null;
     try {
       geom = activeLay(kept, { norm, dynKey, refit: Boolean(keep), filter });
     } catch {
-      return null; // A close selection that does not fit still has the older layout.
+      if (norm.projection === "volumes") {
+        for (const cap of [6, 4]) {
+          const compact = reaxisEngraved(baseKept, "volumes", { maxTracks: cap });
+          if (!compact) break;
+          try {
+            geom = prepareEngravedBands(compact, { norm, dynKey, refit: Boolean(keep), filter });
+            break;
+          } catch {
+            // Try tighter volume-arc grouping before falling back.
+          }
+        }
+      }
+      if (!geom) return null; // A close selection that does not fit still has the older layout.
     }
     applySpotlightFlags(geom, geo, norm, filter);
     return geom;

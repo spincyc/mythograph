@@ -94,14 +94,53 @@ const MAJOR_IDS = new Set([
   "cf-cos-black-ridge-dawn",
 ]);
 
-// Five high-value resting causal/echo links bridging the twelve-century arc without crowding at 1x.
+// Four resting cross-era causal/echo links bridging the twelve-century arc cleanly
+// with zero crossings and zero intra-column multi-gutter detours (tl-lnk-05 reveals on zoom >= 1.8).
 const RESTING_LINK_IDS = new Set([
   "tl-lnk-01", // cf-casca-sacrifice -> cf-mount-shaitan
   "tl-lnk-02", // cf-leo-sacrifice -> cf-cos-lethe-seal
-  "tl-lnk-05", // cf-merentha-sacrifice -> cf-merentha-massacre
-  "tl-lnk-06", // cf-merentha-massacre -> cf-cos-merentha-wedding
+  "tl-lnk-07", // cf-dominion-amoril -> cs-blue-blood-on-the-table
   "tl-lnk-08", // cf-wtnf-toshida-compact -> cf-cos-tarrant-hell
 ]);
+
+// Align proper-noun casing on resting milestones with the paired atlas map ("The Hunter's Keep", "Fae").
+const normalizeEventName = (name) =>
+  String(name)
+    .replace(/\bHunter’s keep\b/g, "Hunter’s Keep")
+    .replace(/\band the fae is\b/g, "and the Fae is");
+
+// Visual track placement overrides keeping geographical & continuation band headings clean across all 5 eras:
+//   - cf-proto-rakh (Pravida joins the explorers) starts the rakh-east-south line in Era 1 so continuation heading
+//     RAKH, EAST & SOUTH repeats cleanly at Column 4 (When True Night Falls).
+//   - span-iezu-aftermath ("Calesta’s war in the west") sits inside church-west (western realm) rather than an
+//     orphan event-free rakh-east-south sliver in Column 5 (Crown of Shadows).
+const EVENT_TRACK_OVERRIDE = {
+  "cf-proto-rakh": "rakh-east-south",
+};
+const SPAN_TRACK_OVERRIDE = {
+  "span-iezu-aftermath": "church-west",
+};
+
+// Readable canonical X-axis ruler ticks grounded strictly in dated events from sources/coldfire/chronology.json.
+const AXIS_TICKS = [
+  { t: 1.4, segment: "era-landing", label: "Day 1", major: true },
+  { t: 13, segment: "era-landing", label: "Day 13", major: true },
+  { t: 22.3, segment: "era-landing", label: "Year Two", major: true },
+  { t: 119, segment: "era-centuries", label: "41 A.S.", major: true },
+  { t: 152, segment: "era-centuries", label: "~347", major: true },
+  { t: 175.5, segment: "era-centuries", label: "613", major: true },
+  { t: 208, segment: "era-centuries", label: "846", major: true },
+  { t: 228, segment: "era-centuries", label: "1183", major: true },
+  { t: 248, segment: "era-centuries", label: "1246", major: true },
+  { t: 262, segment: "era-bsr", label: "Autumn 1246", major: true },
+  { t: 312.56, segment: "era-bsr", label: "Winter", major: true },
+  { t: 324.05, segment: "era-bsr", label: "1247", major: true },
+  { t: 336, segment: "era-wtnf", label: "Spring 1247", major: true },
+  { t: 395.88, segment: "era-wtnf", label: "Some weeks after", major: true },
+  { t: 408, segment: "era-cos", label: "~1248", major: true },
+  { t: 424.83, segment: "era-cos", label: "Spring", major: true },
+  { t: 490.01, segment: "era-cos", label: "Dry season", major: true },
+];
 
 // Archival museum track tints (Chronicle / Blueprint / Ink harmonized).
 const TRACK_TINT = {
@@ -170,13 +209,15 @@ function resolvePlaceContext(group, ev) {
   return { place_ids: verbatim.length ? verbatim : undefined, theater };
 }
 
-// Deterministically stratify remaining events into Tier 1 (chapter/arc beats, minZoom: 1.6) and Tier 2 (full scenes, minZoom: 2.8).
-function selectTier1Ids(events, links) {
+// Deterministically stratify remaining events into Tier 1 (chapter/arc beats, minZoom: 1.6) and Tier 2 (full scenes, minZoom: 2.8),
+// spacing same-track Tier-1 beats across each era so zoomed clusters never stack tightly on one timestamp.
+function selectTier1Ids(events, links, eras) {
   const linkDeg = new Map();
   for (const l of links) {
     linkDeg.set(l.from_id, (linkDeg.get(l.from_id) || 0) + 1);
     linkDeg.set(l.to_id, (linkDeg.get(l.to_id) || 0) + 1);
   }
+  const eraSpan = new Map((eras || []).map((e) => [e.id, Math.max(1, (e.t1 ?? 1) - (e.t0 ?? 0))]));
   const byVol = new Map();
   for (const ev of events) {
     if (TIER0_IDS.has(ev.id)) continue;
@@ -185,24 +226,37 @@ function selectTier1Ids(events, links) {
     byVol.get(vol).push(ev);
   }
   const tier1 = new Set();
+  const trackTs = new Map();
   for (const [vol, pool] of byVol.entries()) {
     const quota = TIER1_QUOTA[vol] ?? 24;
     if (pool.length <= quota) {
       for (const ev of pool) tier1.add(ev.id);
       continue;
     }
-    // Divide the volume's chronological pool into evenly spaced chronological buckets, picking the strongest beat per bucket.
+    // Divide the volume's chronological pool into evenly spaced chronological buckets, picking the strongest
+    // well-spaced beat per bucket.
     const sorted = [...pool].sort((a, b) => a.t - b.t || (a.reading_order ?? 0) - (b.reading_order ?? 0));
-    const score = (e) => (e.major ? 10 : 0) + Math.min(8, linkDeg.get(e.id) || 0) * 1.5 + (e.id.startsWith("cf-") ? 4 : 0);
+    const score = (e) => {
+      const tr = EVENT_TRACK_OVERRIDE[e.id] || e.track_id;
+      const key = `${e.era_id}|${tr}`;
+      const prev = trackTs.get(key);
+      const minGap = (eraSpan.get(e.era_id) || 50) * 0.055;
+      const crowd = prev !== undefined && Math.abs(e.t - prev) < minGap ? 14 : 0;
+      return (e.major ? 10 : 0) + Math.min(8, linkDeg.get(e.id) || 0) * 1.5 + (e.id.startsWith("cf-") ? 4 : 0) - crowd;
+    };
     for (let b = 0; b < quota; b++) {
       const i0 = Math.floor((b * sorted.length) / quota);
       const i1 = Math.max(i0 + 1, Math.floor(((b + 1) * sorted.length) / quota));
-      let best = sorted[i0], bestScore = -1;
+      let best = sorted[i0], bestScore = -Infinity;
       for (let i = i0; i < i1; i++) {
         const s = score(sorted[i]);
         if (s > bestScore) { best = sorted[i]; bestScore = s; }
       }
-      if (best) tier1.add(best.id);
+      if (best) {
+        tier1.add(best.id);
+        const tr = EVENT_TRACK_OVERRIDE[best.id] || best.track_id;
+        trackTs.set(`${best.era_id}|${tr}`, best.t);
+      }
     }
   }
   return tier1;
@@ -285,7 +339,7 @@ function buildTimeline(outBase, options) {
   const actorsAt = (rec) => [...new Set(presentAt(rec).map((id) => actorKeyOf.get(id)).filter(Boolean))];
   const booksOf = (rec) => list(rec.work_ids).map((wid) => all.byId.volumes.get(wid)?.title).filter(Boolean);
 
-  const tier1Ids = selectTier1Ids(rawEvents, rawLinks);
+  const tier1Ids = selectTier1Ids(rawEvents, rawLinks, eras);
   const lodOf = (id) => (TIER0_IDS.has(id) ? 0 : tier1Ids.has(id) ? 1 : 2);
 
   // Build resting + 2-tier semantic-zoom events with full place_ids & theater linkage.
@@ -295,10 +349,10 @@ function buildTimeline(outBase, options) {
     const { place_ids, theater } = resolvePlaceContext(all, e);
     return clean({
       id: e.id,
-      name: e.name,
+      name: normalizeEventName(e.name),
       t: e.t,
       era: e.era_id,
-      track: e.track_id,
+      track: EVENT_TRACK_OVERRIDE[e.id] || e.track_id,
       date: e.calendar_date,
       tAlt: e.t_alt,
       altDate: e.alt_date,
@@ -325,12 +379,14 @@ function buildTimeline(outBase, options) {
       const resting = RESTING_LINK_IDS.has(l.id) && TIER0_IDS.has(l.from_id) && TIER0_IDS.has(l.to_id);
       const maxLod = Math.max(lodOf(l.from_id), lodOf(l.to_id));
       const minZoom = resting ? undefined : maxLod <= 1 ? 1.8 : 2.8;
+      const mappedKind = l.kind === "synchrony" ? "convergence" : (LINK_KIND[l.kind] || l.kind);
       return clean({
         from: l.from_id,
         to: l.to_id,
-        kind: l.kind === "synchrony" ? "convergence" : (LINK_KIND[l.kind] || l.kind),
+        kind: mappedKind,
         label: l.label,
-        major: resting || undefined,
+        // Keep dotted foreshadow/echo arcs at crisp hairline width so parallel margin rails never fuse in Ink.
+        major: (resting && mappedKind === "causal") || undefined,
         minZoom,
         certainty: CERTAINTY[l.certainty],
         books: booksOf(l),
@@ -355,6 +411,7 @@ function buildTimeline(outBase, options) {
     calendar: sheet.calendar_title || ch.calendar_label || sheet.subtitle,
     note: sheet.note,
     keyLabels: sheet.key_labels,
+    axis: { ticks: AXIS_TICKS },
     eras: eras.map((e) => clean({ id: e.id, label: e.label, dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind })),
     scale: {
       unit: "year",
@@ -375,7 +432,7 @@ function buildTimeline(outBase, options) {
     spans: spans.map((s) => clean({
       id: s.id,
       label: s.label,
-      track: s.track_id,
+      track: SPAN_TRACK_OVERRIDE[s.id] || s.track_id,
       t0: s.t0,
       t1: s.t1,
       kind: SPAN_KIND[s.kind] || s.kind,

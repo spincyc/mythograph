@@ -3,16 +3,30 @@
   "group": "wuthering-heights",
   "candidates": [
     {
-      "id": "wuthering-heights",
+      "id": "wuthering-heights-timeline",
       "level": "volume",
       "work_ids": [
         "wuthering-heights"
       ],
-      "question": "There are two Catherines, two Haretons and two Heathcliffs: who belongs to whom, and where does the stranger stand?",
-      "form": "elevation",
-      "idea": "Two pairs of parents stand opposite each other like a house and its reflection, the dark-eyed Earnshaws on one side and the fair Lintons on the other. Heathcliff stands alone in the middle with no line above him. At the foot the last Hareton and the last Cathy join hands, and all is as it was before he came.",
+      "question": "What happened in which year, and how do both houses fall to Heathcliff and slip from him again?",
+      "form": "timeline:chronicle",
+      "tier": "timeline",
+      "idea": "An engraved multi-axis chronicle of Wuthering Heights from 1757 to 1803 across five parallel tracks—What Lockwood sees, What Nelly sees, embedded letters, At the Heights, and At the Grange—tracing the child from Liverpool, Heathcliff’s return, Catherine’s death, the capture of both estates, and Lockwood’s winter frame against reading order and character lifelines.",
       "decision": "admitted",
-      "reason": "Names come back in every generation, and every new reader draws this tree by hand. The symmetry of the two families is Emily Brontë’s own design, and it can only be seen when nothing else stands on the sheet."
+      "reason": "The story is told backwards by a woman who gives seasons and not years. One sky with all its weather puts it in order, and it is the best place to show how the houses change hands."
+    },
+    {
+      "id": "wuthering-heights-map",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "Where do Wuthering Heights, Thrushcross Grange, Penistone Crags, Gimmerton, and the moor tracks lie in relation to one another, and how does each character move between them?",
+      "form": "land",
+      "tier": "atlas",
+      "idea": "An engraved north-up parish survey of Emily Brontë’s moorland: four miles from Wuthering Heights down the white-stoned track, sand-pillar guide-post, and walled park to Thrushcross Grange, with Penistone Crags to the north-northwest and Gimmerton and its kirk in the eastern glen.",
+      "decision": "admitted",
+      "reason": "Emily Brontë fixes explicit mileages and guide-post bearings across the parish; a north-up reference survey anchors every character’s solo route and household path cleanly without inventing Yorkshire coordinates."
     },
     {
       "id": "wuthering-heights-moors",
@@ -22,6 +36,7 @@
       ],
       "question": "How far is it from Thrushcross Grange up to Wuthering Heights, and what lies on the way and beyond?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "The sun has gone down behind the Grange. Its park lies in blue shadow in front, and from there the road climbs the glen past the kirk, the guide-post and the white stones to Wuthering Heights, black on its hill top. Far above and behind it Penistone Crags still shine like gold.",
       "decision": "admitted",
       "reason": "The hill and the valley are what everybody remembers of this book. The way between them is walked in every chapter, and the text gives its miles, its bearings and its light."
@@ -34,9 +49,23 @@
       ],
       "question": "What happened in which room of Wuthering Heights?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "The farmhouse is cut open from the hearth to the garrets, and each room is lit at its own hour. In the main room the old master has just died by the fire. A child falls past the banister, a man listens behind the settle in the back-kitchen, and at the oak bed a hand comes through the glass.",
       "decision": "admitted",
       "reason": "The book enters every room of this farmhouse and tells what stands in it. No other house in English fiction is so well furnished and so seldom drawn whole."
+    },
+    {
+      "id": "wuthering-heights",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "There are two Catherines, two Haretons and two Heathcliffs: who belongs to whom, and where does the stranger stand?",
+      "form": "elevation",
+      "tier": "relations",
+      "idea": "Two pairs of parents stand opposite each other like a house and its reflection, the dark-eyed Earnshaws on one side and the fair Lintons on the other. Heathcliff stands alone in the middle with no line above him. At the foot the last Hareton and the last Cathy join hands, and all is as it was before he came.",
+      "decision": "admitted",
+      "reason": "Names come back in every generation, and every new reader draws this tree by hand. The symmetry of the two families is Emily Brontë’s own design, and it can only be seen when nothing else stands on the sheet."
     },
     {
       "id": "wuthering-heights-window",
@@ -46,21 +75,10 @@
       ],
       "question": "Who stands outside the glass, and who opens the window?",
       "form": "elevation",
+      "tier": "structure",
       "idea": "One stone window fills the sheet, and the lead bends round every scene in it. In the middle the glass is broken, and the small white hand that has come through holds on to Lockwood’s. Around it two children look in at a crimson room and Heathcliff’s face appears with snow in the hair. At the foot Cathy and Hareton read beside an open lattice.",
       "decision": "admitted",
       "reason": "The scenes that people know by heart all happen at a window. Side by side they show that it is one scene, told twelve times with the places changed."
-    },
-    {
-      "id": "wuthering-heights-timeline",
-      "level": "volume",
-      "work_ids": [
-        "wuthering-heights"
-      ],
-      "question": "What happened in which year, and how do both houses fall to Heathcliff and slip from him again?",
-      "form": "elevation",
-      "idea": "One long moor runs under one sky from the harvest in which a child is carried home from Liverpool to the September in which Lockwood finds three stones. The weather of every year is in it: Christmas snow, a midnight storm, crocuses under a drift, larks on Cathy’s birthday. Three great moons hang over it, when Heathcliff comes back, when Edgar dies, and when it is all over.",
-      "decision": "admitted",
-      "reason": "The story is told backwards by a woman who gives seasons and not years. One sky with all its weather puts it in order, and it is the best place to show how the houses change hands."
     },
     {
       "id": "wuthering-heights-deeds",
@@ -314,6 +332,16 @@
       "better": "wuthering-heights-timeline",
       "worse": "wuthering-heights-deeds",
       "reason": "The years show when each paper is signed and who is dying at the time. The papers alone show neither."
+    },
+    {
+      "better": "wuthering-heights",
+      "worse": "wuthering-heights-map",
+      "reason": "Sorting the two Catherines and two Haretons comes first for every reader, while the north-up parish survey then grounds every walk across the moor."
+    },
+    {
+      "better": "wuthering-heights-map",
+      "worse": "wuthering-heights-yorkshire",
+      "reason": "A relative parish survey obeys Brontë’s exact guide-post bearings and four-mile span without pinning invented estates onto real West Yorkshire towns."
     },
     {
       "better": "wuthering-heights-moors",

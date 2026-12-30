@@ -104,7 +104,7 @@ const SETTLEMENT_LAYOUT = {
 
   // ── Inset 1: Higher Universe & Solar Orbit (x: 34..382, y: 194..468)
   "isle-of-yesod": { at: [118, 404], offset: [0, 20], major: true, kind: "illustrated" },
-  "tzadkiels-starship": { at: [280, 384], offset: [0, 20], major: true, kind: "illustrated" },
+  "tzadkiels-starship": { at: [280, 404], offset: [0, 20], major: true, kind: "illustrated" },
 
   // ── Inset 2: Flooded Ushas & Brook Madregot (x: 34..382, y: 486..760)
   "brook-madregot": { at: [298, 558], offset: [-14, 4], major: true, kind: "illustrated" },
@@ -112,9 +112,9 @@ const SETTLEMENT_LAYOUT = {
   "ushas-coastal-village": { at: [118, 686], offset: [12, 6], major: true, kind: "city" },
 };
 
-// Approximate coastal & deep-ocean sites rendered with dashed estimate markers
+// Approximate coastal & deep-ocean sites rendered with zoom-gated dashed estimate markers
 const ESTIMATE_LAYOUT = {
-  "western-ocean-beach": [510, 806],
+  "western-ocean-beach": { at: [510, 806], minZoom: 1.8 },
   "world-river-uroboros": [450, 876],
 };
 
@@ -297,7 +297,7 @@ const PASSAGE_VIA_BY_ID = {
   "citadel-of-nessus -> stone-town": [[798, 546], [740, 444], [704, 384]],
 
   // Inside Inset 1 & Inset 2
-  "tzadkiels-starship -> isle-of-yesod": [[200, 384]],
+  "tzadkiels-starship -> isle-of-yesod": [[200, 404]],
   "brook-madregot -> ushas-coastal-village": [[212, 618], [156, 668]],
   "flooded-ushas-sea -> ushas-coastal-village": [[162, 676]],
 };
@@ -409,9 +409,11 @@ function buildUrthSpec() {
     const name = curly(p.name);
     if (visitedIds.has(p.id)) {
       if (p.id in ESTIMATE_LAYOUT) {
-        estimates[name] = ESTIMATE_LAYOUT[p.id];
-        spot[p.id] = ESTIMATE_LAYOUT[p.id];
-        coordById.set(p.id, ESTIMATE_LAYOUT[p.id]);
+        const est = ESTIMATE_LAYOUT[p.id];
+        const xy = Array.isArray(est) ? est : est.at;
+        estimates[name] = est;
+        spot[p.id] = xy;
+        coordById.set(p.id, xy);
         if (p.id in TITLE_LAYOUT) titles[name] = TITLE_LAYOUT[p.id];
       } else {
         const raw = SETTLEMENT_LAYOUT[p.id] || DETAIL_LAYOUT[p.id];
@@ -474,6 +476,14 @@ function buildUrthSpec() {
   const [kx, ky, kw] = G.KEY_BOX;
   tell(say("key-estimated"), { at: [round(kx + 112), ky + 37], size: 15, kind: "plain" });
   tell(say("key-south"), { at: [round(kx + kw / 2), ky + 84], size: 15, kind: "plain" });
+
+  // Curved italic river label along the open mid-reach of River Gyoll (east bank between Saltus & Os)
+  tell("Gyoll", {
+    at: [834, 488],
+    size: 15,
+    kind: "river",
+    along: [[816, 520], [834, 488], [852, 456]],
+  });
 
   // Regions
   const regions = {};

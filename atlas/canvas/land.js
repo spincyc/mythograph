@@ -112,8 +112,8 @@
     // Mountain/tree glyphs stay near crisp constant screen proportion while LOD 1/2 sub-peaks & understory trees emerge.
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const pxPerWorld = opts.pxPerWorld || 2;
-    const glyphScale = 1 / Math.pow(zoomRatio, 0.65);
-    const strokeScale = 1 / Math.pow(zoomRatio, 0.56);
+    const glyphScale = zoomRatio > 1 ? 1 / Math.pow(zoomRatio, 0.65) : 1;
+    const strokeScale = zoomRatio > 1 ? 1 / Math.pow(zoomRatio, 0.56) : 1;
     const maxLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
     const lod1Alpha = Math.min(1, Math.max(0, (zoomRatio - 1.42) / 0.45));
     const lod2Alpha = Math.min(1, Math.max(0, (zoomRatio - 2.95) / 0.5));

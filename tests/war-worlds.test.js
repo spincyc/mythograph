@@ -12,8 +12,17 @@ test("seven cylinders fall in the order of the book, one night after another", (
   assert.equal(stops("war-worlds", "Seven stars").length, 7);
   // The fifth and the sixth come down in the same night.
   assert.equal(day("ev-cyl5-sheen"), day("ev-cyl6-wimbledon"));
-  const names = printed("war-worlds-timeline");
-  for (const place of ["Horsell Common", "Pyrford", "Bushey Park", "Sheen", "Wimbledon", "Primrose Hill"]) assert.ok(names.includes(place), place);
+  const tl = sheet("war-worlds-timeline"), g = tl.geography;
+  assert.equal(g.chart, "timeline");
+  assert.equal(g.standard, 3);
+  assert.equal(tl.tier, "timeline");
+  assert.ok(!g.horizon && !(g.structures || []).length, "no painted-poster horizon or structures");
+  assert.equal(g.events.length, 86);
+  assert.equal(g.events.filter((e) => e.place_ids?.length).length, 80);
+  assert.equal(Object.keys(g.placeParents || {}).length, 88);
+  assert.deepEqual(g.dynamic.projections, ["story", "reading-2d", "theaters", "characters"]);
+  const evIds = new Set(g.events.map((e) => e.id));
+  for (const id of falls) assert.ok(evIds.has(id), id);
 });
 
 test("the two brothers live through the same days in different places", () => {
@@ -39,14 +48,29 @@ test("he is fifteen days in the house, and the curate dies on the ninth", () => 
   assert.equal(facts.chronology.events.at(-1).id, "ev-epilogue");
 });
 
-test("a stop on the balloon view leads on to the same hour under the moon", () => {
-  const time = sheet("war-worlds-timeline"), here = new Set(time.books.flatMap((b) => b.routes.flatMap((r) => r.visits.map((v) => v.id))));
+test("a stop on the map leads directly to the corresponding event on the Tier 1 timeline", () => {
+  const time = sheet("war-worlds-timeline"), evIds = new Set(time.geography.events.map((e) => e.id));
   const links = sheet("war-worlds").books.flatMap((b) => b.routes.flatMap((r) => r.visits.flatMap((v) => v.links)));
   assert.ok(links.length >= 6);
   for (const { hash } of links) {
-    const [, id, visit] = /^#([a-z-]+)\?visit=(.+)$/.exec(hash);
+    const [, id, eventId] = /^#([a-z-]+)\?event=(.+)$/.exec(hash);
     assert.equal(id, "war-worlds-timeline");
-    assert.ok(here.has(decodeURIComponent(visit)), hash);
+    assert.ok(evIds.has(decodeURIComponent(eventId)), hash);
   }
   checkRoute(loadReader(), time, links[0].hash, decodeURIComponent(links[0].hash.split("=")[1]));
+});
+
+test("war-worlds reference map exposes members-backed character_groups and toggleable defaultOff overlays", () => {
+  const m = sheet("war-worlds");
+  assert.equal(m.geography.chart || "land", "land");
+  assert.equal(m.geography.standard, 3);
+  const overlays = m.geography.overlays || [];
+  assert.equal(overlays.length, 3);
+  assert.deepEqual(overlays.map((o) => o.id), ["martian-cylinders", "black-smoke-advance", "red-weed-spread"]);
+  assert.ok(overlays.every((o) => o.defaultOn === false), "all overlays stay off at rest");
+  const groups = m.books[0].routes.filter((r) => r.members?.length);
+  assert.equal(groups.length, 3);
+  assert.deepEqual(groups.map((g) => g.name), ["Narrator & Curate", "Narrator & Artilleryman", "Brother & Elphinstone Party"]);
+  assert.deepEqual(groups[0].members, ["Narrator", "The Curate"]);
+  assert.deepEqual(groups[2].members, ["Narrator’s Brother", "Mrs. & Miss Elphinstone"]);
 });

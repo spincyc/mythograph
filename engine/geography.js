@@ -293,7 +293,7 @@ function geometry(spec, file, origin = file, options = {}) {
         id,
         label: string(ov.label, loc + ".label"),
         ...(ov.note !== undefined ? { note: string(ov.note, loc + ".note") } : {}),
-        defaultOn: ov.defaultOn === undefined ? true : boolean(ov.defaultOn, loc + ".defaultOn"),
+        defaultOn: ov.defaultOn === undefined ? false : boolean(ov.defaultOn, loc + ".defaultOn"),
         kind,
         ...(ov.color !== undefined ? { color: color(ov.color, loc + ".color") } : {}),
         ...(ov.dash !== undefined ? { dash: parseDash(ov.dash, loc + ".dash") } : {}),
@@ -302,6 +302,14 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(markers?.length ? { markers } : {}),
       };
     });
+    for (let i = 0; i < geography.overlays.length; i++) {
+      const ov = geography.overlays[i];
+      expect(
+        Boolean(ov.lines?.length || ov.polygons?.length || ov.markers?.length),
+        at + ".overlays[" + i + "]",
+        "overlay must define at least one line, polygon, or marker",
+      );
+    }
   }
   if (Object.hasOwn(g, "lanes")) {
     geography.lanes = list(g.lanes, at + ".lanes").map((item, i) => {
@@ -1679,6 +1687,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "theater",
         "lod",
         "place_ids",
+        "present_ids",
         "roles",
         ...TAGS,
       ]);
@@ -1776,6 +1785,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.theater !== undefined ? { theater: string(item.theater, loc + ".theater") } : {}),
         ...(item.lod !== undefined ? { lod: number(item.lod, loc + ".lod", 0, 4) } : {}),
         ...(item.place_ids !== undefined ? { place_ids: unique(list(item.place_ids, loc + ".place_ids", 1).map((v, j) => string(v, loc + ".place_ids[" + j + "]")), loc + ".place_ids") } : {}),
+        ...(item.present_ids !== undefined ? { present_ids: unique(list(item.present_ids, loc + ".present_ids", 1).map((v, j) => string(v, loc + ".present_ids[" + j + "]")), loc + ".present_ids") } : {}),
         // Who is told about here without being there: entity id to role. actors holds those on stage.
         ...(item.roles !== undefined ? { roles: Object.fromEntries(Object.entries(item.roles).map(([who, role]) => [who, string(role, loc + ".roles." + who)])) } : {}),
         ...recordTags(item, loc),

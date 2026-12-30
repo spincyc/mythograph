@@ -20,7 +20,7 @@ const K = require("../../kit/shapes");
 const M = require("../../kit/map");
 const T = require("../../kit/terrain");
 const { weigh } = require("../../kit/write");
-const { sheetWords, tagSheet } = require("../../kit/source");
+const { sheetWords, tagSheet, tellNames } = require("../../kit/source");
 const {
   loadColdfireGroup,
   buildSourceIndex,
@@ -42,14 +42,14 @@ const ID = "coldfire";
 // All 48 canonical Western Continent places from sources/coldfire/sheets/coldfire.json.
 // Format: [x, y, dx, dy, minZoom?]
 const SPOT = {
-  "ganji-on-the-cliffs": [66, 744, 10, -18, 2],
-  "the-dividers": [130, 800, -12, 16, 1.5],
-  merentha: [230, 748, 0, 20],
-  "merentha-town": [172, 704, -10, -14, 1.6],
+  "ganji-on-the-cliffs": [74, 716, 10, -16],
+  "the-dividers": [142, 800, -12, 16, 1.5],
+  merentha: [230, 748, 0, -19],
+  "merentha-town": [198, 706, -10, -14, 1.6],
   jaggonath: [392, 806, -14, 12],
   briand: [428, 744, 14, 4, 2],
   "trade-road-daes": [412, 688, -14, -2, 2.2],
-  "stekkis-river": [502, 890, 26, -4],
+  "stekkis-river": [532, 886, 26, -4],
   lasta: [478, 808, 14, 10, 2.4],
   "det-naigra-falls": [474, 702, -12, 4, 1.6],
   seth: [494, 590, 14, 4],
@@ -59,15 +59,15 @@ const SPOT = {
   mordreth: [404, 438, 14, -6],
   "forest-camp-of-the-church": [424, 404, 12, 0, 3.6],
   "forbidden-forest": [382, 328, 0, 0],
-  "hunters-keep": [338, 268, 14, 14],
+  "hunters-keep": [338, 268, -14, 4],
   "hunters-mountain": [370, 290, 10, 4, 4.4],
   yamas: [612, 218, 12, 6, 1.8],
   "rural-farmhouse": [118, 298, 12, -4, 2.2],
   "forest-borderlands": [196, 412, -12, 12, 2.4],
-  sheva: [566, 262, 12, 14],
-  "raksha-valley": [742, 342, 14, 8, 1.6],
+  sheva: [566, 262, 12, -12],
+  "raksha-valley": [742, 342, 14, 8],
   "river-lethe": [476, 264, 0, 0],
-  sattin: [904, 426, 14, -10],
+  sattin: [904, 426, 12, -16],
   "det-hade": [704, 460, 0, -14, 1.6],
   "det-asmody": [540, 462, 0, -14, 1.6],
   "landing-between-hade-and-asmody": [626, 458, 0, -12, 3.6],
@@ -82,13 +82,13 @@ const SPOT = {
   rakhlands: [1004, 712, 0, 14],
   "rakhland-shore": [892, 552, 12, 12, 2.8],
   "achron-river": [806, 584, 22, 190],
-  "hesseths-camp": [866, 692, 12, -10, 2.0],
-  "rakhland-plains": [852, 754, 0, 14, 2.2],
-  "lowland-pass-of-the-east": [1124, 804, -14, 12, 2.2],
-  "eastern-range": [1142, 762, -14, -10, 2.0],
-  "forest-camp-in-the-east": [1186, 786, 14, 10, 4.2],
-  lema: [1236, 726, 12, 6, 2.2],
-  "citadel-of-lema": [1190, 632, -14, -10],
+  "hesseths-camp": [916, 694, 12, -10, 2.0],
+  "rakhland-plains": [874, 758, 0, 14, 2.2],
+  "lowland-pass-of-the-east": [1132, 826, -14, 12, 2.2],
+  "eastern-range": [1114, 738, -14, -10, 2.0],
+  "forest-camp-in-the-east": [1184, 790, 14, 10, 4.2],
+  lema: [1244, 722, 12, 6, 2.2],
+  "citadel-of-lema": [1190, 632, -14, -12],
   faraday: [1282, 366, -14, -12],
 };
 
@@ -96,6 +96,7 @@ const SPOT = {
 const FEATURE_STOPS = new Set([
   "serpent-straits",
   "forbidden-forest",
+  "raksha-valley",
   "stekkis-river",
   "river-lethe",
   "achron-river",
@@ -119,7 +120,7 @@ const SETTLEMENT_KIND = {
   faraday: "port",
   "citadel-of-lema": "fortress",
   "mount-shaitan": "landmark",
-  "ganji-on-the-cliffs": "town",
+  "ganji-on-the-cliffs": "city",
   briand: "town",
   lasta: "town",
   yamas: "ruin",
@@ -194,9 +195,104 @@ const GROUP_TINT = {
 };
 
 // Title plaque box in the bare NE plateau (clear of coasts, mountains, rivers, and every settlement).
-const TITLE_BOX = [1042, 30, 272, 118];
+const TITLE_BOX = [1036, 28, 282, 124];
 // Stock compass rose in the open NW ocean corner.
 const COMPASS_AT = [108, 108];
+
+// Naturally meandering course for the Stekkis (through Lasta and Naigra Falls into the estuary delta).
+const STEKKIS_RIVER = [
+  [550, 980],
+  [534, 934],
+  [528, 886],
+  [504, 844],
+  [478, 808],
+  [498, 766],
+  [496, 728],
+  [474, 702],
+  [448, 668],
+  [458, 638],
+  [444, 616],
+  [436, 605],
+];
+
+// The Lethe emerging cleanly from near the Hunter's mountain south of the Sheva forest road, flowing to Sattin.
+const LETHE_RIVER = [
+  [384, 274],
+  [422, 271],
+  [462, 268],
+  [502, 269],
+  [538, 271],
+  [566, 273],
+  [622, 288],
+  [676, 330],
+  [742, 346],
+  [806, 394],
+  [862, 402],
+  [902, 428],
+  [906, 444],
+];
+
+// The Achron anchored naturally in a modest southern upland hill cluster before cutting north to the Serpent.
+const ACHRON_RIVER = [
+  [766, 856],
+  [782, 826],
+  [800, 790],
+  [786, 736],
+  [812, 690],
+  [798, 640],
+  [812, 600],
+  [806, 574],
+  [804, 558],
+];
+
+// Smooth, separated directed passage waypoints eliminating overlapping zigzag knots in the eastern Rakhlands
+// and aligning coastal legs cleanly with reference roads.
+const DIRECTED_VIA = {
+  // Align Forest approach & Lethe exit legs with the engraved reference roads
+  "forbidden-forest>hunters-keep": { mode: "land", via: [[376, 304], [362, 286], [348, 274]] },
+  "hunters-keep>forbidden-forest": { mode: "land", via: [[348, 274], [362, 286], [376, 304]] },
+  "hunters-keep>river-lethe": { mode: "land", via: [[382, 264], [438, 258]] },
+  "hunters-keep>sheva": { mode: "land", via: [[382, 264], [438, 258], [502, 258]] },
+  // Smooth coastal curve clearing Sattin's label cleanly
+  "sattin>faraday": { mode: "land", via: [[954, 424], [1028, 422], [1110, 384], [1200, 384], [1252, 374]] },
+  "achron-river>rakhland-plains": { mode: "land", via: [[810, 648], [826, 722]] },
+  "rakhland-plains>hesseths-camp": { mode: "land", via: [[886, 720]] },
+  "hesseths-camp>rakhland-plains": { mode: "land", via: [[908, 732]] },
+  "rakhland-plains>eastern-range": { mode: "land", via: [[966, 768], [1048, 760]] },
+  "eastern-range>forest-camp-in-the-east": { mode: "land", via: [[1156, 756]] },
+  "forest-camp-in-the-east>lowland-pass-of-the-east": { mode: "land", via: [[1164, 818]] },
+  "lowland-pass-of-the-east>eastern-range": { mode: "land", via: [[1104, 784]] },
+  "forest-camp-in-the-east>lema": { mode: "land", via: [[1224, 764]] },
+  "lema>citadel-of-lema": { mode: "land", via: [[1244, 668]] },
+  "citadel-of-lema>lema": { mode: "land", via: [[1214, 680]] },
+  "lema>eastern-range": { mode: "land", via: [[1182, 718]] },
+  "eastern-range>citadel-of-lema": { mode: "land", via: [[1136, 682], [1162, 650]] },
+  "lema>hesseths-camp": { mode: "land", via: [[1186, 684], [1110, 676], [1016, 684]] },
+  "forest-camp-in-the-east>eastern-range": { mode: "land", via: [[1142, 774]] },
+  "eastern-range>lema": { mode: "land", via: [[1182, 738]] },
+  "citadel-of-lema>rakhland-plains": { mode: "land", via: [[1132, 664], [1028, 682], [946, 728]] },
+  "hesseths-camp>forest-camp-in-the-east": { mode: "land", via: [[1004, 732], [1092, 758], [1152, 778]] },
+  "forest-camp-in-the-east>citadel-of-lema": { mode: "land", via: [[1224, 764], [1244, 722], [1244, 668]] },
+  "lowland-pass-of-the-east>forest-camp-in-the-east": { mode: "land", via: [[1164, 804]] },
+  "achron-river>hesseths-camp": { mode: "land", via: [[834, 636], [872, 674]] },
+};
+
+const TITLE_CASE_IDS = new Set([
+  "hunters-keep",
+  "rakhlands",
+  "rakhland-shore",
+  "hesseths-camp",
+  "rakhland-plains",
+  "eastern-range",
+  "lowland-pass-of-the-east",
+  "forest-camp-in-the-east",
+  "merentha-town",
+]);
+const MINOR_WORDS = new Set(["of", "the", "in", "by", "on", "to", "from", "and", "between", "before"]);
+const titleCasePlace = (s) =>
+  s.replace(/\p{L}[\p{L}’']*/gu, (w, off) =>
+    off > 0 && MINOR_WORDS.has(w.toLowerCase()) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1),
+  );
 
 const spot = (id) => SPOT[id].slice(0, 2);
 
@@ -230,8 +326,8 @@ function buildMorgotIsland() {
 }
 
 // Irregular organic woodland polygons (never 4-corner rectangles, never smooth ovals).
-function organicPatch(ctrl, seed, tol = 2.2) {
-  return M.simplify(T.coastline(ctrl, { seed, rough: 0.68, torn: 0 }), tol).map((p) => p.map(round));
+function organicPatch(ctrl, seed, tol = 2.2, rough = 0.68) {
+  return M.simplify(T.coastline(ctrl, { seed, rough, torn: 0 }), tol).map((p) => p.map(round));
 }
 
 function buildLandGeometry() {
@@ -245,10 +341,10 @@ function buildLandGeometry() {
     [[458, 634], [466, 608], [468, 586]],
   ];
   const rivers = [
-    G.RIVERS.stekkis,
+    STEKKIS_RIVER,
     ...STEKKIS_DELTA,
-    G.RIVERS.lethe,
-    G.RIVERS.achron,
+    LETHE_RIVER,
+    ACHRON_RIVER,
   ].map((r) => M.simplify(K.smooth(r, 6), 1.0).map((p) => p.map(round)));
 
   // Alpine mountain ranges with explicit gaps at named passes (Black Ridge Pass, Gastine Pass,
@@ -260,13 +356,13 @@ function buildLandGeometry() {
     [[496, 148], [540, 130], [574, 134]],
     // Black Ridge between Black Ridge Pass and Gastine Pass (x=796)
     [[624, 130], [684, 122], [732, 112], [770, 130]],
-    // Black Ridge east of Gastine Pass (ends west of NE title plaque at x=1042)
+    // Black Ridge east of Gastine Pass (ends west of NE title plaque at x=1036)
     [[822, 128], [886, 112], [954, 110], [1006, 122]],
     // Mount Shaitan volcanic peak massif north of Shaitan's Valley
     [[624, 62], [664, 54], [706, 66]],
-    // The Dividers (north & south of pass at [130, 800])
-    [[134, 690], [136, 738], [136, 774]],
-    [[126, 826], [124, 878], [134, 932]],
+    // The Dividers (north & south of pass at [142, 800], keeping Ganji-on-the-Cliffs clear)
+    [[146, 720], [146, 748], [146, 772]],
+    [[138, 828], [136, 878], [146, 932]],
     // Worldsend Mountains (western granite wall of the rakhlands)
     [[636, 608], [632, 676], [646, 742], [640, 814], [652, 882], [664, 940]],
     [[678, 650], [684, 720], [680, 794]],
@@ -275,29 +371,39 @@ function buildLandGeometry() {
     [[1144, 836], [1160, 878], [1182, 916]],
   ].map((r) => M.simplify(K.smooth(r, 5), 1.2).map((p) => p.map(round)));
 
-  // Rolling foothills & steppe ridges (kept clear of settlements and rivers).
+  // Rolling foothills & steppe ridges (kept clear of settlements, titles, and rivers).
   const hills = [
     [[566, 430], [636, 428], [712, 434], [778, 426]],
-    [[978, 250], [1060, 258], [1142, 276]],
+    [[1036, 190], [1110, 198], [1184, 192]],
+    [[968, 254], [1052, 264], [1136, 276]],
+    [[1192, 296], [1240, 304], [1274, 288]],
     [[212, 644], [272, 640]],
-    [[522, 676], [568, 690]],
-    [[900, 654], [982, 662]],
-    [[944, 848], [1038, 856]],
+    [[526, 654], [570, 666]],
+    [[918, 654], [992, 662]],
+    [[726, 868], [766, 860], [806, 868]],
+    [[944, 854], [1038, 862]],
   ].map((h) => K.smooth(h, 4).map((p) => p.map(round)));
 
-  // Forbidden Forest (signature irregular canopy surrounding Hunter's Keep) + regional woodlands.
-  const forbiddenForestCtrl = times(20, (i) => {
-    const deg = i * 18;
-    const rad = (deg * Math.PI) / 180;
-    const wobble = 1 + 0.14 * Math.sin(rad * 3 + 0.7) + 0.08 * Math.cos(rad * 5 - 0.4);
-    const rx = 104 * wobble;
-    const ry = 92 * wobble;
-    return [344 + rx * Math.cos(rad), 278 + ry * Math.sin(rad)];
-  });
+  // Forbidden Forest (signature irregular canopy surrounding Hunter's Keep with slender organic
+  // forest-trail corridors so both the Mordreth road and the Sheva/Lethe way thread visibly into the Keep).
+  const forbiddenMainCtrl = [
+    [238, 324], [232, 278], [244, 232], [274, 194], [320, 176],
+    [370, 178], [418, 198], [448, 226], [456, 246],
+    [426, 248], [390, 250], [356, 254], [334, 252],
+    [322, 268], [332, 284], [350, 294], [364, 316], [374, 342], [386, 360],
+    [354, 368], [312, 366], [268, 356],
+  ];
+  const forbiddenEastFlankCtrl = [
+    [386, 284], [418, 282], [448, 282], [468, 298],
+    [466, 324], [446, 348], [418, 354], [398, 330], [390, 304],
+  ];
   const forests = [
-    organicPatch(forbiddenForestCtrl, 11, 2.4),
+    organicPatch(forbiddenMainCtrl, 11, 2.0, 0.44),
+    organicPatch(forbiddenEastFlankCtrl, 13, 1.9, 0.44),
     // Western forest borderlands
     organicPatch([[144, 332], [186, 326], [218, 354], [206, 388], [168, 404], [134, 374]], 19, 2.0),
+    // Foothill groves south of the Black Ridge
+    organicPatch([[858, 192], [908, 184], [932, 212], [912, 240], [866, 238], [846, 214]], 23, 2.0),
     // Eastern Range foothill woods
     organicPatch([[1158, 738], [1202, 748], [1218, 784], [1196, 816], [1156, 804], [1148, 768]], 29, 2.0),
     // Achron canyon groves
@@ -314,22 +420,23 @@ function buildLandGeometry() {
     organicPatch([[1202, 586], [1246, 580], [1262, 622], [1248, 662], [1210, 660], [1196, 620]], 59, 2.0),
   ];
 
-  // Permanent reference roads & strait crossings aligned cleanly with STRETCHES.
+  // Permanent reference roads & strait crossings aligned cleanly with STRETCHES (every endpoint terminates at a resting marker).
   const roads = [
     // Great Trade Road: Jaggonath -> Briand -> Daes -> Kale
     { kind: "highway", minZoom: 1, points: [[392, 806], [430, 776], [428, 744], [418, 714], [412, 688], [400, 650], [390, 622], [386, 594]] },
-    // Western Mountain Road: Ganji -> Dividers -> Jaggonath & Merentha spur
-    { kind: "road", minZoom: 1, points: [[66, 744], [92, 770], [130, 800], [172, 812], [232, 834], [296, 826], [392, 806]] },
+    // Western Mountain Road: Ganji-on-the-Cliffs -> Dividers -> Jaggonath & Merentha spur
+    { kind: "road", minZoom: 1, points: [[74, 716], [92, 770], [142, 800], [172, 812], [232, 834], [296, 826], [392, 806]] },
     { kind: "road", minZoom: 1, points: [[230, 748], [250, 776], [300, 806], [392, 806]] },
-    // Northern approach: Mordreth -> Forest Camp -> Forbidden Forest
-    { kind: "road", minZoom: 1, points: [[404, 438], [428, 414], [430, 384], [418, 356]] },
+    // Northern approach: Mordreth -> Forest Camp -> Forbidden Forest -> The Hunter's Keep
+    { kind: "road", minZoom: 1, points: [[404, 438], [420, 422], [424, 404], [418, 376], [404, 354], [382, 328], [376, 304], [362, 286], [348, 274], [338, 268]] },
+    // Eastern Forest exit road: The Hunter's Keep -> Sheva (north bank of the Lethe)
+    { kind: "road", minZoom: 1, points: [[338, 268], [382, 264], [438, 258], [502, 258], [566, 262]] },
     // Lethe Valley & East Coast Road: Sheva -> Raksha Valley -> Sattin -> Faraday
-    { kind: "road", minZoom: 1, points: [[566, 262], [620, 262], [680, 322], [742, 342], [796, 372], [840, 408], [876, 418], [904, 426], [950, 416], [1030, 412], [1110, 380], [1200, 384], [1252, 374], [1282, 366]] },
+    { kind: "road", minZoom: 1, points: [[566, 262], [620, 262], [680, 322], [742, 342], [796, 372], [840, 408], [876, 418], [904, 426], [954, 424], [1028, 422], [1110, 384], [1200, 384], [1252, 374], [1282, 366]] },
     // East bank track: Jaggonath -> Lasta -> Seth
-    { kind: "track", minZoom: 1.5, points: [[392, 806], [440, 822], [478, 808], [502, 780], [514, 706], [506, 640], [494, 590]] },
-    // Serpent Straits shipping crossings
+    { kind: "track", minZoom: 1.5, points: [[392, 806], [440, 822], [478, 808], [514, 780], [524, 720], [514, 650], [494, 590]] },
+    // Serpent Straits public ferry crossing: Kale <-> Morgot <-> Mordreth
     { kind: "sealane", minZoom: 1.35, points: [[386, 594], [376, 556], [362, 536], [348, 512], [372, 484], [396, 466], [404, 438]] },
-    { kind: "sealane", minZoom: 1.35, points: [[904, 426], [912, 464], [908, 506], [904, 526], [892, 552]] },
   ];
 
   return { coast: [northCoast, southCoast, morgotIsland], rivers, ridges, hills, forests, marshes, deserts, roads };
@@ -439,7 +546,8 @@ function buildLand(outBase) {
   const { say } = sheetWords(g, ID);
   const here = new Set(sheet.scope.place_ids);
   const scoped = scopeFilter(g.geography.places, sheet.scope.place_ids);
-  const nameOf = new Map(scoped.map((p) => [p.id, p.name]));
+  const displayPlaceName = (p) => (TITLE_CASE_IDS.has(p.id) ? titleCasePlace(p.name) : p.name);
+  const nameOf = new Map(scoped.map((p) => [p.id, displayPlaceName(p)]));
 
   const strayed = [
     ...scoped.filter((p) => !SPOT[p.id]).map((p) => p.id),
@@ -470,6 +578,8 @@ function buildLand(outBase) {
       if (a !== b && !legs.has(key)) {
         if (a === "tunnel-under-tarrants-keep" && b === "black-ridge-pass") {
           legs.set(key, { from: nameOf.get(a), to: nameOf.get(b), directed: true, break: tunnelBreak });
+        } else if (DIRECTED_VIA[key]) {
+          legs.set(key, { from: nameOf.get(a), to: nameOf.get(b), directed: true, ...DIRECTED_VIA[key] });
         } else {
           const step = walk(a, b);
           legs.set(
@@ -596,20 +706,23 @@ function buildLand(outBase) {
 
   const FEATURE_TITLES = {
     "serpent-straits": { at: [576, 512], kind: "sea", size: 19, wrap: 11 },
-    "worldsend-mountains": { at: [706, 742], kind: "range", size: 16, angle: -86 },
-    rakhlands: { at: [1004, 718], kind: "polity", size: 21 },
+    "worldsend-mountains": { at: [596, 790], kind: "range", size: 16, angle: -87 },
+    rakhlands: { at: [950, 602], kind: "polity", size: 20.5 },
     "black-ridge": { at: [834, 88], kind: "range", size: 17 },
-    "stekkis-river": { at: [518, 864], kind: "river", size: 15, along: beside(G.RIVERS.stekkis.slice(0, 5), 14) },
+    "stekkis-river": { at: [506, 902], kind: "river", size: 15, along: K.smooth([[496, 860], [508, 904], [520, 948]], 6).map((p) => p.map(round)) },
     "river-lethe": { at: [724, 326], kind: "river", size: 15, along: K.smooth([[666, 308], [724, 326], [788, 358]], 6).map((p) => p.map(round)) },
     "achron-river": { at: [828, 788], kind: "river", size: 15, along: K.smooth([[822, 834], [832, 788], [824, 740]], 6).map((p) => p.map(round)) },
-    "forbidden-forest": { at: [322, 358], kind: "forest", size: 17.5 },
+    "forbidden-forest": { at: [294, 376], kind: "forest", size: 17.5 },
+    "raksha-valley": { at: [792, 302], kind: "plain", size: 16 },
   };
 
-  for (const { id, name } of scoped) {
+  for (const p of scoped) {
+    const id = p.id;
+    const name = nameOf.get(id);
     const [x, y, dx, dy, zoom] = SPOT[id];
-    if (id === "canopy") {
-      // Keep "The Canopy" strictly inside the toggleable canopy overlay rather than baked onto
-      // the base map, while retaining its estimated route-stop coordinate & place_id binding.
+    if (id === "canopy" || id === "the-dividers") {
+      // Keep "The Canopy" strictly inside the toggleable canopy overlay and keep "The Divider Mountains"
+      // from duplicating the resting "The Dividers" range title on zoom, while retaining route coordinates & place_id bindings.
       estimates[name] = { at: [x, y], minZoom: 16 };
     } else if (FEATURE_STOPS.has(id)) {
       estimates[name] = [x, y];
@@ -623,12 +736,27 @@ function buildLand(outBase) {
     }
   }
 
+  // Canonical continental polity, mountain, and ocean titles from sources/coldfire/geography.json
+  // to balance THE RAKHLANDS across the western realm and eastern sea without inventing geography.
+  const featName = (fid) => g.byId.named_features.get(fid)?.name;
+  const eastAutarchy = featName("feat-east-autarchy");
+  if (eastAutarchy) tell(eastAutarchy, { at: [306, 888], kind: "polity", size: 18.5 });
+  const dividersFeat = featName("feat-divider-mtns");
+  if (dividersFeat) tell(dividersFeat, { at: [178, 882], kind: "range", size: 15, angle: -86 });
+  const novatlantic = featName("feat-novatlantic");
+  if (novatlantic) {
+    tell(
+      novatlantic.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()),
+      { at: [1328, 488], kind: "sea", size: 15.5, wrap: 12 },
+    );
+  }
+
   // Archival museum title plaque in the bare NE plateau (matching urth & dracula-map standard-3 frame).
   const [tx, ty, tw, th] = TITLE_BOX;
   const cx = round(tx + tw / 2);
-  tell(sheet.name, { at: [cx, ty + 34], size: 22.5, kind: "polity" });
-  tell(`${sheet.title}, by ${sheet.author.replaceAll(" ", "\u00a0")}`, { at: [cx, ty + 66], size: 14.5, kind: "plain", wrap: 24 });
-  tell(say("estimated-note"), { at: [cx, ty + 104], size: 12.8, kind: "plain" });
+  tell(sheet.name, { at: [cx, ty + 35], size: 22.5, kind: "polity" });
+  tell(`${sheet.title}, by ${sheet.author.replaceAll(" ", "\u00a0")}`, { at: [cx, ty + 68], size: 14.8, kind: "plain", wrap: 24 });
+  tell(say("estimated-note"), { at: [cx, ty + 108], size: 14.6, kind: "plain" });
   const plaque = M.plaque(tx, ty, tw, th, { kind: "plate" });
 
   const land = buildLandGeometry();
@@ -649,7 +777,7 @@ function buildLand(outBase) {
   const within = {};
   for (const p of scoped) {
     if (p.within_id && nameOf.has(p.within_id)) {
-      const child = p.name;
+      const child = nameOf.get(p.id);
       const parent = nameOf.get(p.within_id);
       if (stopNames.has(child) && stopNames.has(parent) && child !== parent) {
         within[child] = parent;
@@ -682,6 +810,15 @@ function buildLand(outBase) {
   };
 
   tagSheet(g, ID, { geography, places, books });
+
+  // Restore canonical place_id and click-card bindings for title-cased display names.
+  for (const p of scoped) {
+    const disp = nameOf.get(p.id);
+    if (disp !== p.name && !places.ids[disp] && (places.settlements[disp] || places.estimates[disp] || places.details[disp])) {
+      places.ids[disp] = p.id;
+    }
+  }
+  tellNames(g, ID, places, books);
 
   // Attach dynamic character_groups per volume after tagSheet so solo itineraries stay cleanly tagged.
   for (let i = 0; i < books.length; i++) {

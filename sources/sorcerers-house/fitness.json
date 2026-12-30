@@ -3,6 +3,19 @@
   "group": "sorcerers-house",
   "candidates": [
     {
+      "id": "sorcerers-house-timeline",
+      "level": "volume",
+      "work_ids": [
+        "sorcerers-house"
+      ],
+      "question": "What happened before the first letter, and how long must Bax wait until somebody tells him?",
+      "form": "timeline:chronicle",
+      "tier": "timeline",
+      "idea": "A four-era coordinate chronicle across four tracks—Bax and the Black House, the other letter writers, Medicine Man and the Skotos estate, and faerie portals—mapping decades from the Murray twins and Martha’s elopement through all forty-four undated letters to the fight on the Strip and the compiler’s aftermath, with story time set against letter reading order, settings, and characters.",
+      "decision": "admitted",
+      "reason": "The book tells its own past nearly backwards, which no reader can hold in the head while turning pages and which crossing threads show at once."
+    },
+    {
       "id": "sorcerers-house",
       "level": "volume",
       "work_ids": [
@@ -10,9 +23,36 @@
       ],
       "question": "How does a plain white house of nine rooms come to hold forty, and what do its windows and doors open on?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "A small white house of nine rooms stands in the middle. The attic, the winding stair, the master bedroom and the cellar that Bax finds later swell out around it until they no longer fit under its roof. Where lawn ought to be, the openings give straight on a forest, on Goldwurm’s Spire and on the ridge where Musashi waits.",
       "decision": "admitted",
       "reason": "The house gives the book its name and is its greatest wonder, and only a picture can show how rooms that cannot fit are still there."
+    },
+    {
+      "id": "sorcerers-house-medicine-man",
+      "level": "volume",
+      "work_ids": [
+        "sorcerers-house"
+      ],
+      "question": "What goes into the river behind the Black House, and where does it come out again?",
+      "form": "land",
+      "tier": "atlas",
+      "idea": "The river cuts the sheet in two, with the Riverman Inn, the Black House and the town on the near bank and the dark oaks of the Skotos Strip on the far one. A leg goes into the water behind the house and crawls out at the feet of Lupine, while a car must go all the way round by Port Saint Jude.",
+      "decision": "admitted",
+      "reason": "It is the only sheet for the town, the woods, the night road and the last fight, and the way of the leg gives the map a story of its own."
+    },
+    {
+      "id": "sorcerers-house-genealogy",
+      "level": "volume",
+      "work_ids": [
+        "sorcerers-house"
+      ],
+      "question": "Which of the strangers whom Bax meets in Medicine Man belong to his own family?",
+      "form": "elevation",
+      "tier": "relations",
+      "idea": "A family cut from the paper of the letters stands hand in hand in the middle. Round it, each in the light of a lamp, are the strangers of the first letters: a neighbor with a mower, an agent with a deed, a boy with a candle, a tramp with his dog. A thread runs from every stranger to the paper figure whom he or she proves to be. Where Bax only guesses, it is a line of dots.",
+      "decision": "admitted",
+      "reason": "Three generations hang on descent, adoption and two pairs of twins, and the joke that the family are all strangers to Bax can be seen at one look."
     },
     {
       "id": "sorcerers-house-letters",
@@ -23,44 +63,33 @@
       "question": "Is the last letter written by George, who signs it, or by his twin brother Bax?",
       "form": "elevation",
       "idea": "Two likenesses cut from one pattern look at each other across the bright page of the last letter. Threads run from its lines into both of them, to leaves pulled out of the earlier letters. The fox, the voice, the handwriting and Martha’s wish belong to Bax. The call, the trial, the duel and the two wills belong to George. Both men hold the same number of threads, and only the fox under the page could tell them apart.",
-      "decision": "admitted",
-      "reason": "Readers argue about the last letter more than about anything else here, and the clues lie hundreds of pages apart until somebody puts them side by side."
-    },
-    {
-      "id": "sorcerers-house-genealogy",
-      "level": "volume",
-      "work_ids": [
-        "sorcerers-house"
-      ],
-      "question": "Which of the strangers whom Bax meets in Medicine Man belong to his own family?",
-      "form": "elevation",
-      "idea": "A family cut from the paper of the letters stands hand in hand in the middle. Round it, each in the light of a lamp, are the strangers of the first letters: a neighbor with a mower, an agent with a deed, a boy with a candle, a tramp with his dog. A thread runs from every stranger to the paper figure whom he or she proves to be. Where Bax only guesses, it is a line of dots.",
-      "decision": "admitted",
-      "reason": "Three generations hang on descent, adoption and two pairs of twins, and the joke that the family are all strangers to Bax can be seen at one look."
-    },
-    {
-      "id": "sorcerers-house-timeline",
-      "level": "volume",
-      "work_ids": [
-        "sorcerers-house"
-      ],
-      "question": "What happened before the first letter, and how long must Bax wait until somebody tells him?",
-      "form": "timeline:chronicle",
-      "idea": "What lies before the letters runs along the top, from a photograph of the Murray twins to a Greek in a diner, and the letters run along the foot. A thread falls from each event to the letter that tells of it, and the threads cross, because the twins, the elopement and the orphanage come first and are told almost last.",
-      "decision": "admitted",
-      "reason": "The book tells its own past nearly backwards, which no reader can hold in the head while turning pages and which crossing threads show at once."
-    },
-    {
-      "id": "sorcerers-house-medicine-man",
-      "level": "volume",
-      "work_ids": [
-        "sorcerers-house"
-      ],
-      "question": "What goes into the river behind the Black House, and where does it come out again?",
-      "form": "land",
-      "idea": "The river cuts the sheet in two, with the Riverman Inn, the Black House and the town on the near bank and the dark oaks of the Skotos Strip on the far one. A leg goes into the water behind the house and crawls out at the feet of Lupine, while a car must go all the way round by Port Saint Jude.",
-      "decision": "admitted",
-      "reason": "It is the only sheet for the town, the woods, the night road and the last fight, and the way of the leg gives the map a story of its own."
+      "shows": {
+        "item_ids": [
+          "l44",
+          "swap-winkle",
+          "swap-voice",
+          "swap-martha",
+          "item-duel-wills"
+        ],
+        "entity_ids": [
+          "bax_dunn",
+          "george_dunn",
+          "millie_dunn",
+          "martha_murrey",
+          "winkle_winker"
+        ],
+        "epistemic_thread_ids": [
+          "ep-letter44-twin-swap",
+          "ep-split-testimony",
+          "ep-compiler-provenance-gaps"
+        ],
+        "hypothesis_ids": [
+          "surface-george",
+          "bax-as-george"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Unreliable-narrator twin-swap riddle boards and competing authorship hypotheses stay strictly archival in structures.json rather than visual plates; the chronology, Black House cutaway, river valley map, and kinship plate carry the canonical record."
     },
     {
       "id": "sorcerers-house-riddles",
@@ -125,8 +154,7 @@
       "form": "diagram:network",
       "idea": "Bundles tied with string travel from Millie, Mrs. Pogach and Mrs. Kojac to the compiler’s desk, and fourteen letters to Bax arrive with no hand holding them.",
       "decision": "rejected",
-      "same_as": "sorcerers-house-letters",
-      "reason": "Who kept the fourteen letters matters only because of who may have come home, so the question belongs to the sheet about the last letter.",
+      "reason": "Donor custody and the fourteen uncredited incoming letters remain archived in structures.json rather than justifying a separate provenance board.",
       "shows": {
         "item_ids": [
           "donor-millie",
@@ -387,13 +415,18 @@
   "ranking": [
     {
       "better": "sorcerers-house",
-      "worse": "sorcerers-house-letters",
-      "reason": "Everybody who has read the book wants to walk through the house. The last letter is for those who come to the end and turn back."
+      "worse": "sorcerers-house-genealogy",
+      "reason": "Everybody who has read the book wants to walk through the expanding house before sorting how the townspeople tie into Bax’s kin."
     },
     {
-      "better": "sorcerers-house-letters",
-      "worse": "sorcerers-house-genealogy",
-      "reason": "The family is settled when the book ends, while the question of who comes home stays open and keeps readers talking."
+      "better": "sorcerers-house",
+      "worse": "sorcerers-house-letters",
+      "reason": "The architectural cutaway of 1300 Riverpath grounds the novel canonically without turning Letter 44’s disputed authorship into a speculative visual board."
+    },
+    {
+      "better": "sorcerers-house-genealogy",
+      "worse": "sorcerers-house-letters",
+      "reason": "Canonical three-generation descent, adoption, and twin lines serve readers cleanly while Letter 44’s competing twin-swap hypotheses stay archival in structures.json."
     },
     {
       "better": "sorcerers-house-genealogy",
@@ -411,9 +444,14 @@
       "reason": "The leg that crawls out of the river is a picture, and a list of questions is not one."
     },
     {
-      "better": "sorcerers-house-letters",
+      "better": "sorcerers-house-timeline",
       "worse": "sorcerers-house-lake-night",
-      "reason": "Which twin comes home concerns the whole book, and the lake is one night of it."
+      "reason": "Mapping every letter’s sequence against the backstory answers the whole novel, whereas Bax’s four accounts of one drive fill only a single night."
+    },
+    {
+      "better": "sorcerers-house-timeline",
+      "worse": "sorcerers-house-givers",
+      "reason": "Knowing when each past event happened and which letter reveals it helps every reader more than diagramming who mailed the bundles to the compiler."
     },
     {
       "better": "sorcerers-house-medicine-man",
@@ -441,9 +479,9 @@
       "reason": "Nine old events and the pages that tell of them make a pattern, and a few wishes made with three rings do not."
     },
     {
-      "better": "sorcerers-house-letters",
+      "better": "sorcerers-house-timeline",
       "worse": "sorcerers-house-trunk-call",
-      "reason": "Both are knots, but the last letter gives a reader dozens of threads to pull and the telephone call gives two."
+      "reason": "The full chronology maps every narrative seam across all forty-four letters, whereas the simultaneous trunk call is a single two-scene puzzle."
     }
   ],
   "ranked_by": "house-chooser",

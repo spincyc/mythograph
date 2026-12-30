@@ -24,7 +24,7 @@ const person = (id) => facts.byId.entities.get(id);
 const ties = (from, to) => facts.entities.relationships.filter((r) => r.from_id === from && r.to_id === to);
 
 test("all Sorcerer’s House sheets are live, hold to standard 3 and pass review and depth", () => {
-  assert.equal(worlds.length, 5);
+  assert.equal(worlds.length, 4);
   for (const w of worlds) {
     assert.equal(w.title, "The Sorcerer’s House", `${w.id} preserves curly-apostrophe collection title`);
     assert.equal(w.books[0].title, "The Sorcerer’s House", `${w.id} preserves curly-apostrophe book title`);
@@ -59,36 +59,23 @@ test("the facts rest on every letter and on the back matter, and the generators 
   }
 });
 
-test("the last letter stays signed by George, and who wrote it stays open", () => {
+test("the last letter stays signed by George in archival sources while sorcerers-house-letters is retired", () => {
+  assert.equal(fs.readFileSync(path.join(DATA_DIR, "sorcerers-house-letters/STAGE"), "utf8").trim(), "off");
+  assert.equal(facts.sheets["sorcerers-house-letters"], undefined, "retired letters riddle board has no active sheet view");
   const letter = facts.byId.items.get("l44");
   assert.match(letter.name, /Signed George/);
   assert.match(letter.note, /the book does not say so/);
   assert.equal(facts.byId.epistemic_threads.get("ep-letter44-twin-swap").certainty, "disputed");
-  // The reading in which Bax writes is offered, and never the one that a reader starts with.
+  // The reading in which Bax writes stays archival and never replaces George’s printed signature.
   assert.equal(facts.byId.hypotheses.get("surface-george").default, true);
   assert.equal(facts.byId.hypotheses.get("bax-as-george").default, false);
-
-  // The sheet weighs both twins alike, and both ways end at the same letter.
-  const bax = routeOf("sorcerers-house-letters", "Could it be Bax?"), george = routeOf("sorcerers-house-letters", "It is signed George");
-  assert.ok(Math.abs(bax.stops.length - george.stops.length) <= 1, `${bax.stops.length} clues for Bax, ${george.stops.length} for George`);
-  assert.equal(bax.stops.at(-1), "The last letter");
-  assert.equal(george.stops.at(-1), "The last letter");
-  assert.match(bax.note, /never says which way is right/);
-  assert.match(bax.visits.at(-1).note, /Or George/);
-  for (const end of [bax, george]) assert.match(end.visits.at(-1).locator, /Letter 44/);
-});
-
-test("the letters stand in the compiler’s order, each with its writer and its reader", () => {
-  const order = routeOf("sorcerers-house-letters", "In the compiler’s order");
-  assert.equal(order.stops.length, 44);
-  order.stops.forEach((stop, i) => {
-    const letter = facts.structures.items.find((x) => x.ext?.letter_number === i + 1);
-    assert.equal(stop, letter.name);
-    assert.equal(order.visits[i].locator, letter.locator, stop);
-  });
-  assert.match(order.note, /leaves out all of them/, "the compiler has removed the dates");
-  // Bax tells one night in four ways, and his reader is named each time.
-  assert.deepEqual(routeOf("sorcerers-house-letters", "One night, four readers").stops.map((s) => s.split(" to ")[1]), ["Orizia", "Millie", "Shell", "George"]);
+  for (const id of ids) {
+    const scope = facts.sheets[id].scope || {};
+    assert.equal(scope.epistemic_thread_ids, undefined, `${id} scopes no epistemic_thread_ids`);
+    assert.equal(scope.hypothesis_ids, undefined, `${id} scopes no hypothesis_ids`);
+  }
+  const letters = facts.structures.items.filter((x) => typeof x.ext?.letter_number === "number");
+  assert.equal(letters.length, 44, "all 44 letters remain archived in structures.json");
 });
 
 test("the family sheet proves some strangers to be kin and only guesses at the Greek", () => {
@@ -149,18 +136,25 @@ test("the timeline sets what happened before the letters against the letter that
   const w = byId.get("sorcerers-house-timeline");
   const g = w.geography;
   assert.equal(g.archetype, "chronicle");
+  assert.equal(w.tier, "timeline");
   assert.deepEqual(new Set(g.events.map((e) => e.id)), new Set(facts.sheets[w.id].scope.event_ids));
   const shown = new Map(g.events.map((e) => [e.id, e]));
   for (const e of g.events) assert.equal(e.locator, event(e.id).locator, e.id);
+  // Stop 5 typo fix stays intact in the published sheet.
+  assert.match(shown.get("sh-nicholas-house-vacated").note, /made him take/);
+  assert.doesNotMatch(shown.get("sh-nicholas-house-vacated").note, /made him to take/);
 
-  // Each thread runs from an older event to a later one that tells of it.
-  for (const l of g.links) assert.ok(shown.get(l.from).t < shown.get(l.to).t, l.label);
+  // Each forward thread runs from an older event to a later one that tells of it.
+  for (const l of g.links) {
+    if (["retrograde", "convergence"].includes(l.kind)) continue;
+    assert.ok(shown.get(l.from).t < shown.get(l.to).t, l.label);
+  }
   // The twins, the elopement and the orphanage come first and are told almost last.
-  const oldest = [...g.events].sort((a, b) => a.t - b.t).slice(0, 3);
-  assert.deepEqual(oldest.map((e) => e.id), ["sh-murray-photograph", "sh-martha-elopes", "sh-orphanage-twins"]);
+  const oldest = [...g.events].sort((a, b) => a.t - b.t).slice(0, 4);
+  assert.deepEqual(oldest.map((e) => e.id), ["sh-murray-twins", "sh-murray-photograph", "sh-martha-elopes", "sh-orphanage-twins"]);
   const told = g.events.map((e) => e.readingOrder).sort((a, b) => a - b), middle = told[told.length >> 1];
   for (const e of oldest) assert.ok(e.readingOrder > middle, `${e.name} is told late`);
-  assert.equal([...g.events].sort((a, b) => a.t - b.t).at(-1).id, "sh-zwart-unmasked");
+  assert.equal([...g.events].sort((a, b) => a.t - b.t).at(-1).id, "sh-compiler-note");
 
   const names = new Set(g.events.map((e) => e.name));
   for (const r of w.books[0].routes) for (const stop of r.stops) assert.ok(names.has(stop), `${r.name}: ${stop}`);

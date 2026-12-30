@@ -922,22 +922,40 @@
     return true;
   }
 
+  // Compute safe vertical bounds for floating #callout so it scrolls internally instead of
+  // clipping past the bottom edge or colliding with #dock, #dynamicBar, or #drawerToggle.
+  function calloutVerticalBounds(el) {
+    const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
+    const toggle = $("drawerToggle");
+    const bottomToggle = toggle && !toggle.hidden && (toggle.offsetTop || 0) > MR.viewH / 2 ? (toggle.offsetHeight || 38) + 22 : 0;
+    const bottomReserve = Math.max(barEl ? (barEl.offsetHeight || 56) + 22 : 12, bottomToggle, window.innerWidth > 720 ? 58 : 12);
+    const maxHeight = Math.max(140, Math.floor(MR.viewH - bottomReserve - 24));
+    if (window.innerWidth > 720) el.style.maxHeight = maxHeight + "px";
+    else el.style.maxHeight = "";
+    return { bottomReserve, maxHeight };
+  }
+
   // room is how far the thing itself reaches to either side, which the card leaves free.
   function placeCallout(x, y, room = 0) {
     const el = $("callout");
     el.hidden = false;
+    const { bottomReserve } = calloutVerticalBounds(el);
     const sx = MR.x + x * MR.scale;
     const sy = MR.y + y * MR.scale;
     const cw = el.offsetWidth || 260;
     const ch = el.offsetHeight || 150;
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
-    const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
-    const bottomReserve = barEl ? (barEl.offsetHeight || 56) + 22 : 12;
-    const maxTop = Math.max(12, MR.viewH - ch - bottomReserve);
     const off = room * MR.scale + 16, right = sx + off, left = sx - off - cw;
-    el.style.left = clamp(room && right > maxLeft && left >= minLeft ? left : right, minLeft, maxLeft) + "px";
-    el.style.top = clamp(sy - 24, 12, maxTop) + "px";
+    const placedLeft = clamp(room && right > maxLeft && left >= minLeft ? left : right, minLeft, maxLeft);
+    const toggle = $("drawerToggle");
+    const topToggle =
+      window.innerWidth > 720 && toggle && !toggle.hidden && (toggle.offsetTop || 0) < 60 && placedLeft < (toggle.offsetLeft || 12) + (toggle.offsetWidth || 110) + 12
+        ? (toggle.offsetTop || 12) + (toggle.offsetHeight || 38) + 10
+        : 12;
+    const maxTop = Math.max(topToggle, MR.viewH - ch - bottomReserve);
+    el.style.left = placedLeft + "px";
+    el.style.top = clamp(sy - 24, topToggle, maxTop) + "px";
     liftAbove(el, sy);
   }
 
@@ -1130,8 +1148,26 @@
     if (!fromHash) {
       if (returnTo) MR.pushNavReturn(returnTo);
       const state = returnTo ? { sheetFrom: returnTo.hash } : null;
-      if (params) MR.updateUrlHash(MR.data.id, { replace, params, force: !!beforeCommit, state });
-      else MR.syncDynamicUrlHash?.({ replace, preserveView: previousView === MR.dynamicViewKey?.() });
+      const ovParam = MR.serializeOverlayParam?.(MR.data);
+      const splitParam = MR.splitActive && MR.splitSheetId ? MR.splitSheetId : "";
+      if (params) {
+        const merged = { ...params };
+        if (ovParam && merged.overlays === undefined) merged.overlays = ovParam;
+        if (splitParam && merged.with === undefined) merged.with = splitParam;
+        MR.updateUrlHash?.(MR.data.id, { replace, params: merged, force: !!beforeCommit, state });
+      } else if (MR.isDynamicChart?.()) {
+        MR.syncDynamicUrlHash?.({ replace, preserveView: previousView === MR.dynamicViewKey?.() });
+      } else {
+        const nextParams = {};
+        if (ovParam) nextParams.overlays = ovParam;
+        if (splitParam) nextParams.with = splitParam;
+        MR.updateUrlHash?.(MR.data.id, {
+          replace,
+          params: Object.keys(nextParams).length ? nextParams : null,
+          force: !!beforeCommit,
+          state,
+        });
+      }
     }
     return true;
   }
@@ -1149,6 +1185,7 @@
       MR.selectedDiagHit = hit;
       openDiagramCallout(hit);
       MR.drawHover?.();
+      MR.onPrimarySelectChange?.(hit);
       $("hideVisit").focus({ preventScroll: true });
       return true;
     }
@@ -1229,6 +1266,7 @@
     const step = document.activeElement?.closest?.(".tour-step")?.rel;
     openDiagramCallout(hit, { fitBox });
     MR.drawHover?.();
+    MR.onPrimarySelectChange?.(hit);
     ((step && $("visits").querySelector(`.tour-step[rel="${step}"]`)) || $("hideVisit")).focus({ preventScroll: true });
     return true;
   }
@@ -1548,15 +1586,13 @@
       MR.fit(box, false, el);
       return;
     }
+    const { bottomReserve } = calloutVerticalBounds(el);
     const sx = MR.x + pt[0] * MR.scale;
     const sy = MR.y + pt[1] * MR.scale;
     const cw = el.offsetWidth || 280;
     const ch = el.offsetHeight || 180;
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
-    const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
-    const bottomReserve = barEl ? (barEl.offsetHeight || 56) + 22 : 12;
-    const maxTop = Math.max(12, MR.viewH - ch - bottomReserve);
     const rect = hit.node?._rect || (hit.item && !["circle", "line"].includes(hit.item.shape) ? hit.item : null);
     const rad = hit.item?.shape === "circle" ? hit.item.r : 0;
     const margin = rect ? (rect.h * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 28;
@@ -1569,11 +1605,18 @@
     const right = Math.max(eventBox ? MR.x + eventBox[2] * MR.scale + 12 : sx + offset, sx + scene);
     const left = Math.min(eventBox ? MR.x + eventBox[0] * MR.scale - 12 : sx - offset, sx - scene) - cw;
     const beside = right <= maxLeft || left >= minLeft;
-    el.style.left = (right <= maxLeft ? right : left >= minLeft ? left : clamp(sx - cw / 2, minLeft, maxLeft)) + "px";
+    const placedLeft = right <= maxLeft ? right : left >= minLeft ? left : clamp(sx - cw / 2, minLeft, maxLeft);
+    const toggle = $("drawerToggle");
+    const topToggle =
+      window.innerWidth > 720 && toggle && !toggle.hidden && (toggle.offsetTop || 0) < 60 && placedLeft < (toggle.offsetLeft || 12) + (toggle.offsetWidth || 110) + 12
+        ? (toggle.offsetTop || 12) + (toggle.offsetHeight || 38) + 10
+        : 12;
+    const maxTop = Math.max(topToggle, MR.viewH - ch - bottomReserve);
+    el.style.left = placedLeft + "px";
     const above = (eventBox ? MR.y + eventBox[1] * MR.scale - 12 : sy - margin) - ch;
     const below = eventBox ? MR.y + eventBox[3] * MR.scale + 12 : sy + margin;
-    const top = beside ? sy - 24 : above >= 12 ? above : below;
-    el.style.top = clamp(top, 12, maxTop) + "px";
+    const top = beside ? sy - 24 : above >= topToggle ? above : below;
+    el.style.top = clamp(top, topToggle, maxTop) + "px";
     liftAbove(el, sy);
   }
 
@@ -1870,16 +1913,23 @@
 
     $("hideVisit").onclick = () => {
       const restoreFocus = $("callout").contains(document.activeElement);
+      const hadDiag = Boolean(MR.selectedDiagHit);
+      const hadHover = Boolean(MR.hoveredHit);
       $("callout").hidden = true;
       setPlace("");
+      MR.selectedDiagHit = null;
+      MR.hoveredHit = null;
+      MR.onPrimarySelectChange?.(null);
       if (restoreFocus) {
         const target = MR.dom.drawer.inert ? $("drawerToggle")
           : indexTrigger?.isConnected && $("diagramIndex").open ? indexTrigger : $("drawerClose");
         target.focus({ preventScroll: true });
       }
-      if (MR.selectedDiagHit) {
-        MR.selectedDiagHit = null;
+      if (hadDiag || hadHover) {
         MR.drawHover?.();
+        if (MR.data?.geography?.chart === "timeline") MR.schedule?.(true);
+      }
+      if (hadDiag && MR.isDynamicChart?.()) {
         MR.syncDynamicUrlHash?.({ preserveView: true });
       }
     };

@@ -4,7 +4,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   const LINK_META = {
     causal: { label: "Causal link", glyph: "", dash: null, width: 1.25, arrow: true, group: "causal" },
     "time-jump": { label: "Time jump", glyph: "↻", dash: [6, 2.8], width: 1.85, arrow: true, group: "jump" },
-    "time-loop": { label: "Time loop", glyph: "∞", dash: [7.5, 3], width: 2.05, arrow: true, group: "loop" },
+    "time-loop": { label: "Time loop", glyph: "∞", dash: [8, 2.5, 2, 2.5, 2, 2.5], width: 2.05, arrow: true, group: "loop" },
     bootstrap: { label: "Bootstrap paradox", glyph: "∞", dash: null, width: 2.2, arrow: true, group: "loop" },
     "world-hop": { label: "World hop", glyph: "⑂", dash: [4.5, 2.5], width: 1.8, arrow: true, group: "worldHop" },
     divergence: { label: "Timeline split", glyph: "⑂", dash: null, width: 1.75, arrow: true, group: "accent" },
@@ -19,7 +19,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     const g = LINK_META[kind]?.group || "causal";
     if (g === "jump") return c.jump || c.water;
     if (g === "loop") return c.loop || c.accent;
-    if (g === "worldHop") return c.worldHop || c.trim;
+    if (g === "worldHop") return (c.dark ? "#d6b8ff" : c.worldHop) || c.trim;
     if (g === "retrograde") return c.retrograde || c.accent;
     if (g === "accent") return c.accent || c.trim;
     return c.trim || c.pen;
@@ -280,7 +280,8 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   }
 
   function dateColor(c) {
-    return !c.dark && !c.ink ? "#5c3914" : c.trim;
+    if (c.ink) return c.trim;
+    return c.dark ? "#c4ddf2" : "#5c3914";
   }
 
   function renderAxisSVG(c, ax, breaks, crop) {
@@ -339,15 +340,57 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   // The layout lists paths and words in named inks. Both painters read that
   // list, so the printed plate and the live reader cannot drift apart.
   const FONT_SCALE_TITLE = 27;
-  function tone(c, name) {
+  function liftDarkHex(hex, minL = 0.70, minS = 0.58) {
+    const clean = hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1);
+    const n = parseInt(clean, 16);
+    if (!Number.isFinite(n)) return hex;
+    const r = ((n >> 16) & 255) / 255;
+    const g = ((n >> 8) & 255) / 255;
+    const b = (n & 255) / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const d = max - min;
+    let l = (max + min) / 2;
+    if (d < 0.01) {
+      const v = Math.round(Math.max(l, minL) * 255).toString(16).padStart(2, "0");
+      return "#" + v + v + v;
+    }
+    let h = max === r ? ((g - b) / d + (g < b ? 6 : 0)) / 6 : max === g ? ((b - r) / d + 2) / 6 : ((r - g) / d + 4) / 6;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const l2 = Math.min(Math.max(0.82, minL), Math.max(l, minL));
+    const s2 = Math.min(0.82, Math.max(s, minS));
+    const q = l2 < 0.5 ? l2 * (1 + s2) : l2 + s2 - l2 * s2;
+    const p = 2 * l2 - q;
+    const hue2rgb = (t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    return (
+      "#" +
+      [hue2rgb(h + 1 / 3), hue2rgb(h), hue2rgb(h - 1 / 3)]
+        .map((v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, "0"))
+        .join("")
+    );
+  }
+
+  function tone(c, name, isText = false) {
     if (!name) return "none";
     if (name === "date") return dateColor(c);
-    if (name[0] !== "#") return c[name] || c.pen;
+    if (name[0] !== "#") {
+      if (c.dark) {
+        if (name === "worldHop") return "#d6b8ff";
+        if (name === "bandAlt") return "#1b3f66";
+        if (name === "band") return "#132e4d";
+      }
+      return c[name] || c.pen;
+    }
     if (c.ink) return c.pen;
     if (!c.dark) return name;
-    // A tint chosen for pale paper is lifted towards white on a dark one.
-    const n = parseInt(name.length === 4 ? name.slice(1).replace(/./g, "$&$&") : name.slice(1), 16);
-    return "#" + [16, 8, 0].map((s) => Math.round(((n >> s) & 255) * 0.6 + 102).toString(16).padStart(2, "0")).join("");
+    // Lift dark archival tints in HSL so Blueprint tracks, headings, and accents remain vivid and crisp.
+    return liftDarkHex(name, isText ? 0.83 : 0.68, isText ? 0.62 : 0.58);
   }
   const LAYER_SWITCH = { eras: "boundaries", tracks: "terrain", grid: "terrain", spans: "networks", links: "networks", events: "settlements", axis: "ornaments", frame: "ornaments" };
 
@@ -365,15 +408,38 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       if ((it.minZoom ?? 1) > zoom || (it.maxZoom !== undefined && zoom >= it.maxZoom)) return false;
       return !region || it.text === undefined || (it.x >= region[0] && it.x <= region[0] + region[2]);
     });
-    return shown.map((it) => ({
-      ...it,
-      ...(geom.scene && it.text !== undefined ? onScene(c, geom.scene, it) : null),
-      fill: it.text !== undefined ? tone(c, it.ink || "pen") : tone(c, it.fill),
-      stroke: tone(c, it.stroke),
-      dash: (c.ink && it.inkDash) || it.dash,
-      opacity: round((it.op ?? 1) * (it.layer === "tracks" && it.fill && c.dark ? 1.6 : 1) * (faint(it.of) ? 0.22 : 1) * 100) / 100,
-      weight: it.italic ? 600 : 700,
-    })).map((it) => (it.tone ? { ...it, fill: it.tone.fill } : it));
+    return shown.map((it) => {
+      const isTxt = it.text !== undefined;
+      let op = it.op ?? 1;
+      let width = it.width;
+      let halo = it.halo;
+      if (c.dark) {
+        if (it.layer === "tracks" && !isTxt && it.fill && it.fill !== "none") {
+          op = Math.min(0.48, op * 2.05);
+        } else if (it.layer === "tracks" && !isTxt && it.stroke && it.stroke !== "none") {
+          op = Math.min(1, op * 1.2);
+        } else if (it.layer === "tracks" && isTxt) {
+          halo = true;
+          op = Math.min(1, Math.max(0.95, op * 1.15));
+        } else if (it.layer === "links") {
+          op = Math.min(1, op * 1.18);
+        } else if (it.layer === "grid" || (it.layer === "axis" && op < 0.5)) {
+          op = Math.min(0.78, op * 1.75);
+          if (width && width < 0.6) width = round(width + 0.15);
+        }
+      }
+      return {
+        ...it,
+        ...(geom.scene && isTxt ? onScene(c, geom.scene, it) : null),
+        fill: isTxt ? tone(c, it.ink || "pen", true) : tone(c, it.fill, false),
+        stroke: tone(c, it.stroke, false),
+        width,
+        halo,
+        dash: (c.ink && it.inkDash) || it.dash,
+        opacity: round(op * (faint(it.of) ? 0.22 : 1) * 100) / 100,
+        weight: it.italic ? 600 : 700,
+      };
+    }).map((it) => (it.tone ? { ...it, fill: it.tone.fill } : it));
   }
 
   // Words on a painting are set as a cutaway sets them: in the type of its titles, and dark or
@@ -416,19 +482,63 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     ];
   }
 
-  // Vector SVG parity for semantic-zoom LOD details when exporting a zoomed crop.
+  // Word-boundary wrapping shared across SVG & Canvas2D semantic-zoom LOD renderers (zero mid-word cuts).
+  function wrapMicro(txt, maxPerLine = 28, maxLines = 2) {
+    const str = String(txt || "").trim();
+    if (!str) return [];
+    if (str.length <= maxPerLine) return [str];
+    const words = str.split(/\s+/);
+    const lines = [];
+    let cur = "";
+    for (let wi = 0; wi < words.length; wi++) {
+      const w = words[wi];
+      if (!cur) {
+        cur = w;
+      } else if (cur.length + 1 + w.length <= maxPerLine) {
+        cur += " " + w;
+      } else if (lines.length < maxLines - 1) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        const maxLast = maxPerLine + 6;
+        if (cur.length + 1 + w.length <= maxLast) {
+          cur += " " + w;
+        } else {
+          if (!cur.endsWith("…")) cur = cur.replace(/[,;:–—-]+$/, "") + "…";
+          break;
+        }
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function formatLodSublabel(ev, zoom) {
+    if (zoom < 2.35) return "";
+    let subRaw = ev.date && ev.date.length <= 28 ? ev.date : ev.locator || "";
+    if (subRaw && /^Ch\.\s*\d+/i.test(subRaw) && ev.books?.[0]) {
+      const bk = ev.books[0].replace(/^(?:The\s+)?(?:Book\s+of\s+the\s+)?/i, "").split(/[\s:’']+/).find((w) => w.length > 2) || "";
+      if (bk) subRaw = `${bk}, ${subRaw}`;
+    }
+    return subRaw.length <= 34 ? subRaw : "";
+  }
+
+  // Vector SVG parity for semantic-zoom LOD details & progressive un-culling of resting milestones on zoomed crops.
   function renderTimelineLODSVG(c, geom, opts = {}) {
     const zoom = opts.zoomRatio ?? 1;
-    if (zoom <= 1.05 || (!geom.lodEvents?.length && !geom.lodLinks?.length)) return "";
+    const hasCulledResting = zoom >= 1.35 && (geom.events || []).some((e) => !e._lodDetail && !e._labelBox && !e._clusterNo && !e._hidden && e.at);
+    if (zoom <= 1.05 || (!geom.lodEvents?.length && !geom.lodLinks?.length && !hasCulledResting)) return "";
     const disp = opts.displayOpts || null;
     const showEvents = c.layers.events !== false && (!disp || disp.settlements !== false);
     const showLinks = c.layers.links !== false && (!disp || disp.networks !== false);
     const vb = opts.viewBox || opts.box || [0, 0, world[2], world[3]];
-    const pad = 40 / zoom;
+    const pad = 44 / zoom;
     const vx0 = vb[0] - pad, vy0 = vb[1] - pad, vx1 = vb[0] + vb[2] + pad, vy1 = vb[1] + vb[3] + pad;
     const activeBooks = opts.activeBooks || null;
-    const fs = round(Math.max(2.2, Math.min(11, 10.6 / Math.pow(zoom, 0.72))));
-    const mr = round(Math.max(1.1, 3.8 / Math.pow(zoom, 0.65)));
+    const fs = round(Math.max(2.8, Math.min(11.4, 12.2 / Math.pow(zoom, 0.68))));
+    const subFs = round(Math.max(2.2, fs * 0.84));
+    const mr = round(Math.max(1.05, 3.8 / Math.pow(zoom, 0.65)));
+    const sw = round(Math.max(0.45, 1.05 / Math.pow(zoom, 0.56)));
     let out = "";
     // Keep static zoomed SVG crops free of ambient spaghetti links; draw LOD links only when focused.
     if (showLinks && geom.lodLinks?.length && opts.focusEventIds?.size) {
@@ -447,61 +557,281 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       }
       if (lOut) out += group('data-layer="lod-links"', lOut);
     }
-    if (showEvents && geom.lodEvents?.length) {
+    if (showEvents && (geom.lodEvents?.length || hasCulledResting)) {
       const taken = [];
-      const restPad = 5.5 / Math.pow(zoom, 0.42);
+      const restPad = 2.8 / Math.pow(zoom, 0.55);
+      const culledMilestones = [];
       for (const ev of geom.events || []) {
-        if (!ev._lodDetail) {
-          if (ev._labelBox) taken.push([ev._labelBox[0] - restPad, ev._labelBox[1] - restPad, ev._labelBox[2] + restPad, ev._labelBox[3] + restPad]);
-          if (ev.at) { const rr = (ev._r || 5) + 5; taken.push([ev.at[0] - rr, ev.at[1] - rr, ev.at[0] + rr, ev.at[1] + rr]); }
+        if (!ev._lodDetail && !ev._hidden) {
+          if (ev._labelBox) {
+            const b = ev._labelBox;
+            if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) {
+              taken.push([b[0] - restPad, b[1] - restPad, b[2] + restPad, b[3] + restPad, ev]);
+            }
+          } else if (zoom >= 1.35 && !ev._clusterNo && ev.at && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1) {
+            culledMilestones.push(ev);
+          }
+          if (ev.at && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1) {
+            const rr = (ev._r || 5) + 1.8 / Math.pow(zoom, 0.55);
+            taken.push([ev.at[0] - rr, ev.at[1] - rr, ev.at[0] + rr, ev.at[1] + rr, ev]);
+          }
         }
       }
-      for (const sp of geom.spans || []) if (sp._box) taken.push([sp._box[0] - 4, sp._box[1] - 4, sp._box[2] + 4, sp._box[3] + 4]);
-      const hitsBox = (b) => taken.some((t) => b[0] < t[2] + 2 / zoom && b[2] > t[0] - 2 / zoom && b[1] < t[3] + 1.5 / zoom && b[3] > t[1] - 1.5 / zoom);
-      const ptBlocked = (x, y) => taken.some((t) => x >= t[0] && x <= t[2] && y >= t[1] && y <= t[3]);
-      const drawnPts = [];
-      const minDotDistSq = Math.pow(11 / Math.pow(zoom, 0.65), 2);
-      const elig = geom.lodEvents
+      for (const sp of geom.spans || []) {
+        if (sp._box) {
+          const b = sp._box;
+          if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) {
+            taken.push([b[0] - 4, b[1] - 4, b[2] + 4, b[3] + 4, null]);
+          }
+        }
+      }
+      // Reserve track/band heading text so LOD labels never collide with band titles.
+      for (const item of geom.engraving || []) {
+        if (item.layer !== "tracks" || !item.text) continue;
+        const sz = item.size || 11;
+        const twEst = layout.measureText(item.text, sz, { bold: true });
+        const x0 = item.anchor === "end" ? item.x - twEst : item.anchor === "start" ? item.x : item.x - twEst / 2;
+        const b = [x0 - 3, item.y - sz - 2, x0 + twEst + 3, item.y + 4, null];
+        if (b[2] >= vx0 && b[0] <= vx1 && b[3] >= vy0 && b[1] <= vy1) taken.push(b);
+      }
+      // Reserve resting 1x link polylines & reading-2d trajectory lines via Liang-Barsky.
+      const linkSegs = [];
+      const addSeg = (a, b) => {
+        const sx0 = Math.min(a[0], b[0]), sx1 = Math.max(a[0], b[0]);
+        const sy0 = Math.min(a[1], b[1]), sy1 = Math.max(a[1], b[1]);
+        if (sx1 >= vx0 - 6 && sx0 <= vx1 + 6 && sy1 >= vy0 - 6 && sy0 <= vy1 + 6) {
+          linkSegs.push([a[0], a[1], b[0], b[1], sx0, sy0, sx1, sy1]);
+        }
+      };
+      for (const l of geom.links || []) {
+        if (l._hidden || l._lodDetail || !l.pts || l.pts.length < 2) continue;
+        for (let pi = 1; pi < l.pts.length; pi++) addSeg(l.pts[pi - 1], l.pts[pi]);
+      }
+      for (const seg of geom.readingSegments || []) {
+        if (seg?.[0] && seg?.[1]) addSeg(seg[0], seg[1]);
+      }
+      const segHitsBox = (b, segPad) => {
+        const x0 = b[0] - segPad, y0 = b[1] - segPad, x1 = b[2] + segPad, y1 = b[3] + segPad;
+        for (let i = 0; i < linkSegs.length; i++) {
+          const s = linkSegs[i];
+          if (s[6] < x0 || s[4] > x1 || s[7] < y0 || s[5] > y1) continue;
+          const dx = s[2] - s[0], dy = s[3] - s[1];
+          let t0 = 0, t1 = 1, hit = true;
+          const p = [-dx, dx, -dy, dy];
+          const q = [s[0] - x0, x1 - s[0], s[1] - y0, y1 - s[1]];
+          for (let k = 0; k < 4; k++) {
+            if (Math.abs(p[k]) < 1e-9) { if (q[k] < 0) { hit = false; break; } }
+            else {
+              const t = q[k] / p[k];
+              if (p[k] < 0) { if (t > t1) { hit = false; break; } if (t > t0) t0 = t; }
+              else { if (t < t0) { hit = false; break; } if (t < t1) t1 = t; }
+            }
+          }
+          if (hit) return true;
+        }
+        return false;
+      };
+      const restObstacles = taken.slice();
+      const dotSegPad = Math.max(0.5, 1.8 / Math.pow(zoom, 0.7));
+      const lblSegPad = Math.max(0.65, 2.2 / Math.pow(zoom, 0.72));
+      const ptBlocked = (px, py) => {
+        for (let i = 0; i < restObstacles.length; i++) {
+          const t = restObstacles[i];
+          if (px >= t[0] && px <= t[2] && py >= t[1] && py <= t[3]) return true;
+        }
+        return segHitsBox([px - mr, py - mr, px + mr, py + mr], dotSegPad);
+      };
+      const boxPadX = 2.0 / Math.pow(zoom, 0.6);
+      const boxPadY = 1.5 / Math.pow(zoom, 0.6);
+      const hitsBox = (b, skipEv = null) => {
+        for (let i = 0; i < taken.length; i++) {
+          const t = taken[i];
+          if (skipEv && t[4] === skipEv) continue;
+          if (b[0] < t[2] + boxPadX && b[2] > t[0] - boxPadX && b[1] < t[3] + boxPadY && b[3] > t[1] - boxPadY) return true;
+        }
+        return segHitsBox(b, lblSegPad);
+      };
+
+      const dCol = dateColor(c);
+      let eOut = "";
+
+      const placeLabel = (ev, lblFs, isBold, isMilestone, dotR) => {
+        const [x, y] = ev.at;
+        const era = ev._col;
+        const tr = ev._trackObj;
+        const cell = tr?._cells?.find((cl) => cl.era === era?.i);
+        const minX = era ? era.x0 + 2 : 16;
+        const maxX = era ? era.x1 - 2 : 1384;
+        const minY = cell ? Math.max(84, cell.box[1] + 2) : tr ? Math.max(84, tr.yTop + 2) : 84;
+        const maxY = cell ? Math.min(936, cell.box[3] - 2) : tr ? Math.min(936, tr.yBottom - 2) : 936;
+        const rowH = Math.max(12, maxY - minY);
+        const rawSubStr = formatLodSublabel(ev, zoom);
+        const effSubFs = isMilestone ? round(Math.max(2.4, lblFs * 0.82)) : subFs;
+        const rawSubW = rawSubStr ? layout.measureText(rawSubStr, effSubFs, { italic: true }) : 0;
+        const gap = dotR + 2.4 / Math.pow(zoom, 0.55);
+        const maxShiftY = isMilestone ? Math.min(54, Math.max(28, rowH * 0.82)) : Math.max(26, lblFs * 3.4);
+        const attempts = rawSubStr
+          ? [
+              [26, true],
+              [17, true],
+              [26, false],
+              [17, false],
+            ]
+          : [
+              [26, false],
+              [17, false],
+            ];
+        for (let ai = 0; ai < attempts.length; ai++) {
+          const [maxPerLine, useSub] = attempts[ai];
+          const lblLines = wrapMicro(ev.name, maxPerLine, 2);
+          if (!lblLines.length) continue;
+          if (maxPerLine === 17 && lblLines.length === 1) continue;
+          const subStr = useSub ? rawSubStr : "";
+          const subW = useSub ? rawSubW : 0;
+          const tw = Math.max(...lblLines.map((ln) => layout.measureText(ln, lblFs, { bold: isBold })));
+          const lineStep = lblFs * 1.15;
+          const bw = Math.max(tw, subW) * 1.04 + 2.5;
+          const bh = lblLines.length * lineStep + (subStr ? effSubFs * 1.15 : 0);
+          const clampLy = (ly) => Math.max(minY + lblFs * 0.9, Math.min(maxY - bh + lblFs * 0.9, ly));
+          const baseY = clampLy(y + lblFs * 0.34 - (lblLines.length - 1) * lineStep * 0.4);
+          const centeredX = Math.max(minX, Math.min(maxX - bw, x - bw / 2));
+          const aboveY = y - gap - bh + lblFs * 0.88;
+          const belowY = y + gap + lblFs * 0.92;
+          const cands = [
+            [x + gap, baseY, "start", x + gap, false],
+            [x - gap, baseY, "end", x - gap - bw, false],
+            [centeredX, aboveY, "start", centeredX, false],
+            [centeredX, belowY, "start", centeredX, false],
+            [x + 2, aboveY, "start", x + 2, false],
+            [x - 2, aboveY, "end", x - 2 - bw, false],
+            [x + 2, belowY, "start", x + 2, false],
+            [x - 2, belowY, "end", x - 2 - bw, false],
+          ];
+          const stemMults = isMilestone ? [1.15, 2.0, 2.9, 3.8] : [1.15, 2.0];
+          for (let sm = 0; sm < stemMults.length; sm++) {
+            const off = lblFs * stemMults[sm];
+            const upY = y - off - (lblLines.length - 1) * lineStep;
+            const dnY = y + off + lblFs * 0.5;
+            cands.push(
+              [x + gap, upY, "start", x + gap, true],
+              [x - gap, dnY, "end", x - gap - bw, true],
+              [x + gap, dnY, "start", x + gap, true],
+              [x - gap, upY, "end", x - gap - bw, true],
+              [centeredX, upY, "start", centeredX, true],
+              [centeredX, dnY, "start", centeredX, true],
+            );
+          }
+          if (isMilestone) {
+            const topY = minY + lblFs * 0.92;
+            const botY = maxY - bh + lblFs * 0.85;
+            const shR = Math.min(maxX - bw, x + bw * 0.45);
+            const shL = Math.max(minX, x - bw * 1.45);
+            cands.push(
+              [x + gap, topY, "start", x + gap, true],
+              [x - gap, topY, "end", x - gap - bw, true],
+              [centeredX, topY, "start", centeredX, true],
+              [shR, topY, "start", shR, true],
+              [shL, topY, "start", shL, true],
+              [x + gap, botY, "start", x + gap, true],
+              [x - gap, botY, "end", x - gap - bw, true],
+              [centeredX, botY, "start", centeredX, true],
+              [shR, botY, "start", shR, true],
+              [shL, botY, "start", shL, true],
+            );
+          }
+          for (let k = 0; k < cands.length; k++) {
+            const [lx, ly, anchor, bx0, stemmed] = cands[k];
+            const box = [bx0, ly - lblFs * 0.9, bx0 + bw, ly - lblFs * 0.9 + bh + lblFs * 0.18];
+            if (box[0] < minX || box[2] > maxX || box[1] < minY || box[3] > maxY) continue;
+            if (Math.abs(ly - y) > maxShiftY) continue;
+            if (hitsBox(box, isMilestone ? ev : null)) continue;
+            return { lx, ly, anchor, stemmed, box, lblLines, lineStep, subStr, effSubFs };
+          }
+        }
+        return null;
+      };
+
+      const emitPlacedText = (ev, placed, lblFs, isBold, alpha) => {
+        const [x, y] = ev.at;
+        const { lx, ly, anchor, stemmed, lblLines, lineStep, subStr, effSubFs } = placed;
+        if (stemmed) {
+          eOut += path(`M${round(x)} ${round(y)}L${round(lx)} ${round(ly - lblFs * 0.3)}`, `fill="none" stroke="${c.grid}" stroke-width="${round(sw * 0.55)}" opacity="${round(alpha * 0.6)}"`);
+        }
+        const weightAttr = isBold ? ' font-weight="700"' : ' font-weight="600"';
+        for (let li = 0; li < lblLines.length; li++) {
+          eOut += text(lblLines[li], round(lx), round(ly + li * lineStep), lblFs, `text-anchor="${anchor}" fill="${c.pen}"${weightAttr} paint-order="stroke" stroke="${c.paper}" stroke-width="${round(Math.max(0.9, lblFs * 0.26))}" stroke-opacity=".9" opacity="${alpha}"`);
+        }
+        if (subStr) {
+          const subY = round(ly + (lblLines.length - 1) * lineStep + effSubFs * 1.18);
+          eOut += text(subStr, round(lx), subY, effSubFs, `text-anchor="${anchor}" fill="${dCol}" font-style="italic" paint-order="stroke" stroke="${c.paper}" stroke-width="${round(Math.max(0.7, effSubFs * 0.24))}" stroke-opacity=".86" opacity="${alpha}"`);
+        }
+      };
+
+      // Priority 0: Un-cull LOD-0 resting milestones whose resting _labelBox was culled (e.g. reading-2d) ahead of LOD-1/2 beats!
+      if (culledMilestones.length) {
+        culledMilestones.sort((a, b) => Number(b.major || 0) - Number(a.major || 0) || a.t - b.t);
+        for (const ev of culledMilestones) {
+          const dim = itemDimmed("event", ev, activeBooks, geom);
+          const alpha = round(Math.min(1, 0.55 + (zoom - 1.35) / 0.45) * (dim ? 0.22 : 1));
+          const mFs = round(Math.min(12.5, fs * (ev.major ? 1.18 : 1.08)));
+          const placed = placeLabel(ev, mFs, true, true, ev._r || (ev.major ? 5.2 : 4.0));
+          if (!placed) continue;
+          taken.push([...placed.box, ev]);
+          emitPlacedText(ev, placed, mFs, true, alpha);
+        }
+      }
+
+      // Priority 1 & 2: Semantic-zoom LOD-1 and LOD-2 beats
+      const dotCell = Math.max(2, 8.5 / Math.pow(zoom, 0.68));
+      const minDotDistSq = dotCell * dotCell;
+      const dotGrid = new Map();
+      const dotTooClose = (px, py) => {
+        const gx = Math.floor(px / dotCell), gy = Math.floor(py / dotCell);
+        for (let oy = -1; oy <= 1; oy++) {
+          for (let ox = -1; ox <= 1; ox++) {
+            const b = dotGrid.get(((gx + ox) << 16) ^ (gy + oy));
+            if (!b) continue;
+            for (let i = 0; i < b.length; i += 2) {
+              const dx = b[i] - px, dy = b[i + 1] - py;
+              if (dx * dx + dy * dy < minDotDistSq) return true;
+            }
+          }
+        }
+        return false;
+      };
+      const addDot = (px, py) => {
+        const k = (Math.floor(px / dotCell) << 16) ^ Math.floor(py / dotCell);
+        let b = dotGrid.get(k);
+        if (!b) dotGrid.set(k, (b = []));
+        b.push(px, py);
+      };
+      const elig = (geom.lodEvents || [])
         .filter((ev) => ev.at && (ev._effMinZoom ?? ev.minZoom ?? 1) <= zoom && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1)
         .sort((a, b) => (a._effMinZoom ?? 2) - (b._effMinZoom ?? 2) || Number(b._rawMajor || 0) - Number(a._rawMajor || 0) || a.t - b.t);
-      let eOut = "";
       for (const ev of elig) {
         const [x, y] = ev.at;
         if (ptBlocked(x, y)) continue;
+        if (hitsBox([x - mr - 1, y - mr - 1, x + mr + 1, y + mr + 1])) continue;
         const dim = itemDimmed("event", ev, activeBooks, geom);
         const alpha = round(Math.min(1, 0.35 + (zoom - (ev._effMinZoom ?? 1.5)) / 0.45) * (dim ? 0.22 : 1));
         const col = eventColor(c, ev.kind);
-        const lbl = ev.name.length > 36 ? ev.name.slice(0, 34) + "…" : ev.name;
-        const w = layout.measureText(lbl, fs, { bold: true });
-        const era = ev._col;
-        const minX = era ? era.x0 + 2 : 18, maxX = era ? era.x1 - 2 : 1382;
-        const gap = mr + 3.5 / Math.pow(zoom, 0.55);
-        const cands = [
-          [x + gap, y + fs * 0.34, "start", x + gap],
-          [x - gap, y + fs * 0.34, "end", x - gap - w],
-          [x + gap, y - fs * 0.9, "start", x + gap],
-          [x + gap, y + fs * 1.45, "start", x + gap],
-        ];
-        let placed = null;
-        for (const [lx, ly, anchor, bx0] of cands) {
-          const box = [bx0, ly - fs * 0.9, bx0 + w, ly + fs * 0.25];
-          if (box[0] < minX || box[2] > maxX || box[1] < 86 || box[3] > 930 || hitsBox(box)) continue;
-          placed = { lx, ly, anchor, box };
-          break;
-        }
-        if (!placed && drawnPts.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < minDotDistSq)) continue;
-        drawnPts.push([x, y]);
+        const dotR = ev._rawMajor ? round(mr * 1.15) : mr;
+        const placed = placeLabel(ev, fs, Boolean(ev._rawMajor), false, dotR);
+        if (!placed && dotTooClose(x, y)) continue;
+        addDot(x, y);
+        taken.push([x - dotR - 1.2, y - dotR - 1.2, x + dotR + 1.2, y + dotR + 1.2, ev]);
+        const dotAlpha = placed ? alpha : round(alpha * (c.dark ? 0.78 : 0.65));
         if (ev.kind === "jump" || ev.kind === "paradox") {
-          const dr = round(mr * 1.25);
-          eOut += path(`M${x} ${round(y - dr)}L${round(x + dr)} ${y}L${x} ${round(y + dr)}L${round(x - dr)} ${y}Z`, `fill="${c.paper}" stroke="${col}" stroke-width="${round(mr * 0.42)}" opacity="${alpha}"`);
+          const dr = round(dotR * 1.25);
+          eOut += path(`M${x} ${round(y - dr)}L${round(x + dr)} ${y}L${x} ${round(y + dr)}L${round(x - dr)} ${y}Z`, `fill="${c.paper}" stroke="${col}" stroke-width="${round(dotR * 0.42)}" opacity="${dotAlpha}"`);
         } else if (ev.kind === "death") {
-          eOut += path(`M${x} ${round(y - mr * 1.25)}V${round(y + mr * 1.35)}M${round(x - mr * 0.8)} ${round(y - mr * 0.4)}H${round(x + mr * 0.8)}`, `fill="none" stroke="${col}" stroke-width="${round(mr * 0.46)}" opacity="${alpha}"`);
+          eOut += path(`M${x} ${round(y - dotR * 1.25)}V${round(y + dotR * 1.35)}M${round(x - dotR * 0.8)} ${round(y - dotR * 0.4)}H${round(x + dotR * 0.8)}`, `fill="none" stroke="${col}" stroke-width="${round(dotR * 0.46)}" opacity="${dotAlpha}"`);
         } else {
-          eOut += circle(x, y, mr, `fill="${col}" stroke="${c.paper}" stroke-width="${round(mr * 0.35)}" opacity="${alpha}"`);
+          eOut += circle(x, y, dotR, `fill="${col}" stroke="${c.paper}" stroke-width="${round(dotR * 0.35)}" opacity="${dotAlpha}"`);
         }
         if (placed) {
-          taken.push(placed.box);
-          eOut += text(lbl, round(placed.lx), round(placed.ly), fs, `text-anchor="${placed.anchor}" fill="${c.pen}" paint-order="stroke" stroke="${c.paper}" stroke-width="${round(fs * 0.24)}" stroke-opacity=".86" opacity="${alpha}"`);
+          taken.push([...placed.box, ev]);
+          emitPlacedText(ev, placed, fs, Boolean(ev._rawMajor), alpha);
         }
       }
       if (eOut) out += group('data-layer="lod-events"', eOut);
@@ -1474,6 +1804,8 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     ornament,
     renderPlayheadSVG,
     renderTimelineLODSVG,
+    wrapMicro,
+    formatLodSublabel,
     paintEngraved,
     engravedItems,
     activeLegendItems,

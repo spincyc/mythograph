@@ -507,6 +507,55 @@
       ],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 10,
+      "picture": "a7de0ee4e756136a",
+      "words": "5c41f961323685b8",
+      "maker": "Solar-Polish",
+      "judge": "Soren",
+      "read": "Reviewed all seven updated Long Sun itinerary visit records in data/solar-viron/ls3-calde.json (Patera Silk at Blood’s Villa, Ch. 10) and data/solar-viron/ls4-exodus.json (Silk, Oreb, and Hyacinth on Gold Street; Oreb at Grand Manteion; Chenille at Sun Street Cenoby; Siyuf at Ermine’s) directly against sources/solar-cycle/itineraries.json, scenes.json, and chronology.json. Every updated note matches its verified source record verbatim and sharpens textual fidelity (Silk riding rather than driving Hossaan’s floater, Oreb riding inside the floater before chasing Tick, Marble kneeling beside Hammerstone as Silk and Hyacinth plan to wed, boiled beef in the cenoby kitchen, Hyacinth tumbling onto the leather seat, and double suite Seven-Nine at Ermine’s) with plain original prose and clean punctuation.",
+      "faults": [
+        {
+          "what": "In ls3-calde.json, replacing Silk’s Blood’s Villa climax stop with the earlier parlor confidences visit ('patera-silk/ch10-tunnels-beneath-bloods-villa') uses a page-numbered locator ('Ch. 10, p. 351') alongside volume-prefixed chapter locators ('LS3 Ch. 9', 'LS3 Epilogue') on adjacent stops.",
+          "where": "data/solar-viron/ls3-calde.json (Patera Silk visit at Blood’s Villa)",
+          "misleads": false
+        },
+        {
+          "what": "In ls4-exodus.json, Oreb’s Grand Manteion stop retains the brief label 'Attends double wedding at Grand Manteion' while the revised note more precisely describes Silk and Hyacinth planning to wed as Marble seeks dispensation.",
+          "where": "data/solar-viron/ls4-exodus.json (Oreb visit at Grand Manteion)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    },
+    {
+      "round": 11,
+      "picture": "a7de0ee4e756136a",
+      "words": "9738089220991e78",
+      "maker": "Solar-Claims-Closure",
+      "judge": "Hester",
+      "read": "Read all fifteen updated labels, locators, route notes, and visit notes across ls3-calde.json (Silk at Blood’s Villa and The Alameda; Oreb and Generalissimo Oosik route notes), ls4-exodus.json (Silk, Oreb, Chenille, Hyacinth, and Generalissimo Siyuf stops in Ch. 2 and Ch. 11), and ss3-return.json (Hound at Gold Street), held against Calde of the Long Sun Ch. 2, 9–10, and Epilogue, Exodus from the Long Sun Ch. 2 and 11–13, and Return to the Whorl Ch. 10.",
+      "faults": [
+        {
+          "what": "Hound’s unchanged label ('Passes former house into Viron') still echoes the older phrasing and sits slightly behind the updated note, which clarifies that Hound rides into Viron first and takes the group through his and Tansy’s old house and on to Gold Street.",
+          "where": "ss3-return.json, Hound visit at Gold Street (SS3 Ch. 10)",
+          "misleads": false
+        },
+        {
+          "what": "Oreb’s unchanged Grand Manteion label ('Attends double wedding at Grand Manteion') summarizes the double wedding that follows off-page, creating slight tonal tension with the updated note’s stricter Ch. 11 wording ('watches Silk and Hyacinth plan to wed ... for dispensation').",
+          "where": "ls4-exodus.json, Oreb visit at Grand Manteion (LS4 Ch. 11)",
+          "misleads": false
+        },
+        {
+          "what": "Silk’s Blood’s Villa entry mixes 'Blood’s parlor' in the label with 'Blood’s drawing room' in the note and repeats the possessive 'Blood’s' twice in one phrase ('Blood’s maroon leather chair inside Blood’s drawing room').",
+          "where": "ls3-calde.json, Patera Silk visit at Blood’s Villa (Ch. 10, p. 351)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

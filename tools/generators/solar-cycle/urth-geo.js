@@ -17,7 +17,8 @@ const INK = "#2e2217";
 const GILT = "#b58a3c";
 const CRIMSON = "#8f2c24";
 const SEA_DARK = "#244c5c";
-const VOID_BANDS = ["#8694ae", "#96a4bc", "#a7b4c9"];
+const VOID_BANDS = ["#dce5ee", "#cfdce8", "#c2d2e1"];
+const VOID_LINE = "#5a6e86";
 const USHAS_SEA = "#bcd2ce";
 const USHAS_SHOAL = "#d4e5e1";
 const USHAS_LAND = "#eddcb2";
@@ -338,15 +339,15 @@ function buildRivers() {
       "Equatorial Jungle River",
       [[1056, 118], [1096, 94], [1142, 86], [1188, 72], [1246, 74], [1308, 62], [1378, 62]],
     ],
-    // 8. Southern Commonwealth Uplands Creek: drains SSW into southern bay.
+    // 8. Southern Commonwealth Uplands Creek: gentle floodplain meanders draining SSW into southern bay.
     [
       "Southern Uplands Creek",
-      [[1024, 668], [992, 718], [962, 768], [936, 818]],
+      [[1036, 668], [1010, 688], [1014, 714], [988, 738], [964, 756], [966, 782], [948, 798], [936, 818]],
     ],
-    // 9. Southeastern Highland River: drains Cordillera SSW into southern bay.
+    // 9. Southeastern Highland River: winds organically SW off the Cordillera foothills into southern bay.
     [
       "SE Highland River",
-      [[1178, 624], [1148, 662], [1118, 696], [1094, 736], [1064, 774], [1042, 814]],
+      [[1178, 624], [1154, 646], [1128, 664], [1126, 692], [1102, 714], [1076, 738], [1078, 764], [1054, 788], [1042, 814]],
     ],
   ];
 
@@ -415,26 +416,27 @@ function buildForests() {
       [1054, 88], [1092, 62], [1132, 70], [1174, 54], [1228, 62], [1278, 72],
       [1318, 92], [1312, 126], [1268, 120], [1234, 138], [1182, 122], [1136, 140], [1082, 124], [1046, 110],
     ], 101, 0.62),
-    // 2. Montane Jungle Saddle (south of Mount Typhon; cleanly east of ridge x <= 960!)
+    // 2. Montane Jungle Saddle (organic multi-lobed highland woods south of Mount Typhon)
     organicPatch([
-      [996, 228], [1032, 218], [1072, 228], [1084, 256], [1054, 276],
-      [1016, 266], [992, 254],
-    ], 107, 0.56),
+      [992, 234], [1022, 218], [1052, 232], [1082, 222], [1102, 240],
+      [1086, 260], [1058, 256], [1042, 278], [1014, 272], [1002, 256], [986, 248],
+    ], 107, 0.78),
     // 3. Vodalus's Wood & Cephissus Border (tucked south of House Absolute label y >= 478!)
     organicPatch([
       [630, 492], [674, 476], [716, 488], [734, 514], [712, 546],
       [678, 532], [644, 546], [620, 518],
     ], 113, 0.62),
-    // 4. Cordillera Foothill Woodlands (east of Vici, well above COMMONWEALTH title)
+    // 4. Cordillera Foothill Woodlands (organic crescent woodland with indented glades east of Vici)
     organicPatch([
-      [1082, 344], [1128, 326], [1180, 340], [1204, 376], [1176, 418],
-      [1138, 400], [1106, 420], [1076, 398], [1066, 370],
-    ], 127, 0.65),
-    // 5. Southern Commonwealth Uplands Forest (generous sunlit parchment east of Citadel of Nessus)
+      [1084, 336], [1118, 316], [1152, 334], [1188, 322], [1214, 348],
+      [1200, 380], [1216, 412], [1186, 428], [1156, 402], [1128, 422],
+      [1098, 404], [1112, 376], [1076, 366],
+    ], 127, 0.8),
+    // 5. Southern Commonwealth Uplands Forest (irregular elongated woodland cleanly east of Citadel of Nessus)
     organicPatch([
-      [982, 586], [1018, 568], [1054, 586], [1058, 622], [1030, 656],
-      [1002, 640], [982, 650], [970, 618],
-    ], 131, 0.62),
+      [1018, 608], [1046, 586], [1078, 598], [1102, 592], [1104, 624],
+      [1084, 640], [1088, 666], [1056, 672], [1038, 650], [1016, 652], [1012, 628],
+    ], 131, 0.78),
     // 6. Orithyia Frontier Camp Woods
     organicPatch([
       [754, 78], [798, 60], [852, 70], [872, 100], [842, 130],
@@ -455,11 +457,11 @@ function buildDeserts() {
       [502, 476], [546, 454], [596, 466], [614, 502], [588, 542],
       [554, 526], [516, 546], [492, 514],
     ], 151, 0.62),
-    // 3. Eastern Rain-Shadow Steppe (lee valley along Cordillera)
+    // 3. Eastern Rain-Shadow Steppe (lee valley along Cordillera, cleanly east of Southern Uplands Forest)
     organicPatch([
-      [1078, 588], [1124, 566], [1174, 580], [1188, 618], [1152, 658],
-      [1122, 638], [1092, 668], [1066, 638], [1078, 612],
-    ], 157, 0.65),
+      [1116, 586], [1152, 568], [1192, 580], [1202, 614], [1172, 648],
+      [1146, 636], [1122, 656], [1108, 628], [1116, 608],
+    ], 157, 0.68),
   ];
 }
 
@@ -751,7 +753,7 @@ function insetFrame([x, y, w, h], bodyParts) {
   );
 }
 
-// Inset 1: Higher Universe & Solar Orbit (Lune, red Verthandi w/ gray moons, Isle of Yesod, Tzadkiel's Starship).
+// Inset 1: Higher Universe & Solar Orbit (archival celestial plate — high-contrast across Parchment, Relief & Ink).
 function buildYesodInset(spot) {
   const [x, y, w, h] = INSET_YESOD;
   const rnd = K.dice(29);
@@ -759,83 +761,126 @@ function buildYesodInset(spot) {
   const cut = (pts) => M.clip(pts, frame);
   const parts = [facet(box(x, y, w, h), VOID_BANDS[0], false)];
 
-  // Smooth celestial nebula depth washes
-  for (const [k, frac] of [[1, 0.42], [2, 0.72]]) {
+  // Soft archival celestial latitude bands (pale enough in Ink so LUNE/VERTHANDI keep crisp dark-ink contrast!)
+  for (const [k, frac] of [[1, 0.44], [2, 0.74]]) {
     const wave = smooth(
-      times(7, (i) => [x + (i * w) / 6, y + h * frac + Math.sin(i * 1.1 + k) * 9]),
+      times(7, (i) => [x + (i * w) / 6, y + h * frac + Math.sin(i * 1.1 + k) * 7]),
       12,
     );
     parts.push(facet(cut([[x, y + h], ...wave, [x + w, y + h]]), VOID_BANDS[k], false));
   }
 
-  // Quiet pinprick stars in the void
-  for (let i = 0; i < 40; i++) {
-    const sx = rnd(x + 12, x + w - 12);
-    const sy = rnd(y + 36, y + h - 10);
-    const r = rnd(0.8, 1.7);
-    parts.push(facet(P.star(sx, sy, r * 1.4, r * 0.45, 4), "#fdf8e6", false));
+  // Delicate engraved celestial meridian & ecliptic graticule arcs
+  parts.push(
+    pen(smooth([[x + 12, y + 148], [x + 174, y + 128], [x + w - 12, y + 148]], 12), 0.45, { tint: VOID_LINE, press: [1, 1], curved: false }),
+    pen(smooth([[x + 174, y + 32], [x + 174, y + h - 8]], 12), 0.4, { tint: VOID_LINE, press: [1, 1], curved: false }),
+  );
+
+  // Fine engraved celestial stars (clear of labels, crisp in Parchment and monochrome Ink!)
+  for (let i = 0; i < 28; i++) {
+    const sx = rnd(x + 14, x + w - 14);
+    const sy = rnd(y + 38, y + h - 12);
+    if (sy < y + 88 && (Math.abs(sx - spot.lune[0]) < 48 || Math.abs(sx - spot.verthandi[0]) < 62)) continue;
+    const r = rnd(0.9, 1.8);
+    parts.push(facet(P.star(sx, sy, r * 1.5, r * 0.4, 4), VOID_LINE, false));
   }
 
-  // Thin engraved orbital arc sweeping across Lune & Verthandi
-  const arcPts = [[x + 28, y + 92], [x + 88, y + 74], [x + 174, y + 66], [x + 260, y + 74], [x + 320, y + 92]];
-  parts.push(pen(smooth(arcPts, 10), 0.85, { tint: "#dfe6f0", press: [1, 1], curved: false }));
+  // Engraved orbital arc sweeping across Lune & Verthandi with fine degree ticks
+  const arcPts = [[x + 24, y + 92], [x + 88, y + 74], [x + 174, y + 66], [x + 260, y + 74], [x + 324, y + 92]];
+  const arcLine = smooth(arcPts, 10);
+  parts.push(pen(arcLine, 0.9, { tint: INK, press: [1, 1], curved: false }));
+  const tickPairs = [0.18, 0.35, 0.5, 0.65, 0.82].map((u) => {
+    const idx = Math.min(arcLine.length - 2, Math.max(1, Math.round(u * (arcLine.length - 1))));
+    const p = arcLine[idx];
+    return [[p[0], p[1] - 2.6], [p[0], p[1] + 2.6]];
+  });
+  parts.push(strokes(tickPairs, 0.55, VOID_LINE));
 
-  // Lune (emerald irrigated moon)
+  // Lune (emerald irrigated moon with engraved crescent shading)
   const [lx, ly] = spot.lune;
   parts.push(
-    facet(ring(lx, ly, 8.5, 8.5, 14), "#6ea37d", false),
-    facet(ring(lx - 2, ly - 1.5, 5.2, 5.2, 10), "#94bf9d", false),
-    pen([...ring(lx, ly, 8.5, 8.5, 14), [lx + 8.5, ly]], 0.8, { tint: INK, press: [1, 1], curved: false }),
+    facet(ring(lx, ly, 9.2, 9.2, 16), "#6ea37d", false),
+    facet(ring(lx - 2.0, ly - 1.6, 5.4, 5.4, 12), "#9ac4a2", false),
+    pen([...ring(lx, ly, 9.2, 9.2, 16), [lx + 9.2, ly]], 0.95, { tint: INK, press: [1, 1], curved: false }),
   );
 
-  // Red Verthandi with pale gray moons (NS5 Ch. 4 ¶38, Ch. 6 ¶12 — Mars, NO Saturn ring!)
+  // Red Verthandi with two pale gray moons (NS5 Ch. 4 ¶38, Ch. 6 ¶12 — Mars, NO Saturn ring!)
   const [vx, vy] = spot.verthandi;
   parts.push(
-    facet(ring(vx, vy, 7.2, 7.2, 14), "#b85842", false),
-    facet(ring(vx - 1.8, vy - 1.4, 4.2, 4.2, 10), "#d67f66", false),
-    pen([...ring(vx, vy, 7.2, 7.2, 14), [vx + 7.2, vy]], 0.8, { tint: INK, press: [1, 1], curved: false }),
-    // Two pale gray moons flanking red Verthandi
-    facet(ring(vx - 13.5, vy - 2.5, 2.0, 2.0, 8), "#d2d7de", false),
-    pen([...ring(vx - 13.5, vy - 2.5, 2.0, 2.0, 8), [vx - 11.5, vy - 2.5]], 0.5, { tint: INK, press: [1, 1], curved: false }),
-    facet(ring(vx + 14.5, vy + 3.0, 1.6, 1.6, 8), "#c8ced6", false),
-    pen([...ring(vx + 14.5, vy + 3.0, 1.6, 1.6, 8), [vx + 16.1, vy + 3.0]], 0.5, { tint: INK, press: [1, 1], curved: false }),
+    facet(ring(vx, vy, 7.8, 7.8, 16), "#b85842", false),
+    facet(ring(vx - 1.8, vy - 1.4, 4.4, 4.4, 12), "#d67f66", false),
+    pen([...ring(vx, vy, 7.8, 7.8, 16), [vx + 7.8, vy]], 0.95, { tint: INK, press: [1, 1], curved: false }),
+    facet(ring(vx - 14.5, vy - 2.5, 2.2, 2.2, 10), "#dce1e8", false),
+    pen([...ring(vx - 14.5, vy - 2.5, 2.2, 2.2, 10), [vx - 12.3, vy - 2.5]], 0.65, { tint: INK, press: [1, 1], curved: false }),
+    facet(ring(vx + 15.2, vy + 3.0, 1.8, 1.8, 10), "#d0d6de", false),
+    pen([...ring(vx + 15.2, vy + 3.0, 1.8, 1.8, 10), [vx + 17.0, vy + 3.0]], 0.65, { tint: INK, press: [1, 1], curved: false }),
   );
 
-  // Sculpted sanctuary Isle of Yesod with subtle terraced marble summit contours (clear void above label!)
+  // Sculpted sanctuary Isle of Yesod: indented headland cove, shoal contour, terraced marble summit & central pavilion
   const [yx, yy] = spot["isle-of-yesod"];
-  const ic = yy - 22;
+  const ic = yy - 24;
   const yesodCtrl = [
-    [yx - 25, ic - 5], [yx - 10, ic - 16], [yx + 12, ic - 15], [yx + 25, ic - 4],
-    [yx + 20, ic + 7], [yx + 22, ic + 14], [yx + 6, ic + 16], [yx - 12, ic + 14],
-    [yx - 25, ic + 13], [yx - 28, ic + 4],
+    [yx - 28, ic - 2], [yx - 22, ic - 15], [yx - 6, ic - 20], [yx + 10, ic - 17],
+    [yx + 26, ic - 10], [yx + 30, ic + 2], [yx + 20, ic + 12], [yx + 12, ic + 17],
+    [yx + 2, ic + 11], [yx - 8, ic + 17], [yx - 24, ic + 12], [yx - 30, ic + 5],
   ];
-  const yesodPoly = M.simplify(T.coastline(yesodCtrl, { seed: 91, rough: 0.65, torn: 1 }), 0.9);
-  const yesodShoal = K.offset(yesodPoly, 4);
+  const yesodPoly = M.simplify(T.coastline(yesodCtrl, { seed: 91, rough: 0.78, torn: 1 }), 0.85);
+  const yesodShoal = K.offset(yesodPoly, 4.5);
+  const yesodInner = K.offset(yesodPoly, -3.2);
   parts.push(
-    facet(yesodShoal, "#c7d6dc", false),
+    facet(yesodShoal, "#e8f0f4", false),
+    pen([...yesodShoal, yesodShoal[0]], 0.45, { tint: VOID_LINE, press: [1, 1], curved: false }),
     facet(yesodPoly, USHAS_LAND, false),
-    facet(ring(yx, ic, 9.5, 7, 14), "#dfd0a6", false),
-    facet(ring(yx, ic, 4.8, 3.5, 12), "#f5ebd2", false),
-    pen([...yesodPoly, yesodPoly[0]], 1.15, { tint: INK, press: [1, 1], curved: false }),
+    pen([...yesodInner, yesodInner[0]], 0.5, { tint: "#8c7758", press: [1, 1], curved: false }),
+    // Stepped concentric sanctuary terraces & central marble pinnacle
+    facet(ring(yx, ic - 1, 11.5, 7.6, 14), "#dfd0a6", false),
+    pen([...ring(yx, ic - 1, 11.5, 7.6, 14), [yx + 11.5, ic - 1]], 0.65, { tint: INK, press: [1, 1], curved: false }),
+    facet(ring(yx, ic - 2, 5.8, 3.8, 12), "#f8f0dc", false),
+    pen([...ring(yx, ic - 2, 5.8, 3.8, 12), [yx + 5.8, ic - 2]], 0.65, { tint: INK, press: [1, 1], curved: false }),
+    facet([[yx - 2.6, ic - 2], [yx, ic - 10.5], [yx + 2.6, ic - 2]], "#fbf5e6", false),
+    pen([[yx - 2.6, ic - 2], [yx, ic - 10.5], [yx + 2.6, ic - 2]], 0.75, { tint: INK, press: [1, 1], curved: false }),
+    pen([...yesodPoly, yesodPoly[0]], 1.2, { tint: INK, press: [1, 1], curved: false }),
   );
 
-  // Minimal geometric silver light-sail reference marker for Tzadkiel's Starship (clear void above label!)
+  // Museum-print engraved solar light-sail vessel for Tzadkiel's Starship (strictly above its y=424 label!)
   const [sx, sy] = spot["tzadkiels-starship"];
-  const sc = sy - 17;
+  const sc = sy - 30;
+  const upperRightSail = smooth([[sx + 2, sc - 22], [sx + 16, sc - 13], [sx + 24, sc - 4], [sx + 12, sc - 2], [sx + 2, sc - 5]], 6);
+  const upperLeftSail = smooth([[sx - 2, sc - 22], [sx - 16, sc - 13], [sx - 24, sc - 4], [sx - 12, sc - 2], [sx - 2, sc - 5]], 6);
+  const lowerRightSail = smooth([[sx + 2, sc - 2], [sx + 18, sc + 2], [sx + 14, sc + 12], [sx + 3, sc + 7]], 6);
+  const lowerLeftSail = smooth([[sx - 2, sc - 2], [sx - 18, sc + 2], [sx - 14, sc + 12], [sx - 3, sc + 7]], 6);
   parts.push(
-    facet([[sx, sc - 18], [sx + 12.5, sc - 5.5], [sx + 9, sc + 9.5], [sx, sc + 3]], "#e4e9f2", false),
-    facet([[sx, sc - 18], [sx - 12.5, sc - 5.5], [sx - 9, sc + 9.5], [sx, sc + 3]], "#cbd4e2", false),
-    facet([[sx, sc - 8.5], [sx + 6, sc - 2], [sx + 4.2, sc + 6], [sx - 4.2, sc + 6], [sx - 6, sc - 2]], "#f5f7fb", false),
-    facet([[sx - 3, sc + 2.5], [sx + 3, sc + 2.5], [sx + 2, sc + 12], [sx - 2, sc + 12]], "#7e8a9c", false),
-    pen([[sx, sc - 20], [sx, sc + 13.5]], 1.05, { tint: INK, press: [1, 1], curved: false }),
-    pen([[sx - 13.5, sc - 5.5], [sx + 13.5, sc - 5.5]], 0.75, { tint: INK, press: [1, 1], curved: false }),
-    pen([[sx - 9, sc + 9.5], [sx, sc - 18], [sx + 9, sc + 9.5]], 0.7, { tint: INK, press: [1, 1], curved: false }),
+    // Four swept gossamer silver sails with crisp engraved rigging outlines
+    facet(upperRightSail, "#f4f7fb", false),
+    facet(upperLeftSail, "#dfe6f0", false),
+    facet(lowerRightSail, "#eef2f8", false),
+    facet(lowerLeftSail, "#d4dde9", false),
+    pen([...upperRightSail, upperRightSail[0]], 0.8, { tint: INK, press: [1, 1], curved: false }),
+    pen([...upperLeftSail, upperLeftSail[0]], 0.8, { tint: INK, press: [1, 1], curved: false }),
+    pen([...lowerRightSail, lowerRightSail[0]], 0.75, { tint: INK, press: [1, 1], curved: false }),
+    pen([...lowerLeftSail, lowerLeftSail[0]], 0.75, { tint: INK, press: [1, 1], curved: false }),
+    // Fine sail batten & rigging stay lines
+    strokes(
+      [
+        [[sx + 2, sc - 14], [sx + 18, sc - 7]],
+        [[sx - 2, sc - 14], [sx - 18, sc - 7]],
+        [[sx - 24, sc - 4], [sx + 24, sc - 4]],
+        [[sx - 16, sc + 4], [sx + 16, sc + 4]],
+      ],
+      0.55,
+      VOID_LINE,
+    ),
+    // Tapered central spindle hull & stern keel fin
+    facet([[sx, sc - 25], [sx + 3.2, sc - 6], [sx + 2.4, sc + 14], [sx, sc + 18], [sx - 2.4, sc + 14], [sx - 3.2, sc - 6]], "#b6c2d2", false),
+    facet([[sx, sc - 25], [sx + 3.2, sc - 6], [sx + 2.4, sc + 14], [sx, sc + 18]], "#e6ecf4", false),
+    pen([[sx, sc - 25], [sx + 3.2, sc - 6], [sx + 2.4, sc + 14], [sx, sc + 18], [sx - 2.4, sc + 14], [sx - 3.2, sc - 6], [sx, sc - 25]], 0.95, { tint: INK, press: [1, 1], curved: false }),
+    pen([[sx, sc - 26], [sx, sc + 19]], 0.85, { tint: INK, press: [1, 1], curved: false }),
   );
 
   return insetFrame(INSET_YESOD, parts);
 }
 
-// Inset 2: Flooded Waters of Ushas, Textured Reborn Green Shore & Connected Brook Madregot.
+// Inset 2: Flooded Waters of Ushas, Engraved Reborn Coastline & Connected Brook Madregot.
 function buildUshasInset(spot) {
   const [x, y, w, h] = INSET_USHAS;
   const parts = [facet(box(x, y, w, h), USHAS_SEA, false)];
@@ -857,72 +902,91 @@ function buildUshasInset(spot) {
   }
   parts.push(strokes(wavePairs, 0.65, "#6b9196"));
 
-  // Curved Corridors-of-Time meadow nook for visibly estimated Brook Madregot,
-  // with stream flowing cleanly from inset's NE frame edge right across the shore into the sea!
+  // Curved Corridors-of-Time meadow nook for visibly estimated Brook Madregot
   const [mx, my] = spot["brook-madregot"];
   const nookEdge = smooth([[x + 118, y + 28], [x + 124, y + 72], [x + 158, y + 96], [x + 250, y + 102], [x + w, y + 102]], 10);
   const nook = [...nookEdge, [x + w, y + 28]];
   const brookLine = smooth(
-    [[x + w, y + 36], [x + 322, y + 56], [mx, my], [x + 244, y + 84], [x + 216, y + 95], [x + 198, y + 100]],
+    [[x + w, y + 36], [x + 322, y + 54], [mx, my], [x + 244, y + 84], [x + 216, y + 95], [x + 196, y + 100]],
     10,
   );
   parts.push(
     facet(nook, "#e5ecd8", false),
-    pen(nookEdge, 0.85, { tint: "#5a6b52", press: [1, 1], curved: false }),
-    pen(brookLine, 1.55, { tint: SEA_DARK, press: [0.55, 1], curved: false }),
+    pen(nookEdge, 0.9, { tint: "#4a5c44", press: [1, 1], curved: false }),
+    pen(brookLine, 1.6, { tint: SEA_DARK, press: [0.55, 1], curved: false }),
     vague([mx, my], 8),
   );
 
-  // Newly uplifted crescent coast of reborn Ushas (SW quadrant of Inset 2) with textured hills & groves
+  // Newly uplifted headland-and-bay coast of reborn Ushas (SW quadrant of Inset 2)
   const ushasCtrl = [
-    [x + 16, y + 168], [x + 42, y + 132], [x + 80, y + 128], [x + 110, y + 146],
-    [x + 98, y + 174], [x + 118, y + 198], [x + 124, y + 228], [x + 106, y + 254],
-    [x + 72, y + 258], [x + 34, y + 250], [x + 14, y + 222], [x + 22, y + 194],
+    [x + 18, y + 164], [x + 36, y + 138], [x + 64, y + 128], [x + 92, y + 136],
+    [x + 110, y + 154], [x + 96, y + 170], [x + 104, y + 188], [x + 122, y + 204],
+    [x + 118, y + 228], [x + 102, y + 252], [x + 74, y + 258], [x + 46, y + 248],
+    [x + 22, y + 238], [x + 12, y + 212], [x + 14, y + 186],
   ];
-  const ushasPoly = M.simplify(T.coastline(ushasCtrl, { seed: 79, rough: 0.72, torn: 1 }), 0.9);
-  const ushasShoal = K.offset(ushasPoly, 6);
-  const ushasInnerCoast = K.offset(ushasPoly, -4.5);
-  // Indented organic green upland grove (NOT a bare oval) + shaded canopy groves
+  const ushasPoly = M.simplify(T.coastline(ushasCtrl, { seed: 79, rough: 0.84, torn: 1 }), 0.85);
+  const ushasShoal = K.offset(ushasPoly, 6.2);
+  const ushasShoal2 = K.offset(ushasPoly, 3.0);
+  const ushasInnerCoast = K.offset(ushasPoly, -4.0);
   const ushasWood = M.simplify(
     T.coastline(
       [
-        [x + 34, y + 178], [x + 56, y + 160], [x + 82, y + 168], [x + 96, y + 188],
-        [x + 84, y + 206], [x + 94, y + 224], [x + 74, y + 236], [x + 48, y + 224],
-        [x + 30, y + 208], [x + 40, y + 192],
+        [x + 32, y + 176], [x + 54, y + 156], [x + 80, y + 166], [x + 92, y + 186],
+        [x + 78, y + 204], [x + 88, y + 220], [x + 68, y + 232], [x + 44, y + 222],
+        [x + 28, y + 204], [x + 38, y + 190],
       ],
-      { seed: 89, rough: 0.72, torn: 0 },
+      { seed: 89, rough: 0.78, torn: 0 },
     ),
-    1.0,
+    0.95,
   );
   parts.push(
     facet(ushasShoal, USHAS_SHOAL, false),
+    pen([...ushasShoal2, ushasShoal2[0]], 0.45, { tint: "#6b9196", press: [1, 1], curved: false }),
     facet(ushasPoly, USHAS_LAND, false),
-    pen([...ushasInnerCoast, ushasInnerCoast[0]], 0.45, { tint: "#c5b085", press: [1, 1], curved: false }),
+    pen([...ushasInnerCoast, ushasInnerCoast[0]], 0.5, { tint: "#a89268", press: [1, 1], curved: false }),
     facet(ushasWood, USHAS_WOOD, false),
-    pen([...ushasPoly, ushasPoly[0]], 1.25, { tint: INK, press: [1, 1], curved: false }),
+    pen([...ushasPoly, ushasPoly[0]], 1.3, { tint: INK, press: [1, 1], curved: false }),
   );
-  // Delicate hand-drawn deciduous canopy clusters inside the Ushas wooded uplands
-  const treeTufts = [
-    [x + 54, y + 172], [x + 68, y + 176], [x + 46, y + 188], [x + 62, y + 190],
-    [x + 78, y + 186], [x + 50, y + 204], [x + 68, y + 204], [x + 42, y + 214],
-    [x + 60, y + 216], [x + 78, y + 218],
+  // Crisp copperplate pen-engraved woodland canopy clusters (organic twin-lobed crowns, crisp in Ink!)
+  const treeArcs = [
+    [x + 52, y + 172, 4.6], [x + 67, y + 176, 4.2], [x + 42, y + 186, 4.4], [x + 59, y + 188, 4.8],
+    [x + 74, y + 185, 4.0], [x + 48, y + 202, 4.6], [x + 66, y + 201, 4.4], [x + 39, y + 212, 4.2],
+    [x + 57, y + 214, 4.6], [x + 73, y + 216, 4.0],
   ];
-  for (const [tx, ty] of treeTufts) {
+  for (const [tx, ty, tr] of treeArcs) {
+    const crown = smooth(
+      [
+        [tx - tr, ty + 1.0],
+        [tx - tr * 0.85, ty - tr * 0.55],
+        [tx - tr * 0.3, ty - tr * 0.92],
+        [tx + tr * 0.25, ty - tr * 0.98],
+        [tx + tr * 0.82, ty - tr * 0.52],
+        [tx + tr, ty + 1.0],
+      ],
+      4,
+    );
     parts.push(
-      facet(ring(tx - 1.6, ty + 0.4, 3.0, 2.5, 10), USHAS_WOOD_DARK, false),
-      facet(ring(tx + 1.8, ty + 0.2, 2.8, 2.4, 10), USHAS_WOOD_DARK, false),
-      facet(ring(tx, ty - 1.4, 3.1, 2.5, 10), "#9eb376", false),
-      pen([[tx - 3.6, ty + 1.6], [tx, ty + 2.4], [tx + 3.6, ty + 1.4]], 0.5, { tint: "#5b6e44", press: [0.5, 0.5], curved: false }),
+      facet(crown, "#9ab072", false),
+      pen(crown, 0.72, { tint: "#3e4f2f", press: [0.55, 0.55], curved: false }),
+      pen([[tx, ty + 1.0], [tx, ty + 2.6]], 0.6, { tint: "#4a3826", press: [1, 1], curved: false }),
     );
   }
-  // Overlapping hand-engraved rolling hills along southern ridge of reborn Ushas
-  for (const [hx, hy, rw, rh] of [[x + 42, y + 236, 11, 6.8], [x + 62, y + 242, 14, 8.4], [x + 82, y + 236, 11, 6.6]]) {
+  // Finely hachured rolling coastal hills along the southern upland ridge of reborn Ushas
+  for (const [hx, hy, rw, rh] of [[x + 40, y + 236, 11.5, 6.8], [x + 62, y + 242, 14.5, 8.4], [x + 84, y + 236, 11.5, 6.8]]) {
     const arc = smooth([[hx - rw, hy], [hx - rw * 0.45, hy - rh * 0.85], [hx, hy - rh], [hx + rw * 0.45, hy - rh * 0.85], [hx + rw, hy]], 6);
     const shade = [[hx, hy - rh], ...arc.slice(Math.floor(arc.length / 2)), [hx + 1, hy]];
     parts.push(
       facet(arc, "#dfd0a6", false),
-      facet(shade, "#b59d76", false),
-      pen(arc, 0.85, { tint: INK, press: [0.55, 0.55], curved: false }),
+      facet(shade, "#bfa882", false),
+      pen(arc, 0.9, { tint: INK, press: [0.55, 0.55], curved: false }),
+      strokes(
+        [
+          [[hx + 1.5, hy - rh * 0.65], [hx + rw * 0.35, hy - 0.8]],
+          [[hx + rw * 0.3, hy - rh * 0.52], [hx + rw * 0.62, hy - 0.6]],
+        ],
+        0.5,
+        INK,
+      ),
     );
   }
 
@@ -980,7 +1044,6 @@ function buildScene(spot, coast) {
     M.plaque(kx, ky, kw, kh, { kind: "plate" }),
     vague([kx + 32, ky + 32], 6.8),
     pen([[kx + 18, ky + 56], [kx + kw - 18, ky + 56]], 0.75, { tint: GILT, press: [1, 1], curved: false }),
-    vague(spot["western-ocean-beach"], 7.5),
   );
 }
 

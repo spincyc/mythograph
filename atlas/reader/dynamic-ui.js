@@ -2518,6 +2518,7 @@
     const acting = new Set(actorsOf(figure, tlWorld).map((a) => fold(a.id)));
     const roleIn = (e) => figure.entity_id.map((id) => e.roles?.[id]).find(Boolean);
     const listed = (e) => (e.actors || []).some((a) => acting.has(fold(a)) || (figure.id && fold(a) === fold(figure.id)));
+    const presentById = (e) => Array.isArray(e.present_ids) && figure.entity_id.some((id) => e.present_ids.includes(id));
     const cited = new Set();
     const walked = new Map();
     let ownJourney = false;
@@ -2538,7 +2539,9 @@
     const inVolume = (e) => !e.books?.length || !ownJourney || e.books.some((b) => walked.has(b));
     const there = (e) => (e.place_ids || []).some((p) => (e.books || []).some((b) => walked.get(b)?.has(p)));
     let found;
-    if (figure.entity_id.length && acting.size && g.events.some((e) => e.roles)) {
+    if (figure.entity_id.length && g.events.some((e) => e.present_ids)) {
+      found = g.events.filter((e) => presentById(e) || (acting.size && listed(e) && (roleIn(e) || "present") === "present"));
+    } else if (figure.entity_id.length && acting.size && g.events.some((e) => e.roles)) {
       found = g.events.filter((e) => listed(e) && (roleIn(e) || "present") === "present");
     } else {
       // Where the stops cite events, those are the ones the person lives through.
@@ -2618,22 +2621,44 @@
   };
 
   // Where an event happens, the main place first. When a place has no mark,
-  // use the nearest place around it that does, and say so.
+  // walk MR.data.geography.placeParents (up to depth 8, matching crosslink.js)
+  // as well as w.places.within[name] to find the nearest enclosing mark, and say so.
   function mapPlacesFor(ev, maps) {
     const out = [];
+    const placeParents = MR.data?.geography?.placeParents || null;
     for (const w of maps) {
       const names = MR.drawnPlaces?.(w.places || {}) || [];
       if (ev.place_ids) {
         const ids = w.places?.ids || {};
+        const byPlaceId = new Map();
+        for (const [n, pid] of Object.entries(ids)) {
+          if (!pid) continue;
+          let arr = byPlaceId.get(pid);
+          if (!arr) byPlaceId.set(pid, (arr = []));
+          arr.push(n);
+        }
+        const withinById = new Map();
+        for (const [childKey, parentVal] of Object.entries(w.places?.within || {})) {
+          const cid = ids[childKey] || childKey;
+          const pid = ids[parentVal] || parentVal;
+          if (cid && pid && cid !== pid && !withinById.has(cid)) withinById.set(cid, pid);
+        }
         const found = new Map();
         for (let idx = 0; idx < ev.place_ids.length; idx++) {
-          const id = ev.place_ids[idx];
-          const all = Object.keys(ids).filter((n) => ids[n] === id);
-          const drawn = all.find((n) => names.includes(n));
-          const name = drawn || all.map((n) => w.places.within?.[n]).find((n) => names.includes(n));
-          if (name && (drawn || !found.has(name))) {
-            const rank = idx + (drawn ? 0 : 0.5);
-            if (!found.has(name) || rank < found.get(name).rank) found.set(name, { near: !drawn, rank });
+          let cur = ev.place_ids[idx];
+          for (let depth = 0; depth < 8 && cur; depth++) {
+            const all = byPlaceId.get(cur) || [];
+            const drawn = all.find((n) => names.includes(n));
+            const name = drawn || all.map((n) => w.places.within?.[n]).find((n) => names.includes(n));
+            if (name) {
+              const direct = depth === 0 && Boolean(drawn);
+              const rank = idx + (direct ? 0 : 0.25 + depth * 0.05 + (drawn ? 0 : 0.1));
+              if (direct || !found.has(name) || rank < found.get(name).rank) {
+                found.set(name, { near: !direct, rank });
+              }
+              break;
+            }
+            cur = (placeParents && placeParents[cur]) || withinById.get(cur) || null;
           }
         }
         for (const [name, info] of found) out.push({ world: w, name, near: info.near, rank: info.rank });
@@ -2647,7 +2672,7 @@
     out.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
     const books = new Set(ev.books || []);
     const inVolume = out.filter((o) => (o.world.books || []).some((b) => books.has(b.title)));
-    return inVolume.length ? inVolume : new Set(out.map((o) => o.world)).size === 1 ? out : [];
+    return inVolume.length ? inVolume : ev.place_ids ? out : new Set(out.map((o) => o.world)).size === 1 ? out : [];
   }
 
   function crossSheetActionsForCallout(ctx) {
@@ -2673,6 +2698,10 @@
           const node = nodeOf(figureOf({ ...actor, entity_id: id }), tree);
           if (node) nodes.set(node.id, [node, "Family tree"]);
         }
+      }
+      for (const id of ev.present_ids || []) {
+        const node = nodeOf({ entity_id: [id], names: new Set() }, tree);
+        if (node && !nodes.has(node.id)) nodes.set(node.id, [node, "Family tree"]);
       }
       for (const [id, role] of Object.entries(ev.roles || {})) {
         const node = nodeOf({ entity_id: [id], names: new Set() }, tree);

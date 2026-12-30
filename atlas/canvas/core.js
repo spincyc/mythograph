@@ -687,7 +687,17 @@ var _AtlasCanvasInternals = (() => {
                     ? [16, 9]
                     : [18, 8];
     const lineWidth =
-      hatch === "wave" ? 0.55 : hatch === "ripples" ? 0.5 : hatch === "inkWater" ? 0.44 : hatch === "cross" ? 0.42 : 0.45;
+      hatch === "wave"
+        ? 0.55
+        : hatch === "ripples"
+          ? 0.5
+          : hatch === "diagonal"
+            ? 0.48
+            : hatch === "inkWater"
+              ? 0.44
+              : hatch === "cross"
+                ? 0.42
+                : 0.45;
     return { hatch, isBlock, dims, stroke, opacity, lineWidth };
   }
 
@@ -762,12 +772,13 @@ var _AtlasCanvasInternals = (() => {
         tctx.lineTo(dims[0], dims[1] / 2);
         tctx.stroke();
       } else if (hatch === "diagonal") {
-        tctx.moveTo(0, dims[1]);
-        tctx.lineTo(dims[0], 0);
-        tctx.moveTo(-dims[0], dims[1]);
-        tctx.lineTo(dims[0], -dims[1]);
-        tctx.moveTo(0, dims[1] * 2);
-        tctx.lineTo(dims[0] * 2, 0);
+        // +45deg top-left -> bottom-right (\) matching SVG patternTransform="rotate(45)"
+        tctx.moveTo(-dims[0], -dims[1]);
+        tctx.lineTo(dims[0] * 2, dims[1] * 2);
+        tctx.moveTo(0, -dims[1]);
+        tctx.lineTo(dims[0] * 2, dims[1]);
+        tctx.moveTo(-dims[0], 0);
+        tctx.lineTo(dims[0], dims[1] * 2);
         tctx.stroke();
       } else if (hatch === "cross") {
         tctx.moveTo(0, 0);

@@ -108,9 +108,11 @@ test("the key lists what is drawn and nothing else", () => {
     assert.equal(new Set(geom.key.map((k) => k.label)).size, geom.key.length, "no two entries say the same");
   }
   // A painted timeline has no bands and no signs, and so nothing to explain.
-  const painted = require("../data/dracula-timeline/geography.json");
+  const { dir: wdir, build } = walk();
+  const painted = build().geography;
   assert.ok(painted.path);
   assert.deepEqual(lay(painted).key, []);
+  fs.rmSync(wdir, { recursive: true });
   fs.rmSync(dir, { recursive: true });
 });
 

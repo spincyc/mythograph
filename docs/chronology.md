@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 11,845 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 12,818 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 2009 connections, including 262 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 2505 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -22,7 +22,7 @@ The reader’s **Links** view lets you inspect 2009 connections, including 262 j
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [The Wizard Knight](#wizard-knight) | chronicle | 2 books | 17 | 3 |
+| [The Wizard Knight](#wizard-knight) | chronicle | 2 books | 429 | 100 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
@@ -54,9 +54,9 @@ The reader’s **Links** view lets you inspect 2009 connections, including 262 j
 | [Mrs Dalloway](#mrs-dalloway) | clock | 1 overview, 3 parts | 35 | 11 |
 | [The Cemetery of Forgotten Books](#zafon) | warp · narrative | 4 books | 47 | 13 |
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
-| [Dracula](#dracula) | cycle | 1 book | 34 | 0 |
+| [Dracula](#dracula) | chronicle | 1 book | 204 | 130 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 39 | 11 |
+| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 132 | 18 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |
@@ -144,7 +144,7 @@ The reader’s **Links** view lets you inspect 2009 connections, including 262 j
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 71 | 6 |
-| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 23 | 13 |
+| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 137 | 82 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
@@ -166,9 +166,11 @@ The reader’s **Links** view lets you inspect 2009 connections, including 262 j
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
 | [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 55 | 6 |
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
+| [The War of the Worlds](#war-worlds) | chronicle | 1 book | 86 | 51 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 97 | 10 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
+| [Wuthering Heights](#wuthering-heights) | chronicle | 1 book | 98 | 142 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 111 | 19 |
 
 <!-- /guide -->
@@ -1510,7 +1512,7 @@ The order of the story begins long before the first letter. The order of the boo
 
 Bax seldom dated a letter, and at least half of his dates were wrong. It is disputed who wrote Letter 44.
 
-[Source 7](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”>) · [Source 3](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”>) · [Source 12](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”>) · [Source 18](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”>) · [Source 16](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”>) · [Source 19](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”>) · [Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”>) · [Source 17](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”>) · [Source 20](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”>) · [Source 21](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”>) · [Source 22](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>) · [Source 23](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names>)
+[Source 8](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”>) · [Source 3](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”>) · [Source 12](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”>) · [Source 22](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”>) · [Source 23](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”>) · [Source 26](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”>) · [Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”>) · [Source 29](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”>) · [Source 30](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”>) · [Source 31](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”>) · [Source 32](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>) · [Source 42](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names>) · [Source 4](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”>) · [Source 25](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”>) · [Source 9](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 10, “Tough Question”>) · [Source 19](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 12, “A Big Deal in Prospect”>) · [Source 5](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”>) · [Source 11](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”>) · [Source 7](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 28, “Cherchez la Femme”>) · [Source 6](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”>) · [Source 27](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 35, “The Duelist”>) · [Source 28](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 37, “The Challenge”>) · [Source 43](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 39, “Be Cool”>) · [Source 35](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 25, “The Hitchhiker”>) · [Source 2](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”>) · [Source 41](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 29, “Help Is on the Way”>) · [Source 13](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”>) · [Source 14](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 4, “Fisherman’s Luck”>) · [Source 15](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5, “So Many Shades of Black”>) · [Source 17](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 7, “Bax Takes a Beating”>) · [Source 18](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 8, “The Good Boy”>) · [Source 10](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)>) · [Source 37](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 40, “Dear John”>)
 
 <a id="space-trilogy"></a>
 ## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
@@ -1733,6 +1735,17 @@ A slot is a scene or a recollection. Width does not measure duration. The northe
 
 [Source 1](<https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/>) · [Source 2](<https://www.everand.com/book/768304655/Under-Heaven>) · [Source 3](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · II–IV · the arrows, the grave and the report at Iron Gate · checked in an unofficial transcription of the Russian translation>) · [Source 4](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · V–VIII · the northern campaign remembered on the road to Chenyao · checked in an unofficial transcription of the Russian translation>) · [Source 5](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · IX–XVI · the dance, the wolf camp and the journey south · checked in an unofficial transcription of the Russian translation>) · [Source 9](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVI · the steward, the western gate and the caravan from Chenyao · checked in an unofficial transcription of the Russian translation>) · [Source 10](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVII · the frontier, the letter to Shinzu and the proposal · checked in an unofficial transcription of the Russian translation>) · [Source 11](<Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · Epilogue · the two heirs, the Shen estate and the treaties · checked in an unofficial transcription of the Russian translation>)
 
+<a id="war-worlds"></a>
+## [The War of the Worlds](../data/war-worlds-timeline/geography.json)
+
+The days are counted from the Friday of the first landing, Day 1. Each number begins at midnight, so Day 2 is Saturday. The war ends at dawn on Day 22, three weeks to the day.
+
+When the brother’s story begins in Book I, Ch. 14, it rewinds to Saturday morning through Monday dawn, overlapping Sunday’s Thames battle; Ch. 15 rewinds to Sunday evening and night in Surrey.
+
+The book names no year, only the month (“that June morning”, “that terrible June”). The weekdays and ruined-house day count fix everything else, but Book I, Ch. 17’s two passages on the sixth and seventh cylinders clash with one shot every twenty-four hours.
+
+[Source 2](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1>) · [Source 14](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14>) · [Source 16](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15>) · [Source 24](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5>) · [Source 18](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17>) · [Source 21](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3>) · [Source 29](<David Y. Hughes and Harry M. Geduld, A Critical Edition of The War of the Worlds (Indiana University Press, 1993)>) · [Source 9](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 8>) · [Source 10](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 9>) · [Source 25](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6>) · [Source 26](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7>) · [Source 27](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8>) · [Source 3](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2>) · [Source 13](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12>) · [Source 19](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1>) · [Source 17](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16>) · [Source 22](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9>) · [Source 23](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 4>)
+
 <a id="water-margin"></a>
 ## [Water Margin](../data/water-margin-timeline/geography.json)
 
@@ -1761,6 +1774,17 @@ Reading order returns to the third bells and leaps ahead to the fall of Sarantiu
 The bells give no clock hour. Thierry plans to go but stays on p. 114. De Vaux renews his warning on p. 118. Neither passage dates his departure. Page 125 confirms the flight reported by Publishers Weekly.
 
 [Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 3](<https://www.everand.com/book/861423409/Written-on-the-Dark>) · [Source 18](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave>) · [Source 19](<https://books.google.com/books?id=ULZDEQAAQBAJ&pg=PA114&vq=left+Orane>) · [Source 26](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 69](<https://www2.publishersweekly.com/978-0-593-95398-3>) · [Source 28](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA125&vq=de+Thunier>) · [Source 45](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Peire>) · [Source 27](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA131&vq=Marina>) · [Source 57](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA297&vq=Sarantium>) · [Source 65](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=years+before>) · [Source 66](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=Colle+remained>)
+
+<a id="wuthering-heights"></a>
+## [Wuthering Heights](../data/wuthering-heights-timeline/geography.json)
+
+Emily Brontë prints few dates: 1500 over the door, 1801 and 1802 as the first words of two chapters, and the summer of 1778. All the others follow from ages, months, weekdays and spans of time in the text, as C. P. Sanger showed in 1926.
+
+Lockwood comes in at the end of the story and hears the beginning by the fire. The book opens in November 1801 and goes back thirty years.
+
+Where the text gives only a season, only the season stands here. The weekdays of March 1784 are the book’s own. In the real year 20 March was a Saturday.
+
+[Source 1](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 1>) · [Source 10](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 7>) · [Source 34](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 32>) · [Source 2](<C. P. Sanger, The Structure of Wuthering Heights (Hogarth Press, 1926)>) · [Source 14](<A. Stuart Daley, The Moons and Almanacs of Wuthering Heights, Huntington Library Quarterly 37 (1974), 337–353>) · [Source 20](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 15>) · [Source 21](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 16>) · [Source 25](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 21>) · [Source 3](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 3>) · [Source 5](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 4>) · [Source 13](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 10>) · [Source 11](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 9>) · [Source 22](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 18>) · [Source 33](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 31>) · [Source 35](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 34>)
 
 <a id="ysabel"></a>
 ## [Ysabel](../data/ysabel-timeline/geography.json)

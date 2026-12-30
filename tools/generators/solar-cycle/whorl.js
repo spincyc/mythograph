@@ -1,9 +1,11 @@
-// Canonical standard-3 illuminated cutaway elevation of The Whorl (solar-whorl).
+// Canonical standard-3 museum-print architectural cutaway elevation of The Whorl (solar-whorl).
+// Renders cleanly in Mythograph's shared Folio (Parchment), Blueprint (Relief), and Ink styles
+// with strictly reference-only base architecture (sOf = 0, tOf = 0, zero cast.js figures, zero
+// baked story captions), two canonical toggleable geography.overlays[] (defaultOn: false), and
+// all 5 volumes of unbroken solo routes, reading tours, and character_groups.
 // Loads 100% of literary places, theaters, connections, regions, itineraries, visits,
 // reading tours, character_groups, captions, and Track B citations strictly from
 // sources/solar-cycle/ via common.js.
-// Visual painting lives in whorl-shell.js, whorl-surface.js, and whorl-underworld.js;
-// every recurring Solar Cycle character is drawn with tools/generators/solar-cycle/cast.js.
 "use strict";
 
 const path = require("node:path");
@@ -45,13 +47,12 @@ const {
 const {
   drawUnifiedBedrockMass,
   drawSubterraneanTunnelsAndLanderBays,
-  drawCastVignettes,
 } = require("./whorl-underworld");
 
 const SHEET_ID = "solar-whorl";
 
 // ── Settlement & Detail Visual Anchor Coordinates ────────────────────────────
-// Visited places titled boldly at rest in REST_TITLES suppress duplicate resting pin
+// Visited places titled boldly at rest in REST_PLACE_TITLES suppress duplicate resting pin
 // labels (minZoom: 16, kind: "illustrated"); macro cutaway stops reveal cleanly at
 // 2.0–2.8x zoom while street-level Viron micro-places stay tucked until >= 4.5x
 // (deferred in detail to solar-viron) so desktop & 390px phone tour views stay uncluttered.
@@ -74,18 +75,18 @@ const SETTLEMENT_LAYOUT = {
   "manteion-garden-arbor": { at: [380, 566], offset: [10, 12], minZoom: 4.8, kind: "landmark" },
   "sun-street-manse": { at: [398, 548], offset: [8, -20], minZoom: 4.6, kind: "landmark" },
   "sun-street-cenoby": { at: [418, 576], offset: [12, 14], minZoom: 4.8, kind: "temple" },
-  "orchids-yellow-house": { at: [446, 544], offset: [14, -14], minZoom: 2.2, kind: "landmark" },
+  "orchids-yellow-house": { at: [446, 544], offset: [0, -18], minZoom: 2.2, kind: "landmark" },
   "brick-street-manteion": { at: [474, 568], offset: [12, -14], minZoom: 4.8, kind: "temple" },
   "the-orilla": { at: [476, 594], offset: [12, 14], minZoom: 4.6, kind: "port" },
   "the-cock-tavern": { at: [460, 616], offset: [12, 12], minZoom: 4.8, kind: "landmark" },
   "auks-bolthole": { at: [436, 616], offset: [-12, 12], minZoom: 4.8, kind: "ruin" },
 
   // Zone 3: Viron Market, Alambrera & The Palatine
-  "sky-above-viron": { at: [494, 366], offset: [-14, -14], minZoom: 2.3, kind: "landmark" },
+  "sky-above-viron": { at: [488, 372], offset: [0, 16], minZoom: 2.3, kind: "landmark" },
   "aureate-path": { at: [754, 262], offset: [0, 18], minZoom: 2.8, kind: "pass" },
   "master-xiphias-house": { at: [510, 552], offset: [-12, -14], minZoom: 4.6, kind: "landmark" },
   "viron-market": { at: [518, 586], offset: [0, 18], minZoom: 4.5, kind: "city" },
-  "the-alambrera": { at: [562, 524], offset: [-14, -18], minZoom: 2.0, kind: "fortress" },
+  "the-alambrera": { at: [554, 524], offset: [-42, -13], minZoom: 2.0, kind: "fortress" },
   "cage-street": { at: [586, 558], offset: [-12, 14], minZoom: 4.6, kind: "battlefield" },
   "viron": { at: [604, 584], offset: [12, 16], kind: "city" },
   "the-juzgado": { at: [610, 508], offset: [-14, -16], minZoom: 4.6, kind: "fortress" },
@@ -112,7 +113,7 @@ const SETTLEMENT_LAYOUT = {
   "limna": { at: [1002, 570], offset: [12, -16], kind: "city" },
   "godlings-bridge": { at: [1024, 574], offset: [10, 14], minZoom: 4.6, kind: "landmark" },
   "endroad": { at: [1048, 558], offset: [12, 16], kind: "city" },
-  "trivigaunti-camp": { at: [1044, 510], offset: [-10, -14], minZoom: 2.6, kind: "camp" },
+  "trivigaunti-camp": { at: [1044, 510], offset: [-14, 4], minZoom: 2.6, kind: "camp" },
   "eastern-rocky-desert": { at: [1114, 564], offset: [0, 16], minZoom: 2.8, kind: "landmark" },
 
   // Zone 5: Airship Lanes & East Pole Mainframe
@@ -121,18 +122,16 @@ const SETTLEMENT_LAYOUT = {
   "mainframe-pylon": { at: [1284, 304], offset: [-18, -18], kind: "capital" },
 
   // Zone 6: Subterranean Tunnels & Outer Hull Landers
-  "mainframe-tunnels": { at: [452, 692], offset: [-14, -18], kind: "pass" },
-  "tartaros-dark-shrine": { at: [557, 731], offset: [14, 8], minZoom: 2.8, kind: "landmark" },
-  "division-headquarters": { at: [740, 726], offset: [14, -18], kind: "fortress" },
+  "mainframe-tunnels": { at: [452, 688], offset: [-14, -18], kind: "pass" },
+  "tartaros-dark-shrine": { at: [557, 727], offset: [14, 8], minZoom: 2.8, kind: "landmark" },
+  "division-headquarters": { at: [740, 710], offset: [14, -18], kind: "fortress" },
   "ayuntamiento-submarine": { at: [948, 704], offset: [14, 14], kind: "port" },
   "lander-bays": { at: [488, 796], offset: [-18, 12], kind: "port" },
 };
 
 // Zoom-gated cutaway architectural & eastern-plains landmarks for unvisited scoped places.
-// Street-level Viron rooms (on solar-viron) and off-axis/ancestral places (Short Sun Whorl,
-// Palustria) are omitted rather than crowded or misleadingly placed on the section.
 const DETAIL_LAYOUT = {
-  "quadrifons-iron-door": { at: [652, 650], minZoom: 2.6, kind: "pass", offset: [14, 6] },
+  "quadrifons-iron-door": { at: [652, 640], minZoom: 2.6, kind: "pass", offset: [14, 6] },
   "oratorium-abolitus": { at: [690, 624], minZoom: 2.6, kind: "landmark", offset: [14, 6] },
   "crystal-observation-bubble": { at: [488, 830], minZoom: 3.2, kind: "station", offset: [18, 6] },
   "trivigaunte": { at: [1112, 534], minZoom: 2.4, kind: "town", offset: [0, -16] },
@@ -143,51 +142,43 @@ const DETAIL_LAYOUT = {
   "fabled-city-of-the-fliers": { at: [748, 154], minZoom: 16, kind: "town", offset: [12, 14] },
 };
 
-// ── Resting Engraved Landmark Titles (ALL >= 15.0u AFTER titleScale!) ───────
-// Elevation parchment titleScale=0.94 (relief=0.90), tier applies 0.92:
-// plain/sea >= 16.5u, tier >= 18.0u guarantee every rendered line stays >= 15u!
+// ── Resting Reference Landmark Titles (ALL >= 15.0u AFTER titleScale in Folio/Blueprint/Ink!) ──
+// Strictly reference-only: zero baked story captions, zero `of`-owned event callouts!
 const REST_PLACE_TITLES = {
   // Inverted vault & skies
-  "skylands": { at: [506, 104], size: 22.5, kind: "tier" },
-  "fabled-city-of-the-fliers": { at: [748, 192], size: 16.5, kind: "plain" },
-  "general-sabas-airship": { at: [926, 298], size: 17.0, kind: "plain" },
+  "skylands": { at: [596, 111], size: 21.5, kind: "tier" },
+  "fabled-city-of-the-fliers": { at: [748, 188], size: 16.8, kind: "plain" },
+  "general-sabas-airship": { at: [926, 304], size: 17.0, kind: "plain" },
 
   // Polar terminals
-  "west-pole": { at: [226, 336], size: 19.5, kind: "tier" },
-  "mainframe-pylon": { at: [1232, 152], size: 18.5, kind: "tier", wrap: 14 },
+  "west-pole": { at: [258, 336], size: 19.5, kind: "tier" },
+  "mainframe-pylon": { at: [1282, 106], size: 18.8, kind: "tier", wrap: 14 },
 
   // Viron macro & countryside landmarks
-  "sun-street-manteion": { at: [344, 496], size: 16.6, kind: "plain" },
-  "viron": { at: [484, 466], size: 22.0, kind: "tier" },
-  "caldes-palace": { at: [656, 392], size: 17.5, kind: "plain" },
-  "grand-manteion": { at: [748, 434], size: 16.6, kind: "plain" },
-  "bloods-villa": { at: [818, 492], size: 16.6, kind: "plain" },
-  "shrine-of-scylla": { at: [894, 524], size: 16.6, kind: "plain" },
-  "lake-limna": { at: [946, 612], size: 17.8, kind: "sea" },
-  "limna": { at: [986, 540], size: 16.6, kind: "plain" },
-  "endroad": { at: [1068, 600], size: 16.6, kind: "plain" },
+  "sun-street-manteion": { at: [344, 492], size: 16.8, kind: "plain" },
+  "viron": { at: [492, 456], size: 22.0, kind: "tier" },
+  "caldes-palace": { at: [652, 384], size: 17.4, kind: "plain" },
+  "grand-manteion": { at: [748, 434], size: 16.8, kind: "plain" },
+  "bloods-villa": { at: [818, 494], size: 16.8, kind: "plain" },
+  "shrine-of-scylla": { at: [894, 524], size: 16.8, kind: "plain" },
+  "lake-limna": { at: [938, 606], size: 17.4, kind: "sea" },
+  "limna": { at: [986, 540], size: 16.8, kind: "plain" },
+  "endroad": { at: [1046, 490], size: 16.4, kind: "plain" },
   "mountains-that-look-at-mountains": { at: [1174, 384], size: 16.8, kind: "plain", wrap: 18 },
 
-  // Carved shiprock underworld & colony worlds
-  "mainframe-tunnels": { at: [386, 654], size: 19.0, kind: "tier" },
-  "division-headquarters": { at: [740, 782], size: 16.5, kind: "plain", wrap: 24 },
-  "ayuntamiento-submarine": { at: [958, 758], size: 16.5, kind: "plain", wrap: 14 },
-  "lander-bays": { at: [426, 876], size: 16.6, kind: "plain", wrap: 16 },
-  "blue": { at: [104, 782], size: 21.0, kind: "tier" },
-  "green": { at: [218, 938], size: 18.0, kind: "tier" },
+  // Sectioned shiprock underworld & colony worlds
+  "mainframe-tunnels": { at: [386, 650], size: 19.0, kind: "tier" },
+  "division-headquarters": { at: [734, 760], size: 16.0, kind: "plain", wrap: 24 },
+  "ayuntamiento-submarine": { at: [1076, 792], size: 16.4, kind: "plain", wrap: 14 },
+  "lander-bays": { at: [360, 886], size: 16.8, kind: "plain", wrap: 16 },
+  "blue": { at: [104, 786], size: 20.5, kind: "tier" },
+  "green": { at: [218, 938], size: 18.2, kind: "tier" },
 };
 
-// Story captions at rest (all >= 16.4u so rendered size >= 15.0u in Parchment & Relief,
-// <= 7 words, mapped in solar-whorl.json wording.tells, and standing beside their landmarks!)
-const STORY_CAPTIONS = [
-  { key: "cap-long-sun", at: [754, 224], size: 18.2, kind: "tier" },
-  { key: "cap-rotating-shade", at: [340, 224], size: 17.8, kind: "region" },
-  { key: "cap-silk-vision", at: [344, 464], size: 16.4, wrap: 22, of: ["whorl-ls1/ballcourt", "whorl-ls1/orchid"] },
-  { key: "cap-mint-revolt", at: [534, 424], size: 16.4, wrap: 18, of: ["whorl-ls3/revolt", "whorl-ls3/calde"] },
-  { key: "cap-scylla-tunnels", at: [804, 646], size: 16.4, wrap: 20, of: ["whorl-ls2/tunnels", "whorl-ls2/submarine"] },
-  { key: "cap-saba-flight", at: [926, 412], size: 16.4, of: ["whorl-ls4/mainframe", "whorl-ls4/siyuf"] },
-  { key: "cap-lander-exodus", at: [332, 814], size: 16.4, wrap: 18, of: ["whorl-ls4/launch"] },
-  { key: "cap-westpole-surgery", at: [246, 384], size: 16.4, wrap: 20, of: ["whorl-ss3/westpole"] },
+// Pure architectural structural mechanism labels (NO story captions, NO `of` ownership!)
+const MECHANISM_TITLES = [
+  { key: "cap-long-sun", at: [754, 232], size: 18.5, kind: "tier" },
+  { key: "cap-rotating-shade", at: [340, 232], size: 18.0, kind: "region" },
 ];
 
 // Canonical tour stop -> mapped Whorl place_id (100% grounded in sources/solar-cycle/)
@@ -218,42 +209,42 @@ const REGION_BOX = {
   "reg-landers-west-pole": [24, 340, 646, 604],
 };
 
-// Coordinated route colors per traveler, group, and tour.
+// Coordinated archival route colors per traveler, group, and tour.
 const ROUTE_TINT = {
-  "Patera Silk": "#d43d35",
-  "SilkHorn": "#d43d35",
-  "Oreb": "#6496c8",
-  "Auk": "#d98236",
-  "Maytera Marble": "#42a898",
-  "Maytera Mint": "#44a668",
-  "Doctor Crane": "#a66cc2",
-  "Blood": "#c44552",
-  "Chenille": "#e05a84",
-  "Corporal Hammerstone": "#6294c4",
-  "Prolocutor Quetzal": "#88a846",
-  "Hyacinth": "#be6ec4",
-  "Horn": "#e29838",
-  "Patera Remora": "#8e7cc4",
-  "General Saba": "#a8b24c",
-  "Mucor": "#58c4d4",
-  "Pig": "#c47c4a",
-  "Hound": "#d67a42",
-  "Hari Mau": "#dfb244",
+  "Patera Silk": "#b52b26",
+  "SilkHorn": "#b52b26",
+  "Oreb": "#2f6496",
+  "Auk": "#b8641e",
+  "Maytera Marble": "#267d70",
+  "Maytera Mint": "#2f7d4c",
+  "Doctor Crane": "#7c4896",
+  "Blood": "#9e303e",
+  "Chenille": "#b83d66",
+  "Corporal Hammerstone": "#3d6a94",
+  "Prolocutor Quetzal": "#637d2c",
+  "Hyacinth": "#8e4a96",
+  "Horn": "#b87420",
+  "Patera Remora": "#665696",
+  "General Saba": "#7a842c",
+  "Mucor": "#2c8294",
+  "Pig": "#96582e",
+  "Hound": "#a65a2a",
+  "Hari Mau": "#a87f1e",
 };
 
 const GROUP_TINT = {
-  "sun-street-chapter": "#c9463c",
-  "flash-and-orchids": "#d47c38",
-  "trivigaunti-and-soldiers": "#5c92ba",
-  "whorl-return-party": "#4ba87a",
+  "sun-street-chapter": "#a8342e",
+  "flash-and-orchids": "#b06224",
+  "trivigaunti-and-soldiers": "#386890",
+  "whorl-return-party": "#2d7d56",
 };
 
 const TOUR_TINT = {
-  "whorl-nightside": "#e29c3b",
-  "whorl-lake": "#48b4b8",
-  "whorl-calde": "#d94e46",
-  "whorl-exodus": "#64a8e8",
-  "whorl-return": "#c86898",
+  "whorl-nightside": "#b87822",
+  "whorl-lake": "#287e84",
+  "whorl-calde": "#b43630",
+  "whorl-exodus": "#2f6ea8",
+  "whorl-return": "#96406c",
 };
 
 // ── Architectural Cutaway Passage Router ─────────────────────────────────────
@@ -299,7 +290,6 @@ function routeVia(fromName, toName, ptA, ptB, mode) {
   const dy = by - ay;
   const d = Math.hypot(dx, dy);
 
-  // Hari Mau's Gaonese lander sky flight across the darkday cylinder from Viron/Grand Manteion to West Pole (Return Ch. 16)
   if (((fromName === "West Pole" || fromName === "West Pole Reactor & Viewing Room") && (toName === "Grand Manteion" || toName === "Viron")) ||
       ((toName === "West Pole" || toName === "West Pole Reactor & Viewing Room") && (fromName === "Grand Manteion" || fromName === "Viron"))) {
     const pts = [[586, 388], [408, 382], [252, 426]];
@@ -430,8 +420,6 @@ function buildPassages(groupData, sheet, bookSpecs, books, placeAt, say) {
     }
   }
 
-  // Exodus Stop 3 -> Stop 4 is a simultaneous scene shift from Silk's airship at East Pole
-  // Mainframe back to Viron's exiles marching down sub-hull tunnels into the Lander Bays (Exodus Ch. 16).
   const exodusShiftKey = "Mainframe & The Pylon||Lander Bays & Berthed Lander";
   if (walkedDir.has(exodusShiftKey) && breakCovered.get(exodusShiftKey) !== "ALL") {
     passages.push({
@@ -489,10 +477,7 @@ function generate(outBase) {
     return null;
   };
 
-  // 1. Build all 5 books: continuous solo character routes + per-volume reading tour
-  // For Return to the Whorl / SilkHorn, strip pre-Endroad recalled Long Sun / Blue / Green
-  // backstory stops and trailing out-of-order Green memory so the return arc opens cleanly
-  // in Darkday Endroad (Ch. 1) and concludes launching from West Pole (Ch. 18).
+  // 1. Build all 5 books: unbroken solo character routes + per-volume reading tour
   const bookSpecs = sheetBooks(groupData, SHEET_ID).map((bookSpec) => ({
     ...bookSpec,
     routes: bookSpec.routes.map((r) => {
@@ -546,7 +531,6 @@ function generate(outBase) {
       };
     });
 
-    // Append this book's canonical reading tour (stops drive per-stop K.belongs illumination!)
     const tour = toursByWork.get(bookSpec.work_id);
     if (tour) {
       const tVisits = tour.stops.map((st) => {
@@ -565,7 +549,7 @@ function generate(outBase) {
       routes.push({
         name: tour.name,
         ...(tour.major ? { major: true } : {}),
-        tint: TOUR_TINT[tour.id] || "#e29c3b",
+        tint: TOUR_TINT[tour.id] || "#b87822",
         note: shortNote(tour.note, 44),
         refs: [...new Set(tVisits.flatMap((v) => v.refs))],
         stops: tVisits.map((v) => v.place),
@@ -587,7 +571,7 @@ function generate(outBase) {
     };
   });
 
-  // 2. Build places (visited settlements + zoom-gated details + resting titles & captions + regions)
+  // 2. Build places (visited settlements + zoom-gated details + reference-only resting titles + regions)
   const visitedNames = new Set(bookEntries.flatMap((b) => b.doc.routes.flatMap((r) => r.stops)));
   const settlements = {};
   const details = {};
@@ -621,27 +605,24 @@ function generate(outBase) {
     }
   }
 
-  // Engraved resting titles (>= 15.5u) + centered open title block beneath the hull keel + story captions
+  // Strictly reference-only engraved resting titles (ALL >= 16.5u, zero `of`-owned story captions!)
   const titles = {};
   for (const [pid, cfg] of Object.entries(REST_PLACE_TITLES)) {
     const p = groupData.byId.places.get(pid);
     if (!p) throw new Error(`Unknown REST_PLACE_TITLES id "${pid}"`);
     titles[p.name] = { ...cfg };
   }
-  for (const c of STORY_CAPTIONS) {
-    titles[say(c.key)] = {
-      at: c.at,
-      size: c.size,
-      kind: c.kind || "warning",
-      ...(c.wrap ? { wrap: c.wrap } : {}),
-      ...(c.of ? { of: c.of } : {}),
+  for (const m of MECHANISM_TITLES) {
+    titles[say(m.key)] = {
+      at: m.at,
+      size: m.size,
+      kind: m.kind,
     };
   }
-  // Open dark-ground typographic title block centered beneath the hull keel so desktop is
-  // symmetrical and 390px phone opens squarely centered on Viron and the heart of the Whorl!
-  titles[sheet.name] = { at: [700, 882], size: 32, kind: "tier" };
-  titles[sheet.title] = { at: [700, 912], size: 17.5, kind: "plain" };
-  titles[sheet.author] = { at: [700, 934], size: 16.5, kind: "plain" };
+  // Centered archival museum plaque titles beneath the hull keel
+  titles[sheet.name] = { at: [700, 886], size: 28, kind: "tier" };
+  titles[sheet.title] = { at: [700, 912], size: 17.0, kind: "plain" };
+  titles[sheet.author] = { at: [700, 932], size: 16.6, kind: "plain" };
 
   const regions = {};
   for (const rid of sheet.scope.region_ids) {
@@ -652,7 +633,7 @@ function generate(outBase) {
 
   const places = { settlements, titles, details, regions };
 
-  // 3. Assemble full-bleed dark-ground chiaroscuro cutaway scene back-to-front
+  // 3. Assemble clean museum-print architectural cutaway scene (sOf = 0, tOf = 0)
   const rawScene = K.group(
     drawOuterSpaceAndPlanets(),
     drawCylinderHullAndAtmosphere(),
@@ -665,27 +646,149 @@ function generate(outBase) {
     drawVironAndSunStreet(),
     drawBloodsVillaLakeLimnaAndEndroad(),
     drawSubterraneanTunnelsAndLanderBays(),
-    drawCastVignettes(),
   );
   const scene = tidy(lean(rawScene, { off: 0.22, under: 42 }));
 
+  // Verify strict reference-only invariants (sOf = 0, tOf = 0)
+  if (scene.structures.some((s) => s.of) || scene.lines.some((l) => l.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep sOf = 0`);
+  }
+  if (Object.values(titles).some((t) => t.of)) {
+    throw new Error(`${SHEET_ID}: reference cutaway must keep tOf = 0`);
+  }
+
+  // Two canonical, text-evidenced toggleable overlays (defaultOn: false)
+  const tunnelsPlace = groupData.byId.places.get("mainframe-tunnels");
+  const landerPlace = groupData.byId.places.get("lander-bays");
+  const overlays = [
+    {
+      id: "long-sun-shade",
+      label: `${say("cap-long-sun")} · ${say("cap-rotating-shade")}`,
+      note: say("about-rotating-shade"),
+      defaultOn: false,
+      kind: "zone",
+      color: "#b07b20",
+      polygons: [
+        // Dayside Long Sun illumination corridor sweeping across overhead Skylands and Viron
+        {
+          points: [
+            [506, 134], [748, 122], [1044, 154], [1246, 250],
+            [1246, 274], [1084, 488], [860, 540], [540, 520], [448, 420], [512, 262],
+          ],
+          opacity: 0.13,
+          smooth: true,
+        },
+        // Nightside Rotating Shade band drifting across western Skylands and Sun Street
+        {
+          points: [
+            [192, 224], [336, 156], [504, 132], [512, 262],
+            [448, 420], [408, 586], [202, 584], [186, 404],
+          ],
+          opacity: 0.15,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          points: [[512, 262], [872, 262], [1246, 262]],
+          width: 2.6,
+          opacity: 0.85,
+        },
+        {
+          points: [[504, 134], [512, 262], [448, 420], [408, 584]],
+          width: 2.0,
+          dash: [6, 3],
+          smooth: true,
+          opacity: 0.84,
+        },
+      ],
+    },
+    {
+      id: "mainframe-tunnel-network",
+      label: tunnelsPlace.name,
+      note: `${tunnelsPlace.note} ${landerPlace.note}`,
+      defaultOn: false,
+      kind: "route",
+      color: "#2a6e54",
+      lines: [
+        // Main subterranean tunnel spine linking Burned Quarter, Viron vaults, Scylla's drop-chute & East Pole Mainframe
+        {
+          points: [
+            [282, 676], [362, 682], [452, 688], [560, 674], [652, 662],
+            [748, 662], [856, 666], [886, 646], [887, 556],
+          ],
+          width: 2.4,
+          smooth: true,
+        },
+        // Eastern deep rock conduit climbing beneath the desert & mountains to Mainframe Pylon
+        {
+          points: [[856, 666], [978, 650], [1124, 578], [1226, 466], [1284, 304]],
+          width: 2.0,
+          dash: [7, 3.5],
+          smooth: true,
+        },
+        // Lower tunnel branch connecting Mainframe Tunnels, Lander Bays silo, Tartaros & Division HQ
+        {
+          points: [[452, 688], [488, 734], [488, 796]],
+          width: 2.2,
+        },
+        {
+          points: [[488, 734], [557, 727], [652, 722], [740, 710]],
+          width: 2.0,
+          dash: [5, 3],
+          smooth: true,
+        },
+        // Submarine aquatic corridor between Lake Limna, Ayuntamiento Submarine grotto & Mainframe Tunnels
+        {
+          points: [[946, 602], [948, 656], [948, 704], [898, 674], [856, 666]],
+          width: 1.9,
+          dash: [4, 3],
+          smooth: true,
+        },
+      ],
+      markers: [
+        { at: [452, 688], r: 4.5, kind: "junction" },
+        { at: [557, 727], r: 4.2, kind: "junction" },
+        { at: [740, 710], r: 4.5, kind: "junction" },
+        { at: [948, 704], r: 4.5, kind: "junction" },
+        { at: [488, 796], r: 4.8, kind: "junction" },
+        { at: [1284, 304], r: 4.8, kind: "junction" },
+      ],
+    },
+  ];
+
+  // Use horizon: 960 (removes retired dark-ground horizon: 958 while letting Folio/Blueprint/Ink
+  // render cleanly edge-to-edge without a horizontal groundline cutting through space).
   const geography = {
     chart: "elevation",
-    horizon: 958,
+    horizon: 960,
     allEstimated: true,
+    overlays,
     structures: scene.structures,
     lines: scene.lines,
     note: sheet.note,
     sources: resolveCitations(groupData, sheet.sources),
   };
 
+  // Filter retired story-caption tells in-memory so tagSheet / tellNames bind strictly
+  // to the reference titles standing on the modernized plate without mutating sources/.
+  const activeTells = Object.fromEntries(
+    Object.entries(sheet.wording?.tells || {}).filter(([k]) => k === "cap-long-sun" || k === "cap-rotating-shade"),
+  );
+  const tagGroup = {
+    ...groupData,
+    sheets: {
+      ...groupData.sheets,
+      [SHEET_ID]: { ...sheet, wording: { ...sheet.wording, tells: activeTells } },
+    },
+  };
+
   // Tag solo routes, tours, places.ids, and places.about BEFORE appending character_groups
   const books = bookEntries.map((b) => b.doc);
-  tagSheet(groupData, SHEET_ID, { geography, places, books });
+  tagSheet(tagGroup, SHEET_ID, { geography, places, books });
 
-  // 4. Attach the 4 canonical character_groups dynamically into each matching book!
-  // Deduplicate group stop trails to crisp chronological milestones so group overlays remain
-  // legible rather than tangling into 39-stop ping-pong spiderwebs.
+  // 4. Attach the 4 canonical character_groups dynamically into each matching book
   const MACRO_RETURN_STOPS = new Set([
     "Endroad",
     "Great Pas’s Godling Bridge",
@@ -722,7 +825,7 @@ function generate(outBase) {
       bk.doc.routes.push({
         name: cg.label,
         entity_id: cg.entity_id,
-        tint: GROUP_TINT[cg.id] || "#5c92ba",
+        tint: GROUP_TINT[cg.id] || "#386890",
         note: shortNote(cg.note, 44),
         refs: bk.src.refs([...refIds]),
         stops: cleanStops,
@@ -731,9 +834,7 @@ function generate(outBase) {
     }
   }
 
-  // Refresh places.about with all tour stops & routes present, then assign distinct canonical
-  // click-notes for Axial Long Sun and Rotating Shade grounded in Nightside Ch. 3–4 & Exodus Ch. 16.
-  tellNames(groupData, SHEET_ID, places, books);
+  tellNames(tagGroup, SHEET_ID, places, books);
   places.about = places.about || {};
   places.about["Axial Long Sun"] = {
     note: say("about-long-sun"),
@@ -771,6 +872,7 @@ function generate(outBase) {
     [475, 760, 155, 140], // Lander Bays silo
     [80, 360, 130, 220],  // West Pole portal
     [1215, 200, 135, 220], // East Pole Mainframe apse
+    [526, 850, 348, 96],  // Museum title plaque
   ];
   const bad = misdrawn({ geography, places, buildings }).filter((m) => /plain rectangle/.test(m));
   if (bad.length) {
@@ -809,7 +911,7 @@ function generate(outBase) {
   const visits = books.reduce((n, b) => n + b.routes.reduce((m, r) => m + (r.visits?.length || 0), 0), 0);
   const routeCount = books.reduce((n, b) => n + b.routes.length, 0);
   console.log(
-    `[${SHEET_ID}] wrote ${dir} | structures=${scene.structures.length} lines=${scene.lines.length} passages=${passages.length} books=${books.length} routes=${routeCount} visits=${visits} | plate=${(stats.bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip (limit ${stats.limit / 1024} KiB)`,
+    `[${SHEET_ID}] wrote ${dir} | structures=${scene.structures.length} lines=${scene.lines.length} overlays=${overlays.length} passages=${passages.length} books=${books.length} routes=${routeCount} visits=${visits} | plate=${(stats.bytes / 1024).toFixed(1)} KiB raw / ${(gzipBytes / 1024).toFixed(1)} KiB gzip (limit ${stats.limit / 1024} KiB)`,
   );
   return {
     dir,
@@ -818,6 +920,7 @@ function generate(outBase) {
     gzipBytes,
     structures: scene.structures.length,
     lines: scene.lines.length,
+    overlays: overlays.length,
     passages: passages.length,
     routes: routeCount,
     visits,

@@ -256,8 +256,9 @@ var _MR = (() => {
     frame: world,
     focused: world,
 
-    // Display configurator
+    // Display configurator & dynamic map overlays
     displayOpts: { ...DEFAULT_DISPLAY },
+    activeOverlaysBySheet: new Map(),
 
     // Dynamic visual-forms state (Tier 1 structural + Tier 2 live playhead)
     dynamicView: null,
@@ -608,6 +609,7 @@ var _MR = (() => {
     fm: "forms",
     ds: "dissolve",
     ft: "fit",
+    ov: "overlays",
     with: "with",
   };
   const KEY_TO_SHORT_PARAM = Object.fromEntries(
@@ -836,6 +838,12 @@ var _MR = (() => {
       }
     }
 
+    // Non-default active map overlays
+    const ovParam = MR.serializeOverlayParam(w);
+    if (ovParam) {
+      segs.push("ov:" + ovParam.split(",").map(encodeURIComponent).join(","));
+    }
+
     // Side-by-side companion sheet
     if (MR.splitActive && MR.splitSheetId) {
       segs.push("with:" + encodeURIComponent(MR.splitSheetId));
@@ -846,6 +854,65 @@ var _MR = (() => {
     const camSuffix = cam ? `@${cam.x},${cam.y},${cam.z}` : "";
 
     return "#" + segs.join("/") + camSuffix;
+  };
+
+  // ── Dynamic map overlay state & URL hash persistence ──
+
+  MR.activeOverlaysFor = function activeOverlaysFor(sheet) {
+    const list = sheet?.geography?.overlays;
+    if (!Array.isArray(list) || !list.length) return null;
+    let state = MR.activeOverlaysBySheet.get(sheet.id);
+    if (!state) {
+      state = {};
+      for (const ov of list) state[ov.id] = ov.defaultOn !== false;
+      MR.activeOverlaysBySheet.set(sheet.id, state);
+    }
+    return state;
+  };
+
+  MR.serializeOverlayParam = function serializeOverlayParam(sheet = MR.data) {
+    const list = sheet?.geography?.overlays;
+    if (!Array.isArray(list) || !list.length) return "";
+    const state = MR.activeOverlaysFor(sheet);
+    if (!state) return "";
+    let differs = false;
+    const activeIds = [];
+    for (const ov of list) {
+      const defOn = ov.defaultOn !== false;
+      const curOn = state[ov.id] !== false;
+      if (curOn !== defOn) differs = true;
+      if (curOn) activeIds.push(ov.id);
+    }
+    if (!differs) return "";
+    return activeIds.length ? activeIds.join(",") : "none";
+  };
+
+  MR.hydrateOverlaysFromParam = function hydrateOverlaysFromParam(sheet, raw) {
+    const list = sheet?.geography?.overlays;
+    if (!Array.isArray(list) || !list.length) return null;
+    const val = String(raw ?? "").trim();
+    if (!val) return null;
+    const state = {};
+    if (val === "none") {
+      for (const ov of list) state[ov.id] = false;
+    } else {
+      const wanted = new Set(val.split(",").map((s) => s.trim()).filter(Boolean));
+      for (const ov of list) state[ov.id] = wanted.has(ov.id);
+    }
+    MR.activeOverlaysBySheet.set(sheet.id, state);
+    return state;
+  };
+
+  MR.syncOverlayUrlHash = function syncOverlayUrlHash({ replace = true } = {}) {
+    if (!MR.data || MR._syncingHash) return;
+    const route = MR.parseHashRoute?.();
+    const params = route && route.worldId === MR.data.id ? { ...route.params } : {};
+    const ovParam = MR.serializeOverlayParam(MR.data);
+    delete params.ov;
+    if (ovParam) params.overlays = ovParam;
+    else delete params.overlays;
+    if (MR.splitActive && MR.splitSheetId) params.with = MR.splitSheetId;
+    MR.updateUrlHash(MR.data.id, { replace, params });
   };
 
   // ── Names that stay the same when a list is reordered ──

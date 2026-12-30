@@ -93,8 +93,8 @@ test("a check that looked at no sheet fails and says so", () => {
 
 test("a group whose chapters cannot be compared does not pass", () => {
   const run = (...args) => require("node:child_process").spawnSync(process.execPath, ["tools/cite-check.js", ...args], { cwd: require("node:path").resolve(__dirname, ".."), encoding: "utf8" });
-  const none = run("--group", "malazan");
+  const none = run("--group", "dune");
   assert.equal(none.status, 1);
-  assert.match(none.stdout, /NOT RUN for \d+: malazan has no volumes and units/);
+  assert.match(none.stdout, /NOT RUN for \d+: dune has no volumes and units/);
   assert.doesNotMatch(run("--group", "sorcerers-house").stdout, /NOT RUN/);
 });

@@ -3,6 +3,32 @@
   "group": "dracula",
   "candidates": [
     {
+      "id": "dracula-timeline",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Fifty boxes leave the castle at the end of June. Where does each of them end, and how does the last one come home?",
+      "form": "timeline:chronicle",
+      "tier": "timeline",
+      "idea": "An engraved multi-axis chronicle of Dracula from May to November across four parallel narrative threads—Jonathan Harker, Mina and Lucy, the doctors and their friends, and the Count and his fifty boxes—tracking the Demeter voyage, Lucy Westenra’s siege at Whitby and Hillingham, the cleansing of Carfax and London, and the three-prong chase to the Borgo Pass.",
+      "decision": "admitted",
+      "reason": "The boxes are what the hunters chase, and a reader loses count of them. In one ring they can be counted, the voyage out and the flight home answer each other, and Lucy’s September lies between."
+    },
+    {
+      "id": "dracula-map",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "How do Jonathan Harker, Count Dracula, Mina Harker, Van Helsing, and their companions cross Europe, Britain, and the seas between Castle Dracula and London?",
+      "form": "land",
+      "tier": "atlas",
+      "idea": "An engraved continental reference map of Britain, Europe, the Carpathians, the Black Sea, and the Mediterranean–Atlantic shipping corridor, showing real coastlines, rivers, mountain ranges, 1890s trunk railways, coach roads, and sea lanes so each traveller’s unbroken journey layers dynamically in the reader.",
+      "decision": "admitted",
+      "reason": "A reference continental map lets readers layer Jonathan Harker, Count Dracula, Mina, Van Helsing, and the Council of Six dynamically from Exeter and Whitby to the Borgo Pass without baking story clutter onto the ground."
+    },
+    {
       "id": "dracula-castle",
       "level": "volume",
       "work_ids": [
@@ -10,6 +36,7 @@
       ],
       "question": "How do the rooms of Castle Dracula hang together, and which ways are open to a prisoner?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "Castle Dracula stands cut open on its rock in moonlight, seen from the south. Jonathan leans out of the look-out, and one storey below him the Count creeps down the wall head first. In the ladies’ wing three women stand in the moonbeams. A winding stair runs from the Count’s room down to a dark chapel with fifty boxes of earth.",
       "decision": "admitted",
       "reason": "Everybody who reads the first four chapters tries to picture this house. The book says which window lies above, below and beside which, and nobody has drawn that. Climb, rooms, women and boxes stand in one picture that can be walked through."
@@ -22,21 +49,10 @@
       ],
       "question": "What does Mina see across the harbour at one in the morning, and why can she not be there in time?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "Whitby lies in moonlight between its two cliffs. On the far one, in a band of light as sharp as a sword-cut, Lucy sits white on the seat among the graves, and something dark bends over her. Mina stands on the near cliff with the whole harbour between them. Below the churchyard the Demeter still lies on the sand.",
       "decision": "admitted",
       "reason": "The best-known English scene of the book depends on one view and one long way round, and a reader who does not know the town cannot see it. The place is real, so the picture can be true as well as frightening."
-    },
-    {
-      "id": "dracula-timeline",
-      "level": "volume",
-      "work_ids": [
-        "dracula"
-      ],
-      "question": "Fifty boxes leave the castle at the end of June. Where does each of them end, and how does the last one come home?",
-      "form": "timeline:cycle",
-      "idea": "From May to November the year bends into one ring of country. Fifty boxes of earth go out from the castle, over the night sea in the Demeter, to Whitby and to Carfax. One by one they are made harmless and grow light, until a single dark box hurries home through the snow to a red sunset.",
-      "decision": "admitted",
-      "reason": "The boxes are what the hunters chase, and a reader loses count of them. In one ring they can be counted, the voyage out and the flight home answer each other, and Lucy’s September lies between."
     },
     {
       "id": "dracula-dossier",
@@ -46,6 +62,7 @@
       ],
       "question": "What goes on in the asylum while the five men count the boxes in the house next door?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "Two houses stand side by side at night with a high wall between them. In the dark chapel of Carfax five men with lamps on their breasts count twenty-nine boxes, and rats come out of the floor. In the lit house that they have left, Renfield opens his window to the Count, and at Mina’s bed the mist stands up like a pillar with red eyes.",
       "decision": "admitted",
       "reason": "Three people tell this one night in three chapters, and few readers notice that they tell the same hour. Side by side the two houses show at once that the hunters look for the Count while he is in their home."
@@ -58,6 +75,7 @@
       ],
       "question": "How do a steam launch, two riders and a carriage find one box in the Carpathians before the sun goes down?",
       "form": "elevation",
+      "tier": "atlas",
       "idea": "The sun goes down beside the castle, and one blade of its light falls into the snow. Mina and Van Helsing stand on a rock and look down: a black chest on a wagon, riders all round it, and four more riders who come up from two sides. Behind the mountains on the left it is still May. On the right a launch, a boat, horses and a carriage are under way through November to this one place.",
       "decision": "admitted",
       "reason": "Most maps of the book show all Europe and stop being useful where the chase begins. This one stays on the ground of the last week, where three parties take three ways, and joins it to the first ride. The rivers and the pass explain why they split up."
@@ -346,6 +364,16 @@
       "better": "dracula-dossier",
       "worse": "dracula",
       "reason": "That the Count is in their own house while they search his is the best discovery in the set. The map tells of a chase whose end every reader remembers."
+    },
+    {
+      "better": "dracula-castle",
+      "worse": "dracula-map",
+      "reason": "Castle Dracula’s cliffside rooms cannot be looked up in any real atlas, while the European reference map anchors all eight solo journeys cleanly across railways and seas."
+    },
+    {
+      "better": "dracula-map",
+      "worse": "dracula-europe",
+      "reason": "A reference continental map with dynamic solo paths and the Council of Six serves every chapter cleanly without baking one static railway diagram onto the ground."
     },
     {
       "better": "dracula",

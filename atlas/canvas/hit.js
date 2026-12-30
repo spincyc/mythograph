@@ -459,7 +459,7 @@
     if (hasPeer) {
       if (peer.eventIds?.size && AC.drawTimelinePeerHighlights) {
         const tlGeom = opts.geom || dynOv?.geom || (opts.data && map ? map.prepareWorld(opts.data, undefined, { maxLod: 0, dynamicView: dynView || undefined }) : null);
-        if (tlGeom) AC.drawTimelinePeerHighlights(ctx, c, tlGeom, peer, unit, opts.zoomRatio || 1);
+        if (tlGeom) AC.drawTimelinePeerHighlights(ctx, c, tlGeom, peer, unit, opts.zoomRatio || 1, opts);
       }
       if (peer.routeIndices?.size && journeyLayout) {
         ctx.save();
@@ -843,13 +843,41 @@
       } else if (diagramGeom._chart === "timeline" && diagramGeom.events) {
         const tol = Math.max(9 / scale, Math.min(6, 6 / Math.pow(Math.max(1, zoomRatio), 0.45)));
         const lodTol = Math.min(tol, Math.max(5.5 / scale, 3.8));
+        const evList = diagramGeom.events;
+        const evLen = evList.length;
+
+        // Build cached 40x40 spatial hit grid on large timelines (> 128 events) so Malazan-scale (16,965 events) hitTest runs <0.1ms/call.
+        let hitGrid = diagramGeom._hitGrid;
+        if (evLen > 128 && (!hitGrid || hitGrid.len !== evLen)) {
+          const CELL = 40;
+          const gW = Math.ceil(world[2] / CELL) + 1;
+          const gH = Math.ceil(world[3] / CELL) + 1;
+          const ptBuckets = new Array(gW * gH);
+          const restingEvents = [];
+          const staticBoxEvents = [];
+          for (let i = 0; i < evLen; i++) {
+            const ev = evList[i];
+            if (!ev._lodDetail) restingEvents.push(ev);
+            else if (ev._labelBox || ev._hitBox) staticBoxEvents.push(ev);
+            if (!ev.at) continue;
+            const gx = Math.max(0, Math.min(gW - 1, Math.floor(ev.at[0] / CELL)));
+            const gy = Math.max(0, Math.min(gH - 1, Math.floor(ev.at[1] / CELL)));
+            const bi = gy * gW + gx;
+            const b = ptBuckets[bi];
+            if (!b) ptBuckets[bi] = [ev];
+            else b.push(ev);
+          }
+          hitGrid = { CELL, gW, gH, ptBuckets, restingEvents, staticBoxEvents, len: evLen };
+          diagramGeom._hitGrid = hitGrid;
+        }
+
         // Pass 1: nearest event marker center within tolerance (tighter radius on micro LOD dots so they never steal clicks from adjacent 1x labels).
         let bestEv = null;
         let bestD2 = Infinity;
-        for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
-          const ev = diagramGeom.events[i];
-          if (ev._hidden || !ev.at) continue;
-          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
+        const testEvPt = (ev) => {
+          if (ev._hidden || !ev.at) return;
+          if (ev._lodDetail && ev._liveVisible === false) return;
+          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) return;
           const rTol = ev._lodDetail ? lodTol : tol;
           const dx = wx - ev.at[0], dy = wy - ev.at[1];
           const d2 = dx * dx + dy * dy;
@@ -857,8 +885,26 @@
             bestD2 = d2;
             bestEv = ev;
           }
+        };
+        if (hitGrid) {
+          const { CELL, gW, gH, ptBuckets } = hitGrid;
+          const gx0 = Math.max(0, Math.min(gW - 1, Math.floor((wx - tol) / CELL)));
+          const gx1 = Math.max(0, Math.min(gW - 1, Math.floor((wx + tol) / CELL)));
+          const gy0 = Math.max(0, Math.min(gH - 1, Math.floor((wy - tol) / CELL)));
+          const gy1 = Math.max(0, Math.min(gH - 1, Math.floor((wy + tol) / CELL)));
+          for (let gy = gy0; gy <= gy1; gy++) {
+            const rowOff = gy * gW;
+            for (let gx = gx0; gx <= gx1; gx++) {
+              const b = ptBuckets[rowOff + gx];
+              if (!b) continue;
+              for (let i = b.length - 1; i >= 0; i--) testEvPt(b[i]);
+            }
+          }
+        } else {
+          for (let i = evLen - 1; i >= 0; i--) testEvPt(evList[i]);
         }
         if (bestEv) return { kind: "tevent", event: bestEv, geom: diagramGeom };
+
         // Pass 1b: numbered cluster ring hit test (fixes dead zoom-1 clusters!).
         if (diagramGeom.clusters?.length) {
           for (let i = diagramGeom.clusters.length - 1; i >= 0; i--) {
@@ -873,38 +919,71 @@
             }
           }
         }
+
         // Pass 2: exact label rectangle hit test (prefers live zoomed _liveLabelBox, then _labelBox / _hitBox).
         const pad = Math.min(3 / scale, 2.5);
-        for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
-          const ev = diagramGeom.events[i];
-          if (ev._hidden || !ev.at) continue;
-          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
+        const testEvBox = (ev) => {
+          if (ev._hidden || !ev.at) return false;
+          if (ev._lodDetail && ev._liveVisible === false) return false;
+          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) return false;
           const lb = ev._liveLabelBox || ev._labelBox || ev._hitBox;
-          if (lb && wx >= lb[0] - pad && wx <= lb[2] + pad && wy >= lb[1] - pad && wy <= lb[3] + pad) {
-            return { kind: "tevent", event: ev, geom: diagramGeom };
+          return Boolean(lb && wx >= lb[0] - pad && wx <= lb[2] + pad && wy >= lb[1] - pad && wy <= lb[3] + pad);
+        };
+        if (hitGrid && evLen > 512) {
+          const liveLbl = diagramGeom._liveLabeledEvents;
+          if (liveLbl) {
+            for (let i = liveLbl.length - 1; i >= 0; i--) {
+              if (testEvBox(liveLbl[i])) return { kind: "tevent", event: liveLbl[i], geom: diagramGeom };
+            }
+          }
+          const restEvs = hitGrid.restingEvents;
+          for (let i = restEvs.length - 1; i >= 0; i--) {
+            if (testEvBox(restEvs[i])) return { kind: "tevent", event: restEvs[i], geom: diagramGeom };
+          }
+          if (!liveLbl && hitGrid.staticBoxEvents.length) {
+            const stEvs = hitGrid.staticBoxEvents;
+            for (let i = stEvs.length - 1; i >= 0; i--) {
+              if (testEvBox(stEvs[i])) return { kind: "tevent", event: stEvs[i], geom: diagramGeom };
+            }
+          }
+        } else {
+          for (let i = evLen - 1; i >= 0; i--) {
+            if (testEvBox(evList[i])) return { kind: "tevent", event: evList[i], geom: diagramGeom };
           }
         }
-        if (showNetworks && diagramGeom.links) {
+
+        // Pass 3: zero-allocation link hit test (lodLinks then resting links; avoids spread-array allocation on every mousemove!).
+        if (showNetworks && (diagramGeom.links?.length || diagramGeom.lodLinks?.length)) {
           const lTol = Math.max(7 / scale, 5);
           const lTolSq = lTol * lTol;
-          const allLinks = zoomRatio > 1.05 && diagramGeom.lodLinks?.length ? [...diagramGeom.links, ...diagramGeom.lodLinks] : diagramGeom.links;
-          for (let i = allLinks.length - 1; i >= 0; i--) {
-            const l = allLinks[i];
-            if (l._hidden && !l._lodDetail) continue;
-            if (l._lodDetail && !l._liveVisible) continue;
-            if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
-            if (l.mid) {
-              const dx = wx - l.mid[0], dy = wy - l.mid[1];
-              if (dx * dx + dy * dy <= (lTol + 2) * (lTol + 2)) return { kind: "tlink", link: l, geom: diagramGeom };
-            }
-            const pts = l.pts;
-            if (!pts || pts.length < 2) continue;
-            for (let j = 1; j < pts.length; j++) {
-              if (distToSegSqVal(wx, wy, pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]) <= lTolSq) {
-                return { kind: "tlink", link: l, geom: diagramGeom };
+          const midTolSq = (lTol + 2) * (lTol + 2);
+          const testLinkList = (list) => {
+            if (!list?.length) return null;
+            for (let i = list.length - 1; i >= 0; i--) {
+              const l = list[i];
+              if (l._hidden && !l._lodDetail) continue;
+              if (l._lodDetail && !l._liveVisible) continue;
+              if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
+              if (l.mid) {
+                const dx = wx - l.mid[0], dy = wy - l.mid[1];
+                if (dx * dx + dy * dy <= midTolSq) return { kind: "tlink", link: l, geom: diagramGeom };
+              }
+              const pts = l.pts;
+              if (!pts || pts.length < 2) continue;
+              for (let j = 1; j < pts.length; j++) {
+                if (distToSegSqVal(wx, wy, pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]) <= lTolSq) {
+                  return { kind: "tlink", link: l, geom: diagramGeom };
+                }
               }
             }
+            return null;
+          };
+          if (zoomRatio > 1.05) {
+            const lodHit = testLinkList(diagramGeom._liveLodLinks !== undefined ? diagramGeom._liveLodLinks : diagramGeom.lodLinks);
+            if (lodHit) return lodHit;
           }
+          const linkHit = testLinkList(diagramGeom.links);
+          if (linkHit) return linkHit;
         }
         if (showNetworks && diagramGeom.spans) {
           for (let i = diagramGeom.spans.length - 1; i >= 0; i--) {
@@ -1083,6 +1162,8 @@
           displayOpts: disp,
           skipOrnaments,
           viewBox: stripeView,
+          ...(opts.activeOverlays !== undefined ? { activeOverlays: opts.activeOverlays } : {}),
+          ...(opts.hiddenOverlays !== undefined ? { hiddenOverlays: opts.hiddenOverlays } : {}),
           ...(dynView ? { dynamicView: dynView } : {}),
           ...(opts.activeBooks ? { activeBooks: opts.activeBooks } : {}),
           ...(opts.playhead ? { playhead: opts.playhead } : {}),
@@ -1128,10 +1209,33 @@
         drawLabelsLayer(ctx, c, labelLayout, fullView, labelScale, null, null, survey);
       }
 
+      if (chart === "timeline" && zoomRatio > 1.05 && typeof AC.drawTimelineLOD === "function") {
+        AC.drawTimelineLOD(ctx, c, data, geom, box, {
+          zoomRatio,
+          activeBooks: opts.activeBooks || null,
+          displayOpts: disp,
+          focusEventIds: opts.focusEventIds || null,
+        });
+      }
+
+      const exportPlayhead = opts.playhead !== undefined ? opts.playhead : dynView?.playhead ?? null;
+      const exportUnit = opts.unit ?? Math.min(1.12, Math.max(0.078, Math.max(bw, bh) / 1100));
+      if (exportPlayhead != null || dynView?.dialAngle != null) {
+        if (chart === "timeline" && exportPlayhead != null && typeof AC.drawTimelinePlayhead === "function") {
+          AC.drawTimelinePlayhead(ctx, c, geom, exportPlayhead, exportUnit, { displayOpts: disp });
+        } else {
+          drawDynamicOverlay(ctx, data, c, dynView || { playhead: exportPlayhead }, exportUnit, {
+            geom,
+            displayOpts: disp,
+            playhead: exportPlayhead,
+          });
+        }
+      }
+
       const routes = opts.routes || [];
       const showRoutes = !disp || disp.routes !== false;
       if (showRoutes && routes.length && trips) {
-        const unit = opts.unit ?? Math.min(1.12, Math.max(0.078, Math.max(bw, bh) / 1100));
+        const unit = exportUnit;
         const jLayout =
           opts.journeyLayout ||
           trips.compute(data, routes, c, unit, {
