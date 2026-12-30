@@ -9,6 +9,15 @@ const { typeWidth } = require("../tools/type");
 
 const root = path.resolve(__dirname, "..");
 
+function playwrightSkip() {
+  const python = process.env.PYTHON;
+  if (!python) return "Set PYTHON to an interpreter with Playwright";
+  const probe = spawnSync(python, ["-c", "import playwright"], { stdio: "ignore", timeout: 10000 });
+  if (probe.error || probe.status !== 0) return `Playwright is not installed in ${python}`;
+  return false;
+}
+const skipPlaywright = playwrightSkip();
+
 // Two small sheets with faults anyone would see: a coast crammed into one
 // corner, a title over a town, a place on the edge, and a tree whose cards
 // lie on each other.
@@ -109,7 +118,7 @@ test("review.js exits 1 while anything must be fixed, and prints JSON on request
   assert.equal(run("no-such-sheet").status, 1);
 });
 
-test("preview.py draws a sheet of one's own, whole or in part", { skip: !process.env.PYTHON && "Set PYTHON to an interpreter with Playwright" }, (t) => {
+test("preview.py draws a sheet of one's own, whole or in part", { skip: skipPlaywright }, (t) => {
   const { dir, spec } = fixture(t);
   const out = path.join(dir, "pictures");
   const done = spawnSync(process.env.PYTHON, ["tools/preview.py", "--spec", spec, "--width", "350", "--crop", "40,40,460,300", "--out", out],
@@ -340,7 +349,7 @@ test("review catches templated visit notes, floating blob coastlines, and rectan
 });
 
 test("preview can check one linked card on desktop and phone in every style",
-  { skip: !process.env.PYTHON && "Set PYTHON to an interpreter with Playwright" }, t => {
+  { skip: skipPlaywright }, t => {
     const dir = path.join(fixture(t).dir, "proof");
     const spec = "data/iliad-genealogy/map.json";
     const result = spawnSync(process.env.PYTHON, ["tools/preview.py", "--spec", spec, "--reader",
