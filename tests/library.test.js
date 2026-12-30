@@ -58,14 +58,14 @@ test("every earlier work address has one place to go in the published site", () 
 });
 
 test("the public site holds the books of data/site.json and nothing else", () => {
-  const { sheets: shown, groups } = siteBooks();
+  const { sheets: shown, groups, limits } = siteBooks();
   const { worlds, offered, bible, tours, taxonomy } = library({ published: true, vectorOnly: true });
   assert.deepEqual(worlds.map(w => w.id).sort(), [...shown].sort());
   assert.deepEqual(new Set(offered.links.register.map(w => w.sheet)).isSubsetOf(new Set(shown)), true);
   assert.deepEqual([offered.entries, bible, tours, taxonomy], [[], undefined, undefined, undefined]);
   assert.ok(offered.links.register.length >= groups.length);
   // No card has a tag unless its book is listed with a reason.
-  assert.ok(Object.values(offered.catalogue.meta).every(m => m.limited === undefined && m.cert === undefined));
+  assert.ok(Object.entries(offered.catalogue.meta).every(([title, m]) => m.limited === limits[title] && m.cert === undefined));
 
   const registry = { groups: { one: { title: "One", sheets: ["a", "b"] }, two: { title: "Two", sheets: ["c"] } } };
   const site = books => siteBooks({ version: 1, books }, registry);
