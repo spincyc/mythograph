@@ -116,6 +116,8 @@ A chart of time that can be measured, drawn like the charts of Priestley, Minard
 
 **Views.** Offer the axes that show something, in `geography.dynamic.projections`: `story` (time by world or track), `theaters` (time by place), `characters` (time by life), `volumes`, `reading-2d` (time by the order of telling), `dual` or `curve-2d` (two clocks). Lead with places when the story moves, with lives when it spans generations, and with the order of telling when the book is told out of order.
 
+**Two accounts of one instant.** Carry the same vertical through both accounts. Fix those two positions before fitting the other labels. At close range repeat the identifying letter at each end, so the relation survives a crop. Keep the chapter of the action on the ruler. A later chapter may supply the name of a man in that scene.
+
 **Every located event names its places.** Carry all `place_ids[]` of its scene in `scenes.json` through `tools/kit/source.js`, so that the map beside it lights up. If a scene has no place, say why in `no_place`. A place that is only named goes under `other_places`. Never give a reflection or an appendix a pin.
 
 **Craft.** The ruler and the lines carry the plate, and boxes do not. A lane is a pair of hairlines or a quiet tone, not a coloured ribbon. A connection is a thin line that is lighter than the names. Signs are few, small and drawn with the pen: a stroke, a ring, a cross. Names stand on the paper without a halo, in one family of type with clear steps of size.
@@ -149,6 +151,8 @@ At rest every plate of this tier shows only what is there. No way of a person, n
 **Real ground.** Take the coast and rivers from Natural Earth or a better public survey with `tools/kit/map.js` (`flat`, `conic`, `polar`, `globe`), heights from a public elevation model, and towns from the gazetteer positions in `real_geo` of the sources. Never type them into a generator.
 
 **Invented ground.** Positions come from [the ground](#one-ground), everything else from [the base](#one-base). Turn travel times into distances with one stated pace and compare them. Find a real landscape of the same rock, climate and size, look at how it was surveyed, and name it under `references`. If the book never says where north is, draw no compass and no scale bar, and say why in the `note`.
+
+**Test a sighting from the observer.** Put dividers between the two marks on the proof. A flag seen less than a quarter of a mile ahead puts a limit on the observer’s position. When a distance by boat disagrees with the chart, give the narrated run and the measured track together. Keep a compass bearing distinct from the direction to a summit chosen to represent a hill.
 
 **Zoom first, split last.** A second map earns its place when it changes the kind of picture: a street plan at four times the scale or more, a cutaway, another age of the land, or one settlement that holds more than two fifths of the main journey at twelve places or more. A map of a region takes its coast and its base from the parent. A small area at a larger scale, another world or a dream goes into a framed inset (`panels`), never into the open sea.
 
@@ -212,6 +216,8 @@ The paper behind the drawing is plain. The sky is empty paper, and the sea is a 
 
 **Real things.** Before the first line, find how such a thing was really built: the draught of a ship of that tonnage and year, the survey of a house of that kind. Its sizes go into the sources through `look.py ask`, with where they come from. Then every object is drawn from its measures. A chair is as high as a chair, and a door lets a person through.
 
+**Trace the set in ink.** Start at the object and follow each leader back to the name. Try the figure again with both layers present. A clear dimension on the bare plan can disappear under a firing sector. A leader to a hearth can look like a support when it crosses the cut timber.
+
 **A cutaway needs no story captions.** The journeys and layers tell what happened. If it has one, the caption stands within 120 units of its place or has a leader.
 
 **Build with** [`cutawaySheet`](../kit.md#sheetscutawayjs), `tools/kit/ground.js` and the pens of `tools/kit/paths.js`. The plate may weigh 320 KiB.
@@ -240,6 +246,7 @@ The measure is the engraved pedigree. The names do the work, the lines are thin 
 - **Base.** The people in their generations or parties, and descent and marriage. A name stands on the paper. A box round it has to mean something, such as a ruler or one who carries the book.
 - **Layers.** Each kind of tie that is not blood: oath, debt, love, service, killing. How the party stands in each volume.
 - **Depth.** The houses and the main names; then dates, titles and masks; then the ground for every tie.
+- Use `kind: "group"` for a crew or party at standard 4. Keep a captain’s reckoning in his name. Check arrowheads with all the ties of the set present, including in ink.
 - Order generations from top to bottom, or group by faction. Put linked people side by side; aim at less than one crossing for ten people. Couples share one mark (`unions`). A person has one place, and other names stand there too (`forms`, `capsule`).
 - The ties between bands can be seen at zoom 1, and more than half of all ties can.
 - `certainty` follows the sources: `canonical`, `inferred`, `disputed`, `false-belief`.

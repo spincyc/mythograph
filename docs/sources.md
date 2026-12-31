@@ -60,6 +60,8 @@ A plate can have every place right and still send somebody through the wrong gat
 
 - **One stop, one place.** Where a plate marks two places, a visit to both is two visits, however short the chapter. A visit that covers a fortress, a cell and a scaffold shows only the first.
 - **The stop is where they stand.** What is only seen from there, told of or dreamed is no stop. Someone who crosses a river or a wall stops at the bridge, the ferry or the gate, not at the river or the wall. If they swim, the stop is the bank they reach.
+- **Where is the ship on this leg?** Give a scene aboard a moving vessel both its place on the vessel and the stretch of water, when known. Open it against the section and the chart in turn. A man in the cross-trees over North Inlet must light both. One permanent pin for the vessel would put him back at the anchorage.
+- **A heading is evidence of direction.** Three men run towards Mizzenmast Hill. End the continuous line on the plateau where they were last seen. Resume it at the spit where they kneel. Preserve the gap even if a smooth route would be easier to draw.
 - **A way that the book names is a bearing.** “Six weeks coasting north” in a connection holds no plate to anything. Write it in `geography.bearings` too.
 - **`within_id` is what encloses a place,** never what it is near or on the way to. The reader takes a stop in the house and one in its room for the same place, and the checks do not compare the two.
 - **A milestone names the places of what it covers.** Its scene has them all in `place_ids`, the main one in `place_id`.
