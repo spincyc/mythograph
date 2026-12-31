@@ -79,10 +79,10 @@ test("Flint’s Island stays reference-only at rest with Flint’s crosses and r
   }
 });
 
-test("Chronicle covers all 135 events with place links and separates story time from reading order", () => {
+test("Chronicle covers all 137 events with place links and separates story time from reading order", () => {
   const { events, links } = timeline.geography;
-  assert.equal(events.length, 135);
-  assert.ok(events.filter((e) => Array.isArray(e.place_ids) && e.place_ids.length > 0).length >= 134);
+  assert.equal(events.length, 137);
+  assert.deepEqual(events.filter(e => !e.place_ids?.length).map(e => e.id), ["ti-narrator-opens-the-written-treasure"]);
   assert.ok(links.length >= 20);
   assert.equal(timeline.geography.axis.measures, "Story order · no time scale");
   assert.ok(timeline.geography.eras.every(e => e.clock === "order"));
@@ -90,8 +90,8 @@ test("Chronicle covers all 135 events with place links and separates story time 
   assert.ok(timeline.geography.axis.ticks.every(t => t.refs.length));
   const story = prepare(timeline.geography, { projection: "story" });
   const reading = prepare(timeline.geography, { projection: "reading" });
-  assert.equal(story.eventById.size, 135);
-  assert.equal(reading.eventById.size, 135);
+  assert.equal(story.eventById.size, 137);
+  assert.equal(reading.eventById.size, 137);
 });
 
 test("a scene aboard ship locates both the action on deck and the leg of the voyage", () => {
@@ -226,4 +226,18 @@ test("the vessel is mobile and only its launching place stays at White Rock", ()
     const e = timeline.geography.events.find(v => v.id.startsWith("ti-" + prefix));
     assert.deepEqual(e.place_ids.filter(id => ids.has(id)), [where]);
   }
+});
+
+test("a report, an inspection, a cannon shot and a later sighting have their own stations", () => {
+  const find = prefix => timeline.geography.events.find(e => e.id.startsWith("ti-" + prefix));
+  const report = find("learning-jim"), scout = find("livesey-scouts");
+  assert.deepEqual(report.place_ids, ["hispaniola-cabin", "capt-kidds-anchorage"]);
+  assert.ok(report.t < scout.t && scout.place_ids.includes("stockade"));
+  const shot = find("cannon-and-musketry"), raised = find("tom-redruth-dies"), sight = find("jim-sees-the-colours");
+  assert.equal(shot.t, find("cannon-shot-swamps").t);
+  assert.ok(!shot.place_ids.includes("flag-sighting"));
+  assert.deepEqual(sight.place_ids, ["flag-sighting"]);
+  assert.ok(shot.t < raised.t && raised.t < sight.t && sight.t < find("ben-gunn-sets-parley").t);
+  assert.ok(sight.readingOrder < raised.readingOrder);
+  assert.deepEqual(find("rowing-to-north").place_ids, ["north-inlet", "rum-cove"]);
 });
