@@ -208,7 +208,7 @@ function seabed({ soundings = [], surveyRadius: radius }, shore) {
  * returns null away from lead casts and their overlapping survey areas.
  * profile(a, b, n) includes both ends as [distance, height] in n intervals.
  */
-function relief(base, { draw = true, project = (p) => p, reserve = [] } = {}) {
+function relief(base, { draw = true, project = (p) => p, reserve = [], shoreline } = {}) {
   const { coast, verticalPerUnit } = base;
   if (!(verticalPerUnit > 0 && coast?.length)) throw Error("Relief needs coast rings and a positive verticalPerUnit");
   const [l, t, r, b] = bounds(coast.flat()), unit = Math.max(r - l, b - t) / 800;
@@ -224,7 +224,7 @@ function relief(base, { draw = true, project = (p) => p, reserve = [] } = {}) {
     return Array.from({ length: n + 1 }, (_, i) => [length * i / n, height(...lerp(a, b, i / n))]);
   };
   const model = { height, slope, depth, rivers, profile };
-  model.rows = draw ? engrave(base, model, project, reserve) : [];
+  model.rows = draw ? engrave(base, model, project, reserve, shoreline) : [];
   return model;
 }
 
@@ -465,7 +465,7 @@ function tributaries({ sample }, box, nearest) {
   }));
 }
 
-function engrave(base, model, project, reserve) {
+function engrave(base, model, project, reserve, shoreline) {
   const { coast, peaks = [], interval, isobaths = [], soundings = [], woods = [], marshes = [], seed = 1 } = base;
   if (!(interval > 0)) throw Error("Give the contour interval in height units");
   const rows = [], add = (row) => { if (row.d) rows.push(row); };
@@ -501,9 +501,10 @@ function engrave(base, model, project, reserve) {
     }
   }
 
+  const land = edges(shoreline || coast.map((ring) => ring.map(project)));
   if (woods.length) {
     const outline = (ring) => edges([ring.map(project)]);
-    const limits = woods.map(outline), fens = marshes.map(outline), land = edges(coast.map((ring) => ring.map(project)));
+    const limits = woods.map(outline), fens = marshes.map(outline);
     const rough = noise(seed + 79);
     const forest = field(box, 0.82, (x, y) => {
       if (terrain.sample(x, y) <= 0) return -1;
@@ -519,7 +520,10 @@ function engrave(base, model, project, reserve) {
     add({ role: "cover", stroke: "wood", sw: 0.23, opacity: 0.56, minZoom: 2.4, d: broken(stands, hidden, 0.14) });
   }
 
-  const lift = (x, y) => under(reserve, x, y) || (nearest && nearest(x, y, 1).d < 0.85);
+  // An interpolated height can remain positive one cell out to sea.
+  // Stop the pen inside the surveyed edge, allowing for its round cap.
+  const lift = (x, y) => under(reserve, x, y) || (nearest && nearest(x, y, 1).d < 0.85) ||
+    land(x, y, 1).d < 0.72;
   rows.push(...hachures(terrain, levels, rise, lift, boxes.slice(reserve.length), seed));
   for (const { lines, index } of levels) {
     // Closely spaced contours form a grid with the fall lines if both

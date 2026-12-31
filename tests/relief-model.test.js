@@ -81,3 +81,24 @@ test("the same base engraves deterministically, with indexed contours, graded st
   assert.ok(!reserved.some((r) => r.role === "water" && r.minZoom === 2.4));
   assert.ok(reserved.some((r) => r.role === "water" && r.maxZoom === 6));
 });
+
+test("hachures stop inside the line actually drawn for the shore", () => {
+  // The model extends to the right of this reach. The engraved bank cuts
+  // back across it and must stop the strokes even at positive heights.
+  const shoreline = [[[0, 0], [102, 0], [102, 250], [0, 250]]];
+  const { rows } = relief(base, { project, shoreline });
+  let seen = 0;
+  for (const { d } of rows.filter(r => r.role === "relief")) {
+    for (const mark of d.split("M").slice(1)) {
+      const [x, , ...steps] = mark.split(/[ l]/).map(Number);
+      let at = x;
+      assert.ok(at < 102);
+      for (let i = 0; i < steps.length; i += 2) {
+        at += steps[i];
+        assert.ok(at < 102);
+        seen++;
+      }
+    }
+  }
+  assert.ok(seen > 0);
+});
