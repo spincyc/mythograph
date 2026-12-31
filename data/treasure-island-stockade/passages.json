@@ -1,10 +1,17 @@
 [
   {
     "from": "The Stockade Woods",
+    "to": "Eastern edge of the shore wood",
+    "directed": true,
+    "names": ["Jim Hawkins"],
+    "break": "Jim makes a long detour east to the sandy spit. His return through the shore wood begins beyond the plan."
+  },
+  {
+    "from": "Eastern edge of the shore wood",
     "to": "The Stockade",
     "directed": true,
     "mode": "land",
-    "via": [[124,593.5], [152,667], [204.5,716], [274.5,719.5], [477.5,719.5], [537,716], [540.5,663.5], [530,579.5]]
+    "via": [[642,429], [610.5,464], [582.5,492], [568.5,523.5], [540.5,541]]
   },
   {
     "from": "The Stockade",
@@ -32,14 +39,24 @@
     "to": "Eastern paling",
     "directed": true,
     "mode": "land",
-    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [411,502.5], [425,464], [421.5,422]]
+    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [411,502.5], [404,464], [407.5,422]]
   },
   {
     "from": "Eastern paling",
+    "to": "Shadow at the eastern paling",
+    "directed": true,
+    "names": ["Jim Hawkins"],
+    "break": "Jim leaves for the eastern spit and the Hispaniola. He returns from North Inlet the following night."
+  },
+  {
+    "from": "Shadow at the eastern paling",
     "to": "The Block House",
     "directed": true,
     "mode": "land",
-    "via": [[421.5,422], [425,464], [411,502.5], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
+    "via": [
+      [383,436], [379.5,467.5], [393.5,492], [397,530.5], [397,548], [393.5,561], [390,561.3], [383,560.1],
+      [372.5,558.5]
+    ]
   },
   {
     "from": "The Block House",
@@ -52,11 +69,8 @@
     "from": "The Stockade",
     "to": "The Proper Landing-Place",
     "directed": true,
-    "mode": "land",
-    "via": [
-      [558,569], [621,576], [638.5,590], [726,579.5], [799.5,562], [852,555], [911.5,548], [967.5,572.5],
-      [1006,576], [1058.5,562], [1132,572.5], [1202,565.5]
-    ]
+    "names": ["Dr. Livesey"],
+    "break": "Livesey makes several trips to the schooner. On the last run his boat sinks near the landing."
   },
   {
     "from": "The Proper Landing-Place",
@@ -103,11 +117,8 @@
     "from": "The Stockade Woods",
     "to": "The Block House",
     "directed": true,
-    "mode": "land",
-    "via": [
-      [173,565.5], [222,579.5], [292,614.5], [323.5,628.5], [376,635.5], [400.5,618], [404,563.8], [390,562],
-      [383,560.1], [372.5,558.5]
-    ]
+    "names": ["Dr. Livesey"],
+    "break": "Livesey leaves to find Ben Gunn. By his dawn visit the house has changed hands."
   },
   {
     "from": "The Stockade",
@@ -129,11 +140,8 @@
     "from": "Stockade Tidal Shore",
     "to": "Trees Outside the Stockade",
     "directed": true,
-    "mode": "land",
-    "via": [
-      [1261.5,537.5], [1244,544.5], [1202,565.5], [1132,572.5], [1058.5,562], [1006,576], [967.5,572.5],
-      [911.5,548], [855.5,555], [782,569], [691,544.5]
-    ]
+    "names": ["Long John Silver"],
+    "break": "Silver is last seen in the gig at ebb tide. He comes under truce the next morning."
   },
   {
     "from": "Trees Outside the Stockade",
@@ -160,20 +168,18 @@
     "from": "Trees Outside the Stockade",
     "to": "The Block House",
     "directed": true,
-    "mode": "land",
-    "via": [
-      [586,516.5], [561.5,537.5], [516,555], [502,562], [474,570.8], [446,565.5], [425,569], [404,563.8], [390,562],
-      [383,560.1], [372.5,558.5]
-    ]
+    "names": ["Long John Silver"],
+    "break": "The storm fails. The pirates occupy the house later by agreement with Livesey."
   },
   {
-    "from": "The Strip of Wood",
+    "from": "The Block House",
     "to": "Stockade Tidal Shore",
     "directed": true,
     "mode": "land",
     "via": [
-      [911.5,548], [967.5,572.5], [1006,576], [1058.5,562], [1132,572.5], [1202,565.5], [1244,544.5],
-      [1261.5,537.5]
+      [372.5,558.5], [383,560.1], [390,562], [404,563.8], [425,569], [446,565.5], [474,570.8], [502,562], [516,555],
+      [558,569], [621,576], [638.5,590], [726,579.5], [799.5,562], [852,555], [911.5,548], [967.5,572.5],
+      [1006,576], [1058.5,562], [1132,572.5], [1202,565.5], [1244,544.5], [1261.5,537.5]
     ]
   },
   {
@@ -198,15 +204,15 @@
     "from": "Southwest corner",
     "to": "The Stockade Woods",
     "directed": true,
-    "mode": "land",
-    "via": [[477.5,719.5], [274.5,719.5], [204.5,716], [152,667], [124,593.5]]
+    "names": ["Job Anderson"],
+    "break": "Anderson retreats into the trees. Next morning he attacks from the north."
   },
   {
     "from": "The Stockade Woods",
     "to": "Middle north loophole",
     "directed": true,
     "mode": "land",
-    "via": [[145,541], [201,534], [222,537.5], [264,544.5], [292,555]]
+    "via": [[155.5,502.5], [197.5,513], [222,523.5], [264,534], [292,551.5]]
   },
   {
     "from": "Middle north loophole",
@@ -226,27 +232,73 @@
     ]
   },
   {
-    "from": "The Stockade",
-    "to": "The Stockade Knoll",
+    "from": "The Block House",
+    "to": "The Stockade",
+    "directed": true,
+    "names": ["Occupation, truce & the morning storm"],
+    "break": "The account turns from Redruth inside the house to Jim arriving at the fence."
+  },
+  {
+    "from": "South porch",
+    "to": "The Block House",
     "directed": true,
     "mode": "land",
-    "via": [[484.5,565.5], [470.5,562]]
+    "via": [[390,562], [383,560.1], [372.5,558.5]]
   },
   {
     "from": "The Block House",
+    "to": "The Stockade Woods",
+    "directed": true,
+    "names": ["Occupation, truce & the morning storm"],
+    "break": "The account turns to the boarders in the northern wood."
+  },
+  {
+    "from": "The Stockade Woods",
     "to": "Northern paling",
     "directed": true,
     "mode": "land",
-    "via": [
-      [372.5,558.5], [383,560.1], [390,562], [404,563.8], [400.5,618], [376,635.5], [323.5,628.5], [292,614.5],
-      [260.5,572.5]
-    ]
+    "via": [[155.5,502.5], [197.5,513]]
   },
   {
     "from": "Northern paling",
+    "to": "Middle north loophole",
+    "directed": true,
+    "mode": "land",
+    "via": [[264,534], [292,551.5]]
+  },
+  {
+    "from": "Middle north loophole",
+    "to": "South doorway",
+    "directed": true,
+    "names": ["Occupation, truce & the morning storm"],
+    "break": "The account turns from Anderson at the north wall to the defenders at the south door."
+  },
+  {
+    "from": "South doorway",
     "to": "East of the log-house",
     "directed": true,
     "mode": "land",
-    "via": [[260.5,523.5], [302.5,495.5], [320,481.5]]
+    "via": [[390,562], [404,563.8], [407.5,523.5], [404,495.5], [383,485]]
+  },
+  {
+    "from": "Stockade Tidal Shore",
+    "to": "Trees Outside the Stockade",
+    "directed": true,
+    "names": ["Silver’s Stormers & Occupiers"],
+    "break": "Silver is last seen in the gig at ebb tide. He comes under truce the next morning."
+  },
+  {
+    "from": "The Stockade",
+    "to": "The Stockade Woods",
+    "directed": true,
+    "names": ["Silver’s Stormers & Occupiers"],
+    "break": "The account turns to the boarders in the northern wood."
+  },
+  {
+    "from": "Middle north loophole",
+    "to": "The Block House",
+    "directed": true,
+    "names": ["Silver’s Stormers & Occupiers"],
+    "break": "The storm fails. The pirates occupy the house later by agreement with Livesey."
   }
 ]

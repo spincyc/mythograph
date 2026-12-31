@@ -39,11 +39,13 @@ const SOLO_ROUTES = [
     major: true,
     stops: [
       { id: "jim-hawkins/u0020-stockade-woods", place_id: "stockade-woods", labelKey: "vl-woods-roundshot", noteKey: "v-jim-woods", refs: ["ti-u0020"] },
+      { id: "jim-hawkins/shoreward", place_id: "east-approach", labelKey: "vl-approach", noteKey: "v-jim-approach", refs: ["ti-u0020"] },
       { id: "jim-hawkins/u0020-stockade", place_id: "stockade", labelKey: "vl-climb-in", noteKey: "v-jim-climb", refs: ["ti-u0019", "ti-u0020"] },
       { id: "jim-hawkins/u0020-block-house", place_id: "block-house", labelKey: "vl-survey-house", noteKey: "v-jim-survey", refs: ["ti-u0020", "ti-u0021"] },
       { id: "jim-hawkins/u0022-stockade-2", place_id: "east-of-house", labelKey: "vl-sortie-open", noteKey: "v-jim-sortie", refs: ["ti-u0022"] },
       { id: "jim-hawkins/u0022-block-house-3", place_id: "block-house", labelKey: "vl-return-cover", noteKey: "v-jim-cover", refs: ["ti-u0022"] },
       { id: "jim-hawkins/u0023-stockade", place_id: "east-fence", labelKey: "vl-slip-east", noteKey: "v-jim-slip", refs: ["ti-u0023"] },
+      { id: "jim-hawkins/u0028-stockade", place_id: "east-return", labelKey: "vl-return-east", noteKey: "v-jim-return", refs: ["ti-u0028"] },
       { id: "jim-hawkins/u0028-block-house", place_id: "block-house", labelKey: "vl-night-ambush", noteKey: "v-jim-ambush", refs: ["ti-u0028", "ti-u0029", "ti-u0030"] },
       { id: "jim-hawkins/u0031-stockade", place_id: "stockade", labelKey: "vl-parole-fence", noteKey: "v-jim-parole", refs: ["ti-u0031"] },
     ],
@@ -95,6 +97,8 @@ const SOLO_ROUTES = [
     stops: [
       { id: "abraham-gray/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
       { id: "abraham-gray/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-gra-strip", refs: ["ti-u0019"] },
+      { id: "abraham-gray/u0019-stockade", place_id: "stockade", labelKey: "vl-gray-fence", noteKey: "v-gra-fence", refs: ["ti-u0019"] },
+      { id: "abraham-gray/u0019-block-house", place_id: "block-house", labelKey: "vl-gray-fort", noteKey: "v-gra-fort", refs: ["ti-u0019"] },
       { id: "abraham-gray/u0019-stockade-tidal-shore-2", place_id: "stockade-tidal-shore", labelKey: "vl-tide-scout", noteKey: "v-gra-tide", refs: ["ti-u0019"] },
       { id: "abraham-gray/u0022-block-house", place_id: "block-house", labelKey: "vl-north-ports", noteKey: "v-gra-north", refs: ["ti-u0020", "ti-u0022"] },
       { id: "abraham-gray/u0022-stockade-2", place_id: "east-of-house", labelKey: "vl-fells-anderson", noteKey: "v-gra-anderson", refs: ["ti-u0022"] },
@@ -107,7 +111,7 @@ const SOLO_ROUTES = [
     stops: [
       { id: "squire-trelawney/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
       { id: "squire-trelawney/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-tre-strip", refs: ["ti-u0019"] },
-      { id: "squire-trelawney/u0019-block-house", place_id: "block-house", labelKey: "vl-north-ports", noteKey: "v-tre-watch", refs: ["ti-u0019", "ti-u0020"] },
+      { id: "squire-trelawney/u0019-block-house", place_id: "block-house", labelKey: "vl-tre-watch", noteKey: "v-tre-watch", refs: ["ti-u0019", "ti-u0020"] },
       { id: "squire-trelawney/u0022-stockade", place_id: "knoll", labelKey: "vl-fire-basket", noteKey: "v-tre-fire", refs: ["ti-u0022"] },
       { id: "squire-trelawney/u0022-block-house", place_id: "block-house", labelKey: "vl-north-marksman", noteKey: "v-tre-north", refs: ["ti-u0022"] },
     ],
@@ -174,9 +178,12 @@ const SOLO_ROUTES = [
 const TOUR_STOP_SPEC = {
   "stk-siege/redruth-flag": { place_id: "block-house", labelKey: "tl-redruth-flag" },
   "stk-siege/survey": { place_id: "stockade", labelKey: "tl-survey" },
-  "stk-siege/parley": { place_id: "knoll", labelKey: "tl-parley" },
+  "stk-siege/parley": { place_id: "truce-porch", labelKey: "tl-parley" },
   "stk-siege/stations": { place_id: "block-house", labelKey: "tl-stations" },
+  "stk-siege/volley": { place_id: "stockade-woods", labelKey: "tl-volley" },
   "stk-siege/breach": { place_id: "north-fence", labelKey: "tl-breach" },
+  "stk-siege/middle": { place_id: "middle-slit", labelKey: "tl-middle" },
+  "stk-siege/door": { place_id: "south-door", labelKey: "tl-door" },
   "stk-siege/sortie": { place_id: "east-of-house", labelKey: "tl-sortie" },
   "stk-camp/captured": { place_id: "block-house", labelKey: "tl-captured" },
   "stk-camp/morgans-knife": { place_id: "knoll", labelKey: "tl-knife" },
@@ -194,10 +201,29 @@ const GROUP_STOPS = {
   "stockade-besiegers": [
     { place_id: "stockade-tidal-shore", labelKey: "gl-mut-tide", noteKey: "cg-mut-tide", refs: ["ti-u0019"] },
     { place_id: "trees", labelKey: "gl-mut-trees", noteKey: "cg-mut-trees", refs: ["ti-u0021"] },
-    { place_id: "stockade", labelKey: "gl-mut-palisade", noteKey: "cg-mut-palisade", refs: ["ti-u0021", "ti-u0022"] },
+    { place_id: "stockade", labelKey: "gl-mut-palisade", noteKey: "cg-mut-palisade", refs: ["ti-u0021"] },
     { place_id: "stockade-woods", labelKey: "gl-mut-woods", noteKey: "cg-mut-woods", refs: ["ti-u0022"] },
-    { place_id: "block-house", labelKey: "gl-mut-house", noteKey: "cg-mut-house", refs: ["ti-u0022", "ti-u0028", "ti-u0029", "ti-u0030", "ti-u0031"] },
+    { place_id: "middle-slit", labelKey: "gl-mut-middle", noteKey: "cg-mut-middle", refs: ["ti-u0022"] },
+    { place_id: "block-house", labelKey: "gl-mut-house", noteKey: "cg-mut-house", refs: ["ti-u0028", "ti-u0029", "ti-u0030", "ti-u0031"] },
   ],
+};
+
+// A change of viewpoint can interrupt a tour even when somebody else's
+// continuous walk joins exactly the same two stations.
+const BREAK_BEFORE = {
+  "jim-hawkins/shoreward": "gap-spit",
+  "jim-hawkins/u0028-stockade": "gap-voyage",
+  "dr-livesey/u0018-proper-landing-place-2": "gap-boat",
+  "dr-livesey/u0031-block-house": "gap-doctor",
+  "long-john-silver/u0021-trees": "gap-truce",
+  "long-john-silver/u0028-block-house": "gap-occupation",
+  "job-anderson/u0022-stockade-woods": "gap-anderson",
+  "stk-siege/survey": "gap-jim",
+  "stk-siege/volley": "gap-attack",
+  "stk-siege/door": "gap-sortie",
+  "stockade-besiegers/trees": "gap-truce",
+  "stockade-besiegers/stockade-woods": "gap-attack",
+  "stockade-besiegers/block-house": "gap-occupation",
 };
 
 // The walks and the assault follow the plan. The house cut and the long
@@ -211,9 +237,11 @@ function connections({ measures: m, plan }) {
     "truce-porch": [house, p(m.S + 3, -2.5)],
     "southwest-corner": ["stockade", p(m.south, -m.east)],
     "middle-slit": [house, p(m.N, 0)],
-    "east-fence": ["stockade", p(12, m.east)],
+    "east-fence": ["stockade", p(7, m.east)],
+    "east-return": ["stockade", p(-3, m.east)],
+    "east-approach": ["strip-of-wood", p(78, m.east)],
     "south-door": [house, p(m.S, -1.45)],
-    "north-fence": ["stockade", p(m.north, 5)],
+    "north-fence": ["stockade", p(m.north, 9)],
   };
   const legs = new Map();
   const link = (a, b, ...via) => legs.set(a + "/" + b, via);
@@ -228,42 +256,44 @@ function connections({ measures: m, plan }) {
   const slope = [p(10, -4), p(16, -3), p(24, -4.5), p(32, -2)];
   const up = [...porch, ...slope].reverse();
   const crest = [p(3, -18), p(-4, -23), p(-19, -21), p(-28, -17)];
-  const corner = [p(-76, -11), p(-68, -32), p(-53, -46), p(-33, -47), p(25, -47)];
   const copse = [p(49, 5), p(56, 11)];
   const track = [p(48, -4), p(66, -6), p(71, -10), p(96, -7), p(117, -2)];
   const path = [p(149, 2), p(165, -5), p(176, -6), p(191, -2), p(212, -5), p(232, -3)];
   const beach = [p(244, 3), p(249, 5)];
-  link(wood, "stockade", ...corner, p(42, -46), p(43, -31), p(40, -7));
+  link("stockade", wood, p(40, -7), p(43, -31), p(42, -46), p(25, -47), p(-33, -47),
+    p(-53, -46), p(-68, -32), p(-76, -11));
+  link("east-approach", "stockade", p(72, 36), p(63, 26), p(55, 18), p(51, 9), p(43, 4));
   link("stockade", house, ...up);
-  link(house, "east-of-house", ...porch, p(5, 9), p(4, 17), p(-2, 20));
-  link(house, "east-fence", ...porch, p(6, 15), p(10, 26), p(9, 38));
-  link("stockade", landing, ...track, p(132, 0), ...path);
+  const eastTurn = [...porch.slice(2), p(5, 9), p(4, 17), p(-2, 20)];
+  link("south-door", "east-of-house", ...eastTurn);
+  link(house, "east-of-house", ...door, ...eastTurn);
+  link(house, "east-fence", ...porch, p(6, 15), p(4, 26), p(5, 38));
+  link("east-return", house, p(-2, 34), p(-3, 25), p(1, 18), p(2, 7), p(2, 2), p(1, -1.7),
+    p(0, -1.8), ...door.slice().reverse());
   link(landing, strip, ...path.slice().reverse());
   link(strip, house, ...track.slice().reverse(), p(m.south, 0), ...up);
   link(house, "knoll", ...porch, p(12, -3), p(16, -2));
   link(house, wood, ...porch, ...crest, p(m.north, -7), p(-62, -3));
   link(strip, "stockade", ...track.slice().reverse());
   link(house, "south-door", door[0]);
-  link(shore, "trees", ...beach.slice().reverse(), ...path.slice().reverse(), p(133, 0), p(112, -4), p(86, 3));
+  link("truce-porch", house, p(0, -2), ...door.slice().reverse());
   link("trees", "stockade", ...copse.slice().reverse());
   link("stockade", "truce-porch", ...slope.slice().reverse(), p(4, -2.5));
   link("truce-porch", "trees", ...slope, p(m.south, 0), ...copse);
-  link("trees", house, ...copse.slice().reverse(), p(m.south, 0), ...up);
-  link(strip, shore, ...path, ...beach);
   link("stockade", shore, ...track, p(132, 0), ...path, ...beach);
   link(shore, house, ...beach.slice().reverse(), ...path.slice().reverse(), p(132, 0),
     ...track.slice().reverse(), p(m.south, 0), ...up);
   link(strip, "southwest-corner", p(104, -7), p(85, -18), p(68, -35), p(49, -43));
-  link("southwest-corner", wood, ...corner.slice().reverse());
-  link(wood, "middle-slit", p(-70, 4), p(-54, 6), extra["north-fence"][1], p(-36, 3), p(-28, 0));
+  const rush = [p(-67, 15), p(-55, 12)];
+  const climb = [p(-36, 6), p(-28, 1)];
+  link(wood, "north-fence", ...rush);
+  link("north-fence", "middle-slit", ...climb);
+  link(wood, "middle-slit", ...rush, extra["north-fence"][1], ...climb);
   link("middle-slit", "east-of-house", p(m.N - 3, 3), p(m.N - 3, 16), p(-19, 20));
-  link("stockade", "knoll", p(27, -3), p(23, -2));
-  link(house, "north-fence", ...porch, ...crest, p(-37, -5));
-  link("north-fence", "east-of-house", p(-37, 9), p(-25, 17), p(-20, 21));
   return { extra, passage, p, porch };
 }
 
-function layers(sheet, { measures: m, section }, { extra, p, porch }) {
+function layers(sheet, { measures: m, section }, { extra, p, porch, passage }) {
   const header = id => {
     const { label, note } = sheet.plate.layers.find(row => row.id === id);
     return { id, label, note, defaultOn: false };
@@ -299,10 +329,11 @@ function layers(sheet, { measures: m, section }, { extra, p, porch }) {
     assault.lines.push({ points, width: 2.1, dash },
       { points: [tip(-4), [x,y], tip(4)], width: 2.1, dash: solid });
   };
-  arrow([p(-67, 19), p(-55, 14), p(m.north, 11), p(-35, 7), p(-28, 1), p(m.N, 0)]);
-  arrow([p(-64, -7), p(m.north, -9), p(-34, -12), p(-23, -13), p(m.N - 1, -17), p(-12, -19), p(5, -17), p(4, -4)]);
-  arrow([p(-62, 31), p(m.north, 25), p(-33, 23), p(-24, 19), p(-17, 18), p(m.mid - 2, m.E + 4)]);
-  arrow([...porch, p(5, 9), p(4, 17), p(-2, 20), extra["east-of-house"][1]], [6, 3]);
+  arrow([...passage("stockade-woods", "middle-slit"), extra["middle-slit"][1]]);
+  arrow([p(-64, -7), p(m.north, -9), p(-34, -12), p(-23, -13), p(m.N - 1, -17),
+    p(-12, -19), p(3, -17), p(2, -7), extra["south-door"][1]]);
+  arrow([p(-62, 31), p(m.north, 25), p(-33, 23), p(-24, 19), p(-19, 18), p(m.slit.east[0], m.E)]);
+  arrow([...passage("block-house", "east-of-house"), extra["east-of-house"][1]], [6, 3]);
   arrow([porch[1], porch[2], p(6, -6), p(15, -11)], [6, 3]);
   return [watch, assault];
 }
@@ -444,9 +475,14 @@ function generate(outDir) {
   const ids = { ...places.ids };
   for (const id of Object.keys(paths.extra)) ids[placeName(id)] = id;
   const passages = [], walked = new Set();
-  for (const { stops } of routes) {
+  for (const { name, stops, visits } of routes) {
     for (let i = 1; i < stops.length; i++) {
       const from = stops[i-1], to = stops[i], key = ids[from] + "/" + ids[to];
+      const gap = BREAK_BEFORE[visits[i].id];
+      if (gap) {
+        passages.push({ from, to, directed: true, names: [name], break: curly(cap[gap]) });
+        continue;
+      }
       if (walked.has(key)) continue;
       walked.add(key);
       const via = paths.passage(ids[from], ids[to]);
