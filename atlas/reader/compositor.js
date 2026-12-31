@@ -1134,6 +1134,14 @@
     return [-x / s, -y / s, MR.viewW / s, MR.viewH / s];
   }
 
+  function selectedTrack() {
+    const g = MR.data?.geography;
+    if (g?.standard !== 4 || g.chart !== "timeline") return;
+    const state = MR.activeOverlaysFor?.(MR.data);
+    const layers = (g.overlays || []).filter(layer => state?.[layer.id]);
+    if (layers.length === 1 && layers[0].track_ids?.length === 1) return layers[0].track_ids[0];
+  }
+
   // A phone opens on a full screen of picture, at a size that can be read.
   // The whole sheet is one tap away on the fit button.
   function openOnPhone() {
@@ -1183,6 +1191,18 @@
     // principal figures or on the middle of what is charted.
     const geom = g.nodes || g.events ? MR.getCurrentGeom?.() : null;
     const drawn = [...(geom?.nodeById || geom?.eventById || new Map()).values()].filter((m) => Number.isFinite(m.at?.[0]));
+    // A single account may begin well into the story. Centre its marks if
+    // they fit, otherwise open on its first one at the usual reading scale.
+    const track = selectedTrack();
+    if (track) {
+      const xs = drawn.filter(e => (e._sourceTrack ?? e.track) === track).map(e => e.at[0]);
+      if (xs.length) {
+        const first = Math.min(...xs), last = Math.max(...xs);
+        const left = last - first <= w ? (first + last - w) / 2 : first - w * 0.3;
+        MR.openFrame = [clamp(left, 0, world[2] - w), 0, w, h];
+        return fit(MR.openFrame, false);
+      }
+    }
     const major = drawn.filter((m) => m.major);
     const marks = (g.events ? drawn : g.nodes ? (major.length ? major : drawn) : Object.values(MR.data.places.settlements || {}).map((at) => ({ at })))
       .map((m) => m.at).filter((at) => Number.isFinite(at?.[0])).sort((a, b) => a[0] - b[0]);
@@ -1666,6 +1686,10 @@
 
   MR.fit = fit;
   MR.openOnPhone = openOnPhone;
+  MR.openSelectedTrackOnPhone = () => {
+    if (window.innerWidth <= 720 && selectedTrack() && !MR.splitActive && !MR.selectedDiagHit &&
+        MR.openFrame && MR.focused === MR.openFrame && !getCameraView()) openOnPhone();
+  };
   MR.readableBox = readableBox;
   MR.roomyBox = roomyBox;
   MR.zoom = zoom;

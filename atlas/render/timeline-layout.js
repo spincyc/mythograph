@@ -9032,25 +9032,41 @@ const AtlasTimelineLayout = ((base) => {
 
   // Give each new chapter a short subject. A meeting cited in two chapters
   // can remain in the current one here and keep both citations under glass.
-  function chapterRegister(ink, track, events, names) {
+  function chapterRegister(ink, track, col, events, names) {
     const headings = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator &&
       (!names[e.locator] || names[e.locator] !== names[events[i - 1]?.locator]));
+    if (!headings.length) return;
     const depth = { minZoom: 1.6, maxZoom: 2.8 };
-    for (const size of [8.6, 8, 7.4]) {
+    const y = track.yTop, drop = 8, tight = track.yBottom - y <= 110;
+    const below = tight && events.length === 1 && events[0]._labelBox;
+    // Keep the register inside its part. Wrap long subjects before letting
+    // a leader run along the heavy rule, and aim at the nearest letter.
+    for (const size of [8.6, 8, 7.4]) for (const limit of [Infinity, 3.5 * size]) {
+      const pitch = size + 1;
       const words = headings.map((e) => {
-        const subject = names[e.locator], width = Math.max(typeW(e.locator, size, { italic: true }), subject ? typeW(subject, size) : 0);
-        return { e, subject, width: width + 6, position: e.at[0] };
+        const subject = !tight && names[e.locator];
+        const refs = setLines(e.locator, Math.max(limit, typeW(e.locator.split(" (")[0], size, { italic: true })), size, { italic: true });
+        const lines = subject ? setLines(subject, limit, size) : [];
+        const width = Math.max(widest(refs, size, { italic: true }), widest(lines, size));
+        return { refs, lines, width: width + 3, position: e.at[0] };
       });
-      if (!registerPositions(words, track.xLeft + 2, track.xRight - 2)) continue;
-      for (const { e, position, center, subject } of words) {
-        const y = track.yTop, fit = track.yBottom - y > 110;
-        if (events.length === 1 && !fit && e._labelBox) {
-          ink.text("tracks", e.locator, center, track.yBottom - 8, size, { ...depth, italic: true });
-          continue;
-        }
-        ink.line("tracks", `M${position} ${y}L${round(center)} ${round(y + 5)}`, "pen", 0.45, depth);
-        ink.text("tracks", e.locator, center, y + 13, size, { ...depth, italic: true });
-        if (fit && subject) ink.text("tracks", subject, center, y + 23, size, depth);
+      if (!registerPositions(words, col.x0 + 0.5, col.x1 - 0.5)) continue;
+      if (below) {
+        ink.text("tracks", headings[0].locator, words[0].center, track.yBottom - 8, size, { ...depth, italic: true });
+        return;
+      }
+      if (words.some(item => {
+        const { center, position, width, refs, lines } = item;
+        const half = Math.max(0, typeW(refs[0], size, { italic: true }) / 2 - 2);
+        item.end = clamp(position, center - half, center + half);
+        const bottom = y + drop + (refs.length + lines.length) * pitch + 2;
+        return Math.abs(item.end - position) > drop || events.some(({ _labelBox: b }) =>
+          b && b[1] < bottom && b[0] < center + width / 2 && b[2] > center - width / 2);
+      })) continue;
+      for (const { position, center, end, refs, lines } of words) {
+        ink.line("tracks", `M${position} ${y}L${round(end)} ${round(y + drop)}`, "pen", 0.45, depth);
+        [...refs, ...lines].forEach((line, i) => ink.text("tracks", line, center, y + drop + (i + 1) * pitch, size,
+          { ...depth, italic: i < refs.length }));
       }
       return;
     }
@@ -9416,7 +9432,10 @@ const AtlasTimelineLayout = ((base) => {
           const sides = new Map(inCell.filter(e => e.at[1] !== middle)
             .map(e => [e._sourceTrack, Math.sign(e.at[1] - middle)]));
           if (remap) projectedNames(ink, tr, col, inCell, names, sides);
-          else chronicleNames(ink, tr, col, inCell);
+          else {
+            chronicleNames(ink, tr, col, inCell);
+            chapterRegister(ink, tr, col, inCell, names);
+          }
           // On a common lane give each witness one side of the line. The
           // names, places and hit targets stay on that side at close range.
           if (sides.size === 2 && inCell.every(e => sides.has(e._sourceTrack))) {
@@ -9424,7 +9443,6 @@ const AtlasTimelineLayout = ((base) => {
               sceneRegister(ink, tr, col, inCell.filter(e => sides.get(e._sourceTrack) === side), shared, axis.ticks, side);
           } else sceneRegister(ink, tr, col, inCell, shared, axis.ticks);
         }
-        if (!remap) chapterRegister(ink, tr, row, names);
       });
     }
     if (pairs.length) compareAccounts(ink, rows, tracks, columns, names, pairs, register);

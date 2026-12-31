@@ -234,6 +234,7 @@
       () => {
         MR.clearPlateCache?.();
         MR.sharpBox = null;
+        MR.openSelectedTrackOnPhone?.();
         MR.syncOverlayUrlHash?.({ replace: true });
         MR.schedule?.(true);
       },

@@ -143,6 +143,74 @@ test("the comparison key breaks the ruling and the officers hear of Jim’s abse
   assert.match(heading.map(it => it.text).join(" "), /Learning Jim went ashore/);
 });
 
+test("chapter leaders drop clear of the rule at each chapter opening and keep the subject inside its part", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  const plate = timeline.prepare({ ...geo, standard: 4 });
+  const register = plate.engraving.filter(it => it.layer === "tracks" && it.minZoom === 1.6);
+  for (const track of plate.tracks.slice(0, -1)) {
+    const events = plate.events.filter(e => e.track === track.id).sort((a, b) => a.t - b.t);
+    for (const locator of new Set(events.map(e => e.locator))) {
+      const first = events.find(e => e.locator === locator);
+      const part = plate.eras.find(era => era.id === first.era);
+      const start = `M${first.at[0]} ${track.yTop}L`;
+      const i = register.findIndex(it => it.d?.startsWith(start));
+      assert.ok(i >= 0, locator);
+      const [x, y] = register[i].d.slice(start.length).split(" ").map(Number);
+      const drop = y - track.yTop;
+      assert.ok(drop >= 7 && Math.abs(x - first.at[0]) <= drop, locator);
+      const title = [];
+      for (const it of register.slice(i + 1)) {
+        if (!it.text || it.y >= track.yBottom) break;
+        assert.ok(it.x > part.xLeft && it.x < part.xRight && it.y > y, locator);
+        title.push(it.text);
+      }
+      assert.equal(title.join(" "), locator + " " + geo.keyLabels[locator]);
+    }
+  }
+});
+
+test("a phone opens on the officers alone, keeping the opening scene for a long or combined account", () => {
+  const compositor = require("node:fs").readFileSync(require.resolve("../atlas/reader/compositor"), "utf8");
+  const geo = { ...require("../data/treasure-island-timeline/geography.json"), standard: 4 };
+  const el = { hidden: true, offsetHeight: 48, classList: { contains: () => true } };
+  const mr = {
+    data: { geography: geo, places: {} }, world: [0, 0, 1400, 960], viewW: 390, viewH: 700,
+    $: () => el, dom: { drawer: el, main: el },
+    clamp: (x, lo, hi) => Math.max(lo, Math.min(hi, x)),
+  };
+  require("node:vm").runInNewContext(compositor, { _MR: mr, window: { innerWidth: mr.viewW }, requestAnimationFrame: () => 1 });
+  mr.updateViewMetrics = () => {};
+  for (const projection of ["story", "theaters", "characters", "reading-2d"]) {
+    const plate = timeline.prepare(geo, { projection });
+    mr.getCurrentGeom = () => plate;
+    const state = { loyalists: false, hawkins: false };
+    mr.activeOverlaysFor = () => state;
+    mr.openOnPhone();
+    const opening = mr.openFrame;
+    const officers = plate.events.filter(e => e._sourceTrack === "track-loyalists").map(e => e.at[0]);
+    assert.ok(Math.min(...officers) > opening[0] + opening[2]);
+    state.loyalists = true;
+    mr.openSelectedTrackOnPhone();
+    const [x, , w] = mr.openFrame;
+    assert.equal(w, opening[2]);
+    assert.ok(officers.every(at => x < at && at < x + w));
+    assert.ok(Math.abs(x + w / 2 - (Math.min(...officers) + Math.max(...officers)) / 2) < 0.1);
+    mr.openOnPhone();
+    assert.equal(mr.openFrame[0], x);
+    state.hawkins = true;
+    mr.openOnPhone();
+    assert.deepEqual(mr.openFrame, opening);
+    state.loyalists = false;
+    mr.openOnPhone();
+    assert.deepEqual(mr.openFrame, opening);
+    mr.x -= 100;
+    state.loyalists = true;
+    state.hawkins = false;
+    mr.openSelectedTrackOnPhone();
+    assert.deepEqual(mr.openFrame, opening, "respect a reader’s pan");
+  }
+});
+
 test("projected turns and chapter openings stay beside their own strokes and inside their part", () => {
   const geo = require("../data/treasure-island-timeline/geography.json");
   for (const projection of ["theaters", "characters"]) {
