@@ -169,3 +169,13 @@ test("a narrow crop preserves the camera's depth for both art and lettering", ()
   exportSheet(w, p, [12, 12, 140, 240], "Detail", [], 480, [], { preserveCrop: true, zoomRatio: 2.4 });
   assert.deepEqual(depths, [2.4, 2.4]);
 });
+
+test("an addressed set on a table opens at the phone reading scale", async () => {
+  const w = sheet("timeline");
+  w.geography.events = [];
+  const { mr } = reader(w);
+  let opened = 0;
+  mr.openOnPhone = () => opened++;
+  await mr.openReading("#timeline?set=approach");
+  assert.equal(opened, 1);
+});

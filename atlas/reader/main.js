@@ -532,7 +532,12 @@
         MR.updateSplitButton?.();
       }
       configure?.(target);
-      if (!same && !hasParams && !restore) MR.openOnPhone?.();
+      // Opening a layer by address on a table should leave the reader at
+      // the same legible opening scale as pressing its button. A chosen
+      // position, person or event still gets its own camera.
+      const layersOnly = g.standard === 4 && (g.events || g.nodes) && !cam &&
+        (layerSet || rawOv !== undefined) && Object.keys(params).every(k => ["style", "set", "ov", "overlays"].includes(k));
+      if (!restore && ((!same && !hasParams) || layersOnly)) MR.openOnPhone?.();
       if (restore) {
         MR.navReturnStack.pop();
         MR.renderNavBackPill();

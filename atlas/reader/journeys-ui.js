@@ -1343,11 +1343,12 @@
       if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
       const gActs = [];
       if (MR.dynamicView) {
+        const open = MR.data.geography.standard === 4;
         const inConeHere = MR.dynamicView.mode === "cone" && MR.dynamicView.focusId === n.id;
         gActs.push(
           inConeHere
-            ? `<button type="button" data-dyn-action="exit-cone" aria-pressed="true">Exit cone (Full atlas)</button>`
-            : `<button type="button" data-dyn-action="focus-cone" data-node-id="${esc(n.id)}">Focus lineage cone</button>`,
+            ? `<button type="button" data-dyn-action="exit-cone" aria-pressed="true">${open ? "Show all connections" : "Exit cone (Full atlas)"}</button>`
+            : `<button type="button" data-dyn-action="focus-cone" data-node-id="${esc(n.id)}">${open ? "Focus connections" : "Focus lineage cone"}</button>`,
         );
         const bandId = n.band || n._bandObj?.id || "";
         if (bandId && !(MR.dynamicView.mode === "panel" && MR.dynamicView.panelId === bandId)) {
