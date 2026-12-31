@@ -154,7 +154,9 @@ function findVisualViolations(value, fileLabel = "<source>") {
       const words = /^\$\.wording\.\w+$/.test(loc); // here a key only names a text, so it may be called "night"
       for (const [key, val] of Object.entries(node)) {
         const nextLoc = loc ? `${loc}.${key}` : key;
-        if (FORBIDDEN_VISUAL_KEYS.has(key) && !(words && typeof val === "string")) {
+        // The base names its unit or explains what the ruler means in words.
+        const measure = nextLoc === "$.plate.base.scale" && typeof val === "string" && /\p{L}/u.test(val);
+        if (FORBIDDEN_VISUAL_KEYS.has(key) && !measure && !(words && typeof val === "string")) {
           out.push(`${fileLabel}: ${nextLoc} uses forbidden visual key "${key}"`);
         }
         if (key === "real_geo") {
@@ -167,7 +169,7 @@ function findVisualViolations(value, fileLabel = "<source>") {
           }
           continue;
         }
-        visit(val, nextLoc, key, open || key === "ext");
+        visit(val, nextLoc, key, open || key === "ext" || measure);
       }
     }
   };

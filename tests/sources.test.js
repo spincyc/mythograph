@@ -440,6 +440,10 @@ test("citations resolve in order and an unknown one throws", () => {
 test("the guard finds visual keys, SVG paths and colours, and lets real places through", () => {
   const found = (value) => S.findVisualViolations(value).length;
   assert.equal(found({ places: [{ id: "a", real_geo: { lat: 51.5, lon: -0.1, basis: "London" } }] }), 0);
+  const scaleFault = (scale) => found({ plate: { base: { scale } } });
+  assert.equal(scaleFault("English miles, from the printed chart."), 0);
+  for (const scale of [1, "1.3", [2, 3], "#ffeecc", "M 10 20 L 30 40 Z"]) assert.ok(scaleFault(scale));
+  assert.ok(found({ scale: "English miles" }));
   assert.ok(found({ at: [1, 2] }));
   assert.ok(found({ note: "M 10 20 L 30 40 Z" }));
   assert.ok(found({ note: "#ffcc00" }));
