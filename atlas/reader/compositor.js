@@ -1144,6 +1144,23 @@
     // The type of an older tree or timeline is smaller than the type of a map. A painting is seen from top to bottom.
     const h = world[3] / ((g.standard ?? 0) < 3 && (g.nodes || g.events) ? 1.55 : 1);
     const w = Math.min(world[2], h * MR.viewW / Math.max(1, MR.viewH - ($("drawerToggle").offsetHeight || 48)));
+    // A headland's lettering can be well offshore. Fit the names on both
+    // coasts, including displaced names, before admitting the marginalia.
+    if (g.standard === 4 && g.chart === "land" && g.engraving) {
+      let west = Infinity, east = -Infinity;
+      for (const row of g.engraving) {
+        if (!row.place || !row.text || row.minZoom > 1 || row.maxZoom <= 1) continue;
+        const width = row.text.length * (row.size * 0.58 + (row.ls ?? 0));
+        const left = row.x - width * (row.anchor === "start" ? 0 : row.anchor === "end" ? 1 : 0.5);
+        west = Math.min(west, left);
+        east = Math.max(east, left + width);
+      }
+      if (west < east) {
+        const span = Math.min(world[2], Math.max(w, east - west + 24));
+        MR.openFrame = [clamp((west + east - span) / 2, 0, world[2] - span), 0, span, h];
+        return fit(MR.openFrame, false);
+      }
+    }
     // A timeline starts at its first event. Other sheets open on their
     // principal figures or on the middle of what is charted.
     const geom = g.nodes || g.events ? MR.getCurrentGeom?.() : null;

@@ -64,3 +64,21 @@ test("a frame at the edge of the sheet does not show the table beside it", () =>
   const { x, scale } = frame([0, 0, 1400, 960]);
   assert.ok(Math.abs(x + 700 * scale - 680) < 1, "a whole sheet stands in the middle");
 });
+
+test("the west coast and eastern names of an engraved island both open on the phone", () => {
+  const mr = reader(390);
+  const engraving = [
+    { place: "point", x: 425, text: "Western Point", size: 16, anchor: "end" },
+    { place: "cove", x: 915, text: "East Cove", size: 16, anchor: "start" },
+    { place: "rock", x: 28, text: "Rock", size: 7, minZoom: 2.4 },
+    { x: 1220, text: "Scale", size: 16 },
+  ];
+  Object.assign(mr, { updateViewMetrics() {}, data: {
+    geography: { standard: 4, chart: "land", engraving },
+    places: { settlements: { "Western Point": [525, 440], "East Cove": [850, 548] } },
+  } });
+  try { mr.openOnPhone(); } catch { /* the stub has no canvas to fit */ }
+  const [x, , width] = mr.openFrame;
+  assert.ok(x <= 305 && x + width >= 1000);
+  assert.ok(x > 240 && x + width < 1100, "exclude sidelights and close marks");
+});
