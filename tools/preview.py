@@ -146,7 +146,44 @@ def proof_name(sheet, drawing, args):
     return sheet["id"] + ("-" + drawing["style"] if args.style or args.all_styles else "")
 
 
+def check_layer_return(page, pick, errors):
+    # A layer opens buttons and a note. It has no visit card. Go to the
+    # unmarked sheet by address so this is a real history traversal even
+    # when selecting a second subject would keep the current layers.
+    check = """([hash, pick]) => {
+        if (location.hash !== hash || document.querySelector("#overlayBar")?.hidden !== false) return false;
+        const params = new URLSearchParams(pick);
+        const setId = params.get("set");
+        const sheet = _MR.data, layers = sheet.geography.overlays;
+        const set = sheet.geography.sets?.find(s => s.id === setId);
+        if (setId && !set || !layers?.length) return false;
+        const raw = params.get("overlays") || params.get("ov");
+        const wanted = set?.layer_ids ?? (raw ? (raw === "none" ? [] : raw.split(",")) :
+            layers.filter(l => l.defaultOn !== false).map(l => l.id));
+        const pressed = key => Array.from(document.querySelectorAll('#overlayBar [aria-pressed=true]'))
+            .map(el => el.dataset[key]).filter(Boolean);
+        const active = pressed("overlayId");
+        return (_MR.activeLayerSet()?.id ?? null) === setId && pressed("setId").join() === (setId || "") &&
+            active.length === wanted.length && wanted.every(id => active.includes(id)) &&
+            layers.every(l => _MR.activeOverlaysFor(sheet)[l.id] === wanted.includes(l.id));
+    }"""
+    original, base = page.evaluate("() => [location.hash, '#' + _MR.data.id]")
+    if original == base or not page.evaluate(check, [original, pick]):
+        errors.append(f"could not select {pick} by address")
+        return
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+    try:
+        page.evaluate("base => location.hash = base", base)
+        page.wait_for_function(check, arg=[base, ""], timeout=5000)
+        page.go_back(timeout=15000)
+        page.wait_for_function(check, arg=[original, pick], timeout=5000)
+    except PlaywrightTimeout:
+        errors.append(f"could not leave and restore {pick} with Back")
+
+
 def check_return(page, pick, errors):
+    if pick.startswith(("set=", "overlays=", "ov=")):
+        return check_layer_return(page, pick, errors)
     if pick.startswith("journey="):
         # Only a scene, unlike a plain route, has an address in history.
         return

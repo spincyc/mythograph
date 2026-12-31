@@ -365,3 +365,16 @@ test("preview can check one linked card on desktop and phone in every style",
       }
     }
   });
+
+test("Back restores the addressed set and its member buttons on desktop and phone",
+  { skip: skipPlaywright }, t => {
+    const dir = path.join(fixture(t).dir, "proof");
+    const result = spawnSync(process.env.PYTHON, ["tools/preview.py",
+      "--spec", "data/treasure-island/map.json", "--reader", "--check-back",
+      "--select", "set=landfall", "--select", "overlays=flints-bearings,currents-tides",
+      "--out", dir, "--wait", "200"], { cwd: root, encoding: "utf8", timeout: 300000 });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    for (const view of ["desktop", "phone"]) {
+      assert.ok(fs.existsSync(path.join(dir, `treasure-island-${view}-set-landfall.png`)));
+    }
+  });
