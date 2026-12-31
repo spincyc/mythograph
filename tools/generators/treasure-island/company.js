@@ -11,6 +11,7 @@ const {
   loadSheetSource,
   outBase,
   tagSheet,
+  toldOf,
 } = require("../../kit/source");
 const { relationshipLayers } = require("../../kit/sheets/genealogy");
 const { auditLinks } = require("../../kit/route-links");
@@ -70,19 +71,19 @@ const NODE_LAYOUT = {
   "pew": { at: [1157, 143], band: 2, size: 16 },
   "black-dog": { at: [1131, 364], band: 2, size: 16 },
   "israel-hands": { at: [884, 656], band: 2, size: 19, major: true },
-  "job-anderson": { at: [187, 614], band: 2, size: 17, major: true },
-  "george-merry": { at: [421, 596], band: 2, size: 17, major: true },
+  "job-anderson": { at: [207, 650], band: 2, size: 17, major: true },
+  "george-merry": { at: [421, 624], band: 2, size: 17, major: true },
   "tom-morgan": { at: [1287, 468], band: 2, size: 16 },
   "dick-johnson": { at: [438, 766], band: 2, size: 15 },
   "obrien": { at: [1068, 704], band: 2, size: 16 },
   "allardyce": { at: [1153, 529], band: 2, size: 16 },
   "mutineer-shot-on-deck": { at: [94, 211], band: 2, size: 15 },
-  "faithful-party": { at: [456, 390], band: 0, size: 17, major: true },
-  "mutineers": { at: [129, 709], band: 2, size: 17, major: true },
+  "faithful-party": { at: [450, 390], band: 0, size: 20, major: true },
+  "mutineers": { at: [125, 569], band: 2, size: 23, major: true },
   "flints-crew": { at: [977, 187], band: 2, size: 15 },
-  "hispaniola-crew": { at: [145, 492], band: 1, size: 15 },
+  "hispaniola-crew": { at: [145, 483], band: 1, size: 15 },
   "pews-buccaneers": { at: [1303, 144], band: 2, size: 15 },
-  "six-forecastle-mutineers": { at: [347, 544], band: 2, size: 15 },
+  "six-forecastle-mutineers": { at: [345, 569], band: 2, size: 16 },
   "ben-gunns-messmates": { at: [899, 233], band: 1, size: 15 },
   "revenue-officers": { at: [866, 130], band: 1, size: 15 },
 };
@@ -134,7 +135,7 @@ const EDGE_SPECS = [
   { id: "rel-dr-livesey-billy-bones-enmity", minZoom: 2.4 },
   { id: "rel-squire-trelawney-mutineer-shot-on-deck-2" },
   { id: "rel-job-anderson-mutineers-command" },
-  { id: "rel-long-john-silver-mutineers-command", via: [[464, 672]] },
+  { id: "rel-long-john-silver-mutineers-command", via: [[464, 675], [179, 714], [88, 659]] },
   { id: "rel-long-john-silver-george-merry-killing" },
   { id: "rel-dick-johnson-long-john-silver-sworn" },
   { id: "rel-long-john-silver-captain-flint-service" },
@@ -152,7 +153,7 @@ const EDGE_SPECS = [
   { id: "rel-black-dog-pew-bond" },
   { id: "rel-pews-buccaneers-pew-betrayal" },
   { id: "rel-captain-smollett-squire-trelawney-command", minZoom: 2.4 },
-  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[549, 622], [497, 645], [113, 645], [113, 524]] },
+  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[521, 590], [398, 530], [155, 530]] },
   { id: "rel-long-john-silver-captain-smollett-service", minZoom: 2.4, via: [[535, 580], [362, 434], [298, 422]] },
   { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [282, 276]] },
   { id: "rel-long-john-silver-jim-hawkins-dealing", minZoom: 2.4 },
@@ -167,8 +168,8 @@ const EDGE_SPECS = [
   { id: "rel-dr-livesey-billy-bones-rescue", minZoom: 2.4 },
   { id: "rel-revenue-officers-pew-killing" },
   { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [301, 270]] },
-  { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[97, 665], [69, 471]] },
-  { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[65, 657], [37, 560], [37, 374], [78, 367]] },
+  { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[96, 538], [69, 502], [68, 457]] },
+  { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[37, 536], [37, 374], [78, 367]] },
 ];
 
 // Five narrative stages from sources/treasure-island/chronology.json mapped by chapter refs.
@@ -335,8 +336,8 @@ function generate(outDir) {
 
   const annotations = [
     {
-      at: [1010, 766],
-      width: 340,
+      at: [1044, 766],
+      width: 314,
       kind: "note",
       title: cap("ann-flint-dead-title"),
       text: cap("ann-flint-dead-text"),
@@ -552,6 +553,19 @@ function generate(outDir) {
   };
 
   tagSheet(group, SHEET_ID, { geography, places, books: [bookDoc] });
+
+  // The last three are recorded together. Cite the ambush and the account
+  // of their marooning wherever a name includes that fate.
+  const ambush = group.byId.events.get("ti-mutiny-at-the-empty-pit-broken-by-lo");
+  const survivors = entityById.get("three-surviving-mutineers");
+  for (const id of ["tom-morgan", "dick-johnson", "mutineers"]) {
+    const node = nodeById.get(id);
+    const records = [entityById.get(id), ambush, survivors];
+    const refs = records.flatMap(r => r.refs);
+    node.refs = st.refs(refs);
+    node.locator = [...new Set(records.flatMap(r => r.locator.split("; ")))].join("; ");
+    node.told = toldOf(group, { refs });
+  }
 
   fs.mkdirSync(dir, { recursive: true });
   writeKitJSON(path.join(dir, "map.json"), curlyTree(mapDoc));

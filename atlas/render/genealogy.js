@@ -5024,7 +5024,7 @@ const AtlasGenealogy = ((base, scene) => {
           const [x, y] = e.end, [u, v] = e.pts.at(-2);
           const reach = Math.min(10, Math.hypot(x - u, y - v));
           const d = `M${round(x - reach * Math.cos(e.angle))} ${round(y - reach * Math.sin(e.angle))}L${x} ${y}`;
-          art.path(d, { stroke: c.paper, sw: pen.sw + 0.8, cap: "round" });
+          art.path(d, { stroke: c.paper, sw: pen.sw + 0.8, cap: "butt" });
           art.path(d, { stroke: c.pen, sw: 0.7 });
         }
         art.arrow(...e.end, e.angle, { len: pen ? 7 : 6, halfW: pen ? 3.25 : 2.3, fill: c.pen });

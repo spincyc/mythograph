@@ -141,6 +141,7 @@ test("an ink service layer leaves a fine stem and a point wider than its dashes"
   assert.ok(i > 0);
   const [pen, clear, stem, point] = rows.slice(i, i + 4);
   assert.ok(clear.stroke === ink.paper && clear.sw > pen.sw);
+  assert.equal(clear.cap, "butt");
   assert.ok(stem.d === clear.d && stem.stroke === ink.pen && stem.sw < pen.sw);
   assert.equal(point.fill, ink.pen);
   const [x, y, , a, , b] = point.d.match(/-?[\d.]+/g).map(Number);
