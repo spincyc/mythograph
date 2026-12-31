@@ -8964,6 +8964,27 @@ const AtlasTimelineLayout = ((base) => {
     const named = events.filter((e) => !e._lodDetail);
     for (const side of [-1, 1]) {
       const row = named.filter((e, i) => (i % 2 ? 1 : -1) === side);
+      // When several turns come at the very end of an era, set their
+      // names to the left in successive lines. The pointers stay vertical,
+      // and the furthest name has the outside pointer.
+      const pitch = 20;
+      if (row.length > 1 && row.every((ev, i) => {
+        const [x, y] = ev.at;
+        const room = side < 0 ? y - track.yTop - 26 : track.yBottom - y;
+        return x > (col.x0 + col.x1) / 2 && x - col.x0 > typeW(ev.shortName || ev.name, 16) + 8 &&
+          32 + i * pitch <= room;
+      })) {
+        row.forEach((ev, i) => {
+          const [x, y] = ev.at, cy = y + side * (23 + i * pitch);
+          const text = ev.shortName || ev.name, size = ev.major ? 16 : 13;
+          const w = typeW(text, size), of = ["event", ev];
+          ev._labelBox = wordsBox(x - 4 - w, cy - size / 2, w, size);
+          ev._stem = [[x, y + side * 7], [x, cy]];
+          ink.line("events", polyPath(ev._stem, false), "pen", 0.45, { op: 0.85, maxZoom: 2.8, of });
+          ink.text("events", text, x - 4, cy + size * 0.3, size, { anchor: "end", of, maxZoom: 2.8 });
+        });
+        continue;
+      }
       const step = (col.x1 - col.x0) / row.length;
       row.forEach((ev, i) => {
         const [x, y] = ev.at, room = side < 0 ? y - track.yTop : track.yBottom - y;
@@ -9048,10 +9069,11 @@ const AtlasTimelineLayout = ((base) => {
 
   // Set each title above its own stroke and the chapter, places and company
   // below. A long company can take a second line independently of the title.
-  function sceneRegister(ink, track, col, events, shared) {
+  function sceneRegister(ink, track, col, events, shared, ticks) {
     if (!events.length) return;
     const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 16;
     const inset = events.some((e) => shared.has(e)) ? 0.6 : 2;
+    const previous = ticks.findLast((t) => t.major && t.x < events[0].at[0]);
     for (const fields of [["locator", "sceneLabel"], ["sceneLabel"], ["locator"], []]) {
       for (const size of [6, 5.6, 5.2, 4.9, 4.6, 4.4, 4.2, 4, 3.9, 3.8, 3.6, 3.5, 3.4, 3.2, 3, 2.9]) {
         const pitch = size * 1.1;
@@ -9063,6 +9085,8 @@ const AtlasTimelineLayout = ((base) => {
         });
         if (row.some(({ title, detail }) => widest(title, size) > room || widest(detail, size, { italic: true }) > room)) continue;
         if (!scenePositions(row, col.x0 + inset, col.x1 - inset, shared)) continue;
+        // Keep the first title clear of the preceding date line if possible.
+        if (size > 3.5 && previous && row[0].center - row[0].width / 2 <= previous.x + 1) continue;
         // Prefer short leaders to a fan that crosses several other strokes.
         if (size > 3.5 && row.some((item) => Math.abs(item.center - item.position) > 15)) continue;
         for (const { e, center, title, detail, position, width } of row) {
@@ -9246,7 +9270,7 @@ const AtlasTimelineLayout = ((base) => {
         for (const col of columns) {
           const inCell = row.filter((e) => col.items.includes(e));
           if (!remap) chronicleNames(ink, tr, col, inCell);
-          sceneRegister(ink, tr, col, inCell, shared);
+          sceneRegister(ink, tr, col, inCell, shared, axis.ticks);
         }
         chapterRegister(ink, tr, row, remap ? {} : names);
       });

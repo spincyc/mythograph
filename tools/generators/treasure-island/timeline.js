@@ -57,7 +57,7 @@ function locateVoyage(g, places) {
 
     // On the section the coracle's general mark is at the hawser. After
     // Jim drifts away it is still in the account, but no longer at the bow.
-    if (water === "fairway" || water === "west-coast-sea")
+    if (places.get(water)?.kind === "sea")
       e.place_ids = e.place_ids.filter((id) => id !== "ben-gunns-handmade-boat");
 
     // Lead the reader to the working part of the ship before the hull.

@@ -137,12 +137,36 @@ test("the schooner follows local waters and the coracle leaves the bow after the
   assert.ok(at(658).place_ids.includes("coracle-at-stern-window"));
   for (const t of [666, 673, 681, 689]) {
     const e = at(t);
-    assert.ok(e.place_ids.includes(t === 666 ? "fairway" : "west-coast-sea"));
     assert.ok(!e.place_ids.includes("ben-gunns-handmade-boat"));
   }
+  assert.ok(at(666).place_ids.includes("fairway"));
+  for (const t of [673, 681]) assert.ok(at(t).place_ids.includes("west-coast-sea"));
+  for (const t of [689, 704, 711, 719]) {
+    assert.ok(at(t).place_ids.includes("reach-beyond-the-cape"));
+    assert.ok(!at(t).place_ids.includes("west-coast-sea"));
+  }
   assert.ok(at(696).place_ids.includes("coracle-on-swell"));
+  assert.ok(at(696).place_ids.includes("hispaniola-bowsprit"));
+  assert.ok(!at(696).place_ids.some(id => ["west-coast-sea", "reach-beyond-the-cape"].includes(id)));
   assert.equal(at(765).place_ids[0], "hispaniola-mizzen-cross-trees");
   assert.ok(at(765).place_ids.includes("north-inlet"));
+});
+
+test("the return from the pit has five names on their own ticks, including the days spent loading gold", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  const plate = timeline.prepare({ ...geo, standard: 4 });
+  const pit = plate.events.find(e => e.t === 934).at[0];
+  const turns = plate.events.filter(e => [942, 965, 972, 987, 995].includes(e.t));
+  assert.equal(turns.length, 5);
+  for (const e of turns) {
+    assert.ok(e._stem.every(([x]) => x === e.at[0] && x > pit), e.name);
+    assert.ok(e._sceneBox[0] > pit, e.name);
+  }
+  for (const zoomRatio of [1, 1.6]) {
+    const shown = timeline.engravedItems(style, plate, null, { zoomRatio });
+    for (const e of turns) assert.ok(shown.some(it => it.text === e.shortName), e.name);
+    assert.match(turns.find(e => e.t === 972).shortName, /loading gold.*days/i);
+  }
 });
 
 test("the same lettering and account strokes serve both painters, with independent depth and layers", () => {
