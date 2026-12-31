@@ -684,6 +684,9 @@ const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars
 function plateLimit(world) {
   const { chart = "land", structures, lines, standard, survey } = world.geography || {};
   const illustrated = chart === "land" && (structures?.length || lines?.length);
+  // The same measured line work can be read in plan and in section. In
+  // either projection the rest plate must fit the cutaway budget.
+  if (standard === 4 && world.geography.engraving) return plateBudget.elevation * 1024;
   if (isPainted(world.geography)) return plateBudget.elevation * 1024;
   // An engraved city plan draws every block, about twice the outlines of a map.
   if (illustrated && standard >= 3 && survey) return plateBudget.diagram * 1024;
@@ -704,14 +707,17 @@ function renderThumbSVG(world) {
   const illustrated = chart === "land" && Object.values(world.places?.settlements || {}).some(s => s[6] === "illustrated");
   const scale = chart === "land" && !illustrated ? box[2] / 660 : chart === "stars" || chart === "elevation" ? box[2] / 900 : 1;
   let labels = plate.labelsAt(box, scale);
-  const body = chart === "land" ? renderLand(world, box) : plate.ground;
+  // A measured map has its own lettered contours and slope strokes. The
+  // symbolic thumbnail painter cannot reconstruct these from the coastline.
+  const simplifyLand = chart === "land" && !(world.geography.standard === 4 && world.geography.engraving);
+  const body = simplifyLand ? renderLand(world, box) : plate.ground;
   // The simplified land marks its own sites.
-  if (chart === "land") labels = labels.replace(/<use [^>]*\/>/g, "");
+  if (simplifyLand) labels = labels.replace(/<use [^>]*\/>/g, "");
   // Images cannot reach the page's font. Match its x-height in whatever serif
   // the system has, or its wider letters would overrun the frames.
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(" ")}" preserveAspectRatio="xMidYMid slice">` +
     `<style>text{font-size-adjust:.4}</style>${body}${labels}</svg>`;
-  return chart === "land" ? svg : compactPaint(svg);
+  return simplifyLand ? svg : compactPaint(svg);
 }
 
 // Figures are drawn from their data like the sheets. Studies and the Bible
