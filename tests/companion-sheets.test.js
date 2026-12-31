@@ -114,13 +114,24 @@ test("Flint’s island keeps the bearings on the chart and the crosses in the bo
   assert.ok(bearings && bearings.defaultOn === false, "flints-bearings overlay must default off");
   const crosses = (bearings.markers || []).filter(m => m.kind === "cross");
   assert.equal(crosses.length, 3);
-  const tree = crosses[0].at;
-  const pointer = at("Foot of the Big Pine");
-  const skeleton = w.land.coast.reduce((a, b) => (a.length < b.length ? a : b));
-  const middle = [0, 1].map(i => skeleton.reduce((sum, p) => sum + p[i], 0) / skeleton.length);
-  assert.ok(Math.abs(bearing(pointer, middle) - 101.25) < 12, "Skeleton Island at " + bearing(pointer, middle));
-  assert.ok(Math.abs(bearing(tree, at("Spy-glass Hill")) - 11.25) < 8, "Spy-glass Hill at " + bearing(tree, at("Spy-glass Hill")));
-  assert.equal(w.land.coast.length, 2);
+  // XXXI measures from the bones. XXXII identifies the lower shoulder,
+  // not the summit. Neither of the northern crosses is the treasure pit.
+  const pointer = at("Foot of the Big Pine"), tree = at("The Third Tall Tree");
+  const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01;
+  assert.ok(near(crosses[2].at, at("Flint’s Treasure Excavation")));
+  assert.ok(crosses.slice(0, 2).every(m => m.at[1] < at("Spy-glass Hill")[1]));
+  assert.deepEqual(w.land.coast.map(ring => ring.length), [249, 39, 9, 6]);
+  const skeleton = w.land.coast[1];
+  assert.ok(near(skeleton[0], at("Skeleton Island")));
+  for (const [station, degrees] of [[pointer, 101.25], [tree, 101.25], [tree, 11.25]]) {
+    const line = bearings.lines.find(({ points: [a, b] }) => near(a, station) && Math.abs(bearing(a, b) - degrees) < 0.01);
+    assert.ok(line, "missing compass reading at " + degrees);
+    if (degrees === 101.25) {
+      const [a, b] = line.points;
+      assert.ok(skeleton.every(([x, y]) => y > a[1] + (x - a[0]) * (b[1] - a[1]) / (b[0] - a[0])));
+    }
+  }
+  assert.match(bearings.note, /shoulder.*chart north.*pass north of the island/);
 });
 
 test("the raid runs from Connacht to Cooley and back over real ground", () => {
