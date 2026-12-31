@@ -144,7 +144,12 @@ function farWall(s, m, detail) {
   const rand = dice(92);
   for (let i = 0; i < courses + roof.rise / rise; i++) {
     const h = top + rise * i, d = Math.max(0, (h - head) / m.pitch);
-    const a = Math.max(left, N + d), b = Math.min(right, S - d);
+    // Leave the far courses open behind the hearth and its leader. End the
+    // higher joints at the ridge post, the two lowest just beyond the slab.
+    const hold = detail && i > 0 && i < 6
+      ? (i < 3 ? N + log * 2 + hearth.side : mid - log / 2)
+      : left;
+    const a = Math.max(hold, N + d), b = Math.min(right, S - d);
     if (a >= b) break;
     s.line([[a, h], [b, h]], "joint", { minZoom: thin });
     if (!detail) continue;
@@ -252,21 +257,22 @@ function detail(rows, m, p) {
   houseCut(s, m, true);
   const bh = { place: "block-house", projection: "detail" };
   for (const [label, z, to] of [["ridge", ridge, m.mid], ["eaves", head, N], ["floor", top, N]]) {
-    s.level(z, west + 2.8, to - 0.2, measured(label, z), { size: 14.5 });
+    s.level(z, west + 4.6, to - 0.2, measured(label, z), { size: 14.5 });
   }
   const vent = (vents[0] + vents[1]) / 2;
   p.note("vent", 247, 51, s.point(vent, under(vent) + log * 0.45), { anchor: "end", ...bh });
-  p.note("loophole", 183, 178, s.point(N, top + (port + 0.5) * rise), { anchor: "end", ...bh });
+  const centre = s.point(N, top + (port + 0.5) * rise);
+  p.note("loophole", 171, centre[1] + 14.5 * 0.33, centre, { anchor: "end", ...bh });
   p.note("call-porch", 622, 171, s.point(m.porch - log, under(m.porch) - 1), bh);
   p.note("kettle", 622, 249, s.point(spring.width / 2, m.grade(0) + spring.lip), bh);
   p.note("door", 622, 208, s.point(S, top + 3.25), bh);
-  p.note("hearth", 162, 306, s.point(N + log * 2, top + hearth.slab), { ...bh, anchor: "end" });
+  p.note("hearth", 264, 222, s.point(N + log * 2 + 0.15, top + hearth.slab), bh);
   // The dimension chain measures horizontal spans, not lengths along the sand.
   const z = m.grade(N);
   s.dimension([N, z], [S, z], 48, feet(house.length), { size: 14.5, sw: 0.52 });
   s.dimension([S, z], [m.porch, z], 48, feet(roof.porchDepth), { size: 14.5, sw: 0.52 });
-  s.dimension([N, top], [N, head], -19, feet(head - top), { size: 14.5, sw: 0.48 });
-  s.rows.at(-1).y -= 38;
+  const margin = west - 2.5;
+  s.dimension([margin, top], [margin, head], -16, feet(head - top), { size: 14.5, sw: 0.48 });
   const rim = spring.width / 2;
   s.dimension([rim, m.grade(0)], [rim, m.grade(0) - spring.depth], -12, feet(spring.depth), { minZoom: glass, size: 3.4 });
   s.rows.at(-1).y += 5; // Below the feathered sand at the lip.
@@ -410,8 +416,10 @@ function planHouse(s, m) {
   s.line(square(u, v - hearth.side, u + hearth.side, v), "plan", { ...plan, closed: true, sw: 0.47, minZoom: arm });
   s.line(roundEnd(u + hearth.side / 2, v - hearth.side / 2, hearth.basket / 2), "beyond", { ...plan, closed: true, minZoom: arm });
   s.dimension([N, W], [S, W], 13, feet(house.length), { ...plan, size: 7.5, minZoom: arm });
-  s.dimension([N, W], [N, E], -13, feet(house.span), { ...plan, size: 7.5, minZoom: arm });
-  s.rows.at(-1).y += 19;
+  s.dimension([N, W], [N, E], -14, feet(house.span), { ...plan, size: 7.5, minZoom: arm });
+  // Between the two northern fields nearest the east wall.
+  const [x, y] = s.plan(N, (slit.north[3] + slit.north[4]) / 2);
+  Object.assign(s.rows.at(-1), { x: round(x - 4.8), y: round(y - 2) });
 }
 
 function fencePlan(s, m) {
@@ -459,7 +467,8 @@ function survey(s, m, p) {
   p.text(words["north-wood"], ...s.plan(-76, -23), 7, { place: "wood-under-the-union-jack", minZoom: arm, rotate: -90 });
   p.text(words["outer-trees"], ...s.plan(70, 10), 7.5, { place: "trees", minZoom: arm });
   p.text(words["live-oaks"], ...s.plan(202, -28), 8, { place: "strip-of-wood", projection: "plan", target: s.plan(202, -28), minZoom: arm, ls: 0.7 });
-  p.text(words.spring, ...s.plan(3, -8), 7.5, { place: "block-house", projection: "plan", target: s.plan(0, 0), minZoom: arm, italic: true });
+  p.note("spring", 369, 550.5, s.plan(-spring.width / 2, 0),
+    { anchor: "end", size: 7.5, minZoom: arm, place: "block-house", projection: "plan", italic: true });
   return scale;
 }
 

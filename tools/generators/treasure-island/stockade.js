@@ -330,11 +330,11 @@ function layers(sheet, { measures: m, section }, { extra, p, porch, passage }) {
       { points: [tip(-4), [x,y], tip(4)], width: 2.1, dash: solid });
   };
   arrow([...passage("stockade-woods", "middle-slit"), extra["middle-slit"][1]]);
-  arrow([p(-64, -7), p(m.north, -9), p(-34, -12), p(-23, -13), p(m.N - 1, -17),
-    p(-12, -19), p(3, -17), p(2, -7), extra["south-door"][1]]);
+  arrow([p(-64, -7), p(m.north, -9), p(-34, -12), p(-27, -14), p(m.N - 2, -19.5),
+    p(-16, -21), p(-9, -21.5), p(-2, -20.5), p(1, -18), p(2, -7), extra["south-door"][1]]);
   arrow([p(-62, 31), p(m.north, 25), p(-33, 23), p(-24, 19), p(-19, 18), p(m.slit.east[0], m.E)]);
   arrow([...passage("block-house", "east-of-house"), extra["east-of-house"][1]], [6, 3]);
-  arrow([porch[1], porch[2], p(6, -6), p(15, -11)], [6, 3]);
+  arrow([...porch, p(8, -7), p(15, -11)], [6, 3]);
   return [watch, assault];
 }
 
