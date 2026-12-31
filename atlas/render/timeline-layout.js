@@ -9031,22 +9031,40 @@ const AtlasTimelineLayout = ((base) => {
     }
   }
 
+  // A shared vertical must read as the same instant through both bands.
+  // Reserve its type first and fit each intervening run independently.
+  function scenePositions(row, left, right, shared) {
+    let start = 0;
+    for (let i = 0; i < row.length; i++) {
+      const item = row[i];
+      if (!shared.has(item.e)) continue;
+      item.center = item.position;
+      if (!registerPositions(row.slice(start, i), left, item.center - item.width / 2)) return false;
+      left = item.center + item.width / 2;
+      start = i + 1;
+    }
+    return registerPositions(row.slice(start), left, right);
+  }
+
   // Set each title above its own stroke and the chapter, places and company
   // below. A long company can take a second line independently of the title.
-  function sceneRegister(ink, track, col, events) {
+  function sceneRegister(ink, track, col, events, shared) {
     if (!events.length) return;
     const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 16;
+    const inset = events.some((e) => shared.has(e)) ? 0.6 : 2;
     for (const fields of [["locator", "sceneLabel"], ["sceneLabel"], ["locator"], []]) {
-      for (const size of [6, 5.6, 5.2, 4.9, 4.6, 4.4, 4.2, 4, 3.9]) {
-        const pitch = size * 1.15;
+      for (const size of [6, 5.6, 5.2, 4.9, 4.6, 4.4, 4.2, 4, 3.9, 3.8, 3.6, 3.5, 3.4, 3.2, 3, 2.9]) {
+        const pitch = size * 1.1;
         const row = events.map((e) => {
           const title = setLines(e.name, room, size);
           const note = fields.map((k) => e[k]).filter(Boolean).join(" · ");
           const detail = note ? setLines(note, room, size, { italic: true }) : [];
-          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.55 };
+          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.35 };
         });
         if (row.some(({ title, detail }) => widest(title, size) > room || widest(detail, size, { italic: true }) > room)) continue;
-        if (!registerPositions(row, col.x0 + 2, col.x1 - 2)) continue;
+        if (!scenePositions(row, col.x0 + inset, col.x1 - inset, shared)) continue;
+        // Prefer short leaders to a fan that crosses several other strokes.
+        if (size > 3.5 && row.some((item) => Math.abs(item.center - item.position) > 15)) continue;
         for (const { e, center, title, detail, position, width } of row) {
           const of = ["event", e];
           for (const [lines, italic] of [[title, false], [detail, true]]) {
@@ -9076,9 +9094,12 @@ const AtlasTimelineLayout = ((base) => {
   }
 
   function compareAccounts(ink, rows, tracks, columns, names, pairs, register) {
-    for (const { x, title } of pairs) {
-      ink.text("tracks", title.split(" · ")[0], x - 4, tracks[0].yBottom - 7, 14,
+    for (const { x, first, second, title } of pairs) {
+      const letter = title.split(" · ")[0];
+      ink.text("tracks", letter, x - 4, tracks[0].yBottom - 7, 14,
         { anchor: "end", italic: true, ink: "#904927", maxZoom: 2.8 });
+      for (const y of [first.at[1] + 12, second.at[1] - 8.5])
+        ink.text("tracks", letter, x, y, 5.2, { italic: true, ink: "#904927", minZoom: 2.8 });
     }
     const frame = tracks.at(-1);
     if (!register) return;
@@ -9136,6 +9157,7 @@ const AtlasTimelineLayout = ((base) => {
     const sum = weights.reduce((s, n) => s + n, 0);
     const names = geo.keyLabels || {};
     const pairs = reading || remap ? [] : parallelAccounts(rows, names);
+    const shared = new Set(pairs.flatMap(({ first, second }) => [first, second]));
     const register = pairs.length && tracks.at(-1).kind === "thread" && rows.at(-1).length === 1 &&
       rows.at(-1)[0].era === columns.at(-1).id && pairs.length + 3 === columns.length;
     const order = events.map((e) => e.readingOrder ?? e._origIdx);
@@ -9224,7 +9246,7 @@ const AtlasTimelineLayout = ((base) => {
         for (const col of columns) {
           const inCell = row.filter((e) => col.items.includes(e));
           if (!remap) chronicleNames(ink, tr, col, inCell);
-          sceneRegister(ink, tr, col, inCell);
+          sceneRegister(ink, tr, col, inCell, shared);
         }
         chapterRegister(ink, tr, row, remap ? {} : names);
       });

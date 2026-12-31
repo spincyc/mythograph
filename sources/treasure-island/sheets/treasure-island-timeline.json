@@ -67,8 +67,7 @@
     "Ch. XXXI": "The pointer",
     "Ch. XXXII": "The pit",
     "Ch. XXXIII": "The ambush",
-    "Ch. XXXIV": "Home",
-    "Ch. XIII & XVI": "Shore leave"
+    "Ch. XXXIV": "Home"
   },
   "axis_marks": [
     {
@@ -585,7 +584,7 @@
     {
       "id": "preset-by-theater",
       "label": "By geographic theater",
-      "note": "Separates West Country England and Bristol, the Atlantic Sea-Lanes and Hispaniola, and Treasure Island across story time.",
+      "note": "Follow the company from the West Country across the Atlantic. The schooner changes bands with the waters she sails.",
       "projection": "theaters",
       "fit_axes": false
     },
@@ -620,67 +619,67 @@
       "work_id": "treasure-island",
       "name": "From the Benbow to Bristol",
       "major": true,
-      "note": "Steps through the novel’s spine across all six parts—from Billy Bones’s sea-chest and the apple barrel to the stockade assault, the mizzen cross-trees, and Ben Gunn’s Cave.",
+      "note": "A sea-chest reaches the Admiral Benbow. Its contents send Jim to Bristol and across the Atlantic in search of Flint’s treasure.",
       "stops": [
         {
           "id": "tl-voyage/bones-arrives",
           "event_id": "ti-scarred-seaman-lodges-at-the-admiral",
-          "note": "A scarred old seaman trundles his heavy sea-chest up to the Admiral Benbow above Black Hill Cove and pays Jim fourpence a month to watch for a one-legged sailor."
+          "note": "Billy Bones walks up to the Admiral Benbow singing. A man follows with the sea-chest on a hand-barrow."
         },
         {
           "id": "tl-voyage/black-spot",
           "event_id": "ti-the-blind-man-passes-the-black",
-          "note": "Blind Pew forces a ten-o’clock Black Spot into Billy Bones’s hand, triggering the apoplexy that leaves the sea-chest key around the dead captain’s neck."
+          "note": "Blind Pew slips the black spot into the captain’s hand. Bones reads the deadline of ten o’clock, springs up and falls dead."
         },
         {
           "id": "tl-voyage/unseal-map",
           "event_id": "ti-unsealing-the-island-map-and-plannin",
-          "note": "In Trelawney Hall library, Dr. Livesey cuts open the sewn oilcloth packet to reveal Billy Bones’s account-book and Captain Flint’s yellow chart with three red crosses."
+          "note": "In the library at Trelawney Hall, Livesey opens the seals on the paper from the packet. Three red crosses mark the island chart."
         },
         {
           "id": "tl-voyage/smollett-warning",
           "event_id": "ti-captain-smollett-confronts-trelawney",
-          "note": "Before sailing from Bristol, Captain Smollett warns that the forecastle already knows the treasure bearings and insists on moving powder and loyal hands aft."
+          "note": "In Bristol, Captain Smollett warns that the crew already know the island’s position. He wants the powder under the cabin and the squire’s men berthed aft."
         },
         {
           "id": "tl-voyage/apple-barrel",
           "event_id": "ti-silver-boasts-of-flints-past-and",
-          "note": "Curled inside the waist apple barrel, Jim overhears Long John Silver claim his place as Flint’s former quartermaster and win young Dick over to mutiny."
+          "note": "From the apple barrel Jim hears Long John Silver boast of serving as Flint’s quartermaster. The barrel shakes as Silver seals his bargain with Dick."
         },
         {
           "id": "tl-voyage/ben-gunn",
           "event_id": "ti-ben-gunn-tells-flints-past-and-strik",
-          "note": "Fleeing ashore after witnessing Silver murder Tom, Jim encounters marooned Ben Gunn beneath Two-Peaked Hill and carries back Gunn’s hints of a boat and buried riches."
+          "note": "Ben Gunn asks Jim whether the squire would give him a thousand pounds and a passage home. He tells Jim of a boat hidden under the white rock."
         },
         {
           "id": "tl-voyage/stockade-assault",
           "event_id": "ti-cutlass-sortie-kills-three-and-drives",
-          "note": "After four mutineers breach the northern palisade, Captain Smollett sends his remaining garrison out the south door to break the assault with cutlasses."
+          "note": "Smollett calls for cutlasses and orders his men out. Jim runs round the house and tumbles down the slope as Anderson raises his blade."
         },
         {
           "id": "tl-voyage/hands-duel",
           "event_id": "ti-shrouds-standoff-thrown-dirk-and-hands",
-          "note": "Having severed the Hispaniola’s hawser and grounded her in North Inlet, Jim climbs the mizzen shrouds and shoots Israel Hands dead as Hands’s dirk pins his shoulder."
+          "note": "From the mizzen cross-trees Jim holds Hands at bay. Hands throws his dirk into Jim’s shoulder. Both pistols go off and Hands falls into North Inlet."
         },
         {
           "id": "tl-voyage/deposition-spot",
           "event_id": "ti-flints-chart-wins-silver-re-election",
-          "note": "Captured in the occupied Block House, Jim watches Silver defeat a Bible-cut Black Spot by throwing Captain Flint’s genuine yellow map onto the floor."
+          "note": "The men try to depose Silver with a black spot cut from Dick’s Bible. Silver throws down Flint’s yellow chart and they vote him captain again."
         },
         {
           "id": "tl-voyage/pit-ambush",
           "event_id": "ti-mutiny-at-the-empty-pit-broken-by-lo",
-          "note": "Finding the pit beneath the third tall pine already emptied, the mutineers turn on Silver and Jim until Dr. Livesey, Gray, and Ben Gunn fire from the trees."
+          "note": "George Merry urges the mutineers to charge across the empty pit. Three shots ring out and Livesey, Gray and Gunn emerge from the nutmeg-trees."
         },
         {
           "id": "tl-voyage/cave-gold",
           "event_id": "ti-reunion-in-ben-gunns-cave-amid-flint",
-          "note": "Inside Ben Gunn’s dry cavern above Rum Cove, the survivors feast by firelight beside the seven hundred thousand pounds of gold Gunn hauled there months earlier."
+          "note": "In Ben Gunn’s cave Jim finds Captain Smollett among heaps of coins and bars of gold. Silver waits on the company at supper."
         },
         {
           "id": "tl-voyage/return-home",
           "event_id": "ti-return-to-bristol-and-after-lives-of",
-          "note": "After Silver slips ashore in Spanish America with a sack of guineas, the Hispaniola reaches Bristol and Jim closes with the fortunes of every survivor."
+          "note": "Only five of the original company return to Bristol aboard the Hispaniola. Gray becomes mate and part owner of a ship. Ben Gunn spends or loses his thousand pounds in nineteen days."
         }
       ]
     },
@@ -688,37 +687,41 @@
       "id": "tl-livesey-overlap",
       "work_id": "treasure-island",
       "name": "Dr. Livesey’s parallel account",
-      "note": "Aligns Dr. Livesey’s three-chapter rewind (Chapters XVI to XVIII) against Jim Hawkins’s simultaneous island landing, showing where the Long Nine blast synchronizes both tracks.",
+      "note": "Livesey begins again with the boats leaving the schooner. His account and Jim’s meet at the sound of the long nine and again when Jim returns to the stockade.",
       "stops": [
         {
           "id": "tl-livesey/jim-bolts",
           "event_id": "ti-jim-sneaks-into-a-gig-and",
-          "note": "On Jim’s track, the boy drops into a shore gig as thirteen mutineers row away from the anchorage, vanishing into the island woods."
+          "note": "Jim slips into one of the two gigs as Silver and his party leave the schooner. At the shore he catches a branch and springs into the thicket."
         },
         {
           "id": "tl-livesey/scout-stockade",
           "event_id": "ti-learning-jim-went-ashore-scouting-th",
-          "note": "Turning back the clock in Chapter XVI, Dr. Livesey learns Jim is ashore and rows in with Hunter to discover Flint’s abandoned hilltop Stockade."
+          "note": "Hunter tells the officers that Jim has gone ashore. He and Livesey row in to scout the stockade and find a spring inside the palisade."
         },
         {
           "id": "tl-livesey/gray-rallies",
           "event_id": "ti-sinking-surplus-arms-rallying-abraham-gray",
-          "note": "Before launching the final overloaded boat, the loyalists dump surplus muskets overboard and carpenter’s mate Abraham Gray breaks past five mutineers to join them."
+          "note": "The men drop the spare arms and powder overboard. Smollett gives Abraham Gray thirty seconds to join him. Gray breaks free with a cut across his cheek."
         },
         {
           "id": "tl-livesey/long-nine-sync",
           "event_id": "ti-cannon-shot-swamps-the-stern-five",
-          "note": "Israel Hands unjackets the amidships brass nine-pounder and swamps the fleeing jolly-boat—the exact blast Jim hears across the island while talking with Ben Gunn."
+          "note": "Smollett and Redruth back water and pull the stern under just as Jim hears the long nine. Livesey can only guess whether the shot helps swamp the boat.",
+          "refs": [
+            "ti-u0016",
+            "ti-u0018"
+          ]
         },
         {
           "id": "tl-livesey/redruth-flag",
           "event_id": "ti-tom-redruth-dies-and-colours-go",
-          "note": "Reaching the palisade under fire, the loyalists carry dying Tom Redruth inside and hoist the Union Jack atop a lopped fir as Jim spots the flag from the woods."
+          "note": "As Redruth lies dying, Smollett and Hunter set up a fir for a flagstaff. Smollett hoists the colours and later covers Redruth’s body with a second flag."
         },
         {
           "id": "tl-livesey/jim-rejoins",
           "event_id": "ti-jim-hawkins-climbs-safe-into-the-sto",
-          "note": "Both narrative tracks converge at sunset when Jim vaults safely over the paling and Dr. Livesey hands the pen back to him."
+          "note": "A voice calls to Hunter from the landward side. Livesey runs to the door in time to see Jim climb over the stockade."
         }
       ]
     },
@@ -726,37 +729,37 @@
       "id": "tl-sea-adventure",
       "work_id": "treasure-island",
       "name": "Jim’s sea adventure & Silver’s truce",
-      "note": "Tracks the turning forty-eight hours between Jim’s unauthorized departure from the Stockade and Dr. Livesey’s dawn parole visit.",
+      "note": "Jim slips away late on the second day. At daybreak on the fourth, now Silver’s prisoner, he sees Livesey again.",
       "stops": [
         {
           "id": "tl-sea/slip-out",
           "event_id": "ti-narrator-arms-himself-and-slips-out",
-          "note": "Seeing Dr. Livesey set off northward with the chart, Jim arms himself with pistols and biscuit and slips over the east palisade toward White Rock."
+          "note": "Jim takes two pistols and fills his pockets with biscuit. While Gray and the squire tend Smollett, he vaults the palisade and heads for the east coast to look for Gunn’s boat."
         },
         {
           "id": "tl-sea/sever-hawser",
           "event_id": "ti-overhearing-cabin-quarrel-and-severi",
-          "note": "Floating in Ben Gunn’s coracle beneath the bows, Jim saws through the Hispaniola’s anchor cable and hears Hands and O’Brien brawling inside the stern cabin."
+          "note": "From the coracle Jim hears Hands and the man in the red cap quarrelling in the cabin. When the hawser slackens, Jim cuts the last strands and pushes clear of the bows."
         },
         {
           "id": "tl-sea/board-ship",
           "event_id": "ti-schooner-charges-down-coracle-as-nar",
-          "note": "Off the western headland Jim catches the jib-boom as the yawing schooner sinks his coracle, then strikes the Jolly Roger and bargains with wounded Hands."
+          "note": "Off the west coast the schooner bears down on Jim. He leaps from the coracle and catches the jib-boom just before the hull strikes his boat."
         },
         {
           "id": "tl-sea/shrouds-shot",
           "event_id": "ti-shrouds-standoff-thrown-dirk-and-hands",
-          "note": "Grounded gently in North Inlet, Jim climbs the mizzen shrouds ahead of Hands’s blade and kills the coxswain as both pistols discharge."
+          "note": "The Hispaniola grounds in North Inlet and heels forty-five degrees to port. Jim regains his feet first and climbs to the mizzen cross-trees. When Hands throws his dirk, Jim fires both pistols."
         },
         {
           "id": "tl-sea/captured",
           "event_id": "ti-sneaking-into-stockade-and-captured-by",
-          "note": "Marching back in moonlight to rejoin his friends, Jim walks into the dark Block House only to hear Silver’s parrot scream alarm."
+          "note": "In the dark block house Jim mistakes the snoring for that of his friends. Silver’s parrot gives the alarm and Jim blunders into the arms of a pirate."
         },
         {
           "id": "tl-sea/parole",
           "event_id": "ti-parole-talk-jim-refuses-escape-and",
-          "note": "After Silver saves Jim from Morgan’s knife and wins re-election with Flint’s chart, Jim keeps his parole to Silver while revealing the Hispaniola’s anchorage to Dr. Livesey."
+          "note": "Livesey urges Jim to jump the fence. Bound by his word to Silver, Jim refuses but tells the doctor where the schooner lies on the southern beach of North Inlet."
         }
       ]
     }
@@ -784,7 +787,6 @@
       "loc-XI": "Ch. XI",
       "loc-XII": "Ch. XII",
       "loc-XIII": "Ch. XIII",
-      "loc-XIII; XVI": "Ch. XIII & XVI",
       "loc-XIV": "Ch. XIV",
       "loc-XV": "Ch. XV",
       "loc-XVI": "Ch. XVI",
@@ -840,7 +842,7 @@
       "ti-schooner-charges-down-coracle-as-nar": "Aboard again",
       "ti-shrouds-standoff-thrown-dirk-and-hands": "Hands shot dead",
       "ti-sneaking-into-stockade-and-captured-by": "Jim taken",
-      "ti-flints-chart-wins-silver-re-election": "Silver keeps command",
+      "ti-flints-chart-wins-silver-re-election": "Silver re-elected",
       "ti-parole-talk-jim-refuses-escape-and": "Jim’s parole",
       "ti-gold-fever-to-the-third-giant-pine-a": "The empty pit",
       "ti-mutiny-at-the-empty-pit-broken-by-lo": "The ambush",
@@ -895,12 +897,12 @@
       "ti-landfall-sighted-silver-identifies-the-unmarked": "Landfall sighted; Silver identifies unmarked chart",
       "ti-jim-alerts-livesey-smollett-serves-g": "Jim alerts Livesey; Smollett serves grog",
       "ti-cabin-council-of-war-counts-seven-ag": "Cabin council counts seven against nineteen",
-      "ti-warping-the-becalmed-hispaniola-into": "Warping becalmed Hispaniola into Skeleton Island",
+      "ti-warping-the-becalmed-hispaniola-into": "Warping the Hispaniola into Skeleton Island haven",
       "ti-cabin-council-grants-shore-leave-to": "Cabin council grants shore leave to mutineers",
       "ti-jim-sneaks-into-a-gig-and": "Jim sneaks into gig and bolts ashore",
       "ti-exploring-the-sandy-plains-and-live": "Exploring sandy plains and live-oak thicket",
       "ti-alan-screams-in-the-marsh-and": "Alan screams in marsh; Silver murders Tom",
-      "ti-silver-whistles-comrades-and-the-narrator": "Silver whistles comrades; flees to hill",
+      "ti-silver-whistles-comrades-and-the-narrator": "Silver whistles and the narrator flees",
       "ti-wild-stooped-figure-intercepts-jim-a": "Wild stooped figure intercepts Jim and kneels",
       "ti-ben-gunn-tells-flints-past-and-strik": "Ben Gunn tells Flint’s past; strikes alliance",
       "ti-cannon-and-musketry-erupt-jim-spots": "Cannon erupts; Jim spots Union Jack",
@@ -909,7 +911,7 @@
       "ti-sinking-surplus-arms-rallying-abraham-gray": "Rallying Abraham Gray and shoving off",
       "ti-fighting-the-westward-ebb-in-the-ove": "Fighting westward ebb in overloaded jolly-boat",
       "ti-hands-unjackets-the-long-nine-trelaw": "Hands unjackets long nine; Trelawney shoots pirate",
-      "ti-cannon-shot-swamps-the-stern-five": "Cannon shot swamps stern; five wade ashore",
+      "ti-cannon-shot-swamps-the-stern-five": "The boat sinks as the gun fires",
       "ti-dash-through-the-wood-and-weapon-swa": "Dash through the wood and weapon swap",
       "ti-volley-at-the-palisade-and-redruth-s": "Volley at the palisade and Redruth shot",
       "ti-tom-redruth-dies-and-colours-go": "Tom Redruth dies and colours go up",
@@ -934,18 +936,18 @@
       "ti-cutlass-sortie-kills-three-and-drives": "Cutlass sortie drives pirates out",
       "ti-aftermath-joyce-dead-hunter-stunned": "Aftermath: Joyce dead, Hunter stunned, Smollett wounded",
       "ti-doctor-tends-wounded-and-departs-nor": "Doctor tends wounded; departs north with chart",
-      "ti-narrator-arms-himself-and-slips-out": "Arms himself; slips out of stockade",
+      "ti-narrator-arms-himself-and-slips-out": "The narrator slips out of the stockade",
       "ti-march-down-surf-pounded-east-coast-t": "March down east coast to spit ridge",
       "ti-narrator-spies-silver-captain-flint": "Spies Silver, Captain Flint, and ship watch",
       "ti-finding-ben-gunns-coracle-and-launch": "Finding Ben Gunn’s coracle; launching at night",
       "ti-drifting-in-the-coracle-and-partiall": "Drifting in coracle; partially cutting hawser",
       "ti-overhearing-cabin-quarrel-and-severi": "Overhearing cabin quarrel; severing last strands",
       "ti-peeking-into-cabin-fight-as-ship-swe": "Peeking into cabin fight as ship sweeps",
-      "ti-watchmen-wake-too-late-narrator-sleeps": "Watchmen wake too late; sleeps at sea",
+      "ti-watchmen-wake-too-late-narrator-sleeps": "The narrator sleeps at sea",
       "ti-waking-off-haulbowline-head-amid-bre": "Waking off Haulbowline Head amid breakers",
       "ti-mastering-the-coracle-while-drifting": "Mastering coracle past Cape of Woods",
       "ti-sighting-and-chasing-the-unsteered-h": "Sighting and chasing the unsteered Hispaniola",
-      "ti-schooner-charges-down-coracle-as-nar": "Schooner charges coracle; boards jib-boom",
+      "ti-schooner-charges-down-coracle-as-nar": "The narrator boards the jib-boom",
       "ti-hawkins-boards-deck-and-finds-obrien": "Hawkins boards deck; O’Brien dead, Hands hurt",
       "ti-foraging-in-the-ransacked-cabin-and": "Foraging in ransacked cabin and empty cellar",
       "ti-hawkins-claims-ship-strikes-jolly-ro": "Hawkins claims ship and strikes Jolly Roger",
@@ -953,9 +955,9 @@
       "ti-waiting-on-the-tide-and-handss-wine": "Waiting on tide and Hands’s wine pretext",
       "ti-jim-spies-hands-hiding-a-bloody-dirk": "Jim spies Hands hiding a bloody dirk",
       "ti-tobacco-grim-philosophy-and-piloting": "Grim philosophy and piloting into North Inlet",
-      "ti-hands-charges-with-dirk-grounding-se": "Hands charges with dirk; grounding sends aloft",
+      "ti-hands-charges-with-dirk-grounding-se": "Grounding sends Jim aloft",
       "ti-shrouds-standoff-thrown-dirk-and-hands": "Shrouds standoff and Hands shot dead",
-      "ti-hands-sinks-dead-narrator-frees-hims": "Hands sinks dead; frees himself from mast",
+      "ti-hands-sinks-dead-narrator-frees-hims": "The narrator frees himself from the mast",
       "ti-securing-sails-and-wading-ashore-at": "Securing sails and wading ashore at sunset",
       "ti-night-march-past-two-peaked-hill-and": "Night march past Two-Peaked Hill and moonrise",
       "ti-sneaking-into-stockade-and-captured-by": "Sneaking into stockade; captured by Silver’s crew",
@@ -1043,7 +1045,7 @@
       "hispaniola": "Hispaniola",
       "hispaniola-galley": "Galley",
       "apple-barrel": "Apple barrel",
-      "capt-kidds-anchorage": "Kidd’s anchorage",
+      "capt-kidds-anchorage": "Anchorage",
       "shore-side-thicket": "Shore thicket",
       "live-oak-thicket": "Live-oak thicket",
       "two-peaked-hill": "Two-Peaked Hill",
@@ -1064,7 +1066,18 @@
       "spy-glass-plateau": "Spy-glass plateau",
       "third-tall-tree": "Third tree",
       "excavation": "Pit",
-      "ben-gunns-cave": "Gunn’s cave"
+      "ben-gunns-cave": "Gunn’s cave",
+      "fairway": "Fairway",
+      "west-coast-sea": "West coast",
+      "north-inlet-narrows": "North Inlet narrows",
+      "coracle-at-stern-window": "Coracle at stern window",
+      "coracle-on-swell": "Coracle on swell",
+      "hispaniola-bowsprit": "Bowsprit",
+      "hispaniola-after-deck": "After-deck",
+      "hispaniola-tiller": "Tiller",
+      "hispaniola-main-mast": "Main-mast",
+      "hispaniola-mizzen-cross-trees": "Mizzen cross-trees",
+      "hispaniola-cut-hawser": "Cut hawser"
     }
   },
   "plate": {

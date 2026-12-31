@@ -42,19 +42,49 @@ function orderCast(g) {
   }
 }
 
+function locateVoyage(g, places) {
+  const vessel = (id) => {
+    let place = places.get(id);
+    for (let depth = 0; place && depth < 8; depth++, place = places.get(place.within_id))
+      if (place.kind === "ship" || place.kind === "boat") return place.id;
+  };
+  for (const e of g.events) {
+    if (!e.place_ids?.length) continue;
+    // The ship changes waters. Her compartments keep their own links, but
+    // the port or sea in this scene determines the geographical band.
+    const water = e.place_ids.find((id) => !vessel(id));
+    if (water) e.theater = places.get(water).theater_id;
+
+    // On the section the coracle's general mark is at the hawser. After
+    // Jim drifts away it is still in the account, but no longer at the bow.
+    if (water === "fairway" || water === "west-coast-sea")
+      e.place_ids = e.place_ids.filter((id) => id !== "ben-gunns-handmade-boat");
+
+    // Lead the reader to the working part of the ship before the hull.
+    if (e.place_ids[0] === "hispaniola") {
+      const rest = e.place_ids.slice(1);
+      e.place_ids = [...rest.filter(vessel), ...rest.filter((id) => !vessel(id)), "hispaniola"];
+    }
+  }
+}
+
 function buildSpec() {
   const group = loadSourceGroup("treasure-island"), sheet = group.sheets[SHEET];
   const { say } = sheetWords(group, SHEET);
   const tier0 = Object.keys(sheet.wording.event_short_names);
   const headings = new Set(), tier1 = [];
   for (const event of group.chronology.events) {
+    // A later chapter can identify a witness. Keep its citation in refs,
+    // but put the scene under the chapter that actually tells it.
+    const scene = group.byId.scenes.get(event.scene_id);
+    if (scene?.locator) event.locator = scene.locator;
     if (!headings.has(event.locator) && !tier0.includes(event.id)) tier1.push(event.id);
     headings.add(event.locator);
   }
   const built = timelineSheet(group, sheet, {
     standard: 4, companion: sheet.companion, tier0, tier1, major: tier0,
     names: sheet.wording.event_names,
-    weights: { "track-jim": 9.3, "track-loyalists": 10, "track-mutineers": 7.4, "track-frame": 3.9 },
+    weights: { "track-jim": 8.1, "track-loyalists": 10, "track-mutineers": 5.35, "track-frame": 2.9 },
     tints: {
       "track-jim": "#275f74", "track-loyalists": "#3b685b",
       "track-mutineers": "#883d2c", "track-frame": "#6b5245",
@@ -67,6 +97,7 @@ function buildSpec() {
   });
   built.map.lead = sheet.lead;
   const g = built.geography;
+  locateVoyage(g, group.byId.places);
   orderCast(g);
   g.dynamic.projectionLabels = Object.fromEntries(sheet.projections.map((p) => [p, say("proj-" + p)]));
   typeset(g);

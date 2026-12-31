@@ -8,6 +8,7 @@
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), III",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VI",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), IX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VIII",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XI",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XV",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXI",
@@ -21,8 +22,8 @@
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXII",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIII",
-    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIV",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXVII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIV",
     "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXX"
   ],
   "routes": [
@@ -30,8 +31,8 @@
       "name": "From the Benbow to Bristol",
       "major": true,
       "tint": "#8c3b2e",
-      "note": "Steps through the novel’s spine across all six parts—from Billy Bones’s sea-chest and the apple barrel to the stockade assault, the mizzen cross-trees, and Ben Gunn’s Cave.",
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "note": "A sea-chest reaches the Admiral Benbow. Its contents send Jim to Bristol and across the Atlantic in search of Flint’s treasure.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
       "stops": [
         "Scarred seaman lodges at Admiral Benbow",
         "Blind man passes black spot; captain dies",
@@ -52,7 +53,7 @@
           "place": "Scarred seaman lodges at Admiral Benbow",
           "label": "Arrival of Billy Bones at the Admiral Benbow",
           "locator": "Ch. I",
-          "note": "A scarred old seaman trundles his heavy sea-chest up to the Admiral Benbow above Black Hill Cove and pays Jim fourpence a month to watch for a one-legged sailor.",
+          "note": "Billy Bones walks up to the Admiral Benbow singing. A man follows with the sea-chest on a hand-barrow.",
           "refs": [0],
           "told": { "from": "treasure-island/u0002" }
         },
@@ -61,7 +62,7 @@
           "place": "Blind man passes black spot; captain dies",
           "label": "Afternoon after Mr. Hawkins’s funeral (black spot deadline at ten)",
           "locator": "Ch. III",
-          "note": "Blind Pew forces a ten-o’clock Black Spot into Billy Bones’s hand, triggering the apoplexy that leaves the sea-chest key around the dead captain’s neck.",
+          "note": "Blind Pew slips the black spot into the captain’s hand. Bones reads the deadline of ten o’clock, springs up and falls dead.",
           "refs": [1],
           "told": { "from": "treasure-island/u0004" }
         },
@@ -70,7 +71,7 @@
           "place": "Unsealing island map and planning voyage",
           "label": "The evening of the raid on the Admiral Benbow",
           "locator": "Ch. VI",
-          "note": "In Trelawney Hall library, Dr. Livesey cuts open the sewn oilcloth packet to reveal Billy Bones’s account-book and Captain Flint’s yellow chart with three red crosses.",
+          "note": "In the library at Trelawney Hall, Livesey opens the seals on the paper from the packet. Three red crosses mark the island chart.",
           "refs": [2],
           "told": { "from": "treasure-island/u0007" }
         },
@@ -79,17 +80,17 @@
           "place": "Captain Smollett confronts Trelawney and Livesey",
           "label": "Afternoon aboard the Hispaniola at Bristol",
           "locator": "Ch. IX",
-          "note": "Before sailing from Bristol, Captain Smollett warns that the forecastle already knows the treasure bearings and insists on moving powder and loyal hands aft.",
-          "refs": [3],
-          "told": { "from": "treasure-island/u0010" }
+          "note": "In Bristol, Captain Smollett warns that the crew already know the island’s position. He wants the powder under the cabin and the squire’s men berthed aft.",
+          "refs": [3, 4],
+          "told": { "from": "treasure-island/u0009", "through": "treasure-island/u0010" }
         },
         {
           "id": "tl-voyage/apple-barrel",
           "place": "Silver boasts of Flint’s past; corrupts Dick",
           "label": "Final evening of the outward voyage, apple barrel",
           "locator": "Ch. XI",
-          "note": "Curled inside the waist apple barrel, Jim overhears Long John Silver claim his place as Flint’s former quartermaster and win young Dick over to mutiny.",
-          "refs": [4],
+          "note": "From the apple barrel Jim hears Long John Silver boast of serving as Flint’s quartermaster. The barrel shakes as Silver seals his bargain with Dick.",
+          "refs": [5],
           "told": { "from": "treasure-island/u0012" }
         },
         {
@@ -97,8 +98,8 @@
           "place": "Ben Gunn tells Flint’s past; strikes alliance",
           "label": "Treasure Island, Day 1 (late afternoon on Two-Peaked Hill)",
           "locator": "Ch. XV",
-          "note": "Fleeing ashore after witnessing Silver murder Tom, Jim encounters marooned Ben Gunn beneath Two-Peaked Hill and carries back Gunn’s hints of a boat and buried riches.",
-          "refs": [5],
+          "note": "Ben Gunn asks Jim whether the squire would give him a thousand pounds and a passage home. He tells Jim of a boat hidden under the white rock.",
+          "refs": [6],
           "told": { "from": "treasure-island/u0016" }
         },
         {
@@ -106,8 +107,8 @@
           "place": "Cutlass sortie drives pirates out",
           "label": "Treasure Island, Day 2 (hot morning battle at the stockade)",
           "locator": "Ch. XXI",
-          "note": "After four mutineers breach the northern palisade, Captain Smollett sends his remaining garrison out the south door to break the assault with cutlasses.",
-          "refs": [6],
+          "note": "Smollett calls for cutlasses and orders his men out. Jim runs round the house and tumbles down the slope as Anderson raises his blade.",
+          "refs": [7],
           "told": { "from": "treasure-island/u0022" }
         },
         {
@@ -115,8 +116,8 @@
           "place": "Shrouds standoff and Hands shot dead",
           "label": "Treasure Island, Day 3 (midday to afternoon in North Inlet)",
           "locator": "Ch. XXVI",
-          "note": "Having severed the Hispaniola’s hawser and grounded her in North Inlet, Jim climbs the mizzen shrouds and shoots Israel Hands dead as Hands’s dirk pins his shoulder.",
-          "refs": [7],
+          "note": "From the mizzen cross-trees Jim holds Hands at bay. Hands throws his dirk into Jim’s shoulder. Both pistols go off and Hands falls into North Inlet.",
+          "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         },
         {
@@ -124,8 +125,8 @@
           "place": "Flint’s chart wins Silver re-election",
           "label": "Treasure Island, Day 3 (late night pirate council at the stockade)",
           "locator": "Ch. XXIX",
-          "note": "Captured in the occupied Block House, Jim watches Silver defeat a Bible-cut Black Spot by throwing Captain Flint’s genuine yellow map onto the floor.",
-          "refs": [8],
+          "note": "The men try to depose Silver with a black spot cut from Dick’s Bible. Silver throws down Flint’s yellow chart and they vote him captain again.",
+          "refs": [9],
           "told": { "from": "treasure-island/u0030" }
         },
         {
@@ -133,8 +134,8 @@
           "place": "Mutiny at empty pit broken by ambush",
           "label": "Treasure Island, Day 4 · The ambush at the pit",
           "locator": "Ch. XXXIII",
-          "note": "Finding the pit beneath the third tall pine already emptied, the mutineers turn on Silver and Jim until Dr. Livesey, Gray, and Ben Gunn fire from the trees.",
-          "refs": [9],
+          "note": "George Merry urges the mutineers to charge across the empty pit. Three shots ring out and Livesey, Gray and Gunn emerge from the nutmeg-trees.",
+          "refs": [10],
           "told": { "from": "treasure-island/u0034" }
         },
         {
@@ -142,8 +143,8 @@
           "place": "Reunion in Ben Gunn’s cave amid gold",
           "label": "Treasure Island, Day 4 · Supper in Ben Gunn’s cave",
           "locator": "Ch. XXXIII",
-          "note": "Inside Ben Gunn’s dry cavern above Rum Cove, the survivors feast by firelight beside the seven hundred thousand pounds of gold Gunn hauled there months earlier.",
-          "refs": [9],
+          "note": "In Ben Gunn’s cave Jim finds Captain Smollett among heaps of coins and bars of gold. Silver waits on the company at supper.",
+          "refs": [10],
           "told": { "from": "treasure-island/u0034" }
         },
         {
@@ -151,8 +152,8 @@
           "place": "Return to Bristol and after-lives of survivors",
           "label": "As Blandly considers fitting out a second ship for the search",
           "locator": "Ch. XXXIV",
-          "note": "After Silver slips ashore in Spanish America with a sack of guineas, the Hispaniola reaches Bristol and Jim closes with the fortunes of every survivor.",
-          "refs": [10],
+          "note": "Only five of the original company return to Bristol aboard the Hispaniola. Gray becomes mate and part owner of a ship. Ben Gunn spends or loses his thousand pounds in nineteen days.",
+          "refs": [11],
           "told": { "from": "treasure-island/u0035" }
         }
       ]
@@ -160,13 +161,13 @@
     {
       "name": "Dr. Livesey’s parallel account",
       "tint": "#2c688a",
-      "note": "Aligns Dr. Livesey’s three-chapter rewind (Chapters XVI to XVIII) against Jim Hawkins’s simultaneous island landing, showing where the Long Nine blast synchronizes both tracks.",
-      "refs": [11, 12, 13, 14],
+      "note": "Livesey begins again with the boats leaving the schooner. His account and Jim’s meet at the sound of the long nine and again when Jim returns to the stockade.",
+      "refs": [12, 13, 6, 14, 15],
       "stops": [
         "Jim sneaks into gig and bolts ashore",
         "Scouting the spring-fed stockade",
         "Rallying Abraham Gray and shoving off",
-        "Cannon shot swamps stern; five wade ashore",
+        "The boat sinks as the gun fires",
         "Tom Redruth dies and colours go up",
         "Jim Hawkins climbs safe into the stockade"
       ],
@@ -175,9 +176,9 @@
           "id": "tl-livesey/jim-bolts",
           "place": "Jim sneaks into gig and bolts ashore",
           "label": "Treasure Island, Day 1 · Boats leave about 1:30 p.m.",
-          "locator": "Ch. XIII & XVI",
-          "note": "On Jim’s track, the boy drops into a shore gig as thirteen mutineers row away from the anchorage, vanishing into the island woods.",
-          "refs": [11, 12],
+          "locator": "Ch. XIII",
+          "note": "Jim slips into one of the two gigs as Silver and his party leave the schooner. At the shore he catches a branch and springs into the thicket.",
+          "refs": [12, 13],
           "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0017" }
         },
         {
@@ -185,8 +186,8 @@
           "place": "Scouting the spring-fed stockade",
           "label": "Treasure Island, Day 1 (afternoon from ~1:30 p.m., Dr. Livesey’s account)",
           "locator": "Ch. XVI",
-          "note": "Turning back the clock in Chapter XVI, Dr. Livesey learns Jim is ashore and rows in with Hunter to discover Flint’s abandoned hilltop Stockade.",
-          "refs": [12],
+          "note": "Hunter tells the officers that Jim has gone ashore. He and Livesey row in to scout the stockade and find a spring inside the palisade.",
+          "refs": [13],
           "told": { "from": "treasure-island/u0017" }
         },
         {
@@ -194,26 +195,26 @@
           "place": "Rallying Abraham Gray and shoving off",
           "label": "Treasure Island, Day 1 · Start of the ebb",
           "locator": "Ch. XVI",
-          "note": "Before launching the final overloaded boat, the loyalists dump surplus muskets overboard and carpenter’s mate Abraham Gray breaks past five mutineers to join them.",
-          "refs": [12],
+          "note": "The men drop the spare arms and powder overboard. Smollett gives Abraham Gray thirty seconds to join him. Gray breaks free with a cut across his cheek.",
+          "refs": [13],
           "told": { "from": "treasure-island/u0017" }
         },
         {
           "id": "tl-livesey/long-nine-sync",
-          "place": "Cannon shot swamps stern; five wade ashore",
+          "place": "The boat sinks as the gun fires",
           "label": "Treasure Island, Day 1 (afternoon ebb tide, jolly-boat crossing)",
           "locator": "Ch. XVII (printed XXVII)",
-          "note": "Israel Hands unjackets the amidships brass nine-pounder and swamps the fleeing jolly-boat—the exact blast Jim hears across the island while talking with Ben Gunn.",
-          "refs": [13],
-          "told": { "from": "treasure-island/u0018" }
+          "note": "Smollett and Redruth back water and pull the stern under just as Jim hears the long nine. Livesey can only guess whether the shot helps swamp the boat.",
+          "refs": [6, 14],
+          "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0018" }
         },
         {
           "id": "tl-livesey/redruth-flag",
           "place": "Tom Redruth dies and colours go up",
           "label": "Treasure Island, Day 1 (late afternoon to evening at the stockade)",
           "locator": "Ch. XVIII",
-          "note": "Reaching the palisade under fire, the loyalists carry dying Tom Redruth inside and hoist the Union Jack atop a lopped fir as Jim spots the flag from the woods.",
-          "refs": [14],
+          "note": "As Redruth lies dying, Smollett and Hunter set up a fir for a flagstaff. Smollett hoists the colours and later covers Redruth’s body with a second flag.",
+          "refs": [15],
           "told": { "from": "treasure-island/u0019" }
         },
         {
@@ -221,8 +222,8 @@
           "place": "Jim Hawkins climbs safe into the stockade",
           "label": "Treasure Island, Day 1 (late afternoon to evening at the stockade)",
           "locator": "Ch. XVIII",
-          "note": "Both narrative tracks converge at sunset when Jim vaults safely over the paling and Dr. Livesey hands the pen back to him.",
-          "refs": [14],
+          "note": "A voice calls to Hunter from the landward side. Livesey runs to the door in time to see Jim climb over the stockade.",
+          "refs": [15],
           "told": { "from": "treasure-island/u0019" }
         }
       ]
@@ -230,12 +231,12 @@
     {
       "name": "Jim’s sea adventure & Silver’s truce",
       "tint": "#9c6a22",
-      "note": "Tracks the turning forty-eight hours between Jim’s unauthorized departure from the Stockade and Dr. Livesey’s dawn parole visit.",
-      "refs": [15, 16, 17, 7, 18, 19],
+      "note": "Jim slips away late on the second day. At daybreak on the fourth, now Silver’s prisoner, he sees Livesey again.",
+      "refs": [16, 17, 18, 19, 8, 20],
       "stops": [
-        "Arms himself; slips out of stockade",
+        "The narrator slips out of the stockade",
         "Overhearing cabin quarrel; severing last strands",
-        "Schooner charges coracle; boards jib-boom",
+        "The narrator boards the jib-boom",
         "Shrouds standoff and Hands shot dead",
         "Sneaking into stockade; captured by Silver’s crew",
         "Parole talk: Jim tells ship’s site"
@@ -243,11 +244,11 @@
       "visits": [
         {
           "id": "tl-sea/slip-out",
-          "place": "Arms himself; slips out of stockade",
+          "place": "The narrator slips out of the stockade",
           "label": "Treasure Island, Day 2 (afternoon to dusk, Jim’s departure)",
           "locator": "Ch. XXII",
-          "note": "Seeing Dr. Livesey set off northward with the chart, Jim arms himself with pistols and biscuit and slips over the east palisade toward White Rock.",
-          "refs": [15],
+          "note": "Jim takes two pistols and fills his pockets with biscuit. While Gray and the squire tend Smollett, he vaults the palisade and heads for the east coast to look for Gunn’s boat.",
+          "refs": [16],
           "told": { "from": "treasure-island/u0023" }
         },
         {
@@ -255,17 +256,17 @@
           "place": "Overhearing cabin quarrel; severing last strands",
           "label": "Treasure Island, Day 2 (night adrift in the coracle)",
           "locator": "Ch. XXIII",
-          "note": "Floating in Ben Gunn’s coracle beneath the bows, Jim saws through the Hispaniola’s anchor cable and hears Hands and O’Brien brawling inside the stern cabin.",
-          "refs": [16],
-          "told": { "from": "treasure-island/u0024" }
+          "note": "From the coracle Jim hears Hands and the man in the red cap quarrelling in the cabin. When the hawser slackens, Jim cuts the last strands and pushes clear of the bows.",
+          "refs": [17, 18],
+          "told": { "from": "treasure-island/u0024", "through": "treasure-island/u0028" }
         },
         {
           "id": "tl-sea/board-ship",
-          "place": "Schooner charges coracle; boards jib-boom",
-          "label": "Treasure Island, Day 3 (broad daylight off Haulbowline Head)",
+          "place": "The narrator boards the jib-boom",
+          "label": "Island day 3, in daylight off the west coast",
           "locator": "Ch. XXIV",
-          "note": "Off the western headland Jim catches the jib-boom as the yawing schooner sinks his coracle, then strikes the Jolly Roger and bargains with wounded Hands.",
-          "refs": [17],
+          "note": "Off the west coast the schooner bears down on Jim. He leaps from the coracle and catches the jib-boom just before the hull strikes his boat.",
+          "refs": [19],
           "told": { "from": "treasure-island/u0025" }
         },
         {
@@ -273,8 +274,8 @@
           "place": "Shrouds standoff and Hands shot dead",
           "label": "Treasure Island, Day 3 (midday to afternoon in North Inlet)",
           "locator": "Ch. XXVI",
-          "note": "Grounded gently in North Inlet, Jim climbs the mizzen shrouds ahead of Hands’s blade and kills the coxswain as both pistols discharge.",
-          "refs": [7],
+          "note": "The Hispaniola grounds in North Inlet and heels forty-five degrees to port. Jim regains his feet first and climbs to the mizzen cross-trees. When Hands throws his dirk, Jim fires both pistols.",
+          "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         },
         {
@@ -282,7 +283,7 @@
           "place": "Sneaking into stockade; captured by Silver’s crew",
           "label": "Treasure Island, Day 3 (late afternoon to night, capture at the stockade)",
           "locator": "Ch. XXVII",
-          "note": "Marching back in moonlight to rejoin his friends, Jim walks into the dark Block House only to hear Silver’s parrot scream alarm.",
+          "note": "In the dark block house Jim mistakes the snoring for that of his friends. Silver’s parrot gives the alarm and Jim blunders into the arms of a pirate.",
           "refs": [18],
           "told": { "from": "treasure-island/u0028" }
         },
@@ -291,8 +292,8 @@
           "place": "Parole talk: Jim tells ship’s site",
           "label": "Treasure Island, Day 4 (dawn medical visit at the stockade)",
           "locator": "Ch. XXX",
-          "note": "After Silver saves Jim from Morgan’s knife and wins re-election with Flint’s chart, Jim keeps his parole to Silver while revealing the Hispaniola’s anchorage to Dr. Livesey.",
-          "refs": [19],
+          "note": "Livesey urges Jim to jump the fence. Bound by his word to Silver, Jim refuses but tells the doctor where the schooner lies on the southern beach of North Inlet.",
+          "refs": [20],
           "told": { "from": "treasure-island/u0031" }
         }
       ]

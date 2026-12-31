@@ -105,6 +105,46 @@ test("coincident accounts keep two targets and their original layers on a common
   assert.equal(shown.filter((it) => it.overlay && it.layer === "events").length, 2);
 });
 
+test("the six accounts of the three shared moments keep their own words on their vertical", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  const { engraving, events } = timeline.prepare({ ...geo, standard: 4 });
+  const pairs = events.filter(e => geo.keyLabels[e.id]);
+  assert.equal(pairs.length, 3);
+  for (const first of pairs) {
+    const x = first.at[0], letter = geo.keyLabels[first.id].split(" · ")[0];
+    const witnesses = events.filter(e => e.t === first.t);
+    assert.equal(witnesses.length, 2);
+    assert.equal(engraving.filter(it => it.minZoom === 2.8 && it.x === x && it.text === letter).length, 2);
+    for (const e of witnesses) {
+      assert.equal(e.at[0], x);
+      const [left, , right] = e._sceneBox;
+      assert.ok(Math.abs((left + right) / 2 - x) <= 0.1, e.name);
+      assert.ok(events.every(other => other === e || other.track !== e.track ||
+        other._sceneBox[2] < x || other._sceneBox[0] > x), e.name);
+    }
+  }
+});
+
+test("the schooner follows local waters and the coracle leaves the bow after the hawser is cut", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  const { events } = timeline.prepare({ ...geo, standard: 4 }, { projection: "theaters" });
+  const at = t => events.find(e => e.t === t);
+  assert.equal(at(279).track, "west-country-england");
+  assert.equal(at(332).track, "atlantic-and-spanish-main");
+  for (const e of events.filter(e => e.t >= 374 && e.t <= 980))
+    assert.equal(e.track, "treasure-island", e.name);
+  assert.ok(at(651).place_ids.includes("ben-gunns-handmade-boat"));
+  assert.ok(at(658).place_ids.includes("coracle-at-stern-window"));
+  for (const t of [666, 673, 681, 689]) {
+    const e = at(t);
+    assert.ok(e.place_ids.includes(t === 666 ? "fairway" : "west-coast-sea"));
+    assert.ok(!e.place_ids.includes("ben-gunns-handmade-boat"));
+  }
+  assert.ok(at(696).place_ids.includes("coracle-on-swell"));
+  assert.equal(at(765).place_ids[0], "hispaniola-mizzen-cross-trees");
+  assert.ok(at(765).place_ids.includes("north-inlet"));
+});
+
 test("the same lettering and account strokes serve both painters, with independent depth and layers", () => {
   const geo = chronicle(), geom = timeline.prepare(geo);
   const rest = svg(geo, geom);
