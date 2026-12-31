@@ -60,7 +60,7 @@
   }
 
   function drawLabelsLayer(ctx, c, labelLayout, view, scale, hoveredSettlement, hoveredDetail, isSurvey = false) {
-    if (!labelLayout) return;
+    if (!labelLayout || labelLayout.engraved) return;
     ctx.save();
     ctx.textBaseline = "alphabetic";
     ctx.lineJoin = "round";

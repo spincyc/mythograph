@@ -717,6 +717,10 @@ const AtlasElevation = ((base, elevObjs) => {
   }
 
   function elevation(c, geo, precomputed, data, opts = {}) {
+    if (geo.standard === 4 && geo.engraving) {
+      const press = typeof module !== "undefined" ? require("./engraving") : AtlasEngraving;
+      return press.svg(c, geo, opts, getOverlays());
+    }
     const geom = precomputed || prepare(geo);
     const { layers } = c;
     const hz = geom.horizon;

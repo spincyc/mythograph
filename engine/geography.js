@@ -196,6 +196,7 @@ function geometry(spec, file, origin = file, options = {}) {
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
             : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "overlays", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march", "phases"];
+  if (spec.standard === 4 && (chart === "land" || elevation)) allowed.push("engraving");
   record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", "uniform", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -233,6 +234,10 @@ function geometry(spec, file, origin = file, options = {}) {
       : {}),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
+  if (Object.hasOwn(g, "engraving")) {
+    expect(!g.structures?.length && !g.lines?.length && !g.clouds?.length, at, "put the complete section in its measured drawing");
+    geography.engraving = require("./engraving").engraving(g.engraving, at + ".engraving");
+  }
   if (Object.hasOwn(g, "overlays")) {
     const overlayKinds = ["current", "barrier", "fault", "front", "zone", "route", "annotation"];
     const overlayIds = new Set();
@@ -2945,6 +2950,12 @@ function geometry(spec, file, origin = file, options = {}) {
       ...(names ? { names } : {}),
     };
   });
+  // Keep the points for selection and journeys. Reserve their hand-set type only once.
+  if (geography.engraving) {
+    const ids = new Set(Object.values(places.ids || {}));
+    places.engraved = geography.engraving.filter((row) => row.text);
+    for (const row of places.engraved) if (row.place) expect(ids.has(row.place), at + ".engraving", "name of unknown place " + row.place);
+  }
   return { geography, land, places, passages };
 }
 module.exports = { geometry, box, sources, color, told };

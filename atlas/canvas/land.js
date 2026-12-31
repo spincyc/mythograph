@@ -99,6 +99,10 @@
   function drawLandBase(ctx, c, data, geom, view, reliefImg, opts = {}) {
     const { layers, weights } = c;
     const geo = data.geography;
+    if (geo.standard === 4 && geo.engraving) {
+      const press = typeof module !== "undefined" ? require("../render/engraving") : AtlasEngraving;
+      return press.canvas(AC, ctx, c, geo, view, opts, getOverlays());
+    }
     const disp = opts.displayOpts || opts.display || null;
     const showTerrain = disp ? disp.terrain !== false : opts.terrainDetail !== false;
     const showNetworks = disp ? disp.networks !== false : opts.showDetails !== false;

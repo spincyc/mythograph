@@ -231,6 +231,10 @@
   function drawElevationBase(ctx, c, data, geom, view, opts = {}) {
     const { layers } = c;
     const geo = data.geography;
+    if (geo.standard === 4 && geo.engraving) {
+      const press = typeof module !== "undefined" ? require("../render/engraving") : AtlasEngraving;
+      return press.canvas(AC, ctx, c, geo, view, opts, getOverlays());
+    }
     const hz = geom.horizon ?? 860;
     const zoomRatio = Math.max(1, opts.zoomRatio || 1);
     const pxPerWorld = opts.pxPerWorld || 2;

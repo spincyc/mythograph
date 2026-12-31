@@ -407,7 +407,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, ove
     const usesCartographer = /\bCartographer\b/.test(c.font.face);
     let cachedLabels = null;
     const dynOrnOpts = dynamicView ? { displayOpts, dynamicView, geom } : { displayOpts };
-    const extras =
+    const extras = data.geography.standard === 4 && data.geography.engraving ? "" :
       chart === "stars"
         ? ""
         : chart === "elevation"

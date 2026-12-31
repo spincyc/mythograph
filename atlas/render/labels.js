@@ -344,9 +344,36 @@ const AtlasLabels = ((base) => {
     return { name: it.name, display: ".".repeat(n), x, y, angle, kind: "leader", st, aabb: [Math.min(it.x, to[0]), Math.min(it.y, to[1]), Math.max(it.x, to[0]), Math.max(it.y, to[1])] };
   }
 
+  // Lettering is already on the impression. Its actual bounds still govern
+  // picking, journey badges and review, even for a second name on a key plan.
+  function engravedLayout(places, opts) {
+    const press = typeof module !== "undefined" ? require("./engraving") : AtlasEngraving;
+    const names = new Map(Object.entries(places.ids || {}).map(([name, id]) => [id, name]));
+    const settlements = [], labels = [];
+    for (const row of places.engraved) {
+      if (!press.visible(row, opts.zoomRatio ?? 1) || opts.displayOpts?.labels === false) continue;
+      if (opts.displayOpts?.settlements === false && row.role === "place") continue;
+      const { x, y, size, text, anchor = "middle", rotate = 0 } = row;
+      const width = typeWidth(text, size, row.italic, row.ls || 0);
+      const a = rotate * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+      const dx = anchor === "start" ? width / 2 : anchor === "end" ? -width / 2 : 0;
+      const cx = x + cos * dx + sin * size * 0.36, cy = y + sin * dx - cos * size * 0.36;
+      const w = Math.abs(cos) * width / 2 + Math.abs(sin) * size * 0.56;
+      const h = Math.abs(sin) * width / 2 + Math.abs(cos) * size * 0.56;
+      const lb = [cx - w, cy - h, cx + w, cy + h];
+      labels.push(lb);
+      const name = names.get(row.place);
+      const point = places.settlements[name] || places.estimates[name] || places.details[name];
+      if (point) settlements.push({ name, display: text, x: point[0], y: point[1], kind: "illustrated", suppressMarker: true, bodyR: 0,
+        label: { lb, ox: x - point[0], oy: y - point[1], anchor, fontSize: size, fits: true } });
+    }
+    return { engraved: true, titles: [], settlements, details: [], roads: [], boxes: { titles: [], labels, markers: [] } };
+  }
+
   // Compute exact label layout with OBB/AABB collision avoidance and progressive zoom detail reveal.
   // Shared by SVG labels, Canvas2D live renderer, and Journeys badge collision blocker.
   function layout(c, places, box = world, scale = 1, opts = {}) {
+    if (places.engraved) return engravedLayout(places, opts);
     const [left, top, w, h] = box;
     const right = left + w, bottom = top + h;
     const pad = c.layers.frame && box === world ? 14 : 3;
@@ -830,6 +857,7 @@ const AtlasLabels = ((base) => {
   }
 
   function lettering(c, places, box = world, scale = 1, opts = {}) {
+    if (places.engraved) return "";
     const disp = opts.displayOpts || opts.display || null;
     if (disp && disp.labels === false) return "";
     const inferredZoom = box === world ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
