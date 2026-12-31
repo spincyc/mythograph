@@ -4471,7 +4471,7 @@ const AtlasGenealogy = ((base, scene) => {
   // stopping place for a tie. Reserve the office even while it is invisible.
   function nameRect(n) {
     const [cx, cy] = n.at, nameSize = n.size ?? (n.major ? 18 : 14);
-    const italic = n.kind === "lineage", ls = italic ? 0.6 : 0;
+    const italic = n.kind === "lineage" || n.kind === "group", ls = italic ? 0.6 : 0;
     const subSize = 7.5, sub = [n.dates, n.epithet].filter(Boolean).join(" · ") ||
       n.forms?.find(f => f.name !== n.name)?.name || n.aliases?.find(a => a !== n.name) || "";
     const nameW = plateWidth(n.name, nameSize, { italic, ls });

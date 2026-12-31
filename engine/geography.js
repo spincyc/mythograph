@@ -554,6 +554,7 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     const bandKinds = ["world", "house", "era", "realm", "generation", "program"];
     const nodeKinds = ["person", "god", "composite", "clone", "ai", "lineage", "paradox", "animal", "artifact"];
+    if (spec.standard === 4) nodeKinds.push("group");
     const nodeStatuses = ["canonical", "inferred", "disputed", "erased"];
     const unionKinds = ["marriage", "liaison", "breeding", "secret", "incest", "crossworld"];
     const edgeKinds = [
