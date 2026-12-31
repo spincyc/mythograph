@@ -38,6 +38,29 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
     const to = [from[0] + length * Math.sin(a), from[1] - length * Math.cos(a)];
     return clearRuns(from, to, labels).map(points => ({ points, dash, width: 1.3 }));
   }
+  // Keep both banks of the marsh legible through the lettering.
+  // A closed polygon would stroke across the type a second time.
+  const fever = [];
+  for (const ring of marshes) {
+    const edges = ring.map((a, i) => [a, ring[(i + 1) % ring.length]]);
+    for (const [a, b] of edges) {
+      for (const points of clearRuns(a, b, labels)) fever.push({ points, width: 0.94, dash: [3, 2] });
+    }
+    // Clip rising diagonal hatching to the intervening channels and names.
+    const intercepts = ring.map(([x, y]) => x + y);
+    for (let k = Math.ceil(Math.min(...intercepts)); k < Math.max(...intercepts); k += 6) {
+      const cuts = [];
+      for (const [[x, y], [u, v]] of edges) {
+        if ((x + y > k) === (u + v > k)) continue;
+        const a = x + (k - x - y) * (u - x) / (u + v - x - y);
+        cuts.push([a, k - a]);
+      }
+      cuts.sort((a, b) => a[0] - b[0]);
+      for (let i = 1; i < cuts.length; i += 2) {
+        for (const points of clearRuns(cuts[i - 1], cuts[i], labels)) fever.push({ points, width: 0.4, opacity: 0.34 });
+      }
+    }
+  }
   const marks = {
     "flints-bearings": {
       kind: "annotation", color: "#9c2824",
@@ -57,7 +80,7 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
     },
     "fever-swamps": {
       kind: "zone",
-      polygons: marshes.map((points) => ({ points, hatch: "diag", opacity: 0.2, width: 0.75 })),
+      lines: fever,
       markers: [{ at: positions["camp-among-the-swamps"], r: 4, kind: "ring" }],
     },
   };
@@ -139,8 +162,8 @@ function crossings(places, routes, say, positions) {
   track.set(key("stockade-tidal-shore", "trees"), { break: say("break-truce") });
   walk("second-river-mouth", "camp-among-the-swamps", [745, 564]);
   walk("second-river-mouth", "foot-of-the-big-pine", [715, 573]);
-  walk("foot-of-the-big-pine", plateau, [684, 553]);
-  walk(plateau, "beach-with-the-gigs", [676, 553], [703, 575]);
+  walk("foot-of-the-big-pine", plateau, [677, 562]);
+  walk(plateau, "beach-with-the-gigs", [676, 564], [703, 575]);
   walk("rum-cove", cave, [844, 349]);
   walk(cave, "stockade", [820, 415], [808, 483], [811, 545]);
   walk(cave, "excavation", [765, 403], [734, 470], [686, 507]);
@@ -153,10 +176,14 @@ function crossings(places, routes, say, positions) {
   walk("marshy-tract", "live-oak-thicket", [738, 546], [739, 535]);
   walk("stockade", "two-peaked-hill", [801, 542], [808, 486], [803, 425]);
   walk("spit-lookout", hollow, [859, 644]);
-  walk(plateau, "third-tall-tree", [649, 546]);
-  walk("excavation", plateau, [649, 546]);
+  // XXXII. From the halt the last stretch runs nearly north-west.
+  // Share this course with the tour that passes the halt without a stop.
+  const tree = "third-tall-tree";
+  const fall = positions[plateau].map((v, i) => (v + positions[tree][i]) / 2);
+  walk(plateau, tree, fall);
+  walk("excavation", plateau, fall);
   walk("stockade", "camp-among-the-swamps", [782, 561]);
-  walk("foot-of-the-big-pine", "third-tall-tree", [684, 553], [658, 548]);
+  walk("foot-of-the-big-pine", tree, [677, 562], positions[plateau], fall);
   walk("proper-landing-place", "stockade", [798, 582]);
   walk("stockade-tidal-shore", "stockade", [798, 582]);
   walk("third-tall-tree", "excavation", [643.53, 544.67]);
@@ -359,9 +386,8 @@ function buildSpec() {
   const chart = island();
   const nameOf = (id) => curly(groupData.byId.places.get(id).name);
   const places = engravedPlaces(groupData, sheet, chart, nameOf);
-  // Here the handmade boat marks the place Jim finds it ashore.
-  // Do not place the later sea encounter inside the hollow.
-  delete places.within[nameOf("coracle-on-swell")];
+  // The ground records the coracle where Jim finds it. The chart names
+  // the hollow and the waters separately, since the boat moves between them.
   const nameById = new Map(Object.keys(chart.positions).map((id) => [id, nameOf(id)]));
   const land = {
     coast: chart.coast, rivers: chart.rivers, marshes: chart.base.marshes.map((ring) => ring.map(chart.project)),

@@ -193,3 +193,37 @@ test("Jim doubles back before going to the bow and boards a different gig from S
   assert.equal(silver[1], water);
   assert.notEqual(jim[0], silver[0]);
 });
+
+test("the walk from the halt to the third pine runs nearly northwest and a little downhill", () => {
+  const { relief } = require("../tools/kit/relief");
+  const base = require("../tools/generators/treasure-island/base/island.json");
+  const { height } = relief(base, { draw: false });
+  const { at } = require("../tools/generators/treasure-island/ground.json").grounds["treasure-island"];
+  const [east, north] = at["spy-glass-plateau"], [x, y] = at["third-tall-tree"];
+  const drop = height(east, -north) - height(x, -y);
+  assert.ok(drop > 0 && drop < 0.05 * Math.hypot(east - x, y - north));
+  const { ids, settlements } = require("../data/treasure-island/places.json");
+  const leg = require("../data/treasure-island/passages.json")
+    .find(s => ids[s.from] === "spy-glass-plateau" && ids[s.to] === "third-tall-tree");
+  const points = [settlements[leg.from].at, ...leg.via, settlements[leg.to].at];
+  for (let i = 1; i < points.length; i++) {
+    const [west, up] = points[i - 1].map((v, j) => v - points[i][j]);
+    assert.ok(Math.abs(Math.atan2(west, up) * 180 / Math.PI - 45) < 11.25);
+  }
+});
+
+test("the vessel is mobile and only its launching place stays at White Rock", () => {
+  const boat = "ben-gunns-handmade-boat";
+  const ids = new Set(Object.values(island.places.ids));
+  assert.ok(!ids.has(boat));
+  assert.ok(Object.values(hispaniola.places.ids).includes(boat));
+  for (const [prefix, where] of [
+    ["finding-ben-gunns", "hollow-beneath-the-white-rock"],
+    ["drifting-in-the-coracle", "capt-kidds-anchorage"],
+    ["overhearing-cabin", "capt-kidds-anchorage"],
+    ["peeking-into-cabin", "fairway"],
+  ]) {
+    const e = timeline.geography.events.find(v => v.id.startsWith("ti-" + prefix));
+    assert.deepEqual(e.place_ids.filter(id => ids.has(id)), [where]);
+  }
+});

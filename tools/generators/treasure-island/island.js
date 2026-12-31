@@ -271,7 +271,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("cape-of-the-woods", -118, 0, 14, -9);
   name("haulbowline-head", -89, 11, 13, 6);
   name("yellow-sand-bay", -1, -4, 11, -56, true);
-  name("spy-glass-plateau", -4, -19, 13, -9, false, 1, 1.25);
+  name("spy-glass-plateau", -5, -23, 13, -9, false, 1, 1.25);
   name("capt-kidds-anchorage", 11, -1, 11.5, 0, true);
   name("stockade", 37, -24, 12.5, 0, false, 1, 0, true);
   name("white-rock", 69, 26, 12, 8, false, 1, 0, true);
@@ -485,7 +485,8 @@ function island() {
     reserve.push([x - across, y - down - 0.32 * size, x + across, y + down - 0.32 * size]);
   }
 
-  const terrain = relief(base, { project, reserve });
+  const shoreline = coast.map(line => smooth(line, 0.7, true));
+  const terrain = relief(base, { project, reserve, shoreline });
   const rivers = terrain.rivers.map((stream) => stream.map(project));
   tool.fill(poly(box(18, 18, 1364, 924)), "water", "water", { opacity: 0.48 });
   tool.fill(coast.map(poly).join(""), "land", "ground");
@@ -494,8 +495,7 @@ function island() {
     rows.push(row.role === "relief" && row.d ? { ...row, d: relativeMoves(row.d) } : row);
   }
   cliffs(tool);
-  for (const line of coast) {
-    const edge = smooth(line, 0.7, true);
+  for (const edge of shoreline) {
     tool.stroke(poly(simplify(edge, 0.58)), "ink", 0.79, "shore", rest);
     tool.stroke(poly(simplify(edge, 0.24)), "ink", 0.54, "shore", { ...arm, maxZoom: 6 });
     tool.stroke(poly(simplify(edge, 0.04)), "ink", 0.38, "shore", glass);
