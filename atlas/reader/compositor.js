@@ -1161,6 +1161,24 @@
         return fit(MR.openFrame, false);
       }
     }
+    // A long section can carry a battle entirely on its small plan.
+    // Keep that plan in the opening crop whether the layers are on or off.
+    if (g.standard === 4 && g.chart === "elevation" && g.engraving) {
+      let west = Infinity, east = -Infinity;
+      for (const layer of g.overlays || []) {
+        for (const shape of [...(layer.lines || []), ...(layer.polygons || []), ...(layer.markers || [])]) {
+          for (const [x] of shape.points || [shape.at]) {
+            west = Math.min(west, x);
+            east = Math.max(east, x);
+          }
+        }
+      }
+      if (west < east && east - west < world[2] / 3) {
+        const span = Math.max(w, (east - west) * 1.5);
+        MR.openFrame = [clamp((west + east - span) / 2, 0, world[2] - span), 0, span, h];
+        return fit(MR.openFrame, false);
+      }
+    }
     // A timeline starts at its first event. Other sheets open on their
     // principal figures or on the middle of what is charted.
     const geom = g.nodes || g.events ? MR.getCurrentGeom?.() : null;

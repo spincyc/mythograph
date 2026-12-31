@@ -82,3 +82,18 @@ test("the west coast and eastern names of an engraved island both open on the ph
   assert.ok(x <= 305 && x + width >= 1000);
   assert.ok(x > 240 && x + width < 1100, "exclude sidelights and close marks");
 });
+
+test("the phone frames a battle on the plan at one end of a long section", () => {
+  const mr = reader(390);
+  const overlays = [
+    { markers: [{ at: [155, 541] }], lines: [{ points: [[223, 520], [333, 520]] }] },
+    { polygons: [{ points: [[516, 520], [343, 551], [343, 494]] }] },
+  ];
+  Object.assign(mr, { updateViewMetrics() {}, data: {
+    geography: { standard: 4, chart: "elevation", engraving: [], overlays },
+    places: { settlements: { Door: [386, 385], Shore: [1100, 535] } },
+  } });
+  try { mr.openOnPhone(); } catch { /* the stub has no canvas to fit */ }
+  const [x, , width] = mr.openFrame;
+  assert.ok(x < 80 && x + width > 595 && width < 700);
+});
