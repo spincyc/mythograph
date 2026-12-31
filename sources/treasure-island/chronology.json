@@ -4,7 +4,7 @@
     {
       "id": "seam-undated-year",
       "title": "Withheld year (17—) and 1745 ledger entry",
-      "description": "Jim Hawkins omits the exact year as 17— and Squire Trelawney writes only March 1, 17—, while Billy Bones's twenty-year plunder ledger records a June 12, 1745 entry, setting the voyage in the mid-eighteenth century.",
+      "description": "Jim dates his account to 17—. The squire’s letter from Bristol bears the date 1 March 17—. An entry for 12 June 1745 in Billy Bones’s ledger puts the voyage after that date, but its year remains unknown.",
       "certainty": "canonical",
       "refs": [
         "ti-u0002",
@@ -48,7 +48,8 @@
         "ti-u0002",
         "ti-u0004",
         "ti-u0007"
-      ]
+      ],
+      "clock": "order"
     },
     {
       "id": "era-sea-cook",
@@ -63,7 +64,8 @@
         "ti-u0008",
         "ti-u0012",
         "ti-u0013"
-      ]
+      ],
+      "clock": "order"
     },
     {
       "id": "era-shore-stockade",
@@ -78,7 +80,8 @@
         "ti-u0016",
         "ti-u0017",
         "ti-u0022"
-      ]
+      ],
+      "clock": "order"
     },
     {
       "id": "era-sea-adventure",
@@ -92,12 +95,13 @@
         "ti-u0023",
         "ti-u0027",
         "ti-u0028"
-      ]
+      ],
+      "clock": "order"
     },
     {
       "id": "era-captain-silver",
       "label": "Part VI: Captain Silver & Return",
-      "dates": "Island Days 3–8 & Homeward Voyage",
+      "dates": "Third night on the island to the return to Bristol",
       "kind": "narrative",
       "t0": 800,
       "t1": 999,
@@ -106,7 +110,8 @@
         "ti-u0030",
         "ti-u0034",
         "ti-u0035"
-      ]
+      ],
+      "clock": "order"
     },
     {
       "id": "era-frame",
@@ -119,7 +124,8 @@
       "refs": [
         "ti-u0002",
         "ti-u0035"
-      ]
+      ],
+      "clock": "order"
     }
   ],
   "tracks": [
@@ -158,7 +164,7 @@
       "id": "ti-narrator-opens-the-written-treasure",
       "scene_id": "scn-ti-narrator-opens-the-written-treasure",
       "name": "Narrator opens the written Treasure Island account",
-      "calendar_date": "Undated year (17—), retrospective account written years later",
+      "calendar_date": "Jim writes after the voyage, 17—",
       "t": 1010,
       "era_id": "era-frame",
       "track_id": "track-frame",
@@ -217,7 +223,7 @@
       "id": "ti-captains-vigils-watch-wage-and-parlo",
       "scene_id": "scn-ti-the-captains-vigils-watch-wage",
       "name": "The captain's vigils, watch wage, and parlour tyranny",
-      "calendar_date": "Winter months of Billy Bones's stay at the Admiral Benbow",
+      "calendar_date": "During the captain’s months at the Admiral Benbow",
       "t": 13,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -252,7 +258,7 @@
       "id": "ti-dr-livesey-confronts-and-subdues-the",
       "scene_id": "scn-ti-dr-livesey-confronts-and-subdues",
       "name": "Dr. Livesey confronts and subdues the captain",
-      "calendar_date": "Late winter afternoon at the Admiral Benbow parlour",
+      "calendar_date": "An evening toward the end of the captain’s stay",
       "t": 21,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -874,7 +880,7 @@
       "id": "ti-dance-and-jim-follow-livesey-to-the",
       "scene_id": "scn-ti-dance-and-jim-follow-livesey",
       "name": "Dance and Jim follow Livesey to the squire's hall",
-      "calendar_date": "Late night after the Admiral Benbow raid, Trelawney Hall",
+      "calendar_date": "The evening of the raid on the Admiral Benbow",
       "t": 171,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -912,7 +918,7 @@
       "id": "ti-dance-reports-the-raid-and-jim-hands",
       "scene_id": "scn-ti-dance-reports-the-raid-and",
       "name": "Dance reports the raid and Jim hands over the packet",
-      "calendar_date": "Late night after the Admiral Benbow raid, Trelawney Hall",
+      "calendar_date": "The evening of the raid on the Admiral Benbow",
       "t": 179,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -947,7 +953,7 @@
       "id": "ti-opening-billy-boness-account-book-of",
       "scene_id": "scn-ti-opening-billy-boness-account-book",
       "name": "Opening Billy Bones's account-book of pirate plunder",
-      "calendar_date": "Late night after the Admiral Benbow raid, Trelawney Hall",
+      "calendar_date": "The evening of the raid on the Admiral Benbow",
       "t": 187,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -979,7 +985,7 @@
       "id": "ti-unsealing-the-island-map-and-plannin",
       "scene_id": "scn-ti-unsealing-the-island-map-and",
       "name": "Unsealing the island map and planning the secret voyage",
-      "calendar_date": "Late night after the Admiral Benbow raid, Trelawney Hall",
+      "calendar_date": "The evening of the raid on the Admiral Benbow",
       "t": 195,
       "era_id": "era-old-buccaneer",
       "track_id": "track-jim",
@@ -1012,7 +1018,7 @@
       "id": "ti-hawkins-waits-at-the-hall-and-reads",
       "scene_id": "scn-ti-hawkins-waits-at-the-hall",
       "name": "Hawkins waits at the hall and reads Trelawney's letter",
-      "calendar_date": "March 1, 17—, Trelawney Hall",
+      "calendar_date": "After weeks at the hall · Letter dated 1 March 17—",
       "t": 205,
       "era_id": "era-sea-cook",
       "track_id": "track-jim",
@@ -1807,7 +1813,7 @@
       "id": "ti-jim-sneaks-into-a-gig-and",
       "scene_id": "scn-ti-jim-sneaks-into-a-gig",
       "name": "Jim sneaks into a gig and bolts ashore",
-      "calendar_date": "Treasure Island, Day 1 (afternoon shore-leave landing, ~1:30 p.m.)",
+      "calendar_date": "Treasure Island, Day 1 · Boats leave about 1:30 p.m.",
       "t": 415,
       "era_id": "era-shore-stockade",
       "track_id": "track-jim",
@@ -1830,9 +1836,10 @@
       "note": "Seeing six men left aboard and thirteen embarking with Silver, Jim impulsively curls into the fore-sheets of the nearest gig, noticed quietly by the bow oar and sharply questioned by Silver from the rival boat. Outpacing Silver's gig by a hundred yards, Jim's boat hits the shore trees first; Jim catches a branch, leaps into the thicket ignoring Silver's cries, and runs until exhausted.",
       "major": true,
       "refs": [
-        "ti-u0014"
+        "ti-u0014",
+        "ti-u0017"
       ],
-      "locator": "XIII",
+      "locator": "XIII; XVI",
       "reading_order": 48,
       "story_order": 47
     },
@@ -1860,7 +1867,7 @@
       ],
       "locator": "XIV",
       "reading_order": 49,
-      "story_order": 48
+      "story_order": 49
     },
     {
       "id": "ti-alan-screams-in-the-marsh-and",
@@ -1893,7 +1900,7 @@
       ],
       "locator": "XIV",
       "reading_order": 50,
-      "story_order": 49
+      "story_order": 50
     },
     {
       "id": "ti-silver-whistles-comrades-and-the-narrator",
@@ -1925,7 +1932,7 @@
       ],
       "locator": "XIV",
       "reading_order": 51,
-      "story_order": 50
+      "story_order": 53
     },
     {
       "id": "ti-wild-stooped-figure-intercepts-jim-a",
@@ -1954,7 +1961,7 @@
       ],
       "locator": "XV",
       "reading_order": 52,
-      "story_order": 51
+      "story_order": 55
     },
     {
       "id": "ti-ben-gunn-tells-flints-past-and-strik",
@@ -1984,14 +1991,14 @@
       ],
       "locator": "XV",
       "reading_order": 53,
-      "story_order": 52
+      "story_order": 57
     },
     {
       "id": "ti-cannon-and-musketry-erupt-jim-spots",
       "scene_id": "scn-ti-cannon-and-musketry-erupt-jim",
       "name": "Cannon and musketry erupt; Jim spots the Union Jack",
       "calendar_date": "Treasure Island, Day 1 (late afternoon on Two-Peaked Hill)",
-      "t": 464,
+      "t": 458,
       "era_id": "era-shore-stockade",
       "track_id": "track-jim",
       "kind": "journey",
@@ -2013,14 +2020,14 @@
       ],
       "locator": "XV",
       "reading_order": 54,
-      "story_order": 53
+      "story_order": 59
     },
     {
       "id": "ti-learning-jim-went-ashore-scouting-th",
       "scene_id": "scn-ti-learning-jim-went-ashore-scouting",
       "name": "Learning Jim went ashore; scouting the spring-fed stockade",
       "calendar_date": "Treasure Island, Day 1 (afternoon from ~1:30 p.m., Dr. Livesey's account)",
-      "t": 418,
+      "t": 415,
       "era_id": "era-shore-stockade",
       "track_id": "track-loyalists",
       "kind": "discovery",
@@ -2054,14 +2061,14 @@
       ],
       "locator": "XVI",
       "reading_order": 55,
-      "story_order": 54
+      "story_order": 48
     },
     {
       "id": "ti-holding-hands-at-bay-while-ferrying",
       "scene_id": "scn-ti-holding-hands-at-bay-while",
       "name": "Holding Hands at bay while ferrying stores to shore",
-      "calendar_date": "Treasure Island, Day 1 (afternoon from ~1:30 p.m., Dr. Livesey's account)",
-      "t": 426,
+      "calendar_date": "Treasure Island, Day 1 · After the cry from shore",
+      "t": 432,
       "era_id": "era-shore-stockade",
       "track_id": "track-loyalists",
       "kind": "milestone",
@@ -2107,13 +2114,13 @@
       ],
       "locator": "XVI",
       "reading_order": 56,
-      "story_order": 55
+      "story_order": 51
     },
     {
       "id": "ti-sinking-surplus-arms-rallying-abraham-gray",
       "scene_id": "scn-ti-sinking-surplus-arms-rallying-abraham",
       "name": "Sinking surplus arms, rallying Abraham Gray, and shoving off",
-      "calendar_date": "Treasure Island, Day 1 (afternoon from ~1:30 p.m., Dr. Livesey's account)",
+      "calendar_date": "Treasure Island, Day 1 · Start of the ebb",
       "t": 434,
       "era_id": "era-shore-stockade",
       "track_id": "track-loyalists",
@@ -2149,7 +2156,7 @@
       ],
       "locator": "XVI",
       "reading_order": 57,
-      "story_order": 56
+      "story_order": 52
     },
     {
       "id": "ti-fighting-the-westward-ebb-in-the-ove",
@@ -2187,7 +2194,7 @@
       ],
       "locator": "XVII",
       "reading_order": 58,
-      "story_order": 57
+      "story_order": 54
     },
     {
       "id": "ti-hands-unjackets-the-long-nine-trelaw",
@@ -2237,7 +2244,7 @@
       ],
       "locator": "XVII",
       "reading_order": 59,
-      "story_order": 58
+      "story_order": 56
     },
     {
       "id": "ti-cannon-shot-swamps-the-stern-five",
@@ -2279,7 +2286,7 @@
       ],
       "locator": "XVII",
       "reading_order": 60,
-      "story_order": 59
+      "story_order": 58
     },
     {
       "id": "ti-dash-through-the-wood-and-weapon-swa",
@@ -2453,7 +2460,7 @@
       ],
       "locator": "XVIII",
       "reading_order": 64,
-      "story_order": 63
+      "story_order": 64
     },
     {
       "id": "ti-evening-cannonade-against-the-flag",
@@ -2495,7 +2502,7 @@
       ],
       "locator": "XVIII",
       "reading_order": 65,
-      "story_order": 64
+      "story_order": 65
     },
     {
       "id": "ti-gray-and-hunter-witness-pirates-salv",
@@ -2530,7 +2537,7 @@
       ],
       "locator": "XVIII",
       "reading_order": 66,
-      "story_order": 65
+      "story_order": 66
     },
     {
       "id": "ti-captain-smollett-writes-the-ships-lo",
@@ -2571,7 +2578,7 @@
       ],
       "locator": "XVIII",
       "reading_order": 67,
-      "story_order": 66
+      "story_order": 68
     },
     {
       "id": "ti-jim-hawkins-climbs-safe-into-the-sto",
@@ -2621,7 +2628,7 @@
       "id": "ti-ben-gunn-sets-parley-terms-before-ro",
       "scene_id": "scn-ti-ben-gunn-sets-parley-terms",
       "name": "Ben Gunn Sets Parley Terms Before Round-Shot Falls",
-      "calendar_date": "Treasure Island, Day 1 (evening to night at the stockade)",
+      "calendar_date": "Treasure Island, Day 1 · Between the flag raising and the bombardment",
       "t": 478,
       "era_id": "era-shore-stockade",
       "track_id": "track-jim",
@@ -2644,14 +2651,14 @@
       ],
       "locator": "XIX",
       "reading_order": 69,
-      "story_order": 67
+      "story_order": 63
     },
     {
       "id": "ti-jim-evades-bombardment-and-spots-whi",
       "scene_id": "scn-ti-jim-evades-bombardment-and-spots",
       "name": "Jim Evades Bombardment and Spots White Rock",
-      "calendar_date": "Treasure Island, Day 1 (evening to night at the stockade)",
-      "t": 490,
+      "calendar_date": "Treasure Island, Day 1 · Bombardment until just after sunset",
+      "t": 497,
       "era_id": "era-shore-stockade",
       "track_id": "track-jim",
       "kind": "discovery",
@@ -2673,14 +2680,14 @@
       ],
       "locator": "XIX",
       "reading_order": 70,
-      "story_order": 68
+      "story_order": 67
     },
     {
       "id": "ti-jim-enters-the-stockade-and-surveys",
       "scene_id": "scn-ti-jim-enters-the-stockade-and",
       "name": "Jim Enters the Stockade and Surveys the Log-House",
       "calendar_date": "Treasure Island, Day 1 (evening to night at the stockade)",
-      "t": 506,
+      "t": 505,
       "era_id": "era-shore-stockade",
       "track_id": "track-jim",
       "kind": "journey",
@@ -3724,7 +3731,7 @@
       "id": "ti-binding-handss-thigh-and-rounding-no",
       "scene_id": "scn-ti-binding-handss-thigh-and-rounding",
       "name": "Binding Hands's Thigh and Rounding Northern Cape",
-      "calendar_date": "Treasure Island, Day 3 (morning to before noon aboard the Hispaniola)",
+      "calendar_date": "Treasure Island, Day 3 · Jim hopes to round the point before noon",
       "t": 727,
       "era_id": "era-sea-adventure",
       "track_id": "track-jim",
@@ -4633,7 +4640,7 @@
       "id": "ti-rest-at-plateau-brow-and-eerie-singi",
       "scene_id": "scn-ti-rest-at-plateau-brow-and",
       "name": "Rest at Plateau Brow and Eerie Singing in Trees",
-      "calendar_date": "Treasure Island, Day 4 (hot midday on Spy-glass Plateau)",
+      "calendar_date": "Treasure Island, Day 4 · The hunt on the plateau",
       "t": 919,
       "era_id": "era-captain-silver",
       "track_id": "track-mutineers",
@@ -4671,7 +4678,7 @@
       "id": "ti-silver-names-ben-gunn-and-revives-cr",
       "scene_id": "scn-ti-silver-names-ben-gunn-and",
       "name": "Silver Names Ben Gunn and Revives Crew's Courage",
-      "calendar_date": "Treasure Island, Day 4 (hot midday on Spy-glass Plateau)",
+      "calendar_date": "Treasure Island, Day 4 · The hunt on the plateau",
       "t": 927,
       "era_id": "era-captain-silver",
       "track_id": "track-mutineers",
@@ -4709,7 +4716,7 @@
       "id": "ti-gold-fever-to-the-third-giant-pine-a",
       "scene_id": "scn-ti-gold-fever-to-the-third",
       "name": "Gold Fever to the Third Giant Pine and Empty Pit",
-      "calendar_date": "Treasure Island, Day 4 (hot midday on Spy-glass Plateau)",
+      "calendar_date": "Treasure Island, Day 4 · The hunt on the plateau",
       "t": 934,
       "era_id": "era-captain-silver",
       "track_id": "track-mutineers",
@@ -4747,7 +4754,7 @@
       "id": "ti-mutiny-at-the-empty-pit-broken-by-lo",
       "scene_id": "scn-ti-mutiny-at-the-empty-pit",
       "name": "Mutiny at the Empty Pit Broken by Loyalist Ambush",
-      "calendar_date": "Treasure Island, Day 4 (afternoon ambush to evening cave reunion)",
+      "calendar_date": "Treasure Island, Day 4 · The ambush at the pit",
       "t": 942,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -4795,7 +4802,7 @@
       "id": "ti-heading-off-the-boats-and-liveseys",
       "scene_id": "scn-ti-heading-off-the-boats-and",
       "name": "Heading Off the Boats and Livesey's Full Explanation",
-      "calendar_date": "Treasure Island, Day 4 (afternoon ambush to evening cave reunion)",
+      "calendar_date": "Treasure Island, Day 4 · After the ambush",
       "t": 949,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -4833,7 +4840,7 @@
       "id": "ti-rowing-to-north-inlet-securing-ship",
       "scene_id": "scn-ti-rowing-to-north-inlet-securing",
       "name": "Rowing to North Inlet, Securing Ship, and Rum Cove",
-      "calendar_date": "Treasure Island, Day 4 (afternoon ambush to evening cave reunion)",
+      "calendar_date": "Treasure Island, Day 4 · By boat to North Inlet",
       "t": 957,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -4874,7 +4881,7 @@
       "id": "ti-reunion-in-ben-gunns-cave-amid-flint",
       "scene_id": "scn-ti-reunion-in-ben-gunns-cave",
       "name": "Reunion in Ben Gunn's Cave Amid Flint's Gold",
-      "calendar_date": "Treasure Island, Day 4 (afternoon ambush to evening cave reunion)",
+      "calendar_date": "Treasure Island, Day 4 · Supper in Ben Gunn’s cave",
       "t": 965,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -4916,7 +4923,7 @@
       "id": "ti-loading-gold-and-third-night-talk-ov",
       "scene_id": "scn-ti-loading-gold-and-third-night",
       "name": "Loading Gold and Third-Night Talk Over Mutineers",
-      "calendar_date": "Treasure Island, Days 5–7 (loading Flint's gold at Rum Cove)",
+      "calendar_date": "From the morning after the reunion in Ben Gunn’s cave",
       "t": 972,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -4948,7 +4955,7 @@
           "entity_id": "squire-trelawney"
         }
       ],
-      "note": "Hauling two-bar loads a mile to the beach and three miles by boat with Gray and Ben Gunn while the narrator packs bewildering international coinage into bread-bags, the crew stows fortunes daily. On the third night, shrieking singing drifts from the lowlands as polite, snubbed Silver argues against the doctor's humane impulse to treat feverish mutineers; after one distant hunting shot, a council decides to leave the three pirates behind with powder, shot, salt goat, medicines, tools, clothing, sail, rope, and tobacco.",
+      "note": "Two bars make a heavy load on the walk of nearly a mile to the beach. Gray and Ben Gunn ferry the gold three miles by boat. Jim packs the coins in bread bags. Several days pass. On what Jim thinks was the third night, the men hear the mutineers below them. Silver argues against the doctor’s suggestion to treat them. After a distant gunshot, a council agrees to leave the three men with powder, shot, salted goat, medicines, tools, clothes, a spare sail and rope. The doctor asks that they have tobacco too.",
       "refs": [
         "ti-u0035"
       ],
@@ -4960,7 +4967,7 @@
       "id": "ti-weighing-anchor-past-pleading-maroon",
       "scene_id": "scn-ti-weighing-anchor-past-pleading-marooned",
       "name": "Weighing Anchor Past Pleading Marooned Mutineers",
-      "calendar_date": "Treasure Island, Day 8 (morning departure past the marooned pirates)",
+      "calendar_date": "A morning departure once the gold and provisions are aboard",
       "t": 980,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -5052,7 +5059,7 @@
       "id": "ti-return-to-bristol-and-after-lives-of",
       "scene_id": "scn-ti-return-to-bristol-and-after",
       "name": "Return to Bristol and After-Lives of the Survivors",
-      "calendar_date": "Late summer return of the Hispaniola to Bristol and aftermath",
+      "calendar_date": "As Blandly considers fitting out a second ship for the search",
       "t": 995,
       "era_id": "era-captain-silver",
       "track_id": "track-jim",
@@ -5606,7 +5613,7 @@
   ],
   "calendar_label": "Eighteenth-century Atlantic (17—)",
   "calendar_basis": "Events follow an ordinal narrative sequence from the old captain's arrival at the Admiral Benbow through Squire Trelawney's Bristol preparations, the Hispaniola's voyage, the struggle on Treasure Island, and the survivors' return. The narrator blanks the year as 17—, while Bones's account-book records the 12th of June, 1745 and Squire Trelawney dates his Bristol letter March 1.",
-  "uncertainty_note": "The exact year is blanked as 17—, while Treasure Island's bearings are withheld because Flint's bar silver and arms remain unlifted. Two minor textual inconsistencies occur: Pew arrives around three yet Bones cries six hours until ten, and chapter XXVII follows XVI.",
+  "uncertainty_note": "Jim leaves the year incomplete and withholds the island’s bearings because silver and arms remain buried. He places Pew’s arrival near three, though Bones counts six hours until ten. The chapter after XVI is headed XXVII in this edition. Counting the landing as day one puts the doctor’s dawn visit and the treasure hunt on day four, though Jim recalls the tow as four days earlier. He is unsure which night he heard the stranded men and gives no date for sailing home.",
   "travel_note": "Jim Hawkins narrates thirty-one chapters while Dr. Livesey narrates chapters sixteen through eighteen to cover the parallel boat evacuation from the Hispaniola to the stockade; both strands converge when Jim climbs the palisade.",
   "refs": [
     "ti-u0002",
@@ -5614,9 +5621,14 @@
     "ti-u0007",
     "ti-u0008",
     "ti-u0012",
+    "ti-u0014",
     "ti-u0017",
     "ti-u0018",
     "ti-u0019",
+    "ti-u0020",
+    "ti-u0025",
+    "ti-u0031",
+    "ti-u0034",
     "ti-u0035"
   ]
 }
