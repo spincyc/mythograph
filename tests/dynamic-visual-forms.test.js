@@ -213,6 +213,32 @@ test("timeline hit-testing resolves every timeline’s event markers and labels 
   assert.ok(total >= 2500, `expected >= 2500 timeline events tested, got ${total}`);
 });
 
+test("the ruled timeline keeps each printed stroke and its current lettering selectable at all three depths", () => {
+  const [w] = library({ ids: ["treasure-island-timeline"], reliefTier: "none" }).worlds;
+  const { AtlasCanvas, _AtlasCanvasInternals: AC } = createCanvasHarness();
+  const geom = Cartography.prepareWorld(w);
+  assert.ok(geom.ruled);
+  for (const zoomRatio of [1, 1.6, 2.8]) {
+    const opts = { geom, networks: true, zoomRatio };
+    AC.drawTimelineLOD(createMockCtx(), w.styles.parchment, w, geom, [0, 0, 1400, 960], opts);
+    const pick = (x, y) => AtlasCanvas.hitTest(w, x, y, zoomRatio, opts)?.event?.id;
+    const shown = AtlasTimeline.engravedItems(w.styles.parchment, geom, w, opts);
+    for (const e of geom.events) {
+      assert.equal(e.minZoom, 1);
+      assert.ok(shown.some(it => it.of?.[1] === e && it.d?.startsWith("M" + e.at[0] + " ") && it.d.includes("v")), e.id);
+      assert.equal(pick(...e.at), e.id, e.id + " stroke at " + zoomRatio);
+    }
+    // At 2.8× the title and the italic detail straddle the ruler.
+    // Their combined centre can be blank paper or another event’s tick.
+    // Check an actual printed word in every line on both sides instead.
+    for (const it of shown.filter(it => it.text && it.of?.[0] === "event")) {
+      const inset = it.anchor === "end" ? -it.size : it.anchor === "start" ? it.size : 0;
+      const point = it.angle === -90 ? [it.x - it.size * 0.3, it.y - inset] : [it.x + inset, it.y - it.size * 0.3];
+      assert.equal(pick(...point), it.of[1].id, it.text + " at " + zoomRatio);
+    }
+  }
+});
+
 test("all genealogies that change shape support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
   assert.ok(GENEALOGY_IDS.length >= 24);
   const { worlds } = compile({ ids: GENEALOGY_IDS });

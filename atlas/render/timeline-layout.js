@@ -8964,7 +8964,7 @@ const AtlasTimelineLayout = ((base) => {
   // A named turn has its own place in the band. Alternate sides of the rule
   // and keep neighbours in order, even when one must be led out sideways.
   function chronicleNames(ink, track, col, events) {
-    const named = events.filter((e) => !e._lodDetail);
+    const named = events.filter((e) => e._labelMinZoom === 1);
     for (const side of [-1, 1]) {
       const row = named.filter((e, i) => (i % 2 ? 1 : -1) === side);
       // When several turns come at the very end of an era, set their
@@ -9372,8 +9372,11 @@ const AtlasTimelineLayout = ((base) => {
         : (tr.yTop + tr.yBottom) / 2;
       e.at = [scale.project(e.t), round(y)];
       e._trackObj = tr;
-      e._lodDetail = (e.minZoom ?? 1) > 1;
-      e._effMinZoom = 1; // The stroke remains selectable before the words appear.
+      // The ruler strikes every scene at rest. Only its lettering waits
+      // for enlargement. Both reader and export must see the same stroke.
+      e._labelMinZoom = e.minZoom ?? 1;
+      e._lodDetail = e._labelMinZoom > 1;
+      e.minZoom = e._effMinZoom = 1;
       e._r = 4;
       col.items.push(e);
     }
