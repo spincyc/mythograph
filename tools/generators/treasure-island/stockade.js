@@ -55,27 +55,27 @@ const SOLO_ROUTES = [
     major: true,
     stops: [
       { id: "dr-livesey/u0017-stockade", place_id: "stockade", labelKey: "vl-scout-fort", noteKey: "v-liv-scout", refs: ["ti-u0017"] },
-      { id: "dr-livesey/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
+      { id: "dr-livesey/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-liv-wade", refs: ["ti-u0018"] },
       { id: "dr-livesey/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-liv-strip", refs: ["ti-u0019"] },
       { id: "dr-livesey/u0019-block-house", place_id: "block-house", labelKey: "vl-guard-door", noteKey: "v-liv-house", refs: ["ti-u0019", "ti-u0020", "ti-u0022"] },
       { id: "dr-livesey/u0022-stockade-2", place_id: "knoll", labelKey: "vl-cutlass-charge", noteKey: "v-liv-sortie", refs: ["ti-u0022"] },
-      { id: "dr-livesey/u0022-block-house-3", place_id: "block-house", labelKey: "vl-return-cover", noteKey: "v-liv-back", refs: ["ti-u0022"] },
+      { id: "dr-livesey/u0022-block-house-3", place_id: "block-house", labelKey: "vl-return-cover", noteKey: "v-liv-back", refs: ["ti-u0022", "ti-u0023"] },
       { id: "dr-livesey/u0023-stockade-woods", place_id: "stockade-woods", labelKey: "vl-north-chart", noteKey: "v-liv-north", refs: ["ti-u0023"] },
-      { id: "dr-livesey/u0031-block-house", place_id: "block-house", labelKey: "vl-dawn-medicine", noteKey: "v-liv-treat", refs: ["ti-u0029", "ti-u0031"] },
+      { id: "dr-livesey/u0031-block-house", place_id: "block-house", labelKey: "vl-dawn-medicine", noteKey: "v-liv-treat", refs: ["ti-u0031"] },
       { id: "dr-livesey/u0031-stockade", place_id: "stockade", labelKey: "vl-parole-call", noteKey: "v-liv-fence", refs: ["ti-u0031"] },
-      { id: "dr-livesey/u0031-stockade-woods-2", place_id: "stockade-woods", labelKey: "vl-brisk-return", noteKey: "v-liv-depart", refs: ["ti-u0031"] },
+      { id: "dr-livesey/u0031-stockade-woods-2", place_id: "trees", labelKey: "vl-brisk-return", noteKey: "v-liv-depart", refs: ["ti-u0031"] },
     ],
   },
   {
     itinerary_id: "treasure-island/captain-smollett",
     major: true,
     stops: [
-      { id: "captain-smollett/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
-      { id: "captain-smollett/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-smo-strip", refs: ["ti-u0019"] },
+      { id: "captain-smollett/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-smo-wade", refs: ["ti-u0018"] },
+      { id: "captain-smollett/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-smo-strip", refs: ["ti-u0018", "ti-u0019"] },
       { id: "captain-smollett/u0019-stockade", place_id: "stockade", labelKey: "vl-volley-corner", noteKey: "v-smo-volley", refs: ["ti-u0019"] },
-      { id: "captain-smollett/u0019-block-house", place_id: "block-house", labelKey: "vl-hoist-colours", noteKey: "v-smo-flag", refs: ["ti-u0019", "ti-u0021"] },
-      { id: "captain-smollett/u0022-stockade", place_id: "south-door", labelKey: "vl-direct-sortie", noteKey: "v-smo-order", refs: ["ti-u0022"] },
-      { id: "captain-smollett/u0022-block-house-2", place_id: "block-house", labelKey: "vl-tallies-odds", noteKey: "v-smo-log", refs: ["ti-u0022"] },
+      { id: "captain-smollett/u0019-block-house", place_id: "block-house", labelKey: "vl-hoist-colours", noteKey: "v-smo-flag", refs: ["ti-u0019"] },
+      { id: "captain-smollett/u0021-block-house", place_id: "south-door", labelKey: "vl-parley", noteKey: "v-smo-parley", refs: ["ti-u0021"] },
+      { id: "captain-smollett/u0022-block-house-2", place_id: "block-house", labelKey: "vl-direct-sortie", noteKey: "v-smo-order", refs: ["ti-u0022"] },
     ],
   },
   {
@@ -95,12 +95,12 @@ const SOLO_ROUTES = [
     itinerary_id: "treasure-island/abraham-gray",
     noteKey: "rt-gray",
     stops: [
-      { id: "abraham-gray/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
+      { id: "abraham-gray/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-gra-wade", refs: ["ti-u0018"] },
       { id: "abraham-gray/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-gra-strip", refs: ["ti-u0019"] },
       { id: "abraham-gray/u0019-stockade", place_id: "stockade", labelKey: "vl-gray-fence", noteKey: "v-gra-fence", refs: ["ti-u0019"] },
       { id: "abraham-gray/u0019-block-house", place_id: "block-house", labelKey: "vl-gray-fort", noteKey: "v-gra-fort", refs: ["ti-u0019"] },
       { id: "abraham-gray/u0019-stockade-tidal-shore-2", place_id: "stockade-tidal-shore", labelKey: "vl-tide-scout", noteKey: "v-gra-tide", refs: ["ti-u0019"] },
-      { id: "abraham-gray/u0022-block-house", place_id: "block-house", labelKey: "vl-north-ports", noteKey: "v-gra-north", refs: ["ti-u0020", "ti-u0022"] },
+      { id: "abraham-gray/u0022-block-house", place_id: "block-house", labelKey: "vl-north-ports", noteKey: "v-gra-north", refs: ["ti-u0021", "ti-u0022"] },
       { id: "abraham-gray/u0022-stockade-2", place_id: "east-of-house", labelKey: "vl-fells-anderson", noteKey: "v-gra-anderson", refs: ["ti-u0022"] },
       { id: "abraham-gray/u0022-block-house-3", place_id: "block-house", labelKey: "vl-return-cover", noteKey: "v-gra-back", refs: ["ti-u0022"] },
     ],
@@ -109,7 +109,7 @@ const SOLO_ROUTES = [
     itinerary_id: "treasure-island/squire-trelawney",
     noteKey: "rt-trelawney",
     stops: [
-      { id: "squire-trelawney/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
+      { id: "squire-trelawney/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-tre-wade", refs: ["ti-u0018"] },
       { id: "squire-trelawney/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-tre-strip", refs: ["ti-u0019"] },
       { id: "squire-trelawney/u0019-block-house", place_id: "block-house", labelKey: "vl-tre-watch", noteKey: "v-tre-watch", refs: ["ti-u0019", "ti-u0020"] },
       { id: "squire-trelawney/u0022-stockade", place_id: "knoll", labelKey: "vl-fire-basket", noteKey: "v-tre-fire", refs: ["ti-u0022"] },
@@ -123,7 +123,7 @@ const SOLO_ROUTES = [
       { id: "job-anderson/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-sw-rush", noteKey: "v-and-strip", refs: ["ti-u0019"] },
       { id: "job-anderson/u0019-stockade-2", place_id: "southwest-corner", labelKey: "vl-repulsed", noteKey: "v-and-repulse", refs: ["ti-u0019"] },
       { id: "job-anderson/u0022-stockade-woods", place_id: "stockade-woods", labelKey: "vl-north-rally", noteKey: "v-and-woods", refs: ["ti-u0022"] },
-      { id: "job-anderson/u0022-block-house", place_id: "middle-slit", labelKey: "vl-mid-loophole", noteKey: "v-and-breach", refs: ["ti-u0022"] },
+      { id: "job-anderson/u0022-block-house", place_id: "middle-slit", labelKey: "vl-mid-loophole", noteKey: "v-and-breach", refs: ["ti-u0022", "ti-u0023"] },
       { id: "job-anderson/east-of-house", place_id: "east-of-house", labelKey: "vl-fall", noteKey: "v-fall", refs: ["ti-u0022"] },
     ],
   },
@@ -131,8 +131,8 @@ const SOLO_ROUTES = [
     itinerary_id: "treasure-island/george-merry",
     noteKey: "rt-merry",
     stops: [
-      { id: "george-merry/u0029-block-house", place_id: "block-house", labelKey: "vl-dark-hold", noteKey: "v-mer-occupy", refs: ["ti-u0029"] },
-      { id: "george-merry/u0030-stockade", place_id: "knoll", labelKey: "vl-slope-council", noteKey: "v-mer-council", refs: ["ti-u0030"] },
+      { id: "george-merry/u0029-block-house", place_id: "block-house", labelKey: "vl-dark-hold", noteKey: "v-mer-occupy", refs: ["ti-u0029", "ti-u0030"] },
+      { id: "george-merry/u0030-stockade", place_id: "knoll", labelKey: "vl-slope-council", noteKey: "v-mer-council", refs: ["ti-u0029", "ti-u0030"] },
       { id: "george-merry/u0030-block-house", place_id: "block-house", labelKey: "vl-serves-spot", noteKey: "v-mer-spot", refs: ["ti-u0030", "ti-u0031"] },
     ],
   },
@@ -141,8 +141,8 @@ const SOLO_ROUTES = [
     noteKey: "rt-morgan",
     stops: [
       { id: "tom-morgan/u0029-block-house", place_id: "block-house", labelKey: "vl-draws-knife", noteKey: "v-mor-knife", refs: ["ti-u0029"] },
-      { id: "tom-morgan/u0030-stockade", place_id: "knoll", labelKey: "vl-slope-council", noteKey: "v-mor-council", refs: ["ti-u0030"] },
-      { id: "tom-morgan/u0030-block-house", place_id: "block-house", labelKey: "vl-morning-fire", noteKey: "v-mor-fire", refs: ["ti-u0030", "ti-u0031"] },
+      { id: "tom-morgan/u0030-stockade", place_id: "knoll", labelKey: "vl-slope-council", noteKey: "v-mor-council", refs: ["ti-u0029", "ti-u0030"] },
+      { id: "tom-morgan/u0030-block-house", place_id: "block-house", labelKey: "vl-return-council", noteKey: "v-mor-return", refs: ["ti-u0030"] },
     ],
   },
   {
@@ -158,17 +158,18 @@ const SOLO_ROUTES = [
     noteKey: "rt-hunter",
     stops: [
       { id: "john-hunter/u0017-stockade-2", place_id: "stockade", labelKey: "vl-first-cargo", noteKey: "v-hun-stores", refs: ["ti-u0017"] },
+      { id: "john-hunter/u0019-block-house", place_id: "block-house", labelKey: "vl-hunter-flag", noteKey: "v-hun-flag", refs: ["ti-u0019"] },
       { id: "john-hunter/u0019-stockade-tidal-shore-2", place_id: "stockade-tidal-shore", labelKey: "vl-tide-scout", noteKey: "v-hun-tide", refs: ["ti-u0019"] },
-      { id: "john-hunter/u0019-block-house", place_id: "block-house", labelKey: "vl-east-ports", noteKey: "v-hun-east", refs: ["ti-u0019", "ti-u0022"] },
+      { id: "john-hunter/u0019-block-house-2", place_id: "block-house", labelKey: "vl-east-ports", noteKey: "v-hun-east", refs: ["ti-u0022", "ti-u0023"] },
     ],
   },
   {
     itinerary_id: "treasure-island/tom-redruth",
     noteKey: "rt-redruth",
     stops: [
-      { id: "tom-redruth/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-wade", refs: ["ti-u0018"] },
-      { id: "tom-redruth/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-red-strip", refs: ["ti-u0019"] },
-      { id: "tom-redruth/u0019-stockade", place_id: "stockade", labelKey: "vl-falls-fence", noteKey: "v-red-shot", refs: ["ti-u0019"] },
+      { id: "tom-redruth/u0018-proper-landing-place-2", place_id: "proper-landing-place", labelKey: "vl-wade", noteKey: "v-red-wade", refs: ["ti-u0018"] },
+      { id: "tom-redruth/u0019-strip-of-wood", place_id: "strip-of-wood", labelKey: "vl-shore-dash", noteKey: "v-red-strip", refs: ["ti-u0018", "ti-u0019"] },
+      { id: "tom-redruth/u0019-stockade", place_id: "outside-south", labelKey: "vl-falls-fence", noteKey: "v-red-shot", refs: ["ti-u0019"] },
       { id: "tom-redruth/u0019-block-house", place_id: "block-house", labelKey: "vl-dies-colours", noteKey: "v-red-dies", refs: ["ti-u0019"] },
     ],
   },
@@ -185,18 +186,19 @@ const TOUR_STOP_SPEC = {
   "stk-siege/middle": { place_id: "middle-slit", labelKey: "tl-middle" },
   "stk-siege/door": { place_id: "south-door", labelKey: "tl-door" },
   "stk-siege/sortie": { place_id: "east-of-house", labelKey: "tl-sortie" },
-  "stk-camp/captured": { place_id: "block-house", labelKey: "tl-captured" },
-  "stk-camp/morgans-knife": { place_id: "knoll", labelKey: "tl-knife" },
+  "stk-camp/captured": { place_id: "south-door", labelKey: "tl-captured" },
+  "stk-camp/morgans-knife": { place_id: "block-house", labelKey: "tl-knife" },
+  "stk-camp/council": { place_id: "knoll", labelKey: "tl-council" },
   "stk-camp/black-spot": { place_id: "block-house", labelKey: "tl-black-spot" },
   "stk-camp/dawn-parole": { place_id: "stockade", labelKey: "tl-parole" },
 };
 
 const GROUP_STOPS = {
   "stockade-garrison": [
-    { place_id: "strip-of-wood", labelKey: "gl-gar-strip", noteKey: "cg-gar-strip", refs: ["ti-u0019"] },
-    { place_id: "stockade", labelKey: "gl-gar-palisade", noteKey: "cg-gar-palisade", refs: ["ti-u0019", "ti-u0022"] },
-    { place_id: "block-house", labelKey: "gl-gar-house", noteKey: "cg-gar-house", refs: ["ti-u0019", "ti-u0020", "ti-u0022"] },
-    { place_id: "knoll", labelKey: "gl-gar-knoll", noteKey: "cg-gar-knoll", refs: ["ti-u0020", "ti-u0021"] },
+    { place_id: "strip-of-wood", labelKey: "gl-gar-strip", noteKey: "cg-gar-strip", refs: ["ti-u0018", "ti-u0019"] },
+    { place_id: "stockade", labelKey: "gl-gar-palisade", noteKey: "cg-gar-palisade", refs: ["ti-u0019"] },
+    { place_id: "block-house", labelKey: "gl-gar-house", noteKey: "cg-gar-house", refs: ["ti-u0019"] },
+    { place_id: "knoll", labelKey: "gl-gar-knoll", noteKey: "cg-gar-knoll", refs: ["ti-u0020"] },
   ],
   "stockade-besiegers": [
     { place_id: "stockade-tidal-shore", labelKey: "gl-mut-tide", noteKey: "cg-mut-tide", refs: ["ti-u0019"] },
@@ -204,7 +206,7 @@ const GROUP_STOPS = {
     { place_id: "stockade", labelKey: "gl-mut-palisade", noteKey: "cg-mut-palisade", refs: ["ti-u0021"] },
     { place_id: "stockade-woods", labelKey: "gl-mut-woods", noteKey: "cg-mut-woods", refs: ["ti-u0022"] },
     { place_id: "middle-slit", labelKey: "gl-mut-middle", noteKey: "cg-mut-middle", refs: ["ti-u0022"] },
-    { place_id: "block-house", labelKey: "gl-mut-house", noteKey: "cg-mut-house", refs: ["ti-u0028", "ti-u0029", "ti-u0030", "ti-u0031"] },
+    { place_id: "block-house", labelKey: "gl-mut-house", noteKey: "cg-mut-house", refs: ["ti-u0029", "ti-u0030"] },
   ],
 };
 
@@ -221,6 +223,7 @@ const BREAK_BEFORE = {
   "stk-siege/survey": "gap-jim",
   "stk-siege/volley": "gap-attack",
   "stk-siege/door": "gap-sortie",
+  "stockade-garrison/knoll": "gap-burial",
   "stockade-besiegers/trees": "gap-truce",
   "stockade-besiegers/stockade-woods": "gap-attack",
   "stockade-besiegers/block-house": "gap-occupation",
@@ -235,6 +238,7 @@ function connections({ measures: m, plan }) {
   const extra = {
     "east-of-house": ["stockade", p(m.mid, m.E + 5)],
     "truce-porch": [house, p(m.S + 3, -2.5)],
+    "outside-south": ["stockade", p(m.south + 3, -m.east + 4)],
     "southwest-corner": ["stockade", p(m.south, -m.east)],
     "middle-slit": [house, p(m.N, 0)],
     "east-fence": ["stockade", p(7, m.east)],
@@ -260,8 +264,6 @@ function connections({ measures: m, plan }) {
   const track = [p(48, -4), p(66, -6), p(71, -10), p(96, -7), p(117, -2)];
   const path = [p(149, 2), p(165, -5), p(176, -6), p(191, -2), p(212, -5), p(232, -3)];
   const beach = [p(244, 3), p(249, 5)];
-  link("stockade", wood, p(40, -7), p(43, -31), p(42, -46), p(25, -47), p(-33, -47),
-    p(-53, -46), p(-68, -32), p(-76, -11));
   link("east-approach", "stockade", p(72, 36), p(63, 26), p(55, 18), p(51, 9), p(43, 4));
   link("stockade", house, ...up);
   const eastTurn = [...porch.slice(2), p(5, 9), p(4, 17), p(-2, 20)];
@@ -275,6 +277,10 @@ function connections({ measures: m, plan }) {
   link(house, "knoll", ...porch, p(12, -3), p(16, -2));
   link(house, wood, ...porch, ...crest, p(m.north, -7), p(-62, -3));
   link(strip, "stockade", ...track.slice().reverse());
+  // The party first reaches the middle of the fence, then follows
+  // its outer face towards the fallen man at the southwest corner.
+  link(strip, "outside-south", ...track.slice().reverse(), p(m.south + 1, 0), p(m.south + 2, -20));
+  link("outside-south", house, p(m.south, -m.east + 4), p(25, -28), p(12, -9), ...porch.slice().reverse());
   link(house, "south-door", door[0]);
   link("truce-porch", house, p(0, -2), ...door.slice().reverse());
   link("trees", "stockade", ...copse.slice().reverse());

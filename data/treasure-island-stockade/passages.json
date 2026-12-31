@@ -46,7 +46,7 @@
     "to": "Shadow at the eastern paling",
     "directed": true,
     "names": ["Jim Hawkins"],
-    "break": "Jim leaves for the eastern spit and the Hispaniola. He returns from North Inlet the following night."
+    "break": "Jim leaves for the eastern spit and the Hispaniola. He returns from North Inlet the next night."
   },
   {
     "from": "Shadow at the eastern paling",
@@ -122,10 +122,10 @@
   },
   {
     "from": "The Stockade",
-    "to": "The Stockade Woods",
+    "to": "Trees Outside the Stockade",
     "directed": true,
     "mode": "land",
-    "via": [[530,579.5], [540.5,663.5], [537,716], [477.5,719.5], [274.5,719.5], [204.5,716], [152,667], [124,593.5]]
+    "via": [[561.5,537.5], [586,516.5]]
   },
   {
     "from": "The Strip of Wood",
@@ -141,7 +141,7 @@
     "to": "Trees Outside the Stockade",
     "directed": true,
     "names": ["Long John Silver"],
-    "break": "Silver is last seen in the gig at ebb tide. He comes under truce the next morning."
+    "break": "Silver commands the gig at ebb tide. He comes under truce the next morning."
   },
   {
     "from": "Trees Outside the Stockade",
@@ -222,14 +222,18 @@
     "via": [[309.5,544.5], [309.5,499], [323.5,485]]
   },
   {
-    "from": "The Stockade",
-    "to": "Stockade Tidal Shore",
+    "from": "The Strip of Wood",
+    "to": "Outside the south fence",
     "directed": true,
     "mode": "land",
-    "via": [
-      [558,569], [621,576], [638.5,590], [726,579.5], [799.5,562], [852,555], [911.5,548], [967.5,572.5],
-      [1006,576], [1058.5,562], [1132,572.5], [1202,565.5], [1244,544.5], [1261.5,537.5]
-    ]
+    "via": [[799.5,562], [726,579.5], [638.5,590], [621,576], [558,569], [519.5,555], [523,625]]
+  },
+  {
+    "from": "Outside the south fence",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [[516,698.5], [477.5,653], [432,586.5], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
   },
   {
     "from": "The Block House",
@@ -250,7 +254,7 @@
     "to": "The Stockade Woods",
     "directed": true,
     "names": ["Occupation, truce & the morning storm"],
-    "break": "The account turns to the boarders in the northern wood."
+    "break": "The account turns to the attack from the north wood."
   },
   {
     "from": "The Stockade Woods",
@@ -271,7 +275,7 @@
     "to": "South doorway",
     "directed": true,
     "names": ["Occupation, truce & the morning storm"],
-    "break": "The account turns from Anderson at the north wall to the defenders at the south door."
+    "break": "The account turns from Anderson at the north wall to Livesey in the south doorway."
   },
   {
     "from": "South doorway",
@@ -281,18 +285,25 @@
     "via": [[390,562], [404,563.8], [407.5,523.5], [404,495.5], [383,485]]
   },
   {
+    "from": "The Block House",
+    "to": "The Stockade Knoll",
+    "directed": true,
+    "names": ["Captain Smollett’s Garrison"],
+    "break": "The company buries Redruth somewhere in the sand. The position on the knoll is approximate."
+  },
+  {
     "from": "Stockade Tidal Shore",
     "to": "Trees Outside the Stockade",
     "directed": true,
     "names": ["Silver’s Stormers & Occupiers"],
-    "break": "Silver is last seen in the gig at ebb tide. He comes under truce the next morning."
+    "break": "Silver commands the gig at ebb tide. He comes under truce the next morning."
   },
   {
     "from": "The Stockade",
     "to": "The Stockade Woods",
     "directed": true,
     "names": ["Silver’s Stormers & Occupiers"],
-    "break": "The account turns to the boarders in the northern wood."
+    "break": "The account turns to the attack from the north wood."
   },
   {
     "from": "Middle north loophole",

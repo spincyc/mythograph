@@ -17,6 +17,9 @@ const { sheet, group } = loadSheetSource("treasure-island", "treasure-island-sto
 const words = sheet.wording.captions;
 const place = (id) => group.byId.places.get(id).name;
 const arm = 2.4, glass = 6;
+// Retain the dash-dot key and open outlines. In the enlarged cut even
+// the short supports must stand out against the horizontal joints.
+const support = (detail) => ({ sw: detail ? 0.95 : 0.55 });
 const plan = { plan: true };
 const k = 3.5, origin = 390, axis = 555;
 const square = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
@@ -188,7 +191,7 @@ function farWall(s, m, detail) {
   }
   s.line([[centre - w, base + w * 0.8], [centre + w, base + w * 0.8]], "joint", { minZoom: thin });
   const u = m.porch - log;
-  s.line(square(u - log, m.grade(u), u, m.under(u)), "assumed", { closed: true });
+  s.line(square(u - log, m.grade(u), u, m.under(u)), "assumed", { ...support(detail), closed: true });
 }
 
 function houseCut(s, m, detail) {
@@ -197,10 +200,11 @@ function houseCut(s, m, detail) {
   // The support lines and the seat at the ridge are conjectural, unfilled.
   for (let i = 0; i < floor.bearers; ++i) {
     const a = N + (house.length - log * 2) * i / (floor.bearers - 1), b = a + log * 2;
-    s.line([[a, m.grade(a)], [a, top - log], [b, top - log], [b, m.grade(b)]], "assumed", { sw: detail ? 0.65 : 0.36 });
+    // Begin both outlines at the sand so the short dashes register.
+    for (const x of [a, b]) s.line([[x, m.grade(x)], [x, top - log]], "assumed", support(detail));
   }
-  s.line(roundEnd(mid, under(mid) - log, log), "assumed", { closed: true, minZoom: detail ? 1 : arm });
-  s.line(square(mid - log / 2, top, mid + log / 2, under(mid) - 2 * log), "assumed", { closed: true });
+  s.line(roundEnd(mid, under(mid) - log, log), "assumed", { ...support(detail), closed: true, minZoom: detail ? 1 : arm });
+  s.line(square(mid - log / 2, top, mid + log / 2, under(mid) - 2 * log), "assumed", { ...support(detail), closed: true });
   // Show the seating faces where one round log bears upon another.
   function logs(a, b, x, y, count) {
     const end = [a + count * x, b + count * y];
@@ -306,7 +310,7 @@ function titles(rows, p) {
   [["base-key", "cut"], ["base-beyond", "beyond"], ["base-hidden", "hidden"], ["base-assumed", "assumed"]].forEach(([key, role], i) => {
     const x = i * 125;
     if (role === "cut") legend.body(square(x, -1, x + 28, 4), "timber", { sw: 1.25 });
-    else legend.line([[x, 1], [x + 28, 1]], role);
+    else legend.line([[x, 1], [x + 28, 1]], role, role === "assumed" ? support(true) : {});
     p.text(words[key], 867 + x, 292, 14.5, { anchor: "start" });
   });
 }
