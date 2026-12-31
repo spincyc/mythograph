@@ -59,3 +59,14 @@ test("the planned set can be removed for a base proof", () => {
   assert.doesNotMatch(compose(data, plan, { base: true }).html, /data-overlay=/);
   assert.throws(() => compose(data, plan, { base: true, set: "boarding" }), /either/);
 });
+
+test("an engraved title appears only once, at the depths where it is lettered", () => {
+  const geo = data.geography;
+  const engraving = [...geo.engraving, { text: "UPPER DECK", size: 16, x: 700, y: 180, minZoom: 2.4 }];
+  const titled = { ...data, geography: { ...geo, engraving } };
+  const page = compose(titled, source);
+  assert.match(page.html, /<header class="running">A. Writer.*A voyage<\/header>/);
+  assert.match(page.html, />UPPER DECK<\/text>/);
+  assert.doesNotMatch(page.html, /<h1>/);
+  assert.match(compose(titled, source, { format: "A3" }).html, /<h1>Upper deck<\/h1>/);
+});

@@ -142,6 +142,14 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
   const bar = geo.scale?.width && geo.scale.label
     ? `<p>${esc(geo.scale.label)} · ${(geo.scale.width * page.mmPerSceneUnit).toFixed(1)} mm on paper</p>` : "";
   const byline = [sheet.author, sheet.name !== sheet.title && sheet.title].filter(Boolean).join(" · ");
+  // Inspect only the visible lettering at the depth going to press. An
+  // engraved title supplies the title of the print, including in a cartouche.
+  const normal = s => s.replace(/\s+/g, " ").trim().toLowerCase();
+  const titled = [...art.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)]
+    .some(m => normal(m[1].replace(/<[^>]+>/g, "")) === normal(esc(sheet.name)));
+  const head = titled
+    ? `<header class="running">${esc(byline)}</header>`
+    : `<header><h1>${esc(sheet.name)}</h1>${esc(byline)}</header>`;
   const html = `<!doctype html><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
     <title>${esc(sheet.name)}</title>
@@ -151,6 +159,8 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
       font-family:Georgia,serif; line-height:1.32 }
     header,main,aside,footer { position:absolute; box-sizing:border-box }
     header { ${bounds(title)}; text-align:center; font-size:${body}pt; border-bottom:0.2mm solid }
+    header.running { display:flex; align-items:center; justify-content:center;
+      font-family:Cartographer,Georgia,serif; text-transform:uppercase; letter-spacing:0.18em }
     h1,h2,b { font-family:Cartographer,Georgia,serif; font-weight:bold; margin:0 }
     h1 { font-size:2.6em; line-height:1.22; letter-spacing:0.12em; text-transform:uppercase }
     h2 { font-size:1.08em; margin:1.4em 0 0.6em; letter-spacing:0.09em }
@@ -166,7 +176,7 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
       border-top:0.2mm solid; display:flex; gap:3em; padding-top:0.85em }
     address { margin-left:auto; text-align:right; white-space:nowrap; font-style:normal }
     </style>
-    <header><h1>${esc(sheet.name)}</h1>${esc(byline)}</header>
+    ${head}
     <main><svg viewBox="${world.join(" ")}" xmlns="http://www.w3.org/2000/svg">${art}</svg></main>
     <aside><section><p>${esc(sheet.note)}</p>
       <h2>Scale</h2><p>${esc(plan.base.scale)}</p>${bar}
