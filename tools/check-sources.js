@@ -121,6 +121,7 @@ const POINTS_TO = {
   hypothesis_id: "hypotheses", hypothesis_ids: "hypotheses", only_hypothesis_id: "hypotheses",
   hide_hypothesis_id: "hypotheses", highlight_hypothesis_id: "hypotheses", default_mode: "hypotheses lenses",
   custody_chain_ids: "custody_chains", thread_ids: "epistemic_threads", epistemic_thread_ids: "epistemic_threads",
+  "sheet.plate.sets.layer_ids": "plate_layers",
   "sheet.presets.band_id": "groupings houses",
   "manifest.volumes.work_id": null, "manifest.sheets.sheet_id": "sheets",
   "entities.relationships.from_id": "entities", "entities.relationships.to_id": "entities",
@@ -155,7 +156,12 @@ function checkReferences(g, docs, report) {
       if (rule && typeof value !== "object" || rule && Array.isArray(value) && value.every((v) => typeof v === "string")) {
         for (const id of [value].flat()) {
           report.counts.references++;
-          if (!rule.split(" ").some((kind) => (kind === "groupings" ? file.groupings || [] : [...(targets[kind]?.has(id) ? [{ id }] : [])]).some((r) => r.id === id))) {
+          const resolves = (kind) => {
+            if (kind === "groupings") return file.groupings?.some((r) => r.id === id);
+            if (kind === "plate_layers") return file.plate?.layers?.some((r) => r.id === id);
+            return targets[kind]?.has(id);
+          };
+          if (!rule.split(" ").some(resolves)) {
             report.fail(`${label}: ${key} points to ${JSON.stringify(id)}, which is not in ${rule.replace(/ /g, " or ")}`);
           }
         }
