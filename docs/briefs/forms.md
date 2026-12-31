@@ -92,7 +92,7 @@ The base is what is there before anybody arrives. Everything that happens lies i
 
 Open the named set by its address. Turn a member off and reopen the address the reader gives back. Then try the other pane. Inspect the marks in ink, both at rest and at the scale of the print. A second layer can hide a sounding or turn a hidden edge into the apparent course of a traveller.
 
-Follow the line with a finger, including its first and last yards. Two true stops can still give a false journey. If the traveller leaves the drawing and comes back, keep both visits on one route and break the stroke between them. Do the same in the tour and in any layer tracing the action. Measure a voyage round the coast along the bends of the line. If the chart and the distance in the book differ, give both figures and say where the course is uncertain.
+Follow the line with a finger, including its first and last yards. Two true stops can still give a false journey. If the traveller leaves the drawing and comes back, keep both visits on one route and break the stroke between them. Do the same in the tour and in any layer tracing the action. Measure a named course between the stops that bound it. The walk north-west begins at the halt, well after the hunters land. Check the fall of the ground along it too. Measure a voyage round the coast along the bends of the line. If the chart and the distance in the book differ, give both figures and say where the course is uncertain.
 
 ---
 
@@ -116,7 +116,7 @@ A chart of time that can be measured, drawn like the charts of Priestley, Minard
 
 **Views.** Offer the axes that show something, in `geography.dynamic.projections`: `story` (time by world or track), `theaters` (time by place), `characters` (time by life), `volumes`, `reading-2d` (time by the order of telling), `dual` or `curve-2d` (two clocks). Lead with places when the story moves, with lives when it spans generations, and with the order of telling when the book is told out of order.
 
-**Two accounts of one instant.** Carry the same vertical through both accounts. Fix those two positions before fitting the other labels. At close range repeat the identifying letter at each end, so the relation survives a crop. Keep the chapter of the action on the ruler. A later chapter may supply the name of a man in that scene.
+**Two accounts of one instant.** Carry the same vertical through both accounts. Fix those two positions before fitting the other labels. At close range repeat the letter and the same action at each end. The news that Jim has gone ashore reaches the doctor before he scouts the stockade. Keep the two actions distinct. Stop the ruling above any key whose entries have no dates. Keep the chapter of the action on the ruler. A later chapter may supply the name of a man in that scene.
 
 **Every located event names its places.** Carry all `place_ids[]` of its scene in `scenes.json` through `tools/kit/source.js`, so that the map beside it lights up. If a scene has no place, say why in `no_place`. A place that is only named goes under `other_places`. Never give a reflection or an appendix a pin.
 
