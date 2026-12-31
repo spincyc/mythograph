@@ -135,6 +135,11 @@ test("a scale bar and the evidence for each place are held against the sources",
 
 test("the clock says what it measures, and no ruler holds a date of its own", (t) => {
   const d = desk(t, "treasure-island"), sheet = "treasure-island-timeline", run = () => clock.check("treasure-island", d.at);
+  assert.deepEqual(run().clock, []);
+  assert.deepEqual(run().sheets[sheet], []);
+  d.source("chronology", (c) => { delete c.eras[0].clock; });
+  d.view(sheet, (v) => { delete v.axis_marks[0].refs; });
+  d.data(sheet, "geography", (g) => { delete g.axis.measures; });
   assert.ok(kinds(run().clock).includes("Clock not said"));
   assert.ok(kinds(run().sheets[sheet]).includes("Tick without a source"));
   d.source("chronology", (c) => {
@@ -145,7 +150,8 @@ test("the clock says what it measures, and no ruler holds a date of its own", (t
   d.view(sheet, (v) => { for (const m of v.axis_marks) m.refs = [ref]; });
   assert.deepEqual(run().clock, []);
   assert.deepEqual(kinds(run().sheets[sheet]), ["Ruler not said"], "a title that only the reader shows is not on the plate");
-  d.data(sheet, "geography", (g) => { g.axis.measures = g.axis.label; });
+  const ruler = read(path.join(d.at.sourcesDir, "treasure-island", "sheets", sheet + ".json")).axis_title;
+  d.data(sheet, "geography", (g) => { g.axis.measures = ruler; });
   assert.deepEqual(run().sheets[sheet], []);
   d.data(sheet, "geography", (g) => { g.axis.ticks.push({ t: 1, label: "1745" }); });
   assert.match(run().sheets[sheet][0].text, /“1745” at 1 is on the ruler and not in axis_marks/);
