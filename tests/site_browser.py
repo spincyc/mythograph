@@ -87,7 +87,9 @@ def check(browser, source, width):
         notice.locator("button").click()
         expect(notice).to_be_hidden()
 
-        # A name from each book is found.
+        # A name from each book is found. A closed notice leaves the cursor in the filter of a library
+        # of more than one screen, where a slash is only a letter.
+        page.evaluate("document.activeElement.blur()")
         page.keyboard.press("/")
         for name in ("Tarrant", "Burt", "Goldwurm", "Disiri"):
             page.locator("#query").fill(name)

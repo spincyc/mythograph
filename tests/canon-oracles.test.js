@@ -404,7 +404,7 @@ const visitsOf = world => require(`../data/${world}/map.json`).books
 const destinations = {
   "succession/10": { eventLocator: "Midnight Tides, Ch. 11 & 25" },
   "bootstrap/6": { ...onSheet("pirate-freedom-timeline", "pf-gate-slip"), label: "The road is dirt, and Havana is a small wooden town" },
-  "bootstrap/8": { date: "Briah transit outside linear time", eventLocator: "NS5 Ch. 1–14" },
+  "bootstrap/8": { date: "Briah transit outside linear time", scope: `${geography("solar-cycle-timeline").calendar} · Primary witness`, eventLocator: "NS5 Ch. 1–14" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
   "selves/0": assembly, "selves/1": assembly, "selves/2": assembly,
@@ -421,8 +421,8 @@ const destinations = {
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
   "selves/11": { state: { mode: "panel", panelId: "blue-green-silkhorn" } },
-  "archive/1": { date: "Late autumn, apprentice year", eventLocator: "NS1 Ch. 1–3" },
-  "archive/2": { date: "Tenth reign year, eve of voyage", eventLocator: "NS4 Ch. 31–38" },
+  "archive/1": { date: "Late autumn, apprentice year", scope: `${geography("solar-cycle-timeline").calendar} · Primary witness`, eventLocator: "NS1 Ch. 1–3" },
+  "archive/2": { date: "Tenth reign year, eve of voyage", scope: `${geography("solar-cycle-timeline").calendar} · Primary witness`, eventLocator: "NS4 Ch. 31–38" },
   "archive/3": { state: { lens: "lens-memory-traps", hypothesis: "narrator-veil" } },
   "frames/2": {
     ...onSheet("wizard-knight-timeline", "wk-letter"),
