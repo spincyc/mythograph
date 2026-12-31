@@ -5017,8 +5017,18 @@ const AtlasGenealogy = ((base, scene) => {
       bridge(e.pts, pen ? pen.sw / 2 + 1.4 : 1.9);
       const dash = PLATE_DASH[e.certainty] || (e._kind === "enmity" ? [3.2, 2.8] : null);
       tieLine(art, c, e._kind, e.d, dash, pen);
-      if (EDGE_META[e.kind]?.arrow && !VERTICAL_EDGE_KINDS.has(e.kind))
-        art.arrow(...e.end, e.angle, { len: 5.5, halfW: 1.7, fill: c.pen });
+      if (EDGE_META[e.kind]?.arrow && !VERTICAL_EDGE_KINDS.has(e.kind)) {
+        // A dash as wide as the head would turn the point into a square.
+        // Lift just its last few units and let a fine stem meet the head.
+        if (pen) {
+          const [x, y] = e.end, [u, v] = e.pts.at(-2);
+          const reach = Math.min(10, Math.hypot(x - u, y - v));
+          const d = `M${round(x - reach * Math.cos(e.angle))} ${round(y - reach * Math.sin(e.angle))}L${x} ${y}`;
+          art.path(d, { stroke: c.paper, sw: pen.sw + 0.8, cap: "round" });
+          art.path(d, { stroke: c.pen, sw: 0.7 });
+        }
+        art.arrow(...e.end, e.angle, { len: pen ? 7 : 6, halfW: pen ? 3.25 : 2.3, fill: c.pen });
+      }
     });
     for (const u of unions) art.withAlpha(u._opacity ?? 1, () => {
       for (const s of u.partnerSegs) {
@@ -5262,7 +5272,7 @@ const AtlasGenealogy = ((base, scene) => {
             const d = `M${x} ${y}H${arrowed ? x + KEY.sample - 3 : x + KEY.sample}`, sign = PLATE_SIGN[item.kind];
             if (open) {
               tieLine(art, c, item.kind, d, item.dash);
-              if (arrowed) art.arrow(x + KEY.sample + 1, y, 0, { len: 5.5, halfW: 1.7, fill: c.pen });
+              if (arrowed) art.arrow(x + KEY.sample + 1, y, 0, { len: 6, halfW: 2.3, fill: c.pen });
               if (!bare(item.kind)) drawInitial(art, c, item.kind, [mid, y], 1);
             } else if (item.line === "card") art.path(cardD({ x: x + 5, y: y - 6, w: 20, h: 12 }, 0, 4), { fill: c.card, stroke: item.color, sw: 0.9 });
             else {

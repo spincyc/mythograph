@@ -133,3 +133,17 @@ test("the frame and key share their signs with the plate on clean paper", () => 
   assert.ok(frame.some(r => r.text === "s" && r.italic));
   assert.doesNotMatch(genealogy.render(c, geo, geom, data, {}), /gGrain|gFade/);
 });
+
+test("an ink service layer leaves a fine stem and a point wider than its dashes", () => {
+  const geo = example(), geom = genealogy.prepare(geo);
+  const rows = impression(geo, geom, { activeOverlays: ["duty"] });
+  const i = rows.findIndex(r => r.d === geom.edges[0].d && r.dash);
+  assert.ok(i > 0);
+  const [pen, clear, stem, point] = rows.slice(i, i + 4);
+  assert.ok(clear.stroke === ink.paper && clear.sw > pen.sw);
+  assert.ok(stem.d === clear.d && stem.stroke === ink.pen && stem.sw < pen.sw);
+  assert.equal(point.fill, ink.pen);
+  const [x, y, , a, , b] = point.d.match(/-?[\d.]+/g).map(Number);
+  assert.deepEqual([x, y], geom.edges[0].end);
+  assert.ok(Math.abs(a - b) > pen.sw);
+});
