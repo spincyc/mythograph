@@ -11,6 +11,7 @@ const journeys = require("../../atlas/journeys");
 const { misprints } = require("../kit/board");
 const { misdrawn } = require("../kit/sheets/cutaway");
 const { factsOf } = require("./facts");
+const { visible } = require("../../atlas/render/engraving");
 const { museum } = require("./museum");
 const { bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared, strokes } = require("./geometry");
 const { keyFaults, sameDate, shortened } = require("./joins");
@@ -287,6 +288,15 @@ function keyWordRule({ g, facts, plate: { geom, c }, add, list }) {
 const thingsOf = g => (g.structures || []).map(o => extent(o.points)).filter(b => b[2] - b[0] < 260);
 const tiedBy = (things, at, box) => things.some(b => gap(at, b) < 9 && Math.min(...shared(grow(b, 14), box)) > 0);
 
+// A fine line can tie a name to a mark without touching either. Test
+// opposite ends of one continuous stroke, never its bounding rectangle.
+function ledBy(paths, at, box) {
+  return paths.some(line => {
+    const a = line[0], b = line.at(-1);
+    return line.length > 1 && (dist(a, at) <= 9 && gap(b, box) <= 12 || dist(b, at) <= 9 && gap(a, box) <= 12);
+  });
+}
+
 function placeRules(ctx) {
   const { world, g, plate, texts, add, quote, spot, list } = ctx, { geom } = plate;
   if (geom.events) {
@@ -319,11 +329,12 @@ function placeRules(ctx) {
   } else if (["land", "elevation", "stars"].includes(g.chart || "land")) {
     const laid = plate.labelsLayout(map.world, 1), tied = new Set(laid.titles.filter(t => t.kind === "leader").map(t => t.name));
     const things = thingsOf(g);
+    const leaders = (g.engraving || []).filter(r => r.role === "leader" && r.stroke && visible(r, 1)).flatMap(r => strokes(r.d));
     for (const s of laid.settlements) {
       if (!s.label?.lb || tied.has(s.name)) continue;
       const off = gap([s.x, s.y], s.label.lb);
       const over = g.chart === "elevation" && s.x > s.label.lb[0] && s.x < s.label.lb[2];
-      if (off > 22 && tiedBy(things, [s.x, s.y], s.label.lb)) continue;
+      if (off > 22 && (tiedBy(things, [s.x, s.y], s.label.lb) || ledBy(leaders, [s.x, s.y], s.label.lb))) continue;
       if (off > FAR && !over) add("must", "Name far from its mark", `${quote(s.name)} stands ${Math.round(off)} units from its mark at ${spot(s.x, s.y)}, and nothing ties them`, "Give it a smaller offset, or lead a line to it.");
       else if (off > 22) add("look", "Name loose from its mark", `${quote(s.name)} stands ${Math.round(off)} units from its mark at ${spot(s.x, s.y)}`, "Give it a smaller offset, or lead a line to it.");
     }
@@ -1022,4 +1033,4 @@ function strict(ctx) {
   for (const rule of [museum, typeRules, lineRules, keyRules, keyWordRule, placeRules, dateRule, sourceRule, frameRules, landRules, groundRule, storyRule, canonOnlyRule, captionRule, treeRules, diagramRules, sceneRules, noteRule, builderRules, wordRules]) rule(full);
 }
 
-module.exports = { strict, strikes, sharedRun, REST, FAR };
+module.exports = { strict, strikes, sharedRun, ledBy, REST, FAR };

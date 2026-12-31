@@ -24,3 +24,13 @@ test("a repeated flight or beam is legitimate, a field of stamped hills is not",
   assert.ok(faults(g).includes("One stamp repeated"));
   assert.ok(faults({ ...g, clouds: [{}] }).includes("Scenery over the drawing"));
 });
+
+test("the two ends of a single leader must tie the mark to the name", () => {
+  const { ledBy } = require("../tools/review/strict");
+  const at = [110, 40], box = [10, 20, 45, 35];
+  const path = [[52, 27], [70, 27], [107, 40]];
+  assert.ok(ledBy([path], at, box));
+  assert.ok(ledBy([path.toReversed()], at, box));
+  assert.ok(!ledBy([path.slice(0, 2), path.slice(1)], at, box));
+  assert.ok(!ledBy([path], [45, 40], box));
+});

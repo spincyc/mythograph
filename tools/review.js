@@ -82,7 +82,8 @@ function nameOwners(world, plate, drawn) {
   };
   for (const t of laid.titles) if (!t.letter && t.kind !== "leader")
     claim("title", t.name, t.set ? t.set.display : t.display, d => d.quads || Math.hypot(mid(d.box)[0] - t.x, mid(d.box)[1] - t.y) < 2 * d.size);
-  for (const s of laid.settlements) if (s.label) claim("place", s.name, s.name, d => Math.hypot(mid(d.box)[0] - s.x, mid(d.box)[1] - s.y) < 400);
+  for (const s of laid.settlements) if (s.label) claim("place", s.name, s.display || s.name, d =>
+    laid.engraved ? inside(d.box, s.label.lb, d.size) : Math.hypot(mid(d.box)[0] - s.x, mid(d.box)[1] - s.y) < 400);
 }
 
 const called = card => card.name + (card.id ? ` (${card.id})` : "");
