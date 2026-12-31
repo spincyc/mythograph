@@ -286,6 +286,13 @@ test("a second plate from one sheet of the sources is held to the same facts", (
   assert.equal(factsOf({ id: "nowhere-at-all" }), null);
 });
 
+test("only the typography of quotation marks can change in a printed date", () => {
+  const { sameDate } = require("../tools/review/joins");
+  assert.ok(sameDate("New Year’s Day, “late”", 'New Year\'s Day, "late"'));
+  assert.ok(!sameDate("New Year’s Day", "New Years Day"));
+  assert.ok(!sameDate("New Year’s Day, 332", "New Year's Day, 333"));
+});
+
 test("a mark says what its source says", () => {
   const facts = require("../sources/coldfire/chronology.json").events[0], [world] = drawn(time), as = (name, date) => ({ ...world, companion: "coldfire", geography: { ...world.geography, links: [], events: world.geography.events.map((e, i) => (i ? e : { ...e, id: facts.id, name, date })) } });
   has(full(as("Somebody else", facts.calendar_date)), "Not as in the sources", /has the name “Somebody else”, and its source/);

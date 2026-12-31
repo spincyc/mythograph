@@ -10,8 +10,43 @@
   "category": "Science fantasy",
   "brief": "docs/briefs/memory.md#solar-cycle",
   "reader_question": "How do the axial Long Sun, overhead Skylands, Viron’s surface, Lake Limna, shiprock tunnels, and polar Mainframe stack inside the rotating Whorl?",
+  "axes": {
+    "across": "S",
+    "down": "depth",
+    "says": "section-line",
+    "insets": [
+      {
+        "place_ids": [
+          "west-pole",
+          "west-pole-reactor-viewing-room",
+          "skylands",
+          "fabled-city-of-the-fliers",
+          "aureate-path",
+          "trivigaunti-camp",
+          "general-sabas-airship",
+          "eastern-rocky-desert",
+          "pas-shaped-city",
+          "mountains-that-look-at-mountains",
+          "mainframe-pylon"
+        ],
+        "across": "E",
+        "down": "depth"
+      },
+      {
+        "place_ids": [
+          "outer-space-blue-orbit",
+          "blue",
+          "green",
+          "short-sun-whorl"
+        ],
+        "across": "none",
+        "down": "none",
+        "why": "The worlds beyond the hull have no fixed direction from Viron."
+      }
+    ]
+  },
   "recommended_form": "elevation",
-  "note": "Longitudinal cutaway cross-section of Pas’s hollow cylindrical generation starship, rising from outer-hull lander bays, green-lit Mainframe tunnels, and Lake Limna through Viron and the inverted overhead Skylands to the burning axial Long Sun, East Pole Mainframe Pylon, and West Pole reactor. Carries solo routes and faction groups across all four Long Sun volumes and SilkHorn’s return.",
+  "note": "Look east across Viron. Blood’s Villa lies north of town and Limna stands on the lake’s north shore. Endroad lies farther west than the villa, though the two nearly coincide in this view. Above, a separate section follows the Long Sun from the West Pole to Mainframe. Heights, distances, tunnel alignments and the positions of distant towns are estimates. The worlds beyond the hull share no compass direction with Viron.",
   "sources": [
     "ls1-ch01",
     "ls1-ch02",
@@ -597,32 +632,25 @@
   ],
   "wording": {
     "captions": {
+      "section-line": "North to south through Viron · Looking east",
+      "pole-line": "West to east · Looking north",
+      "scale-note": "Schematic sections · Distances and depths estimated",
       "cap-long-sun": "Axial Long Sun",
       "cap-rotating-shade": "Rotating Shade",
-      "cap-silk-vision": "Outsider enlightens Silk on Sun Street",
-      "cap-mint-revolt": "General Mint storms the Alambrera",
-      "cap-scylla-tunnels": "Scylla’s shrine drops Silk into tunnels",
-      "cap-saba-flight": "Hijacked airship sails east",
-      "cap-lander-exodus": "Exiles march down to the lander bays",
-      "cap-westpole-surgery": "Pig regains sight at the West Pole",
       "break-exodus-landers": "After Saba’s airship returns west to Viron—where Silk empties the Fisc and vanishes in the Burned Quarter snow—Horn and Nettle bring Silk’s message into the tunnels and Quetzal leads Viron’s exiles down to the outer-hull lander bays (Exodus, Ch. 16; My Defense).",
       "about-long-sun": "Fixed linear plasma sun spanning the Whorl’s central axis from East Pole Mainframe to West Pole, shining brightest overhead and dimming toward the poles before failing into darkdays.",
-      "about-rotating-shade": "Dark cloud and sooty band emitted from the East Pole Pylon to drift across the sky and cast moving nightside before the axial Long Sun burns it back into clear air."
+      "about-rotating-shade": "Dark cloud and sooty band emitted from the East Pole Pylon to drift across the sky and cast moving nightside before the axial Long Sun burns it back into clear air.",
+      "outside": "Beyond the hull · No fixed bearing",
+      "break-axial": "The journey continues in the other section of the Whorl. The two views cross at right angles.",
+      "break-worlds": "The journey crosses the hull. The outer worlds are shown separately, without a common bearing."
     },
     "tells": {
-      "cap-long-sun": "long-sun",
-      "cap-rotating-shade": "long-sun",
-      "cap-silk-vision": "whorl-ls1/ballcourt",
-      "cap-mint-revolt": "whorl-ls3/revolt",
-      "cap-scylla-tunnels": "whorl-ls2/tunnels",
-      "cap-saba-flight": "whorl-ls4/mainframe",
-      "cap-lander-exodus": "whorl-ls4/launch",
-      "cap-westpole-surgery": "whorl-ss3/westpole"
+      "cap-long-sun": "long-sun"
     }
   },
   "tier": "atlas",
   "canon_only": true,
-  "idea": "A longitudinal rock-hull cutaway of the hollow asteroid from the glowing axial Long Sun and inverted Skylands down through Viron, Lake Limna, and Mainframe Tunnels to East Pole and West Pole.",
+  "idea": "A north–south section through Viron and Lake Limna opens the shiprock down to the lander bays. A separate longitudinal view shows the Skylands and the Long Sun between the poles.",
   "character_groups": [
     {
       "id": "sun-street-chapter",

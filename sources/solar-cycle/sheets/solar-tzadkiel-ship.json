@@ -13,6 +13,12 @@
   "canon_only": true,
   "reader_question": "How do the silver light-sails, masts, outer decks, crew cabins, vivarium holds, and Corridors of Time fit aboard Tzadkiel’s starship?",
   "idea": "A longitudinal starship cross-section rising from the Starship Vivarium, Cargo Bay, and Crew’s Quarters through the Hierodules’ Stateroom and Chamber of Tears up the rigged masts and silver sails toward Yesod.",
+  "axes": {
+    "across": "none",
+    "down": "depth",
+    "says": "section-line",
+    "why": "The ship has a bow and stern but no fixed compass heading in space."
+  },
   "recommended_form": "elevation",
   "note": "Longitudinal cutaway of Tzadkiel’s vast interstellar sailing vessel in The Urth of the New Sun, rising from the Odds-and-Ends Cargo Bay, Starship Vivarium, airshafts, galley, infirmary, and Crew’s Quarters up through Severian’s staterooms, the Hierodules’ Stateroom, the Chamber of Tears, and Tzadkiel’s Quarters to the outer weather deck, towering masts, parallel mirror light-sails, tender bay, and Corridors of Time. Proportions between decks and masts are estimated from Severian’s shipboard climbs.",
   "all_estimated": true,
@@ -98,6 +104,7 @@
     "place_ids": [
       "tzadkiels-starship",
       "tzadkiels-ship-deck",
+      "tzadkiels-ship-rigging",
       "tzadkiels-quarters",
       "hierodules-stateroom",
       "chamber-of-tears",
@@ -107,6 +114,7 @@
       "corridors-of-time",
       "tzadkiels-ship-tender",
       "first-sun-birth",
+      "diadem-of-briah",
       "area-with-jibers-stores",
       "narrow-room-starship",
       "workshop-chamber-starship",
@@ -127,35 +135,37 @@
     "settlement_place_ids": [
       "tzadkiels-starship",
       "tzadkiels-ship-deck",
+      "tzadkiels-ship-rigging",
       "tzadkiels-quarters",
       "hierodules-stateroom",
       "chamber-of-tears",
       "tzadkiels-ship-crews-quarters",
       "vivarium-and-cargo-holds",
       "tzadkiels-ship-vivarium",
-      "corridors-of-time",
-      "tzadkiels-ship-tender"
-    ],
-    "estimate_place_ids": [
-      "first-sun-birth",
-      "area-with-jibers-stores",
-      "narrow-room-starship",
-      "workshop-chamber-starship"
-    ],
-    "detail_place_ids": [
+      "tzadkiels-ship-tender",
       "severians-old-stateroom",
       "severians-new-stateroom",
       "gangway-outside-old-stateroom",
       "severians-crew-cabin",
-      "gunnies-cabin",
-      "idass-cabin",
-      "tzadkiels-ship-galley",
-      "tzadkiels-ship-infirmary",
       "odds-and-ends-cargo-bay",
       "shaggy-animals-habitat",
       "gunnies-hiding-cranny",
       "common-airshaft",
       "tender-cabin"
+    ],
+    "estimate_place_ids": [
+      "first-sun-birth",
+      "corridors-of-time",
+      "diadem-of-briah",
+      "area-with-jibers-stores",
+      "narrow-room-starship",
+      "workshop-chamber-starship"
+    ],
+    "detail_place_ids": [
+      "gunnies-cabin",
+      "idass-cabin",
+      "tzadkiels-ship-galley",
+      "tzadkiels-ship-infirmary"
     ],
     "connection_ids": [
       "conn-starship-vivarium"
@@ -173,6 +183,7 @@
       "uns-hull-breach-air-necklaces-and-climb",
       "uns-dead-pistol-and-void-fight",
       "uns-crossing-the-diadem-of-briah",
+      "sc-yesod-trial",
       "uns-healed-leg-on-deck-and",
       "uns-tzadkiel-shapes-a-smaller-form",
       "uns-apu-punchaus-face-in-the-chamber",
@@ -393,13 +404,9 @@
   ],
   "wording": {
     "captions": {
-      "cap-bowsprit": "Severian rebounds off the flying jib stay",
-      "cap-voidfight": "Vacuum duel above the torn rigging",
-      "cap-tzadkiel": "Winged skipper buds a tiny angel",
-      "cap-hierodules": "Barbatus and Famulimus drop their masks",
-      "cap-semblance": "Looping Autarch meets violet-fire raid",
-      "cap-cargo": "Crew snares shaggy Zak in cargo bay",
-      "cap-tender": "Tender plunges down into Urth’s clouds",
+      "section-line": "Stern to bow · No fixed compass heading",
+      "scale-note": "Estimated positions · Scale varies",
+      "sails": "Silver light-sails",
       "vnote-zak-ch02": "Cornered among crates and barrels in the lower cargo hold, shaggy Zak dodges Sidero’s sailors until Severian helps snare him.",
       "vnote-zak-ch04": "Brought down to the dim rear of the vivarium, the captured beast grows calmer when Severian visits and comforts him.",
       "vnote-zak-ch07": "Resting inside his invisible circular barrier after Purn’s failed assault, shaggy Zak bonds closely with Severian.",
@@ -423,14 +430,33 @@
       "vnote-idas-ch04": "Arriving at the rear of the vivarium while Severian questions Purn, Idas greets the new passenger, whispers about Purn, and offers to introduce him to Sidero.",
       "vnote-idas-ch07": "Slipping away from her repair gang working on the big cells below, Idas talks past the olive cabin lock and waits in the dark for Severian."
     },
+    "place_labels": {
+      "tzadkiels-ship-deck": "Outer Weather Deck",
+      "tzadkiels-quarters": "Tzadkiel’s Quarters",
+      "chamber-of-tears": "Chamber of Tears",
+      "severians-new-stateroom": "New Stateroom",
+      "severians-old-stateroom": "First Stateroom",
+      "tzadkiels-ship-crews-quarters": "Crew’s Quarters",
+      "common-airshaft": "Common Airshaft",
+      "narrow-room-starship": "Narrow Room",
+      "workshop-chamber-starship": "Forward Workshop",
+      "gunnies-hiding-cranny": "Gunnie’s Cranny",
+      "tzadkiels-ship-tender": "Urth-Bound Tender"
+    },
     "tells": {
-      "cap-bowsprit": "tz-out/bowsprit",
-      "cap-voidfight": "tz-sail/voidfight",
-      "cap-tzadkiel": "tz-ret/tzadkiel",
-      "cap-hierodules": "tz-out/hierodules",
-      "cap-semblance": "tz-out/raid",
-      "cap-cargo": "tz-out/vivarium",
-      "cap-tender": "tz-ret/tender"
+      "sails": "tzadkiels-ship-rigging"
+    },
+    "visit_labels": {
+      "scn-uns-arriving-in-crews-quarters-and": "Parting with Gunnie",
+      "scn-uns-comforting-the-shaggy-creature": "Comforting the shaggy creature",
+      "scn-uns-the-steward-announces-three-hierodules": "The steward announces Hierodules",
+      "scn-uns-finding-the-dead-steward-and": "The dead steward",
+      "scn-uns-winged-creature-attack-and-airshaft": "The airshaft fall",
+      "scn-uns-stateroom-arrival-and-tzadkiels-explanations": "Severian’s new stateroom",
+      "scn-uns-hierodule-farewell-and-leaving-the": "Farewell to the Hierodules",
+      "scn-uns-cabin-night-with-burgundofara-and": "Burgundofara’s night aboard",
+      "scn-uns-aftermath-in-the-shaggy-friends": "Inside Zak’s pen",
+      "scn-uns-dinner-on-jiber-stores-and": "Dinner with Zak"
     }
   }
 }

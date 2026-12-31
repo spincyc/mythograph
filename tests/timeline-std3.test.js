@@ -103,6 +103,7 @@ test("the key lists what is drawn and nothing else", () => {
       ...(geom.spans.length ? ["span"] : []),
       ...(geom.clusters.length ? ["cluster"] : []),
       ...(geom.lodEvents?.length ? ["lod:rug"] : []),
+      ...(geo.axis?.measures ? ["ruler"] : []),
     ]);
     assert.deepEqual([...said].sort(), [...drawn].sort());
     assert.equal(new Set(geom.key.map((k) => k.label)).size, geom.key.length, "no two entries say the same");

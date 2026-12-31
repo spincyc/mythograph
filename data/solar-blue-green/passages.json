@@ -1,49 +1,93 @@
 [
   { "from": "Becalmed Sea off Main", "to": "New Viron", "directed": true, "mode": "sea", "via": [[542,424]] },
-  { "from": "Lizard Island", "to": "New Viron", "mode": "sea", "via": [[538,340], [540,384], [546,424]] },
-  { "from": "New Viron", "to": "Mucor’s Rock", "mode": "sea", "via": [[528,504]] },
-  { "from": "Mucor’s Rock", "to": "Lizard Island", "directed": true, "mode": "sea", "via": [[466,458], [464,384]] },
+  {
+    "from": "Lizard Island",
+    "to": "New Viron",
+    "mode": "sea",
+    "via": [[520,333], [538,343], [540,384], [543,432], [552,446]]
+  },
+  { "from": "New Viron", "to": "Mucor’s Rock", "mode": "sea", "via": [[538,510], [532,552], [524,574], [508,570]] },
+  {
+    "from": "Mucor’s Rock",
+    "to": "Lizard Island",
+    "directed": true,
+    "mode": "sea",
+    "via": [[508,570], [524,574], [532,584], [490,596], [456,540], [456,400], [472,324]]
+  },
   {
     "from": "New Viron",
     "to": "Floating Green Plain",
     "directed": true,
     "mode": "sea",
-    "via": [[534,578], [496,676]]
+    "via": [[552,530], [528,647], [468,711], [461,740]]
   },
   {
     "from": "Floating Green Plain",
     "to": "Open Sea off Blue",
     "directed": true,
     "mode": "sea",
-    "via": [[442,652], [414,562]]
+    "via": [[469,753], [462,767], [465,782], [406,801], [315,776], [310,748], [366,697], [370,620]]
   },
-  { "from": "Lizard Island", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[428,466]] },
+  {
+    "from": "Lizard Island",
+    "to": "Open Sea off Blue",
+    "directed": true,
+    "mode": "sea",
+    "via": [[472,324], [428,466]]
+  },
   {
     "from": "Open Sea off Blue",
     "to": "The Island",
     "directed": true,
     "mode": "sea",
-    "via": [[328,562], [320,648], [304,702]]
+    "via": [[338,618], [261,650], [262,680]]
   },
   {
     "from": "The Island",
     "to": "The Land of Fires",
     "directed": true,
     "mode": "sea",
-    "via": [[302,690], [332,620], [314,554]]
+    "via": [[262,680], [261,650], [318,596], [327,565], [306,534], [278,534]]
   },
   { "from": "Dorp", "to": "New Viron", "mode": "sea", "via": [[448,212], [456,326], [506,412]] },
   { "from": "New Viron", "to": "Open Sea off Blue", "mode": "sea", "via": [[456,526]] },
-  { "from": "Great River of Shadelow", "to": "Wichote", "mode": "river", "via": [[188,412]] },
-  { "from": "Wichote", "to": "Pajarocu", "mode": "river", "via": [[160,408]] },
+  {
+    "from": "Great River of Shadelow",
+    "to": "Wichote",
+    "mode": "river",
+    "via": [
+      [165.3,411.3], [173,416.1], [179.4,417.7], [184.4,417.9], [189.9,416.7], [192.1,415.2], [193.8,412.3],
+      [195,411.3], [199.5,409.8], [204.6,410], [206.2,410.9], [208.1,414.4], [212.2,415.3], [216.9,414.8]
+    ]
+  },
+  {
+    "from": "Wichote",
+    "to": "Pajarocu",
+    "mode": "river",
+    "via": [
+      [216.9,414.8], [212.2,415.3], [208.1,414.4], [206.2,410.9], [204.6,410], [199.5,409.8], [195,411.3],
+      [193.8,412.3], [192.1,415.2], [189.9,416.7], [184.4,417.9], [179.4,417.7], [173,416.1], [165.3,411.3],
+      [160.7,409.6], [150.2,408.1], [139.5,408.7], [134.2,408.2], [128.5,406.8], [118,403], [108,401]
+    ]
+  },
   {
     "from": "Open Sea off Blue",
     "to": "Wichote",
     "directed": true,
     "mode": "river",
-    "via": [[342,488], [296,412], [256,418]]
+    "via": [
+      [342,488], [322,428], [286,415.2], [280,419.4], [277.3,420.6], [267,421], [249.7,424], [243.4,423.3],
+      [239.1,421.9], [235.6,419.9], [232.3,415.6], [229.7,413.5], [225.5,411.8], [223.2,411.5], [220,411.9],
+      [218,414.2]
+    ]
   },
-  { "from": "Gaon", "to": "Nadi River", "directed": true, "mode": "river", "via": [[790,750]] },
+  {
+    "from": "Gaon",
+    "to": "Nadi River",
+    "directed": true,
+    "mode": "river",
+    "via": [[807.7,741.7], [792.8,741.9], [788.3,742.9], [784.3,744.5], [780.9,746.3], [777.1,749.5], [770.4,758.5]]
+  },
   { "from": "Lizard Island", "to": "Horn’s Paper Mill", "mode": "land", "via": [[498,334]] },
   { "from": "The Island", "to": "The Pit on the Island", "mode": "land", "via": [[236,706]] },
   { "from": "Gaon", "to": "Gaon Front Line", "mode": "land", "via": [[832,772]] },
@@ -75,22 +119,22 @@
     "from": "Endroad (Long Sun Whorl)",
     "to": "Blood’s Villa (Long Sun Whorl)",
     "directed": true,
-    "mode": "air",
-    "via": [[1216,73]]
+    "mode": "land",
+    "via": [[1144.5,78.5]]
   },
   {
     "from": "Blood’s Villa (Long Sun Whorl)",
     "to": "Old Viron (Long Sun Whorl)",
     "directed": true,
-    "mode": "air",
-    "via": [[1142,104]]
+    "mode": "land",
+    "via": [[1162,91.5]]
   },
-  { "from": "Old Viron (Long Sun Whorl)", "to": "Ermine’s", "mode": "air", "via": [[1192,106]] },
+  { "from": "Old Viron (Long Sun Whorl)", "to": "Ermine’s", "mode": "land", "via": [[1166.1,100.6]] },
   {
     "from": "Open Sea off Blue",
     "to": "New Viron",
     "directed": true,
-    "names": ["Krait"],
+    "names": ["Krait", "Krait, Fava & Jahlee (Inhumi)"],
     "mode": "air",
     "via": [[476,488]]
   },
@@ -98,19 +142,26 @@
     "from": "New Viron",
     "to": "Lizard Island",
     "directed": true,
-    "names": ["Krait"],
+    "names": ["Krait", "Krait, Fava & Jahlee (Inhumi)"],
     "mode": "air",
     "via": [[534,386]]
   },
-  { "from": "Lizard Island", "to": "The Pit on the Island", "directed": true, "mode": "air", "via": [[336.1,497.1]] },
-  { "from": "Wichote", "to": "Pajarocu", "names": ["Krait"], "mode": "air", "via": [[162,396]] },
-  { "from": "Dorp", "to": "Lizard Island", "names": ["Oreb"], "mode": "air", "via": [[496,236]] },
   {
-    "from": "City of the Inhumi",
-    "to": "Gaon",
+    "from": "Lizard Island",
+    "to": "The Pit on the Island",
     "directed": true,
-    "break": "Every sixth year at closest orbital approach, trained young inhumi climb above Green’s clouds to cross the narrow void to feed on Blue."
+    "names": ["Krait", "Krait, Fava & Jahlee (Inhumi)"],
+    "mode": "air",
+    "via": [[376,514]]
   },
+  {
+    "from": "Wichote",
+    "to": "Pajarocu",
+    "names": ["Krait", "Krait, Fava & Jahlee (Inhumi)"],
+    "mode": "air",
+    "via": [[162,396]]
+  },
+  { "from": "Dorp", "to": "Lizard Island", "names": ["Oreb"], "mode": "air", "via": [[496,236]] },
   {
     "from": "Old Viron (Long Sun Whorl)",
     "to": "New Viron",
@@ -142,13 +193,13 @@
   },
   {
     "from": "Snowy Hills Mercenary Camp",
-    "to": "Inhumi Prison Pit on Green",
+    "to": "Underground Prison on Green",
     "break": "Sleeping under thornbushes beside cold Fava, SilkHorn draws Kupus’s mercenary company in spirit into the hot subterranean prison chamber on Green."
   },
   {
-    "from": "Inhumi Prison Pit on Green",
+    "from": "Underground Prison on Green",
     "to": "Soldo",
-    "break": "Under Fava’s focused memory, the slimy obsidian walkway turns into Rigoglio’s waxed throne floor before snapping the party back to Green."
+    "break": "As Fava concentrates, the slimy stone walkway gives way to Rigoglio’s waxed throne room floor. The party abruptly returns to the sewer on Green."
   },
   {
     "from": "Blanko Battlefield",
@@ -185,40 +236,73 @@
     "to": "Becalmed Sea off Main",
     "directed": true,
     "mode": "sea",
-    "via": [[470,368], [486,396]]
+    "via": [[489,350], [478,367], [486,396]]
   },
   {
     "from": "The Land of Fires",
     "to": "Wichote",
     "directed": true,
     "mode": "river",
-    "via": [[332,476], [294,412], [256,418]]
+    "via": [
+      [278,534], [334,474], [322,428], [286,415.2], [280,419.4], [277.3,420.6], [267,421], [249.7,424],
+      [243.4,423.3], [239.1,421.9], [235.6,419.9], [232.3,415.6], [229.7,413.5], [225.5,411.8], [223.2,411.5],
+      [220,411.9], [218,414.2]
+    ]
   },
-  { "from": "Great River of Shadelow", "to": "Pajarocu", "directed": true, "mode": "river", "via": [[134,404]] },
-  { "from": "Gaon Front Line", "to": "Nadi River", "directed": true, "mode": "river", "via": [[826,738], [790,750]] },
+  {
+    "from": "Great River of Shadelow",
+    "to": "Pajarocu",
+    "directed": true,
+    "mode": "river",
+    "via": [[150.2,408.1], [139.5,408.7], [134.2,408.2], [128.5,406.8], [118,403], [108,401]]
+  },
+  {
+    "from": "City of the Inhumi",
+    "to": "Gaon",
+    "directed": true,
+    "break": "Horn’s flight to Green and return via the Whorl to Gaon span offstage months between the voyage and its writing."
+  },
+  {
+    "from": "Gaon Front Line",
+    "to": "Nadi River",
+    "directed": true,
+    "mode": "river",
+    "via": [
+      [840,800.3], [838.1,794.2], [835.7,778.2], [833.9,773.7], [830.9,768.2], [829.8,764.7], [828.9,758.2],
+      [829,750.1], [826,738], [807.7,741.7], [792.8,741.9], [788.3,742.9], [784.3,744.5], [780.9,746.3],
+      [777.1,749.5], [770.4,758.5]
+    ]
+  },
   {
     "from": "Open Sea off Blue",
     "to": "The Pit on the Island",
     "directed": true,
     "mode": "sea",
-    "via": [[328,566], [318,668], [286,744], [234,742]]
+    "via": [[338,618], [257,644], [241,681]]
   },
   {
     "from": "The Pit on the Island",
     "to": "The Land of Fires",
     "directed": true,
     "mode": "sea",
-    "via": [[228,744], [298,742], [326,646], [312,558]]
+    "via": [[241,681], [257,644], [318,596], [327,565], [306,534], [278,534]]
   },
   {
     "from": "The Land of Fires",
     "to": "Pajarocu",
     "directed": true,
     "mode": "river",
-    "via": [[332,476], [294,412], [216,420], [160,408]]
+    "via": [
+      [278,534], [334,474], [322,428], [286,415.2], [280,419.4], [277.3,420.6], [267,421], [249.7,424],
+      [243.4,423.3], [239.1,421.9], [235.6,419.9], [232.3,415.6], [229.7,413.5], [225.5,411.8], [223.2,411.5],
+      [220,411.9], [218,414.2], [212.2,415.3], [208.1,414.4], [206.2,410.9], [204.6,410], [199.5,409.8],
+      [195,411.3], [193.8,412.3], [192.1,415.2], [189.9,416.7], [184.4,417.9], [179.4,417.7], [173,416.1],
+      [165.3,411.3], [160.7,409.6], [150.2,408.1], [139.5,408.7], [134.2,408.2], [128.5,406.8], [118,403],
+      [108,401]
+    ]
   },
   {
-    "from": "Inhumi Prison Pit on Green",
+    "from": "Underground Prison on Green",
     "to": "City of the Inhumi",
     "directed": true,
     "mode": "land",
@@ -229,7 +313,11 @@
     "to": "Green’s Jungle River",
     "directed": true,
     "mode": "river",
-    "via": [[1116,506]]
+    "via": [
+      [1158,492], [1149,496.2], [1140.1,498.6], [1136.3,500.3], [1133,502.4], [1113.3,517.4], [1108.9,522.2],
+      [1106.3,527.1], [1104,530.4], [1101.2,532.7], [1097.2,534], [1093.8,537.2], [1092.3,540.6], [1092.5,542.9],
+      [1092.1,544.5], [1089.3,548.4], [1085.8,550.8]
+    ]
   },
   { "from": "Green’s Jungle River", "to": "Inhumi Clearing", "directed": true, "mode": "land", "via": [[1168,554]] },
   {
@@ -333,24 +421,48 @@
     "break": "Route between Gaon and the Frozen Marsh skips the intermediate Blanko campaign recorded in the second volume."
   },
   { "from": "Dorp", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[400.8,331.1]] },
-  { "from": "Mucor’s Rock", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[512.9,453.5]] },
+  {
+    "from": "Mucor’s Rock",
+    "to": "Horn’s Paper Mill",
+    "directed": true,
+    "mode": "sea",
+    "via": [[508,570], [524,574], [532,584], [490,596], [456,540], [456,400], [478,367], [489,350]]
+  },
   {
     "from": "Red Sun Dream-Shore (Urth)",
     "to": "Grand Manteion of New Viron",
     "directed": true,
-    "break": "Lander ascent, conjunction flight, or dream-travel crosses between Blue, Green, the Whorl, and Urth."
+    "break": "Waking from the Necropolis dream returns the travelers to New Viron on Blue."
   },
   { "from": "Grand Manteion of New Viron", "to": "New Viron", "directed": true, "mode": "land", "via": [[575,445]] },
   { "from": "New Viron", "to": "Grand Manteion of New Viron", "directed": true, "mode": "land", "via": [[575,445]] },
-  { "from": "Lizard Island", "to": "Dorp", "directed": true, "mode": "sea", "via": [[456,232]] },
-  { "from": "New Viron", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[516,412], [472,376]] },
-  { "from": "Horn’s Paper Mill", "to": "New Viron", "directed": true, "mode": "sea", "via": [[472,376], [516,412]] },
+  {
+    "from": "Lizard Island",
+    "to": "Dorp",
+    "directed": true,
+    "mode": "sea",
+    "via": [[473,324], [462,272], [452,206]]
+  },
+  {
+    "from": "New Viron",
+    "to": "Horn’s Paper Mill",
+    "directed": true,
+    "mode": "sea",
+    "via": [[516,412], [478,367], [489,350]]
+  },
+  {
+    "from": "Horn’s Paper Mill",
+    "to": "New Viron",
+    "directed": true,
+    "mode": "sea",
+    "via": [[489,350], [478,367], [516,412]]
+  },
   {
     "from": "Grand Manteion of New Viron",
     "to": "Lizard Island",
     "directed": true,
     "mode": "sea",
-    "via": [[564,446], [548,428], [540,384], [538,340]]
+    "via": [[564,446], [552,446], [543,432], [540,384], [538,343], [520,333]]
   },
   {
     "from": "Dorp",
@@ -375,7 +487,7 @@
     "to": "Grand Manteion of New Viron",
     "directed": true,
     "mode": "sea",
-    "via": [[538,340], [540,384], [548,428], [564,446]]
+    "via": [[520,333], [538,343], [540,384], [543,432], [552,446], [564,446]]
   },
   {
     "from": "Lizard Island",
@@ -383,7 +495,7 @@
     "directed": true,
     "names": ["Horn’s Sea Quest Across Blue"],
     "mode": "sea",
-    "via": [[462,376], [462,468]]
+    "via": [[472,324], [456,400], [456,540], [490,596], [532,584], [524,574], [508,570]]
   },
   {
     "from": "Mucor’s Rock",
@@ -391,7 +503,7 @@
     "directed": true,
     "names": ["Horn’s Sea Quest Across Blue"],
     "mode": "sea",
-    "via": [[402,646], [326,682]]
+    "via": [[508,570], [524,574], [520,592], [392,639], [261,650], [262,680]]
   },
   {
     "from": "The Island",
@@ -399,7 +511,14 @@
     "directed": true,
     "names": ["Horn’s Sea Quest Across Blue"],
     "mode": "river",
-    "via": [[322,616], [334,474], [292,410], [216,420]]
+    "via": [
+      [262,680], [261,650], [334,474], [322,428], [286,415.2], [280,419.4], [277.3,420.6], [267,421], [249.7,424],
+      [243.4,423.3], [239.1,421.9], [235.6,419.9], [232.3,415.6], [229.7,413.5], [225.5,411.8], [223.2,411.5],
+      [220,411.9], [218,414.2], [212.2,415.3], [208.1,414.4], [206.2,410.9], [204.6,410], [199.5,409.8],
+      [195,411.3], [193.8,412.3], [192.1,415.2], [189.9,416.7], [184.4,417.9], [179.4,417.7], [173,416.1],
+      [165.3,411.3], [160.7,409.6], [150.2,408.1], [139.5,408.7], [134.2,408.2], [128.5,406.8], [118,403],
+      [108,401]
+    ]
   },
   {
     "from": "Pajarocu",
@@ -428,7 +547,7 @@
     "directed": true,
     "names": ["Dorp’s Court to Lizard Island & Seanettle"],
     "mode": "sea",
-    "via": [[456,232]]
+    "via": [[452,206], [462,272], [473,324]]
   },
   {
     "from": "Lizard Island",

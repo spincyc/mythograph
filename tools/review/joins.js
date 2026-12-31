@@ -77,4 +77,8 @@ const emptyReason = (why) => typeof why !== "string" || inOrder(why).length < 3 
 /** What was left out, gathered by the reason given, so that a judge reads each reason once. */
 const byReason = (rows) => [...Map.groupBy(rows, (r) => r.why)].map(([why, all]) => ({ why, n: all.length, of: all.map((r) => r.name || r.id) })).sort((a, b) => b.n - a.n);
 
-module.exports = { ALIKE, alike, byReason, emptyReason, keyFaults, share, shortened, stems };
+// Renderers curl quotes for print. Do not let typography hide a missing or changed date.
+const straightQuotes = s => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+const sameDate = (a, b) => straightQuotes(a) === straightQuotes(b);
+
+module.exports = { ALIKE, alike, byReason, emptyReason, keyFaults, sameDate, share, shortened, stems };

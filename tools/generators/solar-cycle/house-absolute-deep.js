@@ -1,19 +1,9 @@
-// Deep subterranean architectural vaults of House Absolute (Tier 3, y = 606..930)
-// rendered strictly as a reference-only museum-print cross-section (Folio, Blueprint, Ink):
-// Round 2 refinements:
-// - Narrow Secretive Stair shifted right of oculus (x=536..580), descending cleanly onto a
-//   solid masonry landing balcony (y=772) where the crimson-glyphed door sits solidly grounded,
-//   with an engraved stepped stone flight descending cleanly to the Chamber of Mirrors floor!
-// - Curio Room & Broad Open Stairway integrated as one open vaulted stair hall linking the
-//   Chamber of Mirrors floor directly up to the left Hypogeum Apotropaic vestibule
-// - Hypogeum Amaranthine: descending Secret House stairwell shifted cleanly left (x=726) away
-//   from the 5 hanging brass warning bells (x=756..782), and sealed arras doorway seated solidly
-//   ON the continuous stone vestibule/dais floor (y=902, ZERO floating door!).
+// Chamber of Mirrors, concealed stair and Hypogeum Amaranthine.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const { PAL, ROOMS, chamberFrame, archStairFlight, verticalStairShaft, flutedColumn, palaceLamp } = require("./house-absolute-pal");
+const { PAL, ROOMS, SECRET, chamberFrame, archStairFlight, verticalStairShaft, flutedColumn, palaceLamp } = require("./house-absolute-pal");
 const { group, ring, arc, box, times, shape, line, opening } = K;
 const { facet, pen, strokes, joined } = P;
 
@@ -153,7 +143,7 @@ function drawHypogeumAmaranthine() {
     [H.x + 68, H.y + 178, 3.8],
   ];
 
-  // Monumental double doors of lapis lazuli & silver opening onto eastern seaward vaulted gallery
+  // Monumental double doors of lapis lazuli & silver opening onto outer vaulted gallery
   const doorX = H.x + 516; // x = 1210
   const doorTop = H.y + 44;
 
@@ -175,6 +165,11 @@ function drawHypogeumAmaranthine() {
       return group(
         shape([[bx, H.y + 44], [bx + 36, H.y + 44], [bx + 31, H.y + 146], [bx + 18, H.y + 162], [bx + 5, H.y + 146]], "roof", PAL.amaranthMid, null),
         facet([[bx + 6, H.y + 46], [bx + 30, H.y + 46], [bx + 26, H.y + 142], [bx + 18, H.y + 154], [bx + 10, H.y + 142]], PAL.amaranthLit, false),
+        // Strings of pearls on the hanging, visible in the engraved detail.
+        ...times(7, (j) => {
+          const breadth = 4.1 * (j - 3);
+          return shape(ring(bx + 18 + breadth, H.y + 65 - 0.04 * breadth ** 2, 1.45, 1.45, 8), "metal", PAL.marbleLit);
+        }),
         line([[bx + 3, H.y + 44], [bx + 33, H.y + 44]], 1.2, "deck"),
       );
     }),
@@ -192,7 +187,7 @@ function drawHypogeumAmaranthine() {
     shape(box(H.x + 318, daisTop + 17, 16, 9), "masonry", PAL.stoneLit, null),
     // Secret House stairwell descending cleanly at x=726 (H.x + 32) straight to the arched doorway threshold ON daisTop!
     shape(box(H.x + 22, H.y, 20, 44), "interior", null, null),
-    verticalStairShaft(H.x + 32, H.y + 2, daisTop - 62, 14),
+    verticalStairShaft(SECRET.arras, H.y + 2, daisTop - 62, 14),
     // Arched sealed arras doorway seated solidly ON the continuous stone vestibule floor (y = 840..902)!
     shape(opening(H.x + 17, daisTop - 62, 30, 62, "round"), "roof", PAL.barkMd, null),
     shape(opening(H.x + 21, daisTop - 58, 22, 58, "round"), "interior", PAL.stoneMid, null),

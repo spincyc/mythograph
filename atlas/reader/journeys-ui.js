@@ -1047,10 +1047,13 @@
     $("indexGuide").open = false;
     const guide = timeline && g.chronology;
     $("indexGuide").hidden = $("sheetChronology").hidden = !guide;
+    const durations = guide && (g.spans || []).filter(s => s.duration);
     const explanation = guide ? [
       `<h4>${esc(g.calendar || "Chronology")}</h4><p>${esc(guide.basis)}</p>`,
       guide.travel ? `<h4>Following the jumps</h4><p>${esc(guide.travel)}</p>` : "",
       `<h4>Where the order is uncertain</h4><p>${esc(guide.uncertainty)}</p>`,
+      durations.length ? `<h4>How long the intervals last</h4>${durations.map(s =>
+        `<p><strong>${esc(s.label)}</strong><br>${esc(s.duration)}${s.locator ? ` <small>(${esc(s.locator)})</small>` : ""}</p>`).join("")}` : "",
       claimLinks(guide, "Chronology sources"),
     ].join("") : "";
     $("indexChronology").innerHTML = $("sheetChronology").innerHTML = explanation;

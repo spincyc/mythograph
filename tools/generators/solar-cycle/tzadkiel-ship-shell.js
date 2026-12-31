@@ -130,7 +130,7 @@ const flat = (pts, w, tint) => pen(pts, w, { tint, press: [1, 1], curved: false 
 
 // Engraved notched archival museum title plaque (8 chamfered corners matching solar-whorl).
 function drawTitlePlaque() {
-  const x = 38, y = 24, w = 336, h = 88, c = 8;
+  const x = 38, y = 24, w = 336, h = 138, c = 8;
   const outer = [
     [x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c],
     [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c],
@@ -154,7 +154,7 @@ function drawTitlePlaque() {
 }
 
 // ── Layer 1: Open Style-Native Celestial Field, First Sun & Museum Title Plaque ──
-function drawCelestialField() {
+function drawCelestialField([sx, sy]) {
   // Sparse engraved 4-point celestial compass stars in open margins (zero noisy dark sky box!)
   const compassStars = [
     [408, 60], [608, 46], [1344, 214], [1344, 540], [1298, 796],
@@ -167,7 +167,6 @@ function drawCelestialField() {
   );
 
   // First Sun Above the Topmost Sail: engraved archival solar emblem clear above its title
-  const [sx, sy] = [1242, 76];
   const rays = times(16, (i) => {
     const a = (i / 16) * Math.PI * 2;
     const len = i % 2 === 0 ? 54 : 40;
@@ -188,8 +187,7 @@ function drawCelestialField() {
 }
 
 // ── Layer 2B: Diadem of Briah Elliptical Portal (drawn ABOVE masts & sails so zero sails clip its rim!) ──
-function drawDiademPortal() {
-  const [dx, dy] = [904, 114];
+function drawDiademPortal([dx, dy]) {
   const outerDiadem = P.ellipse(dx, dy, 70, 35, 28);
   const innerDiadem = P.ellipse(dx, dy, 61, 28, 26);
   return group(
@@ -308,7 +306,7 @@ function nauticalJib(head, tack, clew, lit = 0.9) {
   );
 }
 
-function drawMastsAndLightSails() {
+function drawMastsAndLightSails(deckX, rigX) {
   // Two cleanly spaced distant background masts conveying depth WITHOUT cluttering
   // behind "OUTER WEATHER DECK" (x=520..730) or rising into the Diadem of Briah portal (y=73..155).
   const distantMasts = [
@@ -338,8 +336,8 @@ function drawMastsAndLightSails() {
   });
 
   const MIZZEN = mastCurve(484, 425, 458, 40, -12);
-  const MAIN = mastCurve(768, 426, 752, 24, -14);
-  const FORE = mastCurve(1032, 420, 1044, 44, -10);
+  const MAIN = mastCurve(deckX, 426, deckX - 16, 24, -14);
+  const FORE = mastCurve(rigX - 6, 420, rigX + 6, 44, -10);
 
   const drawMastTimber = (pts, wBot, wTop) => {
     const poly = ribbon(pts, wBot, wTop);
@@ -538,7 +536,7 @@ function drawStarshipHullArmor() {
 }
 
 // ── Layer 4: Aft Corridors of Time & Departing Urth-Bound Tender ────────────
-function drawAftCorridorsAndTender() {
+function drawAftCorridorsAndTender([cx, cy], [tx, ty]) {
   // 1. The Corridors of Time: engraved archival elliptical medallion opening off the stern portal
   const [mx, my, mrx, mry] = [140, 446, 108, 66];
   const outerRim = P.ellipse(mx, my, mrx, mry, 32);
@@ -559,8 +557,6 @@ function drawAftCorridorsAndTender() {
   );
 
   const corridors = group(
-    // Subtle connecting dashed bridge line to stern threshold portal
-    line([[246, 446], [272, 446]], 1.0, "guide"),
     shape(outerRim, "cutaway", null, null),
     shape(innerRim, "glass", PAL.skyPortal, null),
     shape(ridgeClip, "interior", PAL.leafMd, null),
@@ -584,10 +580,7 @@ function drawAftCorridorsAndTender() {
     line(smooth([[16, 858], [96, 868], [172, 892], [242, 924], [286, 950]], 18), 0.75, "guide"),
   );
 
-  // 3. Curved dashed orbital descent trajectory & drafted two-masted Urth-Bound Tender
-  const wakeSpine = smooth([[264, 620], [246, 658], [218, 694], [182, 728], [148, 758]], 12);
-  const wake = line(wakeSpine, 1.0, "guide");
-
+  // 3. Urth-bound tender. Its departure appears only with the transit overlay or a voyage.
   const tenderShip = place(
     group(
       flat([[-16, -4], [-20, -84]], 2.6, PAL.mastDk),
@@ -600,12 +593,12 @@ function drawAftCorridorsAndTender() {
       shape(box(-19, 9, 17, 4.5), "interior", PAL.stoneLit, null),
       flat([[-50, -8], [-76, -23]], 1.9, PAL.mastDk),
     ),
-    152,
-    756,
+    tx,
+    ty + 8,
     { turn: -24, scale: 1.04 },
   );
 
-  return group(corridors, urthHorizon, wake, tenderShip);
+  return group(place(corridors, cx - mx, cy - my), urthHorizon, tenderShip);
 }
 
 module.exports = {

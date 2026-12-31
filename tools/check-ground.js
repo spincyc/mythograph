@@ -163,11 +163,13 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     if (axes.across === "none") for (const { o, both } of beside) if (o.chart === "land" && both.length > all * MOST_ON_PLAN) add("Direction denied", 1, `the plate says it has no direction, and ${both.length} of its ${all} places stand on ${o.id}, where they have one. Cut it along a line of that plan`);
 
     for (const f of p.frames) {
-      if (G.kindOf(f.axes) === "none") continue;
+      // A ship has no fixed compass heading, but its decks still have an order.
+      const compass = G.kindOf(f.axes) !== "none";
+      if (!compass && f.axes.down !== "depth") continue;
       for (const b of bearings) {
         const a = f.at[b.from_id], z = f.at[b.to_id];
         if (!a || !z) continue;
-        if (b.bearing) {
+        if (compass && b.bearing) {
           report.asked++;
           const wrong = G.against(f.axes, a, z, G.WAY[b.bearing], f.reach);
           // "North of" in a book is a rough word. That a section spreads the two apart is worth a look; the ground says whether it is wrong.
@@ -179,6 +181,7 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
           if (z[1] < a[1] !== (b.level === "above")) add("Against the book", 1, `${b.to_id} is ${b.level} ${b.from_id} (${b.locator}), and the plate has it the other way`);
         }
       }
+      if (!compass) continue;
       if (f === main && G.kindOf(f.axes) === "plan") {
         const [, much, unit] = BAR.exec(p.scale?.label || "") || [], far = (b) => Math.hypot(f.at[b.to_id][0] - f.at[b.from_id][0], f.at[b.to_id][1] - f.at[b.from_id][1]);
         const said = bearings.filter((b) => b.distance > 0 && f.at[b.from_id] && f.at[b.to_id]);

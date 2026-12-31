@@ -1,16 +1,4 @@
-// Stratified archival limestone bedrock & unified subterranean imperial palace shell
-// plus Tiers 1 & 2 of House Absolute in Mythograph's shared museum-print style
-// (Folio, Blueprint, Ink — strictly reference-only, ZERO cast figures, ZERO sawtooth zigzags!).
-// Round 2 refinements:
-// - Well of Green Chimes: carved stair clear of 'Green', grounded solidly on cavern platform,
-//   hanging verdigris chimes suspended from arched bronze beam (ZERO rectangular box!)
-// - Picture Gallery & Hypogeum Abscititious: upgraded engraved architectural compositions &
-//   4 genuinely varied classical vessels on stone plinths
-// - Hypogeum Apotropaic cleanly partitioned from Antechamber by thick masonry wall + doorway arch
-// - Solid engraved architectural stepped masonry staircases (archStairFlight) replacing zigzags
-// - Thecla's Mirrored Chamber opened via arched passage into Secret House; Secret House cleanly
-//   linked to Arched Loggia via arched doorway (no projecting white tab); eastern hillock shaft
-//   capped cleanly into Secret House landing (no awkward dead-end thin blue strip!)
+// Subterranean limestone, galleries, Antechamber and Secret House.
 "use strict";
 
 const K = require("../../kit/shapes");
@@ -18,6 +6,7 @@ const P = require("../../kit/paths");
 const {
   PAL,
   ROOMS,
+  SECRET,
   groundY,
   chamberFrame,
   archStairFlight,
@@ -54,20 +43,20 @@ function drawSubterraneanBedrock() {
   const connectingCorridors = group(
     // 1. Concealed Second House passage rising from Chamber of the Picture (x=834) up to Vatic Fountain hillock (x=848)
     shape(box(834, 344, 24, 38), "interior", null, null),
-    verticalStairShaft(848, 254, 380, 12),
-    // 2. Concealed Second House stair descending from Chamber of the Picture (x=834) into Secret House (x=932)
-    shape(box(834, 414, 108, 16), "interior", null, null),
-    verticalStairShaft(932, 414, 466, 12),
-    // 3. Eastern hillock stair descending from Obelisk entrance (x=1363) cleanly into the horizontal tunnel (y=418..434 -> x=1089)
+    verticalStairShaft(848, 254, 430, 12),
+    // 2. Concealed Second House stair descending from Chamber of the Picture (x=834) into Secret House
+    shape(box(840, 414, SECRET.fountain + 6 - 840, 16), "interior", null, null),
+    verticalStairShaft(SECRET.fountain, 414, 466, 12),
+    // 3. Western hillock stair descending from garden entrance (x=1363) cleanly into the horizontal tunnel (y=418..434 to the western shaft)
     //    leading into Secret House (cleanly capped inside the tunnel — zero dead-end strip below!)
     verticalStairShaft(1363, 246, 424, 12),
-    shape(box(1078, 418, 291, 16), "interior", null, null),
-    verticalStairShaft(1089, 418, 466, 12),
-    // 4. Concealed Secret House corridor dropping from Secret House floor (x=938), running horizontally
+    shape(box(SECRET.fountain - 6, 418, 1369 - (SECRET.fountain - 6), 16), "interior", null, null),
+    verticalStairShaft(SECRET.hillock, 418, 466, 12),
+    // 4. Concealed Secret House corridor dropping from Secret House floor, running horizontally
     //    below Thecla's chamber (y=636..654), and descending cleanly at x=726 (clear of warning bells!) into Hypogeum Amaranthine!
-    verticalStairShaft(938, 616, 654, 14),
-    shape(box(718, 636, 228, 18), "interior", null, null),
-    verticalStairShaft(726, 636, 668, 14),
+    verticalStairShaft(SECRET.fountain, 616, 654, 14),
+    shape(box(718, 636, SECRET.fountain + 7 - 718, 18), "interior", null, null),
+    verticalStairShaft(SECRET.arras, 636, 668, 14),
   );
 
   return group(
@@ -75,8 +64,8 @@ function drawSubterraneanBedrock() {
     shape([...midStratum, [1400, 960], [0, 960]], "foundation", PAL.rockDeep, "cross"),
     shape([...deepStratum, [1400, 960], [0, 960]], "foundation", null, "horizontal"),
     // Unified buried palace masonry enclosure (style-native tint: null so Blueprint titles stay razor-sharp white!)
-    shape(box(44, 294, 904, 168), "masonry", null, "brick"),
-    shape(box(952, 294, 422, 168), "masonry", null, "brick"),
+    shape(box(44, 294, SECRET.fountain - 44, 168), "masonry", null, "brick"),
+    shape(box(SECRET.fountain, 294, 1374 - SECRET.fountain, 168), "masonry", null, "brick"),
     shape(box(44, 462, 718, 476), "masonry", null, "brick"),
     shape(box(766, 462, 608, 476), "masonry", null, "brick"),
     strokes(courseLines, 0.35, PAL.stoneDk),
@@ -275,7 +264,7 @@ function drawPictureGallery() {
     vessels,
     // Clean architectural ceremonial stairwell descending to left Hypogeum Apotropaic upper landing
     shape(box(x + 6, floor, 30, 58), "interior", null, null),
-    verticalStairShaft(x + 21, floor, floor + 58, 16),
+    verticalStairShaft(x + 21, floor - 2, floor + 58, 16),
   );
 }
 
@@ -534,11 +523,12 @@ function drawSecretHouseAndPathOfAir() {
   return group(
     chamberFrame(S.x, S.y, S.w, S.h, { thick: 6 }),
     shape(box(S.x, S.y, S.w, S.h), "masonry", null, "brick"),
-    // Calm upper surveillance gallery (y=476..522) for "SECRET HOUSE" title
+    // Upper surveillance gallery (y=476..522) level with the loggia.
     shape(box(S.x + 12, S.y + 12, S.w - 24, 46), "cutaway", null, null),
     shape(box(S.x + 12, S.y + 68, S.w - 24, 76), "cutaway", null, null),
-    // Vertical architectural stairwell linking upper corridor, main hall & lower Hypogeum shaft
-    verticalStairShaft(S.x + 24, S.y + 14, S.y + 150, 14),
+    // Keep both concealed entrances open through the cornice.
+    verticalStairShaft(SECRET.fountain, S.y - 4, S.y + 158, 14),
+    verticalStairShaft(SECRET.hillock, S.y - 4, S.y + 142, 12),
     // Concealed spy-port & hanging brass lamp inside the Secret House corridor
     shape(box(S.x + 68, S.y + 92, 18, 28), "interior", PAL.stoneMid, null),
     shape(box(S.x + 136, S.y + 90, 22, 46), "roof", PAL.barkMd, null),
@@ -553,6 +543,8 @@ function drawSecretHouseAndPathOfAir() {
       return shape(opening(ax, Lg.y + 12, aw, Lg.h - 18, "round"), "cutaway", null, null);
     }),
 
+    // Door from the surveillance passage into the loggia above the gallery.
+    shape(box(SECRET.hillock + 6, Lg.y + 34, Lg.x + 14 - (SECRET.hillock + 6), 22), "interior", null, null),
     // Sculpted balustrade & stone frieze dividing Loggia from Path of Air
     shape(box(Pa.x, Lg.y + Lg.h - 6, Pa.w, 24), "interior", null, null),
     shape(box(Pa.x, Lg.y + Lg.h - 7, Pa.w, 2.4), "masonry", PAL.stoneLit, null),
@@ -560,9 +552,8 @@ function drawSecretHouseAndPathOfAir() {
     // Lower sweeping windy PATH OF AIR pale-marble colonnaded gallery
     shape(box(Pa.x, Pa.y + 18, Pa.w, Pa.h - 18), "cutaway", null, null),
     shape(box(Pa.x, Pa.y + Pa.h - 10, Pa.w, 10), "masonry", PAL.stoneLit, null),
-    // Flush floor-level stone corridor cutting strictly between Secret House inner wall (1096) and Path of Air (1126)
-    // (seated solidly on lower floor y=578..606 — ZERO overhanging square and ZERO white tab beside SECRET HOUSE!)
-    shape(box(S.x + S.w - 12, Pa.y + Pa.h - 38, Pa.x - (S.x + S.w - 12), 28), "interior", null, null),
+    // Flush passage into the gallery below the loggia.
+    shape(box(SECRET.hillock + 6, Pa.y + Pa.h - 38, Pa.x - (SECRET.hillock + 6), 28), "interior", null, null),
     strokes([[[S.x + S.w - 7, Pa.y + Pa.h - 38], [S.x + S.w - 7, Pa.y + Pa.h - 10]], [[Pa.x - 5, Pa.y + Pa.h - 38], [Pa.x - 5, Pa.y + Pa.h - 10]]], 0.75, PAL.stoneDk),
     ...times(5, (i) =>
       flutedColumn(Pa.x + 22 + i * 46, Pa.y + 18, Pa.y + Pa.h - 10, 7.5),

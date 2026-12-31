@@ -2907,7 +2907,8 @@
     const gW = Math.ceil(world[2] / CELL) + 1;
     const gH = Math.ceil(world[3] / CELL) + 1;
     const buckets = new Array(gW * gH);
-    const minZooms = new Float32Array(lodEvents.length);
+    // Match the renderer’s Number comparisons exactly at tier boundaries such as 1.6.
+    const minZooms = new Float64Array(lodEvents.length);
     for (let i = 0; i < lodEvents.length; i++) {
       const ev = lodEvents[i];
       minZooms[i] = ev._effMinZoom ?? ev.minZoom ?? 1;

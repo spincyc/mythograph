@@ -13,11 +13,11 @@ const K = require("../../kit/shapes");
 const { tidy, lean, faults, weigh } = require("../../kit/write");
 const { misdrawn } = require("../../kit/sheets/cutaway");
 const { sheetWords, tagSheet, tellNames } = require("../../kit/source");
+const { loadGround, onSection } = require("../../kit/ground");
 const { compile } = require("../../data");
 const { renderThumbSVG } = require("../../build");
 const {
   getGroup,
-  getSheet,
   resolveSheetDir,
   resolveCitations,
   buildSourceIndex,
@@ -30,6 +30,7 @@ const {
   shortNote,
 } = require("./common");
 const {
+  L,
   drawCelestialField,
   drawDiademPortal,
   drawMastsAndLightSails,
@@ -41,72 +42,73 @@ const { drawInteriorDecks } = require("./tzadkiel-ship-decks");
 
 const SHEET_ID = "solar-tzadkiel-ship";
 
-// ── Spatial Coordinates for All 27 Scoped Places ─────────────────────────────
-// Stop anchors sit strictly at architectural corridor & mainmast/hatch positions so
-// every selected route travels cleanly through open hatches, stairwells & doorways.
-const PLACE_LAYOUT = {
-  // Primary ship & exterior anchors (Weather Deck Stop 1 pinned at Mainmast beside open Airshaft hatch!)
-  "tzadkiels-starship": { at: [1038, 294], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "tzadkiels-ship-deck": { at: [768, 418], offset: [12, -14], minZoom: 16, kind: "illustrated" },
-  "first-sun-birth": { at: [1242, 76], offset: [-16, 18], minZoom: 16, kind: "illustrated" },
+// The first local ground coordinate increases toward the bow, independently
+// of the ship’s heading. Project every place before applying any zoom filters.
+const view = getGroup().sheets[SHEET_ID];
+const section = onSection(loadGround(view.group).urth.at, {
+  ids: view.scope.place_ids, across: "E", x: [140, 1242],
+});
+const weather = L.deckY - 6, upper = L.t1Bot - 20, crew = L.t2Bot - 20, holds = L.t3Bot - 26;
+const levels = [weather, upper, crew, holds];
 
-  // Tier 1: Upper Angelic & Officer Chambers (corridor doorway centerline y = 544)
-  "tzadkiels-quarters": { at: [384, 544], offset: [0, -16], minZoom: 16, kind: "illustrated" },
-  "chamber-of-tears": { at: [577, 544], offset: [0, -16], minZoom: 16, kind: "illustrated" },
-  "hierodules-stateroom": { at: [834, 544], offset: [0, -16], minZoom: 16, kind: "illustrated" },
-  "severians-new-stateroom": { at: [979, 544], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "severians-old-stateroom": { at: [1090, 544], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "gangway-outside-old-stateroom": { at: [1168, 544], offset: [-14, 14], minZoom: 4.5, kind: "pass" },
-
-  // Vertical Spine & Tier 2: Crew's Quarters, Narrow Room & Workshop (corridor centerline y = 688)
-  "tzadkiels-ship-infirmary": { at: [332, 688], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "tzadkiels-ship-galley": { at: [429, 688], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "tzadkiels-ship-crews-quarters": { at: [572, 688], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "gunnies-cabin": { at: [512, 648], offset: [6, -12], minZoom: 4.5, kind: "landmark" },
-  "severians-crew-cabin": { at: [572, 668], offset: [0, 14], minZoom: 4.5, kind: "landmark" },
-  "idass-cabin": { at: [632, 648], offset: [6, -12], minZoom: 4.5, kind: "landmark" },
-  "common-airshaft": { at: [707, 688], offset: [12, 12], minZoom: 16, kind: "illustrated" },
-  "narrow-room-starship": { at: [842, 688], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-  "workshop-chamber-starship": { at: [1022, 688], offset: [0, -14], minZoom: 16, kind: "illustrated" },
-
-  // Tier 3: Deep Holds, Vivarium, Gunnie's Cranny & Cargo Bay (corridor centerline y = 842)
-  "vivarium-and-cargo-holds": { at: [707, 842], offset: [0, 14], minZoom: 4.5, kind: "landmark" },
-  "tzadkiels-ship-vivarium": { at: [436, 842], offset: [-12, -14], minZoom: 16, kind: "illustrated" },
-  "shaggy-animals-habitat": { at: [522, 838], offset: [0, 14], minZoom: 4.5, kind: "landmark" },
-  "gunnies-hiding-cranny": { at: [618, 842], offset: [0, 14], minZoom: 16, kind: "illustrated" },
-  "odds-and-ends-cargo-bay": { at: [872, 842], offset: [0, 14], minZoom: 16, kind: "illustrated" },
-  "area-with-jibers-stores": { at: [1046, 842], offset: [0, 14], minZoom: 16, kind: "illustrated" },
-
-  // Aft Space: Corridors of Time & Urth-Bound Tender
-  "corridors-of-time": { at: [140, 446], offset: [0, -16], minZoom: 16, kind: "illustrated" },
-  "tzadkiels-ship-tender": { at: [152, 748], offset: [14, -14], minZoom: 16, kind: "illustrated" },
-  "tender-cabin": { at: [152, 772], offset: [12, 14], minZoom: 4.5, kind: "landmark" },
+// A room with its own engraved title has no need for a second label.
+// Reveal cabins and minor landmarks when the reader comes closer.
+const depths = {
+  "tzadkiels-starship": [crew], // General passage at the forward workshop
+  "tzadkiels-ship-deck": [weather],
+  "tzadkiels-ship-rigging": [294],
+  "first-sun-birth": [76],
+  "diadem-of-briah": [114],
+  "tzadkiels-quarters": [upper],
+  "chamber-of-tears": [upper],
+  "hierodules-stateroom": [upper],
+  "severians-new-stateroom": [upper],
+  "severians-old-stateroom": [upper],
+  "gangway-outside-old-stateroom": [upper, [-14, 14], 3.3, "pass"],
+  "tzadkiels-ship-infirmary": [crew],
+  "tzadkiels-ship-galley": [crew],
+  "tzadkiels-ship-crews-quarters": [crew],
+  "gunnies-cabin": [648, [6, -12], 3.3, "landmark"],
+  "severians-crew-cabin": [668, [0, 14], 3.3, "landmark"],
+  "idass-cabin": [648, [6, -12], 3.3, "landmark"],
+  "common-airshaft": [crew],
+  "narrow-room-starship": [crew],
+  "workshop-chamber-starship": [crew],
+  "vivarium-and-cargo-holds": [holds, [0, 14], 3.3, "landmark"],
+  "tzadkiels-ship-vivarium": [holds],
+  "shaggy-animals-habitat": [838, [0, 14], 3.3, "landmark"],
+  "gunnies-hiding-cranny": [holds],
+  "odds-and-ends-cargo-bay": [holds],
+  "area-with-jibers-stores": [holds],
+  "corridors-of-time": [446],
+  "tzadkiels-ship-tender": [748],
+  "tender-cabin": [772, [12, 14], 3.3, "landmark"],
 };
+const points = Object.fromEntries(view.scope.place_ids.map((id) => [id, [section[id].x, depths[id][0]]]));
+const SHAFT_X = section["common-airshaft"].x;
 
-// ── Reference-Only Engraved Resting Titles (ALL >= 16.2u so >= 14.5u after titleScale in Folio/Blueprint/Ink!) ──
-// Strictly reference-only: zero baked story captions, zero `of`-owned event callouts.
-const REST_TITLES = [
-  { pid: "first-sun-birth", label: "First Sun Above the Topmost Sail", at: [1242, 152], size: 17.2, kind: "tier", wrap: 18 },
-  { pid: "diadem-of-briah", label: "Diadem of Briah", at: [904, 52], size: 16.6, kind: "plain" },
-  { pid: "tzadkiels-ship-deck", label: "Outer Weather Deck", at: [624, 396], size: 17.6, kind: "tier" },
-  { pid: "tzadkiels-quarters", label: "Tzadkiel’s Quarters", at: [384, 456], size: 17.2, kind: "plain" },
-  { pid: "chamber-of-tears", label: "Chamber of Tears", at: [577, 458], size: 16.8, kind: "plain" },
-  { pid: "hierodules-stateroom", label: "The Hierodules’ Stateroom", at: [834, 462], size: 16.4, kind: "plain", wrap: 18 },
-  { pid: "severians-new-stateroom", label: "New Stateroom", at: [979, 462], size: 16.2, kind: "plain", wrap: 10 },
-  { pid: "severians-old-stateroom", label: "First Stateroom", at: [1090, 462], size: 16.2, kind: "plain", wrap: 10 },
-  { pid: "tzadkiels-ship-infirmary", label: "Starship Infirmary", at: [327, 616], size: 16.2, kind: "plain", wrap: 10 },
-  { pid: "tzadkiels-ship-galley", label: "Starship Galley", at: [429, 616], size: 16.2, kind: "plain", wrap: 10 },
-  { pid: "tzadkiels-ship-crews-quarters", label: "Crew’s Quarters", at: [572, 610], size: 17.4, kind: "plain" },
-  { pid: "common-airshaft", label: "Common Airshaft", at: [704, 608], size: 16.4, kind: "plain", wrap: 10 },
-  { pid: "narrow-room-starship", label: "Narrow Room", at: [842, 610], size: 17.0, kind: "plain" },
-  { pid: "workshop-chamber-starship", label: "Forward Workshop", at: [1022, 610], size: 16.8, kind: "plain" },
-  { pid: "tzadkiels-ship-vivarium", label: "Starship Vivarium", at: [444, 756], size: 17.4, kind: "plain" },
-  { pid: "gunnies-hiding-cranny", label: "Gunnie’s Cranny", at: [618, 756], size: 16.2, kind: "plain", wrap: 10 },
-  { pid: "odds-and-ends-cargo-bay", label: "Odds-and-Ends Cargo Bay", at: [872, 758], size: 16.8, kind: "plain" },
-  { pid: "area-with-jibers-stores", label: "Jibers’ Stores Camp", at: [1054, 760], size: 16.4, kind: "plain", wrap: 14 },
-  { pid: "corridors-of-time", label: "The Corridors of Time", at: [140, 348], size: 18.0, kind: "tier", wrap: 16 },
-  { pid: "tzadkiels-ship-tender", label: "Urth-Bound Tender", at: [152, 628], size: 17.8, kind: "tier" },
-];
+const titlesByPlace = {
+  "first-sun-birth": { y: 152, size: 17.2, wrap: 18, kind: "tier" },
+  "diadem-of-briah": { y: 52, size: 16.6 },
+  "tzadkiels-ship-deck": { y: 396, size: 17.6, kind: "tier", dx: -144 },
+  "tzadkiels-quarters": { y: 456, size: 17.2 },
+  "chamber-of-tears": { y: 458, size: 16.8 },
+  "hierodules-stateroom": { y: 462, size: 16.4, wrap: 18 },
+  "severians-new-stateroom": { y: 462, size: 16.2, wrap: 10 },
+  "severians-old-stateroom": { y: 462, size: 16.2, wrap: 10 },
+  "tzadkiels-ship-infirmary": { y: 616, size: 16.2, wrap: 10, dx: -5 },
+  "tzadkiels-ship-galley": { y: 616, size: 16.2, wrap: 10 },
+  "tzadkiels-ship-crews-quarters": { y: 610, size: 17.4 },
+  "common-airshaft": { y: 608, size: 16.4, wrap: 10, dx: -5 },
+  "narrow-room-starship": { y: 610, size: 17.0 },
+  "workshop-chamber-starship": { y: 610, size: 16.8 },
+  "tzadkiels-ship-vivarium": { y: 756, size: 17.4, dx: 8 },
+  "gunnies-hiding-cranny": { y: 756, size: 16.2, wrap: 10 },
+  "odds-and-ends-cargo-bay": { y: 758, size: 16.8 },
+  "area-with-jibers-stores": { y: 760, size: 16.4, wrap: 14, dx: 8 },
+  "corridors-of-time": { y: 348, size: 18.0, wrap: 16, kind: "tier" },
+  "tzadkiels-ship-tender": { y: 628, size: 17.8, kind: "tier", dx: -8 },
+};
 
 // ── Fine-Grained Room Mapping for Macro-Level & Interior Starship Visits ────
 const VISIT_ROOM_OVERRIDE = {
@@ -117,30 +119,15 @@ const VISIT_ROOM_OVERRIDE = {
   "ns5-gunnie/starship-crevice": "gunnies-hiding-cranny",
   "ns5-gunnie/starship-parting": "chamber-of-tears",
   "ns5-burg/starship": "tzadkiels-ship-tender",
-  "ns5-tzadkiel/starship-zak": "shaggy-animals-habitat",
+  "ns5-tzadkiel/starship-zak": "common-airshaft",
   "ns5-tzadkiel/captain-hall": "tzadkiels-quarters",
-  "zak/ch11-tzadkiels-starship": "gunnies-hiding-cranny",
-  "zak/ch11-tzadkiels-starship-2": "workshop-chamber-starship",
-  "zak/ch11-tzadkiels-starship-3": "workshop-chamber-starship",
-  "zak/ch13-tzadkiels-starship": "common-airshaft",
   "zak/ch13-tzadkiels-starship-2": "vivarium-and-cargo-holds",
   "zak/ch16-tzadkiels-starship": "tzadkiels-ship-deck",
-  "zak/ch16-tzadkiels-starship-2": "tzadkiels-ship-deck",
-  "purn/ch02-tzadkiels-starship": "gangway-outside-old-stateroom",
   "purn/ch11-tzadkiels-starship": "workshop-chamber-starship",
-  "purn/ch11-tzadkiels-starship-2": "narrow-room-starship",
+  "purn/ch11-tzadkiels-starship-2": "tzadkiels-starship",
   "purn/ch16-tzadkiels-starship": "tzadkiels-ship-deck",
-  "purn/ch16-tzadkiels-starship-2": "tzadkiels-ship-deck",
-  "sidero/ch02-tzadkiels-starship": "gangway-outside-old-stateroom",
   "sidero/ch08-tzadkiels-starship": "vivarium-and-cargo-holds",
-  "sidero/ch13-tzadkiels-starship": "common-airshaft",
   "sidero/ch13-tzadkiels-starship-2": "vivarium-and-cargo-holds",
-  "idas/ch02-tzadkiels-starship": "gangway-outside-old-stateroom",
-  "idas/ch07-tzadkiels-starship": "vivarium-and-cargo-holds",
-  "barbatus/ch05-tzadkiels-starship": "gangway-outside-old-stateroom",
-  "barbatus/ch26-tzadkiels-starship": "gangway-outside-old-stateroom",
-  "famulimus/ch05-tzadkiels-starship": "gangway-outside-old-stateroom",
-  "famulimus/ch26-tzadkiels-starship": "gangway-outside-old-stateroom",
 };
 
 // ── Canonical Reading Tour Stop -> Starship Room Mapping ────────────────────
@@ -150,11 +137,11 @@ const TOUR_STOP_PLACE = {
   "tz-out/hierodules": "hierodules-stateroom",
   "tz-out/idas": "severians-crew-cabin",
   "tz-out/gunnie": "gunnies-hiding-cranny",
-  "tz-out/ambush": "workshop-chamber-starship",
+  "tz-out/ambush": "tzadkiels-starship",
   "tz-out/raid": "narrow-room-starship",
-  "tz-sail/breach": "workshop-chamber-starship",
-  "tz-sail/voidfight": "tzadkiels-starship",
-  "tz-sail/briah": "first-sun-birth",
+  "tz-sail/breach": "tzadkiels-ship-deck",
+  "tz-sail/voidfight": "tzadkiels-ship-rigging",
+  "tz-sail/briah": "diadem-of-briah",
   "tz-ret/deck": "tzadkiels-ship-deck",
   "tz-ret/tzadkiel": "tzadkiels-quarters",
   "tz-ret/tears": "chamber-of-tears",
@@ -163,16 +150,16 @@ const TOUR_STOP_PLACE = {
 
 // ── Coordinated Archival Route & Tour Colors ────────────────────────────────
 const ROUTE_TINT = {
-  "Severian": "#b52b26",
-  "Gunnie": "#b8741e",
-  "Burgundofara": "#2c7894",
-  "Zak": "#2f7d4c",
-  "Tzadkiel": "#a87e1c",
-  "Barbatus": "#267d74",
-  "Famulimus": "#744c98",
-  "Purn": "#b46224",
-  "Sidero": "#386494",
-  "Idas": "#a83d62",
+  severian: "#b52b26",
+  gunnie: "#b8741e",
+  burgundofara: "#2c7894",
+  zak: "#2f7d4c",
+  tzadkiel: "#a87e1c",
+  barbatus: "#267d74",
+  famulimus: "#744c98",
+  purn: "#b46224",
+  sidero: "#386494",
+  idas: "#a83d62",
 };
 
 const TOUR_TINT = {
@@ -243,150 +230,80 @@ function cleanVisitNote(v, say) {
   return shortNote(stripped, 42);
 }
 
-// ── Architectural Companionway, Airlock & Common Airshaft Passage Router ───
-// Routes EVERY multi-deck & cross-room journey strictly through the open Weather Deck
-// companionway hatch (x = 707), unbroken vertical Common Airshaft, and floor-level
-// arched bulkhead doorways — with tight corner guides so Catmull-Rom splines NEVER
-// slice through solid deck slabs, ceilings, or interior walls!
-const SHAFT_X = 707;
-function tierOf(y) {
-  if (y < 436) return 0;
-  if (y < 576) return 1;
-  if (y < 720) return 2;
-  return 3;
-}
-const gangwayY = (t) => (t === 0 ? 418 : t === 1 ? 544 : t === 2 ? 688 : 842);
+// Follow the openings drawn in each bulkhead. At the landing between the
+// upper and crew decks the stair gives way to a ladder on the forward wall.
+const SHAFT_PATH = [
+  [SHAFT_X, weather], [SHAFT_X, upper], [SHAFT_X + 32, upper + 16],
+  [SHAFT_X + 32, 638], [SHAFT_X, crew], [SHAFT_X, holds],
+];
+const TENDER_PATH = [
+  [SHAFT_X, weather], [L.sternTopX - 22, weather], [254, 466],
+  [246, 548], [260, 610], [265, 638], [230, 676], points["tzadkiels-ship-tender"],
+];
+const RIGGING_PATH = [
+  points["tzadkiels-ship-deck"], [section["tzadkiels-ship-rigging"].x - 6, weather - 9],
+  points["tzadkiels-ship-rigging"],
+];
 
-function addPt(pts, x, y) {
-  const rx = Math.round(x);
-  const ry = Math.round(y);
-  const prev = pts[pts.length - 1];
-  if (!prev || Math.hypot(prev[0] - rx, prev[1] - ry) >= 8) pts.push([rx, ry]);
-}
-
-function addHorizontalRun(pts, x1, x2, y) {
-  const dist = Math.abs(x2 - x1);
-  if (dist < 14) {
-    addPt(pts, x2, y);
-    return;
-  }
-  const dir = x2 > x1 ? 1 : -1;
-  if (dist > 34) addPt(pts, x1 + dir * 16, y);
-  const steps = Math.max(1, Math.floor(dist / 64));
-  for (let i = 1; i < steps; i++) addPt(pts, x1 + ((x2 - x1) * i) / steps, y);
-  if (dist > 34) addPt(pts, x2 - dir * 16, y);
-  addPt(pts, x2, y);
+function routeVia(a, b) {
+  const [ax, ay] = points[a], [bx, by] = points[b];
+  if (b === "tzadkiels-ship-rigging") return RIGGING_PATH;
+  if (b === "diadem-of-briah") return [points[a], [ax - 8, 228], [bx + 92, by + 58], points[b]];
+  if (b === "tender-cabin") return [points[a], points[b]];
+  const deck = (y) => levels[y < L.t1Top ? 0 : y < L.t2Top ? 1 : y < L.t3Top ? 2 : 3];
+  const from = deck(ay), to = b === "tzadkiels-ship-tender" ? weather : deck(by);
+  const shaft = SHAFT_PATH.filter(([, y]) => y >= Math.min(from, to) && y <= Math.max(from, to));
+  if (from > to) shaft.reverse();
+  const path = [points[a], [ax, from]];
+  if (from !== to) path.push(...shaft);
+  if (b === "tzadkiels-ship-tender") path.push(...TENDER_PATH);
+  else path.push([bx, to], points[b]);
+  return path;
 }
 
-function addVerticalShaftRun(pts, y1, y2) {
-  const dist = Math.abs(y2 - y1);
-  if (dist < 14) {
-    addPt(pts, SHAFT_X, y2);
-    return;
+// Shorten the spline tangents on either side of a turn. Only bends belong
+// in via, never a second copy of the stop at either end.
+function bends(path) {
+  const steps = [path[0]];
+  for (const [x, y] of path.slice(1)) {
+    const [px, py] = steps.at(-1);
+    const length = Math.hypot(x - px, y - py);
+    if (!length) continue;
+    const n = Math.ceil(length / 36);
+    for (let i = 1; i <= n; i++) {
+      steps.push([Math.round(px + (x - px) * i / n), Math.round(py + (y - py) * i / n)]);
+    }
   }
-  const dir = y2 > y1 ? 1 : -1;
-  if (dist > 34) addPt(pts, SHAFT_X, y1 + dir * 16);
-  const steps = Math.max(1, Math.floor(dist / 64));
-  for (let i = 1; i < steps; i++) addPt(pts, SHAFT_X, y1 + ((y2 - y1) * i) / steps);
-  if (dist > 34) addPt(pts, SHAFT_X, y2 - dir * 16);
-  addPt(pts, SHAFT_X, y2);
+  if (steps.length === 2) return [steps[0].map((c, axis) => Math.round((c + steps[1][axis]) / 2))];
+  return steps.slice(1, -1);
 }
 
-function routeVia(fromName, toName, ptA, ptB) {
-  const [ax, ay] = ptA;
-  const [bx, by] = ptB;
-  const pair = (a, b) => (fromName === a && toName === b) || (fromName === b && toName === a);
-
-  if (pair("Forward Starship Workshop", "Tzadkiel’s Starship")) {
-    const rev = fromName === "Tzadkiel’s Starship";
-    const pts = [];
-    addHorizontalRun(pts, 1022, SHAFT_X, 688);
-    addVerticalShaftRun(pts, 688, 418);
-    addHorizontalRun(pts, SHAFT_X, 1038, 418);
-    addPt(pts, 1038, 356);
-    return rev ? pts.slice().reverse() : pts;
-  }
-
-  if (fromName === "First Sun Above the Topmost Sail" || toName === "First Sun Above the Topmost Sail") {
-    const rev = fromName === "First Sun Above the Topmost Sail";
-    const pts = [[1040, 210], [1096, 134], [1168, 94]];
-    return rev ? pts.slice().reverse() : pts;
-  }
-
-  if (pair("Chamber of Tears (Starship)", "Tzadkiel’s Urth-Bound Tender")) {
-    const rev = fromName === "Tzadkiel’s Urth-Bound Tender";
-    const pts = [];
-    addHorizontalRun(pts, 577, SHAFT_X, 544);
-    addVerticalShaftRun(pts, 544, 418);
-    addHorizontalRun(pts, SHAFT_X, 266, 418);
-    addPt(pts, 250, 520);
-    addPt(pts, 224, 628);
-    addPt(pts, 188, 704);
-    return rev ? pts.slice().reverse() : pts;
-  }
-
-  if (/Urth-Bound Tender/.test(fromName) || /Urth-Bound Tender/.test(toName)) {
-    const rev = /Urth-Bound Tender/.test(fromName);
-    const pts = [[707, 418], [486, 418], [266, 418], [248, 526], [220, 636], [186, 706]];
-    return rev ? pts.slice().reverse() : pts;
-  }
-
-  const tA = tierOf(ay);
-  const tB = tierOf(by);
-  const aG = gangwayY(tA);
-  const bG = gangwayY(tB);
-  const pts = [];
-
-  if (tA === tB) {
-    if (Math.abs(ay - aG) > 10) addPt(pts, ax, aG);
-    addHorizontalRun(pts, ax, bx, aG);
-    if (Math.abs(by - aG) > 10) addPt(pts, bx, aG);
-    return pts;
-  }
-
-  if (Math.abs(ay - aG) > 10) addPt(pts, ax, aG);
-  if (Math.abs(ax - SHAFT_X) > 12) addHorizontalRun(pts, ax, SHAFT_X, aG);
-  else addPt(pts, SHAFT_X, aG);
-  addVerticalShaftRun(pts, aG, bG);
-  if (Math.abs(bx - SHAFT_X) > 12) addHorizontalRun(pts, SHAFT_X, bx, bG);
-  if (Math.abs(by - bG) > 10) addPt(pts, bx, bG);
-  return pts;
-}
-
-function buildPassages(books, placeAt) {
+function buildPassages(books, ids, trial) {
   const walked = new Map();
-  for (const b of books) {
-    for (const r of b.routes) {
+  for (const { routes } of books) {
+    for (const r of routes) {
       for (let i = 1; i < r.stops.length; i++) {
-        const a = r.stops[i - 1];
-        const c = r.stops[i];
-        if (a === c) continue;
-        const uk = [a, c].sort().join("||");
-        if (!walked.has(uk)) walked.set(uk, [a, c]);
+        const from = r.stops[i - 1], to = r.stops[i];
+        const a = ids[from], b = ids[to];
+        const key = [a, b].sort().join("/");
+        if (walked.has(key)) continue;
+        // Several itineraries leave the ship for the trial and rejoin it
+        // later. A direct line between rooms would erase the voyage to Yesod.
+        const gap = ["ns5-sev/deck", "ns5-gunnie/starship-parting", "ns5-tzadkiel/captain-hall"].includes(r.visits[i].id);
+        const exterior = ["tzadkiels-ship-rigging", "diadem-of-briah", "tzadkiels-ship-tender"].includes(b);
+        walked.set(key, gap
+          ? { from, to, break: trial.name }
+          : { from, to, via: bends(routeVia(a, b)), mode: exterior ? "starship" : "land" });
       }
     }
   }
-  const passages = [];
-  for (const uk of [...walked.keys()].sort()) {
-    const [from, to] = walked.get(uk);
-    const mode =
-      from === "First Sun Above the Topmost Sail" ||
-      to === "First Sun Above the Topmost Sail" ||
-      from === "Tzadkiel’s Starship" ||
-      to === "Tzadkiel’s Starship" ||
-      /Urth-Bound Tender/.test(from) ||
-      /Urth-Bound Tender/.test(to)
-        ? "starship"
-        : "land";
-    passages.push({ from, to, via: routeVia(from, to, placeAt.get(from), placeAt.get(to)), mode });
-  }
-  return passages;
+  return [...walked.values()];
 }
 
 // ── Main Sheet Generator ─────────────────────────────────────────────────────
 function generate(outBase) {
   const groupData = getGroup();
-  const { sheet } = getSheet(SHEET_ID);
+  const sheet = view;
   const { say } = sheetWords(groupData, SHEET_ID);
   const dir = resolveSheetDir(SHEET_ID, outBase);
 
@@ -398,7 +315,7 @@ function generate(outBase) {
     let cur = v.place_id;
     const seen = new Set();
     while (cur && !seen.has(cur)) {
-      if (scopePlaceSet.has(cur) && cur in PLACE_LAYOUT) return cur;
+      if (scopePlaceSet.has(cur) && cur in points) return cur;
       seen.add(cur);
       cur = groupData.byId.places.get(cur)?.within_id;
     }
@@ -409,6 +326,54 @@ function generate(outBase) {
   const [bookSpec] = sheetBooks(groupData, SHEET_ID);
   const src = buildSourceIndex(groupData, [], { autoAdd: true });
   const routes = [];
+
+  // Expand the four itinerary summaries in place, keeping their original
+  // visit addresses. The reading tours stay independently selectable.
+  const tours = sheetTours(groupData, SHEET_ID);
+  const tourStops = new Map(tours.flatMap((t) => t.stops.map((st) => [st.id, st])));
+  const eventVisit = (key) => {
+    const st = tourStops.get(key);
+    const ev = groupData.byId.events.get(st.event_id);
+    const entry = ev.note.split(/\s+/).length > 45 ? st : ev;
+    return {
+      id: "ns5-sev/" + st.id.split("/")[1],
+      place: placeName(TOUR_STOP_PLACE[key]),
+      label: st.label, locator: entry.locator, note: entry.note, refs: src.refs(entry.refs),
+    };
+  };
+  const sceneVisit = (id, key) => {
+    const scene = groupData.byId.scenes.get(key);
+    const place = groupData.byId.places.get(scene.place_id);
+    return {
+      id, place: placeName(scene.place_id), label: sheet.wording.visit_labels[key] || scene.title,
+      locator: scene.locator, note: place.note, refs: src.refs([...scene.refs, ...place.refs]),
+    };
+  };
+  const extend = (v) => {
+    switch (v.id) {
+      case "ns5-sev/starship-mast":
+        return [v, eventVisit("tz-out/vivarium"),
+          sceneVisit("ns5-sev/crew", "scn-uns-arriving-in-crews-quarters-and"),
+          sceneVisit("ns5-sev/menagerie", "scn-uns-comforting-the-shaggy-creature"),
+          sceneVisit("ns5-sev/first-stateroom", "scn-uns-the-steward-announces-three-hierodules")];
+      case "ns5-sev/starship-hierodules":
+        return [v, sceneVisit("ns5-sev/gangway", "scn-uns-finding-the-dead-steward-and"),
+          sceneVisit("ns5-sev/pen", "scn-uns-aftermath-in-the-shaggy-friends"),
+          eventVisit("tz-out/idas"), sceneVisit("ns5-sev/shaft", "scn-uns-winged-creature-attack-and-airshaft"),
+          eventVisit("tz-out/gunnie"), eventVisit("tz-out/ambush")];
+      case "ns5-sev/starship-mutiny":
+        return [v, sceneVisit("ns5-sev/stores", "scn-uns-dinner-on-jiber-stores-and"),
+          eventVisit("tz-sail/breach"), eventVisit("tz-sail/voidfight"), eventVisit("tz-sail/briah")];
+      case "ns5-sev/starship-return":
+        return [eventVisit("tz-ret/deck"), v,
+          sceneVisit("ns5-sev/new-stateroom", "scn-uns-stateroom-arrival-and-tzadkiels-explanations"),
+          eventVisit("tz-ret/tears"), eventVisit("tz-ret/tender")];
+      case "ns5-burg/starship":
+        return [sceneVisit("ns5-burg/chamber", "scn-uns-hierodule-farewell-and-leaving-the"), v,
+          sceneVisit("ns5-burg/tender-cabin", "scn-uns-cabin-night-with-burgundofara-and")];
+      default: return [v];
+    }
+  };
 
   for (const r of bookSpec.routes) {
     const visits = (r.visits || [])
@@ -428,22 +393,23 @@ function generate(outBase) {
           : null;
       })
       .filter(Boolean)
+      .flatMap(extend)
       .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place);
 
     if (!visits.length) continue;
     routes.push({
       name: r.name,
       ...(r.major ? { major: true } : {}),
-      ...(ROUTE_TINT[r.name] ? { tint: ROUTE_TINT[r.name] } : {}),
+      ...(ROUTE_TINT[r.entity_id] ? { tint: ROUTE_TINT[r.entity_id] } : {}),
       ...(r.time ? { time: r.time } : {}),
       note: shortNote(r.note, 44),
-      refs: src.refs(r.refs),
+      refs: [...new Set([...src.refs(r.refs), ...visits.flatMap((v) => v.refs)])],
       stops: visits.map((v) => v.place),
       visits,
     });
   }
 
-  for (const tour of sheetTours(groupData, SHEET_ID)) {
+  for (const tour of tours) {
     const tVisits = tour.stops.map((st) => {
       const pid = TOUR_STOP_PLACE[st.id];
       const p = groupData.byId.places.get(pid);
@@ -479,56 +445,30 @@ function generate(outBase) {
     },
   ];
 
-  // 2. Build places (visited settlements + zoom-gated details + reference-only resting titles)
-  const visitedNames = new Set(books.flatMap((b) => b.routes.flatMap((r) => r.stops)));
-  const settlements = {};
-  const details = {};
-  const placeAt = new Map();
-
+  // 2. Printed room titles name the places behind the corresponding marks.
+  const settlements = {}, details = {}, estimates = {};
+  const titles = {}, shortIds = {};
   for (const pid of sheet.scope.place_ids) {
-    const p = groupData.byId.places.get(pid);
-    if (!p) throw new Error(`Unknown place ID in sheet scope: ${pid}`);
-    const lay = PLACE_LAYOUT[pid];
-    if (!lay) throw new Error(`Missing PLACE_LAYOUT for "${pid}" (${p.name})`);
-    const pname = curly(p.name);
-    if (visitedNames.has(pname)) {
-      settlements[pname] = {
-        at: lay.at,
-        offset: lay.offset || [10, 4],
-        ...(p.major ? { major: true } : {}),
-        minZoom: lay.minZoom ?? 1.75,
-        kind: lay.kind || "landmark",
-      };
-      placeAt.set(pname, lay.at);
-    } else {
-      details[pname] = {
-        at: lay.at,
-        minZoom: lay.minZoom === 16 ? 16 : lay.minZoom ?? 1.8,
-        kind: lay.kind === "illustrated" ? "landmark" : lay.kind || "landmark",
-        offset: lay.offset || [10, 4],
-      };
+    const name = placeName(pid);
+    const at = points[pid];
+    const [, offset = [0, -14], minZoom = 16, kind = "illustrated"] = depths[pid];
+    if (sheet.scope.estimate_place_ids.includes(pid)) estimates[name] = { at, minZoom };
+    else if (sheet.scope.detail_place_ids.includes(pid)) details[name] = { at, minZoom, kind: "landmark", offset };
+    else settlements[name] = { at, minZoom, kind, offset };
+    if (titlesByPlace[pid]) {
+      const { y, size, dx = 0, kind = "plain", wrap } = titlesByPlace[pid];
+      const label = sheet.wording.place_labels[pid] || name;
+      titles[label] = { at: [at[0] + dx, y], size, kind, ...(wrap ? { wrap } : {}) };
+      shortIds[label] = pid;
     }
   }
 
-  // Strictly reference-only engraved resting titles (ALL >= 16.2u, ZERO `warning` story captions, tOf = 0!)
-  const titles = {};
-  const shortIds = {};
-  for (const rt of REST_TITLES) {
-    const p = groupData.byId.places.get(rt.pid);
-    if (!p) throw new Error(`Unknown REST_TITLES pid "${rt.pid}"`);
-    titles[rt.label] = {
-      at: rt.at,
-      size: rt.size,
-      kind: rt.kind,
-      ...(rt.wrap ? { wrap: rt.wrap } : {}),
-    };
-    shortIds[rt.label] = rt.pid;
-  }
-
-  // Engraved archival museum title plaque in top-left open field (x=38..374, y=24..112)
   titles[sheet.name] = { at: [206, 54], size: 27, kind: "tier" };
   titles[sheet.title] = { at: [206, 80], size: 16.8, kind: "plain" };
   titles[sheet.author] = { at: [206, 100], size: 16.2, kind: "plain" };
+  titles[say(sheet.axes.says)] = { at: [206, 126], size: 16.8, kind: "plain" };
+  titles[say("scale-note")] = { at: [206, 147], size: 16.2, kind: "plain" };
+  titles[say("sails")] = { at: [176, 224], size: 17.6, kind: "tier" };
 
   const regions = {};
   for (const rid of sheet.scope.region_ids || []) {
@@ -536,23 +476,22 @@ function generate(outBase) {
     if (reg) regions[reg.name] = [20, 20, 1360, 920];
   }
 
-  const places = { settlements, titles, details, regions };
+  const places = { settlements, estimates, titles, details, regions };
 
-  // 3. Assemble clean museum-print longitudinal cutaway scene (sOf = 0, tOf = 0)
-  // Diadem of Briah portal renders ABOVE masts/sails so zero gray sails clip its rim;
-  // outer armor strakes render over interior deck edges so zero bulkheads poke past the hull curve!
+  // Place the Diadem over the sails and trim the decks with the outer hull.
   const rawScene = K.group(
-    drawCelestialField(),
-    drawMastsAndLightSails(),
-    drawDiademPortal(),
-    drawAftCorridorsAndTender(),
+    drawCelestialField(points["first-sun-birth"]),
+    drawMastsAndLightSails(section["tzadkiels-ship-deck"].x, section["tzadkiels-ship-rigging"].x),
+    drawDiademPortal(points["diadem-of-briah"]),
+    drawAftCorridorsAndTender(points["corridors-of-time"], points["tzadkiels-ship-tender"]),
+    K.line([[280, 218], [314, 218]], 1.2, "guide"),
     drawStarshipHullBase(),
-    drawInteriorDecks(),
+    drawInteriorDecks(section),
     drawStarshipHullArmor(),
   );
   const scene = tidy(lean(rawScene, { off: 0.22, under: 44 }));
 
-  // Enforce strict reference-only invariants (sOf = 0, tOf = 0)
+  // Narrative markings belong to journeys, never to the reference drawing.
   if (scene.structures.some((s) => s.of) || scene.lines.some((l) => l.of)) {
     throw new Error(`${SHEET_ID}: reference cutaway must keep sOf = 0`);
   }
@@ -560,18 +499,16 @@ function generate(outBase) {
     throw new Error(`${SHEET_ID}: reference cutaway must keep tOf = 0`);
   }
 
-  // Two canonical, text-evidenced toggleable overlays (defaultOn: false),
-  // every label & note drawn verbatim from sources/solar-cycle/.
-  const sailSys = (groupData.structures.systems_and_motifs || []).find(
-    (s) => s.id === "sys-ns5-starship-sail-propulsion",
-  );
-  const airshaftPlace = groupData.byId.places.get("common-airshaft");
+  // The sail currents and the routes between decks live on separate layers.
+  const sailSys = groupData.byId.systems_and_motifs.get("sys-ns5-starship-sail-propulsion");
+  const fore = section["tzadkiels-ship-rigging"].x;
+  const main = section["tzadkiels-ship-deck"].x;
   const connVivarium = groupData.byId.connections.get("conn-starship-vivarium");
 
   const overlays = [
     {
       id: "solar-sail-propulsion",
-      label: sailSys.name.split(" & ")[0].replace("Between the Suns", "between the suns"),
+      label: say("sails"),
       note: sailSys.textual_mechanics,
       defaultOn: false,
       kind: "current",
@@ -580,8 +517,9 @@ function generate(outBase) {
         // Radiation-wind light-pressure envelope sweeping across the three bowed silver light-sail arrays
         {
           points: [
-            [1218, 96], [1052, 62], [750, 44], [456, 68],
-            [388, 224], [412, 366], [648, 386], [964, 382], [1292, 366], [1368, 314], [1252, 128],
+            [fore + 36, 78], [944, 69], [main, 42], [456, 68],
+            [388, 224], [412, 366], [648, 372], [964, 372],
+            [1210, 362], [1230, 302], [1140, 182],
           ],
           opacity: 0.14,
           hatch: "diag",
@@ -589,85 +527,43 @@ function generate(outBase) {
         },
       ],
       lines: [
-        // Radiation pressure currents streaming from the First Sun across topmost, mid & lower mirror-sails
-        {
-          points: [[1208, 88], [1042, 118], [758, 108], [464, 128]],
-          width: 2.3,
-          smooth: true,
-        },
-        {
-          points: [[1214, 106], [1040, 210], [762, 206], [472, 222]],
-          width: 2.3,
-          smooth: true,
-        },
-        {
-          points: [[1224, 126], [1040, 318], [768, 324], [484, 328]],
-          width: 2.1,
-          smooth: true,
-        },
-        // Diadem of Briah & aft Corridors of Time temporal flow vector
-        {
-          points: [[904, 150], [694, 240], [428, 344], [254, 414], [62, 504]],
-          width: 2.0,
-          dash: [6, 3],
-          smooth: true,
-        },
+        // Keep the rays clear of the title beneath the sun.
+        ...[112, 212, 318].map((y) => ({
+          points: [
+            points["first-sun-birth"], [1152, 84 + (y - 112) / 7],
+            [1104, 92 + (y - 112) / 2], [fore, y], [main, y], [456, y + 8],
+          ],
+          width: 2.3, smooth: true,
+        })),
       ],
       markers: [
-        { at: [1242, 76], r: 5.0, kind: "star" },
-        { at: [904, 114], r: 4.8, kind: "portal" },
-        { at: [254, 414], r: 4.4, kind: "ring" },
+        { at: points["first-sun-birth"], r: 5.0, kind: "star" },
       ],
     },
     {
       id: "airshaft-and-deck-transit",
-      label: airshaftPlace.name.replace("Airshaft", "airshaft").replace("Ship", "ship"),
-      note: `${connVivarium.note} ${airshaftPlace.note}`,
+      label: sheet.wording.place_labels["common-airshaft"].replace(/ .+/, (tail) => tail.toLowerCase()),
+      note: connVivarium.note,
       defaultOn: false,
       kind: "route",
       color: "#2a6e68",
       lines: [
-        // Unbroken vertical Common Airshaft spine from open Weather Deck hatch down to keel floor
-        {
-          points: [[707, 418], [707, 544], [707, 688], [707, 842]],
-          width: 2.5,
-        },
-        // Horizontal Tier 1 stateroom gangway corridor through arched bulkhead doorways
-        {
-          points: [[384, 544], [577, 544], [707, 544], [834, 544], [979, 544], [1168, 544]],
-          width: 2.1,
-        },
-        // Horizontal Tier 2 infirmary, galley, crew's quarters, Narrow Room & Forward Workshop corridor
-        {
-          points: [[332, 688], [572, 688], [707, 688], [842, 688], [1022, 688]],
-          width: 2.1,
-        },
-        // Horizontal Tier 3 Vivarium, Gunnie's Cranny, Cargo Bay & Jibers' Stores corridor
-        {
-          points: [[436, 842], [618, 842], [707, 842], [872, 842], [1046, 842]],
-          width: 2.1,
-        },
-        // Exterior airlock / deck transit around stern rail to Urth-Bound Tender
-        {
-          points: [[707, 418], [486, 418], [266, 418], [244, 556], [160, 742]],
-          width: 2.0,
-          dash: [5, 3],
-        },
+        { points: SHAFT_PATH, width: 2.5 },
+        ...[
+          ["tzadkiels-quarters", "gangway-outside-old-stateroom"],
+          ["tzadkiels-ship-infirmary", "workshop-chamber-starship"],
+          ["tzadkiels-ship-vivarium", "area-with-jibers-stores"],
+        ].map(([a, b]) => ({ points: [points[a], points[b]], width: 2.1 })),
+        { points: TENDER_PATH, width: 2, dash: [5, 3] },
       ],
-      markers: [
-        { at: [707, 418], r: 4.5, kind: "portal" },
-        { at: [707, 544], r: 4.4, kind: "junction" },
-        { at: [707, 688], r: 4.4, kind: "junction" },
-        { at: [707, 842], r: 4.4, kind: "junction" },
-      ],
+      markers: levels.map((y) => ({ at: [SHAFT_X, y], r: 4.5, kind: y === weather ? "portal" : "junction" })),
     },
   ];
 
-  // Unified archival standard: horizon: 960 (NO dark-ground horizon: 958 void backdrop).
   const geography = {
     chart: "elevation",
     horizon: 960,
-    allEstimated: true,
+    allEstimated: sheet.all_estimated,
     overlays,
     structures: scene.structures,
     lines: scene.lines,
@@ -675,20 +571,10 @@ function generate(outBase) {
     sources: resolveCitations(groupData, sheet.sources),
   };
 
-  // Filter retired story-caption wording.tells in-memory on a shallow tagGroup copy (without editing sources/).
-  const tagGroup = {
-    ...groupData,
-    sheets: {
-      ...groupData.sheets,
-      [SHEET_ID]: { ...sheet, wording: { ...sheet.wording, tells: {} } },
-    },
-  };
-
-  tagSheet(tagGroup, SHEET_ID, { geography, places, books });
-  places.ids = { ...(places.ids || {}), ...shortIds };
-  tellNames(tagGroup, SHEET_ID, places, books);
-
-  const passages = buildPassages(books, placeAt);
+  tagSheet(groupData, SHEET_ID, { geography, places, books });
+  Object.assign(places.ids, shortIds);
+  tellNames(groupData, SHEET_ID, places, books);
+  const passages = buildPassages(books, places.ids, groupData.byId.events.get("sc-yesod-trial"));
 
   const errs = faults({
     id: SHEET_ID,
@@ -707,7 +593,7 @@ function generate(outBase) {
   const buildings = [
     [250, 412, 980, 500],
     [60, 620, 210, 230],
-    [34, 20, 344, 96], // Museum title plaque
+    [34, 20, 344, 146], // Museum title plaque
   ];
   const bad = misdrawn({ geography, places, buildings }).filter((m) => /plain rectangle/.test(m));
   if (bad.length) {

@@ -103,59 +103,58 @@ const BOOK_FILES = {
 // ── Resting Engraved Titles (>= 15u at rest; major districts/landmarks >= 17u) ─
 // Every place title here matches its exact canonical name in sources/solar-cycle/geography.json
 // so tagSheet/tellNames binds it into places.ids and places.about automatically!
-// ZERO resting camp labels; ZERO titles crossing Palatine hachures or roads!
 const REST_PLACE_TITLES = {
-  // Macro quarters & water (>= 18u)
-  "the-palatine": { at: [588, 174], size: 20, kind: "polity" },
-  "lake-limna": { at: [754, 838], size: 24, kind: "sea" },
+  // Macro quarters & water
+  viron: { offset: [-61, 2], size: 23, kind: "polity" },
+  "the-palatine": { offset: [-14, -98], size: 20, kind: "polity" },
+  "lake-limna": { offset: [46, 56], size: 24, kind: "sea" },
 
   // Major landmarks at rest (wide breathing air, clear of Palatine hachures & roads!)
-  "grand-manteion": { at: [568, 274], size: 16, kind: "plain" },
-  "caldes-palace": { at: [754, 202], size: 16.5, kind: "plain" },
-  "prolocutors-palace": { at: [394, 254], size: 16.5, kind: "plain" },
-  "the-juzgado": { at: [312, 314], size: 17.5, kind: "plain" },
-  ermines: { at: [584, 318], size: 16.5, kind: "plain" },
-  "the-alambrera": { at: [478, 514], size: 17.5, kind: "plain" },
-  "viron-market": { at: [768, 386], size: 17, kind: "plain" },
-  "sun-street-manteion": { at: [890, 412], size: 17, kind: "plain" },
-  "orchids-yellow-house": { at: [1084, 504], size: 15.5, kind: "plain" },
-  "the-orilla": { at: [966, 634], size: 17.5, kind: "region" },
-  "bloods-villa": { at: [558, 54], size: 18.5, kind: "polity" },
-  "old-cemetery": { at: [898, 104], size: 15.5, kind: "plain" },
-  "burned-quarter": { at: [1166, 566], size: 15.5, kind: "plain" },
-  "viron-talus-foundry": { at: [1166, 312], size: 15.5, kind: "plain" },
-  endroad: { at: [196, 56], size: 17, kind: "polity" },
-  limna: { at: [668, 666], size: 19, kind: "polity" },
-  "shrine-of-scylla": { at: [426, 908], size: 17.5, kind: "plain" },
+  "grand-manteion": { offset: [2, 44], size: 16, kind: "plain" },
+  "caldes-palace": { offset: [82, -70], size: 16.5, kind: "plain" },
+  "prolocutors-palace": { offset: [-90, -20], size: 16.5, kind: "plain" },
+  "the-juzgado": { offset: [-56, -18], size: 17.5, kind: "plain" },
+  ermines: { offset: [-80, -8], size: 16.5, kind: "plain" },
+  "the-alambrera": { offset: [2, 46], size: 17.5, kind: "plain" },
+  "viron-market": { offset: [32, -32], size: 17, kind: "plain" },
+  "sun-street-manse": { offset: [-68, -5], size: 15, kind: "plain" },
+  "sun-street-cenoby": { offset: [12, -33], size: 15, kind: "plain" },
+  "sun-street-manteion": { offset: [48, -38], size: 17, kind: "plain" },
+  "orchids-yellow-house": { offset: [108, -14], size: 15.5, kind: "plain" },
+  "the-orilla": { offset: [-2, 48], size: 17.5, kind: "region" },
+  "bloods-villa": { offset: [3, -46], size: 18.5, kind: "polity" },
+  "old-cemetery": { offset: [0, -40], size: 15.5, kind: "plain" },
+  "burned-quarter": { offset: [94, 16], size: 15.5, kind: "plain" },
+  "viron-talus-foundry": { offset: [32, -42], size: 15.5, kind: "plain" },
+  endroad: { offset: [1, -36], size: 17, kind: "polity" },
+  "godlings-bridge": { offset: [-137, 49], size: 15.5, kind: "plain" },
+  "scyllas-cliff-cavern": { offset: [-10, -54], size: 15.5, kind: "plain" },
+  limna: { offset: [-41, -30], size: 19, kind: "polity" },
+  "shrine-of-scylla": { offset: [-74, 50], size: 17.5, kind: "plain" },
 
   // Major avenues & trails (>= 15u, cleanly flanking their actual avenues & dotted path!)
-  "sun-street": { at: [804, 500], size: 16.5, kind: "region" },
-  "gold-street": { at: [692, 390], angle: -44, size: 15, kind: "plain" },
-  "cage-street": { at: [388, 434], angle: 44, size: 15.5, kind: "plain" },
-  "the-alameda": { at: [204, 418], angle: -38, size: 16.5, kind: "region" },
-  "pilgrims-way": { at: [496, 724], angle: -22, size: 15, kind: "plain" },
+  "sun-street": { offset: [-51, 16], size: 16.5, kind: "region" },
+  "gold-street": { offset: [0, 14], angle: -44, size: 15, kind: "plain" },
+  "cage-street": { offset: [-40, 16], angle: 44, size: 15.5, kind: "plain" },
+  "the-alameda": { offset: [-86, 6], angle: -38, size: 16.5, kind: "region" },
+  "pilgrims-way": { offset: [-30, -20], angle: -22, size: 15, kind: "plain" },
 };
 
 // Zoomed-in settlement offsets & staggered minZoom tiers (zero pileups at 250%-413% on 390px phone!)
 const ZOOMED_SETTLE = {
-  viron: { offset: [10, 4], minZoom: 2.1 },
   "sun-street-palaestra": { offset: [14, -6], minZoom: 2.2 },
-  "sun-street-manse": { offset: [-12, 4], minZoom: 2.6 },
-  "sun-street-cenoby": { offset: [12, -10], minZoom: 2.5 },
   "the-cock-tavern": { offset: [-12, 6], minZoom: 2.0 },
   "auks-bolthole": { offset: [12, 4], minZoom: 2.0 },
   "brick-street-manteion": { offset: [12, -4], minZoom: 2.0 },
   "master-xiphias-house": { offset: [10, 22], minZoom: 2.3 },
   "the-rusty-lantern": { offset: [12, 4], minZoom: 2.0 },
-  "manteion-garden-arbor": { offset: [-6, 30], minZoom: 4.5 },
+  "manteion-garden-arbor": { offset: [-6, 30], minZoom: 2.8 },
   "orchids-abandoned-manteion": { offset: [10, 18], minZoom: 3.6 },
   "mucors-room-conservatory": { offset: [14, 4], minZoom: 2.3 },
   "hyacinths-suite": { offset: [-12, -4], minZoom: 2.5 },
   "scyllas-fountain": { offset: [12, 6], minZoom: 2.3 },
   "ermines-glasshouse-pool": { offset: [14, 4], minZoom: 2.4 },
   "olivines-workshop": { offset: [12, -8], minZoom: 2.5 },
-  "scyllas-cliff-cavern": { offset: [10, 14], minZoom: 2.0 },
-  "godlings-bridge": { offset: [12, -4], minZoom: 2.0 },
 };
 
 // Clean detail kinds & offsets for unvisited detail places (staggered so Stop 1 at 413% is spotless!)
@@ -196,7 +195,6 @@ const RIVER_WAYS = new Map([
   [pairKey("limna", "lake-limna"), [[688, 754]]],
   [pairKey("the-rusty-lantern", "lake-limna"), [[714, 756]]],
   [pairKey("shrine-of-scylla", "lake-limna"), [[648, 826], [584, 858]]],
-  [pairKey("pilgrims-way", "lake-limna"), [[648, 774], [588, 756]]],
   [pairKey("lake-limna", "scyllas-cliff-cavern"), [[578, 898], [412, 898], [322, 828]]],
   [pairKey("limna", "scyllas-cliff-cavern"), [[694, 792], [578, 898], [412, 898], [322, 828]]],
 ]);
@@ -206,11 +204,16 @@ const AIR_PAIRS = new Set([
   pairKey("viron", "lake-limna"),
   pairKey("trivigaunti-camp", "lake-limna"),
   pairKey("caldes-palace", "lake-limna"),
-  pairKey("caldes-palace", "viron-talus-foundry"),
-  pairKey("the-juzgado", "caldes-palace"),
-  pairKey("ermines", "cage-street"),
-  pairKey("ermines", "bloods-villa"),
-  pairKey("caldes-palace", "gold-street"),
+  pairKey("the-alameda", "viron-talus-foundry"),
+  pairKey("ermines-glasshouse-pool", "the-alambrera"),
+  pairKey("ermines", "the-alambrera"),
+  pairKey("the-juzgado", "ermines"),
+  pairKey("bloods-villa", "ermines-glasshouse-pool"),
+  pairKey("bloods-villa", "orchids-yellow-house"),
+  pairKey("bloods-villa", "orchids-abandoned-manteion"),
+  pairKey("bloods-villa", "caldes-palace"),
+  pairKey("bloods-villa", "gold-street"),
+  pairKey("bloods-villa", "grand-manteion"),
 ]);
 
 // Structural text cleaners for machine-generated upstream visit strings (zero invented prose!)
@@ -260,12 +263,7 @@ function buildVironSpec() {
   const scopedRegions = scopeFilter(groupData.geography.regions, sheet.scope.region_ids);
   const placeById = new Map(scopedPlaces.map((p) => [p.id, p]));
   const scopeSet = new Set(sheet.scope.place_ids);
-  const estimateSet = new Set(sheet.scope.estimate_place_ids || []);
-
-  // Verify every scoped place has a coordinate in AT
-  for (const p of scopedPlaces) {
-    if (!AT[p.id]) throw new Error(`${SHEET_ID}: missing coordinate in AT for place "${p.id}"`);
-  }
+  const estimateSet = new Set(sheet.scope.estimate_place_ids);
 
   // Project each itinerary visit onto its nearest mapped place inside solar-viron scope
   const projectPlace = (pid) => {
@@ -338,7 +336,8 @@ function buildVironSpec() {
   for (const p of scopedPlaces) {
     idByName.set(p.name, p.id);
     if (estimateSet.has(p.id)) {
-      estimates[p.name] = AT[p.id];
+      const zoom = DETAIL_KIND[p.id]?.[0];
+      estimates[p.name] = zoom ? { at: AT[p.id], minZoom: zoom } : AT[p.id];
     } else if (visitedIds.has(p.id) || (sheet.scope.settlement_place_ids || []).includes(p.id)) {
       // Places already titled boldly at rest in places.titles suppress duplicate resting pin labels
       // (minZoom: 16, kind: "illustrated") just like sorcerers-house-medicine-man;
@@ -371,7 +370,8 @@ function buildVironSpec() {
   for (const [pid, cfg] of Object.entries(REST_PLACE_TITLES)) {
     const p = placeById.get(pid);
     if (!p) throw new Error(`${SHEET_ID}: unknown REST_PLACE_TITLES id "${pid}"`);
-    titles[p.name] = { ...cfg };
+    const { offset, ...type } = cfg;
+    titles[p.name] = { at: G.shift(AT[pid], ...offset), ...type };
   }
 
   // Title plaque & quiet reference key text (all >= 15u!)
@@ -508,7 +508,7 @@ function buildVironSpec() {
   const geography = {
     chart: "land",
     survey: true,
-    allEstimated: true,
+    allEstimated: sheet.all_estimated,
     climate: "none",
     symbolScale: 0.72,
     compass: COMPASS_AT,
@@ -617,6 +617,12 @@ function buildVironSpec() {
     return out;
   };
 
+  // The same streets can be crossed on foot or by floater, and a second
+  // traveller at the cliff may use a completely different way to the lake.
+  const flight = (a, b) => ({
+    mode: "air",
+    via: [[Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2 - Math.min(28, dist(a, b) * 0.14))]],
+  });
   const passages = [];
   const seenLeg = new Set();
   const addLeg = (from, to) => {
@@ -641,10 +647,9 @@ function buildVironSpec() {
       return;
     }
     // 3. Genuine aerial floater & airship legs ONLY
-    if (AIR_PAIRS.has(key)) {
-      const mx = Math.round((a[0] + b[0]) / 2);
-      const my = Math.round((a[1] + b[1]) / 2 - Math.min(28, dist(a, b) * 0.14));
-      passages.push({ from, to, mode: "air", via: [[mx, my]] });
+    const link = connByPair.get(fid + "|" + tid);
+    if (AIR_PAIRS.has(key) || (link?.mode === "air" && link.id !== "conn-bloods-villa-sun-street-floater")) {
+      passages.push({ from, to, ...flight(a, b) });
       return;
     }
     // 4. Any other non-water leg touching Lake Limna -> explicit offstage break (NEVER river across streets!)
@@ -653,31 +658,57 @@ function buildVironSpec() {
       return;
     }
     // 5. Dry street-following land route skirting Palatine Hill (NEVER through Grand Manteion!)
-    const via = walk(a, b);
-    passages.push({
-      from,
-      to,
-      mode: "land",
-      via: via && via.length ? via : [[Math.round((a[0] + b[0]) / 2), Math.round((a[1] + b[1]) / 2)]],
-    });
+    passages.push({ from, to, mode: "land", via: walk(a, b) });
   };
 
-  for (const bk of books) {
-    for (const r of bk.doc.routes) {
-      for (let i = 1; i < r.stops.length; i++) addLeg(r.stops[i - 1], r.stops[i]);
-      const plotted = plottedStopsOf(r.stops);
-      for (let i = 1; i < plotted.length; i++) addLeg(plotted[i - 1], plotted[i]);
+  const pairs = (stops) => [stops, plottedStopsOf(stops)].flatMap(path =>
+    path.slice(1).map((to, i) => [path[i], to]));
+  // Passage selectors are shared by every volume. A legitimate connection in
+  // any volume takes precedence over a coincidental gap in another one.
+  const groupPairs = new Map();
+  for (const { doc } of books) {
+    for (const group of doc.routes.filter(r => r.members)) {
+      if (!groupPairs.has(group.name)) groupPairs.set(group.name, new Set());
+      for (const member of doc.routes.filter(r => group.members.includes(r.name))) {
+        for (const [from, to] of pairs(member.stops)) groupPairs.get(group.name).add(pairKey(from, to));
+      }
     }
   }
-  // Scoped aerial floater passage ONLY for Blood's own Sun Street Manteion -> Blood's Villa leg
-  // (Tour #1 "Sun Street to Blood's Villa & Orchid's" keeps the dry overland street route!)
-  passages.push({
-    from: placeById.get("sun-street-manteion").name,
-    to: placeById.get("bloods-villa").name,
-    mode: "air",
-    names: ["Blood"],
-    via: [[706, 266]],
+  const groupCuts = new Map();
+  for (const { doc } of books) {
+    for (const route of doc.routes) {
+      // A group is an index of several travellers. Joining the end of
+      // one itinerary to the start of another invents a shared journey.
+      const actual = groupPairs.get(route.name);
+      for (const [from, to] of pairs(route.stops)) {
+        const key = pairKey(from, to);
+        if (!actual || actual.has(key)) addLeg(from, to);
+        else {
+          if (!groupCuts.has(key)) groupCuts.set(key, { from, to, names: new Set() });
+          groupCuts.get(key).names.add(route.name);
+        }
+      }
+    }
+  }
+  for (const { from, to, names } of groupCuts.values()) {
+    passages.push({ from, to, names: [...names], break: say("break-group") });
+  }
+
+  const special = (from, to, ids, reason) => passages.push({
+    from: placeById.get(from).name,
+    to: placeById.get(to).name,
+    names: ids.map(id => sheet.tours.find(t => t.id === id)?.name
+      || sheet.character_groups.find(g => g.id === id)?.label || groupData.byId.entities.get(id).name),
+    ...(reason ? { break: say(reason) } : flight(AT[from], AT[to])),
   });
+  special("sun-street-manteion", "bloods-villa", ["blood", "viron-blood-guard-trivigaunte"]);
+  special("cage-street", "the-alambrera", ["oreb", "generalissimo-oosik", "prolocutor-quetzal", "viron-blood-guard-trivigaunte"]);
+  special("the-alambrera", "bloods-villa", ["patera-silk", "patera-incus", "viron-clergy-chapter"], "break-tunnels");
+  special("shrine-of-scylla", "lake-limna", ["patera-silk", "viron-clergy-chapter", "viron-limna-descent"], "break-tunnels");
+  special("shrine-of-scylla", "lake-limna", ["auk"], "break-boat");
+  special("pilgrims-way", "lake-limna", ["oreb"], "break-boat");
+  special("trivigaunti-camp", "viron", ["patera-silk", "oreb", "viron-clergy-chapter"], "break-offstage");
+  special("trivigaunti-camp", "burned-quarter", ["patera-silk", "maytera-marble"], "break-offstage");
 
   // Refresh places.about after all routes are finalized
   tellNames(groupData, SHEET_ID, places, books.map((b) => b.doc));

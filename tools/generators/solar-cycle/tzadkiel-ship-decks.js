@@ -132,15 +132,16 @@ function shaftStairFlight(xFrom, yFrom, xTo, yTo, steps = 7) {
 // ── Tier 1: Upper Angelic & Officer Chambers (y = 442 .. 564) ───────────────
 // Cleanly partitioned on either side of the unbroken central Common Airshaft (x = 668 .. 746),
 // with open arched connecting doorways piercing every stateroom bulkhead!
-function drawUpperTier() {
+function drawUpperTier(section) {
   const y0 = L.t1Top;
   const y1 = L.t1Bot;
   const h = y1 - y0;
 
   // 1. TZADKIEL'S QUARTERS (x = 282 .. 486): soaring marmoreal pointed arches & bronze threshold
+  const hall = section["tzadkiels-quarters"].x;
   const tzadkielQuarters = group(
     panelBox(282, y0, 204, h, "cutaway", null, null),
-    ...[292, 356, 420].map((ax) =>
+    ...[hall - 92, hall - 28, hall + 36].map((ax) =>
       group(
         shape(opening(ax, y0 + 22, 56, h - 26, "pointed"), "interior", PAL.berylWash, null),
         shape(opening(ax + 6, y0 + 28, 44, h - 32, "pointed"), "cutaway", PAL.hallCream, null),
@@ -169,6 +170,7 @@ function drawUpperTier() {
       panelBox(mx - 3.2, y1 - 21, 6.4, 21, "masonry", PAL.stoneShd, null),
       panelBox(mx + 6, y1 - 37, 3.2, 4.0, "metal", PAL.sunGold, null),
     );
+  const tears = section["chamber-of-tears"].x;
   const chamberOfTears = group(
     panelBox(492, y0, 170, h, "interior", null, null),
     ...[498, 551, 604].map((ax) => shape(opening(ax, y0 + 26, 52, h - 26, "vault"), "cutaway", null, null)),
@@ -176,9 +178,9 @@ function drawUpperTier() {
     panelBox(506, y0 - 6, 50, 8, "metal", PAL.hullOuter, null),
     panelBox(509, y0 - 5, 21, 6, "metal", PAL.hullLit, null),
     panelBox(532, y0 - 5, 21, 6, "metal", PAL.hullLit, null),
-    maskBasin(524),
-    maskBasin(577),
-    maskBasin(630),
+    maskBasin(tears - 53),
+    maskBasin(tears),
+    maskBasin(tears + 53),
     // Central padded bench
     panelBox(540, y1 - 16, 74, 7.5, "roof", "#b88a96", null),
     panelBox(544, y1 - 8.5, 66, 8.5, "masonry", PAL.stoneShd, null),
@@ -196,7 +198,7 @@ function drawUpperTier() {
     shape([[808, y1 - 4], [816, y1 - 14], [848, y1 - 12], [854, y1 - 4]], "masonry", PAL.stoneMid, null),
     // Weightless hanging ribbon streamers cleanly below the heading
     ...times(5, (i) => {
-      const sx = 772 + i * 30;
+      const sx = section["hierodules-stateroom"].x - 62 + i * 30;
       const len = 20 + (i % 3) * 7;
       return pen([[sx, y0 + 50], [sx + (i % 2 ? 4 : -4), y0 + 50 + len * 0.5], [sx + (i % 2 ? -3 : 4), y0 + 50 + len]], 1.35, {
         tint: i % 2 ? PAL.ochreDk : PAL.hieroAccent,
@@ -228,7 +230,7 @@ function drawUpperTier() {
   const oldStateroom = group(
     panelBox(1042, y0, 96, h, "cutaway", null, null),
     paneling(1044, y0 + 40, 92, h - 40, 15, PAL.stoneShd, PAL.stoneMid),
-    cabinLantern(1090, y0 + 40),
+    cabinLantern(section["severians-old-stateroom"].x, y0 + 40),
     // Writing desk, welded lead coffer & candle
     panelBox(1062, y1 - 25, 48, 5, "masonry", PAL.oakMid, null),
     panelBox(1065, y1 - 20, 4.5, 20, "masonry", PAL.oakShade, null),
@@ -354,7 +356,7 @@ function drawCommonAirshaft() {
 }
 
 // ── Tier 2: Infirmary, Galley, Crew's Quarters, Narrow Room & Workshop ──────
-function drawMiddleTier() {
+function drawMiddleTier(section) {
   const y0 = L.t2Top;
   const y1 = L.t2Bot;
   const h = y1 - y0;
@@ -392,12 +394,11 @@ function drawMiddleTier() {
   );
 
   // 3. CREW'S QUARTERS WARREN (x = 482 .. 662): partitions stop cleanly below "Crew's Quarters" header!
+  const cabins = ["gunnies-cabin", "severians-crew-cabin", "idass-cabin"].map((id) => section[id].x);
   const crewsQuarters = group(
     panelBox(482, y0, 180, h, "cutaway", null, null),
     paneling(484, y0 + 28, 176, h - 28, 15, PAL.stoneMid, PAL.stoneLit),
-    cabinLantern(512, y0 + 28),
-    cabinLantern(572, y0 + 28),
-    cabinLantern(632, y0 + 28),
+    ...cabins.map((x) => cabinLantern(x, y0 + 28)),
     oliveDoor(486, y1, 14, 42),
     bunkPair(504, y1, 30, PAL.hullMid, PAL.stoneMid),
     oliveDoor(545, y1, 14, 42),
@@ -405,9 +406,8 @@ function drawMiddleTier() {
     panelBox(546, y0 + 44, 15, 22, "masonry", PAL.oakMid, null),
     oliveDoor(642, y1, 14, 42),
     bunkPair(608, y1, 28, PAL.berylWash, PAL.stoneMid),
-    // Interior cabin walls stop cleanly at y0+28 so zero vertical lines slice through "Crew's Quarters"!
-    panelBox(540, y0 + 28, 3, h - 28, "metal", PAL.bulkhead, null),
-    panelBox(602, y0 + 28, 3, h - 28, "metal", PAL.bulkhead, null),
+    // The crew gangway runs through both partitions, below the lanterns.
+    ...cabins.slice(1).map((x, i) => bulkheadWithDoor((cabins[i] + x) / 2 - 1.5, y0 + 28, y1 - 4, 3, 36)),
   );
 
   // 4. NARROW ROOM (x = 752 .. 932): authentic architectural paneling, arched semblance mirror,
@@ -518,7 +518,7 @@ function drawMiddleTier() {
 }
 
 // ── Tier 3: Starship Vivarium, Zak's Habitat, Gunnie's Cranny, Cargo Bay & Jibers' Stores ──
-function drawLowerHolds() {
+function drawLowerHolds(section) {
   const y0 = L.t3Top;
   const y1 = L.t3Bot;
   const h = y1 - y0;
@@ -546,6 +546,7 @@ function drawLowerHolds() {
       ),
     );
   };
+  const habitat = section["shaggy-animals-habitat"].x;
   const vivarium = group(
     // Strictly tucked inside the curved stern hull armor (x=316 at y=736 curving smoothly to x=424 at y=862)
     shape([[318, y0], [570, y0], [570, y1 - 6], [424, y1 - 6], [372, y1 - 44], [344, y0 + 42]], "cutaway", null, null),
@@ -566,9 +567,9 @@ function drawLowerHolds() {
     // Wind-carved yellow desert dune
     shape(smooth([[448, y1 - 6], [466, y1 - 30], [486, y1 - 16], [496, y1 - 6]], 8, true), "masonry", PAL.cargoAmber, null),
     // Domed invisible circular habitat barrier (empty architectural enclosure at rest!)
-    shape(arc(522, y1 - 6, 35, 52, 180, 360, 17).concat([[557, y1 - 6], [487, y1 - 6]]), "glass", PAL.glassTint, null),
-    line(arc(522, y1 - 6, 35, 52, 180, 360, 17), 1.1, "guide"),
-    shape(P.ellipse(522, y1 - 6, 35, 5.5, 13), "masonry", PAL.stoneMid, null),
+    shape(arc(habitat, y1 - 6, 35, 52, 180, 360, 17).concat([[habitat + 35, y1 - 6], [habitat - 35, y1 - 6]]), "glass", PAL.glassTint, null),
+    line(arc(habitat, y1 - 6, 35, 52, 180, 360, 17), 1.1, "guide"),
+    shape(P.ellipse(habitat, y1 - 6, 35, 5.5, 13), "masonry", PAL.stoneMid, null),
   );
 
   // 2. GUNNIE'S MECHANICAL HIDING CRANNY (x = 574 .. 662)
@@ -648,8 +649,8 @@ function drawLowerHolds() {
   return group(vivarium, cranny, cargoBay, jibers, dividers);
 }
 
-function drawInteriorDecks() {
-  return group(drawUpperTier(), drawMiddleTier(), drawLowerHolds(), drawCommonAirshaft());
+function drawInteriorDecks(section) {
+  return group(drawUpperTier(section), drawMiddleTier(section), drawLowerHolds(section), drawCommonAirshaft());
 }
 
 module.exports = { drawInteriorDecks };

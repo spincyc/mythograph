@@ -11,7 +11,7 @@ Read this handbook alongside [AGENTS.md](../../AGENTS.md), [the algorithm](../al
    - **Retired approaches:** Do not build bespoke per-book aesthetic over-theming, dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), axis-less painted timelines (`picture` mode), or per-book cartoon `cast.js`/`folk.js` character dioramas. Uniform archival card grids and consistent library layouts are strengths of a museum print series, never faults.
    - Base maps (`land`, `city`, `stars`) and clean architectural cutaways (`elevation`) remain **strictly reference-only at rest**. World phenomena (currents, barriers, fronts, zones, Canopy) toggle dynamically through `geography.overlays[]`, and character paths layer dynamically through unbroken solo `books[].routes` and `character_groups`.
 2. **Four-tier canonical artifact hierarchy — strict production order (D2):**
-   - **Tier 1 (`tier: "timeline"`) — 2D Multi-Axis Zoom-Resolution Timelines:** Always produced first for any work with chronology. Multiple meaningful 2D axes (Story Time × Worlds/Realms, Reading Order, Geographic Theaters, Volumes, or Characters), progressive 3-tier semantic zoom (`1×` framed milestones + density rug → `1.6×` chapter/arc beats → `2.8×+` full scene detail), and **100% `place_ids[]` linkage** so side-by-side reader view highlights locations on paired Tier 2 map(s) with independent pan & zoom on both panes.
+   - **Tier 1 (`tier: "timeline"`) — 2D Multi-Axis Zoom-Resolution Timelines:** First in a new set for any work with chronology. For repairs see [step 5](../algorithm.md#5--draw). Multiple meaningful 2D axes (Story Time × Worlds/Realms, Reading Order, Geographic Theaters, Volumes, or Characters), progressive 3-tier semantic zoom (`1×` framed milestones + density rug → `1.6×` chapter/arc beats → `2.8×+` full scene detail), and **`place_ids[]` linkage for every located event** so side-by-side reader view highlights locations on paired Tier 2 map(s) with independent pan & zoom on both panes.
    - **Tier 2 (`tier: "atlas"`) — Maps, City Plans, Cutaways & Spatial Diagrams:** Strictly reference-only base plates in the shared museum style + dynamic `geography.overlays[]` + unbroken solo routes and `character_groups`. Paired side-by-side with Tier 1 timelines.
    - **Tier 3 (`tier: "relations"`) — Genealogies, Character Relations & Progressions:** Shared museum style covering canonical bloodlines, marriages, adoptions, succession, oaths/bonds, faction ties, and character/group progressions. Explicit bloodline pedigrees (`form: "genealogy"`) enforce the 60% descent/marriage/adoption/succession floor; broader character-relation and progression sheets (`tier: "relations"` with `relations`, `genealogy:relations`, or `diagram:*` forms) are not restricted to blood-only ties.
    - **Tier 4 (`tier: "structure"`) — Canonical Structural Elements of Works:** Strictly non-speculative systems grounded in text — magic systems, class/rank hierarchies, institutional rosters, calendars/almanacs, cosmologies, and object custody chains.
@@ -33,7 +33,7 @@ Within Mythograph, inspect clean archival plates with `python3 tools/shots.py <i
 | `treasure-island`, `dracula-map`, `wuthering-heights-map` | Tier 2 · `land` reference map | Strictly reference-only base cartography, crisp coastline/relief, clean typography, unbroken solo protagonist and companion routes layered dynamically |
 | `sherlock-holmes`, `solar-nessus`, `solar-viron` | Tier 2 · `city` urban survey | Legible river/street spine, graded landmark hierarchy, clean reference-only plate with dynamic routes |
 | `dune-genealogy`, `solar-cycle-genealogy` | Tier 3 · `genealogy` | Clear vertical/banded hierarchy, unified couples and drop lines, zoom-1 connectivity across bands (with standard-3 ≥11 type) |
-| Structured multi-axis timelines (`timelineSheet`) | Tier 1 · `timeline` | Explicit 2D coordinate axes in Chronicle / Blueprint / Ink, 3-tier semantic zoom without label collisions, 100% `place_ids[]` linkage to Tier 2 maps |
+| Structured multi-axis timelines (`timelineSheet`) | Tier 1 · `timeline` | Explicit 2D coordinate axes in Chronicle / Blueprint / Ink, 3-tier semantic zoom without label collisions, `place_ids[]` linkage for every located event to Tier 2 maps |
 | Clean architectural cutaways & boards (`cutawaySheet`, `boardSheet`) | Tier 2 / Tier 4 | Shared Folio / Blueprint / Ink palette, crisp architectural walls/hatches or uniform museum cards, toggleable `geography.overlays[]`, zero resting story clutter |
 
 Every new or rebuilt sheet needs eight qualities:
@@ -49,12 +49,13 @@ Every new or rebuilt sheet needs eight qualities:
 
 ## Before you start
 
-Work on `main` in your active clone (per [AGENTS.md](../../AGENTS.md) and workspace rules — never switch or rename branches in a managed workspace). Keep temporary files, previews, and scratchpads in `.scratch/`.
+Follow the branch rules in [AGENTS.md](../../AGENTS.md). Keep temporary files, previews, and scratchpads in `.scratch/`.
 
 ```sh
 node --version                         # 26 or later
 node tools/check.js --id <id>          # check a single sheet
 python3 tools/shots.py <id> --reader   # render plate + desktop + phone views (Chromium only)
+python3 tools/shots.py solar-whorl --reader --select "with=solar-cycle-timeline"
 ```
 
 **Never run `node tools/export.js` without `--plan`.** A full export writes ~18 GB.
@@ -67,7 +68,7 @@ All literary facts live in `sources/<group>/` (see [docs/sources.md](../sources.
 
 - `manifest.json`, `citations.json`, `scenes.json`, `entities.json`, `geography.json`, `itineraries.json`, `chronology.json`, `structures.json`, optional `research.json`
 - `fitness.json` and `sheets/<sheet-id>.json` (the sheet’s tier, question, form, idea, and scoped record IDs)
-- The drawing commission in `.scratch/choose/<group>/<sheet>.md` (when working inside the Stage 4–6 workflow)
+- The drawing commission in `.scratch/choose/<group>/<sheet>.md` when available. For a redraw after scratch cleanup, the accepted view and fitness record are the commission.
 
 Drawing code reads facts exclusively by ID through `tools/kit/source.js` and holds zero literary facts of its own. Where a place lies and when a thing happened are such facts: open the siblings of your sheet and take both from the [one ground](forms.md#one-ground) and the [one clock](forms.md#one-clock) of the book.
 
@@ -92,7 +93,7 @@ Commit the generator at `tools/generators/<group>/` (or `tools/generators/<id>.j
 
 ### 5. Build by tier standards
 
-- **Tier 1 (`timeline`):** Configure meaningful 2D axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`), 3-tier semantic zoom (`lod`/`minZoom` + density rug), and 100% `place_ids[]` event linkage.
+- **Tier 1 (`timeline`):** Configure meaningful 2D axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`), 3-tier semantic zoom (`lod`/`minZoom` + density rug), and `place_ids[]` linkage for every located event.
 - **Tier 2 (`atlas`):** Keep resting base plates (`land`, `city`, `stars`, architectural `elevation`) strictly reference-only. Put world phenomena in `geography.overlays[]` and unbroken solo routes + `character_groups` in `books[].routes` / `passages.json`.
 - **Tier 3 (`relations`):** Build crisp museum-print pedigrees (`genealogy`) or character-relation/progression charts (`relations` / `genealogy:relations` / `diagram:board`) with clear zoom-1 connectivity.
 - **Tier 4 (`structure`):** Build canonical structural diagrams (magic systems, rank hierarchies, rosters, calendars, cosmologies, custody chains) in clean Folio / Obsidian / Ink typography. Zero speculative hypotheses.
@@ -105,7 +106,9 @@ python3 tools/shots.py <id> --only plate --crop 0,0,700,480
 node tools/review.js <id> --all
 ```
 
-Render the sheet in **all stock styles** (Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, monochrome Ink), inspect each quarter enlarged, and inspect the reader on desktop and phone (including side-by-side timeline ↔ map sync and active route/overlay toggles). Answer these ten questions in writing every round:
+Leave out `--styles` to render **all three stock styles** and every enlarged quarter. The IDs are `parchment`, `relief` and `ink`. The [names on the sheet](../styles.md) vary by form. On a timeline the same three are called Chronicle, Blueprint and Ink.
+
+Inspect the reader on desktop and phone, including the paired timeline and map, active routes and overlays. Use `--select 'journey=NAME#1'` for the first trip under that name. If a character leads several volumes, `--select 'visit=ID'` selects a particular stop by its full visit ID. Use the canonical ID in `place=ID`. Answer these ten questions in writing every round.
 
 1. **Five-second structure:** What structure, axis, or spatial layout reads first at framed-print distance (A3/A2/A1/24×36)?
 2. **Museum-print coherence:** Does the plate belong unmistakably to Mythograph’s shared archival visual language across all stock styles (including monochrome Ink), with zero storybook chiaroscuro, cartoon dioramas, or bespoke aesthetic drift?
@@ -113,7 +116,7 @@ Render the sheet in **all stock styles** (Parchment/Chronicle/Folio/Pedigree, Re
 4. **Typographic legibility:** Do any labels touch, sit over a line, shrink below legible print/laptop size, or become ambiguous about which mark they name?
 5. **Traceability:** Can you follow every route, link, overlay, or progression cleanly from start to finish without visual tangles?
 6. **Canonical completeness and truth:** What would a careful reader of the book say is missing, inaccurate, or speculative? Are textual doubts kept out of the visual plate?
-7. **Tier compliance & layering:** On Tier 1 timelines, are 2D axes explicit, zoom tiers clean, and 100% of events place-linked (`place_ids[]`)? On Tier 2 maps/cutaways, is the resting base plate strictly reference-only with toggleable `geography.overlays[]` and unbroken solo routes + `character_groups`?
+7. **Tier compliance & layering:** On Tier 1 timelines, are 2D axes explicit, zoom tiers clean, and 100% of located events place-linked (`place_ids[]`)? On Tier 2 maps/cutaways, is the resting base plate strictly reference-only with toggleable `geography.overlays[]` and unbroken solo routes + `character_groups`?
 8. **Reader & side-by-side behavior:** Do selections, overlays, volume filters, and side-by-side timeline ↔ map highlights work cleanly on both desktop and phone?
 9. **Beside its siblings:** Put the plate next to every other one that shows the same places. Name three places on both: do they lie the same way from one another? Can a reader tell from the plate alone which way it looks?
 10. **Measured:** Take two lengths on the plate, two distances of the scale bar or two gaps on the ruler. Does the book agree, or does the plate say that it is not to scale? Are the places where the story stops most often named at rest?
@@ -166,7 +169,7 @@ python3 tools/shots.py <id> --reader --select "journey=<name>"
 
 - [ ] Sheet belongs to its exact canonical tier (`timeline`, `atlas`, `relations`, or `structure`) and carries zero speculative content (`epistemic_thread_ids`, `hypothesis_ids`, or `hypotheses`).
 - [ ] All stock styles (including monochrome Ink) read cleanly at framed-print and desktop/phone sizes.
-- [ ] Tier 1 timelines use explicit 2D multi-axis projections, 3-tier semantic zoom, and 100% `place_ids[]` linkage.
+- [ ] Tier 1 timelines use explicit 2D multi-axis projections, 3-tier semantic zoom, and `place_ids[]` linkage for every located event.
 - [ ] Tier 2 maps and cutaways keep reference-only resting plates with dynamic `geography.overlays[]`, unbroken solo routes, and `character_groups`.
 - [ ] It agrees with every sibling that shows the same places or times, and says at rest which way it is cut or what its ruler measures.
 - [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, `check-fitness.js`, `check-ground.js --sheet` and `check-clock.js --sheet` pass.

@@ -144,6 +144,12 @@ function drawSurfaceGroundLine() {
 function drawSurfaceParkLandmarks() {
   // 1. GROVE OF FLOWERING PLUMS & MONUMENTAL WHITE STATUE (multi-lobed asymmetrical plum trees!)
   const gyPlum = groundY(144);
+  // One continuous garden. The end of the rule sits above the grove
+  // where the procession enters, not at the small marker by the fountain.
+  const gardenRule = group(
+    K.line([[147, 111], [147, 102], [412, 102]], 0.85),
+    K.line([[660, 102], [1000, 102], [1000, 111]], 0.85),
+  );
   const plumGrove = group(
     sculptedTree(58, groundY(58) + 2, { h: 44, spread: 26, leaf: PAL.plumMid, lit: PAL.plumLit, shd: PAL.plumDk, seed: 101 }),
     sculptedTree(96, groundY(96) + 2, { h: 36, spread: 21, leaf: PAL.plumMid, lit: PAL.plumLit, shd: PAL.plumDk, seed: 107 }),
@@ -276,19 +282,18 @@ function drawSurfaceParkLandmarks() {
     shape([[1053, gyAmp - 10], [1074, gyAmp - 28], [1096, gyAmp - 18], [1118, gyAmp - 32], [1139, gyAmp - 10]], "masonry", PAL.stoneMid, "diagonal"),
   );
 
-  // 8. SEVERIAN'S BLUE CHALCEDONY OBELISK & CONCEALED HILLSIDE ENTRY
-  const gyOb = groundY(1296);
+  // Dotted profile of the later monument on the very site of the stage.
   const obelisk = group(
-    shape(box(1272, gyOb - 4, 48, 6), "masonry", PAL.stoneMid, null),
-    shape(box(1278, gyOb - 9, 36, 5), "masonry", PAL.stoneLit, null),
-    shape([[1285, gyOb - 9], [1289, gyOb - 66], [1296, gyOb - 76], [1303, gyOb - 66], [1307, gyOb - 9]], "glass", PAL.chalcedonyMid, null),
-    facet([[1289, gyOb - 66], [1296, gyOb - 76], [1295, gyOb - 9], [1286, gyOb - 9]], PAL.chalcedonyLit, false),
-    shape(box(1292, gyOb - 24, 8, 15), "interior", PAL.stoneDk, null),
+    K.line([[1076, 252], [1076, 246], [1084, 246], [1089, 186], [1096, 175],
+      [1103, 186], [1108, 246], [1116, 246], [1116, 252], [1076, 252]], 1.8, "cable"),
+    K.line([[1089, 186], [1103, 186]], 1.4, "cable"),
+    K.line([[1034, 174], [1052, 208]], 0.85),
+    K.line([[1107, 184], [1122, 159], [1136, 159]], 0.85),
     sculptedTree(1344, groundY(1344) + 2, { h: 39, spread: 23, leaf: PAL.leafMd, lit: PAL.leafLt, shd: PAL.leafDk, seed: 607 }),
     shape(opening(1324, groundY(1328) - 14, 12, 16, "round"), "interior", PAL.stoneDk, null),
   );
 
-  return group(plumGrove, gateOfTrees, greenRoom, orchard, gardenRiver, landscapedGardens, amphitheater, obelisk);
+  return group(gardenRule, plumGrove, gateOfTrees, greenRoom, orchard, gardenRiver, landscapedGardens, amphitheater, obelisk);
 }
 
 module.exports = {

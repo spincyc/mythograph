@@ -3,18 +3,21 @@
 
     python3 tools/shots.py coldfire
     python3 tools/shots.py coldfire --reader --contact --select "journey=Black Sun Rising"
+    python3 tools/shots.py solar-whorl --reader --select "with=solar-cycle-timeline"
     python3 tools/shots.py coldfire --only plate --styles relief --crop 700,0,350,240
     python3 tools/shots.py --spec data/coldfire/map.json --only plate
 
-For each sheet the pack holds the plate in every style, four enlarged quarters
-of the first style and, with --reader, the live reader at the size of a desk
+For each sheet the pack holds the plate and its four enlarged quarters
+in every style and, with --reader, the live reader at the size of a desk
 and of a phone, at rest and with each --select applied. --contact adds one
 picture that shows the whole pack. A pack.json beside the pictures lists every
 file with its size, and every problem.
 
-A selection is node=ID, event=ID, item=ID, visit=ID, place=NAME, journey=NAME
+A selection is node=ID, event=ID, item=ID, visit=ID, place=ID, journey=NAME
 or another key of the reader's address. A tour opens at its first stop, journey=NAME#4
-at its fourth, and journey=NAME#4-9 makes six pictures. The tool fails when the reader does not
+at its fourth, and journey=NAME#4-9 makes six pictures. A name opens the first matching
+tour. For a later volume use its full visit ID, as in visit=ns5-sev/blue-chalcedony-obelisk.
+The tool fails when the reader does not
 open it, when the traveller is not on the road, or when nothing on the page
 changes. It then prints the selections that come nearest.
 
@@ -45,6 +48,7 @@ import time
 from collections import deque
 from pathlib import Path
 from tempfile import TemporaryDirectory, gettempdir
+from urllib.parse import parse_qs
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -76,7 +80,8 @@ const out = worlds.map(w => {
   const names = Object.keys(w.styles);
   const first = plateStyle(w);
   const wanted = styles.length ? names.filter(n => styles.includes(n)) : [first, ...names.filter(n => n !== first)];
-  if (!wanted.length) throw Error(`No such style on ${w.id}. Choose from ${names.join(", ")}`);
+  const unknown = styles.filter(n => !names.includes(n));
+  if (unknown.length || !wanted.length) throw Error(`Unknown style ${unknown.join(", ")} on ${w.id}. Choose from ${names.join(", ")}`);
   return { id: w.id, drawings: wanted.map(style => {
     const p = map.plate({ ...w, assets: shared }, style);
     return { style, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style><![CDATA[${shared.font}]]></style>${p.ground}${p.labels}</svg>` };
@@ -122,7 +127,11 @@ PICKS = """(() => {
 
 # A journey has no address of its own, so it is started as the reader's own list starts it.
 SELECT = """(async pick => {
-  if (!pick.startsWith('journey=')) return { opened: await _MR.openReading('#' + _MR.data.id + '?' + pick) === true };
+  if (!pick.startsWith('journey=')) {
+    const opened = await _MR.openReading('#' + _MR.data.id + '?' + pick) === true;
+    const partner = new URLSearchParams(pick).get('with');
+    return partner ? { opened, partner: _MR.splitActive ? _MR.splitSheetId : null } : { opened };
+  }
   const [, name, stop = 1] = pick.match(/^journey=(.*?)(?:#(\\d+))?$/);
   for (const book of _MR.data.books) for (const route of book.routes) {
     if (route.name !== name) continue;
@@ -173,7 +182,10 @@ def node(script, options):
     done = subprocess.run(["node", "-e", script, json.dumps(options)], cwd=root, env=env,
                           capture_output=True, encoding="utf-8")
     if done.returncode:
-        raise SystemExit(done.stderr.strip().splitlines()[-1] if done.stderr.strip() else "drawing failed")
+        lines = done.stderr.strip().splitlines()
+        # Node ends a stack trace with its version, far below the actual error.
+        message = next((s for s in lines if re.match(r"^\w*Error( \[.*?\])?:", s)), None)
+        raise SystemExit(message or (lines[-1] if lines else "drawing failed"))
     return json.loads(done.stdout)
 
 
@@ -335,8 +347,8 @@ def plates(cameras, args, out):
 
         jobs = []
         for sheet in sheets:
-            for i, drawing in enumerate(sheet["drawings"]):
-                quarters = QUARTERS.items() if i == 0 and not args.no_quarters else ()
+            for drawing in sheet["drawings"]:
+                quarters = () if args.no_quarters else QUARTERS.items()
                 jobs.append(shoot(drawing, f"{sheet['id']}-{drawing['style']}", [
                     ("", (0, 0, 1400, 960)), *((f"-{name}", crop) for name, crop in quarters),
                     *((f"-crop-{'-'.join(f'{n:g}' for n in crop)}", crop) for crop in args.crop)]))
@@ -366,6 +378,11 @@ def alike(a, b):
     return sum(changed[17:]) < 60
 
 
+def companion(pick):
+    """The requested split pane, including selections like event=ID&with=MAP."""
+    return None if pick.startswith("journey=") else parse_qs(pick).get("with", [None])[0]
+
+
 def judge(shot, rest, out):
     """What is wrong with one picture of the reader, or None."""
     pick = shot.get("select")
@@ -377,6 +394,8 @@ def judge(shot, rest, out):
         return None
     if not shot["opened"]:
         return f"{pick}: the tour ends with stop {shot['last']}" if shot.get("last") else f"the sheet has no {pick}"
+    if (partner := companion(pick)) and shot.get("partner") != partner:
+        return f"{pick}: expected {partner} in the other pane, got {shot.get('partner') or 'no pane'}"
     if pick.startswith("journey=") and not shot["traveller"]:
         return f"{pick} opened, and no traveller is on the road"
     if alike(out / shot["file"], out / rest["file"]):
@@ -475,10 +494,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sheets", nargs="*", metavar="sheet", help="sheet IDs, such as treasure-island")
     ap.add_argument("--spec", help="draw a map.json of your own (plates only)")
-    ap.add_argument("--styles", default="", help="comma-separated: parchment, relief, ink (default all)")
+    ap.add_argument("--styles", default="", help="comma-separated IDs parchment, relief, ink (default all). See docs/styles.md for their names on each form.")
     ap.add_argument("--only", choices=("plate", "reader"), help="capture one half of the pack")
     ap.add_argument("--reader", action="store_true", help="also open each sheet in the live reader")
-    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID, journey=NAME or journey=NAME#4-9 (repeat)")
+    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID, visit=ID, journey=NAME or journey=NAME#4-9 (repeat)")
     ap.add_argument("--crop", action="append", default=[], type=box, metavar="X,Y,W,H", help="extra enlargement (repeat)")
     ap.add_argument("--no-quarters", action="store_true", help="skip the four enlarged quarters")
     ap.add_argument("--contact", action="store_true", help="also put the whole pack on one picture, contact.png")
@@ -504,11 +523,18 @@ def main():
 
     os.nice(10)
     pack = []
-    many = len(args.sheets or [1]) * ((args.only != "reader") * ((len(args.styles) or 3) + (0 if args.no_quarters else 4) + 3 * len(args.crop)) + live * 2 * (1 + len(args.select)))
+    per_style = 1 + (0 if args.no_quarters else len(QUARTERS)) + len(args.crop)
+    many = len(args.sheets or [1]) * ((args.only != "reader") * (len(args.styles) or 3) * per_style + live * 2 * (1 + len(args.select)))
     small = many <= 8
     with turn(small=small), TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:
         started = time.time()
-        building = build_site(site, args.sheets) if live else None
+        if live:
+            partners = [p for pick in args.select if (p := companion(pick))]
+            if any(not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", p) for p in partners):
+                ap.error("with= needs a sheet ID")
+            building = build_site(site, list(dict.fromkeys(args.sheets + partners)))
+        else:
+            building = None
         cameras = [Camera(cdp) for _ in range(max(1, args.tabs))]
         try:
             if args.only != "reader":

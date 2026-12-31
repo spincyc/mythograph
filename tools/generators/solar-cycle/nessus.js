@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pure visual cartographic renderer for Tier 1 canonical city map: `solar-nessus`
+// Pure visual cartographic renderer for Tier 2 canonical city map: `solar-nessus`
 // (Nessus & the Citadel, standard 3).
 // Resting plate renders ONLY the timeless reference urban survey (River Gyoll, bridges,
 // Citadel starship-hull towers & curtain wall, Botanic Gardens faceted crystal tholus,
@@ -13,7 +13,6 @@ const { weigh } = require("../../kit/write");
 const { sheetWords, tagSheet, tellNames, placeTier } = require("../../kit/source");
 const {
   getGroup,
-  getSheet,
   resolveSheetDir,
   buildSourceIndex,
   scopeFilter,
@@ -58,47 +57,45 @@ const ROUTE_TINT = {
   "nessus-two-ages": "#3d4c7a",
 };
 
-// Resting engraved titles (>= 15u at rest; major districts/river/wall/citadel >= 17u!)
-// Atrium of Time sits cleanly INSIDE the Citadel wall; Blue Dimarchi labeled at rest;
-// Piteous Gate sits cleanly over dry hills >160u west of Gyoll.
+// Resting labels move with the places they name.
 const REST_TITLES = {
   // Major districts, river, wall & stronghold (>= 17u)
-  nessus: { at: [452, 444], size: 19.5, kind: "polity" },
-  "citadel-of-nessus": { at: [978, 774], size: 18.5, kind: "polity" },
-  "wall-of-nessus": { at: [534, 134], size: 18, kind: "polity", angle: -4 },
-  "southern-ruins-of-nessus": { at: [248, 774], size: 17, kind: "region", wrap: 16 },
-  "algedonic-quarter": { at: [898, 838], size: 17, kind: "region", wrap: 12 },
-  "botanic-gardens": { at: [804, 434], size: 17, kind: "plain" },
-  "sanguinary-field": { at: [364, 294], size: 17, kind: "plain" },
+  nessus: { offset: [-44, 0], size: 19.5, kind: "polity" },
+  "citadel-of-nessus": { offset: [16, 118], size: 18.5, kind: "polity" },
+  "wall-of-nessus": { offset: [42, -44], size: 18, kind: "polity", angle: -7 },
+  "southern-ruins-of-nessus": { offset: [-44, 37], size: 17, kind: "region", wrap: 16 },
+  "algedonic-quarter": { offset: [-126, 22], size: 17, kind: "region", wrap: 12 },
+  "botanic-gardens": { offset: [-19, -58], size: 17, kind: "plain", wrap: 8 },
+  "sanguinary-field": { offset: [-80, 2], size: 17, kind: "plain" },
 
   // Major named Citadel towers, precincts & city landmarks (>= 15u)
-  "matachin-tower": { at: [794, 616], size: 15.6, kind: "plain" },
-  "bear-tower": { at: [792, 688], size: 15.5, kind: "plain" },
-  "witches-keep": { at: [1004, 518], size: 15.5, kind: "plain" },
-  "atrium-of-time": { at: [1092, 668], size: 15, kind: "plain", wrap: 10 }, // INSIDE Citadel wall!
-  "citadel-library": { at: [1252, 686], size: 15.5, kind: "plain", wrap: 16 },
-  "citadel-necropolis": { at: [824, 476], size: 16, kind: "plain" },
-  "house-azure": { at: [1186, 824], size: 15.8, kind: "plain" },
-  "cathedral-of-nessus": { at: [1266, 444], size: 15.5, kind: "plain", wrap: 18 },
-  "blue-dimarchi-fortress": { at: [460, 212], size: 15, kind: "plain", wrap: 22 },
-  "piteous-gate": { at: [826, 98], size: 16.5, kind: "polity" },
-  "beech-copse-camp": { at: [722, 246], size: 15.5, kind: "plain" },
-  "inn-of-lost-loves": { at: [396, 376], size: 15.5, kind: "plain" },
-  "ctesiphons-cross": { at: [598, 378], size: 15.5, kind: "plain" },
-  "rag-shop": { at: [426, 532], size: 15.5, kind: "plain" },
-  "western-nessus-inn": { at: [552, 588], size: 15.5, kind: "plain" },
-  "cathedral-of-the-pelerines": { at: [224, 424], size: 15.5, kind: "plain", wrap: 16 },
-  "gates-of-sorrowing-and-praise": { at: [604, 928], size: 15.5, kind: "plain" },
+  "matachin-tower": { offset: [-96, -35], size: 15.6, kind: "plain" },
+  "illuminated-bridge": { offset: [-69, -47], size: 15.5, kind: "plain", wrap: 18 },
+  "old-yard": { offset: [1, 28], size: 15, kind: "plain" },
+  "great-keep": { offset: [-4, -22], size: 15, kind: "plain" },
+  "bear-tower": { offset: [-76, 8], size: 15.5, kind: "plain" },
+  "witches-keep": { offset: [32, -50], size: 15.5, kind: "plain" },
+  "atrium-of-time": { offset: [-6, 44], size: 15, kind: "plain", wrap: 10 }, // INSIDE Citadel wall!
+  "citadel-library": { offset: [104, -46], size: 15.5, kind: "plain", wrap: 16 },
+  "citadel-necropolis": { offset: [-12, -38], size: 16, kind: "plain" },
+  "house-azure": { offset: [-12, 32], size: 15.8, kind: "plain" },
+  "cathedral-of-nessus": { offset: [74, 32], size: 15.5, kind: "plain", wrap: 18 },
+  "blue-dimarchi-fortress": { offset: [-110, 20], size: 15, kind: "plain", wrap: 22 },
+  "piteous-gate": { offset: [0, -36], size: 16.5, kind: "polity" },
+  "beech-copse-camp": { offset: [-26, 43], size: 15.5, kind: "plain" },
+  "inn-of-lost-loves": { offset: [-72, 14], size: 15.5, kind: "plain" },
+  "ctesiphons-cross": { offset: [62, -26], size: 15.5, kind: "plain" },
+  "rag-shop": { offset: [8, 34], size: 15.5, kind: "plain" },
+  "western-nessus-inn": { offset: [-31, 43], size: 15.5, kind: "plain" },
+  "cathedral-of-the-pelerines": { offset: [-92, 0], size: 15.5, kind: "plain", wrap: 16 },
+  "gates-of-sorrowing-and-praise": { offset: [0, 32], size: 15.5, kind: "plain" },
 };
 
-// Zoomed-in architectural details revealed smoothly on zoom (minZoom 1.65..2.35),
-// kept within 20u of marker so labels.js honors exact offsets clear of dark fins, walls & piers!
+// Minor details appear with magnification.
 const DETAIL_ZOOM = {
-  "illuminated-bridge": [1.65, "bridge", [-14, -14]],
   "water-way": [1.75, "port", [14, 12]],
   "adamnian-steps": [1.75, "pass", [-12, 14]],
   "ancient-pier-southern-nessus": [1.7, "port", [12, 8]],
-  "old-yard": [1.95, "landmark", [0, -14]],
   "grand-court": [1.95, "landmark", [0, 14]],
   barbican: [1.9, "fort", [-12, -12]],
   "broken-court": [2.05, "ruin", [0, -10]],
@@ -106,10 +103,9 @@ const DETAIL_ZOOM = {
   "corpse-door": [2.05, "pass", [-12, -8]],
   "matachin-oubliette": [2.2, "ruin", [10, 8]],
   "theclas-cell": [2.35, "landmark", [10, 4]],
-  "great-keep": [1.95, "fort", [14, -14]],
   "bell-keep": [2.1, "fort", [12, 8]],
-  "jungle-garden": [2.15, "landmark", [12, -8]],
-  "garden-of-endless-sleep": [2.15, "landmark", [-12, 14]],
+  "jungle-garden": [2.15, "landmark", [-12, -10]],
+  "garden-of-endless-sleep": [2.15, "landmark", [-12, 23]],
   "argosy-street": [1.85, "town", [-10, 10]],
 };
 
@@ -128,28 +124,24 @@ const TOUR_STOP_PLACE = {
   "nes-ns5/sunken": "citadel-necropolis",
 };
 
-// Polish upstream raw itinerary stubs & templated notes cleanly into reader-ready prose via sheet wording.captions
+// Sheet wording prepared for the visits with short source notes.
 const NOTE_POLISH_KEY = {
-  "Exiting Through the Necropolis and City Streets.": "note-exiting-necropolis",
-  "Retracing Boyhood Footprints Below the Oubliette.": "note-retracing-footprints",
-  "Scuffle at the Citadel Barbican.": "note-barbican-scuffle",
-  "The apprentice’s extra food and brass tokens.": "note-ymar-food",
-  "Eata’s Account of Flight, Smuggling, and Exile.": "note-eata-account",
+  "severian/ch37-living-edge-of-nessus": "note-exiting-necropolis",
+  "severian/ch37-gyoll-river": "note-dipping-lugger",
+  "severian/ch38-citadel-of-nessus": "note-retracing-footprints",
+  "citadel-barbican-garrison/ch33-citadel-of-nessus": "note-barbican-scuffle",
+  "ymar/ch37-matachin-tower": "note-ymar-food",
+  "eata/ch46-smuggling-site-south-of-citadel-hill": "note-eata-account",
 };
 
-function cleanVisitNote(rawNote, say) {
+function cleanVisitNote(rawNote) {
   let text = String(rawNote || "").trim();
   // Strip templated "Character at Place (Ch. X, p. Y):" prefixes cleanly
   text = text.replace(/^[^:]{3,115}\bat\s+[^:]{2,95}:\s*/i, "");
-  // Remove leaked internal paragraph-break note ("before p 36")
-  if (/;\s*disembarkation is omitted across the break before p\s*\d+\.?/i.test(text)) {
-    return say("note-dipping-lugger");
-  }
   text = text.replace(/\s*\(Ch\.\s*\d+[^)]*\)/gi, "");
   text = text.replace(/\bdossiers\b/g, "files").replace(/\bdossier\b/g, "file");
   text = text.replace(/\*([^*]+)\*/g, "$1");
   text = curly(text);
-  if (NOTE_POLISH_KEY[text]) text = say(NOTE_POLISH_KEY[text]);
   if (text && /^[a-z]/.test(text)) text = text[0].toUpperCase() + text.slice(1);
   return shortNote(text, 42);
 }
@@ -157,15 +149,16 @@ function cleanVisitNote(rawNote, say) {
 function cleanVisitLabel(rawLabel, visitId, say) {
   let text = curly(String(rawLabel || "").trim()).replace(/\*([^*]+)\*/g, "$1");
   const overrides = {
-    "citadel-barbican-garrison/ch33-citadel-of-nessus": "Scuffle at the Citadel Barbican",
+    "citadel-barbican-garrison/ch33-citadel-of-nessus": say("label-scuffle"),
     "severian/ch37-living-edge-of-nessus": say("label-squalid-streets"),
-    "severian/ch38-citadel-of-nessus": "Dark maze of tunnels",
+    "severian/ch38-citadel-of-nessus": say("label-dark-maze"),
     "ymar/ch37-matachin-tower": say("label-ymar-corridor"),
+    "ns1-talos/piteous-gate": say("label-fourth-passage"),
+    "ymar/ch36-matachin-tower": say("label-departure"),
+    "eata/ch46-matachin-tower": say("label-departure"),
     "captain-hadelin/ch37-matachin-tower": say("label-hadelin-corridor"),
   };
   if (visitId && overrides[visitId]) text = overrides[visitId];
-  if (text === "Fourth passage of the City Wall") text = say("label-fourth-passage");
-  text = text.replace(/^From Matachin Tower$/, "Departure from Matachin Tower");
   if (text && /^[a-z]/.test(text)) text = text[0].toUpperCase() + text.slice(1);
   return shortLabel(text);
 }
@@ -174,7 +167,7 @@ const isBoilerplateStyle = (note) => /^[^:]{3,115}\bat\s+[^:]{2,95}:/i.test(Stri
 
 function buildNessusSpec() {
   const groupData = getGroup();
-  const { sheet } = getSheet(SHEET_ID);
+  const sheet = groupData.sheets[SHEET_ID];
   const { say } = sheetWords(groupData, SHEET_ID);
   const geoSrc = buildSourceIndex(groupData, sheet.sources);
 
@@ -186,13 +179,12 @@ function buildNessusSpec() {
   // Clean <=7-word display caption for the southern pier while preserving canonical place id mapping!
   const pierDisplayName = curly(say("ancient-pier-name"));
   const nameOf = (pid) => (pid === "ancient-pier-southern-nessus" ? pierDisplayName : curly(placeById.get(pid).name));
-  const scopeSet = new Set(sheet.scope.place_ids);
 
   const projectPlace = (pid) => {
     const seen = new Set();
     let cur = pid;
     while (cur && !seen.has(cur)) {
-      if (scopeSet.has(cur) && G.SPOT[cur]) return cur;
+      if (G.SPOT[cur]) return cur;
       seen.add(cur);
       cur = groupData.byId.places.get(cur)?.within_id;
     }
@@ -246,7 +238,7 @@ function buildNessusSpec() {
           place: v.place,
           label: cleanVisitLabel(v.label || v.place, vid, say),
           locator: v.locator,
-          note: cleanVisitNote(v.note, say),
+          note: NOTE_POLISH_KEY[vid] ? say(NOTE_POLISH_KEY[vid]) : cleanVisitNote(v.note),
           refs: bSrc.refs(v.refs),
         };
       });
@@ -266,7 +258,7 @@ function buildNessusSpec() {
       }
 
       const routeRefs = [...new Set([...bSrc.refs(r.refs || []), ...visits.flatMap((v) => v.refs)])];
-      const rNote = cleanVisitNote(r.note || visits[0]?.note || "", say);
+      const rNote = cleanVisitNote(r.note || visits[0]?.note || "");
       routes.push({
         name: rName,
         ...(r.major ? { major: true } : {}),
@@ -291,7 +283,7 @@ function buildNessusSpec() {
           place: nameOf(pid),
           label: cleanVisitLabel(s.label || ev?.name || nameOf(pid), s.id, say),
           locator: s.locator || ev?.locator,
-          note: cleanVisitNote(s.note || ev?.note || "", say),
+          note: cleanVisitNote(s.note || ev?.note || ""),
           refs: bSrc.refs(s.refs || ev?.refs || []),
         };
       });
@@ -303,7 +295,7 @@ function buildNessusSpec() {
         name: tName,
         ...(tour.major ? { major: true } : {}),
         tint: ROUTE_TINT[tour.id] || "#5a3240",
-        note: cleanVisitNote(tour.note, say),
+        note: cleanVisitNote(tour.note),
         refs: [...new Set(visits.flatMap((v) => v.refs))],
         stops: visits.map((v) => v.place),
         visits,
@@ -364,7 +356,7 @@ function buildNessusSpec() {
     if (isRestTitled) {
       const spec = REST_TITLES[p.id];
       titles[pname] = {
-        at: spec.at,
+        at: [at[0] + spec.offset[0], at[1] + spec.offset[1]],
         size: spec.size,
         kind: spec.kind,
         ...(spec.angle !== undefined ? { angle: spec.angle } : {}),
@@ -373,13 +365,11 @@ function buildNessusSpec() {
     }
   }
 
-  // On a zoomed-in urban survey, `Nessus` (west-bank urban heart, x=498) and `Citadel of Nessus`
-  // (eastern fortified hill, x=962) are distinct separated districts 465u apart, so we only record
-  // true colocated containment (rooms inside towers/gardens) in `places.within` — ensuring Book 3
-  // routes (`Nessus -> Citadel of Nessus -> Matachin Tower`) draw their full Typhon-era march cleanly!
+  // Collapse only short moves within a building or garden. Keep street
+  // approaches such as the walk from the pier to the ruins.
   for (const p of scopedPlaces) {
     if (!p.within_id) continue;
-    if (p.within_id === "nessus" || p.within_id === "citadel-of-nessus") continue;
+    if (!["matachin-tower", "matachin-oubliette", "botanic-gardens"].includes(p.within_id)) continue;
     const parent = placeById.get(p.within_id);
     if (!parent || parent.id === p.id) continue;
     const cname = nameOf(p.id), pname = nameOf(parent.id);
@@ -460,7 +450,7 @@ function buildNessusSpec() {
         name: gLabel,
         ...(grp.entity_id ? { entity_id: grp.entity_id } : {}),
         tint: ROUTE_TINT[grp.id] || "#5a4638",
-        note: cleanVisitNote(grp.note, say),
+        note: cleanVisitNote(grp.note),
         refs: refs.length ? refs : [0],
         stops,
         members,
@@ -468,19 +458,17 @@ function buildNessusSpec() {
     });
   }
 
-  const regions = {
-    "Citadel of Nessus": [786, 470, 480, 314],
-    "Nessus & Gyoll": [132, 210, 1152, 694],
-    "Botanic Gardens & Western Wards": [240, 344, 580, 294],
-    "Sanguinary Field & Piteous Gate": [306, 78, 616, 310],
-    "Southern Ruins & Algedonic Quarter": [132, 636, 1126, 304],
+  const regions = {};
+  const frames = {
+    "citadel-of-nessus": [720, 452, 620, 338],
+    "nessus-and-gyoll": [104, 90, 1236, 850],
   };
-  for (const reg of scopedRegions) {
-    const rname = curly(reg.name);
-    if (!regions[rname]) regions[rname] = [140, 120, 1120, 780];
-  }
+  for (const reg of scopedRegions) regions[curly(reg.name)] = frames[reg.id];
+  regions[say("region-botanic")] = [240, 344, 580, 294];
+  regions[say("region-wall")] = [92, 66, 850, 324];
+  regions[say("region-ruins")] = [132, 636, 1126, 304];
 
-  // Passages (strictly gate-respecting, bridge-respecting, wall-safe!)
+  // Passages follow the same gates and bridges as the street plan.
   const connByPair = new Map();
   for (const c of scopedConns) {
     const f = nameOf(c.from_id || c.from) || curly(c.from);
@@ -517,11 +505,14 @@ function buildNessusSpec() {
     passages.push({ from, to, directed: true, break: brk, names: [...names] });
   }
 
-  const WATER_PLACES = new Set([
-    nameOf("gyoll-river"),
-    nameOf("ancient-pier-southern-nessus"),
-    nameOf("southern-ruins-of-nessus"),
-  ]);
+  // The walk inland from the pier precedes the return up Gyoll. Include
+  // both legs of the lugger trip, whose inland destination is the inn.
+  const waterLegs = [
+    ["ancient-pier-southern-nessus", "gyoll-river"],
+    ["southern-ruins-of-nessus", "gyoll-river"],
+    ["gyoll-river", "inn-of-lost-loves"],
+    ["inn-of-lost-loves", "southern-ruins-of-nessus"],
+  ].map((pair) => pair.map(nameOf));
   for (const [, r] of allRoutesWithBook) {
     for (let i = 1; i < r.stops.length; i++) {
       const from = r.stops[i - 1], to = r.stops[i];
@@ -531,7 +522,7 @@ function buildNessusSpec() {
       if (coveredDefault.has(fwd)) continue;
 
       const conn = connByPair.get(fwd);
-      const isRiver = conn?.mode === "river" || (WATER_PLACES.has(from) && WATER_PLACES.has(to));
+      const isRiver = conn?.mode === "river" || waterLegs.some((leg) => leg.includes(from) && leg.includes(to));
       const mode = conn?.mode === "portal" ? "portal" : isRiver ? "river" : "land";
       const a = coordByName.get(from), b = coordByName.get(to);
       const via = isRiver ? router.riverWay(a, b) : router.walk(a, b);

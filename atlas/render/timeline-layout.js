@@ -7419,10 +7419,13 @@ const AtlasTimelineLayout = ((base) => {
     return round(col.x0 + 8 + u * (col.x1 - col.x0 - 16));
   }
 
+  // An alternative can name another scene. Keep it distinct from the date or duration.
+  const writtenDate = ev => [ev.date, ev.altDate && `Other reading — ${ev.altDate}`].filter(Boolean).join(" · ");
+
   // The words of one event beside its mark: right if they fit there, else left.
   function eventLabel(ev, col) {
     const size = ev.major ? 13.5 : 12;
-    const written = [ev.date, ev.altDate && `or ${ev.altDate}`].filter(Boolean).join(" ");
+    const written = writtenDate(ev);
     // A very crowded era keeps its dates for a closer view, the lesser ones first.
     const later = written && (col.close >= 3 || (col.close === 2 && !ev.major && !ev.altDate));
     const date = later ? "" : written;
@@ -7457,7 +7460,8 @@ const AtlasTimelineLayout = ((base) => {
   function eventNeedsWidth(ev, col) {
     const size = ev.major ? 13.5 : 12;
     let w = Math.max(54, typeW(ev.name, size, { bold: true }) / 3);
-    while (w < 260 && !(fitWords(ev.name, w, size, { bold: true }) && (!ev.date || fitWords(ev.date + (ev.altDate ? ` or ${ev.altDate}` : ""), w, REST_TYPE, { italic: true })))) w += 6;
+    const date = writtenDate(ev);
+    while (w < 260 && !(fitWords(ev.name, w, size, { bold: true }) && (!date || fitWords(date, w, REST_TYPE, { italic: true })))) w += 6;
     const u = clamp((ev.t - col.t0) / (col.t1 - col.t0 || 1), 0, 1);
     return (w + 12) / Math.max(u, 1 - u) + 16;
   }

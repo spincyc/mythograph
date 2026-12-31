@@ -12,21 +12,27 @@
   "tier": "atlas",
   "canon_only": true,
   "reader_question": "How do Sun Street, Viron Market, Palatine Hill, the Juzgado, Blood’s Villa, and Lake Limna lay out on foot across Viron’s rise and ruin?",
-  "idea": "An engraved civic plan of Viron spreading from Sun Street Manteion, Orchid’s Yellow House, and Viron Market up Palatine Hill to Caldé’s Palace, Grand Manteion, and Juzgado, and down to Blood’s Villa and Lake Limna.",
+  "idea": "An engraved plan of the climb from Sun Street and Viron Market to the Palatine, with Blood’s Villa to the north and Lake Limna to the south.",
+  "axes": {
+    "across": "E",
+    "down": "S"
+  },
   "recommended_form": "city",
-  "note": "Reference-only urban survey of Viron and lakeside Limna from Sun Street Quarter, the Orilla, and Viron Market up Gold Street and Cage Street to the Alambrera, Juzgado, Palatine Hill, Caldé’s Palace, Grand Manteion, and Ermine’s, extending outward to Blood’s Villa, Endroad, and the Shrine of Scylla on Lake Limna. Lake Limna lies south of Viron following the four Long Sun volumes rather than Horn’s reversed recollection in On Blue’s Waters Ch. 14. Minor alleys are conjecture; solo routes and faction groups layer dynamically in the reader.",
+  "note": "Sun Street cuts east across Viron’s diagonal lanes. From the cenoby Marble sees the Orilla to the south and Lake Limna beyond it. Horn remembers the lake on the other side of Viron in On Blue’s Waters, chapter 14. This plan follows Marble’s view and the journeys in the Long Sun books. Blood’s Villa lies north of town. The Orilla is eight streets from the manteion. Its exact position, the other addresses, the street plan and the shoreline are estimates. The countryside is compressed. Underground journeys leave the plan at the tunnel mouths.",
   "all_estimated": true,
   "wording": {
     "captions": {
       "sheet-name": "Viron & Lake Limna",
       "series-author": "The Solar Cycle · Gene Wolfe",
-      "scale-note": "Schematic survey · minor alleys estimated",
+      "scale-note": "Sites and streets estimated · Not to scale",
       "key-civic": "Palaces, temples & civic halls",
-      "key-quarters": "Engraved urban quarters",
+      "key-quarters": "City blocks",
       "key-hills": "Palatine terraces & cliffs",
-      "key-estimated": "Estimated precincts & works",
-      "break-tunnels": "Subterranean tunnel passage beneath Viron; not mapped above ground.",
-      "break-offstage": "Intervening travel occurs off-stage outside this civic plan."
+      "key-estimated": "Uncertain locations",
+      "break-tunnels": "The journey continues below ground through the tunnels.",
+      "break-boat": "The walk back to Limna ends at the harbor. The voyage continues by boat.",
+      "break-group": "These stops belong to different journeys.",
+      "break-offstage": "The intervening journey lies outside this plan."
     }
   },
   "sources": [
@@ -109,7 +115,9 @@
     "ss3-ch18",
     "ss3-ch19",
     "ss3-ch20",
-    "ss3-afterword"
+    "ss3-afterword",
+    "ss1-proper-names-in-the-text",
+    "ss1-ch14"
   ],
   "scope": {
     "theater_ids": [
@@ -215,7 +223,10 @@
       "old-cemetery",
       "trivigaunti-camp",
       "the-fisc",
-      "schola"
+      "schola",
+      "trade-street",
+      "wine-street-viron",
+      "viron-corn-exchange"
     ],
     "detail_place_ids": [
       "ball-court",
@@ -233,10 +244,7 @@
       "oratorium-abolitus",
       "lyrichord-room",
       "scyllas-cliff-cavern",
-      "godlings-bridge",
-      "trade-street",
-      "wine-street-viron",
-      "viron-corn-exchange"
+      "godlings-bridge"
     ],
     "connection_ids": [
       "conn-palaestra-ball-court",

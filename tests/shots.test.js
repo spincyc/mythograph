@@ -28,6 +28,15 @@ function scratch(t) {
   return dir;
 }
 
+test("an unknown style beside a valid ID names the problem and available styles", needsPillow, () => {
+  const result = run(["-c", `import sys
+sys.path.insert(0, "tools")
+import shots
+shots.node(shots.DRAW, {"ids": ["urth"], "styles": ["parchment", "chronicle"]})`]);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Unknown style chronicle on urth\. Choose from .*parchment/);
+});
+
 test("a wrong selection is answered with the ones that come nearest", needsPillow, () => {
   const near = beside(`
 picks = [["journey=Damien Vryce", "Damien Vryce"], ["node=gerald_tarrant", "Gerald Tarrant"], ["place=kale", "Kale"]]
@@ -60,6 +69,14 @@ print(json.dumps([shots.judge(s, rest, out) for s in [
 test("a selection names one stop of a tour, or a run of them", needsPillow, t => {
   assert.deepEqual(beside('print(json.dumps([shots.stops(p) for p in ["journey=Chris#3-5", "journey=Chris#3", "journey=Chris", "place=A#1-2", "journey=Chris#1,5-6"]]))', scratch(t)),
     [["journey=Chris#3", "journey=Chris#4", "journey=Chris#5"], ["journey=Chris#3"], ["journey=Chris"], ["place=A#1-2"], ["journey=Chris#1", "journey=Chris#5", "journey=Chris#6"]]);
+});
+
+test("split selections require the requested companion, even if the reader chose a fallback", needsPillow, () => {
+  const result = beside(`
+shot = {"select": "event=exile&with=urth", "opened": True, "ok": True, "errors": [], "partner": "solar-nessus"}
+print(json.dumps([shots.companion(shot["select"]), shots.companion("journey=Silk&with=Horn"), shots.judge(shot, {}, out)]))`);
+  assert.deepEqual(result.slice(0, 2), ["urth", null]);
+  assert.match(result[2], /expected urth .*got solar-nessus/);
 });
 
 test("the stops of one tour share a page", needsPillow, t => {
@@ -102,6 +119,15 @@ for i in range(5):
     files.append(out / f"{i}.png"); Image.new("RGB", (1400, 960), "white").save(files[-1])
 print(json.dumps(list(Image.open(shots.contact(files, out / "contact.png")).size)))`, scratch(t));
   assert.deepEqual(size, [4 * 460, 2 * (330 + 22)]);
+});
+
+test("every requested style has its own four enlargements", needsBrowser, t => {
+  const dir = scratch(t);
+  const r = run(["tools/shots.py", "solar-whorl", "--only", "plate", "--styles", "parchment,ink", "--width", "350", "--out", dir]);
+  assert.equal(r.status, 0, r.stderr);
+  const pack = JSON.parse(fs.readFileSync(path.join(dir, "pack.json")));
+  assert.deepEqual(pack.files.map(f => f.file).sort(), ["parchment", "ink"].flatMap(style =>
+    ["", "-nw", "-ne", "-sw", "-se"].map(crop => `solar-whorl-${style}${crop}.png`)).sort());
 });
 
 test("the pack follows a journey, and fails on one the sheet does not have", needsBrowser, t => {

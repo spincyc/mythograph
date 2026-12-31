@@ -1,14 +1,9 @@
-// Architectural surface elevations for solar-whorl (standard: 3):
-// West Pole bulkhead & reactor rotunda, East Pole Mainframe & Pylon sanctuary,
-// sculpted Mountains That Look at Mountains, General Saba's Airship & Fliers,
-// terraced Viron (Sun Street Manteion -> Alambrera -> Palatine Hill -> Grand Manteion),
-// Blood's Villa, Shrine of Scylla, wave-hatched Lake Limna, Limna, and Endroad.
-// Strictly reference-only: ZERO K.belongs() story layers, ZERO neon glow pools.
+// Local engravings, positioned by the same projected anchors as the reader.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const { PAL, SUN_Y, floorY } = require("./whorl-shell");
+const { PAL } = require("./whorl-shell");
 const { group, place, smooth, rough, ribbon, ring, arc, box, times, dice, shade, shape, line, opening, heightAt } = K;
 const { facet, pen, strokes, joined } = P;
 
@@ -103,48 +98,31 @@ function batteredVault(x, y, w, h, batter = 5, { spring = 0.44, n = 12 } = {}) {
   ];
 }
 
-// Layer 5: Vaulted West Pole Bulkhead, Reactor Rotunda & Docked Orbital Lander.
-function drawWestPoleBulkhead() {
-  const parts = [];
-
-  const wallOuter = smooth([[190, 224], [124, 286], [86, 376], [78, 466], [94, 562], [138, 646], [202, 704]], 16);
-  const wallInner = smooth([[198, 264], [174, 344], [170, 466], [184, 568], [204, 628]], 16);
-  parts.push(
-    shape([...wallOuter, ...wallInner.slice().reverse()], "metal", null, "cross"),
-    shape(
-      [[152, 248], [190, 248], [186, 368], [186, 526], [202, 622], [176, 622], [150, 522], [146, 372]],
-      "masonry",
-      null,
-      "brick",
+function polarWorks(at) {
+  const stamp = (id, scale, ...parts) => place(group(parts), ...at[id], { scale });
+  const [wx, wy] = at["west-pole"];
+  const [rx, ry] = at["west-pole-reactor-viewing-room"];
+  const [cx, cy] = at["trivigaunti-camp"];
+  const [px, py] = at["mainframe-pylon"];
+  const [, sy] = at["aureate-path"];
+  const [mx, my] = at["mountains-that-look-at-mountains"];
+  return group(
+    shape([[wx - 24, sy - 35], [wx + 15, sy - 18], [wx + 21, wy + 27],
+      [wx - 20, wy + 50], [wx - 28, wy + 20]], "metal", null, "cross"),
+    shape([[wx - 4, sy - 11], [rx + 29, sy - 7], [rx + 29, sy + 7], [wx - 4, sy + 11]], "metal", PAL.ironLit),
+    shape(box(rx - 6, sy + 7, 12, ry - sy - 7), "metal", PAL.sunGold),
+    stamp("west-pole-reactor-viewing-room", 0.79,
+      shape(batteredVault(-44, -44, 88, 88, 4, { spring: 0.48, n: 13 }), "metal", null, "cross"),
+      shape(batteredVault(-38, -36, 76, 76, 4, { spring: 0.48, n: 11 }), "interior", null, null),
+      shape(ring(0, 0, 14, 12.6, 14), "metal", PAL.ochreWarm, null),
+      shape(ring(0, 0, 8.2, 7.4, 12), "glass", PAL.sunCore, null),
+      facet(ring(0, 0, 3.8, 3.4, 10), PAL.sunWhite, false),
+      strokes([[[-26, 0], [26, 0]], [[0, -26], [0, 26]]], 0.85, PAL.ironDk),
+      line([[-34, 30], [34, 30]], 1.4, "deck"),
+      // Viewing Room arched observation glass & medical bay chamber marker
+      shape(opening(-34, -24, 18, 18, "round"), "glass", null, null),
+      shape(ring(26, -16, 4.2, 4.2, 10), "glass", PAL.tunnelAccent, null),
     ),
-  );
-
-  // Axial Long Sun western emitter collar & vertical plasma feed duct
-  parts.push(
-    shape([[152, SUN_Y - 16], [194, SUN_Y - 12], [194, SUN_Y + 12], [152, SUN_Y + 16]], "metal", PAL.ironLit, null),
-    shape(box(134, SUN_Y + 16, 16, 114), "metal", PAL.ironMid, null),
-    shape(box(139, SUN_Y + 16, 6, 114), "glass", PAL.sunCore, null),
-  );
-
-  // Vaulted WEST POLE REACTOR & VIEWING ROTUNDA (reference architectural section)
-  parts.push(
-    shape(batteredVault(94, 384, 88, 88, 4, { spring: 0.48, n: 13 }), "metal", null, "cross"),
-    shape(batteredVault(100, 392, 76, 76, 4, { spring: 0.48, n: 11 }), "interior", null, null),
-    shape(ring(138, 428, 14, 12.6, 14), "metal", PAL.ochreWarm, null),
-    shape(ring(138, 428, 8.2, 7.4, 12), "glass", PAL.sunCore, null),
-    facet(ring(138, 428, 3.8, 3.4, 10), PAL.sunWhite, false),
-    strokes([[[112, 428], [164, 428]], [[138, 402], [138, 454]]], 0.85, PAL.ironDk),
-    line([[104, 458], [172, 458]], 1.4, "deck"),
-    // Viewing Room arched observation glass & medical bay chamber marker
-    shape(opening(104, 404, 18, 18, "round"), "glass", null, null),
-    shape(ring(164, 412, 4.2, 4.2, 10), "glass", PAL.tunnelAccent, null),
-  );
-
-  // Lower West Pole Airlock Chamber & Docked Orbital Lander poised toward Blue
-  parts.push(
-    shape(batteredVault(102, 474, 64, 72, 4, { spring: 0.40, n: 10 }), "metal", null, "cross"),
-    shape(batteredVault(108, 480, 52, 62, 4, { spring: 0.40, n: 9 }), "interior", null, null),
-    line([[136, 468], [136, 542]], 1.0, "shaft"),
     place(
       group(
         shape([[-12, 10], [-22, 26], [-8, 22]], "metal", PAL.ironMid, null),
@@ -155,126 +133,92 @@ function drawWestPoleBulkhead() {
         facet(box(-6, -12, 12, 3.2), PAL.sunCore, false),
         facet(box(-6, -2, 12, 3.2), PAL.sunCore, false),
       ),
-      106,
-      584,
-      { scale: 0.98, turn: 24 },
+      wx - 26, wy + 38, { scale: 0.70, turn: 38 },
     ),
-  );
-
-  return group(parts);
-}
-
-// Layer 6: East Pole Mainframe Sanctuary & Concentric Mountains That Look at Mountains.
-function drawEastPoleMainframeAndMountains() {
-  const parts = [];
-
-  // Eastern Rocky Desert terrace, whitewashed Trivigaunte WEST of the mountains,
-  // and anthropomorphic Pas-Shaped City on the rocky desert bluff
-  parts.push(
-    shape(
-      smooth([[1076, 558], [1096, 538], [1148, 532], [1172, 542], [1166, 556], [1124, 568], [1082, 572]], 10, true),
-      "masonry",
-      PAL.stoneMid,
-      "horizontal",
+    ...[-23, -6, 11, 26].map((dx, i) => group(
+      shape([[cx + dx - 8, cy + 9], [cx + dx, cy - (i === 1 ? 11 : 6)], [cx + dx + 8, cy + 9]],
+        i === 1 ? "roof" : "masonry", i === 1 ? PAL.crimson : PAL.stoneLit),
+      line([[cx + dx, cy - 6], [cx + dx, cy - 14]], 0.6, "wall"),
+    )),
+    stamp("pas-shaped-city", 1.1,
+      shape(
+        [
+          [0, -8], [4, -4], [11, -1], [9, 4], [5, 3],
+          [6, 13], [2, 13], [0, 7], [-2, 13], [-6, 13],
+          [-5, 3], [-9, 4], [-11, -1], [-4, -4],
+        ],
+        "masonry",
+        PAL.ochreWarm,
+        null,
+      ),
     ),
-    // Tall whitewashed TRIVIGAUNTE & Rani's Palace seated on the eastern plains west of the peaks
-    shape(box(1096, 514, 10, 28), "masonry", PAL.stoneLit, null),
-    shape(box(1106, 504, 11, 38), "masonry", PAL.stoneLit, null),
-    shape(box(1117, 496, 11, 44), "masonry", PAL.stoneMid, null),
-    shape([[1115, 496], [1122.5, 484], [1130, 496]], "roof", PAL.crimson, null),
-    facet(box(1110, 510, 3.6, 5.5), PAL.hallLit, false),
-    facet(box(1121, 502, 3.6, 6.5), PAL.hallLit, false),
-    // Anthropomorphic PAS-SHAPED CITY on terraced rocky bench east of Trivigaunte
-    shape([[1134, 540], [1142, 514], [1162, 510], [1168, 534], [1166, 552], [1134, 552]], "masonry", PAL.stoneShd, null),
-    shape(
-      [
-        [1149, 492], [1153, 496], [1160, 499], [1158, 504], [1154, 503],
-        [1155, 513], [1151, 513], [1149, 507], [1147, 513], [1143, 513],
-        [1144, 503], [1140, 504], [1138, 499], [1145, 496],
-      ],
-      "masonry",
-      PAL.ochreWarm,
-      null,
+    shape([[mx - 86, my + 30], [mx, my + 9], [px + 8, py + 24],
+      [px + 2, my + 13], [mx - 18, my + 39], [mx - 79, my + 39]], "foundation", PAL.stoneMid, "cross"),
+    stamp("mountains-that-look-at-mountains", 0.51,
+      mountainRidgeBand(
+        [[-63, 24], [-41, -34], [-25, -22], [-1, -74], [19, -56], [39, -92], [55, -54]],
+        [[-63, 28], [-3, 4], [55, -44]],
+        PAL.stoneLit,
+        PAL.stoneMid,
+        "horizontal",
+      ),
+      mountainRidgeBand(
+        [[-61, 48], [-35, -20], [-17, -6], [7, -58], [25, -38], [43, -72], [57, -32]],
+        [[-61, 54], [1, 22], [57, -24]],
+        PAL.stoneMid,
+        PAL.stoneShd,
+        "diagonal",
+      ),
+      mountainRidgeBand(
+        [[-65, 76], [-39, 14], [-19, 26], [3, -20], [21, -4], [39, -34], [55, 0]],
+        [[-65, 82], [-1, 44], [55, 6]],
+        PAL.stoneLit,
+        PAL.stoneDk,
+        "diagonal",
+      ),
     ),
-  );
-
-  // MOUNTAINS THAT LOOK AT MOUNTAINS — THREE engraved concentric alpine ranges
-  // rising strictly EAST of Trivigaunte & Pas-Shaped City (x=1164..1284) up to East Pole!
-  parts.push(
-    mountainRidgeBand(
-      [[1164, 502], [1186, 444], [1202, 456], [1226, 404], [1246, 422], [1266, 386], [1282, 424]],
-      [[1164, 506], [1224, 482], [1282, 434]],
-      PAL.stoneLit,
-      PAL.stoneMid,
-      "horizontal",
-    ),
-    mountainRidgeBand(
-      [[1166, 526], [1192, 458], [1210, 472], [1234, 420], [1252, 440], [1270, 406], [1284, 446]],
-      [[1166, 532], [1228, 500], [1284, 454]],
-      PAL.stoneMid,
-      PAL.stoneShd,
-      "diagonal",
-    ),
-    mountainRidgeBand(
-      [[1162, 554], [1188, 492], [1208, 504], [1230, 458], [1248, 474], [1266, 444], [1282, 478]],
-      [[1162, 560], [1226, 522], [1282, 484]],
-      PAL.stoneLit,
-      PAL.stoneDk,
-      "diagonal",
-    ),
-  );
-
-  // Curved East Pole armored bulkhead framing x=1218..1344
-  const eastOuter = smooth([[1218, 196], [1284, 246], [1328, 328], [1342, 418], [1312, 514], [1234, 606]], 16);
-  const eastInner = smooth([[1208, 232], [1258, 288], [1292, 368], [1282, 468], [1216, 558]], 16);
-  parts.push(shape([...eastOuter, ...eastInner.slice().reverse()], "metal", null, "cross"));
-
-  // Vaulted East Pole MAINFRAME & THE PYLON Sanctuary — drafted architectural apse
-  const mfVault = smooth(
-    [
-      [1230, 240], [1262, 214], [1302, 224], [1328, 272], [1334, 336],
-      [1318, 386], [1276, 398], [1236, 374], [1228, 304],
-    ],
-    16,
-    true,
-  );
-  parts.push(
-    shape(mfVault, "metal", null, "cross"),
-    shape(batteredVault(1240, 230, 82, 156, 5, { spring: 0.34, n: 14 }), "cutaway", null, null),
-    // Concentric vaulted cathedral arches inside Mainframe
-    pen(arc(1281, 294, 34, 52, 190, 350, 12), 0.9, { press: [0.7, 0.7] }),
-    pen(arc(1281, 294, 24, 38, 190, 350, 10), 0.75, { press: [0.7, 0.7] }),
-    // Monumental tapered faceted MAINFRAME PYLON anchoring the eastern Long Sun!
-    shape([[1248, SUN_Y - 15], [1274, SUN_Y - 19], [1274, SUN_Y + 17], [1248, SUN_Y + 13]], "metal", PAL.ironLit, null),
-    shape([[1272, 224], [1296, 224], [1304, 390], [1264, 390]], "metal", PAL.ironLit, null),
-    facet([[1284, 224], [1296, 224], [1304, 390], [1284, 390]], PAL.ironMid, false),
-    shape([[1260, 354], [1268, 326], [1268, 390], [1256, 390]], "metal", PAL.ironMid, null),
-    shape([[1300, 326], [1308, 354], [1312, 390], [1300, 390]], "metal", PAL.ironDk, null),
-    shape(box(1280, 240, 8, 136), "glass", PAL.sunGold, null),
-    facet(box(1282, 246, 4, 124), PAL.sunWhite, false),
-    // Hovering computational monolith slabs flanking the Pylon
-    ...[
-      [1243, 286, 12, 34, PAL.glassTint],
-      [1248, 332, 14, 28, PAL.sunCore],
-      [1306, 280, 13, 38, PAL.glassTint],
-      [1304, 332, 13, 28, PAL.ochreWarm],
-    ].map(([mx, my, mw, mh, gcol]) =>
-      group(
-        shape([[mx, my + 2], [mx + mw, my], [mx + mw, my + mh], [mx, my + mh + 2]], "metal", PAL.ironMid, null),
-        facet(box(mx + 3, my + 6, 3.2, mh - 12), gcol, false),
+    shape([[px - 50, sy - 5], [px - 9, sy - 8], [px - 9, sy + 8], [px - 50, sy + 5]], "metal", PAL.ironLit),
+    stamp("mainframe-pylon", 0.55,
+      shape(
+        smooth(
+          [
+            [-54, -64], [-22, -90], [18, -80], [44, -32], [50, 32],
+            [34, 82], [-8, 94], [-48, 70], [-56, 0],
+          ],
+          16,
+          true,
+        ), "metal", null, "cross",
+      ),
+      shape(batteredVault(-44, -74, 82, 156, 5, { spring: 0.34, n: 14 }), "cutaway", null, null),
+      // Concentric vaulted cathedral arches inside Mainframe
+      pen(arc(-3, -10, 34, 52, 190, 350, 12), 0.9, { press: [0.7, 0.7] }),
+      pen(arc(-3, -10, 24, 38, 190, 350, 10), 0.75, { press: [0.7, 0.7] }),
+      // Monumental tapered faceted MAINFRAME PYLON anchoring the eastern Long Sun
+      shape([[-12, -80], [12, -80], [20, 86], [-20, 86]], "metal", PAL.ironLit, null),
+      facet([[0, -80], [12, -80], [20, 86], [0, 86]], PAL.ironMid, false),
+      shape([[-24, 50], [-16, 22], [-16, 86], [-28, 86]], "metal", PAL.ironMid, null),
+      shape([[16, 22], [24, 50], [28, 86], [16, 86]], "metal", PAL.ironDk, null),
+      shape(box(-4, -64, 8, 136), "glass", PAL.sunGold, null),
+      facet(box(-2, -58, 4, 124), PAL.sunWhite, false),
+      // Hovering computational monolith slabs flanking the Pylon
+      ...[
+        [-41, -18, 12, 34, PAL.glassTint],
+        [-36, 28, 14, 28, PAL.sunCore],
+        [22, -24, 13, 38, PAL.glassTint],
+        [20, 28, 13, 28, PAL.ochreWarm],
+      ].map(([mx, my, mw, mh, gcol]) =>
+        group(
+          shape([[mx, my + 2], [mx + mw, my], [mx + mw, my + mh], [mx, my + mh + 2]], "metal", PAL.ironMid, null),
+          facet(box(mx + 3, my + 6, 3.2, mh - 12), gcol, false),
+        ),
       ),
     ),
   );
-
-  return group(parts);
 }
 
-// Layer 7: Architectural elevation of General Saba's Airship, escort dirigibles, Fliers & floaters.
-function drawAirshipsAndFliers() {
+function flight(at) {
+  const ax = 0, ay = 0;
   const parts = [];
-
-  // Monumental drafted flagship: GENERAL SABA'S AIRSHIP (x=926, y=344)
-  const ax = 926, ay = 344;
   const envHull = smooth(
     [
       [ax - 76, ay], [ax - 60, ay - 17], [ax - 22, ay - 23], [ax + 26, ay - 21],
@@ -323,26 +267,6 @@ function drawAirshipsAndFliers() {
     shape(box(ax - 18, ay + 36, 36, 5.5), "glass", PAL.hallLit, null),
   );
 
-  // Escort Trivigaunti dirigibles
-  const smallAirship = (sx, sy, sc = 0.45, flp = false) =>
-    place(
-      group(
-        shape([[-36, -8], [-50, -15], [-46, -5]], "roof", PAL.tileDk, null),
-        shape([[-36, 8], [-50, 14], [-46, 5]], "roof", PAL.tileDk, null),
-        shape(ring(0, 0, 46, 13, 14), "masonry", PAL.stoneMid, null),
-        shape(box(-14, 15, 28, 6), "masonry", PAL.barkMd, null),
-        pen([[-14, 11], [-10, 15]], 0.7, { press: [0.8, 0.8] }),
-        pen([[14, 11], [10, 15]], 0.7, { press: [0.8, 0.8] }),
-      ),
-      sx,
-      sy,
-      { scale: sc, flip: flp },
-    );
-  parts.push(
-    smallAirship(776, 336, 0.46, false),
-    smallAirship(1078, 326, 0.40, true),
-  );
-
   // Delicate drafted gossamer Fliers & hovering Ayuntamiento floaters in SKY ABOVE VIRON
   const flier = (fx, fy, sc = 1, flp = false) =>
     place(
@@ -355,313 +279,276 @@ function drawAirshipsAndFliers() {
       fy,
       { scale: sc, flip: flp },
     );
-  parts.push(flier(450, 354, 0.9, false), flier(502, 342, 0.76, true), flier(542, 362, 0.68, false));
-
   const floater = (fx, fy) =>
     group(
       shape([[fx - 13, fy], [fx - 7, fy - 4], [fx + 7, fy - 4], [fx + 13, fy], [fx + 8, fy + 3.5], [fx - 8, fy + 3.5]], "metal", PAL.ironMid, null),
       shape(box(fx - 5, fy - 3, 10, 2.4), "glass", null, null),
     );
-  parts.push(floater(456, 404), floater(608, 404), floater(704, 406));
-
-  return group(parts);
+  const [x, y] = at["sky-above-viron"];
+  return group(
+    place(group(parts), ...at["general-sabas-airship"], { scale: 0.61 }),
+    flier(x - 24, y - 6, 0.66), flier(x + 8, y + 2, 0.5, true),
+    floater(x - 37, y + 19), floater(x + 17, y + 17),
+  );
 }
 
-// Layer 8: Terraced Piranesian Viron — receding limestone urban hillside tiers,
-// Sun Street Manteion cutaway, Orchid's Yellow House, Market, Alambrera fortress,
-// and Palatine Hill acropolis (Juzgado, Caldé's Palace, Prolocutor's, Grand Manteion).
-function drawVironAndSunStreet() {
-  const parts = [];
+// Terraces are drawn in depth order. The buildings on a shared northing
+// keep that coordinate, even where the foreground hides their foundations.
+function viron(at) {
+  const stamp = (id, scale, ...parts) => place(group(parts), ...at[id], { scale });
+  const [hill] = at["the-palatine"], [market] = at["viron-market"], [dock] = at["the-orilla"];
+  const [villa] = at["bloods-villa"], [gate] = at["the-alambrera"];
+  const [cemetery, cy] = at["old-cemetery"];
+  const [bridge, by] = at["godlings-bridge"];
+  const [sx] = at["sun-street-manteion"];
+  const terrace = (top, y, fill) => shape([...top, [top.at(-1)[0], y], [top[0][0], y]], "masonry", fill, "brick");
+  return group(
+    shape(smooth([[villa - 53, 575], [villa - 23, 531], [cemetery, cy + 4], [hill - 67, 552],
+      [hill - 15, 603], [villa - 20, 609]], 18, true), "foundation", PAL.leafLt, "diagonal"),
+    ...[-1, 1].map(side => poplarTree(cemetery + side * 10, cy + 4, { h: 22, seed: 26 + side })),
+    shape(opening(cemetery - 4, cy - 8, 8, 12, "round"), "masonry", PAL.stoneLit),
+    stamp("bloods-villa", 1,
+      gnarledTree(-32, 26, { h: 30, spread: 17, leaf: PAL.leafDk, seed: 111 }),
+      gnarledTree(42, 28, { h: 32, spread: 18, leaf: PAL.leafMd, seed: 112 }),
+      shape(box(-26, 12, 58, 12), "masonry", PAL.stoneShd, null),
+      shape(box(-18, -18, 42, 36), "masonry", null, "brick"),
+      K.battlement(-18, -18, 42, { h: 4.5, n: 5, tint: PAL.stoneMid, kind: "masonry" }),
+      shape(box(-22, -28, 12, 46), "masonry", PAL.stoneLit, null),
+      shape(box(16, -26, 12, 44), "masonry", PAL.stoneShd, null),
+      shape(arc(-4, -4, 9, 10, 180, 360, 8).concat([[5, 8], [-13, 8]]), "glass", null, null),
+      shape(box(6, -12, 14, 10), "interior", null, null),
+    ),
+    stamp("scyllas-fountain", 1,
+      shape([[-6, 5], [6, 5], [4, 0], [-4, 0]], "masonry", PAL.stoneLit, null),
+      shape(arc(0, 0, 5, 6, 180, 360, 8), "water", null, null),
+    ),
+    terrace([[villa - 43, 581], [bridge + 20, 581], [hill - 76, 565]], 606, PAL.stoneMid),
+    stamp("endroad", 1,
+      shape(box(-9, -8, 18, 18), "masonry", PAL.stoneLit, null),
+      shape([[-11, -8], [0, -15], [11, -8]], "roof", PAL.tileRoof, null),
+      shape(box(11, -4, 14, 14), "masonry", PAL.stoneMid, null),
+      shape([[9, -4], [18, -10], [27, -4]], "roof", PAL.tileDk, null),
+    ),
+    shape(box(bridge - 17, by - 5, 34, 18), "masonry", null, "brick"),
+    shape(opening(bridge - 10, by - 1, 20, 14, "round"), "interior", PAL.stoneDk),
 
-  // Two soft receding background urban hillside tiers (archival stone silhouettes)
-  const farSkyline = [
-    [206, 588], [218, 542], [244, 536], [258, 520], [284, 522], [296, 538], [326, 528],
-    [354, 512], [386, 524], [416, 506], [448, 516], [486, 498], [526, 504], [566, 476],
-    [608, 458], [654, 446], [708, 454], [744, 490], [768, 566], [768, 608], [206, 608],
-  ];
-  const midSkyline = [
-    [214, 588], [230, 554], [260, 548], [278, 540], [308, 544], [336, 532], [374, 536],
-    [408, 526], [440, 534], [478, 518], [516, 520], [552, 496], [592, 482], [634, 470],
-    [690, 468], [730, 484], [756, 522], [768, 568], [768, 608], [214, 608],
-  ];
+    terrace([[hill - 98, 580], [hill - 57, 529], [hill + 19, 530], [hill + 54, 565],
+      [market - 36, 586]], 618, PAL.stoneMid),
+    cleanArcade(hill - 71, 580, 101, 25, 5, PAL.stoneShd, PAL.stoneDk),
+    terrace([[hill - 34, 517], [hill + 4, 517], [hill + 29, 544]], 556, PAL.stoneLit),
+    stamp("caldes-palace", 0.79,
+      shape(box(-25, -31, 50, 72), "masonry", PAL.stoneLit, "brick"),
+      shape(box(-13, -49, 26, 18), "masonry", PAL.stoneLit, null),
+      shape([[-17, -49], [0, -65], [17, -49]], "roof", PAL.tileRoof, null),
+      facet([[0, -65], [17, -49], [0, -49]], PAL.tileDk, false),
+      shape(box(-8, -45, 16, 10), "interior", null, null),
+      pen([[-20, -31], [-20, -47]], 0.9, { press: [0.9, 0.9] }),
+      pen([[20, -31], [20, -47]], 0.9, { press: [0.9, 0.9] }),
+      shape([[-20, -47], [-5, -43], [-20, -39]], "roof", PAL.crimson, null),
+      shape([[20, -47], [35, -43], [20, -39]], "roof", PAL.crimson, null),
+      shape(box(-19, -15, 38, 28), "interior", null, null),
+      cleanArcade(-19, 13, 38, 26, 5, PAL.stoneLit, PAL.ochreWarm),
+    ),
+    stamp("grand-manteion", 0.79,
+      shape(box(-20, -35, 40, 58), "masonry", PAL.stoneLit, "brick"),
+      shape(arc(0, -35, 20, 26, 180, 360, 12).concat([[20, -35], [-20, -35]]), "roof", PAL.tileRoof, null),
+      pen([[-10, -53], [-10, -35]], 0.7, { press: [0.8, 0.8] }),
+      pen([[0, -61], [0, -35]], 0.7, { press: [0.8, 0.8] }),
+      pen([[10, -53], [10, -35]], 0.7, { press: [0.8, 0.8] }),
+      shape(box(-4, -65, 8, 6), "masonry", PAL.sunCore, null),
+      shape(opening(-10, -19, 20, 32, "vault"), "interior", null, null),
+      shape(box(-4, -15, 8, 10), "glass", null, null),
+    ),
+    stamp("prolocutors-palace", 0.83,
+      shape(box(-11, -32, 22, 58), "masonry", PAL.stoneMid, null),
+      shape([[-13, -32], [0, -46], [13, -32]], "roof", PAL.ironDk, null),
+      shape(box(-6, -20, 10, 14), "interior", null, null),
+    ),
 
-  parts.push(
-    facet(farSkyline, PAL.stoneLit, false),
-    pen(farSkyline.slice(0, -2), 0.6, { press: [0.8, 0.8], curved: false }),
-    facet(midSkyline, PAL.stoneMid, false),
-    pen(midSkyline.slice(0, -2), 0.7, { press: [0.8, 0.8], curved: false }),
-    // Stepped limestone Palatine acropolis retaining bastions & arched viaduct vaults
-    shape([[546, 598], [588, 558], [636, 522], [732, 526], [768, 570], [768, 624], [546, 624]], "masonry", null, "brick"),
-    facet([[584, 564], [636, 522], [688, 522], [688, 618], [584, 618]], PAL.stoneLit, false),
-    cleanArcade(598, 592, 82, 24, 4, PAL.stoneShd, PAL.stoneDk),
-  );
+    terrace([[hill + 17, 548], [hill + 51, 511], [market - 81, 499], [market - 70, 493], [market - 47, 490],
+      [market - 7, 525], [sx + 33, 503], [dock - 32, 564]], 602, PAL.stoneMid),
+    stamp("viron-talus-foundry", 0.9,
+      shape(box(-13, -5, 26, 18), "foundation", PAL.ironMid, "brick"),
+      shape(box(-9, -21, 5, 16), "masonry", PAL.stoneShd, null),
+      shape(box(3, -17, 5, 12), "masonry", PAL.stoneShd, null),
+      shape(box(-7, 1, 14, 8), "interior", PAL.ochreWarm, null),
+    ),
+    stamp("ermines", 0.94,
+      shape(box(-12, -18, 24, 34), "masonry", PAL.stoneLit, null),
+      shape([[-14, -18], [0, -26], [14, -18]], "roof", PAL.tileRoof, null),
+      shape(box(-8, -10, 16, 12), "interior", null, null),
+    ),
+    stamp("ermines-glasshouse-pool", 0.85,
+      shape(arc(0, -3, 11, 14, 180, 360, 10).concat([[11, 5], [-11, 5]]), "glass", null, null),
+      shape(box(-8, 1, 16, 4), "water", null, null),
+    ),
+    stamp("the-juzgado", 1,
+      shape(box(-18, -22, 36, 46), "masonry", PAL.stoneLit, null),
+      shape([[-22, -22], [0, -34], [22, -22]], "roof", PAL.stoneMid, null),
+      cleanArcade(-14, -6, 28, 22, 4, PAL.stoneMid, PAL.hallLit),
+    ),
+    terrace([[market - 8, 526], [sx - 44, 506], [sx + 26, 507], [dock - 38, 563]], 569, PAL.stoneLit),
+    stamp("brick-street-manteion", 0.82,
+      shape(box(-12, -20, 24, 34), "masonry", PAL.stoneShd, null),
+      shape([[-14, -20], [0, -30], [14, -20]], "roof", PAL.tileDk, null),
+    ),
+    stamp("sun-street-palaestra", 0.86,
+      shape(box(-12, -13, 24, 26), "masonry", PAL.stoneLit, null),
+      shape([[-14, -13], [0, -22], [14, -13]], "roof", PAL.tileRoof, null),
+      facet(box(-8, -5, 7, 9), PAL.hallLit, false),
+      shape(box(12, 1, 14, 12), "masonry", PAL.stoneMid, null),
+    ),
 
-  // 1. BURNED QUARTER, OLD CEMETERY & TEASEL'S TENEMENT (x=204..284)
-  const bqY = floorY(228);
-  parts.push(
-    shape([[206, bqY], [206, bqY - 26], [216, bqY - 34], [224, bqY - 18], [232, bqY - 30], [242, bqY - 14], [246, bqY]], "masonry", PAL.stoneShd, null),
-    facet(box(212, bqY - 14, 10, 14), PAL.stoneDk, false),
-    facet(box(234, bqY - 12, 8, 12), PAL.stoneDk, false),
-    poplarTree(250, floorY(250), { h: 24, w: 5.0, tint: PAL.leafDk, seed: 81 }),
-    poplarTree(267, floorY(267), { h: 20, w: 4.5, tint: PAL.leafDk, seed: 82 }),
-    shape([[254, floorY(258)], [254, floorY(258) - 10], [258, floorY(258) - 13], [262, floorY(258) - 10], [262, floorY(258)]], "masonry", PAL.stoneLit, null),
-    shape(box(268, floorY(276) - 44, 16, 44), "masonry", PAL.stoneMid, null),
-    shape([[266, floorY(276) - 44], [276, floorY(276) - 50], [286, floorY(276) - 44]], "roof", PAL.tileDk, null),
-    ...[35, 25, 15].map((dy) => facet(box(272, floorY(276) - dy, 3.6, 5), PAL.hallLit, false)),
-  );
-
-  // 2. SUN STREET PALAESTRA & BALL COURT (x=280..320)
-  const palY = floorY(296);
-  parts.push(
-    shape(box(282, palY - 26, 24, 26), "masonry", PAL.stoneLit, null),
-    shape([[280, palY - 26], [294, palY - 35], [308, palY - 26]], "roof", PAL.tileRoof, null),
-    facet(box(286, palY - 18, 7, 9), PAL.hallLit, false),
-    shape(box(306, palY - 12, 14, 12), "masonry", PAL.stoneMid, null),
-  );
-
-  // 3. ARCHITECTURAL CUTAWAY: SUN STREET MANTEION & SACRED WINDOW (x=318..376)
-  const mY = floorY(346);
-  parts.push(
-    shape(box(318, mY - 54, 58, 54), "masonry", null, "brick"),
-    // Red-clay temple roof with open roof god-gate
-    shape([[314, mY - 54], [342, mY - 74], [352, mY - 74], [380, mY - 54]], "roof", PAL.tileRoof, null),
-    facet([[347, mY - 74], [352, mY - 74], [380, mY - 54], [356, mY - 54]], PAL.tileDk, false),
-    // Cutaway sanctuary interior + framed glass Sacred Window + stone altar
-    shape(box(324, mY - 49, 46, 47), "interior", null, null),
-    shape(box(328, mY - 44, 18, 15), "roof", PAL.crimson, null),
-    shape(box(330, mY - 42, 14, 11), "glass", null, null),
-    shape(box(337, mY - 12, 20, 10), "masonry", PAL.barkMd, null),
-    facet(box(339, mY - 13, 16, 2.4), PAL.crimson, false),
-  );
-
-  // 4. GARDEN ARBOR, TRIANGULAR MANSE & CENOBY (x=376..426)
-  const gY = floorY(398);
-  parts.push(
-    gnarledTree(382, gY, { h: 24, spread: 13, leaf: PAL.leafMd, seed: 85 }),
-    shape([[389, gY], [389, gY - 38], [399, gY - 50], [409, gY - 38], [409, gY]], "masonry", PAL.stoneLit, null),
-    shape([[387, gY - 38], [399, gY - 52], [411, gY - 38]], "roof", PAL.tileRoof, null),
-    shape(box(394, gY - 34, 10, 13), "interior", null, null),
-    shape(box(395, gY - 17, 8, 15), "interior", null, null),
-    shape(box(409, gY - 28, 18, 28), "masonry", PAL.stoneMid, null),
-    cleanArcade(411, gY - 14, 14, 14, 2, PAL.stoneShd, PAL.hallLit),
-    shape([[408, gY - 28], [418, gY - 34], [428, gY - 28]], "roof", PAL.tileDk, null),
-  );
-
-  // 5. ORCHID'S YELLOW HOUSE, BRICK STREET & VAULTED ORILLA CELLARS (x=426..492)
-  const oY = floorY(452);
-  parts.push(
-    shape(box(428, oY - 46, 36, 46), "masonry", PAL.ochreWarm, null),
-    shape([[425, oY - 46], [446, oY - 56], [467, oY - 46]], "roof", PAL.tileRoof, null),
-    shape(box(433, oY - 38, 24, 15), "interior", null, null),
-    cleanArcade(432, oY - 20, 26, 20, 3, PAL.ochreWarm, PAL.hallLit),
-    shape(box(464, oY - 34, 24, 34), "masonry", PAL.stoneShd, null),
-    shape([[462, oY - 34], [476, oY - 44], [490, oY - 34]], "roof", PAL.tileDk, null),
-    // Orilla waterfront cellar vaults
-    shape(box(424, oY + 2, 64, 28), "foundation", null, "brick"),
-    shape(opening(428, oY + 8, 18, 16, "vault"), "interior", null, null),
-    shape(opening(450, oY + 6, 24, 18, "vault"), "interior", null, null),
-  );
-
-  // 6. VIRON MARKET, XIPHIAS'S HOUSE & THE ALAMBRERA FORTRESS (x=492..594)
-  const mkY = floorY(518);
-  const aY = floorY(562);
-  parts.push(
-    shape(box(496, mkY - 38, 28, 38), "masonry", PAL.stoneMid, null),
-    shape([[494, mkY - 38], [510, mkY - 48], [526, mkY - 38]], "roof", PAL.tileRoof, null),
-    shape(box(502, mkY - 26, 14, 12), "interior", null, null),
-    ...[496, 514, 532].map((ax, idx) =>
-      group(
-        shape([[ax, mkY - 14], [ax + 15, mkY - 14], [ax + 17, mkY - 9], [ax - 2, mkY - 9]], "roof", idx % 2 === 0 ? PAL.crimson : PAL.ochreWarm, null),
-        pen([[ax + 1, mkY - 9], [ax + 1, mkY]], 0.75, { press: [0.8, 0.8] }),
-        pen([[ax + 14, mkY - 9], [ax + 14, mkY]], 0.75, { press: [0.8, 0.8] }),
+    terrace([[market - 36, 582], [market + 12, 526], [sx + 14, 528],
+      [sx + 41, 550], [dock + 23, 600]], 614, PAL.stoneLit),
+    stamp("sun-street-cenoby", 0.97,
+      shape(box(-9, -15, 18, 28), "masonry", PAL.stoneMid, null),
+      cleanArcade(-7, -1, 14, 14, 2, PAL.stoneShd, PAL.hallLit),
+      shape([[-10, -15], [0, -21], [10, -15]], "roof", PAL.tileDk, null),
+    ),
+    stamp("sun-street-manteion", 0.73,
+      shape(box(-29, -26, 58, 54), "masonry", null, "brick"),
+      // Red-clay temple roof with open roof god-gate
+      shape([[-33, -26], [-5, -46], [5, -46], [33, -26]], "roof", PAL.tileRoof, null),
+      facet([[0, -46], [5, -46], [33, -26], [9, -26]], PAL.tileDk, false),
+      // Cutaway sanctuary interior + framed glass Sacred Window + stone altar
+      shape(box(-23, -21, 46, 47), "interior", null, null),
+      shape(box(-19, -16, 18, 15), "roof", PAL.crimson, null),
+      shape(box(-17, -14, 14, 11), "glass", null, null),
+      shape(box(-10, 16, 20, 10), "masonry", PAL.barkMd, null),
+      facet(box(-8, 15, 16, 2.4), PAL.crimson, false),
+    ),
+    stamp("orchids-yellow-house", 0.98,
+      shape(box(-18, -26, 36, 46), "masonry", PAL.ochreWarm, null),
+      shape([[-21, -26], [0, -36], [21, -26]], "roof", PAL.tileRoof, null),
+      shape(box(-13, -18, 24, 15), "interior", null, null),
+      cleanArcade(-14, 0, 26, 20, 3, PAL.ochreWarm, PAL.hallLit),
+    ),
+    stamp("burned-quarter", 0.8,
+      shape([[-22, 14], [-22, -12], [-12, -20], [-4, -4], [4, -16], [14, 0], [18, 14]], "masonry", PAL.stoneShd, null),
+      facet(box(-16, 0, 10, 14), PAL.stoneDk, false),
+      facet(box(6, 2, 8, 12), PAL.stoneDk, false),
+    ),
+    stamp("viron-market", 0.81,
+      ...[-24, -6, 12].map((ax, idx) =>
+        group(
+          shape([[ax, -7], [ax + 15, -7], [ax + 17, -2], [ax - 2, -2]], "roof", idx % 2 === 0 ? PAL.crimson : PAL.ochreWarm, null),
+          pen([[ax + 1, -2], [ax + 1, 7]], 0.75, { press: [0.8, 0.8] }),
+          pen([[ax + 14, -2], [ax + 14, 7]], 0.75, { press: [0.8, 0.8] }),
+        ),
       ),
     ),
-    // THE ALAMBRERA prison fortress & subterranean vault arch
-    shape(box(540, aY - 54, 46, 56), "masonry", null, "brick"),
-    K.battlement(540, aY - 54, 46, { h: 5, n: 6, tint: PAL.stoneMid, kind: "masonry" }),
-    shape(box(536, aY - 66, 12, 68), "masonry", PAL.stoneLit, null),
-    shape(box(578, aY - 66, 12, 68), "masonry", PAL.stoneShd, null),
-    K.battlement(536, aY - 66, 12, { h: 4, n: 2, tint: PAL.stoneLit, kind: "masonry" }),
-    K.battlement(578, aY - 66, 12, { h: 4, n: 2, tint: PAL.stoneShd, kind: "masonry" }),
-    ...[548, 560, 572].map((wx) => facet(box(wx, aY - 40, 4, 9), PAL.stoneDk, false)),
-    shape(opening(554, aY - 18, 16, 18, "round"), "interior", PAL.stoneDk, null),
-    pen([[542, aY - 70], [542, aY - 84]], 1.0, { press: [0.9, 0.9] }),
-    shape([[542, aY - 84], [556, aY - 80], [542, aY - 76]], "roof", PAL.crimson, null),
-    shape(opening(555, aY + 4, 12, 14, "vault"), "interior", null, null),
+    stamp("master-xiphias-house", 0.42,
+      shape(box(-14, -26, 28, 38), "masonry", PAL.stoneMid, null),
+      shape([[-16, -26], [0, -36], [16, -26]], "roof", PAL.tileRoof, null),
+      shape(box(-8, -14, 14, 12), "interior", null, null),
+    ),
+    stamp("sun-street-manse", 0.65,
+      shape([[-10, 19], [-10, -19], [0, -31], [10, -19], [10, 19]], "masonry", PAL.stoneLit, null),
+      shape([[-12, -19], [0, -33], [12, -19]], "roof", PAL.tileRoof, null),
+      shape(box(-5, -15, 10, 13), "interior", null, null),
+      shape(box(-4, 2, 8, 15), "interior", null, null),
+    ),
+    terrace([[dock - 61, 569], [dock - 28, 571], [dock + 38, 600]], 607, PAL.stoneMid),
+    terrace([[market - 64, 588], [market - 8, 573], [gate + 62, 574], [dock + 32, 601]], 616, PAL.stoneMid),
+    ...[-12, 1, 14].map((dx, i) => poplarTree(at["the-alameda"][0] + dx, 602, { h: 21 + i, seed: 102 + i })),
+    stamp("teasels-tenement",
+      shape(box(-8, -20, 16, 39), "masonry", PAL.stoneMid),
+      shape([[-9, -20], [0, -26], [9, -20]], "roof", PAL.tileDk),
+      ...[-14, -4, 6].map(y => facet(box(-3, y, 6, 6), PAL.hallLit, false)),
+    ),
+    stamp("the-alambrera", 0.72,
+      shape(box(-23, -34, 46, 56), "masonry", null, "brick"),
+      K.battlement(-23, -34, 46, { h: 5, n: 6, tint: PAL.stoneMid, kind: "masonry" }),
+      shape(box(-27, -46, 12, 68), "masonry", PAL.stoneLit, null),
+      shape(box(15, -46, 12, 68), "masonry", PAL.stoneShd, null),
+      K.battlement(-27, -46, 12, { h: 4, n: 2, tint: PAL.stoneLit, kind: "masonry" }),
+      K.battlement(15, -46, 12, { h: 4, n: 2, tint: PAL.stoneShd, kind: "masonry" }),
+      ...[-15, -3, 9].map((wx) => facet(box(wx, -20, 4, 9), PAL.stoneDk, false)),
+      shape(opening(-9, 2, 16, 18, "round"), "interior", PAL.stoneDk, null),
+      pen([[-21, -50], [-21, -64]], 1.0, { press: [0.9, 0.9] }),
+      shape([[-21, -64], [-7, -60], [-21, -56]], "roof", PAL.crimson, null),
+      shape(opening(-8, 24, 12, 14, "vault"), "interior", null, null),
+    ),
+    stamp("the-orilla", 1,
+      // Orilla waterfront cellar vaults
+      shape(box(-19, 5, 64, 28), "foundation", null, "brick"),
+      shape(opening(-15, 11, 18, 16, "vault"), "interior", null, null),
+      shape(opening(7, 9, 24, 18, "vault"), "interior", null, null),
+    ),
   );
-
-  // 7. THE PALATINE ACROPOLIS: JUZGADO, CALDÉ'S PALACE, PROLOCUTOR'S, GRAND MANTEION & ERMINE'S
-  const pTop = 522;
-  parts.push(
-    shape(box(592, pTop - 36, 36, 46), "masonry", PAL.stoneLit, null),
-    shape([[588, pTop - 36], [610, pTop - 48], [632, pTop - 36]], "roof", PAL.stoneMid, null),
-    cleanArcade(596, pTop - 20, 28, 22, 4, PAL.stoneMid, PAL.hallLit),
-
-    // CALDÉ'S PALACE
-    shape(box(628, pTop - 70, 50, 72), "masonry", PAL.stoneLit, "brick"),
-    shape(box(640, pTop - 88, 26, 18), "masonry", PAL.stoneLit, null),
-    shape([[636, pTop - 88], [653, pTop - 104], [670, pTop - 88]], "roof", PAL.tileRoof, null),
-    facet([[653, pTop - 104], [670, pTop - 88], [653, pTop - 88]], PAL.tileDk, false),
-    shape(box(645, pTop - 84, 16, 10), "interior", null, null),
-    pen([[633, pTop - 70], [633, pTop - 86]], 0.9, { press: [0.9, 0.9] }),
-    pen([[673, pTop - 70], [673, pTop - 86]], 0.9, { press: [0.9, 0.9] }),
-    shape([[633, pTop - 86], [648, pTop - 82], [633, pTop - 78]], "roof", PAL.crimson, null),
-    shape([[673, pTop - 86], [688, pTop - 82], [673, pTop - 78]], "roof", PAL.crimson, null),
-    shape(box(634, pTop - 54, 38, 28), "interior", null, null),
-    cleanArcade(634, pTop - 26, 38, 26, 5, PAL.stoneLit, PAL.ochreWarm),
-
-    // PROLOCUTOR'S PALACE
-    shape(box(676, pTop - 54, 22, 58), "masonry", PAL.stoneMid, null),
-    shape([[674, pTop - 54], [687, pTop - 68], [700, pTop - 54]], "roof", PAL.ironDk, null),
-    shape(box(681, pTop - 42, 10, 14), "interior", null, null),
-
-    // GRAND MANTEION
-    shape(box(694, pTop - 48, 40, 58), "masonry", PAL.stoneLit, "brick"),
-    shape(arc(714, pTop - 48, 20, 26, 180, 360, 12).concat([[734, pTop - 48], [694, pTop - 48]]), "roof", PAL.tileRoof, null),
-    pen([[704, pTop - 66], [704, pTop - 48]], 0.7, { press: [0.8, 0.8] }),
-    pen([[714, pTop - 74], [714, pTop - 48]], 0.7, { press: [0.8, 0.8] }),
-    pen([[724, pTop - 66], [724, pTop - 48]], 0.7, { press: [0.8, 0.8] }),
-    shape(box(710, pTop - 78, 8, 6), "masonry", PAL.sunCore, null),
-    shape(opening(704, pTop - 32, 20, 32, "vault"), "interior", null, null),
-    shape(box(710, pTop - 28, 8, 10), "glass", null, null),
-
-    // ERMINE'S & GLASSHOUSE CONSERVATORY + ALAMEDA POPLARS + TALUS FOUNDRY
-    shape(box(724, 550 - 32, 24, 34), "masonry", PAL.stoneLit, null),
-    shape([[722, 550 - 32], [736, 550 - 40], [750, 550 - 32]], "roof", PAL.tileRoof, null),
-    shape(box(728, 550 - 24, 16, 12), "interior", null, null),
-    shape(arc(753, 562, 11, 14, 180, 360, 10).concat([[764, 570], [742, 570]]), "glass", null, null),
-    shape(box(745, 566, 16, 4), "water", null, null),
-    poplarTree(644, 558, { h: 20, w: 4.4, tint: PAL.leafMd, seed: 101 }),
-    poplarTree(660, 556, { h: 22, w: 4.6, tint: PAL.leafLt, seed: 102 }),
-    poplarTree(676, 558, { h: 20, w: 4.4, tint: PAL.leafMd, seed: 103 }),
-    shape(box(690, 574, 26, 18), "foundation", PAL.ironMid, "brick"),
-    shape(box(694, 558, 5, 16), "masonry", PAL.stoneShd, null),
-    shape(box(706, 562, 5, 12), "masonry", PAL.stoneShd, null),
-    shape(box(696, 580, 14, 8), "interior", PAL.ochreWarm, null),
-  );
-
-  return group(parts);
 }
 
-// Layer 9: Blood's Villa, Shrine of Scylla Promontory, wave-hatched Lake Limna basin, Limna & Endroad.
-function drawBloodsVillaLakeLimnaAndEndroad() {
-  const parts = [];
-
-  // Rolling background meadow tucked cleanly behind Endroad and tapering into the eastern foothills
-  const northMeadowTop = smooth([[994, 580], [1018, 534], [1048, 520], [1080, 526], [1102, 542]], 12);
-  const northMeadow = [...northMeadowTop, [1092, 560], [1046, 576], [994, 586]];
-  parts.push(
-    facet(northMeadow, PAL.leafLt, false),
-    pen(northMeadowTop, 0.7, { press: [0.8, 0.8] }),
-  );
-
-  // Surface sward turf strips over the unified subterranean bedrock (tapered smoothly into foothills)
-  const ruralLeft = times(14, (i) => {
-    const x = 762 + (i / 13) * (894 - 762);
-    return [x, floorY(x)];
-  });
-  const ruralRightTop = times(14, (i) => {
-    const x = 990 + (i / 13) * (1104 - 990);
-    return [x, floorY(x)];
-  });
-  const ruralRightBot = smooth(
-    [[1104, floorY(1104)], [1086, 560], [1060, 576], [1028, 590], [994, 596]],
-    12,
-  );
-  parts.push(
-    facet([...ruralLeft, [888, 602], [826, 604], [764, 598]], PAL.leafMd, false),
-    pen(ruralLeft, 0.85, { press: [0.85, 0.85] }),
-    facet([...ruralRightTop, ...ruralRightBot], PAL.ochreWarm, false),
-    pen(ruralRightTop, 0.85, { press: [0.85, 0.85] }),
-  );
-
-  // 1. WATERSHED WOODS & BLOOD'S CRENELATED HILLTOP VILLA (x=768..856)
-  const vY = floorY(806);
-  parts.push(
-    gnarledTree(774, vY + 4, { h: 30, spread: 17, leaf: PAL.leafDk, seed: 111 }),
-    gnarledTree(848, vY + 6, { h: 32, spread: 18, leaf: PAL.leafMd, seed: 112 }),
-    shape(box(780, vY - 10, 58, 12), "masonry", PAL.stoneShd, null),
-    shape(box(788, vY - 40, 42, 36), "masonry", null, "brick"),
-    K.battlement(788, vY - 40, 42, { h: 4.5, n: 5, tint: PAL.stoneMid, kind: "masonry" }),
-    shape(box(784, vY - 50, 12, 46), "masonry", PAL.stoneLit, null),
-    shape(box(822, vY - 48, 12, 44), "masonry", PAL.stoneShd, null),
-    shape(arc(792, vY - 26, 9, 10, 180, 360, 8).concat([[801, vY - 14], [783, vY - 14]]), "glass", null, null),
-    shape(box(812, vY - 34, 14, 10), "interior", null, null),
-    shape([[826, vY + 2], [838, vY + 2], [836, vY - 3], [828, vY - 3]], "masonry", PAL.stoneLit, null),
-    shape(arc(832, vY - 3, 5, 6, 180, 360, 8), "water", null, null),
-  );
-
-  // 2. SHRINE OF SCYLLA PROMONTORY, CURVED SUBSURFACE DROP-CHUTE & WAVE-HATCHED LAKE LIMNA BASIN
-  const scY = floorY(886);
-  const lakeBasin = smooth(
-    [
-      [888, 584], [928, 586], [966, 585], [1004, 582],
-      [998, 604], [982, 622], [952, 634], [914, 634], [894, 618],
-    ],
-    12,
-    true,
-  );
-  const scyllaChute = smooth([[892, 622], [886, 644], [874, 661], [862, 668]], 10);
-  parts.push(
-    shape(
-      smooth([[852, 632], [862, scY + 6], [874, scY - 8], [900, scY - 4], [908, 586], [902, 634], [876, 638]], 10, true),
-      "masonry",
-      null,
-      "horizontal",
+function coast(at) {
+  const stamp = (id, scale, ...parts) => place(group(parts), ...at[id], { scale });
+  const [l, y] = at.limna, [x, h] = at["shrine-of-scylla"];
+  const [lake, surface] = at["lake-limna"];
+  const [path, py] = at["pilgrims-way"];
+  const [t, ty] = at.trivigaunte, [m, my] = at.palustria, [u, uy] = at.urbs;
+  return group(
+    shape(smooth([[l - 55, y + 7], [l + 4, y - 9], [path, py], [lake, py + 5],
+      [x - 22, h + 15], [x + 22, h + 14], [u - 36, 590], [u - 11, 620], [l - 7, 640]],
+    15, true), "foundation", PAL.stoneMid, "horizontal"),
+    line([[l + 9, y - 7], [path, py - 1], [lake, py + 3], [x, h + 13]], 1.3, "deck"),
+    ...times(8, i => shape(ring(path + 3 + i * 12, py - 1 + 1.9 * Math.sin(i * 0.63), 2, 2, 7), "masonry", PAL.hallLit)),
+    shape(arc(x, h - 7, 18, 18, 180, 360, 14), "glass", PAL.glassTint),
+    ...[-12, -5, 5, 12].map(dx => shape(ribbon(smooth([[x + dx, h - 7], [x + dx - 2, h + 1],
+      [x + dx + 2, h + 8], [x + dx, h + 13]], 4), 4, 3), "masonry", PAL.stoneLit)),
+    shape(box(x - 22, h + 13, 44, 4), "masonry", PAL.stoneShd),
+    stamp("limna", 0.94,
+      shape(box(-25, -6, 16, 18), "masonry", PAL.stoneMid, null),
+      shape([[-27, -6], [-17, -13], [-7, -6]], "roof", PAL.tileRoof, null),
+      shape(box(-9, -12, 18, 24), "masonry", PAL.stoneLit, null),
+      shape([[-11, -12], [0, -20], [11, -12]], "roof", PAL.tileRoof, null),
+      facet(box(-21, 0, 6, 7), PAL.hallLit, false),
     ),
-    shape(box(876, scY - 26, 22, 20), "masonry", PAL.stoneLit, null),
-    shape(arc(887, scY - 26, 12, 13, 180, 360, 10).concat([[899, scY - 26], [875, scY - 26]]), "glass", null, null),
-    shape(opening(882, scY - 18, 10, 12, "round"), "interior", null, null),
-    // Subsurface drop-chute descending cleanly from Scylla's pillar into a framed tunnel portal
-    shape(opening(886, 610, 14, 16, "vault"), "interior", PAL.stoneDk, null),
-    shape(ribbon(scyllaChute, 8.5, 7.0), "interior", null, null),
-    line(scyllaChute, 1.05, "stair"),
-    shape(opening(854, 660, 12, 13, "round"), "masonry", PAL.stoneMid, null),
-    // Natural curved wave-hatched Lake Limna water basin + delicate sailboat silhouette
-    shape(lakeBasin, "water", null, "wave"),
-    pen(smooth([[888, 584], [946, 586], [1004, 582]], 12), 1.0, { press: [0.8, 0.8] }),
-    place(
-      group(
-        shape([[-10, 0], [10, 0], [7, 3.5], [-7, 3.5]], "masonry", PAL.barkMd, null),
-        shape([[0, 0], [0, -14], [9, -3]], "cutaway", null, null),
-      ),
-      946,
-      585,
-      { scale: 0.84 },
-    ),
-  );
+    shape(box(l + 6, y - 25, 18, 37), "masonry", PAL.stoneLit),
+    shape([[l + 3, y - 25], [l + 15, y - 34], [l + 27, y - 25]], "roof", PAL.tileDk),
+    ...times(3, i => shape(box(l + 11, y - 21 + i * 10, 8, 6), "interior")),
+    shape(smooth([[l + 21, surface - 10], [lake, surface - 12], [x - 17, surface - 10],
+      [x - 27, surface + 48], [lake + 8, surface + 77], [lake - 37, surface + 64]], 15, true), "water", PAL.oceanLit, "wave"),
+    line([[l + 10, y + 7], [l + 35, y + 7]], 2, "deck"),
+    line([[l + 33, y + 6], [l + 33, y + 16]], 1, "wall"),
+    shape([[lake + 24, surface - 12], [lake + 46, surface - 12], [lake + 41, surface - 8],
+      [lake + 28, surface - 8]], "masonry", PAL.barkMd),
+    shape([[lake + 34, surface - 12], [lake + 34, surface - 28], [lake + 44, surface - 15]], "roof", PAL.barkMd),
 
-  // 3. LIMNA HORSESHOE SHORE, GODLING'S BRIDGE, ENDROAD & TRIVIGAUNTI CAMP PAVILIONS
-  const lmY = floorY(996);
-  parts.push(
-    shape(box(974, lmY - 18, 16, 18), "masonry", PAL.stoneMid, null),
-    shape([[972, lmY - 18], [982, lmY - 25], [992, lmY - 18]], "roof", PAL.tileRoof, null),
-    shape(box(990, lmY - 24, 18, 24), "masonry", PAL.stoneLit, null),
-    shape([[988, lmY - 24], [999, lmY - 32], [1010, lmY - 24]], "roof", PAL.tileRoof, null),
-    facet(box(978, lmY - 12, 6, 7), PAL.hallLit, false),
-    // Godling's Bridge & Endroad farmhouses
-    shape([[1014, 574], [1040, 566], [1040, 574], [1032, 574], [1027, 569], [1022, 574]], "masonry", PAL.stoneMid, null),
-    shape(box(1044, floorY(1052) - 18, 18, 18), "masonry", PAL.stoneLit, null),
-    shape([[1042, floorY(1052) - 18], [1053, floorY(1052) - 25], [1064, floorY(1052) - 18]], "roof", PAL.tileRoof, null),
-    shape(box(1064, floorY(1070) - 14, 14, 14), "masonry", PAL.stoneMid, null),
-    shape([[1062, floorY(1070) - 14], [1071, floorY(1070) - 20], [1080, floorY(1070) - 14]], "roof", PAL.tileDk, null),
-    // Trivigaunti Camp pavilions on the meadow slope
-    ...[1028, 1044, 1060, 1074].map((tx, idx) =>
-      group(
-        shape([[tx - 7, 528], [tx, 514 - (idx === 1 ? 5 : 0)], [tx + 7, 528]], idx === 1 ? "roof" : "masonry", idx === 1 ? PAL.crimson : PAL.stoneLit, null),
-        pen([[tx, 514 - (idx === 1 ? 5 : 0)], [tx, 507 - (idx === 1 ? 5 : 0)]], 0.7, { press: [0.8, 0.8] }),
-      ),
+    shape(smooth([[x + 36, 589], [u, uy + 7], [u + 55, uy + 14], [t - 109, ty + 28],
+      [t - 26, ty + 26], [m + 31, my + 3], [m - 18, my + 31], [t - 183, 594], [u - 12, 600]],
+    25, true), "foundation", PAL.leafLt, "diagonal"),
+    ...times(8, i => {
+      const x = u - 28 + i * 8;
+      const y = uy + 9 - 14 - (7 * i % 11);
+      return group(shape(box(x, y, 8, uy + 12 - y), "masonry", i % 3 ? PAL.stoneLit : PAL.stoneMid),
+        shape([[x, y], [x + 4, y - 5], [x + 8, y]], "roof", PAL.tileDk));
+    }),
+    ...[[46, 13, 24], [63, 12, 29], [84, 9, 19], [107, 6, 21], [126, 2, 31], [144, -2, 39], [159, -8, 24]]
+      .map(([dx, dy, h], i) => gnarledTree(u + dx, uy + dy, { h, spread: h * 0.76, seed: 64 + i * 7 })),
+    ...times(9, i => pen([[u - 18 + i * 22, uy + 28], [u - 1 + i * 22, uy + 20]], 0.8)),
+    ...times(6, i => {
+      const x = t - 55 + i * 12;
+      const y = ty - i * 7 % 29;
+      return group(shape(box(x, y, 12, ty + 30 - y), "masonry", PAL.stoneLit),
+        ...times(3, j => facet(box(x + 4, y + j * 8 + 4, 4, 5), PAL.stoneShd, false)));
+    }),
+    stamp("palace-of-trivigaunte", 1.2,
+      shape(box(-26, 16, 10, 28), "masonry", PAL.stoneLit, null),
+      shape(box(-16, 6, 11, 38), "masonry", PAL.stoneLit, null),
+      shape(box(-5, -2, 11, 44), "masonry", PAL.stoneMid, null),
+      shape([[-7, -2], [0.5, -14], [8, -2]], "roof", PAL.crimson, null),
+      facet(box(-12, 12, 3.6, 5.5), PAL.hallLit, false),
+      facet(box(-1, 4, 3.6, 6.5), PAL.hallLit, false),
     ),
+    stamp("wick", 1,
+      ...[-8, 0, 8].map((x, i) => group(
+        shape(box(x - 4, i * 2, 8, 17 - i * 2), "masonry", PAL.stoneMid),
+        shape([[x - 5, i * 2], [x, i * 2 - 5], [x + 5, i * 2]], "roof", PAL.tileDk),
+        facet(box(x - 1, i * 2 + 4, 2, 4), PAL.stoneDk, false),
+      )),
+    ),
+    ...times(8, i => line([[m - 22 + i * 6, my + 4], [m - 25 + i * 6, my - 5 - i % 4]], 0.7, "wall")),
+    shape(ring(m, my + 7, 31, 4, 17), "water", null, "wave"),
   );
-
-  return group(parts);
 }
 
-module.exports = {
-  batteredVault,
-  drawWestPoleBulkhead,
-  drawEastPoleMainframeAndMountains,
-  drawAirshipsAndFliers,
-  drawVironAndSunStreet,
-  drawBloodsVillaLakeLimnaAndEndroad,
-};
+module.exports = { batteredVault, polarWorks, flight, viron, coast };

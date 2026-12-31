@@ -1,18 +1,11 @@
-// Archival museum-print cutaway shell for solar-whorl (standard: 3):
-// engraved orbital reference spheres (Blue & Green), sculpted asteroid rock hull
-// with diagonal section hatching, riveted steel pressure ring, clean vaulted interior
-// cavity (adapting natively to Folio, Blueprint, and Ink), inverted Skylands vault,
-// and measured Axial Long Sun structural conduit with section ticks & Rotating Shade baffle.
-// Strictly reference-only: ZERO dark-ground backdrop boxes, ZERO K.belongs() story layers.
+// Axial section of the hull, with the exterior worlds in a separate frame.
 "use strict";
 
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
-const { group, place, smooth, rough, ring, arc, box, times, shade, shape, line } = K;
-const { facet, pen, strokes, joined, diamond } = P;
+const { group, place, smooth, rough, ring, arc, box, times, shape, line } = K;
+const { facet, pen, joined, diamond } = P;
 
-// Restrained museum-print archival pigment families (all high-to-mid luma so
-// Folio parchment, Blueprint navy, and monochrome Ink all stay crisp and legible!).
 const PAL = {
   // 1. Asteroid Shiprock & Cutaway Masonry (warm archival buff & umber-stone)
   rockOuter: "#cfc0a4",
@@ -57,93 +50,6 @@ const PAL = {
   glassTint: "#d6eaee",
 };
 
-const SUN_Y = 262;
-
-// Concave lower cylinder terrain sweeping from West Pole across Viron, Palatine,
-// Blood's Villa, Lake Limna, Endroad, and rising steeply toward East Pole Mainframe.
-function floorY(x) {
-  if (x < 210) return 572 + ((x - 160) / 50) * 14;
-  if (x <= 492) return 586 + Math.sin(((x - 210) / 282) * Math.PI * 0.5) * 12;
-  if (x <= 655) {
-    const t = (x - 492) / 163;
-    return 598 - Math.sin(t * Math.PI * 0.5) * 76;
-  }
-  if (x <= 768) {
-    const t = (x - 655) / 113;
-    return 522 + Math.sin(t * Math.PI * 0.5) * 46;
-  }
-  if (x <= 882) {
-    const t = (x - 768) / 114;
-    return 568 - Math.sin(t * Math.PI) * 10 + t * 8;
-  }
-  if (x <= 1004) {
-    const t = (x - 882) / 122;
-    return 584 + Math.sin(t * Math.PI) * 8;
-  }
-  const t = Math.min(1, (x - 1004) / 292);
-  return 584 - Math.pow(t, 1.32) * 182;
-}
-
-// Sculpted asteroid rock shell capsule with gently sloped polar curves
-const OUTER_HULL_CTRL = [
-  [58, 434],
-  [76, 314],
-  [140, 204],
-  [252, 118],
-  [410, 56],
-  [580, 30],
-  [740, 26],
-  [920, 38],
-  [1092, 82],
-  [1234, 162],
-  [1324, 272],
-  [1350, 396],
-  [1322, 514],
-  [1246, 616],
-  [1140, 694],
-  [1032, 760],
-  [920, 814],
-  [778, 842],
-  [614, 846],
-  [456, 836],
-  [324, 794],
-  [214, 728],
-  [126, 646],
-  [82, 554],
-];
-
-const INNER_SHELL_CTRL = [
-  [106, 444],
-  [124, 336],
-  [176, 240],
-  [276, 158],
-  [426, 96],
-  [590, 70],
-  [742, 68],
-  [910, 78],
-  [1066, 118],
-  [1196, 192],
-  [1282, 290],
-  [1308, 398],
-  [1282, 500],
-  [1212, 586],
-  [1110, 660],
-  [990, 730],
-  [848, 774],
-  [646, 794],
-  [454, 778],
-  [302, 724],
-  [192, 644],
-  [128, 550],
-];
-
-function innerVaultY(x) {
-  const u = (x - 716) / 560;
-  const c = Math.min(1, Math.abs(u));
-  return 72 + Math.pow(c, 2.15) * 166;
-}
-
-// Finely engraved exterior rock crater contour (adapts cleanly to Folio, Blueprint, and Ink)
 function rockCrater(x, y, rx, ry, rot = 0, seed = 1) {
   const n = 10 + (seed % 3);
   const rim = rough(ring(0, 0, rx, ry, n), { amp: 0.75, seed, levels: 1 });
@@ -159,10 +65,7 @@ function rockCrater(x, y, rx, ry, rot = 0, seed = 1) {
   );
 }
 
-// Engraved notched museum title plaque (8 chamfered corners so it never triggers slab rules
-// and matches Folio, Blueprint, and Ink natively via cutaway fill + style-native pen borders).
-function drawTitlePlaque() {
-  const x = 532, y = 856, w = 336, h = 84, c = 8;
+function frame(x, y, w, h, c = 8) {
   const outer = [
     [x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c],
     [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c],
@@ -185,13 +88,9 @@ function drawTitlePlaque() {
   );
 }
 
-// Layer 1: Clean engraved orbital reference indicators for sister worlds Blue & Green
-// (NO full-bleed dark space box — lets the shared Folio/Blueprint/Ink sheet shine!).
-function drawOuterSpaceAndPlanets() {
-  const parts = [];
-
-  // Engraved orbital reference globe: BLUE (x=104, y=854, r=46)
-  const bx = 104, by = 854, br = 46;
+function outside(at) {
+  const parts = [frame(34, 752, 248, 182), frame(980, 793, 380, 135)];
+  const [bx, by] = at.blue, br = 46;
   const blueRim = ring(bx, by, br, br, 24);
   parts.push(
     shape(blueRim, "water", PAL.oceanLit, "wave"),
@@ -229,8 +128,7 @@ function drawOuterSpaceAndPlanets() {
     line(arc(bx, by, br + 8, br + 8, -75, 250, 24), 0.75, "guide"),
   );
 
-  // Engraved sister globe: GREEN (x=218, y=896, r=23)
-  const gx = 218, gy = 896, gr = 23;
+  const [gx, gy] = at.green, gr = 23;
   const greenRim = ring(gx, gy, gr, gr, 18);
   parts.push(
     facet(greenRim, PAL.leafMd, false),
@@ -250,132 +148,15 @@ function drawOuterSpaceAndPlanets() {
     pen([...greenRim, greenRim[0]], 1.15, { press: [1, 1], curved: false }),
   );
 
-  // Dashed architectural orbital transfer guides from Lander Bays & West Pole toward Blue orbit
-  parts.push(
-    line(smooth([[476, 846], [372, 848], [268, 826], [176, 804]], 20), 0.85, "guide"),
-    line(smooth([[96, 616], [94, 692], [126, 758], [176, 804]], 18), 0.85, "guide"),
-    drawTitlePlaque(),
-  );
-
+  const [x, y] = at["outer-space-blue-orbit"];
+  parts.push(shape(ring(x, y, 3, 3, 8), "metal", PAL.sunGold),
+    line([[x, y], [bx + 40, by - 35]], 0.85, "guide"));
   return group(parts);
 }
 
-// Layer 2: Sculpted asteroid rock cross-section, riveted steel pressure hull,
-// clean style-native cutaway interior cavity, and structural ring-frame ribs.
-function drawCylinderHullAndAtmosphere() {
+function fliersCity(at) {
+  const fx = 0, fy = 0;
   const parts = [];
-
-  const outerShell = rough(smooth(OUTER_HULL_CTRL, 28, true), { amp: 3.6, seed: 17, levels: 1, closed: true });
-  const midRock = smooth(
-    OUTER_HULL_CTRL.map(([px, py]) => [
-      706 + (px - 706) * 0.966,
-      460 + (py - 460) * 0.954,
-    ]),
-    18,
-    true,
-  );
-  const innerMetal = smooth(INNER_SHELL_CTRL, 24, true);
-
-  // Outer asteroid rock hull with diagonal geological section hatching + crisp outer pen contour
-  parts.push(
-    shape(outerShell, "foundation", null, "diagonal"),
-    shape(midRock, "foundation", PAL.rockOuter, "cross"),
-    pen([...outerShell, outerShell[0]], 1.45, { press: [1, 1], curved: false }),
-  );
-
-  // Finely engraved exterior asteroid craters along top & bottom hull rim
-  const craters = [
-    [168, 190, 15, 6, -42], [292, 102, 19, 6.5, -24], [488, 44, 21, 5.5, -8],
-    [716, 33, 24, 6, 0], [946, 46, 20, 5.5, 9], [1124, 96, 17, 6.5, 26],
-    [1248, 174, 15, 6.5, 42], [174, 688, 16, 6, 38], [286, 772, 19, 6.5, 24],
-    [406, 822, 18, 6, 13], [684, 838, 21, 6, -3], [840, 822, 19, 6, -13],
-    [972, 780, 17, 6, -26], [1088, 718, 16, 6, -35], [1198, 644, 15, 6, -42],
-  ];
-  craters.forEach(([cx, cy, rx, ry, rot], idx) => parts.push(rockCrater(cx, cy, rx, ry, rot, idx + 3)));
-
-  // Inner riveted pressure-hull steel ring framing the hollow rotating cylinder
-  parts.push(
-    shape(innerMetal, "metal", null, "cross"),
-    pen([...innerMetal, innerMetal[0]], 1.25, { press: [1, 1], curved: false }),
-  );
-
-  // Clean architectural cutaway interior cavity (adapts natively: cream in Folio, navy in Blueprint, pure white in Ink!)
-  const atmoBase = smooth(
-    INNER_SHELL_CTRL.map(([px, py]) => [
-      706 + (px - 706) * 0.978,
-      460 + (py - 460) * 0.974,
-    ]),
-    26,
-    true,
-  );
-  parts.push(shape(atmoBase, "cutaway", null, null));
-
-  // Structural hull ring-frame bulkhead ribs sandwiched strictly inside the upper rock shell
-  const ribs = [368, 478, 594, 716, 838, 954, 1064].map((rx) => [
-    [rx, Math.max(32, innerVaultY(rx) - 34)],
-    [rx, innerVaultY(rx) - 6],
-  ]);
-  for (const seg of ribs) {
-    parts.push(line(seg, 0.95, "wall"));
-  }
-
-  return group(parts);
-}
-
-// Layer 3: Sculpted Inverted Overhead Skylands Vault & drafted Fabled City of the Fliers.
-function drawInvertedSkylandsVault() {
-  const parts = [];
-
-  const skyArchTop = times(28, (i) => {
-    const x = 228 + (i / 27) * (1188 - 228);
-    return [x, innerVaultY(x) + 3];
-  });
-  const skyCrustBot = smooth(
-    [
-      [228, innerVaultY(228) + 8], [296, 168], [404, 138], [540, 120], [716, 114],
-      [894, 120], [1036, 140], [1138, 174], [1188, innerVaultY(1188) + 8],
-    ],
-    22,
-  );
-  parts.push(shape([...skyArchTop, ...skyCrustBot.slice().reverse()], "foundation", null, "horizontal"));
-
-  const farInvRidge = smooth(
-    [
-      [246, innerVaultY(246) + 12], [296, 174], [352, 166], [420, 148], [488, 152], [562, 136],
-      [646, 134], [724, 128], [806, 136], [886, 138], [964, 150], [1044, 162],
-      [1118, 180], [1174, innerVaultY(1174) + 12],
-    ],
-    18,
-  );
-  const midInvRidge = smooth(
-    [
-      [268, 182], [316, 164], [372, 178], [434, 154], [496, 168], [568, 146],
-      [636, 160], [708, 140], [786, 154], [858, 144], [932, 164], [1006, 158],
-      [1078, 180], [1142, 194],
-    ],
-    16,
-  );
-  const nearInvPeaks = smooth(
-    [
-      [294, 168], [336, 184], [384, 162], [444, 178], [498, 154], [556, 166],
-      [614, 144], [668, 158], [724, 140], [794, 158], [860, 146], [924, 168],
-      [990, 156], [1052, 176], [1106, 186],
-    ],
-    14,
-  );
-
-  parts.push(
-    facet([...skyArchTop.slice(1, -1), ...farInvRidge.slice().reverse()], PAL.leafMd, false),
-    facet([...skyCrustBot.slice(1, -1), ...midInvRidge.slice().reverse()], PAL.leafLt, false),
-    shape([...farInvRidge.slice(2, -2), ...nearInvPeaks.slice().reverse()], "masonry", PAL.stoneMid, "diagonal"),
-    pen(nearInvPeaks, 0.85, { press: [0.8, 0.8] }),
-    // Inverted mirror lakes clinging overhead (wave-hatched native water)
-    shape(smooth([[472, 134], [508, 128], [552, 130], [564, 138], [522, 142], [482, 140]], 10, true), "water", null, "wave"),
-    shape(smooth([[876, 138], [912, 133], [948, 138], [936, 146], [892, 145]], 10, true), "water", null, "wave"),
-  );
-
-  // Drafted inverted FABLED CITY OF THE FLIERS — hanging tapered spires, central dome & sky-bridges
-  const fx = 748, fy = 124;
   parts.push(
     shape(smooth([[fx - 44, fy + 2], [fx - 20, fy + 10], [fx + 18, fy + 10], [fx + 44, fy + 2], [fx + 36, fy - 2], [fx - 36, fy - 2]], 10, true), "masonry", PAL.stoneMid, null),
     shape([[fx - 34, fy + 6], [fx - 31, fy + 22], [fx - 28, fy + 6]], "masonry", PAL.stoneShd, null),
@@ -388,74 +169,90 @@ function drawInvertedSkylandsVault() {
     pen(smooth([[fx - 18, fy + 22], [fx - 4, fy + 26], [fx + 22, fy + 22]], 8), 0.9, { press: [0.8, 0.8] }),
   );
 
-  // Fine architectural marker dots for distant unseen Skyland towns
-  const townDots = [[454, 146], [468, 144], [592, 134], [612, 138], [682, 132], [826, 138], [848, 142], [976, 148], [1044, 162]]
-    .map(([x, y]) => diamond(x, y, 2.0, 2.0));
-  parts.push(facet(joined(townDots), PAL.tileRoof, false));
-
-  return group(parts);
+  return place(group(parts), ...at["fabled-city-of-the-fliers"], { scale: 0.74 });
 }
 
-// Layer 4: Measured Axial Long Sun Structural Conduit, Engineering Station Ticks
-// & Drafted Rotating Shade Baffle (pure architectural reference — NO dark wedge, NO K.belongs!).
-function drawAxialLongSunAndShade() {
-  const parts = [];
-  const SY = SUN_Y;
-
-  // Longitudinal rotation-axis centerline datum extending cleanly across the cylinder
-  parts.push(line([[190, SY], [1250, SY]], 0.75, "guide"));
-
-  // Measured Axial Long Sun containment tube spanning West Pole collar (x=192) to East Pole Pylon (x=1248)
-  const outerTube = [
-    [192, SY - 7.5], [460, SY - 11.5], [760, SY - 12.5], [1060, SY - 11.5], [1248, SY - 7.5],
-    [1248, SY + 7.5], [1060, SY + 11.5], [760, SY + 12.5], [460, SY + 11.5], [192, SY + 7.5],
-  ];
-  const innerCore = [
-    [194, SY - 3.5], [480, SY - 5.5], [760, SY - 6.0], [1040, SY - 5.5], [1246, SY - 3.5],
-    [1246, SY + 3.5], [1040, SY + 5.5], [760, SY + 6.0], [480, SY + 5.5], [194, SY + 3.5],
-  ];
-  parts.push(
-    shape(smooth(outerTube, 22, true), "glass", PAL.sunCore, null),
-    facet(smooth(innerCore, 22, true), PAL.sunWhite, false),
-    pen(smooth([[192, SY - 7.5], [460, SY - 11.5], [760, SY - 12.5], [1060, SY - 11.5], [1248, SY - 7.5]], 22), 0.95, { press: [0.9, 0.9] }),
-    pen(smooth([[192, SY + 7.5], [460, SY + 11.5], [760, SY + 12.5], [1060, SY + 11.5], [1248, SY + 7.5]], 22), 0.95, { press: [0.9, 0.9] }),
+function axialHull(at) {
+  const [west] = at["west-pole"], [east] = at["mainframe-pylon"];
+  const [, y] = at["aureate-path"];
+  const capsule = (inset) => smooth([
+    [west - 88 + inset, y], [west - 58 + inset, y - 78 + inset / 2],
+    [west + 54, y - 121 + inset], [425, y - 134 + inset], [926, y - 134 + inset],
+    [east - 67, y - 119 + inset], [east + 43 - inset, y - 74 + inset / 2],
+    [east + 69 - inset, y], [east + 47 - inset, y + 77 - inset / 2],
+    [east - 66, y + 120 - inset], [924, y + 135 - inset], [430, y + 135 - inset],
+    [west + 55, y + 122 - inset], [west - 57 + inset, y + 78 - inset / 2],
+  ], 22, true);
+  const outer = rough(capsule(0), { amp: 2.5, seed: 17, levels: 1, closed: true });
+  const pressure = capsule(15);
+  const cavity = capsule(27);
+  const [sx, sy] = at.skylands;
+  const ledge = smooth([
+    [west + 45, sy + 15], [west + 106, sy - 1], [380, sy - 13],
+    [sx, sy - 27], [984, sy - 14], [1104, sy - 6], [east - 83, sy + 12],
+    [1134, sy + 14], [1015, sy + 19], [966, sy + 6], [912, sy + 21],
+    [807, sy + 8], [716, sy + 16], [592, sy + 9], [534, sy + 22],
+    [429, sy + 7], [361, sy + 16], [252, sy + 9],
+  ], 16, true);
+  const [dx, dy] = at["eastern-rocky-desert"];
+  const floor = smooth([
+    [west + 32, y + 69], [272, y + 75], [327, y + 64], [412, y + 80], [542, y + 92], [725, y + 97],
+    [859, y + 86], [dx, dy], [1109, dy - 6], [east - 21, y + 56],
+    [1122, y + 105], [723, y + 111], [350, y + 109],
+  ], 23, true);
+  const mid = (east + west) / 2;
+  const core = (r) => [[west, y - r / 2], [mid - 244, y - r], [mid + 244, y - r],
+    [east, y - r / 2], [east, y + r / 2], [mid + 244, y + r], [mid - 244, y + r], [west, y + r / 2]];
+  return group(
+    shape(outer, "foundation", PAL.rockOuter, "diagonal"),
+    ...[[266, 74, -4], [481, 66, -1], [932, 68, 3], [1162, 77, 6],
+      [1184, 313, -8], [294, 319, 5], [638, 331, -2], [831, 328, 1]]
+      .map(([x, cy, rot], i) => rockCrater(x, cy, 11 + i % 4, 3, rot, 55 + i)),
+    shape(pressure, "metal", PAL.stoneMid, "cross"),
+    shape(cavity, "cutaway"),
+    shape(ledge, "masonry", PAL.leafLt),
+    ...[[290, 112, 29], [480, 109, 39], [909, 117, 26], [1084, 113, 27]]
+      .map(([x, cy, r]) => shape(ring(x, cy, r, 4, 12), "water", null, "wave")),
+    shape(smooth([[321, 119], [353, 126], [379, 117], [401, 122],
+      [437, 130], [474, 118], [504, 135], [539, 127], [567, 140],
+      [603, 121], [644, 125], [685, 117], [635, 120], [542, 115],
+      [502, 118], [419, 110], [359, 114]], 16, true), "masonry", PAL.stoneMid, "diagonal"),
+    ...times(7, i => {
+      const x = 360 + i * 108;
+      return group(line([[x, 69], [x, 84]], 0.8, "wall"),
+        line([[x, 304], [x, 323]], 0.8, "wall"));
+    }),
+    fliersCity(at),
+    shape(floor, "foundation", PAL.stoneShd, "diagonal"),
+    shape(smooth([[229, 272], [331, 252], [401, 262], [498, 287], [556, 292],
+      [491, 293], [326, 282]], 19, true), "masonry", PAL.leafLt, "horizontal"),
+    ...[[310, 258, 29], [445, 280, 18]].map(([x, y, w]) =>
+      shape(ring(x, y, w, 3, 12), "water", null, "wave")),
+    shape(core(9), "glass", PAL.sunCore),
+    facet(core(4), PAL.sunWhite, false),
+    line([[west, y], [east, y]], 0.65, "guide"),
+    ...times(11, i => {
+      const x = west + (east - west) * (i + 1) / 12;
+      return group(...[-1, 1].map(s => pen([[x, y + s * 9], [x, y + s * 14]], 0.65)));
+    }),
   );
+}
 
-  // Architectural longitudinal station/section ticks along the Axial Long Sun conduit
-  const stationXs = [290, 385, 480, 575, 670, 765, 860, 955, 1050, 1145];
-  const tickSegs = [];
-  for (const sx of stationXs) {
-    tickSegs.push([[sx, SY - 15], [sx, SY - 10.5]]);
-    tickSegs.push([[sx, SY + 10.5], [sx, SY + 15]]);
-  }
-  parts.push(strokes(tickSegs, 0.75, PAL.shadeEdge));
-
-  // Drafted mechanical ROTATING SHADE shutter sleeve along the western span (x=190..502)
-  const shadeSleeve = smooth(
-    [
-      [190, SY - 12.5], [220, SY - 14.5], [310, SY - 16.0], [412, SY - 14.0], [486, SY - 7.0],
-      [512, SY], [486, SY + 9.5], [404, SY + 15.0], [306, SY + 15.5], [220, SY + 14.0], [190, SY + 12.0],
+// The moving shadow belongs solely to the switchable layer.
+function sunlight(at) {
+  const [w] = at["west-pole"], [e] = at["mainframe-pylon"];
+  const [, y] = at["aureate-path"];
+  const edge = [[448, y - 82], [485, y], [406, y + 98]];
+  return {
+    polygons: [
+      { points: [...edge, [w + 54, y + 74], [w + 36, y], [w + 74, y - 76]], fill: PAL.shadeEdge, opacity: 0.42, hatch: "diag" },
+      { points: [...edge, [e - 172, y + 81], [e - 32, y], [e - 105, y - 76]], opacity: 0.12 },
     ],
-    14,
-    true,
-  );
-  parts.push(
-    shape(shadeSleeve, "metal", PAL.shadeSlate, "diagonal"),
-    pen(smooth([[486, SY - 7.0], [512, SY], [486, SY + 9.5]], 10), 1.35, { press: [0.8, 0.8] }),
-  );
-
-  return group(parts);
+    lines: [
+      { points: [[485, y], [e - 28, y]], width: 2.8 },
+      { points: edge, width: 1.9, dash: [6, 3] },
+    ],
+  };
 }
 
-module.exports = {
-  PAL,
-  SUN_Y,
-  OUTER_HULL_CTRL,
-  INNER_SHELL_CTRL,
-  floorY,
-  innerVaultY,
-  drawOuterSpaceAndPlanets,
-  drawCylinderHullAndAtmosphere,
-  drawInvertedSkylandsVault,
-  drawAxialLongSunAndShade,
-};
+module.exports = { PAL, axialHull, sunlight, outside, rockCrater };

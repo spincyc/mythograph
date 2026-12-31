@@ -33,6 +33,93 @@ const { worlds } = compile({ ids });
 const byWorld = new Map(worlds.map(w => [w.id, w]));
 const urth = byWorld.get("urth");
 
+test("Viron lies between Blood’s Villa in the north and Lake Limna in the south", () => {
+  const { loadGround, WAY } = require("../tools/kit/ground");
+  const at = Object.values(loadGround("solar-cycle")).find(g => g.at.viron).at;
+  const names = ["Blood’s Villa", "Viron", "Lake Limna"];
+  const ordered = ([a, b, c]) => a < b && b < c;
+  assert.ok(ordered(["bloods-villa", "viron", "lake-limna"].map(id => -at[id][1])));
+  for (const sheet of ["solar-viron", "solar-whorl"]) {
+    const { axes } = require(`../sources/solar-cycle/sheets/${sheet}.json`);
+    const places = byWorld.get(sheet).places;
+    const points = names.map(n => places.settlements[n] || places.estimates[n] || places.details[n]);
+    const north = WAY[axes.across][1];
+    if (axes.down === "depth") {
+      assert.ok(north && ordered(points.map(p => -north * p[0])), "the section must show the north–south order");
+    } else {
+      assert.ok(ordered(points.map(p => -north * p[0] - WAY[axes.down][1] * p[1])), "the plan must show the north–south order");
+    }
+  }
+});
+
+test("the Whorl inset on Blue & Green uses the Long Sun sites under their Short Sun names", () => {
+  const all = Object.values(require("../tools/kit/ground").loadGround("solar-cycle"));
+  const at = Object.assign({}, ...all.map(frame => frame.at));
+  const inset = require("../sources/solar-cycle/sheets/solar-blue-green.json").axes.insets
+    .find(frame => frame.place_ids.includes("old-viron-whorl"));
+  const names = {
+    "old-viron-whorl": "viron", "bloods-villa-whorl": "bloods-villa", "endroad-whorl": "endroad",
+    "ermines-whorl": "ermines", "west-pole-whorl": "west-pole", "blue-green-trivigaunte": "trivigaunte",
+    mainframe: "mainframe-pylon",
+  };
+  for (const [short, long] of Object.entries(names)) {
+    assert.ok(inset.place_ids.includes(short) && at[long], short);
+    assert.deepEqual(at[short], at[long], short);
+  }
+});
+
+test("from the Blue Dimarchi barracks the Field lies southwest and the northern Wall northeast", () => {
+  const group = require("../tools/kit/source").loadSourceGroup("solar-cycle");
+  assert.equal(group.byId.places.get("blue-dimarchi-fortress").within_id, "nessus");
+  for (const sheet of ["solar-nessus", "urth"]) {
+    const p = byWorld.get(sheet).places;
+    const point = id => {
+      const name = Object.keys(p.ids).find(n => p.ids[n] === id);
+      return p.settlements[name] || p.details[name] || p.estimates[name];
+    };
+    const [field, fort, wall] = ["sanguinary-field", "blue-dimarchi-fortress", "wall-of-nessus"].map(point);
+    assert.ok(field[0] < fort[0] && field[1] > fort[1], sheet);
+    assert.ok(wall[0] > fort[0] && wall[1] < fort[1], sheet);
+  }
+});
+
+test("every event on the Solar Cycle plate keeps the shared time and its scene’s places", () => {
+  const group = require("../tools/kit/source").loadSourceGroup("solar-cycle");
+  const { eras, events, spans } = group.chronology;
+  const view = require("../sources/solar-cycle/sheets/solar-cycle-timeline.json");
+  const { axis, events: drawn, spans: bars } = byWorld.get("solar-cycle-timeline").geography;
+  assert.ok(eras.every(e => e.clock === "order"));
+  assert.ok(spans.every(s => s.duration));
+  for (const bar of bars) assert.equal(bar.duration, group.byId.spans.get(bar.id).duration, bar.id);
+  assert.equal(axis.measures, view.axis_title);
+  assert.ok(axis.ticks.length);
+  for (const tick of axis.ticks) {
+    assert.ok(view.axis_marks.some(m => m.t === tick.t && m.label === tick.label && m.refs.length), tick.label);
+  }
+  assert.equal(drawn.length, events.length);
+  assert.equal(new Set(drawn.map(e => e.id)).size, events.length);
+  for (const event of drawn) {
+    const record = group.byId.events.get(event.id);
+    assert.equal(event.t, record.t, event.id);
+    assert.ok(require("../tools/review/joins").sameDate(event.date, record.calendar_date), event.id);
+    assert.deepEqual(event.place_ids || [], record.place_ids || [], event.id);
+    if (!record.place_ids?.length) {
+      const scene = group.byId.scenes.get(record.scene_id);
+      assert.ok(scene.no_place || scene.other_places?.length, event.id);
+    }
+  }
+});
+
+test("Incanto recounts meeting Hide after describing his walk around the sleeping camp", () => {
+  const events = byWorld.get("solar-cycle-timeline").geography.events;
+  const event = name => events.find(e => e.id === "igj-ch19-" + name);
+  const meeting = event("cuoio-revealed-as-hide");
+  const camp = event("night-camp-truer-whorl-frame");
+  const hill = event("baletiger-favas-grave-news");
+  assert.ok(meeting.t < hill.t && hill.t < camp.t);
+  assert.ok(camp.readingOrder < meeting.readingOrder);
+});
+
 test("Severian reaches Stone Town as a ruin before he lives there as Apu-Punchau", () => {
   assert.match(require("../data/questions.json")["solar-cycle"], /Severian.*own history/);
   const g = byWorld.get("solar-cycle-timeline").geography;
@@ -184,11 +271,12 @@ test("Urth, Whorl, and Blue & Green uphold primary-text canon repairs and readin
   assert.doesNotMatch(whorlText, /"Stop \d+"/, "no placeholder Stop N locators remain");
   assert.doesNotMatch(whorlText, /Sphigx’s Shrine|Sphigx's Shrine/, "Sphigx’s Shrine error stays gone");
   assert.ok(whorl.places.settlements["Shrine of Scylla"], "Shrine of Scylla is placed on Lake Limna");
-  assert.ok(
-    whorl.places.settlements["Mountains That Look at Mountains"][0] > whorl.places.settlements["Limna"][0] &&
-    whorl.places.settlements["Mountains That Look at Mountains"][0] < whorl.places.settlements["Mainframe & The Pylon"][0],
-    "Mountains That Look at Mountains ring Mainframe at East Pole (Return ch. 4)",
-  );
+  // A north–south section cannot put the East Pole to the right of Limna by fiat.
+  const mountain = whorl.places.settlements["Mountains That Look at Mountains"];
+  const pylon = whorl.places.settlements["Mainframe & The Pylon"];
+  assert.ok(mountain[1] > pylon[1], "Mainframe rises above the mountain rings (Exodus ch. 16)");
+  const ground = Object.values(require("../tools/kit/ground").loadGround("solar-cycle")).find(g => g.at.viron).at;
+  assert.ok(ground["mainframe-pylon"][0] > ground.viron[0], "Mainframe at the East Pole lies east of Viron");
   const lake = whorl.books.find(b => b.title === "Lake of the Long Sun");
   const calde = whorl.books.find(b => b.title === "Caldé of the Long Sun");
   const silkLake = lake.routes.find(r => r.name === "Patera Silk");
@@ -246,6 +334,9 @@ test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events,
   assert.equal(tl.horizon, undefined, "no bespoke painted horizon remains");
   assert.equal(tl.structures, undefined, "no bespoke painted structures backdrop remains");
   const geom = timeline.prepare(tl);
+  assert.deepEqual(geom.engraving.filter(i => i.layer === "axis" && i.text).map(i => i.text),
+    tl.axis.ticks.map(t => t.label), "all sourced ticks fit the engraved ruler");
+  assert.ok(geom.engraving.some(i => i.text === tl.axis.measures), "the plate prints its measure");
   const { eventById } = geom;
   assert.equal(tl.scale.segments.length, 5);
   assert.equal(tl.scale.segments.filter(s => s.breakAfter).length, 3);
@@ -287,6 +378,7 @@ test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events,
   };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "atlas/reader/crosslink.js"), "utf8"), crossSandbox);
   const crossIdx = crossSandbox.window._MR.buildShelfCrossIndex(worlds);
+  for (const event of tier0) assert.ok(event.place_ids.some(id => crossIdx.placeIdToTargets.has(id)), event.id);
   const resolvedCount = tl.events.filter(ev => (ev.place_ids || []).some(pid => crossIdx.placeIdToTargets.has(pid))).length;
   assert.ok(resolvedCount / tl.events.length >= 0.85, `crosslink map resolution >= 85% via within_id expansion (got ${resolvedCount}/${tl.events.length} = ${(resolvedCount / tl.events.length * 100).toFixed(1)}%)`);
   assert.deepEqual(tl.dynamic.projections, ["calendar-worlds", "reading-2d", "theaters", "volumes", "characters"]);
@@ -313,7 +405,8 @@ test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events,
   const retrograde = tl.links.filter(l => l.kind === "retrograde");
   assert.ok(retrograde.length >= 3, "retrograde links mark backward temporal leaps");
   assert.match(eventById.get("sc-seawrack-pit").note, /disputed/i, "#180 isolates disputed Island Pit death");
-  assert.equal(eventById.get("sc-green-pit-silkhorn").tAlt, 493, "Green death keeps disputed Island Pit alternate date");
+  assert.equal(eventById.get("sc-green-pit-silkhorn").tAlt, eventById.get("obw-ch08-circular-valley-pit-fall").t,
+    "the disputed Island Pit death shares the time of Horn’s fall");
 });
 
 test("canonical elevations, source hygiene, Track B print citations, and chapter bounds hold across all nine sheets", () => {

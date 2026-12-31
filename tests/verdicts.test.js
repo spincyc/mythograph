@@ -256,7 +256,6 @@ test("nothing examined is no pass when something was named, and is said when not
 test("CLI output and --json cleanly separate active and retired (STAGE=off) verdicts", () => {
   const run = (...args) => spawnSync(process.execPath, ["tools/check-verdicts.js", ...args], { cwd: root, encoding: "utf8" });
   const jsonRun = run("--json");
-  assert.equal(jsonRun.status, 0, jsonRun.stderr || jsonRun.stdout);
   const parsed = JSON.parse(jsonRun.stdout);
   assert.ok(Array.isArray(parsed.active), "--json returns active array");
   assert.ok(Array.isArray(parsed.retired), "--json returns retired array");
@@ -267,8 +266,19 @@ test("CLI output and --json cleanly separate active and retired (STAGE=off) verd
   assert.equal(parsed.summary.active_accepted, parsed.active.filter(r => r.state === "accepted").length);
   assert.equal(parsed.summary.retired_verified, parsed.retired.filter(r => r.state === "accepted").length);
 
+  // A recorded return must fail the publication gate in both output modes.
+  // Check the latest decisions independently. A stale or broken round cannot stand in for a return.
+  const returned = new Set();
+  for (const row of [...parsed.active, ...parsed.retired]) {
+    const last = read(path.join(root, "verdicts", row.sheet + ".json")).rounds.at(-1);
+    if (!row.retired && last.verdict === "return") returned.add(row.sheet);
+    assert.equal(row.state, returned.has(row.sheet) ? "returned" : "accepted", row.sheet);
+  }
+  const expectedStatus = returned.size ? 1 : 0;
+  assert.equal(jsonRun.status, expectedStatus, jsonRun.stderr);
   const cliRun = run();
-  assert.equal(cliRun.status, 0, cliRun.stderr || cliRun.stdout);
+  assert.equal(cliRun.status, expectedStatus, cliRun.stderr);
+  for (const sheet of returned) assert.ok(cliRun.stdout.includes(sheet + " was returned to "), sheet);
   if (parsed.retired.length > 0) {
     assert.match(cliRun.stdout, /\[retired\]/, "retired rows are tagged with [retired]");
     assert.match(cliRun.stdout, new RegExp(`${parsed.summary.active_accepted} of ${parsed.summary.active_total} active sheets? accepted \\(${parsed.summary.retired_verified} retired verified\\)\\.`));

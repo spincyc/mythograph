@@ -3,8 +3,8 @@
 // Cordillera & carved mountains, non-crossing SW-draining Commonwealth rivers (Gyoll & Fluminis
 // through Os, Vici, Gurgustii), Lake Diuturna, organic biomes, SDF river-hugging Nessus city
 // fabric with engraved bastion rampart, permanent roads/sea lanes, timeless settlements,
-// two bordered insets ("Scales differ") for Yesod/Starship (with red Verthandi) and Ushas/Brook
-// Madregot, cool polar Glacies wash, compass rose, scale bar, and reference-only key.
+// two bordered diagrams for Yesod/Starship (with red Verthandi) and Ushas/Brook
+// Madregot, cool polar Glacies wash, compass rose and reference-only key.
 // ZERO baked character paths, ZERO story vignettes/figures, ZERO event captions, ZERO route owners.
 // Every solo character journey, guided reading tour, and character_groups overlay layers dynamically
 // in the reader from books/*.json and passages.json.
@@ -12,11 +12,11 @@
 // sources/solar-cycle/ via ./common (tools/kit/source.js).
 "use strict";
 
-const fs = require("node:fs");
 const path = require("node:path");
 const K = require("../../kit/shapes");
 const { weigh } = require("../../kit/write");
-const { sheetWords, tagSheet } = require("../../kit/source");
+const { loadGround, onPlan } = require("../../kit/ground");
+const { sheetWords, tagSheet, tellNames } = require("../../kit/source");
 const {
   getGroup,
   getSheet,
@@ -35,148 +35,158 @@ const G = require("./urth-geo");
 const { round } = K;
 const SHEET_ID = "urth";
 
-// ── 1. Visual Coordinates, Offsets & Clean Progressive Zoom Hierarchy ────────
-// Resting (1x): every settlement carries major: true (14.8u..15.6u), clear of coasts/rivers/walls.
-// 2.5x Nessus zoom: ONLY Citadel of Nessus + 7 well-spaced anchors unlock (zero tangle!).
-// Deep zoom (>= 3.6x): finer urban stops; micro-rooms (>= 4.8x) deferred to solar-nessus.
+// Fit the whole plan, including places only named at zoom. The local Thrax
+// enlargement preserves the canyon's shape and puts its centre back on the map.
+function project(sheet) {
+  const { at } = loadGround(sheet.group).urth;
+  const { axes } = sheet;
+  const [orbit, ushas] = axes.insets;
+  const inset = new Set(axes.insets.flatMap((frame) => frame.place_ids));
+  const ids = sheet.scope.place_ids.filter((id) => !inset.has(id));
+  const main = onPlan(at, { axes, ids, box: [450, 36, 842, 840] });
+  const canyon = ["thrax", "acies-castle", "vincula", "archons-palace", "ducks-nest", "capulus"];
+  const [x, y] = main.thrax;
+  return {
+    ...main,
+    ...onPlan(at, { axes, ids: canyon, box: [x - 14, y - 32, 30, 56] }),
+    ...onPlan(at, { ids: orbit.place_ids, box: [54, 272, 238, 132] }),
+    ...onPlan(at, { ids: ushas.place_ids, box: [118, 558, 180, 128] }),
+  };
+}
 
+// Furniture and zoom levels only. Every stop, named or hidden, is on the plan.
 const SETTLEMENT_LAYOUT = {
   // ── Nessus & Citadel of Nessus (1x shows Nessus & Citadel strictly clear of the organic rampart)
-  nessus: { at: [774, 624], offset: [-14, 4], major: true, kind: "capital" },
-  "citadel-of-nessus": { at: [860, 616], offset: [14, 4], major: true, kind: "fortress" },
-  // 2.5x Nessus anchors (7 cleanly spaced sites >= 30u apart; matches solar-cycle.test.js)
-  "piteous-gate": { at: [822, 558], offset: [10, -4], minZoom: 1.9 },
-  "botanic-gardens": { at: [786, 594], offset: [-10, -4], minZoom: 2.1 },
-  "matachin-tower": { at: [842, 600], offset: [32, 1], minZoom: 2.0 },
-  "citadel-library": { at: [856, 588], offset: [16, -6], minZoom: 2.2 },
-  "house-azure": { at: [856, 654], offset: [10, 8], minZoom: 2.1 },
-  "western-nessus-inn": { at: [768, 652], offset: [-10, 6], minZoom: 2.2 },
-  "southern-ruins-of-nessus": { at: [716, 718], offset: [10, 10], minZoom: 1.8 },
-  // Deep-zoom Nessus & Citadel stops (minZoom >= 3.6 so 2.5x stays museum-clean!)
-  "gyoll-river": { at: [818, 584], offset: [10, -4], minZoom: 3.6 },
-  "citadel-necropolis": { at: [846, 586], offset: [10, -6], minZoom: 3.8 },
-  "atrium-of-time": { at: [868, 632], offset: [10, 4], minZoom: 3.8 },
-  "bear-tower": { at: [834, 626], offset: [-10, 6], minZoom: 4.2 },
-  "witches-keep": { at: [858, 602], offset: [10, -6], minZoom: 4.2 },
-  "inn-of-lost-loves": { at: [776, 586], offset: [-10, -4], minZoom: 3.6 },
-  "sanguinary-field": { at: [786, 568], offset: [-10, -6], minZoom: 3.8 },
-  "cathedral-of-the-pelerines": { at: [770, 610], offset: [-10, -6], minZoom: 4.0 },
-  "rag-shop": { at: [776, 634], offset: [-10, 4], minZoom: 4.4 },
-  "wall-of-nessus": { at: [794, 560], offset: [-10, -6], minZoom: 3.8 },
-  "beech-copse-camp": { at: [812, 560], offset: [10, 4], minZoom: 4.5 },
-  "mouth-of-gyoll": { at: [614, 774], offset: [-14, -8], major: true, kind: "port" },
+  nessus: { offset: [-64, 14], major: true, kind: "capital" },
+  "citadel-of-nessus": { offset: [54, 4], major: true, kind: "fortress" },
+  // 2.5× Nessus and Citadel landmarks
+  "piteous-gate": { offset: [10, -4], minZoom: 1.9 },
+  "botanic-gardens": { offset: [-10, -4], minZoom: 2.1 },
+  "matachin-tower": { offset: [32, -18], minZoom: 2.0 },
+  "citadel-library": { offset: [24, -12], minZoom: 2.2 },
+  "house-azure": { offset: [10, 8], minZoom: 2.1 },
+  "western-nessus-inn": { offset: [-10, 12], minZoom: 2.2 },
+  "southern-ruins-of-nessus": { offset: [-24, 9], minZoom: 1.8 },
+  // Finer city landmarks come forward on the Nessus plan.
+  "gyoll-river": { offset: [10, -4], minZoom: 3.6 },
+  "citadel-necropolis": { offset: [10, -6], minZoom: 3.8 },
+  "atrium-of-time": { offset: [10, 4], minZoom: 3.8 },
+  "bear-tower": { offset: [-10, 6], minZoom: 4.2 },
+  "witches-keep": { offset: [10, -6], minZoom: 4.2 },
+  "inn-of-lost-loves": { offset: [-10, -4], minZoom: 3.6 },
+  "sanguinary-field": { offset: [-10, -6], minZoom: 3.8 },
+  "cathedral-of-the-pelerines": { offset: [-10, -6], minZoom: 4.0 },
+  "rag-shop": { offset: [-10, 4], minZoom: 4.4 },
+  "wall-of-nessus": { offset: [-10, -6], minZoom: 3.8 },
+  "beech-copse-camp": { offset: [10, 4], minZoom: 4.5 },
+  "mouth-of-gyoll": { offset: [-14, -8], major: true, kind: "port" },
 
   // ── Mid-Gyoll, Saltus, House Absolute, Pampa, Stone Town & Upper Gyoll/Fluminis
-  saltus: { at: [752, 532], offset: [-14, 4], major: true, kind: "city" },
-  "mine-of-the-man-apes": { at: [808, 518], offset: [10, 8], minZoom: 1.8 },
-  "vodalus-wood": { at: [696, 512], offset: [-12, 4], minZoom: 1.8 },
-  "forbidden-road-of-gyoll": { at: [786, 468], offset: [10, 6], minZoom: 1.8 },
-  "house-absolute": { at: [734, 444], offset: [-14, -4], major: true, kind: "capital" },
-  "cephissus-river": { at: [688, 408], offset: [-12, -8], minZoom: 1.7 },
-  "herdsman-pampa": { at: [712, 364], offset: [-12, 8], minZoom: 1.7 },
-  "stone-town": { at: [674, 302], offset: [-14, -4], major: true, kind: "ruin" },
+  saltus: { offset: [-14, 4], major: true, kind: "city" },
+  "mine-of-the-man-apes": { offset: [10, 8], minZoom: 1.8 },
+  "vodalus-wood": { offset: [-12, 4], minZoom: 1.8 },
+  "forbidden-road-of-gyoll": { offset: [-12, 8], minZoom: 1.8 },
+  "house-absolute": { offset: [-14, -4], major: true, kind: "capital" },
+  "cephissus-river": { offset: [-12, -8], minZoom: 1.7 },
+  "herdsman-pampa": { offset: [-12, 8], minZoom: 1.7 },
+  "stone-town": { offset: [-14, -4], major: true, kind: "ruin" },
   // Per NS5 Ch. 33 ¶24–25 & Ch. 29–30: Os stands directly on upper Gyoll below Thrax & above Saltus,
   // fed by short SW-flowing Fluminis through Vici and Gurgustii.
-  os: { at: [854, 412], offset: [12, 8], major: true, kind: "port" },
-  gurgustii: { at: [900, 388], offset: [10, 8], minZoom: 1.7 },
-  vici: { at: [944, 362], offset: [12, 8], major: true, kind: "city" },
+  os: { offset: [12, 8], major: true, kind: "port" },
+  gurgustii: { offset: [10, 8], minZoom: 1.7 },
+  vici: { offset: [12, 8], major: true, kind: "city" },
 
   // ── Thrax Canyon, Carved Mountains & Mount Typhon
   // Label set WEST of Acis/Gyoll channels so "Thrax" never crosses a river!
-  thrax: { at: [880, 308], offset: [-14, 4], major: true, kind: "city" },
-  vincula: { at: [866, 294], offset: [-10, -4], minZoom: 2.2 },
-  "archons-palace": { at: [896, 296], offset: [10, -6], minZoom: 2.2 },
-  "ducks-nest": { at: [896, 318], offset: [10, 8], minZoom: 2.2 },
-  "casdoes-cabin": { at: [954, 282], offset: [10, 10], minZoom: 1.7 },
-  "sorcerers-tree-village": { at: [1022, 256], offset: [12, 8], minZoom: 1.7 },
-  "mount-typhon": { at: [1032, 186], offset: [14, -10], major: true, kind: "ruin" },
+  thrax: { offset: [-14, 4], major: true, kind: "city" },
+  vincula: { offset: [-10, -4], minZoom: 2.2 },
+  "archons-palace": { offset: [10, -6], minZoom: 2.2 },
+  "ducks-nest": { offset: [10, 8], minZoom: 2.2 },
+  "casdoes-cabin": { offset: [10, 10], minZoom: 1.7 },
+  "sorcerers-tree-village": { offset: [12, 8], minZoom: 1.7 },
+  "mount-typhon": { offset: [12, -15], major: true, kind: "ruin" },
 
   // ── Lake Diuturna, Orithyia Frontier & Ascian Equatorial Jungle
-  "lake-diuturna": { at: [652, 208], offset: [0, 16], major: true, kind: "illustrated" },
-  "baldanders-castle": { at: [646, 134], offset: [-14, -4], major: true, kind: "fortress" },
-  "the-last-house": { at: [704, 60], offset: [-14, 4], major: true, kind: "landmark" },
-  "orithyia-glade": { at: [794, 152], offset: [12, 6], minZoom: 1.7 },
-  "pelerines-lazaret": { at: [810, 86], offset: [12, -8], major: true, kind: "camp" },
-  "camp-of-eighteenth-bacele": { at: [896, 94], offset: [10, -8], minZoom: 1.7 },
-  "orithyia-battle-valley": { at: [960, 146], offset: [14, 4], major: true, kind: "battlefield" },
-  "ancient-ziggurat": { at: [1134, 82], offset: [0, -14], major: true, kind: "ruin" },
-  "ascian-war-camp": { at: [1276, 110], offset: [-12, 16], major: true, kind: "camp" },
+  "lake-diuturna": { offset: [0, 4], major: true, kind: "illustrated" },
+  "baldanders-castle": { offset: [-14, -4], major: true, kind: "fortress" },
+  "the-last-house": { offset: [-14, 4], major: true, kind: "landmark" },
+  "orithyia-glade": { offset: [12, 6], minZoom: 1.7 },
+  "pelerines-lazaret": { offset: [12, -5], major: true, kind: "camp" },
+  "camp-of-eighteenth-bacele": { offset: [10, -8], minZoom: 1.7 },
+  "orithyia-battle-valley": { offset: [14, 4], major: true, kind: "battlefield" },
+  "ancient-ziggurat": { offset: [0, -14], major: true, kind: "ruin" },
+  "ascian-war-camp": { offset: [-12, 16], major: true, kind: "camp" },
 
   // ── Inset 1: Higher Universe & Solar Orbit (x: 34..382, y: 194..468)
-  "isle-of-yesod": { at: [118, 404], offset: [0, 20], major: true, kind: "illustrated" },
-  "tzadkiels-starship": { at: [280, 404], offset: [0, 20], major: true, kind: "illustrated" },
+  "isle-of-yesod": { offset: [0, 20], major: true, kind: "illustrated" },
+  "tzadkiels-starship": { offset: [0, 20], major: true, kind: "illustrated" },
 
   // ── Inset 2: Flooded Ushas & Brook Madregot (x: 34..382, y: 486..760)
-  "brook-madregot": { at: [298, 558], offset: [-14, 4], major: true, kind: "illustrated" },
-  "flooded-ushas-sea": { at: [256, 646], offset: [0, 4], major: true, kind: "illustrated" },
-  "ushas-coastal-village": { at: [118, 686], offset: [12, 6], major: true, kind: "city" },
+  "brook-madregot": { offset: [-14, 4], major: true, kind: "illustrated" },
+  "flooded-ushas-sea": { offset: [0, 4], major: true, kind: "illustrated" },
+  "ushas-coastal-village": { offset: [12, 6], major: true, kind: "city" },
 };
 
 // Approximate coastal & deep-ocean sites rendered with zoom-gated dashed estimate markers
 const ESTIMATE_LAYOUT = {
-  "western-ocean-beach": { at: [510, 806], minZoom: 1.8 },
-  "world-river-uroboros": [450, 876],
+  "western-ocean-beach": { minZoom: 1.8 },
+  "world-river-uroboros": {},
 };
 
-// Unvisited micro-landmarks gated into deep zoom (so 2.5x Nessus & 281% phone stay spotless!)
+// Local details appear at closer zoom.
 const DETAIL_LAYOUT = {
   // Citadel interior details (deferred to deep zoom >= 4.8; solar-nessus owns city-scale micro-rooms)
-  "great-keep": [858, 616, 5.0, "fort"],
-  "old-yard": [846, 626, 5.0, "landmark"],
-  "grand-court": [862, 628, 5.2, "landmark"],
-  barbican: [876, 634, 5.0, "fort"],
-  "broken-court": [868, 612, 5.2, "ruin"],
-  "matachin-oubliette": [842, 598, 5.2, "ruin"],
-  "corpse-door": [832, 614, 5.0, "pass"],
+  "great-keep": [5.0, "fort"],
+  "old-yard": [5.0, "landmark"],
+  "grand-court": [5.2, "landmark"],
+  barbican: [5.0, "fort"],
+  "broken-court": [5.2, "ruin"],
+  "matachin-oubliette": [5.2, "ruin"],
+  "corpse-door": [5.0, "pass"],
   // Nessus & Gyoll micro-details
-  "water-way": [814, 628, 4.8, "port"],
-  "illuminated-bridge": [810, 610, 4.8, "bridge"],
-  "adamnian-steps": [786, 602, 5.0, "pass"],
-  "jungle-garden": [802, 592, 5.2, "landmark"],
-  "garden-of-endless-sleep": [790, 592, 5.2, "landmark"],
-  "blue-dimarchi-fortress": [790, 564, 4.8, "fort"],
-  "algedonic-quarter": [858, 642, 4.8, "town"],
-  "cathedral-of-nessus": [826, 602, 4.8, "landmark"],
-  "gates-of-sorrowing-and-praise": [804, 682, 4.5, "fort"],
-  "ctesiphons-cross": [812, 588, 5.0, "landmark"],
+  "water-way": [4.8, "port"],
+  "illuminated-bridge": [4.8, "bridge"],
+  "adamnian-steps": [5.0, "pass"],
+  "jungle-garden": [5.2, "landmark"],
+  "garden-of-endless-sleep": [5.2, "landmark"],
+  "blue-dimarchi-fortress": [4.8, "fort"],
+  "algedonic-quarter": [4.8, "town"],
+  "cathedral-of-nessus": [4.8, "landmark"],
+  "gates-of-sorrowing-and-praise": [4.5, "fort"],
+  "ctesiphons-cross": [5.0, "landmark"],
   // Outer Gyoll ports
-  quiesco: [804, 498, 2.0, "port"],
-  liti: [640, 796, 2.0, "port"],
-  // House Absolute subterranean chambers (spread vertically & >= 3.4 so 281% phone has ZERO overlap!)
-  "well-of-orchids": [756, 424, 3.6, "landmark"],
-  "antechamber-of-house-absolute": [762, 444, 3.4, "landmark"],
-  "chamber-of-mirrors": [764, 464, 3.8, "landmark"],
-  "secret-house": [704, 460, 3.6, "landmark"],
-  "hypogeum-amaranthine": [736, 480, 4.0, "ruin"],
+  quiesco: [2.0, "port"],
+  liti: [2.0, "port"],
+  // Rooms of House Absolute
+  "well-of-orchids": [3.6, "landmark"],
+  "antechamber-of-house-absolute": [3.4, "landmark"],
+  "chamber-of-mirrors": [3.8, "landmark"],
+  "secret-house": [3.6, "landmark"],
+  "hypogeum-amaranthine": [4.0, "ruin"],
   // Thrax canyon strongholds
-  "acies-castle": [880, 276, 2.4, "fort"],
-  capulus: [878, 332, 2.4, "fort"],
-  // Mountain & Inset interior details (well ABOVE Starship mast & Yesod, hidden at 281% phone!)
-  "cranial-chamber": [1048, 180, 2.2, "ruin"],
-  "vivarium-and-cargo-holds": [204, 316, 3.5, "station"],
-  "examination-chamber": [54, 316, 3.5, "landmark"],
+  "acies-castle": [2.4, "fort"],
+  capulus: [2.4, "fort"],
+  // Mountain and inset details
+  "cranial-chamber": [2.2, "ruin"],
+  "vivarium-and-cargo-holds": [3.5, "station"],
+  "examination-chamber": [3.5, "landmark"],
 };
 
-// Orbital reference positions inside Inset 1 (used both by urth-geo.js and titles)
-const ORBIT_SPOT = {
-  lune: [104, 272],
-  verthandi: [292, 272],
-};
-
-// Macro geographic plate titles (ALL rendered >= 15u on parchment, clear of coasts, rivers & roads!)
+// Lettering offsets from the projected marks. Uroboros follows the long
+// open stretch of sea west of the coast, clear of the southern delta.
 const TITLE_LAYOUT = {
-  commonwealth: [1046, 488, 0, 23, "polity"],
-  ascia: [1188, 36, 0, 22, "polity"],
-  "world-river-uroboros": [432, 650, -78, 19, "sea"],
-  "southern-isles-glacies": [914, 854, 0, 16.5, "region"],
-  "xanthic-lands": [1292, 756, 0, 16.5, "region"],
-  lune: [104, 248, 0, 15, "polity"],
-  verthandi: [292, 248, 0, 15, "polity"],
+  commonwealth: [0, 0, 0, 23, "polity"],
+  ascia: [0, 0, 0, 22, "polity"],
+  "world-river-uroboros": [-18, -226, -78, 19, "sea"],
+  "southern-isles-glacies": [0, 0, 0, 16.5, "region"],
+  "xanthic-lands": [0, 0, 0, 16.5, "region"],
+  lune: [0, -24, 0, 15, "polity"],
+  verthandi: [0, -24, 0, 15, "polity"],
 };
 
 // Regions of interest for reader zoom menu
 const REGION_BOX = {
-  "citadel-of-nessus": [818, 588, 84, 72],
+  "citadel-of-nessus": [818, 588, 86, 72],
   "nessus-and-gyoll": [556, 540, 356, 294],
   "house-absolute-and-saltus": [588, 278, 514, 492],
   "thrax-and-northern-mountains": [812, 156, 304, 192],
@@ -218,17 +228,6 @@ const ROUTE_TINT = {
   "starship-yesod-ushas": "#207870",
 };
 
-// Places that stand inside Inset 1 or Inset 2 (any leg crossing into/out of an inset breaks cleanly)
-const INSET_OF = {
-  "isle-of-yesod": "yesod",
-  "examination-chamber": "yesod",
-  "tzadkiels-starship": "yesod",
-  "vivarium-and-cargo-holds": "yesod",
-  "brook-madregot": "ushas",
-  "flooded-ushas-sea": "ushas",
-  "ushas-coastal-village": "ushas",
-};
-
 // Non-chronological Ch. 36 flashforward / memoir-frame tail and raw Ch. 32 offshore bridge excluded from NS4 Severian
 const SKIP_VISIT_IDS = new Set([
   "severian/ch32-world-river-uroboros",
@@ -236,70 +235,18 @@ const SKIP_VISIT_IDS = new Set([
   "severian/ch38-house-absolute",
 ]);
 
-// Road-, river-, mountain-, and sea-faithful passage bends keyed by "From -> To" (place IDs)
-const PASSAGE_VIA_BY_ID = {
-  // Lower Gyoll, Ocean Beach & Delta
-  "western-ocean-beach -> world-river-uroboros": [[468, 848]],
-  "world-river-uroboros -> mouth-of-gyoll": [[528, 870], [588, 848], [608, 810]],
-  "western-ocean-beach -> mouth-of-gyoll": [[562, 796]],
-  "mouth-of-gyoll -> southern-ruins-of-nessus": [[662, 746]],
-  "mouth-of-gyoll -> citadel-of-nessus": [[662, 746], [716, 718], [762, 686], [794, 658], [812, 628], [836, 620]],
-  "southern-ruins-of-nessus -> gyoll-river": [[762, 686], [794, 658], [812, 628]],
-  "southern-ruins-of-nessus -> citadel-of-nessus": [[762, 686], [794, 658], [812, 628], [836, 620]],
-  "gyoll-river -> citadel-of-nessus": [[838, 604]],
-
-  // Mid-Gyoll, Saltus, House Absolute, Pampa, Stone Town
-  "saltus -> mine-of-the-man-apes": [[780, 524]],
-  "saltus -> vodalus-wood": [[724, 520]],
-  "vodalus-wood -> forbidden-road-of-gyoll": [[746, 488]],
-  "saltus -> forbidden-road-of-gyoll": [[770, 500]],
-  "forbidden-road-of-gyoll -> house-absolute": [[760, 452]],
-  "house-absolute -> cephissus-river": [[712, 426]],
-  "cephissus-river -> herdsman-pampa": [[704, 384]],
-  "herdsman-pampa -> stone-town": [[692, 332]],
-  "house-absolute -> lake-diuturna": [[712, 364], [674, 302], [662, 250]],
-  "house-absolute -> stone-town": [[712, 426], [688, 408], [704, 384], [712, 364], [692, 332]],
-  "house-absolute -> matachin-tower": [[760, 452], [786, 468], [770, 500], [752, 532], [790, 546], [822, 558], [834, 586]],
-  "citadel-of-nessus -> house-absolute": [[822, 558], [790, 546], [752, 532], [770, 500], [786, 468], [760, 452]],
-
-  // Thrax, Carved Mountains, Mount Typhon, Lake Diuturna
-  "stone-town -> vincula": [[746, 300], [818, 304]],
-  "stone-town -> thrax": [[746, 300], [818, 304]],
-  "thrax -> mount-typhon": [[918, 294], [954, 282], [990, 270], [1022, 256], [1032, 220]],
-  "thrax -> casdoes-cabin": [[918, 294]],
-  "vincula -> casdoes-cabin": [[912, 290]],
-  "ducks-nest -> casdoes-cabin": [[926, 300]],
-  "casdoes-cabin -> sorcerers-tree-village": [[990, 270]],
-  "sorcerers-tree-village -> mount-typhon": [[1032, 220]],
-  "mount-typhon -> lake-diuturna": [[966, 178], [894, 182], [814, 192], [734, 202]],
-  "mount-typhon -> baldanders-castle": [[966, 178], [894, 182], [814, 192], [734, 202], [708, 170], [686, 140]],
-  "lake-diuturna -> baldanders-castle": [[648, 172]],
-  "baldanders-castle -> orithyia-glade": [[718, 146]],
-  "matachin-tower -> mount-typhon": [[916, 444], [984, 316]],
-
-  // Orithyia & Ascian Frontier
-  "orithyia-glade -> pelerines-lazaret": [[804, 118]],
-  "pelerines-lazaret -> the-last-house": [[756, 72]],
-  "pelerines-lazaret -> camp-of-eighteenth-bacele": [[854, 90]],
-  "camp-of-eighteenth-bacele -> orithyia-battle-valley": [[932, 118]],
-  "house-absolute -> orithyia-battle-valley": [[850, 312], [912, 214]],
-  "orithyia-battle-valley -> ancient-ziggurat": [[1048, 114]],
-  "orithyia-battle-valley -> ascian-war-camp": [[1048, 114], [1134, 82], [1206, 94]],
-  "ancient-ziggurat -> ascian-war-camp": [[1206, 94]],
-
-  // Short SW-flowing Fluminis & Straight Upper Gyoll (Conciliator return: Vici -> Gurgustii -> Os -> Saltus -> Nessus)
-  "vici -> gurgustii": [[922, 375]],
-  "gurgustii -> os": [[877, 400]],
-  "os -> gyoll-river": [[836, 444], [818, 474], [804, 498], [782, 536], [798, 566]],
-  "gyoll-river -> saltus": [[798, 566], [782, 536]],
-  "saltus -> nessus": [[782, 536], [798, 566], [814, 594], [792, 616]],
-  "saltus -> matachin-tower": [[782, 536], [798, 566], [814, 594], [830, 602]],
-  "citadel-of-nessus -> stone-town": [[798, 546], [740, 444], [704, 384]],
-
-  // Inside Inset 1 & Inset 2
-  "tzadkiels-starship -> isle-of-yesod": [[200, 404]],
-  "brook-madregot -> ushas-coastal-village": [[212, 618], [156, 668]],
-  "flooded-ushas-sea -> ushas-coastal-village": [[162, 676]],
+// A river has many reaches. One estimated stop between Os and Saltus
+// avoids a detour to the city bridge on visits to the upper river.
+// A separate landing keeps the mountain track out of the lake.
+const LANDINGS = {
+  "upper-gyoll": {
+    id: "gyoll-river", alias: 1,
+    visits: ["ns2-jonas/cc-gyoll-sink", "ns5-sev/gyoll-alcyone", "ns5-burg/gyoll"],
+  },
+  "diuturna-shore": {
+    id: "lake-diuturna", alias: 0,
+    visits: ["ns2-talos/diuturna", "ns3-sev/lake-diuturna", "ns3-talos/lake-shore"],
+  },
 };
 
 // Tour stop mappings (Tour 2 faithfully tracks NS4 Ch. 1–38 via Ascian Camp -> Break -> Beach -> Samru -> Citadel!)
@@ -354,6 +301,16 @@ function buildUrthSpec() {
   const placeById = new Map(scopedPlaces.map((p) => [p.id, p]));
   const idByName = new Map(scopedPlaces.map((p) => [curly(p.name), p.id]));
 
+  const spot = project(sheet);
+  const ways = G.buildWays(spot);
+  const insetOf = new Map(sheet.axes.insets.flatMap((frame) => frame.place_ids.map((id) => [id, frame])));
+  const landings = new Map();
+  for (const [key, { id, alias, visits }] of Object.entries(LANDINGS)) {
+    const name = curly(placeById.get(id).aliases[alias]);
+    idByName.set(name, key);
+    for (const visit of visits) landings.set(visit, { name, id });
+  }
+
   const scopePlaceSet = new Set(sheet.scope.place_ids);
   const projectPlace = (pid) => {
     const seen = new Set();
@@ -375,7 +332,10 @@ function buildUrthSpec() {
           .filter((v) => !SKIP_VISIT_IDS.has(v.id))
           .map((v) => {
             const pid = projectPlace(v.place_id);
-            return pid ? { ...v, place_id: pid, place: curly(placeById.get(pid).name) } : null;
+            if (!pid) return null;
+            const landing = landings.get(v.id);
+            if (landing && landing.id !== pid) throw Error(`Unexpected landing for ${v.id}`);
+            return { ...v, place_id: pid, place: landing?.name || curly(placeById.get(pid).name) };
           })
           .filter(Boolean)
           .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place);
@@ -401,59 +361,51 @@ function buildUrthSpec() {
   const details = {};
   const titles = {};
   const within = {};
-  const spot = { ...ORBIT_SPOT };
-  const coordById = new Map(Object.entries(ORBIT_SPOT));
   const kindMap = { station: "landmark", fort: "fortress", bridge: "landmark" };
 
   for (const p of scopedPlaces) {
     const name = curly(p.name);
+    const at = spot[p.id];
+    if (p.id in TITLE_LAYOUT) {
+      const [dx, dy, ...font] = TITLE_LAYOUT[p.id];
+      titles[name] = [at[0] + dx, at[1] + dy, ...font];
+    }
     if (visitedIds.has(p.id)) {
       if (p.id in ESTIMATE_LAYOUT) {
-        const est = ESTIMATE_LAYOUT[p.id];
-        const xy = Array.isArray(est) ? est : est.at;
-        estimates[name] = est;
-        spot[p.id] = xy;
-        coordById.set(p.id, xy);
-        if (p.id in TITLE_LAYOUT) titles[name] = TITLE_LAYOUT[p.id];
+        estimates[name] = { at, ...ESTIMATE_LAYOUT[p.id] };
       } else {
         const raw = SETTLEMENT_LAYOUT[p.id] || DETAIL_LAYOUT[p.id];
         if (!raw) throw Error(`${SHEET_ID}: missing layout for visited place "${p.id}"`);
-        const lay = Array.isArray(raw)
-          ? { at: [raw[0], raw[1]], offset: [8, 3], minZoom: raw[2], kind: kindMap[raw[3]] || raw[3] }
-          : raw;
-        const resting = !(lay.minZoom > 1);
+        const lay = Array.isArray(raw) ? { offset: [8, 3], minZoom: raw[0], kind: raw[1] } : raw;
         settlements[name] = {
-          at: lay.at,
+          at,
           offset: lay.offset || [10, 4],
           ...(lay.minZoom !== undefined ? { minZoom: lay.minZoom } : {}),
-          ...(resting || lay.major || p.major ? { major: true } : {}),
+          ...(!(lay.minZoom > 1) || lay.major || p.major ? { major: true } : {}),
           kind: kindMap[lay.kind || p.kind] || lay.kind || p.kind,
         };
-        spot[p.id] = lay.at;
-        coordById.set(p.id, lay.at);
       }
-    } else if (p.id in TITLE_LAYOUT) {
-      titles[name] = TITLE_LAYOUT[p.id];
-      if (p.id in ORBIT_SPOT) coordById.set(p.id, ORBIT_SPOT[p.id]);
     } else if (p.id in DETAIL_LAYOUT) {
-      details[name] = DETAIL_LAYOUT[p.id];
-      const d = DETAIL_LAYOUT[p.id];
-      spot[p.id] = [d[0], d[1]];
-      coordById.set(p.id, [d[0], d[1]]);
-    } else {
+      details[name] = [...at, ...DETAIL_LAYOUT[p.id]];
+    } else if (!(p.id in TITLE_LAYOUT)) {
       throw Error(`${SHEET_ID}: unmapped place "${p.id}" (${p.name})`);
     }
+  }
+  for (const [name, key] of idByName) {
+    if (key in LANDINGS) estimates[name] = { at: ways.at[key], minZoom: 3.6 };
   }
 
   for (const p of scopedPlaces) {
     if (!visitedIds.has(p.id) || !p.within_id) continue;
+    // A crossing from the castle to open water is a separate journey leg.
+    if (p.within_id === "lake-diuturna") continue;
     const parent = placeById.get(p.within_id);
     if (parent && visitedIds.has(parent.id) && parent.id !== p.id) {
       within[curly(p.name)] = curly(parent.name);
     }
   }
 
-  // Reference-only plaque, inset banner, scale, and key titles (all >= 15u, backed by wording.captions)
+  // Plaque, inset banners and key (all >= 15u, backed by wording.captions)
   const tell = (text, spec) => {
     if (titles[text]) throw Error(`${SHEET_ID}: duplicate title "${text}"`);
     titles[text] = spec;
@@ -463,10 +415,10 @@ function buildUrthSpec() {
   tell(say("name"), { at: [tm, ty + 33], size: 24, kind: "polity" });
   tell(say("name-end"), { at: [tm, ty + 58], size: 19, kind: "polity" });
   tell(say("book"), { at: [tm, ty + 81], size: 15, kind: "plain" });
-  tell(say("100-leagues"), { at: [tm, ty + 117], size: 15, kind: "plain" });
-  tell(say("scales-differ"), { at: [tm, ty + 136], size: 15, kind: "plain" });
+  tell(say("scale-note"), { at: [tm, ty + 109], size: 16, kind: "plain" });
+  tell(say("scales-differ"), { at: [tm, ty + 131], size: 15, kind: "plain" });
 
-  // Framed inset headers ("Scales differ")
+  // Framed inset headers
   const [yx, yy, yw] = G.INSET_YESOD;
   const [ux, uy, uw] = G.INSET_USHAS;
   tell(say("inset-yesod"), { at: [round(yx + yw / 2), yy + 19], size: 15, kind: "polity" });
@@ -478,11 +430,12 @@ function buildUrthSpec() {
   tell(say("key-south"), { at: [round(kx + kw / 2), ky + 84], size: 15, kind: "plain" });
 
   // Curved italic river label along the open mid-reach of River Gyoll (east bank between Saltus & Os)
-  tell("Gyoll", {
-    at: [834, 488],
+  const [gx, gy] = spot.quiesco;
+  tell(placeById.get("gyoll-river").aliases[0], {
+    at: [gx + 30, gy - 10],
     size: 15,
     kind: "river",
-    along: [[816, 520], [834, 488], [852, 456]],
+    along: [[gx + 12, gy + 22], [gx + 30, gy - 10], [gx + 48, gy - 42]],
   });
 
   // Regions
@@ -640,19 +593,31 @@ function buildUrthSpec() {
     const rev = `${curly(c.to)} -> ${curly(c.from)}`;
     if (c.break) {
       if (!exactBreakByKey.has(fwd)) exactBreakByKey.set(fwd, c);
+      // The source starts from the flooded sea. The more detailed itinerary
+      // visits the drowned Citadel before the same jump to the earlier town.
+      if (c.id === "conn-drownedcitadel-stonetown") {
+        const citadel = curly(placeById.get("citadel-of-nessus").name);
+        exactBreakByKey.set(`${citadel} -> ${curly(c.to)}`, c);
+      }
     } else {
       if (!exactConnByKey.has(fwd)) exactConnByKey.set(fwd, c);
       if (!c.directed && !undirConnByKey.has(rev)) undirConnByKey.set(rev, c);
     }
   }
 
+  // Match a landing by the waterbody named in its source connection.
+  const canonical = (name) => {
+    const landing = LANDINGS[idByName.get(name)];
+    return landing ? curly(placeById.get(landing.id).name) : name;
+  };
+  const sourceLeg = (a, b) => `${canonical(a)} -> ${canonical(b)}`;
   const passages = [];
   const covered = new Set();
 
   // Pass 1: Explicit source breaks
   for (const [from, to] of walkedLegs) {
     const key = `${from} -> ${to}`;
-    const brk = exactBreakByKey.get(key);
+    const brk = exactBreakByKey.get(sourceLeg(from, to));
     if (brk && !covered.has(key)) {
       passages.push({ from, to, directed: true, break: curly(brk.break) });
       covered.add(key);
@@ -667,12 +632,13 @@ function buildUrthSpec() {
 
     const fromId = idByName.get(from);
     const toId = idByName.get(to);
-    const fromInset = INSET_OF[fromId] || null;
-    const toInset = INSET_OF[toId] || null;
+    const fromInset = insetOf.get(fromId);
+    const toInset = insetOf.get(toId);
+    const source = sourceLeg(from, to);
+    const conn = exactConnByKey.get(source) || undirConnByKey.get(source);
 
     // Never draw a line crossing the frame boundary between Urth and a framed inset!
     if (fromInset !== toInset) {
-      const conn = exactConnByKey.get(fwd) || undirConnByKey.get(fwd);
       passages.push({
         from,
         to,
@@ -697,7 +663,6 @@ function buildUrthSpec() {
 
     // Off-stage cross-volume gaps carry explicit breaks when merging all 5 books.
     if (crossVolumeSeams.has(fwd)) {
-      const conn = exactConnByKey.get(fwd) || undirConnByKey.get(fwd);
       passages.push({
         from,
         to,
@@ -708,63 +673,42 @@ function buildUrthSpec() {
       continue;
     }
 
-    const conn = exactConnByKey.get(fwd) || undirConnByKey.get(fwd);
     const idFwd = `${fromId} -> ${toId}`;
-    const idRev = `${toId} -> ${fromId}`;
-
-    // Determine clean transport mode (avoid marking sea/river/air/portal hops as land)
+    // Composite legs to the riverfront and across the epoch inset.
     let mode = conn?.mode || "land";
-    if (fromId === "western-ocean-beach" && toId === "world-river-uroboros") mode = "sea";
-    if (fromId === "world-river-uroboros" && toId === "mouth-of-gyoll") mode = "sea";
-    if (fromId === "mouth-of-gyoll" && toId === "citadel-of-nessus") mode = "river";
-    if (fromId === "orithyia-battle-valley" && toId === "ascian-war-camp") mode = "land";
-    if (fromId === "pelerines-lazaret" && toId === "orithyia-battle-valley") mode = "land";
-    if (fromId === "mount-typhon" && toId === "baldanders-castle") mode = "land";
-    if (fromId === "citadel-necropolis" && toId === "piteous-gate") mode = "land";
     if (fromId === "brook-madregot" && toId === "flooded-ushas-sea") mode = "portal";
     if (fromId === "flooded-ushas-sea" && toId === "ushas-coastal-village") mode = "sea";
-    if (fromId === "piteous-gate" && toId === "saltus") {
-      const b = exactBreakByKey.get(`${curly(placeById.get("piteous-gate").name)} -> ${curly(placeById.get("saltus").name)}`);
-      if (b) {
-        passages.push({ from, to, directed: true, break: curly(b.break) });
-        covered.add(fwd);
-        continue;
-      }
-    }
+    if ([
+      "mouth-of-gyoll -> citadel-of-nessus",
+      "southern-ruins-of-nessus -> gyoll-river",
+      "gyoll-river -> inn-of-lost-loves",
+      "inn-of-lost-loves -> southern-ruins-of-nessus",
+      "saltus -> matachin-tower",
+    ].includes(idFwd)) mode = "river";
 
-    const a = coordById.get(fromId);
-    const b = coordById.get(toId);
-    const explicitVia =
-      PASSAGE_VIA_BY_ID[idFwd] ||
-      (PASSAGE_VIA_BY_ID[idRev] ? [...PASSAGE_VIA_BY_ID[idRev]].reverse() : null);
-    let via = explicitVia;
-    if (!via) {
-      if (idFwd === "saltus -> house-absolute") via = [[770, 500], [786, 468], [760, 452]];
-      else if (idFwd === "pelerines-lazaret -> orithyia-battle-valley") via = [[854, 90], [896, 94], [932, 118]];
-      else if (idFwd === "citadel-necropolis -> piteous-gate") via = [[834, 574]];
-      else via = autoArcVia(a, b);
-    }
-
+    const a = ways.at[fromId], b = ways.at[toId];
+    const via = ways.bends(fromId, toId) || autoArcVia(a, b);
     const full = G.cleanPolyline([a, ...via, b], { maxTurn: 128, minStep: 0.8, loopTol: 1.5 });
     G.assertCleanPolyline(`passage ${idFwd}`, full, 138);
     const bends = full.slice(1, -1);
+    if (!bends.length) bends.push([round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)]);
 
-    const revIsBreak = exactBreakByKey.has(rev);
+    const revIsBreak = exactBreakByKey.has(sourceLeg(to, from));
     const canBeUndirected = !revIsBreak && !covered.has(rev) && fromInset === toInset;
     if (canBeUndirected) {
-      passages.push({ from, to, mode, ...(bends.length ? { via: bends } : {}) });
+      passages.push({ from, to, mode, via: bends });
       covered.add(fwd);
       covered.add(rev);
     } else {
-      passages.push({ from, to, directed: true, mode, ...(bends.length ? { via: bends } : {}) });
+      passages.push({ from, to, directed: true, mode, via: bends });
       covered.add(fwd);
     }
   }
 
   // Build native terrain geometry (parchment, Swiss shaded relief with climate: "south", and ink!)
-  const { coast, lakes } = G.buildCoast();
-  const rivers = G.buildRivers();
-  const ridges = G.buildRidges();
+  const { coast, lakes } = G.buildCoast(spot);
+  const rivers = G.buildRivers(spot, ways);
+  const ridges = G.buildRidges(spot);
   G.assertNoRiverRidgeCrossings(rivers, ridges);
 
   const land = {
@@ -773,15 +717,16 @@ function buildUrthSpec() {
     rivers,
     ridges,
     hills: G.buildHills(),
-    forests: G.buildForests(),
+    forests: G.buildForests(spot),
     deserts: G.buildDeserts(),
-    marshes: G.buildMarshes(),
-    blocks: G.buildBlocks(),
-    roads: G.buildRoads(),
+    marshes: G.buildMarshes(spot),
+    blocks: G.buildBlocks(spot, rivers[0]),
+    roads: G.buildRoads(ways),
   };
 
-  // Canonical toggleable world overlays (defaultOn: false so urth's accepted museum resting plate
-  // stays spotless at rest while demonstrating dynamic world phenomena in the reader).
+  // Divide the road at the palace to letter the open northern stretch.
+  const palace = ways.highway.indexOf(spot["house-absolute"]);
+  const postRoad = { width: 1.75, dash: [6, 3], opacity: 0.78, smooth: true };
   const overlays = [
     {
       id: "ascian-war-theater",
@@ -792,11 +737,7 @@ function buildUrthSpec() {
       color: "#8f3428",
       polygons: [
         {
-          points: [
-            [692, 46], [836, 42], [1004, 38], [1166, 44], [1334, 62],
-            [1348, 134], [1226, 152], [1062, 162], [932, 174], [790, 176],
-            [718, 156], [682, 108],
-          ],
+          points: ways.theater,
           opacity: 0.12,
           hatch: "diag",
           smooth: true,
@@ -804,10 +745,7 @@ function buildUrthSpec() {
       ],
       lines: [
         {
-          points: [
-            [746, 154], [818, 138], [898, 134], [964, 146],
-            [1048, 114], [1134, 82], [1214, 94], [1296, 110],
-          ],
+          points: ways.front,
           width: 2.0,
           smooth: true,
           label: say("ov-ascian-front"),
@@ -823,11 +761,7 @@ function buildUrthSpec() {
       color: "#2b6782",
       polygons: [
         {
-          points: [
-            [598, 766], [678, 696], [734, 594], [708, 496], [702, 424],
-            [780, 358], [858, 286], [912, 294], [904, 376], [872, 444],
-            [848, 524], [880, 616], [834, 686], [736, 742], [632, 792],
-          ],
+          points: ways.valleyZone,
           opacity: 0.08,
           hatch: "dots",
           smooth: true,
@@ -835,27 +769,15 @@ function buildUrthSpec() {
       ],
       lines: [
         {
-          points: [
-            [900, 286], [892, 320], [876, 356], [854, 412], [836, 444],
-            [804, 498], [782, 536], [814, 594], [812, 628], [762, 686],
-            [682, 736], [614, 774],
-          ],
+          points: ways.corridor,
           width: 2.2,
           opacity: 0.72,
           smooth: true,
         },
+        { ...postRoad, points: ways.highway.slice(0, palace + 1) },
+        { ...postRoad, points: ways.highway.slice(palace), label: say("ov-post-road") },
         {
-          points: [
-            [784, 616], [822, 558], [752, 532], [786, 468],
-            [734, 444], [788, 412], [840, 358], [880, 308],
-          ],
-          width: 1.75,
-          dash: [6, 3],
-          opacity: 0.78,
-          smooth: true,
-        },
-        {
-          points: [[944, 362], [900, 388], [854, 412]],
+          points: ways.fluminis,
           width: 1.45,
           dash: [4, 2.5],
           opacity: 0.72,
@@ -887,6 +809,9 @@ function buildUrthSpec() {
 
   // Tag canonical source metadata (entity_id, told, places.ids, places.about) on solo routes & tours
   tagSheet(groupData, SHEET_ID, spec);
+  // The named reaches share their waterbody's source card and timeline links.
+  for (const [name, key] of idByName) if (key in LANDINGS) places.ids[name] = LANDINGS[key].id;
+  tellNames(groupData, SHEET_ID, places, books);
 
   // Add canonical character_groups as dynamic expandable group routes (`members`) per volume
   for (let i = 0; i < books.length; i++) {

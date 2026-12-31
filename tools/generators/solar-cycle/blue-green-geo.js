@@ -11,8 +11,8 @@ const M = require("../../kit/map");
 const T = require("../../kit/terrain");
 const labels = require("../../../atlas/render/labels");
 
-const { group, round, dist, times, ring, smooth, shape } = K;
-const { facet, pen, strokes, shadow, star } = P;
+const { group, round, dist, times, ring, smooth } = K;
+const { facet, pen, strokes, shadow } = P;
 
 const PANEL_X = 956;
 const PAPER = "#f7ecd0";
@@ -62,7 +62,11 @@ function cleanPolyline(pts, { minStep = 1.2, maxTurn = 132 } = {}) {
 const rPts = (pts) => pts.map(([x, y]) => [round(x), round(y)]);
 
 // ── 1. Surveyed Coastlines, Islands & Skerries ───────────────────────────────
-function buildTerrain() {
+const shift = ([x, y], dx, dy) => [x + dx, y + dy];
+
+function buildTerrain(at) {
+  const around = (id, profile) => profile.map(([dx, dy]) => shift(at[id], dx, dy));
+
   // Western continent SHADELOW: rocky outer headlands, wide drowned Great River estuary,
   // southern bay backing The Land of Fires.
   const shadelow = T.coastline(
@@ -95,50 +99,68 @@ function buildTerrain() {
       seed: 29,
       rough: 0.88,
       torn: 6,
-      firths: [
-        { path: [[564, 446], [582, 448]], width: 14 },
-        { path: [[490, 146], [508, 146]], width: 13 },
-      ],
     },
   );
 
+  // Cut the three harbours into Main’s western coast *after* the broad
+  // coastline is roughed out. Each quay stands just landward of its bay.
+  function harbour(id, south, north, profile) {
+    const [x, y] = at[id];
+    const start = main.findIndex(([px, py]) => px < x + 60 && py < y + south && py > y);
+    const end = main.findIndex(([, py], i) => i > start && py < y - north);
+    if (start < 0 || end < 0) throw new Error(`No west coast at ${id}`);
+    main.splice(start, end - start, ...around(id, profile));
+  }
+  harbour("dorp", 15, 14, [[0, 11], [-7, 7], [-9, 3], [-2, 1], [-3, -2], [-10, -7], [-8, -11]]);
+  harbour("beled", 21, 21, [[3, 17], [0, 12], [-5, 9], [-6, 4], [-2, 1], [-3, -4], [2, -8], [2, -15]]);
+  harbour("new-viron", 49, 14, [[-1, 43], [0, 36], [4, 29], [6, 22], [4, 16], [-3, 10],
+    [-10, 6], [-5, 3], [-2, 1], [-3, -2], [-9, -4], [-12, -8]]);
+
   // Lizard Island: lizard-shaped silhouette north of New Viron, head looking north,
   // West Foot jutting west, Tail curving south-east to enclose Tail Bay.
-  const lizard = rPts([
-    [498, 294], [510, 298], [516, 310], [526, 316], [532, 326], [520, 330],
-    [516, 340], [524, 348], [516, 356], [506, 356], [510, 368], [520, 376],
-    [508, 382], [492, 378], [482, 368], [494, 366], [500, 356], [488, 348],
-    [474, 342], [476, 332], [488, 332], [486, 318], [480, 308], [490, 302],
-  ]);
+  const lizard = [
+    ...around("lizard-island", [[-6, -32], [6, -28], [12, -16], [22, -10], [28, 0],
+      [16, 4], [9, 9], [20, 22], [12, 30], [6, 28]]),
+    ...around("tail-bay", [[8, -3], [16, 6], [4, 12], [-11, 9], [-17, 3], [-8, 5], [2, 3], [-3, -9]]),
+    ...around("horns-paper-mill", [[3, 8], [-1, 2], [-18, 0], [-16, -10]]),
+    ...around("lizard-island", [[-12, 6], [-12, -4], [-24, -18], [-14, -24]]),
+  ];
 
   // Mucor's Rock: sheer jagged dark sea-crag SSW of New Viron with a tiny southeast landing cleft.
-  const mucor = rPts([
-    [492, 554], [502, 548], [512, 554], [516, 564], [508, 566],
-    [512, 574], [500, 578], [490, 572], [486, 562],
+  const mucor = around("mucors-rock", [
+    [-6, -12], [4, -18], [14, -12], [18, -2], [13, 3],
+    [5, 2], [12, 9], [2, 12], [-8, 6], [-12, -4],
   ]);
 
   // The Island: wooded mountainous island omitted from Wijzer's charts, with rocky coves.
   const theIsland = T.coastline(
-    [
-      [230, 668], [250, 664], [272, 674], [284, 692], [276, 716],
-      [256, 732], [230, 728], [210, 714], [204, 692], [214, 676],
-    ],
+    around("the-island", [
+      [-32, -30], [-12, -34], [10, -24], [22, -6], [14, 18],
+      [-6, 34], [-32, 30], [-52, 16], [-58, -6], [-48, -22],
+    ]),
     { seed: 41, rough: 0.9, torn: 2 },
   );
+  // Shelter the northern landfall between the two headlands. Leave
+  // the cave on dry ground on the west side of the cove.
+  const [ix, iy] = at["the-island"];
+  const north = theIsland.findIndex(([x, y]) => x > ix - 24 && y < iy - 23);
+  const east = theIsland.findIndex(([x, y], i) => i > north && x > ix + 11);
+  if (north < 0 || east < 0) throw new Error("The island needs a northern cove");
+  theIsland.splice(north, east - north, ...around("the-island", [
+    [-25, -29], [-23, -16], [-19, -14], [-16, -24], [-13, -32], [-9, -28], [-5, -29],
+    [-6, -20], [-3, -15], [3, -14], [8, -21], [6, -27], [10, -24],
+  ]));
   const islandStacks = [
     rPts([[188, 682], [196, 677], [199, 685], [193, 691], [186, 688]]),
     rPts([[292, 676], [300, 672], [302, 680], [295, 684], [290, 681]]),
   ];
 
-  // Floating Green Plain: one continuous organically scalloped drifting marine-herb plain
-  // cupping the central Salt Tarn (On Blue's Waters Ch. 5 ¶96–101), plus one eastern drift tuft.
-  const floatingPlain = rPts([
-    [414, 728], [430, 714], [450, 720], [468, 728], [486, 724], [508, 722],
-    [526, 736], [534, 754], [526, 774], [510, 790], [490, 786], [472, 778],
-    [454, 782], [434, 776], [416, 780], [404, 766], [410, 748], [402, 736],
-  ]);
-  const floatingSatellites = [
-    rPts([[538, 730], [546, 727], [549, 735], [542, 738], [536, 735]]),
+  // Two drifting mats. The eastern one cups the Salt Tarn.
+  const mats = [
+    around("floating-green-plain", [[-42, -22], [-26, -36], [-6, -30], [5, -19], [-2, -10], [7, 1],
+      [-1, 14], [5, 26], [-16, 25], [-40, 30], [-52, 16], [-46, -2], [-54, -14]]),
+    around("salt-tarn-green-plain", [[-28, -28], [-14, -34], [8, -36], [26, -22], [34, -4], [26, 16],
+      [10, 32], [-10, 28], [-28, 20], [-33, 8], [-25, -6], [-35, -17]]),
   ];
 
   // Sister World GREEN (right panel, y: 344..990): deeply indented jungle coast & southern cliffs.
@@ -180,15 +202,19 @@ function buildTerrain() {
     mucor,
     theIsland,
     ...islandStacks,
-    floatingPlain,
-    ...floatingSatellites,
+    ...mats,
     green,
     ...skerries,
   ];
 
-  // Salt Tarn cupped inside the eastern lobe of the continuous Floating Green Plain.
+  // The flat plan of the Whorl is a separate patch of solid ground.
+  // Its double rule covers the margin, as on a paper paste-in.
+  coast.push(K.box(WHORL_BOX[0] + 6, WHORL_BOX[1] + 6, WHORL_BOX[2] - 12, WHORL_BOX[3] - 12));
+
+  // Salt Tarn on the Floating Green Plain.
   const lakes = [
-    rPts([[492, 754], [501, 750], [509, 756], [507, 765], [497, 768], [490, 761]]),
+    around("salt-tarn-green-plain", [[-8, -4], [1, -8], [9, -2], [7, 7], [-3, 10], [-10, 3]]),
+    around("stagnant-jungle-pool", [[-7, 3], [-5, -4], [2, -6], [9, -2], [5, 5], [-2, 4]]),
   ];
 
   // ── Mountain Ranges & Foothills (using terrain.range with passes so NO river crosses a ridge) ──
@@ -221,8 +247,8 @@ function buildTerrain() {
     ...hanRange.ridges,
     ...greenCliffRange.ridges,
     ...greenEastSpur.ridges,
-    [[494, 314], [500, 336]],
-    [[230, 696], [256, 690]],
+    around("the-tor", [[-4, -12], [2, 10]]),
+    around("dry-cave-island", [[-18, 10], [8, 4]]),
   ];
 
   const hills = [
@@ -249,8 +275,9 @@ function buildTerrain() {
 
   // ── Natural Meandering Rivers ──────────────────────────────────────────────
   const shadelowMain = T.river(
-    [[96, 398], [138, 404], [178, 412], [216, 420], [256, 416], [292, 410]],
-    { on, seed: 101, swing: 0.65 },
+    [[96, 392], shift(at.pajarocu, 0, -3), [138, 403], at["great-river-shadelow"],
+      [182, 410], shift(at.wichote, 0, -13), [256, 415], [292, 410]],
+    { on, seed: 101, swing: 0.63 },
   );
   const shadelowNorthFork = T.river(
     [[74, 332], [114, 344], [142, 376], [176, 390], [186, 412]],
@@ -269,22 +296,27 @@ function buildTerrain() {
     { on, seed: 113, swing: 0.85 },
   );
   const threeRivers = T.river(
-    [[654, 366], [628, 388], [616, 414], [590, 424], [564, 444]],
+    [[654, 366], [628, 388], [616, 414], [590, 424], shift(at["new-viron"], -3, 0)],
     { on, seed: 117, swing: 1.05 },
   );
   const blankoRiver = T.river(
     [[788, 356], [758, 384], [732, 408], [728, 456], [724, 502], [682, 536], [628, 554], [580, 566]],
     { on, seed: 121, swing: 0.6 },
   );
-  const nadiRiver = T.river(
-    [
-      [906, 886], [866, 868], [842, 856], [836, 804], [832, 766], [826, 738],
-      [790, 750], [756, 774], [722, 808], [688, 844], [656, 870],
-    ],
-    { on, seed: 127, swing: 0.65 },
+  // The Nadi and its side channel enclose the wooded island. Join at
+  // named points so the boat can follow the engraved course exactly.
+  const upperNadi = T.river(
+    [shift(at["highlands-of-han"], 40, 0), [866, 868], at.han, shift(at["gaon-front-line"], 3, 0),
+      [832, 766], at.gaon], { seed: 125, swing: 0.55 },
   );
+  const reach = T.river([at.gaon, [790, 750], at["nadi-river"]], { seed: 126, swing: 0.6 });
+  const isle = at["nadi-river-isle"];
+  const arm = T.river([at["nadi-river"], shift(isle, -6, -6), shift(isle, -9, 6)], { seed: 127, swing: 0.4 });
+  const otherArm = T.river([at["nadi-river"], shift(isle, 7, 4), arm.at(-1)], { seed: 128, swing: 0.4 });
+  const lowerNadi = T.river([arm.at(-1), [688, 844], [656, 870]], { on, seed: 129, swing: 0.7 });
+  const nadiRiver = [...upperNadi, ...reach.slice(1), ...arm.slice(1), ...lowerNadi.slice(1)];
   const greenRiver = T.river(
-    [[1148, 474], [1118, 508], [1082, 548], [1046, 588], [1004, 620]],
+    [at["obsidian-sewer-green"], [1118, 508], at["greens-jungle-river"], [1046, 588], [1004, 620]],
     { on, seed: 131, swing: 0.7 },
   );
 
@@ -297,6 +329,7 @@ function buildTerrain() {
     threeRivers,
     blankoRiver,
     nadiRiver,
+    otherArm,
     greenRiver,
   ];
 
@@ -321,7 +354,7 @@ function buildTerrain() {
   ];
 
   const marshes = [
-    // Continuous marine-herb marsh texture across the unified Floating Green Plain.
+    // The same marine-herb texture on both mats.
     rPts([
       [418, 732], [436, 722], [456, 728], [474, 734], [502, 730], [520, 742],
       [524, 762], [512, 780], [488, 778], [466, 772], [440, 772], [418, 770],
@@ -341,22 +374,23 @@ function buildTerrain() {
     throw new Error(`blue-green-geo groundFaults:\n  ${gFaults.join("\n  ")}`);
   }
 
-  return { coast, lakes, rivers, ridges, hills, forests, marshes, on, shadelowMain, nadiRiver };
+  return { coast, lakes, rivers, ridges, hills, forests, marshes, on, shadelowMain, nadiRiver, greenRiver };
 }
 
 // ── 2. Permanent Reference Roads & Maritime Sea Lanes ────────────────────────
 // Only canonical trunk highways linking 1x-visible Main anchors (zero dangling stubs,
 // and ZERO invented roads across Green's trackless liana jungle — IGJ Ch. 4, 8).
-function buildRoads(AT) {
+function buildRoads(AT, { shadelowMain }, courses, spit) {
   const mk = (kind, pts, name) => ({
     ...(name ? { name } : {}),
     kind,
     points: cleanPolyline(pts, { minStep: 2, maxTurn: 125 }),
   });
 
-  const shadelowMouth = [292, 410];
+  const shadelowMouth = shadelowMain.at(-1);
 
   return [
+    mk("road", [AT["endroad-whorl"], AT["bloods-villa-whorl"], AT["old-viron-whorl"]]),
     mk("highway", [
       AT["dorp"], [534, 176], AT["roadside-inn-dorp"], [612, 236], AT["frozen-marsh-cave"],
       [682, 316], [712, 364], AT["blanko-battlefield"], AT["blanko-earthworks"], AT["blanko"],
@@ -369,19 +403,13 @@ function buildRoads(AT) {
       AT["gaon"], [798, 704], AT["orphans-forest-hovel"], [752, 638],
       AT["cuginos-forest-village"], [730, 554], AT["blanko"],
     ]),
-    // Permanent maritime sea lanes across Blue's Open Sea (curved cleanly over open water)
-    mk("sealane", [
-      AT["dorp"], [452, 206], [462, 272], AT["lizard-island"],
-      [538, 342], [540, 384], [546, 424], AT["new-viron"], [526, 504], AT["mucors-rock"],
-    ]),
-    mk("sealane", [
-      AT["new-viron"], [534, 578], [496, 676], AT["floating-green-plain"],
-      [426, 648], AT["open-sea-off-blue"], [322, 636], AT["the-island"],
-      [322, 616], [312, 558], AT["land-of-fires"], [334, 474], shadelowMouth,
-    ]),
-    mk("sealane", [
-      AT["dorp"], [418, 224], [358, 316], shadelowMouth,
-    ]),
+    // Sea lanes share their bends and harbour entrances with the reader.
+    ...Object.entries(courses).map(([key, { via }]) => {
+      const [a, b] = key.split("||");
+      return mk("sealane", [AT[a], ...via, AT[b]]);
+    }),
+    mk("sealane", [AT["land-of-fires"], ...spit, shadelowMouth]),
+    mk("sealane", [AT["dorp"], [418, 224], [358, 316], shadelowMouth]),
   ];
 }
 
@@ -427,80 +455,58 @@ function northGlyph([cx, cy], r) {
 
 // Delicate engraved drifting marine-weed shoal tendrils along east and south edges only
 // (strictly clear of "Floating Green Plain" label on the west).
-function driftingWeedShoals() {
+function driftingWeedShoals([x, y]) {
   const arcs = [
-    K.arc(510, 756, 36, 26, -42, 48, 10),
-    K.arc(470, 792, 52, 14, 16, 162, 10),
+    K.arc(x + 54, y + 6, 36, 26, -42, 48, 10),
+    K.arc(x + 14, y + 42, 52, 14, 16, 162, 10),
   ];
   return group(
     ...arcs.map((pts) => pen(pts, 0.75, { tint: "#4c6e49", press: [0.5, 0.8], curved: false })),
   );
 }
 
-// Compact Bordered Inset 1: THE WHORL (Orbital Transfer Threshold).
-// Built with stroke-free facet() fills so ZERO horizontal outlines slice across the void sky
-// or through "Old Viron (Long Sun Whorl)"; full-height base facet encloses all inset anchors
-// so labels stay centered without sideways displacement.
-function whorlInset() {
+// Unroll the Whorl onto the same north-up plan as Viron. The road is
+// engraved over the inset paper. The party’s path is a reader layer.
+function whorlInset(at, say, tell, byPlaceId) {
   const [x, y, w, h] = WHORL_BOX;
   const headerH = 26;
-  const rnd = K.dice(401);
+  const rule = (points, weight = 0.9) => pen(points, weight, { tint: INK, press: [1, 1], curved: false });
   const parts = [
     shadow(K.box(x + 4, y + 5, w, h), false),
-    facet(K.box(x, y, w, h), "#a1acc3", false),
-    facet(K.box(x, y, w, headerH + 88), "#8e9cb7", false),
-    facet(K.box(x, y, w, headerH + 46), "#7b89a6", false),
-  ];
-  // Delicate stroke-free 4-point orbital stars in the void sky.
-  for (let i = 0; i < 28; i++) {
-    const sx = rnd(x + 12, x + w - 12), sy = rnd(y + headerH + 8, y + h - 10);
-    if (sy > y + 54 && sy < y + 98 && sx > x + 28 && sx < x + w - 28) continue;
-    const r = rnd(0.9, 1.8);
-    parts.push(facet(star(sx, sy, r * 1.7, r * 0.5, 4), "#fbf4df", false));
-  }
-  // Engraved Long Sun Whorl O'Neill cylinder (centered at cy = y + 70, halfH = 15).
-  const cy = y + 70;
-  const xL = x + 36, xR = x + w - 36, halfH = 15;
-  const hull = [
-    [xL - 12, cy], [xL, cy - halfH], [xR, cy - halfH], [xR + 12, cy],
-    [xR, cy + halfH], [xL, cy + halfH],
-  ];
-  parts.push(
-    shadow(hull.map(([px, py]) => [px + 2, py + 3]), false),
-    facet(hull, "#d9cfbc", false),
-    facet([[xL, cy - halfH], [xR, cy - halfH], [xR, cy - 7], [xL, cy - 7]], "#efe5ce", false),
-    facet([[xL, cy + 6], [xR, cy + 6], [xR, cy + halfH], [xL, cy + halfH]], "#b8ab95", false),
-    // Interior deck band, blue Lake Limna shimmer, and soft axial Long Sun glow.
-    facet([[xL + 8, cy - 6], [xR - 8, cy - 6], [xR - 8, cy + 6], [xL + 8, cy + 6]], "#d6cfaf", false),
-    facet(ring(x + w / 2 - 4, cy + 4, 17, 3.8, 16), "#7ba2a8", true),
-    facet([[xL + 10, cy - 1.5], [xR - 10, cy - 1.5], [xR - 10, cy + 1.5], [xL + 10, cy + 1.5]], "#fcf2d2", false),
-  );
-  // Structural circumferential hull rings & outer cylinder engraving.
-  for (const frac of [0.16, 0.34, 0.5, 0.66, 0.84]) {
-    const rx = round(xL + (xR - xL) * frac);
-    parts.push(pen([[rx, cy - halfH], [rx, cy + halfH]], 0.65, { tint: "#6e6250", press: [1, 1], curved: false }));
-  }
-  parts.push(
-    pen([...hull, hull[0]], 1.25, { tint: INK, press: [1, 1], curved: false }),
-    pen([[xL, cy - halfH], [xL, cy + halfH]], 0.95, { tint: INK, press: [1, 1], curved: false }),
-    pen([[xR, cy - halfH], [xR, cy + halfH]], 0.95, { tint: INK, press: [1, 1], curved: false }),
-    insetDot([x + w / 2, cy + halfH - 2]),
-    // Crisp parchment header strip & double-ruled border.
+    facet(K.box(x, y, w, h), "#efe2c2", false),
     facet(K.box(x, y, w, headerH), PAPER, false),
-    pen([[x, y + headerH], [x + w, y + headerH]], 0.9, { tint: INK, press: [1, 1], curved: false }),
-    pen([...K.box(x, y, w, h), [x, y]], 0.8, { tint: INK, press: [1, 1], curved: false }),
-    pen([...K.box(x - 3, y - 3, w + 6, h + 6), [x - 3, y - 3]], 1.7, { tint: INK, press: [1, 1], curved: false }),
-  );
+    rule([[x, y + headerH], [x + w, y + headerH]]),
+    rule([...K.box(x, y, w, h), [x, y]], 0.8),
+    rule([...K.box(x - 3, y - 3, w + 6, h + 6), [x - 3, y - 3]], 1.7),
+  ];
+  const lake = [[-27, -3], [-18, -7], [-12, -5], [-8, -7], [5, -6], [11, -4],
+    [17, -6], [24, -3], [29, 2], [21, 4], [16, 8], [5, 6], [-7, 8], [-14, 4], [-22, 5]]
+    .map(([dx, dy]) => shift(at["lake-limna"], dx, dy));
+  parts.push(facet(lake, "#9cb9b6", true), rule([...lake, lake[0]], 0.7));
+  tell(say("title-limna"), { at: shift(at["lake-limna"], -74, 11), size: 16, kind: "river" });
+  const road = [at["endroad-whorl"], at["bloods-villa-whorl"], at["old-viron-whorl"]];
+  parts.push(rule(road, 1.3));
+  for (const [id, key, dx, dy] of [
+    ["endroad-whorl", "title-endroad", -44, 5],
+    ["bloods-villa-whorl", "title-villa", 57, 5],
+    ["old-viron-whorl", "title-old-viron", -49, 6],
+    ["west-pole-whorl", "title-pole", 0, 22],
+    ["mainframe", null, 0, 22],
+    ["blue-green-trivigaunte", null, 56, 4],
+  ]) {
+    parts.push(byPlaceId.get(id).estimated ? vagueRing(at[id], 6, true) : insetDot(at[id]));
+    tell(key ? say(key) : byPlaceId.get(id).name, { at: shift(at[id], dx, dy), size: 16, kind: "plain" });
+  }
   return group(...parts);
 }
 
 // Compact Bordered Inset 2: URTH (Red Sun Dream-Shore).
 // Stroke-free dusk sky, glowing concentric Red Sun, sculpted Matachin Tower & Citadel of Nessus
 // silhouette over dark crimson-glinted River Gyoll.
-function urthInset() {
+function urthInset([shoreX, shoreY]) {
   const [x, y, w, h] = URTH_BOX;
   const headerH = 26;
-  const horizonY = y + 72;
+  const horizonY = shoreY - 16;
   const parts = [
     shadow(K.box(x + 4, y + 5, w, h), false),
     facet(K.box(x, y, w, h), "#ccb99c", false),
@@ -509,7 +515,7 @@ function urthInset() {
     facet(K.box(x, y, w, 42), "#a68d9d", false),
   ];
   // Dim crimson Red Sun low above the western dream horizon (stroke-free smooth discs).
-  const sunX = x + 64, sunY = y + 56;
+  const sunX = x + 64, sunY = y + 52;
   parts.push(
     facet(ring(sunX, sunY, 20, 20, 24), "#d6a49d", true),
     facet(ring(sunX, sunY, 12.5, 12.5, 20), "#b34d44", true),
@@ -530,7 +536,7 @@ function urthInset() {
     facet(nearBank, "#ccb99c", false),
   );
   // Sculpted Citadel of Nessus curtain wall & conical rocket-spire Matachin Tower.
-  const cx = x + 234, cy = horizonY - 3;
+  const cx = shoreX + 52, cy = horizonY - 1;
   const citadelSilhouette = rPts([
     [cx - 34, cy + 3], [cx - 32, cy - 9], [cx - 26, cy - 9], [cx - 25, cy - 16],
     [cx - 21, cy - 19], [cx - 17, cy - 16], [cx - 16, cy - 8], [cx - 9, cy - 8],
@@ -548,7 +554,7 @@ function urthInset() {
     pen(citadelSilhouette, 0.75, { tint: INK, press: [1, 1], curved: false }),
   );
   // Dark ribbon of River Gyoll with faint crimson sun reflection.
-  const gyollPts = smooth([[x + 2, horizonY + 11], [x + 96, horizonY + 15], [x + 196, horizonY + 9], [x + 292, horizonY + 13], [x + w - 2, horizonY + 10]], 10);
+  const gyollPts = smooth([[x + 2, horizonY + 11], [x + 96, horizonY + 15], [shoreX, horizonY + 6], [x + 292, horizonY + 13], [x + w - 2, horizonY + 10]], 10);
   const gyollBand = [...gyollPts.map(([gx, gy]) => [gx, gy - 4.0]), ...gyollPts.slice().reverse().map(([gx, gy]) => [gx, gy + 4.4])];
   parts.push(
     facet(gyollBand, "#496678", false),
@@ -566,7 +572,7 @@ function urthInset() {
 
 // Reference chrome: Title plaque, compact reference key, wind compass rose, drifting weed wisps,
 // and the two compact bordered threshold insets (Whorl & Urth).
-function buildReferenceScene({ say, tell, sheet }) {
+function buildReferenceScene({ say, tell, sheet, at, byPlaceId }) {
   const parts = [];
 
   // 1. Engraved Title Plaque (top-left open sea, clear of corner filigree).
@@ -575,7 +581,7 @@ function buildReferenceScene({ say, tell, sheet }) {
   parts.push(pen([[tx + 46, ty + 54], [tx + tw - 46, ty + 54]], 0.9, { tint: TRIM, press: [1, 1], curved: false }));
   tell(sheet.name, { at: [tm, ty + 40], size: 24, kind: "polity" });
   tell(`${sheet.title}, by ${sheet.author}`, { at: [tm, ty + 78], size: 15, kind: "plain" });
-  tell("Positions are estimated", { at: [tm, ty + 104], size: 14.8, kind: "plain" });
+  tell(say("title-estimated"), { at: [tm, ty + 104], size: 14.8, kind: "plain" });
 
   // 2. Wind Compass Rose + crisp vector N (bottom-left open sea).
   parts.push(M.rose(COMPASS_AT[0], COMPASS_AT[1], 34, { kind: "wind" }), northGlyph(COMPASS_AT, 34));
@@ -619,17 +625,17 @@ function buildReferenceScene({ say, tell, sheet }) {
     ),
   );
   tell(laneText, { at: [round(kx + 52 + laneW / 2), r3y + 4.5], size: 14.8, kind: "plain" });
-  // Delicate brass divider rule above the centered "Scales differ" plate footnote.
+  // Delicate brass divider rule above the centered scale note.
   parts.push(pen([[kx + 24, ky + 85], [kx + kw - 24, ky + 85]], 0.75, { tint: TRIM, press: [1, 1], curved: false }));
   tell(scaleText, { at: [round(kx + kw / 2), ky + 104], size: 14.8, kind: "plain" });
 
   // 4. Drifting weed shoal wisps around Floating Green Plain.
-  parts.push(driftingWeedShoals());
+  parts.push(driftingWeedShoals(at["floating-green-plain"]));
 
   // 5. Compact Bordered Threshold Insets (top right: The Whorl & Urth).
-  parts.push(whorlInset(), urthInset());
-  tell(say("title-whorl"), { at: [round(WHORL_BOX[0] + WHORL_BOX[2] / 2), WHORL_BOX[1] + 18.5], size: 15.5, kind: "polity" });
-  tell(say("title-urth"), { at: [round(URTH_BOX[0] + URTH_BOX[2] / 2), URTH_BOX[1] + 18.5], size: 15.5, kind: "polity" });
+  parts.push(whorlInset(at, say, tell, byPlaceId), urthInset(at["red-sun-dream-shore"]));
+  tell(say("title-whorl"), { at: [round(WHORL_BOX[0] + WHORL_BOX[2] / 2), WHORL_BOX[1] + 19], size: 16.5, kind: "polity" });
+  tell(say("title-urth"), { at: [round(URTH_BOX[0] + URTH_BOX[2] / 2), URTH_BOX[1] + 19], size: 16.5, kind: "polity" });
 
   return group(...parts);
 }

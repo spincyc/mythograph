@@ -1,6 +1,6 @@
 # Where the project stands, and what comes next
 
-Updated on 30 December 2026. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
+Updated on 31 December 2026. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
 
 ```sh
 node tools/check-verdicts.js                  # which sheets are accepted, returned or changed since
@@ -30,7 +30,7 @@ The best visual companions to these books that anybody has made: every fact read
 | Dracula | complete (29 chapters read; **3,875 of 3,875 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`dracula-timeline` R5 **8.00**, `dracula-map` R3 `--words` **8.25**, all Phase 2B archival cutaways modernized & accepted **8.00–9.00**); Stages 0–6 settled in DAG | yes |
 | Wuthering Heights | complete (34 chapters read; **2,789 of 2,789 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`wuthering-heights-timeline` R7 **8.25**, `wuthering-heights-map` R3 **8.25**, all Phase 2B archival cutaways modernized & accepted **8.50–9.25**); Stages 0–6 settled in DAG | yes |
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
-| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; **46,006 of 46,006 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 9 of 9 active canonical sheets accepted (`solar-cycle-timeline` **9.00**, `urth` **8.75**, `solar-whorl` **8.25**, Phase 2B `solar-house-absolute` **8.25** & `solar-tzadkiel-ship` **8.50**, all siblings accepted; 3 legacy speculative sheets retired per D3) | yes |
+| The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#first-the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
 | Treasure Island | Stage 3 complete (`35` units read, `948` facts); Stages 4–6 visuals & `sources/treasure-island/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`treasure-island-timeline` R2 **7.75**, `treasure-island` R4 **7.75**, `treasure-island-hispaniola` R6 `--words` **7.75**, `treasure-island-stockade` R6 `--words` **7.75**, `treasure-island-company` R2 **7.50**) | pending `sheets/*` claims |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
@@ -57,21 +57,47 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ### First: the Solar Cycle on one ground and one clock
 
-On 30 December 2026 a cold review found that `solar-whorl` (cutaway) and `solar-viron` (plan) contradict each other: the plan has Lake Limna south of the town and the villa north, as the book does, and the cutaway strings all of them out to the east. Both stood accepted. Nothing in the rules asked for more, so the rules were changed and no sheet was. The next iteration tries the new rules, with an agent that has not seen this one:
+On 30–31 December the first pass settled 384 records of direction or distance, aligned the clock, then laid 301 place IDs on three local grids. The Whorl cutaway went first. Inspect it beside Viron. Looking east, north falls on the left. Blood’s villa, Viron and Lake Limna follow one another from north to south. The pole line belongs in its own west–east inset. Horn remembers the lake to the north in *On Blue’s Waters*, chapter 14. The journeys in *Lake*, chapter 6 and *Exodus*, chapter 13 put it south. The sources preserve the contrary reading.
 
-| Order | Job | What it does |
-| --- | --- | --- |
-| 1 | `bearings/solar-cycle` | carries the readers’ directions into `geography.bearings` and decides the ones the book gives both ways |
-| 1 | `clock/solar-cycle` | says what each era counts, and brings each happening to one time |
-| 2 | `ground/solar-cycle` | gives each spatial view its `axes`, and lays `tools/generators/solar-cycle/ground.json` from the plans |
-| 3 | `draw/solar-cycle/solar-whorl` first, then what else falls out | cut along a line that the plan allows |
-| 4 | `judge/solar-cycle/…` | beside its siblings |
+All five eras measure order. Distances between ticks and lengths of bars cannot give elapsed years or days. Consult each span’s duration. The alternative date at the island pit shares the position of the fall. The judge found that moving the death and transfer there leaves the reader pointing to Green. Keep the uncertainty in the notes and check the lander separately. Dates in an appendix need the same proof as dates in a chapter. The translator can describe a town without going there. In *In Green’s Jungles*, chapter 19, the written account of the sleeping camp comes before the story of meeting Hide. The meeting came first in the story.
 
-Start in `$CORPUS` with `make run GROUP=solar-cycle`, which settles what only waits for a check, and then `make take GROUP=solar-cycle ME=<name> FOR=careful KIND=bearings`, the same with `KIND=clock`, and with `FOR=eyes` `KIND=ground`, `KIND=draw` and `KIND=judge`. Without `KIND` you are given the open second readings first, which this does not wait for. If a rule is unclear or a gate fires where the sheet is right, mend the rule or the gate, and write here what happened. Then the other books follow: `check-ground.js` and `check-clock.js` list what is open in each, and `tools/review/known.json` holds the plates that were there before the rules.
+The new ground uses local distances. On Urth the half league below the Vincula and the twenty leagues from the lazaret to the Last House do not justify a continental ruler. The old 100-league bar is gone. The mapping of Thrax is enlarged. A place drawn as a point may span much of a plate. From the barracks in *Shadow*, chapter 30, the Field lies southwest and the Wall to the north and east. The setting sun in chapter 27 picks out a different stretch of that same Wall. The compound had been filed inside the Field, so the automatic direction check skipped them. Compare the city and country plates at both marks.
 
-Known and not mended, from the same review:
+The reader finds at least one map mark for all 58 overview events. Of the 1,721 events, 1,686 have place IDs, 785 match a named marker directly, and 710 more match through a containing place. Of the 191 located events left without a map target, 54 are aboard Horn’s sloop, the *Wavelily* or the *Samru*. A vessel needs the position of that leg of its voyage. A permanent mark would mislead. Thirty-five other events have no matching canonical place, including editorial notes and descriptions of places that the speaker never visits.
 
-- `urth`: the scale bar and two distances that the text gives do not agree. `coldfire`: a reviewer found distances that contradict one another, and nobody has checked that yet.
+#### The independent readings
+
+All eight new rounds returned their plates, five to drawing and three to sources. The genealogy did not change. The seven spatial sheets passed 9,104 comparisons. All 1,721 events passed the clock check. Neither check can tell that an arrow went through the wrong gate or that two visits were given a single pin. Each judge saw the three styles, enlarged quarters, the paired reader and selected routes or events on desktop and phone. Static captures leave hover and some filters unverified. The complete findings are in the last round of each linked verdict. Start from these returns in the next iteration. Leave the earlier edition on the site.
+
+| Sheet | Judge and mean | Return | What to follow up |
+| --- | --- | --- | --- |
+| [Whorl](../verdicts/solar-whorl.json) | Arlen 7.25 | Draw | Keep the two cuts. The shade must leave the opposite Skylands lit. Compare *Nightside* 4 and *Exodus* 16. |
+| [Viron](../verdicts/solar-viron.json) | Thora 7.00 | Draw | Reverse the villa entry and exit. Silk climbs in and leaves by the gate. Move SilkHorn’s arrival from the bridge to Endroad. |
+| [Urth](../verdicts/urth.json) | Magnus 7.25 | Draw | Separate Madregot, a passage between worlds, from the stream at the beach in *Urth* 40 and 51. |
+| [Nessus](../verdicts/solar-nessus.json) | Leonie 7.00 | Source | Distinguish the swim and the detention near the west bank. The sight of the Wall is from a hill. Recover the fortress, Hall of Justice and Broken Court stops. |
+| [House Absolute](../verdicts/solar-house-absolute.json) | Sacha 8.00 | Source | Separate the arrest in the wood from the arrival at the plum grove half a league later. A misleading pin blocks acceptance even at this score. |
+| [Tzadkiel’s ship](../verdicts/solar-tzadkiel-ship.json) | Judit 7.25 | Draw | Continue the stair below the cages. Show how the outer decks bear masts on multiple faces. |
+| [Blue and Green](../verdicts/solar-blue-green.json) | Byron 6.75 | Draw | Horn sails north past Lizard. Recheck the turn beyond Strik and Krait’s correction at the first fork beyond Wichote. |
+| [Timeline](../verdicts/solar-cycle-timeline.json) | Oona 7.25 | Source | The transfer points to the city and prison on Green. Link the ruined lander, remove the speculative switch to the earlier fall on Blue and qualify the inferred fifteen years. |
+
+Desktop zoom reached 58, 303 and 1,721 events at 1×, 1.6× and 2.8×. At phone width the judge needed 7.5× and 11× for the last two levels, and open cards hid the map. The empty sibling list for the timeline missed the paired places. Inspect the maps alongside the events even when the form asks for none.
+
+#### Where the guidance or checks got in the way
+
+- The usual tier order governs the first set of sheets. When repairing a published group, begin with the conflict named in the job. A fresh checkout lacks the temporary commission. Use the accepted view and fitness entry to recover the question.
+- A section with no compass heading still has an up and a down. The ground check now tests depth there. On a plate without a uniform scale, measure intervals, compare their order and check the stated limits of the drawing. Do the same on an ordinal timeline. Check the reader’s observations even after the ground passes. The automatic sibling list needs three shared IDs. Compare the Short Sun inset to the Whorl and Viron by name as well. Seven sites there have different IDs in the two series, and a test now keeps their coordinates together.
+- Requiring a place for every event encouraged false visits. Require links for every located event. Preserve the explanation for an unlocated scene. The renderer’s curled quotation marks used to hide otherwise matching calendar dates. Keep the marks in print and compare the two forms when checking the date.
+- The Whorl generator filtered stale caption bindings before validation. The view now retires unused story captions at the source. Keep the rotating shade in the selectable overlay. Only a printed title belongs in the title bindings.
+- The picture pack previously treated a companion as an ordinary selection and enlarged just one style. It now opens both panes and enlarges all styles. Check the actual framing on the phone as well as at the desk. The reader’s count at 1.6× rounded the threshold up, leaving the new dots out of the total. The counter now uses the same precision as the drawing. A long overlay heading left only a narrow strip of text on a phone. The note can now wrap under the heading.
+- The legend test expected a timeline to have no explanation of its ruler. It now checks that the key includes a ruler precisely when the axis states its measure.
+- The three style IDs are `parchment`, `relief` and `ink`. Names such as Chronicle and Folio vary by form. The drawing brief now points to the list. A mistaken style name produced only a Node version, or vanished beside a valid one. The picture tool now reports the name and available choices.
+- The repository entry points assumed a branch named `main` even where the workspace required a feature branch. In a managed workspace follow its branch instructions.
+- Use a full visit ID when two books give a route the same name. The name opens the first one. A place selection can also need the canonical ID. Several phone selections frame the label while the feature itself is offscreen.
+- A test of the verdict report used to require every active sheet to stand accepted. It now compares each state with the last recorded decision and requires both report formats to exit with failure when a sheet is returned. The publication check still fails on a return.
+
+#### Other issues from the earlier review
+
+- `coldfire`: a reviewer found distances that contradict one another, and nobody has checked that yet.
 - `malazan`: many places stand on the maps as certain although no record says where they lie: `check-ground.js --group malazan`.
 - City plans: no tool sees a journey that crosses a river or a wall. A passage by magic is a dotted line right across the land, also through what lies between.
 - Tales told of an earlier time stand on the timelines without a mark.
@@ -101,4 +127,4 @@ Detailed private execution checklist (including `$CORPUS` claim counts, Storage 
 - **No speculative visuals.** Keep `epistemic_threads`, `hypotheses`, and `riddles` archival in `sources/<group>/structures.json`; never admit them onto visual sheets.
 - **Keep `sources/registry.json` metadata complete (`subject`, `title`, `author`).** `tools/site-books.js` keys `data/site.json` `limited` notices by `registry.groups[group].title`.
 - **Sort `present_ids` alphabetically in generated sheet JSON.** Unsorted kebab-case ID arrays can accidentally match glossary or dramatis-personae word runs in `check_leakage.py`.
-- **Push policy:** Commit locally on `main` in both repos; never push without explicit owner authorization.
+- **Push policy:** Follow the workspace branch rules in both repos. Keep commits local unless the owner authorizes a push.

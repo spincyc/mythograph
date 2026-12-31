@@ -5,7 +5,7 @@
 "use strict";
 
 const K = require("../../kit/shapes");
-const { AT, TITLE_BOX, FORESTS } = require("./viron-geo");
+const { AT, TITLE_BOX, FORESTS, shift, villaGate, villaApproach, villaDrive, prisonGate, cemeteryGate } = require("./viron-geo");
 
 const { shape, line, group, box, ring, ribbon, smooth, round, dist, dice, times, rad, shade } = K;
 
@@ -336,7 +336,9 @@ function buildWesternMonuments() {
   parts.push(
     shape(box(ax - 22, ay - 18, 44, 36), "foundation", PAL.stoneDk, "cross"),
     shape(box(ax - 12, ay - 10, 24, 20), "facet", PAL.pit),
-    masonryWall([[ax - 22, ay - 18], [ax + 22, ay - 18], [ax + 22, ay + 18], [ax - 22, ay + 18], [ax - 22, ay - 18]], 1.8),
+    masonryWall([shift(prisonGate, 6, 0), [ax + 22, ay - 18], [ax + 22, ay + 18],
+      [ax - 22, ay + 18], [ax - 22, ay - 18], shift(prisonGate, -6, 0)], 1.8),
+    shape(box(ax - 5, ay - 19, 10, 9), "facet", PAL.court),
     line([[ax - 12, ay - 10], [ax + 12, ay - 10], [ax + 12, ay + 10], [ax - 12, ay + 10], [ax - 12, ay - 10]], 0.85, "wall"),
     ...([[-23, -19], [16, -19], [-23, 12], [16, 12]].map(([dx, dy]) =>
       shape(box(ax + dx, ay + dy, 7, 7), "masonry", PAL.wall),
@@ -395,7 +397,9 @@ function buildMarketAndSunStreet() {
   // 2) Sun Street Manteion garden stone wall + Grapevine Arbor [834, 476]
   const [arx, ary] = AT["manteion-garden-arbor"];
   parts.push(
-    masonryWall([[814, 483], [814, 463], [854, 462], [854, 483]], 1.2),
+    // Leave openings to the manse, the cenoby and the temple.
+    masonryWall([[arx - 20, ary - 1], [arx - 20, ary - 11], [arx - 12, ary - 11]], 1.2),
+    masonryWall([[arx - 1, ary - 11], [arx + 20, ary - 12], [arx + 20, ary - 4]], 1.2),
     shape(ring(arx, ary - 2, 5.2, 4.2, 8), "facet", PAL.green),
     line([[arx - 9, ary - 1], [arx + 9, ary - 1]], 0.5, "guide"),
     line([[arx, ary - 7], [arx, ary + 5]], 0.5, "guide"),
@@ -467,11 +471,12 @@ function buildOuterAndLakesideMonuments() {
   const [mcx, mcy] = AT["mucors-room-conservatory"];
   parts.push(
     // Clean engraved estate wall (gate opening at south center [555, 144])
-    masonryWall([[544, 144], [482, 144], [480, 70], [634, 70], [636, 144], [566, 144]], 1.75),
-    shape(box(bx - 12, 140.5, 4.5, 6), "masonry", PAL.wall),
-    shape(box(bx + 7.5, 140.5, 4.5, 6), "masonry", PAL.wall),
+    masonryWall([[-11, 0], [-73, 0], [-75, -74], [79, -74], [81, 0], [11, 0]]
+      .map(([dx, dy]) => shift(villaGate, dx, dy)), 1.75),
+    shape(box(bx - 12, villaGate[1] - 3.5, 4.5, 6), "masonry", PAL.wall),
+    shape(box(bx + 7.5, villaGate[1] - 3.5, 4.5, 6), "masonry", PAL.wall),
     // Gravel drive path from south gate around Scylla's Fountain to front portico
-    line([[bx, 144], [bx, fy + 10]], 0.55, "guide"),
+    line([villaApproach, ...villaDrive], 0.55, "guide"),
     // Quiet ornamental garden trees tucked cleanly inside the villa corners
     ...([[-60, -18], [-58, 22], [58, -18], [58, 26]].map(([dx, dy]) =>
       shape(ring(bx + dx, by + dy, 3.0, 3.0, 7), "facet", PAL.green),
@@ -482,11 +487,12 @@ function buildOuterAndLakesideMonuments() {
       [
         [bx - 36, by + 8], [bx - 36, by - 16], [bx + 28, by - 16],
         [bx + 28, by + 8], [bx + 14, by + 8], [bx + 14, by - 4],
-        [bx - 22, by - 4], [bx - 22, by + 8], [bx - 36, by + 8],
+        [bx - 8, by - 4],
       ],
       1.6,
       "wall",
     ),
+    line([[bx - 18, by - 4], [bx - 22, by - 4], [bx - 22, by + 8], [bx - 36, by + 8]], 1.6, "wall"),
     // Low battlemented right-wing Conservatory addition (Mucor's room)
     shape(box(mcx - 13, mcy - 10, 26, 20), "masonry", PAL.stone, "diagonal"),
     // Circular Scylla's Fountain on the front lawn court
@@ -513,7 +519,8 @@ function buildOuterAndLakesideMonuments() {
   // Old Cemetery [898, 144] — refined stone enclosure wall, cypress rows & stone chapel vault
   const [ocx, ocy] = AT["old-cemetery"];
   parts.push(
-    masonryWall([[854, 120], [940, 118], [944, 168], [856, 168], [854, 120]], 1.4),
+    masonryWall([[-7, 0], [-39, 0], [-41, -48], [45, -50], [49, 0], [7, 0]]
+      .map(([dx, dy]) => shift(cemeteryGate, dx, dy)), 1.4),
     estimateRing([ocx, ocy], 58, 36, 7),
     buildingPlan(box(ocx - 8, ocy - 5, 16, 10), PAL.stoneDk),
     ...([[-32, -12], [-18, -14], [18, -14], [32, -12], [-28, 10], [26, 10]].map(([dx, dy]) =>

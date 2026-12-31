@@ -16,18 +16,11 @@
     "mode": "land",
     "via": [
       [977.5,589], [976.7,583], [969.5,577.5], [976,518], [949.3,496], [947.1,491.1], [966.5,471.5], [965.6,464.4],
-      [798,302], [794,236], [748,174], [648,148], [555,144]
+      [798,302], [794,236], [748,174], [648,154], [569,154], [555,154], [555,144], [555,141], [544,137], [542,128],
+      [544,120], [555,113]
     ]
   },
-  {
-    "from": "Blood’s Villa",
-    "to": "Orchid’s Yellow House",
-    "mode": "land",
-    "via": [
-      [555,144], [648,148], [748,174], [794,236], [798,302], [965.6,464.4], [966.5,471.5], [947.1,491.1],
-      [949.3,496]
-    ]
-  },
+  { "from": "Blood’s Villa", "to": "Orchid’s Yellow House", "mode": "air", "via": [[766,281]] },
   { "from": "Orchid’s Yellow House", "to": "Sun Street Manse", "mode": "land", "via": [[936,484]] },
   { "from": "Sun Street Manse", "to": "Sun Street", "mode": "land", "via": [[826.5,482]] },
   { "from": "Sun Street", "to": "Orchid’s Yellow House", "mode": "land", "via": [[936,484]] },
@@ -61,7 +54,10 @@
     "from": "Blood’s Villa",
     "to": "Viron",
     "mode": "land",
-    "via": [[555,144], [648,148], [748,174], [794,236], [798,302], [772,364], [741.1,410.3], [730.5,412.5], [726.8,418.4]]
+    "via": [
+      [555,113], [544,120], [542,128], [544,137], [555,141], [555,144], [555,154], [569,154], [648,154], [748,174],
+      [794,236], [798,302], [772,364], [741.1,410.3], [730.5,412.5], [726.8,418.4]
+    ]
   },
   {
     "from": "Viron",
@@ -80,15 +76,26 @@
     "to": "Sun Street Manteion",
     "mode": "land",
     "via": [
-      [555,144], [648,148], [748,174], [794,236], [798,302], [772,364], [761.7,379.4], [767.3,386.8], [768.2,395.8],
-      [846.4,471.6], [851,475]
+      [555,113], [544,120], [542,128], [544,137], [555,141], [555,144], [555,154], [569,154], [648,154], [748,174],
+      [794,236], [798,302], [772,364], [761.7,379.4], [767.3,386.8], [768,396], [810,438], [799.3,451.3], [804,460],
+      [824,456], [834,474]
     ]
   },
-  { "from": "Sun Street Palaestra", "to": "Sun Street Manteion", "mode": "land", "via": [[902,476]] },
-  { "from": "Sun Street Manteion", "to": "Sun Street Cenoby", "mode": "land", "via": [[851,475]] },
-  { "from": "Sun Street Cenoby", "to": "Sun Street", "mode": "land", "via": [[851,475]] },
+  {
+    "from": "Sun Street Palaestra",
+    "to": "Sun Street Manteion",
+    "mode": "land",
+    "via": [[932,484], [900,484], [868,484]]
+  },
+  { "from": "Sun Street Manteion", "to": "Sun Street Cenoby", "mode": "land", "via": [[834,474]] },
+  { "from": "Sun Street Cenoby", "to": "Sun Street", "mode": "land", "via": [[834,474], [851,475]] },
   { "from": "Sun Street", "to": "Viron Market", "mode": "land", "via": [[802,484], [768,444]] },
-  { "from": "Sun Street Cenoby", "to": "Sun Street Manse", "mode": "land", "via": [[824,456]] },
+  {
+    "from": "Sun Street Cenoby",
+    "to": "Sun Street Manse",
+    "mode": "land",
+    "via": [[822,450], [817.3,457.3], [804,460]]
+  },
   { "from": "Sun Street Manse", "to": "Manteion Garden & Grapevine Arbor", "mode": "land", "via": [[816,477]] },
   { "from": "Orchid’s Yellow House", "to": "Orchid’s Abandoned Manteion", "mode": "land", "via": [[989,513]] },
   {
@@ -104,58 +111,32 @@
     "to": "Orchid’s Yellow House",
     "mode": "land",
     "via": [
-      [555,144], [648,148], [748,174], [794,236], [798,302], [965.6,464.4], [966.5,471.5], [947.1,491.1],
-      [949.3,496]
+      [555,144], [555,154], [569,154], [648,154], [748,174], [794,236], [798,302], [965.6,464.4], [966.5,471.5],
+      [947.1,491.1], [949.3,496]
     ]
   },
-  {
-    "from": "Orchid’s Abandoned Manteion",
-    "to": "Blood’s Villa",
-    "mode": "land",
-    "via": [[1005.8,503.3], [798,302], [794,236], [748,174], [648,148], [555,144]]
-  },
-  { "from": "Hyacinth’s Suite", "to": "Scylla’s Fountain", "mode": "land", "via": [[555,100]] },
+  { "from": "Orchid’s Abandoned Manteion", "to": "Blood’s Villa", "mode": "air", "via": [[779,276]] },
+  { "from": "Hyacinth’s Suite", "to": "Scylla’s Fountain", "mode": "land", "via": [[555,114]] },
   {
     "from": "Scylla’s Fountain",
     "to": "Orchid’s Abandoned Manteion",
     "mode": "land",
-    "via": [[555,144], [648,148], [748,174], [794,236], [798,302], [1005.8,503.3]]
+    "via": [[555,144], [555,154], [569,154], [648,154], [748,174], [794,236], [798,302], [1005.8,503.3]]
   },
   { "from": "Sun Street Cenoby", "to": "Manteion Garden & Grapevine Arbor", "mode": "land", "via": [[827,459]] },
-  {
-    "from": "Master Xiphias’s House",
-    "to": "Orchid’s Yellow House",
-    "mode": "land",
-    "via": [[604.9,454.9], [614.2,450.7], [648.7,484], [936,484]]
-  },
-  {
-    "from": "Master Xiphias’s House",
-    "to": "Orchid’s Abandoned Manteion",
-    "mode": "land",
-    "via": [[604.9,454.9], [614.2,450.7], [648.7,484], [936,484], [976,518]]
-  },
-  {
-    "from": "Orchid’s Yellow House",
-    "to": "Hyacinth’s Suite",
-    "mode": "land",
-    "via": [
-      [949.3,496], [947.1,491.1], [966.5,471.5], [965.6,464.4], [798,302], [794,236], [748,174], [648,148],
-      [555,144], [555,100]
-    ]
-  },
   {
     "from": "Sun Street Manteion",
     "to": "Old Cemetery",
     "mode": "land",
-    "via": [[851,475], [803.8,430.2], [858,374], [862,364], [833.6,336.4], [828,327.5], [842,314], [870,258], [890,200]]
+    "via": [[834,474], [824,456], [889.4,391.4], [833.6,336.4], [828,327.5], [842,314], [870,258], [890,200]]
   },
   {
     "from": "Old Cemetery",
     "to": "Sun Street Manse",
     "mode": "land",
     "via": [
-      [890,200], [870,258], [842,314], [767.3,386.8], [768.2,395.8], [796.7,423.3], [798.9,431.7], [777.4,448.9],
-      [780,458.4]
+      [890,200], [870,258], [842,314], [828,327.5], [833.6,336.4], [862,364], [858,374], [803,431], [810,438],
+      [799.3,451.3], [804,460]
     ]
   },
   {
@@ -168,7 +149,7 @@
   { "from": "Pilgrims’ Way", "to": "Shrine of Scylla", "mode": "land", "via": [[504,766], [492,798], [494,830]] },
   { "from": "Shrine of Scylla", "to": "Lake Limna", "mode": "river", "via": [[584,858], [648,826]] },
   { "from": "Lake Limna", "to": "The Rusty Lantern", "mode": "river", "via": [[714,756]] },
-  { "from": "The Rusty Lantern", "to": "Limna", "mode": "land", "via": [[691,703]] },
+  { "from": "The Rusty Lantern", "to": "Limna", "mode": "land", "via": [[714,702]] },
   {
     "from": "Sun Street Manteion",
     "to": "Limna",
@@ -184,17 +165,17 @@
     "mode": "land",
     "via": [[622,710], [584,734], [576,728], [526,744], [504,766], [492,798], [494,830]]
   },
-  { "from": "Pilgrims’ Way", "to": "Lake Limna", "mode": "river", "via": [[588,756], [648,774]] },
+  { "from": "Pilgrims’ Way", "to": "Lake Limna", "break": "The intervening journey lies outside this plan." },
   { "from": "Sun Street Manteion", "to": "Manteion Garden & Grapevine Arbor", "mode": "land", "via": [[851,475]] },
   { "from": "Manteion Garden & Grapevine Arbor", "to": "Sun Street Palaestra", "mode": "land", "via": [[885,475]] },
-  { "from": "Sun Street Palaestra", "to": "Sun Street Cenoby", "mode": "land", "via": [[851,475]] },
+  { "from": "Sun Street Palaestra", "to": "Sun Street Cenoby", "mode": "land", "via": [[834,474]] },
   {
     "from": "Sun Street Cenoby",
     "to": "Limna",
     "mode": "land",
     "via": [
-      [803.8,430.2], [798.9,431.7], [756,466], [732,500], [702,530], [703.8,536.9], [699.2,543.6], [712,574],
-      [678,654]
+      [822,450], [817.3,457.3], [804,460], [794,458], [778,484], [744.4,484], [702,530], [703.8,536.9],
+      [699.2,543.6], [712,574], [678,654]
     ]
   },
   {
@@ -211,21 +192,6 @@
       [834,474], [807,478.5], [798,484], [744.4,484], [702,530], [703.8,536.9], [699.2,543.6], [712,574], [692,616],
       [672,679.2], [677.2,694.4], [695.6,704.4]
     ]
-  },
-  { "from": "Sun Street Palaestra", "to": "Sun Street", "mode": "land", "via": [[910.5,476], [904,478], [900,484]] },
-  {
-    "from": "The Rusty Lantern",
-    "to": "Sun Street Cenoby",
-    "mode": "land",
-    "via": [
-      [695.6,704.4], [677.2,694.4], [672,679.2], [692,616], [712,574], [699.2,543.6], [703.8,536.9], [702,530],
-      [732,500], [756,466], [798.9,431.7], [803.8,430.2]
-    ]
-  },
-  {
-    "from": "Lake Limna",
-    "to": "The Palatine",
-    "break": "Intervening travel occurs off-stage outside this civic plan."
   },
   { "from": "Sun Street", "to": "Manteion Garden & Grapevine Arbor", "mode": "land", "via": [[851,475]] },
   { "from": "Sun Street", "to": "Viron", "mode": "land", "via": [[802,484], [768,444], [736,418]] },
@@ -244,18 +210,24 @@
     "via": [[612,326], [618,334], [654,326]]
   },
   { "from": "Ermine’s Glasshouse & Mirror Pool", "to": "Ermine’s", "mode": "land", "via": [[672,331]] },
-  { "from": "Ermine’s", "to": "The Alambrera", "mode": "land", "via": [[692,376], [590,468]] },
+  { "from": "Ermine’s", "to": "The Alambrera", "mode": "air", "via": [[565,369]] },
   {
     "from": "The Alambrera",
     "to": "Blood’s Villa",
     "mode": "land",
-    "via": [[428,418], [368,332], [386,250], [412,186], [456,146], [555,144]]
+    "via": [
+      [476,438], [450,433], [428,418], [368,332], [386,250], [412,186], [456,154], [541,154], [555,154], [555,144],
+      [555,141], [544,137], [542,128], [544,120], [555,113]
+    ]
   },
   {
     "from": "Blood’s Villa",
     "to": "The Alameda",
     "mode": "land",
-    "via": [[555,144], [456,146], [412,186], [386,250], [368,332], [336,372]]
+    "via": [
+      [555,113], [544,120], [542,128], [544,137], [555,141], [555,144], [555,154], [541,154], [456,154], [412,186],
+      [386,250], [368,332], [336,372]
+    ]
   },
   { "from": "Master Xiphias’s House", "to": "Gold Street", "mode": "land", "via": [[642,422]] },
   {
@@ -264,12 +236,7 @@
     "mode": "land",
     "via": [[663,339], [663,328.5]]
   },
-  {
-    "from": "Ermine’s Glasshouse & Mirror Pool",
-    "to": "The Alambrera",
-    "mode": "land",
-    "via": [[663,328.5], [663,339], [692,376], [590,468]]
-  },
+  { "from": "Ermine’s Glasshouse & Mirror Pool", "to": "The Alambrera", "mode": "air", "via": [[583,374]] },
   { "from": "Limna", "to": "Lake Limna", "mode": "river", "via": [[688,754]] },
   {
     "from": "Lake Limna",
@@ -280,20 +247,30 @@
   {
     "from": "Scylla’s Western Cliff Cavern",
     "to": "The Alambrera",
-    "break": "Subterranean tunnel passage beneath Viron; not mapped above ground."
+    "break": "The journey continues below ground through the tunnels."
   },
-  { "from": "The Alambrera", "to": "Viron", "mode": "land", "via": [[534,468], [590,468]] },
+  {
+    "from": "The Alambrera",
+    "to": "Viron",
+    "mode": "land",
+    "via": [[476,444], [484.7,440], [502,444], [508,468], [590,468]]
+  },
   { "from": "The Palatine", "to": "Ermine’s", "mode": "land", "via": [[612,326], [618,334]] },
   { "from": "Ermine’s", "to": "Viron", "mode": "land", "via": [[692,376]] },
-  { "from": "Viron", "to": "Cage Street", "mode": "land", "via": [[590,468], [485.7,468], [478.9,467.4], [464,456]] },
-  { "from": "Cage Street", "to": "The Alambrera", "mode": "land", "via": [[464,456]] },
+  { "from": "Viron", "to": "Cage Street", "mode": "land", "via": [[590,468], [508,468], [502,444], [450,433]] },
+  { "from": "Cage Street", "to": "The Alambrera", "mode": "land", "via": [[450,433], [476,438]] },
   {
     "from": "Limna",
     "to": "Scylla’s Western Cliff Cavern",
     "mode": "river",
     "via": [[694,792], [578,898], [412,898], [322,828]]
   },
-  { "from": "The Alambrera", "to": "Master Xiphias’s House", "mode": "land", "via": [[534,468]] },
+  {
+    "from": "The Alambrera",
+    "to": "Master Xiphias’s House",
+    "mode": "land",
+    "via": [[476,444], [484.7,440], [502,444], [508,468]]
+  },
   {
     "from": "Ermine’s Glasshouse & Mirror Pool",
     "to": "Cage Street",
@@ -304,7 +281,10 @@
     "from": "Sun Street Manteion",
     "to": "The Alambrera",
     "mode": "land",
-    "via": [[834,474], [807,478.5], [798,484], [642,484], [574,514], [516,496]]
+    "via": [
+      [834,474], [807,478.5], [798,484], [648.7,484], [614.2,450.7], [604.9,454.9], [590,468], [508,468], [502,444],
+      [484.7,440], [476,444]
+    ]
   },
   {
     "from": "Viron",
@@ -333,41 +313,21 @@
   { "from": "Manteion Garden & Grapevine Arbor", "to": "Gold Street", "mode": "land", "via": [[798,480], [768,444]] },
   { "from": "Gold Street", "to": "Ermine’s", "mode": "land", "via": [[672,352]] },
   { "from": "Ermine’s", "to": "Cage Street", "mode": "air", "via": [[541,344]] },
-  {
-    "from": "Blood’s Villa",
-    "to": "Ermine’s Glasshouse & Mirror Pool",
-    "mode": "land",
-    "via": [
-      [555,144], [648,148], [748,174], [794,236], [796.9,283.1], [786.5,286.5], [752,240], [664.4,255.6],
-      [661.6,260.4], [684,286], [660,318], [663,328.5]
-    ]
-  },
+  { "from": "Blood’s Villa", "to": "Ermine’s Glasshouse & Mirror Pool", "mode": "air", "via": [[623,190]] },
   {
     "from": "The Alambrera",
     "to": "Caldé’s Palace",
     "mode": "land",
-    "via": [[590,468], [692,376], [663,339], [660,318], [684,286]]
-  },
-  {
-    "from": "The Alameda",
-    "to": "Limna",
-    "mode": "land",
     "via": [
-      [336,372], [362.7,338.7], [372.7,339], [428,418], [464,456], [516,496], [574,514], [642,484], [648.7,484],
-      [696.9,530.4], [696,536], [712,574], [678,654]
+      [476,438], [534,412], [552.2,390.7], [510.9,350.7], [511.3,340.8], [530,322], [590,340], [608.3,336],
+      [612,326], [602,272], [630,260]
     ]
   },
-  {
-    "from": "Scylla’s Western Cliff Cavern",
-    "to": "Prolocutor’s Palace",
-    "break": "Subterranean tunnel passage beneath Viron; not mapped above ground."
-  },
-  { "from": "Prolocutor’s Palace", "to": "Cage Street", "mode": "land", "via": [[528,322], [480,372]] },
   {
     "from": "Sun Street Manteion",
     "to": "Caldé’s Palace",
     "mode": "land",
-    "via": [[834,474], [798,480], [768,444], [692,376], [663,339], [660,318], [684,286]]
+    "via": [[834,474], [798,480], [768,444], [692,376], [663,339], [660,318], [684,286], [656,280]]
   },
   {
     "from": "Caldé’s Palace",
@@ -375,51 +335,33 @@
     "mode": "land",
     "via": [[566,254], [526,258], [484,274], [426,306], [368,332], [336,372]]
   },
-  {
-    "from": "The Alameda",
-    "to": "Viron Talus Foundry",
-    "mode": "land",
-    "via": [
-      [336,372], [362.7,338.7], [372.7,339], [428,418], [464,456], [516,496], [574,514], [642,484], [985.4,483.6],
-      [1024,462], [1052,442]
-    ]
-  },
+  { "from": "The Alameda", "to": "Viron Talus Foundry", "mode": "air", "via": [[712,355]] },
   { "from": "Viron Talus Foundry", "to": "Caldé’s Palace", "mode": "air", "via": [[895,276]] },
   { "from": "Caldé’s Palace", "to": "Gold Street", "mode": "air", "via": [[674,297]] },
+  { "from": "Gold Street", "to": "Blood’s Villa", "mode": "air", "via": [[624,210]] },
+  { "from": "Blood’s Villa", "to": "Grand Manteion", "mode": "air", "via": [[561,147]] },
   {
-    "from": "Gold Street",
-    "to": "Blood’s Villa",
+    "from": "Grand Manteion",
+    "to": "Ermine’s",
     "mode": "land",
-    "via": [[719.6,348.7], [754,382], [761.7,379.4], [772,364], [798,302], [794,236], [748,174], [648,148], [555,144]]
+    "via": [[566,254], [647.3,256], [656,262.7], [656,280], [684,286]]
   },
-  {
-    "from": "Blood’s Villa",
-    "to": "Grand Manteion",
-    "mode": "land",
-    "via": [
-      [555,144], [456,146], [412,186], [386,250], [370,322.9], [375.3,325.7], [384.6,324.6], [426,306], [484,274],
-      [526,258], [566,254]
-    ]
-  },
-  { "from": "Grand Manteion", "to": "Ermine’s", "mode": "land", "via": [[566,254], [656,254], [684,286]] },
-  {
-    "from": "Ermine’s",
-    "to": "The Juzgado",
-    "mode": "land",
-    "via": [[590,340], [530,322], [490.3,280.9], [475.7,278.6], [426,306]]
-  },
+  { "from": "Ermine’s", "to": "The Juzgado", "mode": "air", "via": [[511,301]] },
   { "from": "The Juzgado", "to": "Caldé’s Palace", "mode": "air", "via": [[512,265]] },
   {
     "from": "Caldé’s Palace",
     "to": "Trivigaunti Camp",
     "mode": "land",
-    "via": [[706,250], [752,240], [798,302], [828,327.5], [842,314], [870,258], [890,200], [898,144], [1114,150]]
+    "via": [
+      [698,262], [716,262], [752,240], [798,302], [828,327.5], [842,314], [870,258], [890,200], [958,185],
+      [998,148]
+    ]
   },
   {
     "from": "Trivigaunti Camp",
     "to": "Viron",
     "mode": "land",
-    "via": [[1114,150], [898,144], [890,200], [870,258], [842,314], [748.5,405.5], [730.5,412.5], [726.8,418.4]]
+    "via": [[998,148], [958,185], [890,200], [870,258], [842,314], [748.5,405.5], [730.5,412.5], [726.8,418.4]]
   },
   {
     "from": "Viron",
@@ -439,15 +381,25 @@
     "mode": "land",
     "via": [[736,418], [768,444], [802,484], [936,484]]
   },
-  { "from": "Caldé’s Palace", "to": "Viron", "mode": "land", "via": [[684,286], [660,318], [663,339], [692,376]] },
-  { "from": "Ermine’s", "to": "Caldé’s Palace", "mode": "land", "via": [[684,286]] },
+  {
+    "from": "Caldé’s Palace",
+    "to": "Viron",
+    "mode": "land",
+    "via": [[656,280], [684,286], [660,318], [663,339], [692,376]]
+  },
+  { "from": "Ermine’s", "to": "Caldé’s Palace", "mode": "land", "via": [[684,286], [656,280]] },
   {
     "from": "Viron",
     "to": "Manteion Garden & Grapevine Arbor",
     "mode": "land",
     "via": [[736,418], [768,444], [798,480]]
   },
-  { "from": "Sun Street Cenoby", "to": "Viron", "mode": "land", "via": [[803.8,430.2], [777.4,448.9], [736,418]] },
+  {
+    "from": "Sun Street Cenoby",
+    "to": "Viron",
+    "mode": "land",
+    "via": [[822,450], [817.3,457.3], [804,460], [794,458], [789.3,466.7], [768,444], [736,418]]
+  },
   {
     "from": "Viron",
     "to": "Grand Manteion",
@@ -459,7 +411,10 @@
     "from": "Sun Street Cenoby",
     "to": "Caldé’s Palace",
     "mode": "land",
-    "via": [[803.8,430.2], [777.4,448.9], [768,444], [692,376], [663,339], [660,318], [684,286]]
+    "via": [
+      [822,450], [817.3,457.3], [804,460], [794,458], [789.3,466.7], [786,465.6], [768,444], [692,376], [663,339],
+      [660,318], [684,286], [656,280]
+    ]
   },
   { "from": "Viron", "to": "Lake Limna", "mode": "air", "via": [[675,574]] },
   { "from": "Caldé’s Palace", "to": "Lake Limna", "mode": "air", "via": [[682,490]] },
@@ -471,23 +426,14 @@
   },
   { "from": "Orchid’s Yellow House", "to": "Viron Market", "mode": "land", "via": [[936,484], [802,484], [768,444]] },
   { "from": "Viron Market", "to": "The Palatine", "mode": "land", "via": [[698,392], [642,366], [612,326]] },
-  {
-    "from": "Blood’s Villa",
-    "to": "Caldé’s Palace",
-    "mode": "land",
-    "via": [[555,144], [648,148], [748,174], [794,236], [796.9,283.1], [786.5,286.5], [752,240], [706,250]]
-  },
+  { "from": "Blood’s Villa", "to": "Caldé’s Palace", "mode": "air", "via": [[606,151]] },
   { "from": "Trivigaunti Camp", "to": "Lake Limna", "mode": "air", "via": [[968,437]] },
-  {
-    "from": "Lake Limna",
-    "to": "Burned Quarter",
-    "break": "Intervening travel occurs off-stage outside this civic plan."
-  },
+  { "from": "Lake Limna", "to": "Burned Quarter", "break": "The intervening journey lies outside this plan." },
   {
     "from": "Ermine’s",
     "to": "Trivigaunti Camp",
     "mode": "land",
-    "via": [[692,376], [730.5,412.5], [741.1,410.3], [842,314], [870,258], [890,200], [898,144], [1114,150]]
+    "via": [[692,376], [730.5,412.5], [741.1,410.3], [842,314], [870,258], [890,200], [958,185], [998,148]]
   },
   {
     "from": "Viron",
@@ -499,7 +445,7 @@
     "from": "Brick Street Manteion",
     "to": "Grand Manteion",
     "mode": "land",
-    "via": [[1024,462], [985.4,483.6], [798,302], [752,240], [706,250], [656,254], [566,254]]
+    "via": [[1024,462], [985.4,483.6], [798,302], [752,240], [716,262], [698,262], [656,254], [566,254]]
   },
   {
     "from": "The Palatine",
@@ -508,36 +454,15 @@
     "via": [[612,326], [642,366], [698,392], [736,418], [768,444], [802,484], [985.4,483.6], [1024,462]]
   },
   { "from": "The Alameda", "to": "Prolocutor’s Palace", "mode": "land", "via": [[336,372], [368,332], [426,306]] },
-  {
-    "from": "Burned Quarter",
-    "to": "Manteion Garden & Grapevine Arbor",
-    "mode": "land",
-    "via": [[1063.3,553], [1054,550], [985.4,483.6], [908,484], [904,478], [893.5,476]]
-  },
-  {
-    "from": "Lake Limna",
-    "to": "Auk’s Bolthole",
-    "break": "Intervening travel occurs off-stage outside this civic plan."
-  },
-  {
-    "from": "Blood’s Villa",
-    "to": "Trivigaunti Camp",
-    "mode": "land",
-    "via": [
-      [555,144], [648,148], [748,174], [794,236], [798,302], [828,327.5], [842,314], [870,258], [890,200],
-      [898,144], [1114,150]
-    ]
-  },
-  {
-    "from": "Ermine’s",
-    "to": "The Alameda",
-    "mode": "land",
-    "via": [[590,340], [530,322], [490.3,280.9], [475.7,278.6], [426,306], [368,332], [336,372]]
-  },
   { "from": "Endroad", "to": "Great Pas’s Godling Bridge", "mode": "land", "via": [[233.5,111]] },
-  { "from": "Endroad", "to": "Scylla’s Fountain", "mode": "land", "via": [[272,130], [362,144], [555,144]] },
-  { "from": "Scylla’s Fountain", "to": "Mucor’s Room & Conservatory", "mode": "land", "via": [[555,100]] },
-  { "from": "Mucor’s Room & Conservatory", "to": "Blood’s Villa", "mode": "land", "via": [[575.5,99]] },
+  {
+    "from": "Endroad",
+    "to": "Scylla’s Fountain",
+    "mode": "land",
+    "via": [[272,130], [290,139], [362,146], [456,154], [541,154], [555,154], [555,144]]
+  },
+  { "from": "Scylla’s Fountain", "to": "Conservatory at Blood’s Villa", "mode": "land", "via": [[583,121]] },
+  { "from": "Conservatory at Blood’s Villa", "to": "Blood’s Villa", "mode": "land", "via": [[575.5,99]] },
   {
     "from": "Sun Street",
     "to": "The Palatine",
@@ -550,7 +475,7 @@
     "from": "Caldé’s Palace",
     "to": "Ermine’s Glasshouse & Mirror Pool",
     "mode": "land",
-    "via": [[684,286], [660,318], [663,328.5]]
+    "via": [[656,280], [684,286], [660,318], [663,328.5]]
   },
   {
     "from": "Ermine’s Glasshouse & Mirror Pool",
@@ -558,80 +483,230 @@
     "mode": "land",
     "via": [[654,326], [590,340], [530,322], [490.3,280.9], [475.7,278.6], [426,306]]
   },
-  { "from": "The Juzgado", "to": "Viron", "mode": "land", "via": [[428,418], [464,456], [478.9,467.4], [590,468]] },
-  { "from": "Caldé’s Palace", "to": "Prolocutor’s Palace", "mode": "land", "via": [[566,254], [526,258]] },
+  {
+    "from": "The Juzgado",
+    "to": "Viron",
+    "mode": "land",
+    "via": [[428,418], [450,433], [502,444], [508,468], [590,468]]
+  },
+  { "from": "Caldé’s Palace", "to": "Prolocutor’s Palace", "mode": "land", "via": [[612,254], [566,254], [526,258]] },
   { "from": "Prolocutor’s Palace", "to": "Grand Manteion", "mode": "land", "via": [[526,258], [566,254]] },
   {
     "from": "Great Pas’s Godling Bridge",
     "to": "Scylla’s Fountain",
     "mode": "land",
-    "via": [[362,144], [456,146], [555,144]]
+    "via": [[290,139], [362,146], [456,154], [541,154], [555,154], [555,144]]
   },
   {
-    "from": "Mucor’s Room & Conservatory",
+    "from": "Conservatory at Blood’s Villa",
     "to": "Gold Street",
     "mode": "land",
     "via": [
-      [555,100], [555,144], [648,148], [748,174], [794,236], [798,302], [772,364], [761.7,379.4], [754,382],
-      [719.6,348.7]
+      [585,118], [569,133], [555,144], [555,154], [569,154], [648,154], [748,174], [794,236], [798,302], [772,364],
+      [761.7,379.4], [754,382], [719.6,348.7]
     ]
   },
   {
     "from": "Gold Street",
     "to": "Sun Street Cenoby",
     "mode": "land",
-    "via": [[768,444], [777.4,448.9], [803.8,430.2]]
+    "via": [[768,444], [786,465.6], [789.3,466.7], [794,458], [804,460], [817.3,457.3], [822,450]]
   },
   {
     "from": "Sun Street",
     "to": "Olivine’s Fifth-Floor Workshop",
     "mode": "land",
-    "via": [
-      [802,484], [768,444], [692,376], [672,352], [663,339], [660,318], [684,286], [661.6,260.4], [664.3,253.3],
-      [661,246]
-    ]
+    "via": [[802,484], [768,444], [692,376], [672,352], [663,339], [660,318], [684,286], [656,280], [656,254]]
   },
   {
     "from": "Olivine’s Fifth-Floor Workshop",
     "to": "Ermine’s Glasshouse & Mirror Pool",
     "mode": "land",
-    "via": [[661,246], [664.3,253.3], [661.6,260.4], [684,286], [660,318], [663,328.5]]
+    "via": [[656,254], [656,280], [684,286], [660,318], [663,328.5]]
   },
   {
     "from": "Endroad",
-    "to": "Mucor’s Room & Conservatory",
+    "to": "Conservatory at Blood’s Villa",
     "mode": "land",
-    "via": [[272,130], [362,144], [456,146], [555,144], [555,100]]
+    "via": [[272,130], [290,139], [362,146], [456,154], [541,154], [555,154], [555,144], [569,133], [585,118]]
   },
   { "from": "Viron", "to": "Viron Market", "mode": "land", "via": [[690,420]] },
   { "from": "Viron Market", "to": "Ermine’s", "mode": "land", "via": [[714,396], [692,376], [672,352]] },
   {
     "from": "Great Pas’s Godling Bridge",
-    "to": "Mucor’s Room & Conservatory",
+    "to": "Conservatory at Blood’s Villa",
     "mode": "land",
-    "via": [[362,144], [555,144], [555,100]]
+    "via": [[290,139], [362,146], [456,154], [541,154], [555,154], [555,144], [569,133], [585,118]]
   },
-  { "from": "Gold Street", "to": "Viron Market", "mode": "land", "via": [[714,397]] },
+  { "from": "Gold Street", "to": "Viron Market", "mode": "land", "via": [[714,396]] },
   {
     "from": "Scylla’s Fountain",
     "to": "Gold Street",
     "mode": "land",
-    "via": [[555,144], [648,148], [748,174], [794,236], [798,302], [772,364], [761.7,379.4], [754,382], [719.6,348.7]]
+    "via": [
+      [555,144], [555,154], [569,154], [648,154], [748,174], [794,236], [798,302], [772,364], [761.7,379.4],
+      [754,382], [719.6,348.7]
+    ]
   },
   {
     "from": "Endroad",
     "to": "Caldé’s Palace",
     "mode": "land",
     "via": [
-      [272,130], [362,144], [446.6,145.8], [448.7,152.7], [412,186], [386,250], [370,322.9], [375.3,325.7],
-      [384.6,324.6], [426,306], [484,274], [526,258], [566,254]
+      [290,139], [446.6,153.2], [448.7,159.3], [412,186], [386,250], [370,322.9], [375.3,325.7], [384.6,324.6],
+      [426,306], [484,274], [526,258], [566,254]
     ]
+  },
+  {
+    "from": "Master Xiphias’s House",
+    "to": "Orchid’s Yellow House",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Master Xiphias’s House",
+    "to": "Orchid’s Abandoned Manteion",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Orchid’s Yellow House",
+    "to": "Hyacinth’s Suite",
+    "names": ["Blood’s Villa, Civil Guard & Trivigaunte"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Limna",
+    "to": "Sun Street Cenoby",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Sun Street Palaestra",
+    "to": "Sun Street",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "The Rusty Lantern",
+    "to": "Sun Street Cenoby",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Lake Limna",
+    "to": "The Palatine",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "The Alameda",
+    "to": "Limna",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Scylla’s Western Cliff Cavern",
+    "to": "Prolocutor’s Palace",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Prolocutor’s Palace",
+    "to": "Cage Street",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Burned Quarter",
+    "to": "Manteion Garden & Grapevine Arbor",
+    "names": ["Sun Street Chapter & Clergy"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Lake Limna",
+    "to": "Auk’s Bolthole",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Sun Street Manteion",
+    "to": "Viron Market",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Blood’s Villa",
+    "to": "Trivigaunti Camp",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Trivigaunti Camp",
+    "to": "Burned Quarter",
+    "names": ["Orchid’s House & Auk’s Flash"],
+    "break": "These stops belong to different journeys."
+  },
+  {
+    "from": "Ermine’s",
+    "to": "The Alameda",
+    "names": ["Blood’s Villa, Civil Guard & Trivigaunte"],
+    "break": "These stops belong to different journeys."
   },
   {
     "from": "Grand Manteion",
     "to": "Viron Market",
-    "mode": "land",
-    "via": [[566,254], [620.8,254], [623,263], [602,272], [612,326], [642,366], [698,392]]
+    "names": ["SilkHorn’s Darkday Return"],
+    "break": "These stops belong to different journeys."
   },
-  { "from": "Sun Street Manteion", "to": "Blood’s Villa", "mode": "air", "names": ["Blood"], "via": [[706,266]] }
+  {
+    "from": "Sun Street Manteion",
+    "to": "Blood’s Villa",
+    "names": ["Blood", "Blood’s Villa, Civil Guard & Trivigaunte"],
+    "mode": "air",
+    "via": [[712,260]]
+  },
+  {
+    "from": "Cage Street",
+    "to": "The Alambrera",
+    "names": ["Oreb", "Generalissimo Oosik", "Prolocutor Quetzal", "Blood’s Villa, Civil Guard & Trivigaunte"],
+    "mode": "air",
+    "via": [[452,433]]
+  },
+  {
+    "from": "The Alambrera",
+    "to": "Blood’s Villa",
+    "names": ["Patera Silk", "Patera Incus", "Sun Street Chapter & Clergy"],
+    "break": "The journey continues below ground through the tunnels."
+  },
+  {
+    "from": "Shrine of Scylla",
+    "to": "Lake Limna",
+    "names": ["Patera Silk", "Sun Street Chapter & Clergy", "Road to Limna & Shrine of Scylla"],
+    "break": "The journey continues below ground through the tunnels."
+  },
+  {
+    "from": "Shrine of Scylla",
+    "to": "Lake Limna",
+    "names": ["Auk"],
+    "break": "The walk back to Limna ends at the harbor. The voyage continues by boat."
+  },
+  {
+    "from": "Pilgrims’ Way",
+    "to": "Lake Limna",
+    "names": ["Oreb"],
+    "break": "The walk back to Limna ends at the harbor. The voyage continues by boat."
+  },
+  {
+    "from": "Trivigaunti Camp",
+    "to": "Viron",
+    "names": ["Patera Silk", "Oreb", "Sun Street Chapter & Clergy"],
+    "break": "The intervening journey lies outside this plan."
+  },
+  {
+    "from": "Trivigaunti Camp",
+    "to": "Burned Quarter",
+    "names": ["Patera Silk", "Maytera Marble"],
+    "break": "The intervening journey lies outside this plan."
+  }
 ]

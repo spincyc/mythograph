@@ -242,13 +242,18 @@ const XANTHIC_SKERRY = [
   [1262, 730], [1274, 724], [1282, 734], [1272, 742], [1260, 738],
 ];
 
-// High brackish Lake Diuturna (lake water north of [652, 208] south shore!)
-const LAKE_DIUTURNA_CTRL = [
-  [596, 174], [614, 150], [640, 144], [658, 154], [674, 148],
-  [686, 166], [680, 190], [658, 200], [626, 200], [602, 196], [592, 184],
-];
+// The castle and landing stand on opposite shores. Keep the basin's
+// unbroken part wide enough for its name in each of the print styles.
+const shift = ([x, y], dx, dy) => [x + dx, y + dy];
+const relative = (at, offsets) => offsets.map(([dx, dy]) => shift(at, dx, dy));
 
-function buildCoast() {
+function buildCoast(spot) {
+  const basin = relative(spot["lake-diuturna"], [
+    [-64, -5], [-60, -17], [-38, -15], [-28, -27], [-9, -31],
+    [8, -26], [14, -17], [26, -21], [43, -30], [56, -24], [57, -16],
+    [67, -8], [60, 10], [39, 16], [31, 24], [14, 27], [2, 21],
+    [-18, 25], [-35, 17], [-59, 16], [-71, 3],
+  ]);
   const mainland = M.simplify(
     T.coastline(MAINLAND_CTRL, {
       seed: 19,
@@ -282,7 +287,7 @@ function buildCoast() {
   ];
 
   const lakes = [
-    M.simplify(T.coastline(LAKE_DIUTURNA_CTRL, { seed: 83, rough: 0.55, torn: 0 }), 0.9).map((p) => p.map(round)),
+    M.simplify(T.coastline(basin, { seed: 83, rough: 0.55, torn: 0 }), 0.9).map((p) => p.map(round)),
   ];
   return { coast, lakes };
 }
@@ -292,33 +297,157 @@ function buildCoast() {
 // while only the equatorial northern jungle river flows northeast; per NS5 Ch. 33 ¶24–25
 // upper Gyoll runs straight SSW below Thrax through Os toward Saltus and Nessus.
 
-const GYOLL_PTS = [
-  [956, 152], [932, 184], [924, 218], [906, 250], [900, 286], [892, 320], [876, 356],
-  [864, 384], [854, 412], [836, 444], [818, 474], [804, 498], [782, 536], [798, 566],
-  [814, 594], [812, 628], [794, 658], [762, 686], [726, 714], [682, 736], [652, 756],
-  [626, 774], [614, 782],
-];
+// The same bends drive the river, its overlay and all passages on it.
+// Use the confluence at Os and the port of Quiesco to place the upper
+// reach. The city bridge lies in the bend below the gardens.
+function buildWays(spot) {
+  const at = {
+    ...spot,
+    "upper-gyoll": shift(spot.quiesco, 17, -30),
+    "diuturna-shore": shift(spot["lake-diuturna"], 16, 32),
+  };
+  const pt = (id, dx, dy) => shift(at[id], dx, dy);
+  const valley = at["orithyia-battle-valley"];
+  const outfall = pt("thrax", -4, 48);
+  const meeting = pt("os", -18, 32);
+  const fluminis = [at.vici, at.gurgustii, at.os];
+  const bay = pt("saltus", 21, -8);
+  const toSaltus = [at.os, meeting, at["upper-gyoll"], at.quiesco, pt("saltus", 29, -18), bay];
+  const cityWater = [
+    bay, pt("saltus", 27, -2), pt("saltus", 52, 3), pt("piteous-gate", 12, -9), pt("piteous-gate", 22, 4),
+    pt("botanic-gardens", 17, -14), at["botanic-gardens"], at["illuminated-bridge"], at["gyoll-river"],
+  ];
+  const landing = pt("southern-ruins-of-nessus", 10, 7);
+  const toPier = [at["gyoll-river"], pt("gyoll-river", -17, 17), landing];
+  const toSea = [landing, [742, 670], [712, 708], [682, 736], [652, 756], at["mouth-of-gyoll"]];
+  const corridor = [
+    pt("thrax", 28, -22), pt("thrax", 24, 12), outfall, pt("os", 10, -28),
+    ...toSaltus, ...cityWater.slice(1), ...toPier.slice(1), ...toSea.slice(1),
+  ];
+  const gyoll = [shift(valley, -4, 6), [932, 184], [924, 218], [910, 250], ...corridor];
+  const highway = [
+    at.nessus, pt("piteous-gate", -18, 19), at["piteous-gate"],
+    pt("saltus", 38, 14), at.saltus, pt("saltus", 18, -32),
+    at["forbidden-road-of-gyoll"], pt("house-absolute", 24, 8), at["house-absolute"],
+    [788, 412], [832, 368], [860, 336], at.thrax,
+  ];
+  const pampa = [
+    at["house-absolute"], pt("house-absolute", -22, -18), at["cephissus-river"],
+    pt("herdsman-pampa", -8, 20), at["herdsman-pampa"], pt("herdsman-pampa", -20, -32),
+    at["stone-town"], [746, 300], [818, 304], at.thrax,
+  ];
+  const mountain = [
+    at.thrax, pt("thrax", 38, -14), at["casdoes-cabin"], pt("casdoes-cabin", 36, -12),
+    at["sorcerers-tree-village"], pt("mount-typhon", 0, 34), at["mount-typhon"],
+    [966, 178], [894, 182], [814, 192], [734, 202], at["diuturna-shore"],
+  ];
+  const frontier = [
+    at["baldanders-castle"], [718, 138], at["orithyia-glade"], pt("pelerines-lazaret", -6, 32),
+    at["pelerines-lazaret"], pt("pelerines-lazaret", 44, 4), at["camp-of-eighteenth-bacele"],
+    shift(valley, -28, -28), valley,
+  ];
+  const cliff = [at["pelerines-lazaret"], pt("pelerines-lazaret", -54, -14), at["the-last-house"]];
+  const front = [pt("orithyia-glade", -48, 2), pt("orithyia-glade", 24, -14), shift(valley, -62, -12), valley];
+  // The shading extends into the jungle. The road stops at the valley.
+  const theater = [
+    pt("the-last-house", -12, -14), pt("pelerines-lazaret", 26, -44), shift(valley, 44, -108),
+    pt("ancient-ziggurat", 32, -38), pt("ascian-war-camp", 58, -48), pt("ascian-war-camp", 72, 24),
+    pt("ascian-war-camp", -50, 42), shift(valley, 102, 16), shift(valley, -28, 28),
+    pt("orithyia-glade", -4, 24), pt("lake-diuturna", 74, -17), pt("the-last-house", -22, 48),
+  ];
+  const valleyZone = [
+    pt("mouth-of-gyoll", -16, -8), [678, 696], pt("wall-of-nessus", -53, 32),
+    pt("saltus", -44, -36), pt("house-absolute", -32, -20), [780, 358], pt("thrax", -22, -22),
+    pt("thrax", 44, -14), pt("os", 50, -36), pt("os", 18, 32), pt("quiesco", 44, 26),
+    pt("citadel-library", 44, -7), pt("gates-of-sorrowing-and-praise", 29, 35),
+    [736, 742], pt("mouth-of-gyoll", 18, 18),
+  ];
+  const roads = [
+    ["highway", highway], ["road", pampa],
+    ["road", [...fluminis, meeting, at.quiesco, at.saltus]],
+    ["track", mountain], ["highway", frontier], ["track", cliff],
+    ["sealane", [at["mouth-of-gyoll"], [612, 808], [592, 838], [662, 878],
+      [764, 936], [866, 940], [1042, 852], [1156, 842], at["xanthic-lands"]]],
+  ];
 
-function buildRivers() {
+  // Journey ends sometimes lie just beyond a bend in the channel or
+  // on a side road. Keep the intermediate points in travel order.
+  const between = (line, a, b) => {
+    const i = line.indexOf(at[a]), j = line.indexOf(at[b]);
+    if (i < 0 || j < 0) return null;
+    return i < j ? line.slice(i + 1, j) : line.slice(j + 1, i).reverse();
+  };
+  const fromHouse = between(highway, "house-absolute", "piteous-gate");
+  const fromSaltus = cityWater.slice(0, -1);
+  const quay = at["illuminated-bridge"];
+  const approach = [pt("piteous-gate", -6, 18), pt("citadel-necropolis", -7, -14)];
+  const bendsByLeg = {
+    "western-ocean-beach -> mouth-of-gyoll": [[556, 795], [584, 776]],
+    "mouth-of-gyoll -> southern-ruins-of-nessus": toSea.slice(0, -1).reverse(),
+    "mouth-of-gyoll -> citadel-of-nessus": [...toSea.slice(0, -1).reverse(), ...toPier.slice(1, -1).reverse(), at["water-way"]],
+    "southern-ruins-of-nessus -> gyoll-river": toPier.slice(1).reverse(),
+    "gyoll-river -> inn-of-lost-loves": [quay, at["botanic-gardens"]],
+    "inn-of-lost-loves -> southern-ruins-of-nessus": [at["botanic-gardens"], quay, ...toPier],
+    "gyoll-river -> western-nessus-inn": [quay],
+    "nessus -> matachin-tower": [quay, at["water-way"], at["corpse-door"]],
+    "house-azure -> nessus": [pt("citadel-of-nessus", -18, 7), quay],
+    "citadel-necropolis -> piteous-gate": approach.toReversed(),
+    "citadel-of-nessus -> house-absolute": [...approach.toReversed(), at["piteous-gate"], ...fromHouse.toReversed()],
+    "house-absolute -> matachin-tower": [...fromHouse, at["piteous-gate"], ...approach, at["corpse-door"]],
+    "saltus -> mine-of-the-man-apes": [pt("saltus", 28, -8)],
+    "saltus -> vodalus-wood": [pt("saltus", -28, -12)],
+    "vodalus-wood -> forbidden-road-of-gyoll": [pt("vodalus-wood", 50, -24)],
+    "upper-gyoll -> house-absolute": [pt("forbidden-road-of-gyoll", 0, -7), pt("house-absolute", 24, 8)],
+    "house-absolute -> diuturna-shore": [...between(pampa, "house-absolute", "stone-town"), at["stone-town"], [662, 250]],
+    "stone-town -> vincula": between(pampa, "stone-town", "thrax"),
+    "vincula -> casdoes-cabin": [at.capulus, pt("thrax", 24, 27), pt("thrax", 43, -6)],
+    "ducks-nest -> casdoes-cabin": [pt("thrax", 46, -8)],
+    "mount-typhon -> baldanders-castle": [...between(mountain, "mount-typhon", "diuturna-shore"),
+      pt("lake-diuturna", 84, -5), pt("lake-diuturna", 64, -39)],
+    "diuturna-shore -> baldanders-castle": relative(at["lake-diuturna"], [
+      [31, 15], [52, 3], [46, -11], [17, -10], [-2, -17],
+    ]),
+    "lake-diuturna -> baldanders-castle": [pt("lake-diuturna", -6, -17)],
+    "matachin-tower -> mount-typhon": [[916, 444], [984, 316]],
+    "house-absolute -> orithyia-battle-valley": [[850, 312], [912, 214]],
+    "orithyia-battle-valley -> ascian-war-camp": [[1048, 114], at["ancient-ziggurat"], [1206, 94]],
+    "orithyia-battle-valley -> ancient-ziggurat": [[1048, 114]],
+    "ancient-ziggurat -> ascian-war-camp": [[1206, 94]],
+    "upper-gyoll -> saltus": toSaltus.slice(3),
+    "saltus -> quiesco": toSaltus.slice(4).reverse(),
+    "saltus -> nessus": [...fromSaltus, quay],
+    "saltus -> matachin-tower": [...fromSaltus, quay, at["water-way"]],
+    "brook-madregot -> ushas-coastal-village": [[212, 618], [156, 668]],
+    "flooded-ushas-sea -> ushas-coastal-village": [[162, 676]],
+    "tzadkiels-starship -> isle-of-yesod": [],
+  };
+  function bends(a, b) {
+    return bendsByLeg[`${a} -> ${b}`] || bendsByLeg[`${b} -> ${a}`]?.toReversed()
+      || between(gyoll, a, b) || roads.map(([, line]) => between(line, a, b)).find(Boolean);
+  }
+  return { at, gyoll, corridor, fluminis, meeting, outfall, highway, front, theater, valleyZone, roads, bends };
+}
+
+function buildRivers(spot, ways) {
   const raw = [
     // 1. Main River Gyoll: rises near Orithyia, flows past Thrax and straight SSW through Os,
     //    Cephissus confluence, Quiesco, SE of Saltus, through Nessus west of Citadel, into estuary.
-    ["Gyoll", GYOLL_PTS],
+    ["Gyoll", ways.gyoll],
     // 2. Acis branch: descends Thrax canyon escarpment south into upper Gyoll just below Thrax.
     [
       "Acis",
-      [[872, 268], [878, 306], [876, 336], [876, 356]],
+      [shift(spot["acies-castle"], -8, -8), spot.thrax, spot.capulus, ways.outfall],
     ],
     // 3. Fluminis tributary (NS5 Ch. 28–30): short stream flowing SW from eastern foothills
     //    through Vici and Gurgustii directly into upper Gyoll at Os.
     [
       "Fluminis",
-      [[982, 338], [944, 362], [900, 388], [854, 412]],
+      [[982, 338], ...ways.fluminis],
     ],
     // 4. Cephissus River: meanders east cleanly north of House Absolute into upper Gyoll below Os.
     [
       "Cephissus",
-      [[546, 434], [592, 418], [642, 420], [694, 408], [748, 416], [796, 432], [836, 444]],
+      [[546, 434], [592, 418], [642, 420], spot["cephissus-river"], [748, 416], [796, 432], ways.meeting],
     ],
     // 5. Stone Town ravine stream: runs west from Stone Town highland spur to Western Ocean.
     [
@@ -328,16 +457,16 @@ function buildRivers() {
     // 6. Lake Diuturna alpine inlet & western outlet to Ocean.
     [
       "Diuturna Inlet",
-      [[732, 128], [702, 146], [672, 158]],
+      [[732, 128], [713, 142], shift(spot["lake-diuturna"], 40, -19)],
     ],
     [
       "Diuturna Outlet",
-      [[596, 186], [552, 210], [502, 224]],
+      [shift(spot["lake-diuturna"], -48, 10), [552, 210], [492, 224]],
     ],
     // 7. Northern Equatorial Jungle River (NS4 Ch. 27 ¶4): ONLY river flowing NE past Ziggurat!
     [
       "Equatorial Jungle River",
-      [[1056, 118], [1096, 94], [1142, 86], [1188, 72], [1246, 74], [1308, 62], [1378, 62]],
+      [[1056, 118], [1096, 94], [1142, 86], [1188, 72], [1246, 74], [1308, 62], [1390, 62]],
     ],
     // 8. Southern Commonwealth Uplands Creek: gentle floodplain meanders draining SSW into southern bay.
     [
@@ -361,7 +490,7 @@ function buildRivers() {
 // ── 4. Majestic Andean Cordillera, Carved Northern Mountains & Foothills ─────
 // Broken cleanly at river valleys and well clear of forests & Thrax label.
 
-function buildRidges() {
+function buildRidges(spot) {
   const raw = [
     // Eastern Andean-echoing Cordillera (continuous continental spine + stepped western spurs)
     [[1254, 154], [1278, 212], [1268, 274], [1292, 336], [1298, 392], [1270, 456], [1240, 520], [1206, 586]],
@@ -369,7 +498,7 @@ function buildRidges() {
     [[1236, 434], [1214, 492], [1188, 548]],
     [[1192, 650], [1156, 704], [1110, 756]],
     // Mount Typhon massif & northern carved peaks (strictly clear of Forest #2 east of x=992!)
-    [[996, 186], [1036, 178], [1074, 190], [1112, 206]],
+    relative(spot["mount-typhon"], [[-36, 0], [4, -8], [42, 4], [80, 20]]),
     [[1106, 248], [1146, 236], [1182, 250]],
     [[914, 246], [938, 236], [960, 242]],
     // Thrax western canyon escarpment (west of "Thrax" label at x=825..866!)
@@ -409,7 +538,7 @@ function organicPatch(ctrl, seed, rough = 0.72, reach = 1.6) {
   return M.simplify(T.coastline(ctrl, { seed, rough, torn: 0 }), reach).map((p) => p.map(round));
 }
 
-function buildForests() {
+function buildForests(spot) {
   return [
     // 1. Equatorial Northern Rainforest (carved glades around Ziggurat & War Camp)
     organicPatch([
@@ -421,11 +550,11 @@ function buildForests() {
       [992, 234], [1022, 218], [1052, 232], [1082, 222], [1102, 240],
       [1086, 260], [1058, 256], [1042, 278], [1014, 272], [1002, 256], [986, 248],
     ], 107, 0.78),
-    // 3. Vodalus's Wood & Cephissus Border (tucked south of House Absolute label y >= 478!)
-    organicPatch([
-      [630, 492], [674, 476], [716, 488], [734, 514], [712, 546],
-      [678, 532], [644, 546], [620, 518],
-    ], 113, 0.62),
+    // 3. The wood narrows west of Saltus.
+    organicPatch(relative(spot["vodalus-wood"], [
+      [-66, -20], [-22, -36], [20, -24], [26, 0], [-12, 3],
+      [-25, 20], [-52, 34], [-76, 6],
+    ]), 113, 0.62),
     // 4. Cordillera Foothill Woodlands (organic crescent woodland with indented glades east of Vici)
     organicPatch([
       [1084, 336], [1118, 316], [1152, 334], [1188, 322], [1214, 348],
@@ -439,7 +568,7 @@ function buildForests() {
     ], 131, 0.78),
     // 6. Orithyia Frontier Camp Woods
     organicPatch([
-      [754, 78], [798, 60], [852, 70], [872, 100], [842, 130],
+      [754, 78], [798, 60], [818, 68], [814, 88], [872, 100], [842, 130],
       [800, 114], [762, 126], [742, 100],
     ], 137, 0.58),
   ];
@@ -465,16 +594,16 @@ function buildDeserts() {
   ];
 }
 
-function buildMarshes() {
+function buildMarshes(spot) {
   return [
     // 1. Gyoll Delta Reed Flats & Tidal Salt Marshes
     organicPatch([
       [600, 728], [646, 712], [688, 726], [692, 756], [652, 764], [610, 754], [588, 740],
     ], 163, 0.5),
     // 2. Lake Diuturna Brackish Reed Margins
-    organicPatch([
-      [672, 168], [702, 158], [726, 174], [716, 200], [684, 204], [666, 190],
-    ], 167, 0.5),
+    organicPatch(relative(spot["lake-diuturna"], [
+      [28, -5], [58, -15], [82, 1], [72, 27], [40, 31], [22, 17],
+    ]), 167, 0.5),
     // 3. Equatorial Northern Fens
     organicPatch([
       [1136, 42], [1186, 32], [1238, 42], [1248, 62], [1206, 70], [1156, 64], [1128, 54],
@@ -488,11 +617,19 @@ function buildMarshes() {
 // overlap each other, ZERO blocks are crossed by Gyoll, and ZERO detached tiles float
 // outside the ancient bastion perimeter.
 
-const NESSUS_PERIMETER = [
-  [770, 586], [790, 568], [822, 558], [854, 568], [868, 594], [866, 622],
-  [862, 650], [842, 672], [812, 686], [786, 702], [752, 714], [736, 702],
-  [756, 678], [766, 652], [764, 622], [766, 598],
-];
+// Corresponding corners on the city plan. Rampart, streets and blocks
+// share this outline, including both gates and the northern water gate.
+function nessusPerimeter(spot) {
+  const west = spot["wall-of-nessus"], gate = spot["piteous-gate"];
+  const east = spot["citadel-library"], ruins = spot["southern-ruins-of-nessus"];
+  return [
+    west, shift(west, 22, -4), gate, shift(gate, 23, 3),
+    shift(gate, 42, 9), shift(east, 15, -42), shift(east, 20, -11),
+    shift(east, 15, 10), shift(east, -5, 24), shift(east, -26, 30),
+    spot["gates-of-sorrowing-and-praise"], shift(ruins, 21, 16), shift(ruins, -11, 24),
+    shift(ruins, -22, 21), shift(ruins, -22, -19), shift(west, -47, 19), shift(west, -34, 7),
+  ];
+}
 
 function clamp01(v, lo = 0, hi = 1) {
   return Math.max(lo, Math.min(hi, v));
@@ -566,20 +703,19 @@ function marchingContours(f, w, h, level) {
   return rings;
 }
 
-function buildBlocks() {
-  const gyollSmooth = smooth(GYOLL_PTS, 10);
-  // Radial & riverside avenues carving Nessus into distinct historic quarters
-  const AVENUES = [
-    [[764, 608], [812, 608], [868, 604]],
-    [[762, 636], [810, 638], [864, 636]],
-    [[784, 568], [784, 624], [782, 676]],
-    [[836, 564], [836, 622], [834, 674]],
-    [[752, 674], [794, 662], [848, 664]],
-    [[780, 586], [824, 584], [864, 584]],
+function buildBlocks(spot, gyollSmooth) {
+  const perimeter = nessusPerimeter(spot);
+  const [cx, cy] = spot["citadel-of-nessus"];
+  const avenues = [
+    [shift(spot["western-nessus-inn"], -60, -4), spot["illuminated-bridge"], spot["barbican"], [cx + 48, cy - 16]],
+    [shift(spot["southern-ruins-of-nessus"], -30, -6), [cx - 40, cy + 12], [cx + 42, cy + 13]],
+    relative(spot.nessus, [[-16, -35], [-15, 0], [-16, 54]]),
+    relative(spot["citadel-necropolis"], [[-4, -45], [-3, 18], [-5, 52]]),
+    relative(spot["citadel-library"], [[-12, -65], [-14, 0], [-16, 44]]),
+    [shift(spot["sanguinary-field"], -46, 4), spot["inn-of-lost-loves"], [cx + 48, cy - 36]],
   ];
-
-  const xs = NESSUS_PERIMETER.map((p) => p[0]);
-  const ys = NESSUS_PERIMETER.map((p) => p[1]);
+  const xs = perimeter.map((p) => p[0]);
+  const ys = perimeter.map((p) => p[1]);
   const bx0 = Math.floor(Math.min(...xs) - 8);
   const by0 = Math.floor(Math.min(...ys) - 8);
   const bw = Math.ceil(Math.max(...xs) - bx0 + 8);
@@ -592,7 +728,7 @@ function buildBlocks() {
   for (let j = 0; j < h; j++) {
     for (let i = 0; i < w; i++) {
       const x = bx0 + i * cell, y = by0 + j * cell;
-      let d = polyDepth([x, y], NESSUS_PERIMETER) - 3.0 + (fbm2(x / 18, y / 18, 41, 2) - 0.5) * 2.2;
+      let d = polyDepth([x, y], perimeter) - 3.0 + (fbm2(x / 18, y / 18, 41, 2) - 0.5) * 2.2;
       if (d <= 0) {
         field[j * w + i] = -3;
         continue;
@@ -600,7 +736,7 @@ function buildBlocks() {
       // Wide open river corridor along Gyoll: ZERO blocks ever touch the river!
       const dg = lineDist([x, y], gyollSmooth);
       if (dg < 7.4) d = Math.min(d, dg - 7.4);
-      for (const av of AVENUES) {
+      for (const av of avenues) {
         const da = lineDist([x, y], av);
         if (da < 2.2) d = Math.min(d, da - 2.2);
       }
@@ -608,7 +744,7 @@ function buildBlocks() {
     }
   }
 
-  const citadelCenter = [848, 620];
+  const citadelCenter = spot["citadel-of-nessus"];
   const blocks = [];
   for (const r of marchingContours(field, w, h, 0)) {
     const pts = r.map(([x, y]) => [round(bx0 + x * cell), round(by0 + y * cell)]);
@@ -618,7 +754,7 @@ function buildBlocks() {
     if (simp.length < 4) continue;
     const cx = simp.reduce((s, p) => s + p[0], 0) / simp.length;
     const cy = simp.reduce((s, p) => s + p[1], 0) / simp.length;
-    const isCitadel = cx > 824 && dist([cx, cy], citadelCenter) < 34;
+    const isCitadel = cx > citadelCenter[0] - 26 && dist([cx, cy], citadelCenter) < 34;
     blocks.push({
       points: M.ensureMinVertices(simp, 4, 1),
       kind: isCitadel ? "civic" : "district",
@@ -629,17 +765,18 @@ function buildBlocks() {
 }
 
 // Engraved double-lined antique bastion rampart enclosing Nessus (replaces railroad-track kind:"wall").
-function buildNessusRampart() {
-  const closed = [...NESSUS_PERIMETER, NESSUS_PERIMETER[0]];
-  const inner = K.offset(NESSUS_PERIMETER, -2.4);
+function buildNessusRampart(spot) {
+  const perimeter = nessusPerimeter(spot);
+  const closed = [...perimeter, perimeter[0]];
+  const inner = K.offset(perimeter, -2.4);
   const innerClosed = [...inner, inner[0]];
   const parts = [
     pen(closed, 1.35, { tint: "#4a3524", press: [1, 1], curved: false }),
     pen(innerClosed, 0.55, { tint: "#7a5e44", press: [1, 1], curved: false }),
   ];
   // Delicate corner bastion diamonds on key perimeter salients
-  for (const idx of [0, 2, 4, 6, 8, 13]) {
-    const [bx, by] = NESSUS_PERIMETER[idx];
+  for (const idx of [0, 2, 5, 7, 10, 13, 15]) {
+    const [bx, by] = perimeter[idx];
     parts.push(facet(P.diamond(bx, by, 2.6, 2.6), "#5d432d", false));
   }
   return group(...parts);
@@ -647,76 +784,11 @@ function buildNessusRampart() {
 
 // ── 7. Permanent Imperial Highways, Roads, Mountain Tracks & Sea Lanes ───────
 
-function buildRoads() {
-  const raw = [
-    // Great Northward Commonwealth Highway: Nessus -> Piteous Gate -> Saltus -> Forbidden Road -> House Absolute -> Thrax
-    {
-      kind: "highway",
-      minZoom: 1,
-      points: [
-        [784, 616], [802, 588], [822, 558], [790, 546], [752, 532],
-        [770, 500], [786, 468], [758, 452], [734, 444], [788, 412],
-        [832, 368], [860, 336], [880, 308],
-      ],
-    },
-    // Pampa Cattle Road: House Absolute -> Cephissus -> Herdsman's Sod House -> Stone Town -> Thrax
-    {
-      kind: "road",
-      minZoom: 1,
-      points: [
-        [734, 444], [712, 426], [688, 408], [704, 384], [712, 364],
-        [692, 332], [674, 302], [746, 300], [818, 304], [880, 308],
-      ],
-    },
-    // Fluminis Footpath & Upper Gyoll River Road: Vici -> Gurgustii -> Os -> Quiesco -> Saltus
-    {
-      kind: "road",
-      minZoom: 1,
-      points: [
-        [944, 362], [900, 388], [854, 412], [836, 444], [804, 498], [752, 532],
-      ],
-    },
-    // Mountain Flight Track: Thrax -> Casdoe -> Sorcerers' Tree Village -> Mount Typhon -> Lake Diuturna south shore
-    {
-      kind: "track",
-      minZoom: 1,
-      points: [
-        [880, 308], [918, 294], [954, 282], [990, 270], [1022, 256],
-        [1032, 220], [1032, 186], [966, 178], [894, 182], [814, 192], [734, 202], [652, 208],
-      ],
-    },
-    // Orithyia Northern Military Highway: Baldanders's Castle -> Orithyia Glade -> Lazaret -> Eighteenth Bacele -> Battle Valley -> Ziggurat -> Ascian Camp
-    {
-      kind: "highway",
-      minZoom: 1,
-      points: [
-        [646, 134], [718, 146], [794, 152], [804, 118], [810, 86],
-        [854, 90], [896, 94], [932, 118], [960, 146], [1048, 114], [1134, 82], [1206, 94], [1276, 110],
-      ],
-    },
-    // Mannea's High Cliff Trail: Pelerines' Lazaret -> The Last House
-    {
-      kind: "track",
-      minZoom: 1,
-      points: [[810, 86], [756, 72], [704, 60]],
-    },
-    // Southern Ocean & Xanthic sea lanes (strictly over open water!)
-    {
-      kind: "sealane",
-      minZoom: 1,
-      points: [[510, 806], [562, 796], [614, 774]],
-    },
-    {
-      kind: "sealane",
-      minZoom: 1,
-      points: [[614, 774], [690, 888], [826, 926], [984, 858], [1156, 842], [1286, 766]],
-    },
-  ];
-
-  return raw.map((r, idx) => {
-    const pts = cleanPolyline(r.points, { maxTurn: 128, minStep: 1.5, loopTol: 2.0 });
-    assertCleanPolyline(`road[${idx}] (${r.kind})`, pts, 136);
-    return { ...r, points: pts };
+function buildRoads(ways) {
+  return ways.roads.map(([kind, points], idx) => {
+    const pts = cleanPolyline(points, { maxTurn: 128, minStep: 1.5, loopTol: 2.0 });
+    assertCleanPolyline(`road[${idx}] (${kind})`, pts, 136);
+    return { kind, minZoom: 1, points: pts };
   });
 }
 
@@ -1025,22 +1097,16 @@ function compassLetters([cx, cy], r) {
 
 function buildScene(spot, coast) {
   const [tx, ty, tw, th] = TITLE_BOX;
-  const tm = round(tx + tw / 2);
-  const scaleWidth = 108;
-  const barX = round(tm - scaleWidth / 2);
-  const barY = ty + 96;
-
   const [kx, ky, kw, kh] = KEY_BOX;
 
   return group(
     buildGlaciesFrost(coast),
-    buildNessusRampart(),
+    buildNessusRampart(spot),
     M.plaque(tx, ty, tw, th, { kind: "plate" }),
-    M.bar(barX, barY, scaleWidth, 4),
     buildYesodInset(spot),
     buildUshasInset(spot),
     M.rose(COMPASS_AT[0], COMPASS_AT[1], COMPASS_R, { kind: "wind", tint: CRIMSON }),
-    compassLetters(COMPASS_AT, COMPASS_R),
+    K.place(compassLetters([0, 0], 22), ...COMPASS_AT, { scale: 1.45 }),
     M.plaque(kx, ky, kw, kh, { kind: "plate" }),
     vague([kx + 32, ky + 32], 6.8),
     pen([[kx + 18, ky + 56], [kx + kw - 18, ky + 56]], 0.75, { tint: GILT, press: [1, 1], curved: false }),
@@ -1057,6 +1123,7 @@ module.exports = {
   cleanPolyline,
   assertCleanPolyline,
   assertNoRiverRidgeCrossings,
+  buildWays,
   buildCoast,
   buildRivers,
   buildRidges,

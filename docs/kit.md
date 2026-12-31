@@ -208,7 +208,7 @@ console.log(built.report);
 | --- | --- |
 | `form` | `"chronicle"`, `"cycle"` or `"braid"` (structured 2D multi-axis timelines in the shared Chronicle / Blueprint / Ink styles). By default what the sheet recommends |
 | `tints` | A colour for each track, region, actor or tour |
-| `picture` | **Retired for new/refactored sheets.** Axis-less painted timelines are deprecated under the unified museum-print standard; use structured 2D multi-axis projections (`story`, `reading-2d`, `theaters`, `volumes`, `characters`) with 3-tier semantic zoom and 100% `place_ids[]` map linkage instead. |
+| `picture` | **Retired for new/refactored sheets.** Axis-less painted timelines are deprecated under the unified museum-print standard; use structured 2D multi-axis projections (`story`, `reading-2d`, `theaters`, `volumes`, `characters`) with 3-tier semantic zoom and `place_ids[]` linkage for every located event instead. |
 | `lead` | The few links that carry the argument, drawn heavy |
 | `major` | The few events to set large. By default what the sources call major |
 | `breaks` | Eras after which years are passed over |
@@ -229,7 +229,7 @@ When an era holds too much, its lesser dates wait for a closer view first. Then 
 Every Tier 1 timeline uses explicit 2D coordinate axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`, `curve-2d`, with custom `dynamic.projectionLabels` and `dynamic.theaters`) in the shared archival **Chronicle**, **Blueprint**, and **Ink** styles — never axis-less painted scenes (`picture` mode is retired for new and refactored sheets):
 
 - **3-tier semantic zoom:** Set `lod` / `minZoom` so `1×` framed-print overview shows major milestones + a density rug, `1.6×` opens chapter/arc beats, and `2.8×+` reveals full scene detail without resting label collisions.
-- **100% place linkage (`place_ids[]`):** Every timeline event links to its canonical `scene_id` → `place_ids[]` so hovering or selecting an event in side-by-side reader mode highlights its location(s) on the paired Tier 2 map(s) while preserving independent pan & zoom on both panes.
+- **Linkage for every located event (`place_ids[]`):** Every located timeline event links to its canonical `scene_id` → `place_ids[]` so hovering or selecting an event in side-by-side reader mode highlights its location(s) on the paired Tier 2 map(s) while preserving independent pan & zoom on both panes.
 
 ### sheets/land.js
 

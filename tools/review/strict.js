@@ -12,7 +12,7 @@ const { misprints } = require("../kit/board");
 const { misdrawn } = require("../kit/sheets/cutaway");
 const { factsOf } = require("./facts");
 const { bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared, strokes } = require("./geometry");
-const { keyFaults, shortened } = require("./joins");
+const { keyFaults, sameDate, shortened } = require("./joins");
 const { FLOOR: LINEAGE_FLOOR, isPedigreeForm, lineage } = require("./lineage");
 
 const [, , W, H] = map.world;
@@ -379,7 +379,7 @@ function sourceRule({ g, facts, add, list, quote }) {
   const wrong = [], three = g.standard === 3, says = (here, there) => here === there || shortened(here, there);
   const compare = (rows, kind, fields) => { for (const row of rows || []) {
     const fact = facts.byId[kind]?.get(row.id);
-    for (const [here, there] of fact ? Object.entries(fields) : []) if (row[here] && fact[there] && !(/date/.test(here) ? row[here] === fact[there] : says(row[here], fact[there]))) wrong.push(`${row.id} has the ${here} ${quote(row[here])}, and its source ${quote(fact[there])}`);
+    for (const [here, there] of fact ? Object.entries(fields) : []) if (row[here] && fact[there] && !(/date/.test(here) ? sameDate(row[here], fact[there]) : says(row[here], fact[there]))) wrong.push(`${row.id} has the ${here} ${quote(row[here])}, and its source ${quote(fact[there])}`);
   } };
   if (g.events) {
     compare(g.events, "events", { name: "name", date: "calendar_date" });

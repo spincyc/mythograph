@@ -10,8 +10,37 @@
   "category": "Science fantasy",
   "brief": "docs/briefs/memory.md#solar-cycle",
   "reader_question": "Where do Severian’s northward exile across the Commonwealth, his voyage beyond Urth, and his returns to ancient Urth and flooded Ushas lie on one map?",
+  "axes": {
+    "across": "E",
+    "down": "S",
+    "insets": [
+      {
+        "place_ids": [
+          "lune",
+          "verthandi",
+          "isle-of-yesod",
+          "examination-chamber",
+          "tzadkiels-starship",
+          "vivarium-and-cargo-holds"
+        ],
+        "across": "none",
+        "down": "none",
+        "why": "The ship, planets and Yesod share no compass."
+      },
+      {
+        "place_ids": [
+          "brook-madregot",
+          "flooded-ushas-sea",
+          "ushas-coastal-village"
+        ],
+        "across": "none",
+        "down": "none",
+        "why": "The stream marks a passage between ages. The sea and village show the coast after the flood."
+      }
+    ]
+  },
   "recommended_form": "land",
-  "note": "Reference-only southern-hemisphere base map of dying Urth and the Commonwealth, from Glacies and the Mouth of Gyoll north past Nessus, Saltus, House Absolute, Thrax, Mount Typhon, and Lake Diuturna to Ascia, with framed orbital and epoch insets for Tzadkiel’s starship, Yesod, and flooded Ushas. Continuous solo routes and faction groups layer dynamically in the reader; unmapped legs and Brook Madregot jumps carry explicit breaks.",
+  "note": "Follow Gyoll south from the mountains through Nessus to its delta. North leads toward the equator. The map enlarges Nessus and Thrax to separate nearby landmarks. The coastline, most distances and the exact sites of camps and landings are estimates. The two diagrams show places beyond Urth and the coast of Ushas after the flood.",
   "sources": [
     "ns1-the-shadow-of-the-torturer",
     "ns1-ch01",
@@ -690,13 +719,13 @@
   ],
   "wording": {
     "captions": {
-      "100-leagues": "100 leagues",
+      "scale-note": "Nessus and Thrax enlarged",
       "name": "Urth",
       "name-end": "& the Commonwealth",
       "book": "The Solar Cycle, by Gene Wolfe",
-      "scales-differ": "Scales differ · Positions estimated",
-      "inset-yesod": "Beyond Urth · Scales differ",
-      "inset-ushas": "Reborn Ushas · Scales differ",
+      "scales-differ": "Positions estimated · No common scale",
+      "inset-yesod": "Beyond Urth · Diagram",
+      "inset-ushas": "Reborn Ushas · Diagram",
       "key-estimated": "Estimated site",
       "key-south": "South polar · North equatorial",
       "inset-break": "Passage crosses between dying Urth and a framed inset.",
@@ -733,7 +762,11 @@
       "ov-ascian-note": "Contested equatorial borderland from Lake Diuturna and Orithyia’s battle valley across the jungle ziggurat to the Ascian war camp, where Commonwealth cavalry and artillery hold the northern frontier.",
       "ov-ascian-front": "Northern frontier",
       "ov-corridor-label": "Commonwealth highways & Gyoll corridor",
-      "ov-corridor-note": "Primary river and post-road spine linking the Gyoll estuary, Nessus, Saltus, House Absolute, Os, and Thrax across the heart of the Commonwealth."
+      "ov-corridor-note": "Primary river and post-road spine linking the Gyoll estuary, Nessus, Saltus, House Absolute, Os, and Thrax across the heart of the Commonwealth.",
+      "ov-post-road": "Post road"
+    },
+    "tells": {
+      "Gyoll": "gyoll-river"
     }
   },
   "lead": true,

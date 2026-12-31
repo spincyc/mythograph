@@ -10,79 +10,24 @@ const { city } = require("../../kit/city");
 
 const { round, dist, smooth, dice } = K;
 
-// ── 1. Canonical North-Up Coordinates (55 scoped places, compass-verified) ───
-const AT = {
-  // Northern countryside & hillside estates
-  endroad: [195, 92],
-  "godlings-bridge": [272, 130],
-  "bloods-villa": [555, 100],
-  "scyllas-fountain": [555, 128],
-  "hyacinths-suite": [542, 94],
-  "mucors-room-conservatory": [596, 98],
-  "old-cemetery": [898, 144],
-
-  // Palatine Hill crown & upper slopes
-  "the-palatine": [602, 272],
-  "grand-manteion": [566, 230],
-  "prolocutors-palace": [484, 274],
-  "oratorium-abolitus": [478, 296],
-  "caldes-palace": [656, 254],
-  "quadrifons-iron-door": [698, 262],
-  "olivines-workshop": [666, 238],
-  ermines: [654, 326],
-  "ermines-glasshouse-pool": [690, 336],
-  "lyrichord-room": [642, 338],
-  "the-fisc": [752, 240],
-  schola: [798, 302],
-
-  // Western Palatine foot & revolutionary thoroughfares
-  "the-juzgado": [368, 332],
-  "the-alameda": [290, 412],
-  "cage-street": [428, 418],
-  "the-alambrera": [476, 468],
-
-  // Central civic & market heart
-  viron: [642, 422],
-  "gold-street": [692, 376],
-  "master-xiphias-house": [590, 468],
-  "viron-market": [736, 418],
-  "viron-corn-exchange": [702, 452],
-
-  // Sun Street Quarter — broad east-west slash crossing Pas's 45-deg streets
-  "sun-street": [855, 484],
-  "sun-street-manse": [798, 480],
-  "manteion-garden-arbor": [834, 474],
-  "sun-street-cenoby": [820, 444],
-  "sun-street-manteion": [868, 476],
-  "sacred-window-sanctum": [868, 453],
-  "ball-court": [902, 476],
-  "sun-street-palaestra": [936, 476],
-  "teasels-tenement": [774, 516],
-  "sun-street-eating-house": [858, 514],
-  "trade-street": [756, 466],
-  "wine-street-viron": [944, 440],
-
-  // Lamp Street, Orchid's, The Orilla, Burned Quarter & NE outskirts
-  "orchids-yellow-house": [976, 518],
-  "orchids-abandoned-manteion": [1002, 508],
-  "the-orilla": [968, 586],
-  "the-cock-tavern": [946, 604],
-  "auks-bolthole": [1006, 598],
-  "burned-quarter": [1072, 550],
-  "brick-street-manteion": [1052, 442],
-  "viron-talus-foundry": [1134, 354],
-  // Quiet estimated meadow NORTHEAST of Viron (Exodus Ch. 14) — zero baked wartime tents!
-  "trivigaunti-camp": [1228, 148],
-
-  // Southern tier: Limna horseshoe port, Pilgrims' Way, Scylla's promontory, western cliff inlet & Lake Limna
-  limna: [668, 696],
-  "the-rusty-lantern": [714, 710],
-  "pilgrims-way": [526, 744],
-  "shrine-of-scylla": [500, 858],
-  // Western lake cliff cavern (Caldé Ch. 1: >1 day & 2 nights' sail west of Limna!)
-  "scyllas-cliff-cavern": [274, 766],
-  "lake-limna": [708, 782],
-};
+// Use the entire plan, including rooms revealed at zoom, for one north-up fit.
+const { loadGround, onPlan } = require("../../kit/ground");
+const { getGroup } = require("./common");
+const sheet = getGroup().sheets["solar-viron"];
+const AT = onPlan(loadGround(sheet.group).whorl.at, {
+  axes: sheet.axes,
+  ids: sheet.scope.place_ids,
+  box: [195, 92, 1033, 766],
+});
+const shift = ([x, y], dx, dy) => [x + dx, y + dy];
+const villaGate = shift(AT["bloods-villa"], 0, 44);
+const villaApproach = shift(villaGate, 0, 10);
+const prisonGate = shift(AT["the-alambrera"], 0, -18);
+const cemeteryGate = shift(AT["old-cemetery"], -3, 24);
+const prisonApproach = shift(prisonGate, 0, -12);
+const villaDrive = [villaGate, ...[[0, 13], [-11, 9], [-13, 0], [-11, -8], [0, -15]].map(
+  ([dx, dy]) => shift(AT["scyllas-fountain"], dx, dy)), AT["bloods-villa"]];
+const plaza = shift(AT["grand-manteion"], 0, 24);
 
 // Title plaque cleanly inside SE Lake Limna water (well clear of SE frame corner filigree);
 // compass rose in SW Lake Limna water.
@@ -167,7 +112,7 @@ const RIDGES = [
 
 // Quiet northern brook gully spanned by Great Pas's Godling Bridge (flows to western frame edge)
 const RIVERS = [
-  [[348, -10], [326, 48], [296, 98], [272, 130], [234, 178], [174, 224], [96, 258], [-20, 276]],
+  [[348, -10], [326, 48], [296, 98], AT["godlings-bridge"], [234, 178], [174, 224], [96, 258], [-20, 276]],
 ];
 
 // Helper for scalloped organic green precincts (never 4-corner rectangles!)
@@ -209,60 +154,60 @@ const FORESTS = [
 // ── 4. Permanent Civic Street, Avenue, Road & Wall Network ───────────────────
 const STREET_LINES = {
   // Primary named avenues
-  sunStreet: [[642, 484], [702, 484], [736, 484], [778, 484], [802, 484], [855, 484], [868, 484], [900, 484], [932, 484], [988, 484], [1052, 484], [1124, 484]],
-  goldStreet: [[736, 418], [714, 396], [692, 376], [672, 352], [654, 326]],
-  manteionStreet: [[736, 418], [698, 392], [642, 366], [612, 326], [602, 272], [630, 260], [656, 254]],
-  cageStreet: [[368, 332], [396, 374], [428, 418], [464, 456], [516, 496], [574, 514], [642, 484]],
-  alameda: [[148, 518], [222, 464], [290, 412], [336, 372], [368, 332], [412, 294], [454, 268]],
+  sunStreet: [[642, 484], [702, 484], [736, 484], [778, 484], [802, 484], AT["sun-street"], [868, 484], [900, 484], [932, 484], [988, 484], [1052, 484], [1124, 484]],
+  goldStreet: [AT["viron-market"], [714, 396], AT["gold-street"], [672, 352], AT.ermines],
+  manteionStreet: [AT["viron-market"], [698, 392], [642, 366], [612, 326], AT["the-palatine"], [630, 260], AT["caldes-palace"]],
+  cageStreet: [AT["the-juzgado"], [396, 374], AT["cage-street"], [450, 433], prisonApproach, [502, 444], [508, 468], [516, 496], [574, 514], [642, 484]],
+  alameda: [[148, 518], [222, 464], AT["the-alameda"], [336, 372], AT["the-juzgado"], [412, 294], [454, 268]],
 
   // Palatine Hill summit ring & approach roads (NEVER slicing through Grand Manteion or north cliff!)
-  palatineCrest: [[454, 274], [484, 274], [526, 258], [566, 254], [612, 254], [656, 254], [684, 286], [654, 326], [590, 340], [528, 322], [484, 274]],
-  palatineWestSlope: [[368, 332], [426, 306], [484, 274]],
-  palatineEastSkirt: [[656, 254], [706, 250], [752, 240], [798, 302], [772, 364], [736, 418]],
+  palatineCrest: [[454, 274], AT["prolocutors-palace"], [526, 258], plaza, [612, 254], AT["caldes-palace"], [656, 280], [684, 286], AT.ermines, [590, 340], [528, 322], AT["prolocutors-palace"]],
+  palatineWestSlope: [AT["the-juzgado"], [426, 306], AT["prolocutors-palace"]],
+  palatineEastSkirt: [AT["caldes-palace"], AT["quadrifons-iron-door"], [716, 262], AT["the-fisc"], AT.schola, [772, 364], AT["viron-market"]],
 
   // Wolfe's NE-SW & SE-NW diagonal streets across Viron (non-uniform spacing!)
-  silverStreet: [[736, 418], [768, 444], [798, 480], [824, 456], [868, 412], [918, 364], [976, 314]],
-  tradeStreet: [[696, 536], [732, 500], [756, 466], [806, 426], [858, 374], [908, 322]],
-  wineStreet: [[868, 520], [904, 478], [944, 440], [984, 398], [1036, 348]],
-  lampStreet: [[936, 484], [956, 502], [976, 518], [974, 552], [968, 586], [956, 602]],
-  brickStreet: [[988, 484], [1024, 462], [1052, 442], [1092, 400], [1134, 354]],
-  orillaQuayRoad: [[894, 578], [946, 604], [968, 586], [1006, 598], [1052, 574], [1072, 550], [1114, 534]],
-  marketWestCross: [[476, 468], [534, 468], [590, 468], [642, 422], [690, 420], [736, 418]],
-  xiphiasDiagonal: [[530, 528], [590, 468], [642, 422], [692, 376], [758, 304]],
-  westDiag1: [[318, 502], [386, 448], [428, 418], [480, 372], [530, 322]],
-  westDiag2: [[404, 544], [476, 468], [534, 412], [590, 356]],
-  southDiag1: [[590, 566], [642, 516], [696, 466], [736, 418], [786, 368], [842, 314]],
+  silverStreet: [AT["viron-market"], [768, 444], AT["sun-street-manse"], [804, 460], [824, 456], [868, 412], [918, 364], [976, 314]],
+  tradeStreet: [[696, 536], [732, 500], AT["trade-street"], [806, 426], [858, 374], [908, 322]],
+  wineStreet: [[868, 520], [904, 478], AT["wine-street-viron"], [984, 398], [1036, 348]],
+  lampStreet: [[936, 484], [956, 502], AT["orchids-yellow-house"], [974, 552], AT["the-orilla"], [956, 602]],
+  brickStreet: [[988, 484], [1024, 462], AT["brick-street-manteion"], [1092, 400], AT["viron-talus-foundry"]],
+  orillaQuayRoad: [[894, 578], AT["the-cock-tavern"], AT["the-orilla"], AT["auks-bolthole"], [1052, 574], AT["burned-quarter"], [1114, 534]],
+  marketWestCross: [[508, 468], [534, 468], AT["master-xiphias-house"], AT.viron, [690, 420], AT["viron-market"]],
+  xiphiasDiagonal: [[530, 528], AT["master-xiphias-house"], AT.viron, AT["gold-street"], [758, 304]],
+  westDiag1: [[318, 502], [386, 448], AT["cage-street"], [480, 372], [530, 322]],
+  westDiag2: [[404, 544], [447, 498], [446, 455], [450, 433], prisonApproach, [534, 412], [590, 356]],
+  southDiag1: [[590, 566], [642, 516], [696, 466], AT["viron-market"], [786, 368], [842, 314]],
   eastDiag1: [[856, 584], [906, 534], [954, 484], [1004, 434], [1052, 386]],
   seDiag1: [[504, 344], [566, 404], [628, 464], [690, 524], [752, 582]],
-  seDiag2: [[692, 322], [754, 382], [818, 444], [882, 506], [948, 568]],
-  seDiag3: [[798, 302], [862, 364], [926, 426], [992, 490], [1054, 550]],
+  seDiag2: [[692, 322], [754, 382], [810, 438], [794, 458], [780, 484], [796, 504], [856, 510], [948, 568]],
+  seDiag3: [AT.schola, [862, 364], [926, 426], [992, 490], [1054, 550]],
 
   // Country roads outward from Viron (skirting Palatine cleanly on east & west — NEVER through Grand Manteion!)
-  endroadNorth: [[54, 24], [128, 60], [195, 92], [272, 130], [362, 144], [456, 146], [555, 144]],
-  bloodsWestApproach: [[456, 146], [412, 186], [386, 250], [368, 332]],
-  bloodsToViron: [[555, 144], [648, 148], [748, 174], [794, 236], [798, 302]],
-  oldCemeteryRoad: [[842, 314], [870, 258], [890, 200], [898, 144]],
+  endroadNorth: [[54, 24], [128, 60], AT.endroad, AT["godlings-bridge"], shift(AT["godlings-bridge"], 18, 9), [362, 146], [456, 154], villaApproach],
+  bloodsWestApproach: [[456, 154], [412, 186], [386, 250], AT["the-juzgado"]],
+  bloodsToViron: [villaApproach, [648, 154], [748, 174], [794, 236], AT.schola],
+  oldCemeteryRoad: [[842, 314], [870, 258], [890, 200], cemeteryGate, AT["old-cemetery"]],
   // Quiet NE meadow track toward northeast rolling country (Exodus Ch. 14 northeast bearing)
-  neMeadowTrack: [[1134, 354], [1168, 282], [1198, 212], [1228, 148]],
-  cemeteryToMeadowTrack: [[898, 144], [998, 148], [1114, 150], [1228, 148]],
+  neMeadowTrack: [AT["viron-talus-foundry"], [1168, 282], [1198, 212], AT["trivigaunti-camp"]],
+  cemeteryToMeadowTrack: [[890, 200], [958, 185], [998, 148], [1114, 150], AT["trivigaunti-camp"]],
   tunnelEastTrack: [[1114, 534], [1212, 522], [1316, 510]],
 
   // Winding dun road south through sandy hills from Viron to horseshoe Limna
-  limnaRoad: [[696, 536], [712, 574], [692, 616], [678, 654], [668, 696]],
-  orillaToLimnaLane: [[894, 578], [834, 618], [776, 656], [714, 688], [668, 696]],
+  limnaRoad: [[696, 536], [712, 574], [692, 616], [678, 654], AT.limna],
+  orillaToLimnaLane: [[894, 578], [834, 618], [776, 656], [714, 688], AT.limna],
 
   // Horseshoe town of Limna: Shore Street (outer), Water Street (middle), Dock Street (inner)
   limnaShoreStreet: [[576, 728], [608, 704], [656, 684], [712, 684], [764, 702], [802, 724]],
-  limnaWaterStreet: [[584, 734], [622, 710], [668, 696], [714, 702], [758, 716], [788, 732]],
+  limnaWaterStreet: [[584, 734], [622, 710], AT.limna, [714, 702], [758, 716], [788, 732]],
   limnaDockStreet: [[598, 736], [634, 718], [676, 710], [722, 714], [762, 726]],
 
   // Pilgrims' Way: west around the bay from Shore Street, then south up cliff steps to Scylla's Shrine
-  pilgrimsWay: [[576, 728], [546, 736], [526, 744], [504, 766], [492, 798], [494, 830], [500, 858]],
+  pilgrimsWay: [[576, 728], [546, 736], AT["pilgrims-way"], [504, 766], [492, 798], [494, 830], AT["shrine-of-scylla"]],
 };
 
 // Lake Limna boat track (sailing from Limna around Scylla's promontory to the western cliff cavern!)
 const LAKE_SEALANES = [
-  [[674, 722], [698, 766], [708, 796], [624, 882], [500, 916], [374, 876], [306, 812], [274, 766]],
+  [[674, 722], [698, 766], [708, 796], [624, 882], [500, 916], [374, 876], [306, 812], AT["scyllas-cliff-cavern"]],
 ];
 
 function buildRoads() {
@@ -394,24 +339,24 @@ function buildBlocks() {
       { id: "s-se3", line: STREET_LINES.seDiag3, width: 5.0 },
     ],
     squares: [
-      { id: "sq-market", at: [736, 418], size: [64, 44], turn: 0, kind: "market" },
-      { id: "sq-palatine", at: [558, 286], size: [86, 52], turn: -6, kind: "parade" },
-      { id: "sq-juzgado", at: [368, 332], size: [54, 40], turn: -18, kind: "bare" },
-      { id: "sq-alambrera", at: [476, 468], size: [58, 50], turn: 0, kind: "bare" },
-      { id: "sq-sun-chapter", at: [868, 468], size: [158, 54], turn: 0, kind: "bare" },
-      { id: "sq-calde", at: [662, 254], size: [94, 56], turn: 0, kind: "bare" },
-      { id: "sq-grand", at: [566, 230], size: [54, 50], turn: 0, kind: "bare" },
-      { id: "sq-proloc", at: [484, 274], size: [60, 48], turn: 0, kind: "bare" },
-      { id: "sq-ermine", at: [670, 330], size: [76, 46], turn: 0, kind: "bare" },
-      { id: "sq-orchid", at: [986, 514], size: [52, 38], turn: 0, kind: "bare" },
-      { id: "sq-xiphias", at: [590, 468], size: [40, 32], turn: 0, kind: "bare" },
+      { id: "sq-market", at: AT["viron-market"], size: [64, 44], turn: 0, kind: "market" },
+      { id: "sq-palatine", at: shift(AT["the-palatine"], -44, 14), size: [86, 52], turn: -6, kind: "parade" },
+      { id: "sq-juzgado", at: AT["the-juzgado"], size: [54, 40], turn: -18, kind: "bare" },
+      { id: "sq-alambrera", at: AT["the-alambrera"], size: [58, 50], turn: 0, kind: "bare" },
+      { id: "sq-sun-chapter", at: shift(AT["sun-street-manteion"], 0, -8), size: [158, 54], turn: 0, kind: "bare" },
+      { id: "sq-calde", at: shift(AT["caldes-palace"], 6, 0), size: [94, 56], turn: 0, kind: "bare" },
+      { id: "sq-grand", at: AT["grand-manteion"], size: [54, 50], turn: 0, kind: "bare" },
+      { id: "sq-proloc", at: AT["prolocutors-palace"], size: [60, 48], turn: 0, kind: "bare" },
+      { id: "sq-ermine", at: shift(AT.ermines, 16, 4), size: [76, 46], turn: 0, kind: "bare" },
+      { id: "sq-orchid", at: shift(AT["orchids-yellow-house"], 10, -4), size: [52, 38], turn: 0, kind: "bare" },
+      { id: "sq-xiphias", at: AT["master-xiphias-house"], size: [40, 32], turn: 0, kind: "bare" },
     ],
     quarters: [
-      { id: "q-palatine", at: [598, 270], kind: "estate", r: 128, grain: 1.9, density: 0.62 },
-      { id: "q-sun", at: [856, 486], kind: "tenement", r: 118, grain: 0.72, density: 0.96 },
-      { id: "q-market", at: [702, 428], kind: "craft", r: 110, grain: 0.88, density: 0.88 },
-      { id: "q-orilla", at: [970, 580], kind: "ruin", r: 74, grain: 1.05, density: 0.62 },
-      { id: "q-burned", at: [1072, 550], kind: "burnt", r: 58, grain: 1.05, density: 0.72 },
+      { id: "q-palatine", at: shift(AT["the-palatine"], -4, -2), kind: "estate", r: 128, grain: 1.9, density: 0.62 },
+      { id: "q-sun", at: shift(AT["sun-street"], 1, 2), kind: "tenement", r: 118, grain: 0.72, density: 0.96 },
+      { id: "q-market", at: shift(AT["viron-market"], -34, 10), kind: "craft", r: 110, grain: 0.88, density: 0.88 },
+      { id: "q-orilla", at: shift(AT["the-orilla"], 2, -6), kind: "ruin", r: 74, grain: 1.05, density: 0.62 },
+      { id: "q-burned", at: AT["burned-quarter"], kind: "burnt", r: 58, grain: 1.05, density: 0.72 },
       { id: "q-west", at: [386, 412], kind: "mixed", r: 130, grain: 1.25, density: 0.68 },
     ],
   });
@@ -510,9 +455,9 @@ function directRoadSlice(fromPt, toPt, roadList) {
       if (b < d1) { d1 = b; i1 = idx; }
     });
     const lo = Math.min(i0, i1), hi = Math.max(i0, i1);
-    const slice = pts.slice(lo, hi + 1);
-    if (polyLen([fromPt, ...slice, toPt]) > 1.72 * straight) continue;
-    const ordered = i0 <= i1 ? slice : [...slice].reverse();
+    const ordered = pts.slice(lo, hi + 1);
+    if (i0 > i1) ordered.reverse();
+    if (polyLen([fromPt, ...ordered, toPt]) > 1.72 * straight) continue;
     const bends = ordered.filter((p) => dist(p, fromPt) > 6 && dist(p, toPt) > 6);
     if (bends.length) return bends.map((p) => p.map(round));
     return [[round((fromPt[0] + toPt[0]) / 2), round((fromPt[1] + toPt[1]) / 2)]];
@@ -522,13 +467,9 @@ function directRoadSlice(fromPt, toPt, roadList) {
 
 function buildWalker() {
   const primaryRoads = Object.values(STREET_LINES);
-  // Only short doorstep spurs (ZERO cross-quarter shortcut spurs that bypass existing roads!)
-  // Grand Manteion [566, 230] connects ONLY south to Palatine Grand Plaza [566, 254], NEVER through north cliff!
+  // Short doorstep spurs join the public streets.
   const doorSpurs = [
-    [[555, 144], AT["scyllas-fountain"], AT["bloods-villa"]],
-    [AT["bloods-villa"], AT["hyacinths-suite"]],
-    [AT["bloods-villa"], AT["mucors-room-conservatory"]],
-    [[566, 254], AT["grand-manteion"]],
+    [plaza, AT["grand-manteion"]],
     [AT["prolocutors-palace"], AT["oratorium-abolitus"]],
     [AT["caldes-palace"], AT["olivines-workshop"]],
     [AT["caldes-palace"], AT["quadrifons-iron-door"]],
@@ -554,7 +495,7 @@ function buildWalker() {
     [AT["the-orilla"], AT["burned-quarter"]],
     [AT.limna, AT["the-rusty-lantern"]],
     [AT["the-rusty-lantern"], [722, 714]],
-    [AT["the-alambrera"], [464, 456]],
+    [prisonApproach, prisonGate, AT["the-alambrera"]],
   ];
 
   const allLines = [...primaryRoads, ...doorSpurs];
@@ -601,7 +542,29 @@ function buildWalker() {
     return best;
   };
 
-  return (fromPt, toPt) => {
+  return function walk(fromPt, toPt) {
+    // Keep the graph outside the estate. Each approach meets the same opening
+    // before turning, even where the road skims the wall beside the fountain.
+    const villa = AT["bloods-villa"], fountain = AT["scyllas-fountain"];
+    const suite = AT["hyacinths-suite"], conservatory = AT["mucors-room-conservatory"];
+    const inside = [villa, fountain, suite, conservatory];
+    if (inside.includes(toPt) && !inside.includes(fromPt)) return walk(toPt, fromPt).reverse();
+    if (inside.includes(fromPt)) {
+      if (inside.includes(toPt)) {
+        if (fromPt === fountain || toPt === fountain) {
+          const other = fromPt === fountain ? toPt : fromPt;
+          const path = other === conservatory ? [shift(fountain, 28, -7)] : [shift(fountain, 0, -14)];
+          return fromPt === fountain ? path : path.reverse();
+        }
+        return [[round((fromPt[0] + toPt[0]) / 2), round((fromPt[1] + toPt[1]) / 2)]];
+      }
+      const drive = fromPt === fountain ? [villaGate]
+        : fromPt === conservatory ? [shift(fountain, 30, -10), shift(fountain, 14, 5), villaGate]
+        : [...(fromPt === villa ? [] : [villa]), ...villaDrive.slice(0, -1).reverse()];
+      const bends = walk(villaApproach, toPt);
+      const side = (bends[0] || toPt)[0] < villaApproach[0] ? -1 : 1;
+      return [...drive, villaApproach, shift(villaApproach, side * 14, 0), ...bends];
+    }
     // Prefer exact slice of any drawn road joining both endpoints!
     const exact = directRoadSlice(fromPt, toPt, primaryRoads);
     if (exact) return exact;
@@ -625,7 +588,7 @@ function buildWalker() {
         }
       }
     }
-    if (best[t] === Infinity) return null;
+    if (best[t] === Infinity) throw new Error("Disconnected street route " + fromPt + " to " + toPt);
     const raw = [];
     for (let cur = t; cur !== -1; cur = prev[cur]) raw.push(nodes[cur].at);
     raw.reverse();
@@ -646,6 +609,12 @@ const REGION_BOX = {
 
 module.exports = {
   AT,
+  shift,
+  villaGate,
+  villaApproach,
+  villaDrive,
+  prisonGate,
+  cemeteryGate,
   TITLE_BOX,
   COMPASS_AT,
   LAND_COAST,

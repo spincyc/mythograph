@@ -100,6 +100,17 @@ test("bearings and levels of the book are held against the plate and the ground"
   say("W", { certainty: "disputed", note: "One letter says so" }); assert.equal(book().length, 0, "a doubted bearing binds nobody");
   say("W", { certainty: "inferred" }); assert.equal(book().length, 0);
   assert.ok(check("wuthering-heights", d.at).looks.some((l) => l.kind === "Against the book"));
+  d.view(map, (v) => { v.axes = { across: "none", down: "depth", why: "A vessel can turn around", says: "cut" }; });
+  d.data(map, "places", (p) => {
+    for (const [name, v] of Object.entries(p.settlements)) {
+      const id = p.ids[name];
+      if (id === a || id === b) (Array.isArray(v) ? v : v.at)[1] = id === a ? 100 : 800;
+    }
+  });
+  say("W", { level: "above" });
+  assert.equal(book().length, 1, "a vessel still has an up and a down");
+  say("W", { level: "below" });
+  assert.equal(book().length, 0, "no compass heading is assumed");
 });
 
 test("a scale bar and the evidence for each place are held against the sources", (t) => {
@@ -138,9 +149,15 @@ test("the clock says what it measures, and no ruler holds a date of its own", (t
   let ids;
   d.source("chronology", (c) => { ids = c.events.slice(5, 8).map((e) => e.id); c.events[20].covers = ids; });
   assert.deepEqual(kinds(run().clock), ["Milestone outside what it covers"]);
-  d.source("chronology", (c) => { c.events[20].t = c.events[6].t; c.events[3].calendar_date = "TI Ch. 4"; c.events[4].calendar_date = "Childhood in Bristol"; });
+  d.source("chronology", (c) => {
+    c.events[20].t = c.events[6].t;
+    c.events[3].calendar_date = "TI Ch. 4";
+    c.events[4].calendar_date = "Childhood in Bristol";
+    c.events[5].calendar_date = "Appendix";
+    c.events[6].calendar_date = "Three years later (Appendix)";
+  });
   assert.ok(kinds(run().clock).includes("Chapter for a date"));
-  assert.equal(run().clock.find((f) => f.kind === "Chapter for a date").n, 1);
+  assert.equal(run().clock.find((f) => f.kind === "Chapter for a date").n, 2);
   d.source("chronology", (c) => { c.spans = [{ id: "span-test", label: "A year", t0: c.events[0].t, t1: c.events[9].t, kind: "era", locator: "Ch. 1", refs: [ref], track_id: c.tracks[0].id, work_ids: ["treasure-island"] }]; });
   assert.ok(kinds(run().clock).includes("Span without a duration"));
 });

@@ -30,8 +30,7 @@ const timelineLayout = require("../../../atlas/render/timeline-layout");
 const SHEET_ID = "solar-cycle-timeline";
 
 // ── Visual Piecewise Scale & Epoch Segment Geometry ─────────────────────────
-// Matches sources/solar-cycle/chronology.json era bounds strictly so every one
-// of the 1,721 canonical events falls inside its era's [t0, t1].
+// Give the denser passages room. The clock supplies each era's bounds.
 const SCALE_CHROME = {
   unit: "epoch",
   xLeft: 164,
@@ -40,34 +39,14 @@ const SCALE_CHROME = {
 };
 
 const SEGMENT_LAYOUT = {
-  "epoch-deep-time": { t0: 0, weight: 2.26, mode: "log", logKnee: 30, breakAfter: true },
+  "epoch-deep-time": { weight: 2.26, mode: "log", logKnee: 30, breakAfter: true },
   "epoch-new-sun": { weight: 3.00, mode: "linear", breakAfter: false },
   "epoch-ushas": { weight: 2.28, mode: "linear", breakAfter: true },
   "epoch-long-sun": { weight: 2.18, mode: "linear", breakAfter: true },
-  "epoch-short-sun": { weight: 2.54, mode: "log", logKnee: 105, breakAfter: false },
+  "epoch-short-sun": { weight: 2.54, mode: "log", logKnee: 210, breakAfter: false },
 };
 
-// Plain-English narrative landmarks along the epoch axis ruler.
-const SEAM_TICKS = [
-  { t: 12, segment: "epoch-deep-time", label: "Antiquity" },
-  { t: 52, segment: "epoch-deep-time", label: "Whorl launch" },
-  { t: 127, segment: "epoch-new-sun", label: "Exile" },
-  { t: 165, segment: "epoch-new-sun", label: "Saltus" },
-  { t: 200, segment: "epoch-new-sun", label: "Thrax" },
-  { t: 242, segment: "epoch-new-sun", label: "Northern war" },
-  { t: 285, segment: "epoch-ushas", label: "Yesod" },
-  { t: 316, segment: "epoch-ushas", label: "Flood" },
-  { t: 342, segment: "epoch-ushas", label: "Ushas" },
-  { t: 374, segment: "epoch-long-sun", label: "Viron" },
-  { t: 416, segment: "epoch-long-sun", label: "Revolt" },
-  { t: 455, segment: "epoch-long-sun", label: "Exodus" },
-  { t: 493, segment: "epoch-short-sun", label: "Blue & Green" },
-  { t: 532, segment: "epoch-short-sun", label: "Return" },
-  { t: 585, segment: "epoch-short-sun", label: "Afterword" },
-];
-
-// Headline major events in denser columns so all 58 spine dates fit cleanly at 1x
-// without collapsing into colliding micro-dates.
+// Give a few turning points larger type in crowded eras.
 const DENSE_COL_MAJORS = {
   "epoch-new-sun": new Set([
     "sc-necropolis",
@@ -103,10 +82,6 @@ const THEATER_COLORS = {
   urth: "#8c3b2e",
   whorl: "#9c6a22",
   "blue-green": "#2a7556",
-};
-
-const TRACK_LABEL_SHORT = {
-  "blue-green": "Blue & Green",
 };
 
 const TRACK_KIND_MAP = {
@@ -149,29 +124,14 @@ const PRESET_VIEW = {
   "preset-reading-vs-story": { projection: "reading-2d", fitAxes: false },
   "preset-retrograde-jumps": { projection: "calendar-worlds", linkFilter: "temporal", fitAxes: true },
   "preset-whorl-exodus": { projection: "calendar-worlds", fitAxes: true },
-  "preset-short-sun-braid": { projection: "calendar-worlds", domain: [350, 600], fitAxes: true },
+  "preset-short-sun-braid": { projection: "calendar-worlds", fromEra: "epoch-long-sun", fitAxes: true },
 };
 
-// Keep event sign vocabulary concise at 1x (<= 12 total footer key entries).
+// Consolidate less frequent signs for the print key.
 const PLATE_EVENT_KIND = {
   discovery: "revelation",
   convergence: "milestone",
   battle: "milestone",
-};
-
-const WORK_READING_SEGMENT = {
-  "shadow-of-the-torturer": "Shadow",
-  "claw-of-the-conciliator": "Claw",
-  "sword-of-the-lictor": "Sword",
-  "citadel-of-the-autarch": "Citadel",
-  "urth-of-the-new-sun": "Urth (Vol. 5)",
-  "nightside-the-long-sun": "Long Sun (VI–IX)",
-  "lake-of-the-long-sun": "Long Sun (VI–IX)",
-  "calde-of-the-long-sun": "Long Sun (VI–IX)",
-  "exodus-from-the-long-sun": "Long Sun (VI–IX)",
-  "on-blues-waters": "Short Sun (X–XII)",
-  "in-greens-jungles": "Short Sun (X–XII)",
-  "return-to-the-whorl": "Short Sun (X–XII)",
 };
 
 const ACTOR_PALETTE = [
@@ -310,20 +270,14 @@ function generate(outBase) {
 
   const tier1SceneIds = selectTier1SceneIds(sceneEvents, 240);
 
-  const eraBounds = (era) => {
-    const lay = SEGMENT_LAYOUT[era.id];
-    return { t0: lay.t0 ?? era.t0, t1: lay.t1 ?? era.t1 };
-  };
-
   const scale = {
     ...SCALE_CHROME,
     segments: scopedEras.map((era) => {
       const lay = SEGMENT_LAYOUT[era.id];
-      const { t0, t1 } = eraBounds(era);
       return {
         id: era.id,
-        t0,
-        t1,
+        t0: era.t0,
+        t1: era.t1,
         weight: lay.weight,
         mode: lay.mode,
         ...(lay.logKnee ? { logKnee: lay.logKnee } : {}),
@@ -332,28 +286,33 @@ function generate(outBase) {
     }),
   };
 
-  const eras = scopedEras.map((era) => {
-    const { t0, t1 } = eraBounds(era);
-    return {
-      id: era.id,
-      label: era.label,
-      shortLabel: shortEraLabel(era.label),
-      dates: era.dates,
-      t0,
-      t1,
-      segment: era.id,
-      kind: era.kind,
-    };
-  });
+  const eras = scopedEras.map((era) => ({
+    id: era.id,
+    label: era.label,
+    shortLabel: shortEraLabel(era.label),
+    dates: era.dates,
+    t0: era.t0,
+    t1: era.t1,
+    segment: era.id,
+    kind: era.kind,
+  }));
   const eraById = new Map(eras.map((e) => [e.id, e]));
 
+  // Every mark names its anchor event. Stop if the view falls behind the clock.
   const axis = {
-    ticks: SEAM_TICKS.map((tk) => (tk.captionKey ? { t: tk.t, segment: tk.segment, label: say(tk.captionKey) } : tk)),
+    measures: sheet.axis_title,
+    ticks: sheet.axis_marks.map(({ id, label, t, era_id, refs }) => {
+      const event = group.byId.events.get(id);
+      if (!event || event.t !== t || event.era_id !== era_id || !refs?.length || !refs.every((ref) => event.refs.includes(ref))) {
+        throw new Error(`${SHEET_ID}: ruler mark “${label}” no longer matches ${id}`);
+      }
+      return { t: event.t, segment: event.era_id, label };
+    }),
   };
 
   const tracks = scopedTracks.map((tr) => ({
     id: tr.id,
-    label: TRACK_LABEL_SHORT[tr.id] || tr.label,
+    label: sheet.wording.track_labels[tr.id] || tr.label,
     kind: TRACK_KIND_MAP[tr.kind] || tr.kind,
     ...TRACK_VISUAL[tr.id],
   }));
@@ -390,6 +349,7 @@ function generate(outBase) {
       books: inOrder(sp.books),
       ...(sp.locator ? { locator: sp.locator } : {}),
       ...(sp.refs?.length ? { refs: geoSrc.refs(sp.refs) } : {}),
+      duration: sp.duration,
       note: sp.note,
     };
   });
@@ -405,8 +365,8 @@ function generate(outBase) {
   //   Tier 0 (lod: 0, minZoom: 1):   58 curated spine milestones (visible at 1x)
   //   Tier 1 (lod: 1, minZoom: 1.6): ~240 balanced chapter beats across 12 volumes
   //   Tier 2 (lod: 2, minZoom: 2.8): remaining canonical scene events
-  // Omit straight-quoted calendar_date strings so curly-quote normalization never conflicts
-  // with strict source-equality checks. Keep Horn's disputed Island Pit vs. Green death open.
+  // The disputed earlier death shares the time of the fall.
+  const pitFall = group.byId.events.get("obw-ch08-circular-valley-pit-fall");
   const events = allSourceEvents.map((ev) => {
     const isSpine = spineIdSet.has(ev.id);
     const isTier1 = !isSpine && tier1SceneIds.has(ev.id);
@@ -414,7 +374,6 @@ function generate(outBase) {
     const isGreenDeath = ev.id === "sc-green-pit-silkhorn";
     const cert = isPit || isGreenDeath ? "disputed" : CERTAINTY_MAP[ev.certainty];
     const evActors = eventActors(group, SHEET_ID, ev);
-    const hasStraightQuoteDate = typeof ev.calendar_date === "string" && /['"]/.test(ev.calendar_date);
     const rank = rankByEventId.get(ev.id);
     const rawSign = EVENT_SIGN[ev.kind] || "milestone";
     const sign = isGreenDeath ? "paradox" : (PLATE_EVENT_KIND[rawSign] || rawSign);
@@ -431,13 +390,13 @@ function generate(outBase) {
         : ev.note;
     const lod = isSpine ? 0 : isTier1 ? 1 : 2;
     const minZoom = isSpine ? 1 : isTier1 ? 1.6 : 2.8;
-    const readingSegment = WORK_READING_SEGMENT[ev.work_ids?.[0]] || "Short Sun (X–XII)";
+    const readingSegment = sheet.wording.reading_segments[ev.work_ids[0]];
 
     return {
       id: ev.id,
       name: ev.name,
       t: ev.t,
-      ...(isGreenDeath ? { tAlt: 493, altDate: "Island Pit" } : {}),
+      ...(isGreenDeath ? { tAlt: pitFall.t, altDate: say("island-pit") } : {}),
       readingOrder: rank,
       readingSegment,
       segment: ev.era_id,
@@ -445,7 +404,7 @@ function generate(outBase) {
       theater,
       lod,
       ...(minZoom > 1 ? { minZoom } : {}),
-      ...(ev.calendar_date && !hasStraightQuoteDate ? { date: ev.calendar_date } : {}),
+      ...(ev.calendar_date ? { date: ev.calendar_date } : {}),
       kind: sign,
       books: ev.books,
       ...(evActors.length ? { actors: evActors } : {}),
@@ -453,7 +412,7 @@ function generate(outBase) {
       ...(cert ? { certainty: cert } : {}),
       locator: ev.locator,
       note,
-      refs: geoSrc.refs(ev.refs),
+      refs: geoSrc.refs(isGreenDeath ? [...ev.refs, ...pitFall.refs] : ev.refs),
     };
   });
 
@@ -501,7 +460,7 @@ function generate(outBase) {
       note: p.note,
       projection: view.projection,
       ...(p.track_ids ? { trackIds: p.track_ids } : {}),
-      ...(view.domain ? { domain: view.domain } : {}),
+      ...(view.fromEra ? { domain: [eraById.get(view.fromEra).t0, eras.at(-1).t1] } : {}),
       ...(view.linkFilter ? { linkFilter: view.linkFilter } : {}),
       fitAxes: view.fitAxes,
     };
@@ -558,7 +517,8 @@ function generate(outBase) {
   const geography = {
     chart: "timeline",
     archetype: "cycle",
-    calendar: sheet.subtitle,
+    calendar: [sheet.title, sheet.author, sheet.subtitle].join(" · "),
+    keyLabels: sheet.key_labels,
     scale,
     axis,
     eras,
@@ -591,15 +551,12 @@ function generate(outBase) {
     ),
   };
 
-  const SCENE_TO_MACRO_EVENT = {
-    "nls-blood-tells-marble-he-bought-the": "sc-silk-enlightenment",
-  };
   const volumeFiles = sheetBooks(group, SHEET_ID).map((vol, idx) => {
     const volNum = idx + 1;
     const bSrc = buildSourceIndex(group);
     const routes = sheetTours(group, SHEET_ID, vol.work_id).map((r, rIdx) => {
       const visits = r.stops.map((v) => {
-        const target = eventMap.get(v.event_id) || eventMap.get(SCENE_TO_MACRO_EVENT[v.event_id]);
+        const target = eventMap.get(v.event_id);
         mustHold(Boolean(target), `unknown event_id "${v.event_id}" in visit "${v.id}"`);
         return {
           id: v.id,

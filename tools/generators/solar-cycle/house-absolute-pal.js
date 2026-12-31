@@ -295,7 +295,7 @@ function verticalStairShaft(cx, yTop, yBot, w = 14) {
     shape(box(cx - hw, yTop, w, yBot - yTop), "cutaway", null, null),
     pen([[cx - hw + 1.5, yTop], [cx - hw + 1.5, yBot]], 0.85, { press: [0.9, 0.9], curved: false }),
     pen([[cx + hw - 1.5, yTop], [cx + hw - 1.5, yBot]], 0.85, { press: [0.9, 0.9], curved: false }),
-    strokes(treads, 0.65, PAL.stoneDk),
+    ...treads.map((pair) => line(pair, 0.45)),
   );
 }
 
@@ -347,6 +347,10 @@ function marbleMonument(x, y, scale = 1) {
 }
 
 // Shared room bounds so every architectural module, passage, and overlay stays geometrically locked.
+// Columns of the two entrances to the surveillance gallery. Both continue
+// across the masonry between levels and carry optional route lines.
+const SECRET = { fountain: 936, hillock: 1096, arras: 726 };
+
 const ROOMS = {
   // Tier 1 (y = 298..410)
   greenChimes: { x: 46, y: 264, w: 138, h: 284 },
@@ -373,6 +377,7 @@ const ROOMS = {
 module.exports = {
   PAL,
   ROOMS,
+  SECRET,
   groundY,
   drawTitlePlaque,
   sculptedTree,

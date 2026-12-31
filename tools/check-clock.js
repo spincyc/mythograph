@@ -23,7 +23,8 @@ const readJSON = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 const some = (list, n = 4) => list.slice(0, n).join("; ") + (list.length > n ? "; …" : "");
 const total = (list) => list.reduce((n, f) => n + f.n, 0);
-const CHAPTER = /^\s*(?:\S+\s+)?(?:Ch(?:apters?|s)?\.?|Bk\.?|Vol\.?)\s*(?:\d|[IVXLC]+\b)/; // "Ch. 7", "NS1 Ch. 7–14", and not "Childhood"
+// Standalone locators are not dates. A date may still cite the part in parentheses.
+const CHAPTER = /^\s*(?:(?:\S+\s+)?(?:Ch(?:apters?|s)?\.?|Bk\.?|Vol\.?)\s*(?:\d|[IVXLC]+\b)|Appendix\s*$)/i;
 const isTimeline = (view) => view.tier === "timeline" || /timeline/.test(view.recommended_form || "");
 
 /** The clock itself: [{ kind, n, text }] */

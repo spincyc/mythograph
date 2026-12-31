@@ -6,6 +6,8 @@ For procedural helpers see [the drawing kit](../kit.md); for exact JSON fields s
 
 ## Four-tier canonical hierarchy (strict production order)
 
+For repairs to a published set follow [step 5](../algorithm.md#5--draw).
+
 Every book produces strictly non-speculative canonical sheets in Tier 1 → Tier 4 order. **`"speculative"` visuals are disallowed**; textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `sources/<group>/structures.json`.
 
 | Tier | `tier` value | Artifact class | Chart forms | Styles | Production order |
@@ -21,7 +23,7 @@ Every book produces strictly non-speculative canonical sheets in Tier 1 → Tier
 
 <a id="timeline"></a>
 
-**Always produced first** for any work with chronology (`≥4` events). A Tier 1 timeline is an analytical, print-grade 2D coordinate chart in the shared **Chronicle**, **Blueprint**, and **Ink** styles — **never** an axis-less painted scene (`picture` mode is retired).
+**First in a new set** for any work with chronology (`≥4` events). A Tier 1 timeline is an analytical, print-grade 2D coordinate chart in the shared **Chronicle**, **Blueprint**, and **Ink** styles — **never** an axis-less painted scene (`picture` mode is retired).
 
 ### Multi-axis 2D projections
 
@@ -48,9 +50,9 @@ Design every Tier 1 timeline so it reads cleanly both as a framed print and unde
 | **Chapter / arc resolution** | `1.6×` | Chapter and arc turning points (`minZoom: 1.5–1.8`), secondary spans, and mid-tier causal links |
 | **Full scene resolution** | `2.8×+` | Complete scene-level chronology (`minZoom: 2.6–3.0`), fine beat labels, and full cross-links |
 
-### 100% place linkage (`place_ids[]`) & side-by-side map sync
+### Linkage for every located event (`place_ids[]`) & side-by-side map sync
 
-Every timeline event MUST carry canonical `place_ids[]` (propagated automatically from its `scene_id` in `sources/<group>/scenes.json` via `tools/kit/source.js`). In Mythograph’s side-by-side reader view, hovering or selecting any timeline event highlights its location(s) on the paired Tier 2 map(s) while keeping pan and zoom completely independent on both panes.
+Account for every event. When the book places a scene, carry every canonical `place_ids[]` entry from its `scene_id` in `sources/<group>/scenes.json` via `tools/kit/source.js`. If the scene is unlocated, explain why in `no_place`. A location named only in the text can be recorded under `other_places`. Check these exceptions against the book and report them separately. Never assign an invented map pin to a reflection or an editorial appendix. In Mythograph’s side-by-side reader view, hovering or selecting a linked timeline event highlights its location(s) on the paired Tier 2 map(s) while keeping pan and zoom completely independent on both panes.
 
 ### One clock
 
@@ -92,6 +94,7 @@ All the maps, plans and cutaways of a book are pictures of one ground. A reader 
 | Map or plan, north at the top | `E` | `S` |
 | Section from west to east, seen from the south | `E` | `depth` |
 | The same section seen from the north | `W` | `depth` |
+| Decks on a moving ship, with no fixed heading | `none`, with `why` | `depth` |
 | No direction at all, as on a chart of the stars | `none`, with `why` | `none` |
 
 `none` is for plates that have no direction, not for those that got it wrong: it is refused when more than a third of the places also stand on a plan. A section also names in `says` the caption that tells the reader at rest which way it is cut and which way one looks. Places in a frame of their own go into `insets` with their own `across` and `down`.

@@ -19,68 +19,26 @@ function plateShape(pts, tint, { hatch, stroke = true, weight = 0.8 } = {}) {
   return group(shape(pts, "facet", tint, hatch), stroke ? line(closed, weight, "wall") : null);
 }
 
-// ── 1. Verified Spatial Coordinates for All 42 Scoped Places (1400 × 960, North-Up) ──
-const SPOT = {
-  // Citadel of Nessus precinct (East Bank, high Citadel Hill — generously spaced, zero fin collisions!)
-  "citadel-of-nessus": [962, 656],
-  "matachin-tower": [900, 622],
-  "bear-tower": [872, 686],
-  "witches-keep": [972, 568],
-  "atrium-of-time": [1098, 624],
-  "citadel-library": [1164, 674],
-  "citadel-necropolis": [836, 514],
-  "great-keep": [1024, 634],
-  "old-yard": [930, 580],
-  "grand-court": [944, 708],
-  barbican: [950, 536],
-  "broken-court": [1046, 586],
-  "matachin-oubliette": [916, 638],  // Squarely beside Matachin Tower's base (NS1 Ch. 7–8)
-  "corpse-door": [870, 566],
-  "bitter-gate": [1072, 554],
-  "bell-keep": [1020, 710],
-  "theclas-cell": [916, 616],        // First oubliette tier directly beside Matachin Tower
-
-  // River Gyoll, Bridges, Water Way & East Bank Districts
-  "gyoll-river": [676, 568],
-  "water-way": [746, 558],
-  "illuminated-bridge": [658, 540],
-  "algedonic-quarter": [1024, 816],
-  "house-azure": [1118, 822],
-  "cathedral-of-nessus": [1192, 412],
-
-  // West Bank Built Nessus & Botanic Gardens Island
-  nessus: [496, 444],
-  "western-nessus-inn": [532, 556],
-  "rag-shop": [418, 498],
-  "argosy-street": [306, 566],
-  "cathedral-of-the-pelerines": [316, 424],
-  "ctesiphons-cross": [536, 404],
-  "adamnian-steps": [606, 442],
-  "botanic-gardens": [706, 412],
-  "jungle-garden": [724, 384],
-  "garden-of-endless-sleep": [706, 446],
-
-  // Northern Armiger Enclave & Faceted Black Wall of Nessus
-  "inn-of-lost-loves": [468, 362],
-  "sanguinary-field": [436, 306],       // Centered directly on the open green dueling meadow!
-  "blue-dimarchi-fortress": [560, 228], // Clearly labeled at rest; highway bypasses east!
-  "wall-of-nessus": [678, 148],         // Unique compass optimum (59/60; physical ring encircles all 4 sides)
-  "beech-copse-camp": [776, 196],
-  "piteous-gate": [826, 134],           // 188u west of Gyoll's northern Water-Gate!
-
-  // Southern Ruins & Twin Southern Wall Gates (Sorrowing & Praise)
-  "ancient-pier-southern-nessus": [474, 732],
-  "southern-ruins-of-nessus": [224, 774],
-  "gates-of-sorrowing-and-praise": [604, 896],
-};
+// Fit the whole plan once, including streets and rooms revealed at zoom.
+const { loadGround, onPlan } = require("../../kit/ground");
+const { getGroup } = require("./common");
+const sheet = getGroup().sheets["solar-nessus"];
+const SPOT = onPlan(loadGround(sheet.group).urth.at, {
+  axes: sheet.axes,
+  ids: sheet.scope.place_ids,
+  box: [224, 134, 968, 762],
+});
+const shift = ([x, y], dx, dy) => [x + dx, y + dy];
+const beside = (at, offsets) => offsets.map(([dx, dy]) => shift(at, dx, dy));
 
 // Key architectural gate & crossing anchors
 const WEST_POSTERN = [46, 608];
 const EAST_POSTERN = [1342, 376];
-const GATE_SORROWING = [544, 894];
-const GATE_PRAISE = [664, 898];
+const GATE_SORROWING = shift(SPOT["gates-of-sorrowing-and-praise"], -60, -2);
+const GATE_PRAISE = shift(SPOT["gates-of-sorrowing-and-praise"], 60, 2);
 const GYOLL_WATER_GATE = [1014, 152];
-const BOTANIC_BRIDGE = [652, 432];
+const BOTANIC_BRIDGE = shift(SPOT["botanic-gardens"], -54, 20);
+const UPPER_LANDING = [742, 341];
 const NORTH_BRIDGE = [880, 304];
 const SOUTH_BRIDGE = [578, 670];
 
@@ -260,9 +218,10 @@ function subdivideQuarter(outline, { goal = 1150, gap = 3.2, bend = 0.7, seed = 
 // ── 3. River Gyoll, Faceted Ancient Wall of Nessus & Citadel Curtain Wall ─────
 const GYOLL_CENTER = smooth(
   [
-    [1114, -16], [1054, 72], [1014, 152], [956, 232], [880, 304],
-    [794, 368], [706, 412], [674, 486], [658, 540], [630, 610],
-    [578, 670], [496, 730], [404, 784], [298, 844], [188, 908], [108, 976],
+    [1114, -16], [1054, 72], GYOLL_WATER_GATE, [956, 232], NORTH_BRIDGE,
+    [794, 368], SPOT["botanic-gardens"], [678, 486], SPOT["illuminated-bridge"],
+    shift(SPOT["gyoll-river"], -35, 0), [622, 610],
+    SOUTH_BRIDGE, shift(SPOT["ancient-pier-southern-nessus"], 22, -2), [404, 784], [298, 844], [188, 908], [108, 976],
   ],
   18,
 );
@@ -283,18 +242,19 @@ function variableRibbon(pts, widthFn) {
 
 const GYOLL_RIB = variableRibbon(GYOLL_CENTER, (t, [, y]) => {
   const baseW = 46 + t * 38;
-  const isleBump = Math.exp(-((y - 412) ** 2) / 2200) * 48;
-  return baseW + isleBump;
+  const around = (id) => Math.exp(-((y - SPOT[id][1]) ** 2) / 2200);
+  // Broaden the channel around the gardens, narrow it at the landing.
+  return baseW + 48 * around("botanic-gardens") - 8 * around("gyoll-river");
 });
 const GYOLL_POLY = GYOLL_RIB.poly;
 
 // Monumental angular, faceted bastioned Wall of Nessus (straight fortified curtains + salient corner bastions,
 // opening the NW corner gracefully for the Title Plaque and sweeping down cleanly to the lower frame on both flanks).
 const WALL_CORNERS = [
-  [50, 972], [46, 804], [46, 608], [66, 408], [120, 286], [220, 214], [372, 180],
-  [532, 158], [678, 148], [826, 134], [932, 142], [1014, 152], [1152, 198], [1284, 284],
-  [1342, 376], [1366, 514], [1352, 680], [1268, 798], [1144, 872], [936, 908],
-  [664, 898], [544, 894], [384, 906], [268, 972],
+  [50, 972], [46, 804], WEST_POSTERN, [66, 408], [120, 286], [220, 214], [346, 192], SPOT["wall-of-nessus"],
+  [532, 158], [678, 148], SPOT["piteous-gate"], [932, 142], GYOLL_WATER_GATE, [1152, 198], [1284, 284],
+  EAST_POSTERN, [1366, 514], [1352, 680], [1268, 798], [1144, 872], [936, 908],
+  GATE_PRAISE, GATE_SORROWING, [384, 906], [268, 972],
 ];
 
 // Subdivide straight faceted curtains cleanly so bastions space crisply without rounding into an oval
@@ -310,20 +270,19 @@ function subdivideFacetedWall(corners, step = 42) {
 }
 const WALL_RING_PTS = subdivideFacetedWall(WALL_CORNERS, 44);
 
-// Citadel of Nessus generous polygonal curtain wall (explicit NW/W breach between [854, 608] and [846, 646],
-// plus 3 named gates: Corpse Door [870, 566], Barbican [950, 536], Bitter Gate [1072, 554]!).
+// Leave the western breach open. Carry the eastern curtain around the library.
 const CITADEL_WALL_MAIN = [
-  [854, 608], [870, 566], [906, 544], [950, 536], [1014, 540], [1072, 554],
-  [1130, 588], [1152, 644], [1138, 704], [1082, 742], [974, 750],
+  [854, 608], SPOT["corpse-door"], [906, 544], SPOT.barbican, [1014, 540], SPOT["bitter-gate"],
+  [1130, 588], [1162, 632], [1196, 646], [1198, 700], [1140, 718], [1082, 742], [974, 750],
   [886, 738], [844, 694], [846, 646],
 ];
 
 // Sculpted organic Botanic Gardens Island nestled inside Gyoll near the west bank
 const BOTANIC_ISLAND = smooth(
-  [
-    [682, 370], [712, 362], [736, 376], [748, 404], [746, 434],
-    [722, 456], [688, 458], [666, 436], [664, 402], [670, 382],
-  ],
+  beside(SPOT["botanic-gardens"], [
+    [-24, -42], [6, -50], [30, -36], [42, -8], [40, 22],
+    [16, 44], [-18, 46], [-40, 24], [-42, -10], [-36, -30],
+  ]),
   8,
   true,
 );
@@ -530,12 +489,13 @@ function drawCruciformCathedral([cx, cy], turn = -16) {
 }
 
 function drawBlueDimarchi([cx, cy]) {
-  const outer = box(cx - 32, cy - 21, 64, 42);
-  const court = box(cx - 19, cy - 10, 38, 20);
+  const outer = box(cx - 29, cy - 17, 58, 34);
   return group(
     shape(outer.map(([x, y]) => [x + 2.5, y + 3]), "shade"),
-    plateShape(outer, PAL.stone, { hatch: "brick", weight: 1.0 }),
-    plateShape(court, PAL.courtyard, { weight: 0.65 }),
+    plateShape(outer, PAL.stone, { hatch: "brick", weight: 1 }),
+    plateShape(box(cx - 18, cy - 8, 36, 16), PAL.courtyard, { weight: 0.65 }),
+    ...outer.map(([x, y]) => plateShape(box(x - 3, y - 3, 6, 6), PAL.hullMid)),
+    plateShape(box(cx + 18, cy - 3, 11, 6), PAL.stoneLight, { weight: 0.5 }),
   );
 }
 
@@ -610,28 +570,32 @@ function drawCtesiphonsCross([cx, cy]) {
 }
 
 function drawAncientPier() {
-  const pier = [
-    [450, 718], [486, 734], [480, 744], [444, 728],
-  ];
+  const pier = beside(SPOT["ancient-pier-southern-nessus"], [[-36, -22], [12, 2], [6, 12], [-42, -12]]);
   return plateShape(pier, PAL.stone, { weight: 0.9 });
 }
 
 function drawRiverQuays() {
   const parts = [];
-  const leftQuay = GYOLL_RIB.left.filter(([, y]) => y > 320 && y < 680);
-  const rightQuay = GYOLL_RIB.right.filter(([, y]) => y > 320 && y < 680);
-  if (leftQuay.length > 2) parts.push(line(leftQuay, 2.2, "wall"));
-  if (rightQuay.length > 2) parts.push(line(rightQuay, 2.2, "wall"));
+  // Quays stop at the bridge decks and at the steps down to the river.
+  for (const [bank, spans] of [
+    [GYOLL_RIB.left, [[356, 422], [452, 516], [548, 638]]],
+    [GYOLL_RIB.right, [[338, 528], [580, 680]]],
+  ]) {
+    for (const [start, end] of spans) {
+      const reach = bank.filter(([, y]) => y > start && y < end);
+      if (reach.length > 1) parts.push(line(reach, 2.2, "wall"));
+    }
+  }
   return group(...parts);
 }
 
 function drawNecropolisTombs() {
   const tombs = [
-    [806, 514, 10, 7], [824, 504, 12, 8], [848, 496, 14, 9],
-    [866, 502, 10, 7], [836, 524, 11, 8], [862, 518, 12, 8],
+    [-30, 0, 10, 7], [-12, -10, 12, 8], [12, -18, 14, 9],
+    [30, -12, 10, 7], [0, 10, 11, 8], [26, 4, 12, 8],
   ];
   return group(
-    ...tombs.map(([x, y, w, h]) => plateShape(box(x, y, w, h), PAL.stoneLight, { weight: 0.65 })),
+    ...tombs.map(([x, y, w, h]) => plateShape(box(...shift(SPOT["citadel-necropolis"], x, y), w, h), PAL.stoneLight, { weight: 0.65 })),
   );
 }
 
@@ -643,7 +607,7 @@ function drawBrokenRuinsArchitecture() {
     [276, 706, 30, 24, -12, "court"],
     [348, 730, 38, 20, -28, "wharf"],
     [408, 720, 28, 18, -32, "court"],
-    [174, 804, 34, 22, -26, "colonnade"],
+    [110, 762, 34, 22, -26, "colonnade"],
     [504, 796, 38, 22, -22, "court"],
     [568, 762, 34, 18, -34, "wharf"],
     [622, 810, 32, 24, -10, "court"],
@@ -756,10 +720,10 @@ function buildLand() {
     [[848, 728], [886, 744], [916, 750]],
     // Western bluff / Adamnian Steps escarpment overlooking Gyoll
     [[540, 474], [574, 456], [596, 444]],
-    [[518, 514], [564, 494], [602, 478]],
+    [[510, 480], [548, 466], [584, 450]],
     // Gentle northern hills & meadows around Beech Copse Camp, Blue Dimarchi & NW Armiger enclave
     [[648, 212], [716, 194], [786, 200]],
-    [[256, 224], [312, 210], [364, 206]],
+    [[476, 220], [534, 211], [586, 204]],
     // Far outer countryside hills beyond the northern Wall toward Saltus
     [[410, 58], [540, 44], [670, 54]],
     [[975, 58], [1045, 48], [1102, 62]],
@@ -786,8 +750,8 @@ function buildLand() {
     ],
     // Sculpted NW Armiger Parkland framing Sanguinary Field dueling meadow on its west/north side
     [
-      [224, 286], [250, 256], [292, 242], [336, 250], [374, 244], [408, 258],
-      [392, 294], [364, 314], [322, 326], [272, 316], [232, 306],
+      [208, 290], [242, 278], [300, 268], [340, 264], [362, 258], [382, 260],
+      [356, 276], [304, 292], [290, 306], [272, 316], [232, 306],
     ],
     // Overgrown mossy ruin groves heaving through the Southern Ruins
     [
@@ -812,153 +776,190 @@ function buildLand() {
     ],
   ];
 
-  // Wall-respecting, gate-respecting, building-respecting street & courtyard network!
-  // ZERO roads cross intact Citadel walls, ZERO roads cut through Blue Dimarchi's courtyard,
-  // and EVERY outer avenue terminates cleanly at a real gate or junction!
+  // Use the named places as junctions so a change of ground moves both
+  // the streets and the itineraries that follow them.
   const roads = [
-    // 0. Great Northern Highway: Ctesiphon's Cross -> curves EAST around Blue Dimarchi -> Beech Copse -> Piteous Gate -> Saltus!
     {
       kind: "highway",
       points: smooth([
-        [536, 404], [584, 336], [622, 266], [648, 212], [678, 148],
+        SPOT["ctesiphons-cross"], [584, 336], [622, 266], [686, 240], [752, 258], [810, 238],
       ], 14),
     },
-    // 0b. Northern Highway East Branch: bypasses Blue Dimarchi east -> Beech Copse -> Piteous Gate -> Saltus!
     {
       kind: "highway",
+      points: [[810, 238], [817, 197], SPOT["piteous-gate"], [838, 58], [852, -12]],
+    },
+    {
+      kind: "lane",
       points: smooth([
-        [622, 266], [656, 214], [716, 198], [776, 196], [818, 166], [826, 134], [838, 58], [852, -12],
+        [686, 240], [716, 198], SPOT["beech-copse-camp"], [817, 197],
+      ], 14),
+    },
+    // The road below the Wall meets the highway inside the northern gate.
+    {
+      kind: "street",
+      points: smooth([
+        SPOT["wall-of-nessus"], [486, 202], [548, 189], [622, 179],
+        [674, 186], [716, 198],
       ], 14),
     },
     // 1. Illuminated Bridge Grand Avenue: Water Way -> Illuminated Bridge -> Western Inn -> Rag Shop -> Argosy St -> West Wall Postern!
     {
       kind: "avenue",
       points: smooth([
-        [746, 558], [702, 548], [658, 540], [596, 548], [532, 556], [472, 526], [418, 498], [362, 532], [306, 566], [186, 594], [46, 608],
+        SPOT["water-way"], [702, 548], SPOT["illuminated-bridge"], [614, 532],
+        SPOT["western-nessus-inn"], [472, 498], SPOT["rag-shop"], [362, 532],
+        SPOT["argosy-street"], [186, 594], WEST_POSTERN,
       ], 14),
     },
     // 2. Water Way (East Bank riverfront thoroughfare from Southern Wall/Gate of Praise past Algedonic & Bridge to Northern Bridge)
     {
       kind: "avenue",
       points: smooth([
-        [664, 898], [768, 868], [824, 774], [802, 672], [746, 558], [744, 488], [790, 412], [848, 344], [880, 304],
+        GATE_PRAISE, [768, 868], [824, 774], [802, 672], SPOT["water-way"], [756, 488], [798, 426], [876, 370], [920, 325],
       ], 14),
     },
     // 3. Iubar Street (Processional east-bank avenue: Bitter Gate -> Cathedral of Nessus -> East Wall Postern!)
     {
       kind: "avenue",
       points: smooth([
-        [1072, 554], [1116, 498], [1156, 452], [1192, 412], [1266, 392], [1342, 376],
+        SPOT["bitter-gate"], [1116, 498], [1156, 452], SPOT["cathedral-of-nessus"], [1266, 392], EAST_POSTERN,
       ], 14),
     },
-    // 4. Northern Bridge Avenue: Cathedral of Nessus -> Northern Bridge -> Beech Copse Camp -> Wall of Nessus!
+    // 4. Northern Bridge Avenue meets the highway below Piteous Gate.
     {
       kind: "avenue",
       points: smooth([
-        [1192, 412], [1082, 354], [974, 326], [880, 304], [826, 256], [776, 196], [678, 148],
+        SPOT["cathedral-of-nessus"], [1082, 354], [974, 338], [920, 325], NORTH_BRIDGE, [840, 283], [810, 238],
       ], 14),
     },
     // 5. Botanic Gardens Causeway & Adamnian Approach: Ctesiphon's Cross -> Adamnian Steps -> Footbridge -> Botanic Tholus!
     {
       kind: "street",
       points: [
-        [536, 404], [574, 424], [606, 442], [634, 438], [670, 424], [706, 412],
+        SPOT["ctesiphons-cross"], [574, 424], SPOT["adamnian-steps"], [630, 441], BOTANIC_BRIDGE, [674, 423], SPOT["botanic-gardens"],
       ],
     },
     // 6. Western Avenue: Ctesiphon's Cross -> Cathedral of Pelerines -> Rag Shop -> Argosy St
     {
       kind: "street",
       points: smooth([
-        [536, 404], [434, 414], [316, 424], [364, 468], [418, 498],
+        SPOT["ctesiphons-cross"], [434, 414], SPOT["cathedral-of-the-pelerines"], [364, 468], SPOT["rag-shop"],
       ], 12),
     },
-    // 7. Northern Armiger Way: Ctesiphon's Cross -> Inn of Lost Loves -> Sanguinary Field -> Highway Bypass (avoids Blue Dimarchi!)
+    // A westward approach to the field and a separate highway link.
     {
       kind: "street",
       points: smooth([
-        [536, 404], [468, 362], [436, 306], [534, 294], [622, 266],
+        SPOT["ctesiphons-cross"], SPOT["inn-of-lost-loves"], [390, 334], SPOT["sanguinary-field"],
       ], 12),
     },
-    // 8. Private Spur into Blue Dimarchi Fortress (ONLY entered by travelers visiting Blue Dimarchi!)
+    {
+      kind: "street",
+      points: smooth([SPOT["sanguinary-field"], [436, 278], [534, 294], [622, 266]], 12),
+    },
+    // The track enters the fortress court. The lane passes its east side
+    // and joins the road along the northern curtain.
     {
       kind: "track",
-      points: [[436, 306], [504, 264], [560, 228]],
+      points: [[442, 230], SPOT["blue-dimarchi-fortress"]],
     },
+    {
+      kind: "lane",
+      points: [[436, 278], [442, 230], [452, 207], SPOT["wall-of-nessus"]],
+    },
+    // A short lane to the western bank above the island.
+    {
+      kind: "lane",
+      points: [SPOT["inn-of-lost-loves"], [554, 340], [654, 320], [724, 332], UPPER_LANDING],
+    },
+    { kind: "lane", points: [[702, 548], [695, 566], SPOT["gyoll-river"]] },
     // 9. Sanguinary Field West Parkland Link -> Cathedral of the Pelerines
     {
       kind: "lane",
-      points: [[436, 306], [358, 358], [316, 424]],
+      points: [SPOT["sanguinary-field"], [320, 358], SPOT["cathedral-of-the-pelerines"]],
     },
     // 10. Exterior Citadel North & East Ring Road: Water Way -> Necropolis -> Barbican -> Bitter Gate -> East Escarpment -> House Azure -> Algedonic -> Gate of Praise!
     {
       kind: "street",
       points: smooth([
-        [746, 558], [802, 536], [836, 514], [898, 522], [950, 536], [1014, 526], [1072, 554],
-        [1168, 578], [1202, 668], [1182, 766], [1118, 822], [1024, 816], [912, 858], [768, 868], [664, 898],
+        SPOT["water-way"], [802, 536], SPOT["citadel-necropolis"], [898, 522], SPOT.barbican, [1014, 526], SPOT["bitter-gate"],
+        [1168, 578], [1224, 668], [1182, 766], SPOT["house-azure"], SPOT["algedonic-quarter"], [912, 858], [768, 868], GATE_PRAISE,
       ], 14),
     },
     // 11. Exterior Citadel West-Breach Approach: Water Way -> West Flank outside Breach -> Algedonic Quarter!
     {
       kind: "street",
       points: smooth([
-        [746, 558], [786, 616], [818, 634], [816, 718], [866, 796], [1024, 816],
+        SPOT["water-way"], [786, 616], [818, 634], [816, 718], [866, 796], SPOT["algedonic-quarter"],
       ], 12),
     },
     // 12. Citadel Interior — Western Breach Entry ([818, 634] -> [850, 626]) into Matachin, Bear, Grand Court & Citadel Center!
     {
       kind: "lane",
-      points: [[818, 634], [850, 626], [876, 634], [900, 622]],
+      points: [[818, 634], [850, 626], [876, 634], SPOT["matachin-tower"]],
     },
-    // 13. Citadel Interior — Corpse Door Entry: Necropolis -> Corpse Door [870, 566] -> Old Yard [930, 580] -> Matachin Tower!
+    // From the Corpse Door, skirt the east side of the tower to the Old Yard.
     {
       kind: "lane",
-      points: [[836, 514], [870, 566], [904, 576], [930, 580], [900, 622]],
+      points: [SPOT["citadel-necropolis"], SPOT["corpse-door"], [898, 578], [934, 580],
+        [940, 618], SPOT["old-yard"], SPOT["citadel-of-nessus"]],
     },
-    // 14. Citadel Interior — Barbican & Northern Courtyard Corridor (cleanly BETWEEN Witches' Keep and Great Keep -> Broken Court -> Atrium of Time!)
     {
       kind: "lane",
-      points: [[950, 536], [944, 564], [930, 580], [984, 598], [1046, 586], [1098, 624]],
+      points: [SPOT["matachin-tower"], SPOT["old-yard"]],
+    },
+    // 14. Barbican and northern corridor between the two keeps.
+    {
+      kind: "lane",
+      points: [SPOT.barbican, [944, 564], [934, 580], [984, 598], SPOT["broken-court"], SPOT["atrium-of-time"]],
     },
     // 15. Citadel Interior — Bitter Gate Entry -> Broken Court -> Citadel Library Gallery!
     {
       kind: "lane",
-      points: [[1072, 554], [1046, 586], [1098, 624], [1132, 666], [1164, 674]],
+      points: [SPOT["bitter-gate"], SPOT["broken-court"], SPOT["atrium-of-time"], [1126, 670], SPOT["citadel-library"]],
     },
     // 16. Citadel Interior — Southern Courtyard Loop (Matachin -> Bear -> Grand Court -> Citadel Center -> Broken Court, zero tower collisions!)
     {
       kind: "lane",
-      points: [[876, 634], [872, 686], [944, 708], [962, 656], [984, 598]],
+      points: [[876, 634], SPOT["bear-tower"], SPOT["grand-court"], [986, 680], SPOT["citadel-of-nessus"], [984, 598]],
     },
     // 17. Citadel Interior — Short spurs to Witches' Keep, Great Keep, Bell Keep & Matachin cells
-    { kind: "lane", points: [[944, 564], [972, 568]] },
-    { kind: "lane", points: [[962, 656], [1024, 634]] },
-    { kind: "lane", points: [[944, 708], [1020, 710]] },
-    // 18. Southern Ruins Broken Towpath -> Gate of Sorrowing -> south exit
+    { kind: "lane", points: [[944, 564], SPOT["witches-keep"]] },
+    { kind: "lane", points: [SPOT["citadel-of-nessus"], SPOT["great-keep"]] },
+    { kind: "lane", points: [SPOT["grand-court"], SPOT["bell-keep"]] },
+    // Keep the towpath on the west bank. The road to the southern gate
+    // branches from the east end of the southern bridge.
     {
       kind: "track",
       points: smooth([
-        [532, 556], [526, 626], [504, 684], [474, 732], [358, 750], [224, 774], [386, 848], [544, 894], [544, 976],
+        SPOT["western-nessus-inn"], [546, 548], [526, 626], [484, 662], [438, 716], [358, 730], SPOT["southern-ruins-of-nessus"],
       ], 14),
+    },
+    { kind: "lane", points: [[438, 716], SPOT["ancient-pier-southern-nessus"]] },
+    {
+      kind: "track",
+      points: smooth([[658, 716], [620, 766], [562, 830], GATE_SORROWING, [544, 976]], 14),
     },
     // 19. Gate of Praise Southern Exit -> south beyond the Wall
     {
       kind: "track",
-      points: [[664, 898], [672, 976]],
+      points: [GATE_PRAISE, [672, 976]],
     },
     // 20. Western Nessus Inn -> Nessus Center -> Ctesiphon's Cross (clean north-south west-bank corridor!)
     {
       kind: "lane",
-      points: [[532, 556], [496, 444], [536, 404]],
+      points: [SPOT["western-nessus-inn"], SPOT.nessus, SPOT["ctesiphons-cross"]],
     },
     // 21. East Bank Secondary Link: Citadel Library East Flank -> Cathedral of Nessus
     {
       kind: "lane",
-      points: [[1202, 668], [1268, 566], [1246, 474], [1192, 412]],
+      points: [[1224, 668], [1268, 566], [1246, 474], SPOT["cathedral-of-nessus"]],
     },
     // 22. Southern Bridge Crossing connecting Southern Ruins Towpath cleanly to East Bank Water Way!
     {
       kind: "street",
-      points: [[504, 684], [578, 670], [658, 694], [746, 738], [824, 774]],
+      points: [[484, 662], [516, 635], SOUTH_BRIDGE, [640, 705], [658, 716], [746, 738], [824, 774]],
     },
   ];
 
@@ -1030,19 +1031,29 @@ function buildLand() {
   // Distinct Necropolis cemetery block & cleanly separated Citadel civic courtyards (ZERO fin overlap!)
   blocks.push(
     {
-      points: smooth([[788, 502], [840, 484], [880, 512], [858, 546], [804, 540]], 10, true).map((p) => p.map(round)),
+      points: smooth(beside(SPOT["citadel-necropolis"], [[-48, -12], [4, -30], [44, -2], [22, 32], [-32, 26]]), 10, true).map((p) => p.map(round)),
       kind: "cemetery",
       hatch: "cross",
     },
-    // Old Yard (cleanly north of Matachin Tower's top fin!)
-    { points: box(916, 566, 28, 22).map((p) => p.map(round)), kind: "civic", hatch: "none" },
+    // The Old Yard lies by the main door, south of the Great Keep.
+    { points: box(...shift(SPOT["old-yard"], -15, -11), 30, 22).map((p) => p.map(round)), kind: "civic", hatch: "none" },
     // Grand Court (cleanly between Bear Tower and Bell Keep!)
-    { points: box(918, 692, 52, 32).map((p) => p.map(round)), kind: "civic", hatch: "none" },
+    { points: box(...shift(SPOT["grand-court"], -26, -16), 52, 32).map((p) => p.map(round)), kind: "civic", hatch: "none" },
     // Citadel Library & Pinakotheken forecourt
-    { points: box(1134, 650, 52, 42).map((p) => p.map(round)), kind: "civic", hatch: "cross" },
+    { points: box(...shift(SPOT["citadel-library"], -30, -24), 52, 42).map((p) => p.map(round)), kind: "civic", hatch: "cross" },
   );
 
   return { coast: [], lakes: [], rivers: [], ridges: [], hills, forests, deserts: [], marshes, blocks, roads };
+}
+
+// Open the channel between the two piers of the water gate.
+function wallReaches() {
+  const i = WALL_CORNERS.indexOf(GYOLL_WATER_GATE);
+  const pier = (p) => lerp(GYOLL_WATER_GATE, p, 26 / dist(GYOLL_WATER_GATE, p));
+  return [
+    [...WALL_CORNERS.slice(0, i), pier(WALL_CORNERS[i - 1])],
+    [pier(WALL_CORNERS[i + 1]), ...WALL_CORNERS.slice(i + 1)],
+  ];
 }
 
 function buildScene() {
@@ -1061,16 +1072,16 @@ function buildScene() {
 
   // 3. Three proud Gyoll bridges (Illuminated Bridge with guardroom bartizans + Northern & Southern crossings)
   parts.push(
-    drawBridge(SPOT["illuminated-bridge"], 11, 74, 14, { bartizans: true }),
-    drawBridge(NORTH_BRIDGE, 28, 66, 10),
-    drawBridge(SOUTH_BRIDGE, 34, 68, 9.5),
+    drawBridge(SPOT["illuminated-bridge"], 10.3, 90, 14, { bartizans: true }),
+    drawBridge(NORTH_BRIDGE, 27.7, 80, 10),
+    drawBridge(SOUTH_BRIDGE, 29.4, 104, 9.5),
   );
 
   // 4. Faceted Ancient Black-Metal Wall of Nessus, Separated Piteous Gate, Gyoll Water-Gate,
   //    Twin Southern Gates (Sorrowing & Praise), and West/East Postern Gates!
   const allGates = [SPOT["piteous-gate"], GYOLL_WATER_GATE, GATE_SORROWING, GATE_PRAISE, WEST_POSTERN, EAST_POSTERN];
   parts.push(
-    drawFacetedWall(WALL_CORNERS, WALL_RING_PTS, 14.5, allGates),
+    ...wallReaches().map((corners) => drawFacetedWall(corners, subdivideFacetedWall(corners, 44), 14.5, allGates)),
     drawGatehouse(SPOT["piteous-gate"], -4, 38, 26),
     drawWaterGate(GYOLL_WATER_GATE, 16, 54, 16),
     drawGatehouse(GATE_SORROWING, 2, 32, 22),
@@ -1079,9 +1090,10 @@ function buildScene() {
     drawGatehouse(EAST_POSTERN, 76, 26, 18),
   );
 
-  // 5. Citadel of Nessus Curtain Wall (with Western rubble breach!), Necropolis Tombs & 5 Separated Starship-Hull Towers
+  // 5. Keep the two courts separate. Reach Grand Court from either side.
   parts.push(
     drawNecropolisTombs(),
+    shape(box(...shift(SPOT["grand-court"], -27, -20), 54, 3), "metal", PAL.hullMid),
     shape(ribbon(CITADEL_WALL_MAIN, 6.4), "metal", PAL.blackWall, "cross"),
     line(CITADEL_WALL_MAIN, 0.9, "wall"),
     // Fallen slabs of unsmeltable grey metal in the Western curtain-wall breach
@@ -1096,9 +1108,9 @@ function buildScene() {
     starshipTower(SPOT["bear-tower"], 11.5, { fins: 3, turn: 42 }),
     starshipTower(SPOT["witches-keep"], 11, { fins: 3, turn: -15, tilt: 1.8 }),
     starshipTower(SPOT["bell-keep"], 10, { fins: 4, turn: 45 }),
-    // Twin Citadel Library & Pinakotheken gallery wings straddling the eastern Citadel curtain wall!
-    plateShape(box(1134, 650, 52, 16), PAL.stone, { hatch: "cross" }),
-    plateShape(box(1134, 676, 52, 16), PAL.stone, { hatch: "cross" }),
+    // Twin wings of the library, with the gallery between them.
+    plateShape(box(...shift(SPOT["citadel-library"], -30, -24), 52, 16), PAL.stone, { hatch: "cross" }),
+    plateShape(box(...shift(SPOT["citadel-library"], -30, 2), 52, 16), PAL.stone, { hatch: "cross" }),
   );
 
   // 6. Iconic Landmarks Across Nessus & Broken Southern Ruins Masonry
@@ -1219,26 +1231,39 @@ function buildRouter(land) {
       }
     }
     if (far[goal] === Infinity) {
-      return [[round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)]];
+      throw Error(`No street between ${a} and ${b}`);
     }
     const raw = [];
     for (let i = goal; i >= 0; i = back[i]) raw.unshift(nodes[i].at);
-    const simp = M.simplify(raw, 4.2).filter((p) => dist(p, a) > 10 && dist(p, b) > 10);
+    const simp = M.simplify(raw, 2.4).filter((p) => dist(p, a) > 10 && dist(p, b) > 10);
     return (simp.length ? simp : [lerp(a, b, 0.5)]).map((p) => p.map(round));
   }
   function riverWay(a, b) {
-    const idxOf = (p) => {
-      let best = 0, bd = Infinity;
-      GYOLL_CENTER.forEach((q, i) => {
-        const d = dist(p, q);
-        if (d < bd) { bd = d; best = i; }
-      });
-      return best;
-    };
-    const ia = idxOf(a), ib = idxOf(b);
-    const slice = ia <= ib ? GYOLL_CENTER.slice(ia, ib + 1) : GYOLL_CENTER.slice(ib, ia + 1).reverse();
-    const simp = M.simplify(slice, 5.5).filter((p) => dist(p, a) > 14 && dist(p, b) > 14);
-    return (simp.length ? simp : [lerp(a, b, 0.5)]).map((p) => p.map(round));
+    // Follow the channel below the island, then pass the dome on its east.
+    // Include the walk to each landing at the ends of the boat trip.
+    const pier = SPOT["ancient-pier-southern-nessus"];
+    const ruins = SPOT["southern-ruins-of-nessus"];
+    const inn = SPOT["inn-of-lost-loves"];
+    const quay = SPOT["gyoll-river"];
+    const lower = M.simplify(GYOLL_CENTER.filter(([, y]) => y >= quay[1] && y <= pier[1]), 2.5).reverse();
+    const upper = [
+      SPOT["illuminated-bridge"], [678, 486],
+      ...beside(SPOT["botanic-gardens"], [[-6, 56], [26, 44], [53, 17], [60, -17], [92, -48]]),
+      UPPER_LANDING,
+    ];
+    const point = (p) => p === ruins ? [p, ...walk(p, pier), pier] : [p];
+    const upstream = a[1] > b[1];
+    const [from, to] = upstream ? [a, b] : [b, a];
+    if (![pier, ruins, quay].includes(from) || ![quay, inn].includes(to)) {
+      throw Error(`No landing for the river passage between ${a} and ${b}`);
+    }
+    const via = [
+      ...point(from),
+      ...(from === quay ? [] : lower),
+      ...(to === quay ? [quay] : [...upper, ...walk(UPPER_LANDING, inn), inn]),
+    ];
+    if (!upstream) via.reverse();
+    return via.slice(1, -1).map((p) => p.map(round));
   }
   return { walk, riverWay };
 }

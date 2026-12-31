@@ -10,8 +10,53 @@
   "category": "Science fantasy",
   "brief": "docs/briefs/memory.md#solar-cycle",
   "reader_question": "How do Blue’s seas and mainland towns, sister world Green’s jungles, and the orbital Whorl and Urth thresholds connect across the Short Sun trilogy?",
+  "axes": {
+    "across": "E",
+    "down": "S",
+    "insets": [
+      {
+        "place_ids": [
+          "city-of-the-inhumi",
+          "inhumi-prison-pit",
+          "greens-jungle-river",
+          "inhumi-clearing",
+          "ruined-lander-green",
+          "qarya-sinews-village",
+          "stagnant-jungle-pool",
+          "cliff-tower-green",
+          "obsidian-sewer-green",
+          "qarya-gate-well"
+        ],
+        "across": "E",
+        "down": "S"
+      },
+      {
+        "place_ids": [
+          "west-pole-whorl",
+          "endroad-whorl",
+          "bloods-villa-whorl",
+          "old-viron-whorl",
+          "ermines-whorl",
+          "blue-green-trivigaunte",
+          "grandecitta",
+          "nabeanntan",
+          "mainframe"
+        ],
+        "across": "E",
+        "down": "S"
+      },
+      {
+        "place_ids": [
+          "red-sun-dream-shore"
+        ],
+        "across": "none",
+        "down": "none",
+        "why": "The dream crossing has no compass bearing."
+      }
+    ]
+  },
   "recommended_form": "land",
-  "note": "Reference-only twin-world map of Blue and Green across On Blue’s Waters, In Green’s Jungles, and Return to the Whorl. Charts Lizard Island, New Viron, the Floating Green Plain, Shadelow, Pajarocu, Blanko, Soldo, Gaon, and Dorp beside framed panels for Green’s jungles and the orbital Whorl and Urth thresholds, with solo routes and party groups layered dynamically in the reader.",
+  "note": "Dorp and Lizard Island lie north of New Viron, Mucor’s Rock to the southwest. Across the sea, the Great River of Shadelow leads inland to Pajarocu. Green and the unrolled Whorl each have a separate plan. The shore of Urth represents a dream crossing. Coastlines, distances and individual positions are estimates.",
   "sources": [
     "ls3-ch07",
     "ss1-proper-names-in-the-text",
@@ -502,16 +547,22 @@
       "title-shadelow": "Shadelow",
       "title-main": "Main",
       "title-green-s-jungles": "Green’s Jungles",
-      "title-whorl": "The Whorl",
-      "title-urth": "Urth",
+      "title-whorl": "The Whorl · North up",
+      "title-endroad": "Endroad",
+      "title-villa": "Blood’s Villa",
+      "title-old-viron": "Old Viron",
+      "title-pole": "West Pole",
+      "title-limna": "Lake Limna",
+      "title-urth": "Urth · Dream crossing",
       "title-green": "Green",
       "title-high-hills": "High Hills",
       "title-snowy-hills": "Snowy Hills",
       "title-cuginos-forest": "Cugino’s Forest",
-      "key-estimated": "Estimated position",
+      "title-estimated": "All positions estimated",
+      "key-estimated": "Approximate site",
       "key-road": "High road",
       "key-sealane": "Sea lane",
-      "key-scales": "Scales differ",
+      "key-scales": "Not to scale",
       "break-hide-lizard-blanko": "Hide’s voyage from Lizard Island across Main to enlist in Blanko’s horde occurs offstage between volumes.",
       "break-gaon-frozen-marsh": "Route between Gaon and the Frozen Marsh skips the intermediate Blanko campaign recorded in the second volume.",
       "break-oreb-sea-inn": "Oreb flies ahead across unmapped coast and interior from Blue’s sea to the roadside inn near Dorp.",
@@ -593,6 +644,11 @@
       "title-main": "reg-dorp-gaon-nadi",
       "title-green-s-jungles": "reg-green-jungles-crossings",
       "title-whorl": "old-viron-whorl",
+      "title-endroad": "endroad-whorl",
+      "title-villa": "bloods-villa-whorl",
+      "title-old-viron": "old-viron-whorl",
+      "title-pole": "west-pole-whorl",
+      "title-limna": "lake-limna",
       "title-urth": "red-sun-dream-shore",
       "title-green": "reg-green-jungles-crossings",
       "title-high-hills": "high-hills-camp",

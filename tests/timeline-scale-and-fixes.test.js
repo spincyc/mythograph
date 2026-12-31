@@ -441,6 +441,19 @@ test("V2 & M4: hover causal pills are capped (<= 8 direct link pills), strictly 
   }
 });
 
+test("Solar Cycle counter includes the tier that appears at each exact zoom threshold", () => {
+  const { AtlasCanvas } = loadCanvasHarness();
+  const geography = require("../data/solar-cycle-timeline/geography.json");
+  const geom = timelineLayout.prepare({ ...geography, standard: 3 });
+  for (const zoomRatio of [1.59999, 1.6, 2.79999, 2.8]) {
+    const stats = AtlasCanvas.drawTimelineLOD(createRecordingCtx(), styles.timeline.parchment,
+      { geography }, geom, [0, 0, 1400, 960], { zoomRatio });
+    const expected = geography.events.filter(e => (e.minZoom ?? 1) <= zoomRatio).length;
+    assert.equal(stats.visibleTotal, expected, String(zoomRatio));
+    assert.equal(stats.allTotal, geography.events.length);
+  }
+});
+
 test("E4: reverse map->timeline peerHighlights filters rings strictly to currently visible events", () => {
   const { AtlasCanvas } = loadCanvasHarness();
   const g = JSON.parse(fs.readFileSync(path.join(ROOT, "data/solar-cycle-timeline/geography.json"), "utf8"));

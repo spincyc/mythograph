@@ -5,7 +5,7 @@
   "climate": "none",
   "symbolScale": 0.72,
   "compass": [118, 824],
-  "note": "Reference-only urban survey of Viron and lakeside Limna from Sun Street Quarter, the Orilla, and Viron Market up Gold Street and Cage Street to the Alambrera, Juzgado, Palatine Hill, Caldé’s Palace, Grand Manteion, and Ermine’s, extending outward to Blood’s Villa, Endroad, and the Shrine of Scylla on Lake Limna. Lake Limna lies south of Viron following the four Long Sun volumes rather than Horn’s reversed recollection in On Blue’s Waters Ch. 14. Minor alleys are conjecture; solo routes and faction groups layer dynamically in the reader.",
+  "note": "Sun Street cuts east across Viron’s diagonal lanes. From the cenoby Marble sees the Orilla to the south and Lake Limna beyond it. Horn remembers the lake on the other side of Viron in On Blue’s Waters, chapter 14. This plan follows Marble’s view and the journeys in the Long Sun books. Blood’s Villa lies north of town. The Orilla is eight streets from the manteion. Its exact position, the other addresses, the street plan and the shoreline are estimates. The countryside is compressed. Underground journeys leave the plan at the tunnel mouths.",
   "sources": [
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
@@ -86,7 +86,9 @@
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 18: HOW HE CAME TO BLUE",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 19: THE LAST TIME",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 20: THE WEDDING",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword"
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), PROPER NAMES IN THE TEXT",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 14: PAJAROCU!"
   ],
   "structures": [
     {
@@ -1312,6 +1314,7 @@
       "tint": "#9e8b6f"
     },
     { "points": [[464,458], [488,458], [488,478], [464,478]], "kind": "facet", "tint": "#4d433b" },
+    { "points": [[471,449], [481,449], [481,458], [471,458]], "kind": "facet", "tint": "#efe3c6" },
     { "points": [[453,449], [460,449], [460,456], [453,456]], "kind": "masonry", "tint": "#7c6b56" },
     { "points": [[492,449], [499,449], [499,456], [492,456]], "kind": "masonry", "tint": "#7c6b56" },
     { "points": [[453,480], [460,480], [460,487], [453,487]], "kind": "masonry", "tint": "#7c6b56" },
@@ -1800,22 +1803,31 @@
     { "points": [[701,267], [701,274], [680,274]], "kind": "guide", "weight": 0.5 },
     { "points": [[680,336], [700,336]], "kind": "guide", "weight": 0.5 },
     { "points": [[690,329], [690,343]], "kind": "guide", "weight": 0.5 },
-    { "points": [[454,450], [498,450], [498,486], [454,486], [454,450]], "weight": 1.8 },
-    { "points": [[454,450], [498,450], [498,486], [454,486], [454,450]], "kind": "guide", "weight": 0.5 },
+    { "points": [[482,450], [498,450], [498,486], [454,486], [454,450], [470,450]], "weight": 1.8 },
+    { "points": [[482,450], [498,450], [498,486], [454,486], [454,450], [470,450]], "kind": "guide", "weight": 0.5 },
     { "points": [[464,458], [488,458], [488,478], [464,478], [464,458]], "weight": 0.9 },
     { "points": [[583,473], [597,463]], "weight": 0.5 },
     { "points": [[708,400], [764,400], [764,436], [708,436], [708,400]], "weight": 0.8 },
-    { "points": [[814,483], [814,463], [854,462], [854,483]], "weight": 1.2 },
-    { "points": [[814,483], [814,463], [854,462], [854,483]], "kind": "guide", "weight": 0.5 },
+    { "points": [[814,473], [814,463], [822,463]], "weight": 1.2 },
+    { "points": [[814,473], [814,463], [822,463]], "kind": "guide", "weight": 0.5 },
+    { "points": [[833,463], [854,462], [854,470]], "weight": 1.2 },
+    { "points": [[833,463], [854,462], [854,470]], "kind": "guide", "weight": 0.5 },
     { "points": [[825,473], [843,473]], "kind": "guide", "weight": 0.5 },
     { "points": [[834,467], [834,479]], "kind": "guide", "weight": 0.5 },
     { "points": [[889,464], [915,464], [915,482], [889,482], [889,464]], "weight": 0.7 },
     { "points": [[902,464], [902,482]], "kind": "guide", "weight": 0.5 },
     { "points": [[544,144], [482,144], [480,70], [634,70], [636,144], [566,144]], "weight": 1.8 },
     { "points": [[544,144], [482,144], [480,70], [634,70], [636,144], [566,144]], "kind": "guide", "weight": 0.5 },
-    { "points": [[555,144], [555,138]], "kind": "guide", "weight": 0.6, "minZoom": 1.5 },
     {
-      "points": [[519,108], [519,84], [583,84], [583,108], [569,108], [569,96], [533,96], [533,108], [519,108]],
+      "points": [[555,154], [555,144], [555,141], [544,137], [542,128], [544,120], [555,113], [555,100]],
+      "kind": "guide",
+      "weight": 0.6
+    },
+    {
+      "points": [
+        [537,96], [533,96], [533,108], [519,108], [519,108], [519,84], [583,84], [583,108], [569,108], [569,96],
+        [547,96]
+      ],
       "weight": 1.6
     },
     {
@@ -1828,8 +1840,8 @@
     },
     { "points": [[260,122], [284,133]], "weight": 1.2 },
     { "points": [[260,129], [284,140]], "weight": 1.2 },
-    { "points": [[854,120], [940,118], [944,168], [856,168], [854,120]], "weight": 1.4 },
-    { "points": [[854,120], [940,118], [944,168], [856,168], [854,120]], "kind": "guide", "weight": 0.5 },
+    { "points": [[888,168], [856,168], [854,120], [940,118], [944,168], [902,168]], "weight": 1.4 },
+    { "points": [[888,168], [856,168], [854,120], [940,118], [944,168], [902,168]], "kind": "guide", "weight": 0.5 },
     { "points": [[958.3,144], [957,154.8]], "kind": "guide", "weight": 1 },
     { "points": [[948.7,164.2], [935.7,171]], "kind": "guide", "weight": 1 },
     { "points": [[920.9,175.1], [905.8,177.6]], "kind": "guide", "weight": 1 },
