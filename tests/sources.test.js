@@ -120,6 +120,9 @@ const PLANTED = [
   ["a scene without a place or a reason", (c) => c.source("scenes", (d) => { const s = d.scenes.find((one) => one.place_ids); delete s.place_ids; }), /names no place/],
   ["a local path", (c) => c.source("entities", (d) => (d.entities[0].note = "Read from /home/someone/books.")), /a local path/],
   ["an ebook file name", (c) => c.source("entities", (d) => (d.entities[0].note = "Read from night-born.epub.")), /an ebook file name/],
+  ["new words hidden in a measured drawing", (c) => c.sheet(`${FIRST}/geography`, (d) => {
+    d.engraving = [{ role: "leader", d: "M10 20L60 75" }, { text: "80 ft" }, { text: "A lighthouse called Friday" }];
+  }), /prints "A lighthouse called Friday"/],
   ["a sheet that prints a new fact", (c) => c.sheet(`${CLOCK}/geography`, (d) => Object.assign(d.events[0], { note: "A fact found nowhere in sources.", name: "Invented event name" })), /prints "Invented event name"/],
   ["a new place on a map", (c) => c.sheet(`${FIRST}/places`, (d) => (d.settlements.Atlantis = { at: [1, 1] })), /draws "Atlantis"/],
   ["a new place the sheet file allows", (c) => { c.sheet(`${FIRST}/places`, (d) => (d.settlements.Atlantis = { at: [1, 1] })); c.source(`sheets/${FIRST}`, (d) => (d.scope.place_names = ["Atlantis"])); }, /place_names is not a field/],

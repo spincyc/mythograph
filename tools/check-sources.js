@@ -773,6 +773,13 @@ function checkSheets(g, stands, opts, report) {
       const label = `data/${id}/${path.relative(dir, file)}`;
       const visit = (v, key, at) => {
         if (typeof v === "string") {
+          // Measured paths and pens are checked by the geometry reader. A
+          // text row still prints ordinary words, except for measured figures.
+          if (/^\$\.engraving\[\d+\]\./.test(at)) {
+            if (["d", "role", "material", "place"].includes(key)) return;
+            if (key === "text" && /^[-+−≈]?\d[\d., ′″'’½¼¾–-]*(?:ft|in|mi|m|km|°)?$/.test(v)) return;
+          }
+          if (/^\$\.overlays\[\d+\]\.(track_ids|edge_ids)\[/.test(at) || /^\$\.sets\[\d+\]\.layer_ids\[/.test(at)) return;
           // The books list of map.json holds file names.
           if (UNSEEN.has(key) || (key === "books" && /^[\w./-]+\.json$/.test(v))) return;
           report.counts.texts++;
