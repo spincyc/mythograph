@@ -87,7 +87,7 @@ function ship() {
     "companion": "companion", "main-deck": "hispaniola-deck", "apple-barrel": "apple-barrel",
     "bowsprit": "hispaniola-bowsprit", "fore-companion": "hispaniola-fore-companion",
     "main-mast": "hispaniola-main-mast", "cross-trees": "hispaniola-mizzen-cross-trees",
-    "after-deck": "hispaniola-after-deck",
+    "after-deck": "hispaniola-after-deck", "tiller": "hispaniola-tiller", "hawser": "hispaniola-cut-hawser",
   };
   const name = (key, p, size = 13, opts = {}) => text(caption(key), p, size, {
     ...(placeId[key] ? { place: placeId[key], role: "place" } : {}), ...opts,
@@ -101,7 +101,6 @@ function ship() {
   const d = { ...g, ...s, body, hidden: (p, opts) => s.line(p, "hidden", opts), line, name, text, rule, close, fine, seam, beyond, assumed, feet, inches, caption, arm, glass };
   hullSection(d);
   accommodation(d);
-  rigging(d);
   deckFittings(d);
   deckPlan(d);
   bodyPlan(d);
@@ -307,8 +306,18 @@ function accommodation(d) {
   beyond([[lamp - 0.19, lampZ - 0.32], [lamp - 0.235, lampZ + 0.27], [lamp, lampZ + 0.52],
     [lamp + 0.235, lampZ + 0.27], [lamp + 0.19, lampZ - 0.32]], { ...close, sw: 0.41 });
   for (const z of [lampZ + 0.24, lampZ - 0.26]) line([[lamp - 0.26, z], [lamp + 0.26, z]], 0.37, fine);
+  rigging(d);
   for (const [ladder, house] of [[ladderAft, spaces.companion], [ladderFore, spaces.hood]]) {
     const [foot, head] = ladder, u = soleAt(foot), v = deck(head), [x, y, , rise] = house;
+    const roof = deck((x + y) / 2) + rise;
+    if (house === spaces.companion) {
+      // The far rail, chainplates and lower deadeyes are behind the
+      // after house. Leave a reveal around its projecting roof.
+      d.rows.push({ d: polyPath([[x - 0.54, roof + 1.17], [x + 1.6, roof + 1.17],
+        [x + 1.6, roof + 0.52], [y + 0.66, roof + 0.52],
+        [y + 0.66, deck(y + 0.66) + 0.09], ...range(y + 0.66, x - 0.54, 14, t => [t, deck(t) + 0.09])]
+        .map(p => d.point(...p)), true), fill: "paper", role: "beyond" });
+    }
     // The far cheek can be seen between the treads.
     line([[foot - 0.23, u + 0.04], [head - 0.23, v]], 0.38, close);
     beyond(limb([[foot, u], [head, v]], 0.23), { sw: 0.71 });
@@ -317,10 +326,16 @@ function accommodation(d) {
       beyond(rect(r - 0.43, z - 0.12, r + 0.27, z), { sw: 0.49 });
       seam([[r - 0.4, z - 0.07], [r + 0.23, z - 0.07]], fine);
     }
-    const roof = deck((x + y) / 2) + rise;
     beyond([[x, deck(x)], [x, roof - 0.13], [y, roof - 0.13], [y, deck(y)],
       ...range(y, x, 6, j => [j, deck(j)])], { sw: 0.79 });
-    body(rect(x - 0.25, roof - 0.18, y + 0.26, roof), "plank", { sw: 1.17 });
+    body(rect(x - 0.25, roof - 0.18, y + 0.26, roof), "plank", { sw: 1.27 });
+    if (house === spaces.companion) {
+      line([[x - 0.25, roof - 0.25], [y + 0.26, roof - 0.25]], 0.67);
+      for (const j of [x, y]) {
+        beyond(rect(j - 0.04, roof - 0.48, j + 0.19, roof - 0.26), { sw: 0.58 });
+        seam([[j + 0.04, roof - 0.48], [j + 0.04, deck(j)]], fine);
+      }
+    }
     for (const j of [x, y]) body(rect(j, deck(j), j + 0.15, roof - 0.18), "timber", { sw: 0.83 });
     const splitAt = ladder === ladderAft ? foot - 0.29 : foot + 0.44;
     for (const j of [splitAt, head - 0.19]) {
@@ -375,7 +390,7 @@ function rigging(d) {
       line([[f - 0.09, heel], [f + 0.09, heel]], 0.67, fine);
     }
     const dead = rig.deadeye / 2;
-    const chainHead = x => rail(x) - 0.49;
+    const chainHead = x => rail(x) - 0.49 + (between(x, spaces.companion) ? 0.93 : 0);
     const shroud = (x, z) => {
       const foot = chainHead(x) + 1.76;
       return lerp([x, foot], [at(head), head], (z - foot) / (head - foot))[0];
@@ -731,15 +746,16 @@ function bodyPlan(d) {
 function locations(d) {
   const { deck, point, plan, sole, masts } = d, [m] = masts;
   const [barrel, , , h] = fittings.apple;
+  const [heel, z] = hull.rudder.at(-1);
   const [hawser] = lerp(fittings.hawse, fittings.hawser,
     (fittings.hawse[1] - hull.water) / (fittings.hawse[1] - fittings.hawser[1]));
   return {
     "hispaniola": point(34, 4.8),
     "space-under-the-cabin": point(8.73, 7.51),
-    "hispaniola-cabin": point(6.3, sole(6.3) + 2.67),
+    "hispaniola-cabin": point(6.3, sole(6.3) + 1.02),
     "six-stern-berths": point(18.78, sole(18.78) + 2.63),
     "hispaniola-sparred-gallery": point(33.6, 10.07),
-    "hispaniola-galley": point(45.05, 9.5),
+    "hispaniola-galley": point(46.07, 7.93),
     "hispaniola-forecastle": point(61.74, 10.18),
     "fore-hold": point(53.59, 5.34),
     "companion": point(16.37, deck(16.37) + 2.17),
@@ -752,7 +768,11 @@ function locations(d) {
     "hispaniola-fore-companion": point(53.36, deck(53.36) + 0.81),
     "hispaniola-main-mast": point(m.station, m.partner + 1.82),
     "hispaniola-mizzen-cross-trees": point(m.at(m.head), aloft(m.head) + rig.trees[1]),
-    "hispaniola-after-deck": point(5.81, deck(5.81) + 1.39),
+    "hispaniola-after-deck": point(2.36, deck(2.36) + 0.87),
+    "hispaniola-tiller": point(heel + 0.68 * hull.tillerArm, z + 0.68 * 0.74),
+    "hispaniola-cut-hawser": point(...fittings.hawse),
+    "coracle-at-stern-window": plan(-7.95, -2.95),
+    "coracle-on-swell": point(93.06, hull.water + 4.26),
   };
 }
 
@@ -810,7 +830,8 @@ function lettering(d, sectionLine, title) {
   name("bowsprit", [1084, 268], 14.4, { rotate: -18.3, ls: 1.1 });
   rule([[1158, 244], [1165, 242], lerp(point(...rig.jibBoom[0]), point(...rig.jibBoom[1]), 0.36)]);
   name("hawser", [1082, 390], 12.6, left);
-  rule([[1076, 386], [1052, 386], lerp(point(...fittings.hawse), point(...fittings.hawser), 0.349)]);
+  rule([[1076, 386], [1060, 386], [1035, 360], point(69.94, 16.65)]);
+  rule(circle(...point(69.94, 16.65), 1.04, 10), 0.39, { closed: true, fill: "ink" });
   name("tiller", point(4.88, 26.62), 11.5);
   rule([point(4.88, 26.51), point(5.28, 20.14)]);
   name("companion", point(13.51, 26.76), 12.6);
@@ -825,7 +846,7 @@ function lettering(d, sectionLine, title) {
   name("powder-space", point(8.5, 7.27), 12.1);
   name("main-hold", point(34.6, 4.97), 13.1, { ls: 1.89 });
 
-  name("galley", point(45.15, 9.18), 12.1);
+  name("galley", point(44.88, 9.89), 11.8);
   name("forecastle", point(61.79, 9.68), 12.25);
   name("fore-hold", point(52.7, 4.85), 11.7);
 
@@ -854,8 +875,8 @@ function lettering(d, sectionLine, title) {
   dimension([spaces.ladderFore[0], spaces.forwardSole], [spaces.ladderFore[0], deck(spaces.ladderFore[0])], -5, undefined, { ...fine });
   const { gun } = fittings, breech = gun.station - gun.trunnionInches / 12;
   dimension([breech, deck(gun.station) + gun.axisHeight + 0.72], [breech + gun.length, deck(gun.station) + gun.axisHeight + 0.72], -10, feet(gun.length), { ...close, size: 6.1 });
-  name("cage", point(spaces.cage[0], 9.92), 3.3, fine);
-  name("dishes", point(43.86, 10.21), 3.3, fine);
+  name("cage", point(spaces.cage[0] + 0.62, 10.17), 2.83, fine);
+  name("dishes", point(43.93, 10.94), 2.83, fine);
   name("light", point(7.78, 14.52), 3.4, fine);
   name("step", point(21.79, 4.74), 6.1, close);
   name("keelson", point(44.72, 3.92), 3.36, fine);

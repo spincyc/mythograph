@@ -1,10 +1,10 @@
 {
   "settlements": {
     "Powder Space Under the Cabin": { "at": [257.27, 438.88], "kind": "illustrated", "minZoom": 1 },
-    "Hispaniola Cabin": { "at": [229.08, 371.04], "kind": "illustrated", "minZoom": 1 },
+    "Hispaniola Cabin": { "at": [229.08, 390.18], "kind": "illustrated", "minZoom": 1 },
     "The Six Stern Berths": { "at": [373.85, 391.14], "kind": "illustrated", "minZoom": 1 },
     "Hispaniola Sparred Gallery": { "at": [545.76, 409.19], "kind": "illustrated", "minZoom": 1 },
-    "Hispaniola Galley": { "at": [678.58, 415.8], "kind": "illustrated", "minZoom": 1 },
+    "Hispaniola Galley": { "at": [690.41, 434.01], "kind": "illustrated", "minZoom": 1 },
     "Hispaniola Forecastle": { "at": [872.18, 407.91], "kind": "illustrated", "minZoom": 1 },
     "Hispaniola Fore Hold": { "at": [777.64, 464.06], "kind": "illustrated", "minZoom": 1 },
     "Hispaniola Companion": { "at": [345.89, 319.98], "kind": "illustrated", "minZoom": 1 },
@@ -14,7 +14,9 @@
     "The Fore Companion": { "at": [774.98, 356.29], "kind": "illustrated", "minZoom": 1 },
     "The Main-mast": { "at": [435.44, 333.56], "kind": "illustrated", "minZoom": 1 },
     "The Mizzen Cross-trees": { "at": [395.89, 86.36], "kind": "illustrated", "minZoom": 1 },
-    "The After-deck": { "at": [223.4, 311.96], "kind": "illustrated", "minZoom": 1 }
+    "The After-deck": { "at": [183.38, 311.42], "kind": "illustrated", "minZoom": 1 },
+    "The Tiller": { "at": [224.18, 294.89], "kind": "illustrated", "minZoom": 1 },
+    "The Cut Hawser": { "at": [963.48, 326.25], "kind": "illustrated", "minZoom": 1 }
   },
   "estimates": {
     "The Hispaniola": [550.4, 470.32],
@@ -23,11 +25,20 @@
     "Ben Gunn’s Coracle": [1008.41, 797.36],
     "Coracle at the stern window": [63.78, 778.22],
     "Coracle on the swell": [1235.5, 354.78],
+    "Behind the rudder head": [138.48, 296.81],
+    "Stern window": [177.11, 365.92],
+    "Forward water cask": [861.98, 347.9],
+    "Coil in the port scuppers": [255.53, 326.41],
+    "Port scuppers at the shrouds": [384.75, 341.97],
+    "Foot of the starboard shrouds": [410.85, 335.46],
+    "Colour lines aft": [116.1, 281.24],
+    "Foot of the foremast": [818.94, 347.8],
+    "Silver’s gig alongside": [80.83, 404.2],
     "Weather bow": [926.36, 342.65],
     "Forecastle rail": [888.77, 344.96],
     "Foot of the forecastle ladder": [725.56, 424.38],
     "Forward end of the gallery": [646.1, 424.38],
-    "Mizzen shrouds": [386.36, 195.4]
+    "Mizzen shrouds": [386.17, 195.4]
   },
   "details": {},
   "titles": {},
@@ -51,6 +62,17 @@
     "The After-deck": "Hispaniola Deck",
     "Coracle at the stern window": "Ben Gunn’s Coracle",
     "Coracle on the swell": "Ben Gunn’s Coracle",
+    "The Tiller": "The After-deck",
+    "The Cut Hawser": "The Hispaniola",
+    "Behind the rudder head": "The After-deck",
+    "Stern window": "Hispaniola Cabin",
+    "Forward water cask": "Hispaniola Deck",
+    "Coil in the port scuppers": "The After-deck",
+    "Port scuppers at the shrouds": "Hispaniola Deck",
+    "Foot of the starboard shrouds": "Hispaniola Deck",
+    "Colour lines aft": "The After-deck",
+    "Foot of the foremast": "Hispaniola Deck",
+    "Silver’s gig alongside": "Hispaniola’s Gigs",
     "Weather bow": "Hispaniola Deck",
     "Forecastle rail": "Hispaniola Forecastle",
     "Foot of the forecastle ladder": "Hispaniola Forecastle",
@@ -74,14 +96,18 @@
     "The Main-mast": "hispaniola-main-mast",
     "The Mizzen Cross-trees": "hispaniola-mizzen-cross-trees",
     "The After-deck": "hispaniola-after-deck",
+    "The Tiller": "hispaniola-tiller",
+    "The Cut Hawser": "hispaniola-cut-hawser",
     "The Hispaniola": "hispaniola",
     "The Jolly-Boat": "jolly-boat",
     "Hispaniola’s Gigs": "hispaniolas-gigs",
-    "Ben Gunn’s Coracle": "ben-gunns-handmade-boat"
+    "Ben Gunn’s Coracle": "ben-gunns-handmade-boat",
+    "Coracle at the stern window": "coracle-at-stern-window",
+    "Coracle on the swell": "coracle-on-swell"
   },
   "about": {
     "Powder Space Under the Cabin": {
-      "note": "Stern hold compartment beneath the cabin where Captain Smollett has all arms and powder relocated.",
+      "note": "Smollett asks that the arms and powder in the fore hold go under the cabin. He and Mr Arrow oversee the men as they begin the move.",
       "locator": "IX",
       "told": { "from": "treasure-island/u0010" }
     },
@@ -106,7 +132,7 @@
       "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0011" }
     },
     "Hispaniola Forecastle": {
-      "note": "Forward sailors’ quarters separated from the stern garrison by the sparred port passage. Forward crew area shaded by a sail where six mutineers huddle and later scuffle with Abraham Gray.",
+      "note": "The sparred passage on the port side leads forward to the galley and forecastle. Six hands shelter there under a sail. Gray breaks away from the others and reaches the captain with a cut cheek.",
       "locator": "IX; XVI; XXVI",
       "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0027" }
     },
@@ -124,7 +150,7 @@
       "note": "Main upper deck bearing a long brass nine-pounder swivel gun amidships where the crew haul powder and arms aft. Upper deck equipped with capstan-bars, lanterns, rigged ropes called Long John’s earrings, broached waist apple barrel, helm, and forward lookout. Upper deck where all hands throng the weather bow, Smollett questions Silver, and grog is served out.",
       "locator": "IX; X; XII; XVI; XXV; XXVI",
       "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0027" },
-      "holds": ["The Apple Barrel", "The Fore Companion", "The Main-mast", "The After-deck"]
+      "holds": ["The Apple Barrel", "The Fore Companion", "The Main-mast", "The After-deck", "The Tiller"]
     },
     "The Apple Barrel": {
       "note": "Nearly empty broached barrel standing in the ship’s waist into which Hawkins climbs after sundown. Barrel that shakes as Silver and Dick grasp hands and fills with rising moonlight when the lookout cries Land ho.",
@@ -154,7 +180,18 @@
     "The After-deck": {
       "note": "From the forecastle Jim sees only part of the after-deck until the main boom swings in. It reveals both watchmen on the lee side, Hands against the bulwarks.",
       "locator": "XXV",
-      "told": { "from": "treasure-island/u0026" }
+      "told": { "from": "treasure-island/u0026" },
+      "holds": ["The Tiller"]
+    },
+    "The Tiller": {
+      "note": "The brass on the tiller flashes as it swings loose. When Hands attacks from behind, Jim lets go and the tiller strikes the coxswain across the chest.",
+      "locator": "XXIV; XXV; XXVI",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0027" }
+    },
+    "The Cut Hawser": {
+      "note": "Jim cuts the hawser in the dark. At North Inlet he uses its remaining length to lower himself from the bow into shallow water.",
+      "locator": "XXIII; XXVII",
+      "told": { "from": "treasure-island/u0024", "through": "treasure-island/u0028" }
     },
     "The Hispaniola": {
       "note": "Two-hundred-ton seaworthy schooner acquired in Bristol through Mr. Blandly for the treasure voyage; seized by mutineers at Treasure Island, cut adrift by Jim in Ben Gunn’s coracle, beached in North Inlet, and sailed home with the hoard.",
@@ -176,6 +213,8 @@
         "The Main-mast",
         "The Mizzen Cross-trees",
         "The After-deck",
+        "The Tiller",
+        "The Cut Hawser",
         "The Jolly-Boat",
         "Hispaniola’s Gigs"
       ]
@@ -193,7 +232,18 @@
     "Ben Gunn’s Coracle": {
       "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
       "locator": "XV; XXII; XXIII; XXIV",
-      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0025" }
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0025" },
+      "holds": ["Coracle at the stern window", "Coracle on the swell"]
+    },
+    "Coracle at the stern window": {
+      "note": "After severing the hawser Jim pushes the coracle astern. He catches a trailing cord and pulls himself close enough to see into the cabin.",
+      "locator": "XXIII",
+      "told": { "from": "treasure-island/u0024" }
+    },
+    "Coracle on the swell": {
+      "note": "At the crest of a swell Jim sees the bowsprit overhead. He leaps for the jib-boom just before the schooner strikes the coracle.",
+      "locator": "XXIV; XXV",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
     }
   }
 }
