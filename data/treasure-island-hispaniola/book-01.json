@@ -24,19 +24,37 @@
     {
       "name": "Jim Hawkins",
       "major": true,
-      "tint": "#9c2f24",
       "time": "Bristol to North Inlet",
       "note": "Jim Hawkins moving from cabin and galley to the waist apple barrel, later cutting the anchor hawser, climbing aboard over the jib-boom, foraging in the ransacked cabin, and ascending the mizzen shrouds above Israel Hands.",
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
       "stops": [
-        "After-Cabin", "Main Deck", "Galley", "Apple Barrel", "After-Cabin", "Hispaniola’s Gigs",
-        "Ben Gunn’s Coracle", "Forecastle", "After-Cabin", "Sparred Gallery", "Main Deck", "Mizzen cross-trees",
-        "Main Deck"
+        "Hispaniola Cabin",
+        "Hispaniola Deck",
+        "Hispaniola Galley",
+        "The Apple Barrel",
+        "Weather bow",
+        "Hispaniola Cabin",
+        "Hispaniola’s Gigs",
+        "Ben Gunn’s Coracle",
+        "The Bowsprit",
+        "Forecastle rail",
+        "The Main-mast",
+        "Hispaniola Cabin",
+        "Hispaniola Deck",
+        "Hispaniola Companion",
+        "Hispaniola Sparred Gallery",
+        "Foot of the forecastle ladder",
+        "The Fore Companion",
+        "Hispaniola Cabin",
+        "Hispaniola Deck",
+        "The Main-mast",
+        "The Mizzen Cross-trees",
+        "Hispaniola Deck"
       ],
       "visits": [
         {
           "id": "jim-hawkins/hisp-01",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Cabin warning in Bristol",
           "locator": "IX",
           "note": "Jim attends the after-cabin conference as Captain Smollett warns Trelawney and Livesey against the unchosen crew and demands arms shifted aft.",
@@ -45,7 +63,7 @@
         },
         {
           "id": "jim-hawkins/hisp-02",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Sent forward from the swivel gun",
           "locator": "IX",
           "note": "While hands haul powder aft across the waist, Smollett catches Jim inspecting the long brass nine-pounder and sends him briskly to the galley.",
@@ -54,7 +72,7 @@
         },
         {
           "id": "jim-hawkins/hisp-03",
-          "place": "Galley",
+          "place": "Hispaniola Galley",
           "label": "Yarns in Silver’s spotless galley",
           "locator": "X",
           "note": "Jim spends off-watch hours beside Silver’s burnished hanging dishes, listening to old sea stories while Cap’n Flint screams from her corner cage.",
@@ -63,18 +81,27 @@
         },
         {
           "id": "jim-hawkins/hisp-04",
-          "place": "Apple Barrel",
+          "place": "The Apple Barrel",
           "label": "Eavesdropping in the apple barrel",
-          "locator": "X; XI",
+          "locator": "X · XI",
           "note": "Climbing into the nearly empty waist barrel after sundown, Jim hears Silver recruit young Dick and plot murder with Israel Hands.",
           "refs": [1, 2],
           "told": { "from": "treasure-island/u0011", "through": "treasure-island/u0012" }
         },
         {
+          "id": "jim-hawkins/u0013-weather-bow",
+          "place": "Weather bow",
+          "label": "To the weather bow",
+          "locator": "XII",
+          "note": "Jim slips out of the barrel, ducks behind the foresail and joins Hunter and Livesey on deck.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0013" }
+        },
+        {
           "id": "jim-hawkins/hisp-05",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Cabin council tallies seven loyalists",
-          "locator": "XII; XIII",
+          "locator": "XII · XIII",
           "note": "Summoned aft over Spanish wine and raisins, Jim reports every word of Silver’s conspiracy as the officers count seven honest hands against nineteen.",
           "refs": [3, 4],
           "told": { "from": "treasure-island/u0013", "through": "treasure-island/u0014" }
@@ -92,59 +119,131 @@
           "id": "jim-hawkins/hisp-07",
           "place": "Ben Gunn’s Coracle",
           "label": "Cutting the hawser from the coracle",
-          "locator": "XXIII; XXIV",
+          "locator": "XXIII · XXIV",
           "note": "Drifting out at night in Ben Gunn’s hide skiff, Jim slices the taut anchor hawser strand by strand and glimpses Hands fighting O’Brien astern.",
           "refs": [5, 6],
           "told": { "from": "treasure-island/u0024", "through": "treasure-island/u0025" }
         },
         {
           "id": "jim-hawkins/hisp-08",
-          "place": "Forecastle",
+          "place": "The Bowsprit",
           "label": "Boarding over the overhanging jib-boom",
-          "locator": "XXIV; XXV",
-          "note": "Leaping onto the jib-boom as the schooner bears down and his jump stamps the coracle under water, Jim crawls onto the forecastle and finds O’Brien dead.",
+          "locator": "XXIV · XXV",
+          "note": "Jim catches the jib-boom as the schooner bears down. His leap drives the coracle under water.",
           "refs": [6, 7],
           "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
         },
         {
-          "id": "jim-hawkins/hisp-09",
-          "place": "After-Cabin",
-          "label": "Foraging in the ransacked cabin",
+          "id": "jim-hawkins/u0026-forecastle",
+          "place": "Forecastle rail",
+          "label": "At the forecastle",
           "locator": "XXV",
-          "note": "Slipping down the companion stairs into the mud-strewn cabin, Jim salvages brandy and biscuits (later returning to his chest for a silk handkerchief to bind Hands’s thigh).",
+          "note": "Jim crawls back along the bowsprit and lands head first on deck on the lee side of the forecastle.",
           "refs": [7],
           "told": { "from": "treasure-island/u0026" }
         },
         {
+          "id": "jim-hawkins/u0026-main-mast",
+          "place": "The Main-mast",
+          "label": "At the mainmast",
+          "locator": "XXV",
+          "note": "Jim walks aft to the mainmast and calls to Hands, who asks for brandy.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0026" }
+        },
+        {
+          "id": "jim-hawkins/hisp-09",
+          "place": "Hispaniola Cabin",
+          "label": "Foraging in the ransacked cabin",
+          "locator": "XXV",
+          "note": "Jim finds brandy and biscuits in the ransacked cabin. He later returns for a silk handkerchief to bind Hands’s thigh.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0026" }
+        },
+        {
+          "id": "jim-hawkins/u0026-deck",
+          "place": "Hispaniola Deck",
+          "label": "Back on deck",
+          "locator": "XXV",
+          "note": "Jim takes command and throws the black flag overboard.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0026" }
+        },
+        {
+          "id": "jim-hawkins/u0027-companion",
+          "place": "Hispaniola Companion",
+          "label": "Down the companion",
+          "locator": "XXVI",
+          "note": "Jim makes a show of going below for wine, then takes off his shoes.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
           "id": "jim-hawkins/hisp-10",
-          "place": "Sparred Gallery",
+          "place": "Hispaniola Sparred Gallery",
           "label": "Creeping down the sparred gallery",
           "locator": "XXVI",
-          "note": "Removing his shoes below deck, Jim steals forward along the port sparred passage to peek from the fore companion as Hands pockets a bloody dirk.",
+          "note": "Jim has left his shoes in the cabin. He steals along the gallery to the forecastle ladder.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
+          "id": "jim-hawkins/u0027-forecastle",
+          "place": "Foot of the forecastle ladder",
+          "label": "Up the forecastle ladder",
+          "locator": "XXVI",
+          "note": "Jim climbs the ladder to look out forward.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
+          "id": "jim-hawkins/u0027-fore-companion",
+          "place": "The Fore Companion",
+          "label": "A view from the fore companion",
+          "locator": "XXVI",
+          "note": "Jim peers out and sees Hands take a bloody dirk from a coil of rope and hide it in his jacket.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
+          "id": "jim-hawkins/u0027-cabin",
+          "place": "Hispaniola Cabin",
+          "label": "Back to the cabin",
+          "locator": "XXVI",
+          "note": "Jim puts his shoes on again and takes a bottle of wine.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
+          "id": "jim-hawkins/u0027-deck",
+          "place": "Hispaniola Deck",
+          "label": "Wine for Hands",
+          "locator": "XXVI",
+          "note": "Jim returns to the deck carrying the wine.",
           "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         },
         {
           "id": "jim-hawkins/hisp-11",
-          "place": "Main Deck",
-          "label": "Beaching shock at the helm",
+          "place": "The Main-mast",
+          "label": "At bay by the mainmast",
           "locator": "XXVI",
-          "note": "Guided into North Inlet, Jim dodges Hands’s dirk charge around the mainmast until the grounding hull throws both men into the port scuppers.",
+          "note": "Jim braces himself against the mainmast. He dodges Hands until the grounding schooner throws them both into the scuppers.",
           "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         },
         {
           "id": "jim-hawkins/hisp-12",
-          "place": "Mizzen cross-trees",
+          "place": "The Mizzen Cross-trees",
           "label": "Duel on the mizzen cross-trees",
-          "locator": "XXVI; XXVII",
+          "locator": "XXVI · XXVII",
           "note": "Scrambling up the mizzen shrouds to the cross-trees, Jim reprimes both pistols and shoots Hands dead just as the flung dagger pins his shoulder.",
           "refs": [8, 9],
           "told": { "from": "treasure-island/u0027", "through": "treasure-island/u0028" }
         },
         {
           "id": "jim-hawkins/hisp-13",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Cutting halyards and wading ashore",
           "locator": "XXVII",
           "note": "Breaking free down the starboard shrouds, Jim heaves O’Brien overboard, slices the mainsail halyards loose, and descends the cut hawser at sunset.",
@@ -157,15 +256,17 @@
     {
       "name": "Long John Silver",
       "major": true,
-      "tint": "#1f5c6e",
       "time": "Bristol to Skeleton Island",
       "note": "Long John Silver running the spotless galley, swinging along deck lanyards, plotting beside the apple barrel, and inspecting Smollett’s unmarked chart at the weather bow.",
       "refs": [0, 1, 2, 3, 4, 10],
-      "stops": ["Main Deck", "Galley", "Apple Barrel", "Main Deck", "Hispaniola’s Gigs"],
+      "stops": [
+        "Hispaniola Deck", "Hispaniola Galley", "The Apple Barrel", "Weather bow", "Hispaniola Deck",
+        "Hispaniola’s Gigs"
+      ],
       "visits": [
         {
           "id": "long-john-silver/hisp-01",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Swarming aboard in Bristol",
           "locator": "IX",
           "note": "Arriving nimbly from the shore-boat, Silver objects that moving the powder may lose the morning tide before obeying Smollett’s terse dismissal.",
@@ -174,7 +275,7 @@
         },
         {
           "id": "long-john-silver/hisp-02",
-          "place": "Galley",
+          "place": "Hispaniola Galley",
           "label": "Commanding the spotless galley",
           "locator": "X",
           "note": "Wedged upright on his lanyard-slung crutch beside burnished dishes and Cap’n Flint’s cage, Silver wins every sailor’s respect from the forward galley.",
@@ -183,16 +284,16 @@
         },
         {
           "id": "long-john-silver/hisp-03",
-          "place": "Apple Barrel",
+          "place": "The Apple Barrel",
           "label": "Recruiting beside the apple barrel",
-          "locator": "X; XI",
+          "locator": "X · XI",
           "note": "Leaning against the waist barrel in the dark, Silver recounts sailing as Flint’s quartermaster and flatters young Dick into turning buccaneer.",
           "refs": [1, 2],
           "told": { "from": "treasure-island/u0011", "through": "treasure-island/u0012" }
         },
         {
           "id": "long-john-silver/hisp-04",
-          "place": "Main Deck",
+          "place": "Weather bow",
           "label": "Studying the unmarked chart forward",
           "locator": "XII",
           "note": "At the weather bow, Silver studies Captain Smollett’s unmarked copy of the island chart, hiding his sharp disappointment at the missing red crosses.",
@@ -200,11 +301,20 @@
           "told": { "from": "treasure-island/u0013" }
         },
         {
+          "id": "long-john-silver/u0014-hispaniola",
+          "place": "Hispaniola Deck",
+          "label": "Organising the shore party",
+          "locator": "XIII",
+          "note": "Silver goes from group to group on deck and arranges the shore party once Smollett withdraws.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
           "id": "long-john-silver/hisp-05",
           "place": "Hispaniola’s Gigs",
           "label": "Rowing the mutineers ashore in gigs",
-          "locator": "XIII; XXII",
-          "note": "Silver takes the stern-sheets of the ship’s gigs at Skeleton Island, ferrying thirteen mutineers ashore while six remain aboard; days later, after the stockade fight, he leaves two watchmen on the schooner.",
+          "locator": "XIII · XXII",
+          "note": "Silver takes the stern-sheets of one of the two gigs. Thirteen men go ashore and six stay aboard.",
           "refs": [4, 10],
           "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0023" }
         }
@@ -214,15 +324,17 @@
     {
       "name": "Israel Hands",
       "major": true,
-      "tint": "#8f5418",
       "time": "Atlantic Crossing to North Inlet",
       "note": "Israel Hands conspiring with Silver on deck, unjacketing the amidships brass nine-pounder, slaying O’Brien during the anchor watch, and climbing the shrouds after Jim with a dirk.",
       "refs": [2, 5, 7, 8, 11, 12],
-      "stops": ["Apple Barrel", "Forecastle", "Main Deck", "After-Cabin", "Main Deck", "Mizzen cross-trees"],
+      "stops": [
+        "The Apple Barrel", "The Fore Companion", "Forward end of the gallery", "Hispaniola Deck",
+        "Hispaniola Cabin", "The After-deck", "Hispaniola Deck", "The Main-mast", "Mizzen shrouds"
+      ],
       "visits": [
         {
           "id": "israel-hands/hisp-01",
-          "place": "Apple Barrel",
+          "place": "The Apple Barrel",
           "label": "Urging an early strike on deck",
           "locator": "XI",
           "note": "Beside the waist apple barrel, veteran coxswain Israel Hands presses Silver for rum and argues for seizing the schooner before reaching anchorage.",
@@ -230,17 +342,26 @@
           "told": { "from": "treasure-island/u0012" }
         },
         {
+          "id": "israel-hands/u0017-fore-companion",
+          "place": "The Fore Companion",
+          "label": "Down the fore companion",
+          "locator": "XVI",
+          "note": "Hands and the other five men go below together and turn back at the sight of Redruth.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
           "id": "israel-hands/hisp-02",
-          "place": "Forecastle",
+          "place": "Forward end of the gallery",
           "label": "Blocked from the stern below",
           "locator": "XVI",
-          "note": "Leading the five other forecastle mutineers down the fore companion to rush the loyalists from behind, Hands halts when Redruth bars the sparred passage.",
+          "note": "Hands and the five others go below. At the sight of Redruth guarding the gallery they turn back.",
           "refs": [11],
           "told": { "from": "treasure-island/u0017" }
         },
         {
           "id": "israel-hands/hisp-03",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Unjacketing the long brass nine",
           "locator": "XVII",
           "note": "With four deck mutineers, Flint’s former gunner strips the tarpaulin off the amidships swivel cannon and loads round-shot against the retreating boat.",
@@ -249,7 +370,7 @@
         },
         {
           "id": "israel-hands/hisp-04",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Drunken cabin brawl on watch",
           "locator": "XXIII",
           "note": "Left to guard the anchored schooner with O’Brien, Hands quarrels drunkenly behind the lighted stern windows until the schooner’s sudden yaw sends both men pounding up the companion ladder.",
@@ -257,20 +378,38 @@
           "told": { "from": "treasure-island/u0024" }
         },
         {
+          "id": "israel-hands/u0026-hispaniola",
+          "place": "The After-deck",
+          "label": "The lee after-deck",
+          "locator": "XXV",
+          "note": "Jim sees Hands slumped against the bulwarks on the lee after-deck beside the man in the red cap.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0026" }
+        },
+        {
           "id": "israel-hands/hisp-05",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Concealing the bloody dirk on deck",
-          "locator": "XXV; XXVI",
-          "note": "Feigning helplessness while piloting Jim into North Inlet, Hands crawls to the port scuppers, retrieves a bloody dirk from a rope coil, hides it inside his jacket, and lunges just before the keel grounds.",
+          "locator": "XXV · XXVI",
+          "note": "Hands crawls to a coil of rope in the scuppers and slips a bloody dirk inside his jacket.",
           "refs": [7, 8],
           "told": { "from": "treasure-island/u0026", "through": "treasure-island/u0027" }
         },
         {
-          "id": "israel-hands/hisp-06",
-          "place": "Mizzen cross-trees",
-          "label": "Shot off the mizzen shrouds",
+          "id": "israel-hands/u0027-hispaniola",
+          "place": "The Main-mast",
+          "label": "The feint at the mainmast",
           "locator": "XXVI",
-          "note": "Climbing a third of the way up the shrouds with the dagger in his teeth, Hands pins Jim’s shoulder before both pistols drop him dead into the bay.",
+          "note": "Hands closes on Jim and feints as the boy braces himself against the mainmast.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0027" }
+        },
+        {
+          "id": "israel-hands/hisp-06",
+          "place": "Mizzen shrouds",
+          "label": "Partway up the shrouds",
+          "locator": "XXVI",
+          "note": "Hands climbs a third of the way up, the dirk in his teeth. He throws it as Jim shoots. The break in the mast cuts through this last station, marked at its lower edge.",
           "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         }
@@ -279,15 +418,17 @@
     },
     {
       "name": "Captain Smollett",
-      "tint": "#2a6644",
       "time": "Bristol to Skeleton Island",
       "note": "Captain Smollett overhauls the schooner’s stowage in Bristol, commands from the enlarged deck companion, and covers the stern retreat into the jolly-boat.",
       "refs": [0, 1, 11, 12],
-      "stops": ["After-Cabin", "Fore Hold", "Powder Space", "Companion", "Main Deck", "The Jolly-Boat"],
+      "stops": [
+        "Hispaniola Cabin", "Hispaniola Fore Hold", "Powder Space Under the Cabin", "Hispaniola Companion",
+        "Hispaniola Deck", "The Jolly-Boat"
+      ],
       "visits": [
         {
           "id": "captain-smollett/hisp-01",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Demanding arms and retainers aft",
           "locator": "IX",
           "note": "Captain Smollett shuts the after-cabin door in Bristol and refuses to sail unless all powder, weapons, and loyal servants move into the stern.",
@@ -296,7 +437,7 @@
         },
         {
           "id": "captain-smollett/hisp-02",
-          "place": "Fore Hold",
+          "place": "Hispaniola Fore Hold",
           "label": "Clearing the forward hold",
           "locator": "IX",
           "note": "Standing watch over the reluctant crew, Smollett directs the hoisting of muskets, cutlasses, and powder kegs out of the fore-hold.",
@@ -305,7 +446,7 @@
         },
         {
           "id": "captain-smollett/hisp-03",
-          "place": "Powder Space",
+          "place": "Powder Space Under the Cabin",
           "label": "Stocking the stern powder space",
           "locator": "IX",
           "note": "Every cask of powder and spare firearm is locked beneath the after-cabin floor where the loyal officers can guard it against mutiny.",
@@ -314,16 +455,16 @@
         },
         {
           "id": "captain-smollett/hisp-04",
-          "place": "Companion",
+          "place": "Hispaniola Companion",
           "label": "Hammocks in the enlarged companion",
-          "locator": "IX; X",
+          "locator": "IX · X",
           "note": "Smollett and Mr. Arrow sling hammocks inside the widened low deck companion so both officers hold direct command over the stern and helm.",
           "refs": [0, 1],
           "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0011" }
         },
         {
           "id": "captain-smollett/hisp-05",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Thirty seconds to rally Gray",
           "locator": "XVI",
           "note": "Covering the deck with pistols at Skeleton Island, Smollett times wavering Abraham Gray for thirty seconds until the carpenter’s mate breaks aft.",
@@ -334,7 +475,7 @@
           "id": "captain-smollett/hisp-06",
           "place": "The Jolly-Boat",
           "label": "Shoving off from the stern counter",
-          "locator": "XVI; XVII",
+          "locator": "XVI · XVII",
           "note": "Dropping aboard the overloaded jolly-boat alongside Gray, Smollett pulls at the oars with Redruth while Livesey steers past the ebb tide and under cannon fire.",
           "refs": [11, 12],
           "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0018" }
@@ -344,33 +485,32 @@
     },
     {
       "name": "Dr. Livesey",
-      "tint": "#4e4280",
       "time": "Bristol to Skeleton Island",
       "note": "Dr. Livesey mediates the Bristol cabin dispute, quarters in the six stern berths, and ferries powder and provisions out the stern-port.",
       "refs": [0, 3, 11, 12],
-      "stops": ["After-Cabin", "Six Stern Berths", "Powder Space", "The Jolly-Boat"],
+      "stops": ["Hispaniola Cabin", "The Six Stern Berths", "Powder Space Under the Cabin", "The Jolly-Boat"],
       "visits": [
         {
           "id": "dr-livesey/hisp-01",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Backing Smollett in the cabin",
-          "locator": "IX; XII",
+          "locator": "IX · XII",
           "note": "Dr. Livesey calms the furious squire during the Bristol cabin dispute and later joins the quiet council counting seven loyalists against nineteen.",
           "refs": [0, 3],
           "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0013" }
         },
         {
           "id": "dr-livesey/hisp-02",
-          "place": "Six Stern Berths",
+          "place": "The Six Stern Berths",
           "label": "Fortifying the six stern berths",
-          "locator": "IX; XVI",
+          "locator": "IX · XVI",
           "note": "The doctor takes quarters with the squire’s retainers inside the six newly carved stern cabins isolated behind the port sparred passage.",
           "refs": [0, 11],
           "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0017" }
         },
         {
           "id": "dr-livesey/hisp-03",
-          "place": "Powder Space",
+          "place": "Powder Space Under the Cabin",
           "label": "Loading stores from the stern locker",
           "locator": "XVI",
           "note": "Before abandoning ship, Livesey helps pass pork, biscuit, powder, and four muskets out of the stern hold while sinking surplus weapons overboard.",
@@ -381,7 +521,7 @@
           "id": "dr-livesey/hisp-04",
           "place": "The Jolly-Boat",
           "label": "Rowing supplies out the stern-port",
-          "locator": "XVI; XVII",
+          "locator": "XVI · XVII",
           "note": "Climbing through the stern window into the jolly-boat, Livesey rows repeated provisioning runs ashore and keeps the final swamped boat steady.",
           "refs": [11, 12],
           "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0018" }
@@ -391,24 +531,23 @@
     },
     {
       "name": "Squire Trelawney",
-      "tint": "#7a3358",
       "time": "Bristol to Skeleton Island",
       "note": "Squire Trelawney yields command in the after-cabin, takes fair-weather watches on deck, and fires from the jolly-boat at the brass nine-pounder.",
       "refs": [0, 1, 3, 11, 12],
-      "stops": ["After-Cabin", "Six Stern Berths", "Main Deck", "The Jolly-Boat"],
+      "stops": ["Hispaniola Cabin", "The Six Stern Berths", "Hispaniola Deck", "The Jolly-Boat"],
       "visits": [
         {
           "id": "squire-trelawney/hisp-01",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Yielding command in the cabin",
-          "locator": "IX; XII",
+          "locator": "IX · XII",
           "note": "After bitterly resenting Smollett in Bristol, Squire Trelawney apologizes freely upon hearing Jim’s report and places every hand under the captain’s orders.",
           "refs": [0, 3],
           "told": { "from": "treasure-island/u0010", "through": "treasure-island/u0013" }
         },
         {
           "id": "squire-trelawney/hisp-02",
-          "place": "Six Stern Berths",
+          "place": "The Six Stern Berths",
           "label": "Quartering retainers in stern berths",
           "locator": "IX",
           "note": "Trelawney lodges Hunter, Joyce, Redruth, and Jim inside the fortified stern berths aft of the galley and forecastle.",
@@ -417,9 +556,9 @@
         },
         {
           "id": "squire-trelawney/hisp-03",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Easy-weather watches on deck",
-          "locator": "X; XVI",
+          "locator": "X · XVI",
           "note": "Following Mr. Arrow’s disappearance overboard, Trelawney takes mild-weather deck watches and later stands guard above the stern counter.",
           "refs": [1, 11],
           "told": { "from": "treasure-island/u0011", "through": "treasure-island/u0017" }
@@ -428,7 +567,7 @@
           "id": "squire-trelawney/hisp-04",
           "place": "The Jolly-Boat",
           "label": "Shooting at Hands from the boat",
-          "locator": "XVI; XVII",
+          "locator": "XVI · XVII",
           "note": "Balancing carefully in the overloaded jolly-boat, the squire fires his musket at Israel Hands beside the swivel gun, dropping another pirate.",
           "refs": [11, 12],
           "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0018" }
@@ -438,16 +577,15 @@
     },
     {
       "name": "Abraham Gray",
-      "tint": "#2b6782",
       "time": "Skeleton Island to North Inlet",
       "note": "Carpenter’s mate Abraham Gray breaks from five forecastle mutineers to join Smollett in the jolly-boat, later guarding the recaptured schooner.",
       "refs": [11, 12, 13, 14],
-      "stops": ["Forecastle", "Main Deck", "The Jolly-Boat", "After-Cabin"],
+      "stops": ["Forecastle rail", "Hispaniola Deck", "The Jolly-Boat", "Hispaniola’s Gigs"],
       "visits": [
         {
           "id": "abraham-gray/hisp-01",
-          "place": "Forecastle",
-          "label": "Breaking out of the forecastle",
+          "place": "Forecastle rail",
+          "label": "Breaking from the mutineers forward",
           "locator": "XVI",
           "note": "Huddled forward with five mutineers under a sail, Abraham Gray fights clear with a knife-slashed cheek at Captain Smollett’s call.",
           "refs": [11],
@@ -455,7 +593,7 @@
         },
         {
           "id": "abraham-gray/hisp-02",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Racing aft to the captain’s side",
           "locator": "XVI",
           "note": "Sprinting past the amidships swivel gun straight to the stern counter, Gray pledges himself to Smollett’s loyalist party.",
@@ -466,17 +604,17 @@
           "id": "abraham-gray/hisp-03",
           "place": "The Jolly-Boat",
           "label": "Warning of Hands’s gunnery skill",
-          "locator": "XVI; XVII",
+          "locator": "XVI · XVII",
           "note": "Aboard the overloaded jolly-boat, Gray warns the officers that Flint’s former gunner Israel Hands knows how to serve the brass nine-pounder.",
           "refs": [11, 12],
           "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0018" }
         },
         {
           "id": "abraham-gray/hisp-04",
-          "place": "After-Cabin",
-          "label": "Guarding the recaptured schooner",
-          "locator": "XXXIII; XXXIV",
-          "note": "After the hoard is recovered, Gray rows back to keep lone night guard aboard the Hispaniola while the gold bars are stowed aboard.",
+          "place": "Hispaniola’s Gigs",
+          "label": "Guarding the schooner at night",
+          "locator": "XXXIII · XXXIV",
+          "note": "Gray returns by gig to guard the schooner overnight. The exact station of his watch is unknown.",
           "refs": [13, 14],
           "told": { "from": "treasure-island/u0034", "through": "treasure-island/u0035" }
         }
@@ -485,15 +623,14 @@
     },
     {
       "name": "Tom Redruth",
-      "tint": "#6c5b22",
       "time": "Bristol to Skeleton Island",
       "note": "Tom Redruth holds the narrow port sparred gallery behind a mattress to block a rear rush before dropping into the retreating jolly-boat.",
       "refs": [0, 11, 12],
-      "stops": ["Six Stern Berths", "Sparred Gallery", "The Jolly-Boat"],
+      "stops": ["The Six Stern Berths", "Hispaniola Sparred Gallery", "The Jolly-Boat"],
       "visits": [
         {
           "id": "tom-redruth/hisp-01",
-          "place": "Six Stern Berths",
+          "place": "The Six Stern Berths",
           "label": "Quartered in the six stern berths",
           "locator": "IX",
           "note": "Squire Trelawney’s staunch gamekeeper takes one of the newly partitioned stern cabins as part of Smollett’s aft garrison.",
@@ -502,7 +639,7 @@
         },
         {
           "id": "tom-redruth/hisp-02",
-          "place": "Sparred Gallery",
+          "place": "Hispaniola Sparred Gallery",
           "label": "Guarding the port sparred gallery",
           "locator": "XVI",
           "note": "Stationed behind a mattress barricade with loaded muskets inside the narrow port passage, Redruth turns back six charging mutineers single-handed.",
@@ -513,7 +650,7 @@
           "id": "tom-redruth/hisp-03",
           "place": "The Jolly-Boat",
           "label": "Retreating into the stern jolly-boat",
-          "locator": "XVI; XVII",
+          "locator": "XVI · XVII",
           "note": "Holding the gallery until the last provisions pass through the stern-port, Redruth drops aboard the jolly-boat for the dash ashore.",
           "refs": [11, 12],
           "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0018" }
@@ -523,15 +660,14 @@
     },
     {
       "name": "O’Brien",
-      "tint": "#a43b2a",
       "time": "Anchor Watch to North Inlet",
       "note": "Red-capped O’Brien stands anchor watch with Israel Hands, brawls drunkenly inside the stern cabin, and dies beside the after-deck bulwarks.",
       "refs": [5, 7, 10],
-      "stops": ["Main Deck", "After-Cabin", "Main Deck"],
+      "stops": ["The After-deck", "Hispaniola Cabin", "The After-deck"],
       "visits": [
         {
           "id": "obrien/hisp-01",
-          "place": "Main Deck",
+          "place": "The After-deck",
           "label": "Anchor watch by the stern bulwarks",
           "locator": "XXII",
           "note": "Wearing his bright red night-cap, O’Brien leans over the stern bulwarks beside Israel Hands as Silver’s gig pulls for the swamp camp.",
@@ -540,7 +676,7 @@
         },
         {
           "id": "obrien/hisp-02",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Drunken brawl inside the stern cabin",
           "locator": "XXIII",
           "note": "Descending the companionway with Hands, O’Brien wrestles drunkenly over rum behind the lighted stern windows as the severed hawser sets them adrift.",
@@ -549,7 +685,7 @@
         },
         {
           "id": "obrien/hisp-03",
-          "place": "Main Deck",
+          "place": "The After-deck",
           "label": "Found dead on the lee after-deck",
           "locator": "XXV",
           "note": "Slain by Hands during the drifting night, O’Brien’s stiff corpse slides across the unswabbed after-deck planks until Jim heaves him into North Inlet.",
@@ -560,16 +696,93 @@
       "entity_id": "obrien"
     },
     {
+      "name": "John Hunter",
+      "time": "Skeleton Island",
+      "note": "Hunter watches for land with the doctor and later rows him ashore.",
+      "refs": [3, 4, 11],
+      "stops": ["Weather bow", "Hispaniola Cabin", "The Jolly-Boat"],
+      "visits": [
+        {
+          "id": "john-hunter/u0013-hispaniola",
+          "place": "Weather bow",
+          "label": "First sight of land",
+          "locator": "XII",
+          "note": "Jim joins Hunter and the doctor on the weather bow.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0013" }
+        },
+        {
+          "id": "john-hunter/u0014-hispaniola",
+          "place": "Hispaniola Cabin",
+          "label": "The council below",
+          "locator": "XIII",
+          "note": "The captain takes Hunter into his confidence before the boats go ashore.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "john-hunter/u0017-hispaniola",
+          "place": "The Jolly-Boat",
+          "label": "Looking for a landing",
+          "locator": "XVI",
+          "note": "Hunter takes the doctor ashore in the jolly-boat to look for a defensible position.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0017" }
+        }
+      ],
+      "entity_id": "john-hunter"
+    },
+    {
+      "name": "Job Anderson",
+      "time": "Bristol",
+      "note": "Job Anderson calls the men to the capstan and later pipes them on deck. Stevenson gives no second station for the boatswain.",
+      "refs": [1],
+      "stops": ["Hispaniola Deck"],
+      "visits": [
+        {
+          "id": "job-anderson/u0011-hispaniola",
+          "place": "Hispaniola Deck",
+          "label": "Weighing anchor",
+          "locator": "X",
+          "note": "The boatswain calls the men to the capstan. They weigh anchor to Silver’s song.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0011" }
+        }
+      ],
+      "entity_id": "job-anderson"
+    },
+    {
+      "name": "Dick Johnson",
+      "time": "Atlantic crossing",
+      "note": "Dick leaves the apple barrel with Silver’s key to fetch rum. The position of the keg is unknown.",
+      "refs": [2],
+      "stops": ["The Apple Barrel"],
+      "visits": [
+        {
+          "id": "dick-johnson/u0012-hispaniola",
+          "place": "The Apple Barrel",
+          "label": "Silver’s recruit",
+          "locator": "XI",
+          "note": "Beside the barrel, Silver wins Dick over with stories of his old shipmates.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0012" }
+        }
+      ],
+      "entity_id": "dick-johnson"
+    },
+    {
       "name": "Powder aft & the apple barrel",
       "major": true,
-      "tint": "#8a3c1f",
       "note": "Follows how Captain Smollett’s Bristol alterations turn the stern into a defensible citadel before Jim overhears Silver’s plot from the waist apple barrel.",
       "refs": [0, 1, 3, 11],
-      "stops": ["After-Cabin", "Powder Space", "Apple Barrel", "After-Cabin", "Sparred Gallery"],
+      "stops": [
+        "Hispaniola Cabin", "Powder Space Under the Cabin", "The Apple Barrel", "Hispaniola Cabin",
+        "Hispaniola Sparred Gallery"
+      ],
       "visits": [
         {
           "id": "hisp-mutiny/smollett-inspects",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Smollett confronts Trelawney in the cabin",
           "locator": "IX",
           "note": "Inside the after-cabin before sailing, Captain Smollett insists on moving powder and muskets out of the fore-hold into the space under the cabin and berthing all loyal retainers aft.",
@@ -578,7 +791,7 @@
         },
         {
           "id": "hisp-mutiny/shift-powder",
-          "place": "Powder Space",
+          "place": "Powder Space Under the Cabin",
           "label": "Shifting powder and arms aft",
           "locator": "IX",
           "note": "Hands haul powder kegs and arms down the main deck past the brass swivel gun into the stern locker while Smollett sends Silver and Jim forward to the galley.",
@@ -587,7 +800,7 @@
         },
         {
           "id": "hisp-mutiny/apple-barrel",
-          "place": "Apple Barrel",
+          "place": "The Apple Barrel",
           "label": "Overhearing Silver from the apple barrel",
           "locator": "X",
           "note": "After dusk Jim climbs inside the broached waist apple barrel and hears Silver lean against its staves, recounting his service under Flint and recruiting young Dick.",
@@ -596,7 +809,7 @@
         },
         {
           "id": "hisp-mutiny/cabin-council",
-          "place": "After-Cabin",
+          "place": "Hispaniola Cabin",
           "label": "Cabin council counts seven against nineteen",
           "locator": "XII",
           "note": "Below in the after-cabin, the officers tally seven faithful men against nineteen mutineers, protected from the forecastle only by the narrow port sparred gallery.",
@@ -605,8 +818,8 @@
         },
         {
           "id": "hisp-mutiny/gray-rallies",
-          "place": "Sparred Gallery",
-          "label": "Redruth holds gallery; Gray breaks aft",
+          "place": "Hispaniola Sparred Gallery",
+          "label": "Redruth bars the gallery",
           "locator": "XVI",
           "note": "After Tom Redruth holds the sparred gallery behind a mattress and drops into the jolly-boat, Captain Smollett calls forward and carpenter’s mate Abraham Gray breaks from five mutineers to join the stern party.",
           "refs": [11],
@@ -616,23 +829,22 @@
     },
     {
       "name": "Hawser, helm & mizzen cross-trees",
-      "tint": "#1e5470",
       "note": "Tracks Jim Hawkins’s solo recapture of the drifting schooner from the cut anchor cable at the bowsprit to the final pistol shot from the mizzen cross-trees.",
       "refs": [5, 6, 7, 8],
-      "stops": ["Ben Gunn’s Coracle", "Forecastle", "Main Deck", "Sparred Gallery", "Mizzen cross-trees"],
+      "stops": ["Ben Gunn’s Coracle", "The Bowsprit", "Hispaniola Deck", "The Fore Companion", "The Mizzen Cross-trees"],
       "visits": [
         {
           "id": "hisp-duel/cut-hawser",
           "place": "Ben Gunn’s Coracle",
           "label": "Severing the anchor hawser at night",
           "locator": "XXIII",
-          "note": "Paddling beside the bows at night, Jim severs the taut anchor hawser and peers through the lighted stern windows at Hands and O’Brien wrestling drunkenly inside the cabin.",
+          "note": "In the dark Jim cuts the anchor cable. As the schooner swings free, he sees the two watchmen struggling in the cabin.",
           "refs": [5],
           "told": { "from": "treasure-island/u0024" }
         },
         {
           "id": "hisp-duel/board-jib",
-          "place": "Forecastle",
+          "place": "The Bowsprit",
           "label": "Catching the overhanging jib-boom",
           "locator": "XXIV",
           "note": "Off Cape of the Woods, Jim catches the overhanging jib-boom as the yawing Hispaniola crushes Ben Gunn’s coracle beneath her bows.",
@@ -641,7 +853,7 @@
         },
         {
           "id": "hisp-duel/strike-flag",
-          "place": "Main Deck",
+          "place": "Hispaniola Deck",
           "label": "Striking the Jolly Roger on deck",
           "locator": "XXV",
           "note": "Finding O’Brien dead by the bulwarks and Hands wounded in the thigh, Jim hauls down the black Jolly Roger and throws it overboard.",
@@ -650,19 +862,19 @@
         },
         {
           "id": "hisp-duel/hidden-dirk",
-          "place": "Sparred Gallery",
+          "place": "The Fore Companion",
           "label": "Spying Hands concealing a bloody dirk",
           "locator": "XXVI",
-          "note": "Slipping off his shoes after clattering down the aft companion, Jim creeps through the sparred gallery to peer from the fore companion before fetching wine, watching Hands retrieve a bloody dirk from a rope coil and hide it inside his jacket.",
+          "note": "Jim takes off his shoes and creeps along the gallery. Looking out through the fore companion, he sees Hands conceal a bloody dirk.",
           "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         },
         {
           "id": "hisp-duel/cross-trees",
-          "place": "Mizzen cross-trees",
+          "place": "The Mizzen Cross-trees",
           "label": "Duel aloft on the mizzen cross-trees",
           "locator": "XXVI",
-          "note": "When the schooner grounds in North Inlet, Jim scrambles up the mizzen shrouds; Hands flings his dirk to pin Jim’s shoulder to the mast just as both pistols fire.",
+          "note": "Jim climbs the mizzen shrouds as the ship grounds. Hands throws the dirk just as Jim fires both pistols.",
           "refs": [8],
           "told": { "from": "treasure-island/u0027" }
         }
@@ -671,26 +883,24 @@
     {
       "name": "After-Cabin & Loyalist Garrison",
       "entity_id": "faithful-party",
-      "tint": "#2a5d7c",
       "note": "Officers and retainers quartered aft in the cabin, companion, and six stern berths before rallying Abraham Gray out of the forecastle.",
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14],
-      "stops": [
-        "After-Cabin", "Six Stern Berths", "Sparred Gallery", "Galley", "Forecastle", "Fore Hold", "Powder Space",
-        "Companion", "Main Deck", "Apple Barrel", "The Jolly-Boat"
-      ],
-      "members": ["Jim Hawkins", "Captain Smollett", "Dr. Livesey", "Squire Trelawney", "Abraham Gray", "Tom Redruth"]
+      "stops": ["Hispaniola Cabin", "The Six Stern Berths", "Hispaniola Sparred Gallery", "The Jolly-Boat"],
+      "members": [
+        "Jim Hawkins", "Captain Smollett", "Dr. Livesey", "Squire Trelawney", "Abraham Gray", "Tom Redruth",
+        "John Hunter"
+      ]
     },
     {
       "name": "Forecastle & Deck Mutineers",
       "entity_id": "mutineers",
-      "tint": "#9c3224",
       "note": "Long John Silver in the galley, Israel Hands at the amidships swivel gun and later piloting from the bulwarks, and the forecastle hands who seize the schooner.",
       "refs": [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12],
       "stops": [
-        "Hispaniola’s Gigs", "Main Deck", "Galley", "Apple Barrel", "Forecastle", "After-Cabin", "Main Deck",
-        "Mizzen cross-trees"
+        "Hispaniola Deck", "Hispaniola Galley", "The Apple Barrel", "The Fore Companion",
+        "Forward end of the gallery", "Hispaniola Deck", "Hispaniola Cabin", "The After-deck"
       ],
-      "members": ["Long John Silver", "Israel Hands", "O’Brien"]
+      "members": ["Long John Silver", "Israel Hands", "O’Brien", "Job Anderson", "Dick Johnson"]
     }
   ]
 }

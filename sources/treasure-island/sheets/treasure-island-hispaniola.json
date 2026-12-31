@@ -16,7 +16,7 @@
   "tier": "atlas",
   "canon_only": true,
   "idea": "An archival naval cutaway of the Hispaniola schooner from the stern powder space, after-cabin, six stern berths, port sparred gallery, galley, and forecastle up to the waist apple barrel, brass nine-pounder swivel gun, bowsprit, and mizzen cross-trees.",
-  "note": "The section runs forward from the stern. The plan locates the cut and the fittings to either side. Stevenson gives the burden and the use of the spaces. The hull takes its proportions from the draught of Spider, about 173 tons, scaled to the stated 200 tons. The internal divisions, rig and fittings are reconstructed.",
+  "note": "The section runs forward from the stern. The plan locates the cut and the fittings to either side. Stevenson gives the burden and the use of the spaces. The hull takes its proportions from the draught of Spider, about 173 tons, scaled to the stated 200 tons. The internal divisions, rig and fittings are reconstructed. The powder covers and the paths between stations are inferred. The small boats are marked at the ship where the crew board or leave.",
   "sources": [
     "ti-u0008",
     "ti-u0009",
@@ -217,6 +217,32 @@
         },
         {
           "itinerary_id": "treasure-island/obrien"
+        },
+        {
+          "itinerary_id": "treasure-island/john-hunter",
+          "time": "Skeleton Island",
+          "note": "Hunter watches for land with the doctor and later rows him ashore.",
+          "refs": [
+            "ti-u0013",
+            "ti-u0014",
+            "ti-u0017"
+          ]
+        },
+        {
+          "itinerary_id": "treasure-island/job-anderson",
+          "time": "Bristol",
+          "note": "Job Anderson calls the men to the capstan and later pipes them on deck. Stevenson gives no second station for the boatswain.",
+          "refs": [
+            "ti-u0011"
+          ]
+        },
+        {
+          "itinerary_id": "treasure-island/dick-johnson",
+          "time": "Atlantic crossing",
+          "note": "Dick leaves the apple barrel with Silver’s key to fetch rum. The position of the keg is unknown.",
+          "refs": [
+            "ti-u0012"
+          ]
         }
       ]
     }
@@ -265,7 +291,7 @@
         {
           "id": "hisp-duel/cut-hawser",
           "event_id": "ti-overhearing-cabin-quarrel-and-severi",
-          "note": "Paddling beside the bows at night, Jim severs the taut anchor hawser and peers through the lighted stern windows at Hands and O’Brien wrestling drunkenly inside the cabin."
+          "note": "In the dark Jim cuts the anchor cable. As the schooner swings free, he sees the two watchmen struggling in the cabin."
         },
         {
           "id": "hisp-duel/board-jib",
@@ -280,40 +306,34 @@
         {
           "id": "hisp-duel/hidden-dirk",
           "event_id": "ti-jim-spies-hands-hiding-a-bloody-dirk",
-          "note": "Slipping off his shoes after clattering down the aft companion, Jim creeps through the sparred gallery to peer from the fore companion before fetching wine, watching Hands retrieve a bloody dirk from a rope coil and hide it inside his jacket."
+          "note": "Jim takes off his shoes and creeps along the gallery. Looking out through the fore companion, he sees Hands conceal a bloody dirk."
         },
         {
           "id": "hisp-duel/cross-trees",
           "event_id": "ti-shrouds-standoff-thrown-dirk-and-hands",
-          "note": "When the schooner grounds in North Inlet, Jim scrambles up the mizzen shrouds; Hands flings his dirk to pin Jim’s shoulder to the mast just as both pistols fire."
+          "note": "Jim climbs the mizzen shrouds as the ship grounds. Hands throws the dirk just as Jim fires both pistols."
         }
       ]
     }
   ],
   "wording": {
     "captions": {
-      "ov-smollett-refit-label": "Smollett’s refit",
-      "ov-smollett-refit-note": "Powder shifted aft beneath the cabin, six stern berths, and Redruth’s barricaded sparred gallery.",
-      "ov-deck-stations-label": "Deck & duel stations",
-      "ov-deck-stations-note": "Bow hawser and jib-boom, stern tiller, waist gun and apple barrel, and mizzen cross-trees duel.",
       "lbl-cross-trees": "Mizzen cross-trees",
       "lbl-foremast": "Foremast",
       "lbl-bowsprit": "Bowsprit & jib-boom",
-      "about-bowsprit": "Overhanging forward spar and jib-boom projecting ahead of the bows; off Cape of the Woods, Jim leaps onto it as the yawing Hispaniola crushes Ben Gunn’s coracle.",
       "lbl-hawser": "Anchor hawser",
-      "lbl-swivel-gun": "Brass nine-pounder swivel gun",
-      "lbl-main-hold": "Main Hold & Ballast",
-      "lbl-scale": "200-ton schooner (schematic) · estimated proportions",
+      "lbl-swivel-gun": "Brass nine-pounder on a swivel",
+      "lbl-main-hold": "Main hold",
+      "lbl-scale": "Schooner of 200 tons",
       "lbl-companion": "Companion",
-      "lbl-apple-barrel": "Apple Barrel",
-      "lbl-main-deck": "Main Deck",
-      "lbl-after-cabin": "After-Cabin",
-      "lbl-stern-berths": "Six Stern Berths",
-      "lbl-sparred-gallery": "Sparred Gallery",
+      "lbl-apple-barrel": "Apple barrel",
+      "lbl-main-deck": "Main deck",
+      "lbl-after-cabin": "After cabin",
+      "lbl-sparred-gallery": "Sparred gallery",
       "lbl-galley": "Galley",
       "lbl-forecastle": "Forecastle",
-      "lbl-powder-space": "Powder Space",
-      "lbl-fore-hold": "Fore Hold",
+      "lbl-powder-space": "Powder space",
+      "lbl-fore-hold": "Fore hold",
       "brk-jim-ashore": "Ashore on Treasure Island, Ch. XIV–XXII",
       "brk-gray-return": "Ashore at the stockade, Ch. XVIII–XXXII",
       "brk-hands-watch": "After the stockade truce, Ch. XVIII–XXII",
@@ -344,13 +364,13 @@
       "v-jim-7-lbl": "Cutting the hawser from the coracle",
       "v-jim-7-note": "Drifting out at night in Ben Gunn’s hide skiff, Jim slices the taut anchor hawser strand by strand and glimpses Hands fighting O’Brien astern.",
       "v-jim-8-lbl": "Boarding over the overhanging jib-boom",
-      "v-jim-8-note": "Leaping onto the jib-boom as the schooner bears down and his jump stamps the coracle under water, Jim crawls onto the forecastle and finds O’Brien dead.",
+      "v-jim-8-note": "Jim catches the jib-boom as the schooner bears down. His leap drives the coracle under water.",
       "v-jim-9-lbl": "Foraging in the ransacked cabin",
-      "v-jim-9-note": "Slipping down the companion stairs into the mud-strewn cabin, Jim salvages brandy and biscuits (later returning to his chest for a silk handkerchief to bind Hands’s thigh).",
+      "v-jim-9-note": "Jim finds brandy and biscuits in the ransacked cabin. He later returns for a silk handkerchief to bind Hands’s thigh.",
       "v-jim-10-lbl": "Creeping down the sparred gallery",
-      "v-jim-10-note": "Removing his shoes below deck, Jim steals forward along the port sparred passage to peek from the fore companion as Hands pockets a bloody dirk.",
-      "v-jim-11-lbl": "Beaching shock at the helm",
-      "v-jim-11-note": "Guided into North Inlet, Jim dodges Hands’s dirk charge around the mainmast until the grounding hull throws both men into the port scuppers.",
+      "v-jim-10-note": "Jim has left his shoes in the cabin. He steals along the gallery to the forecastle ladder.",
+      "v-jim-11-lbl": "At bay by the mainmast",
+      "v-jim-11-note": "Jim braces himself against the mainmast. He dodges Hands until the grounding schooner throws them both into the scuppers.",
       "v-jim-12-lbl": "Duel on the mizzen cross-trees",
       "v-jim-12-note": "Scrambling up the mizzen shrouds to the cross-trees, Jim reprimes both pistols and shoots Hands dead just as the flung dagger pins his shoulder.",
       "v-jim-13-lbl": "Cutting halyards and wading ashore",
@@ -364,19 +384,19 @@
       "v-silver-4-lbl": "Studying the unmarked chart forward",
       "v-silver-4-note": "At the weather bow, Silver studies Captain Smollett’s unmarked copy of the island chart, hiding his sharp disappointment at the missing red crosses.",
       "v-silver-5-lbl": "Rowing the mutineers ashore in gigs",
-      "v-silver-5-note": "Silver takes the stern-sheets of the ship’s gigs at Skeleton Island, ferrying thirteen mutineers ashore while six remain aboard; days later, after the stockade fight, he leaves two watchmen on the schooner.",
+      "v-silver-5-note": "Silver takes the stern-sheets of one of the two gigs. Thirteen men go ashore and six stay aboard.",
       "v-hands-1-lbl": "Urging an early strike on deck",
       "v-hands-1-note": "Beside the waist apple barrel, veteran coxswain Israel Hands presses Silver for rum and argues for seizing the schooner before reaching anchorage.",
       "v-hands-2-lbl": "Blocked from the stern below",
-      "v-hands-2-note": "Leading the five other forecastle mutineers down the fore companion to rush the loyalists from behind, Hands halts when Redruth bars the sparred passage.",
+      "v-hands-2-note": "Hands and the five others go below. At the sight of Redruth guarding the gallery they turn back.",
       "v-hands-3-lbl": "Unjacketing the long brass nine",
       "v-hands-3-note": "With four deck mutineers, Flint’s former gunner strips the tarpaulin off the amidships swivel cannon and loads round-shot against the retreating boat.",
       "v-hands-4-lbl": "Drunken cabin brawl on watch",
       "v-hands-4-note": "Left to guard the anchored schooner with O’Brien, Hands quarrels drunkenly behind the lighted stern windows until the schooner’s sudden yaw sends both men pounding up the companion ladder.",
       "v-hands-5-lbl": "Concealing the bloody dirk on deck",
-      "v-hands-5-note": "Feigning helplessness while piloting Jim into North Inlet, Hands crawls to the port scuppers, retrieves a bloody dirk from a rope coil, hides it inside his jacket, and lunges just before the keel grounds.",
-      "v-hands-6-lbl": "Shot off the mizzen shrouds",
-      "v-hands-6-note": "Climbing a third of the way up the shrouds with the dagger in his teeth, Hands pins Jim’s shoulder before both pistols drop him dead into the bay.",
+      "v-hands-5-note": "Hands crawls to a coil of rope in the scuppers and slips a bloody dirk inside his jacket.",
+      "v-hands-6-lbl": "Partway up the shrouds",
+      "v-hands-6-note": "Hands climbs a third of the way up, the dirk in his teeth. He throws it as Jim shoots. The break in the mast cuts through this last station, marked at its lower edge.",
       "v-smollett-1-lbl": "Demanding arms and retainers aft",
       "v-smollett-1-note": "Captain Smollett shuts the after-cabin door in Bristol and refuses to sail unless all powder, weapons, and loyal servants move into the stern.",
       "v-smollett-2-lbl": "Clearing the forward hold",
@@ -405,14 +425,14 @@
       "v-trelawney-3-note": "Following Mr. Arrow’s disappearance overboard, Trelawney takes mild-weather deck watches and later stands guard above the stern counter.",
       "v-trelawney-4-lbl": "Shooting at Hands from the boat",
       "v-trelawney-4-note": "Balancing carefully in the overloaded jolly-boat, the squire fires his musket at Israel Hands beside the swivel gun, dropping another pirate.",
-      "v-gray-1-lbl": "Breaking out of the forecastle",
+      "v-gray-1-lbl": "Breaking from the mutineers forward",
       "v-gray-1-note": "Huddled forward with five mutineers under a sail, Abraham Gray fights clear with a knife-slashed cheek at Captain Smollett’s call.",
       "v-gray-2-lbl": "Racing aft to the captain’s side",
       "v-gray-2-note": "Sprinting past the amidships swivel gun straight to the stern counter, Gray pledges himself to Smollett’s loyalist party.",
       "v-gray-3-lbl": "Warning of Hands’s gunnery skill",
       "v-gray-3-note": "Aboard the overloaded jolly-boat, Gray warns the officers that Flint’s former gunner Israel Hands knows how to serve the brass nine-pounder.",
-      "v-gray-4-lbl": "Guarding the recaptured schooner",
-      "v-gray-4-note": "After the hoard is recovered, Gray rows back to keep lone night guard aboard the Hispaniola while the gold bars are stowed aboard.",
+      "v-gray-4-lbl": "Guarding the schooner at night",
+      "v-gray-4-note": "Gray returns by gig to guard the schooner overnight. The exact station of his watch is unknown.",
       "v-redruth-1-lbl": "Quartered in the six stern berths",
       "v-redruth-1-note": "Squire Trelawney’s staunch gamekeeper takes one of the newly partitioned stern cabins as part of Smollett’s aft garrison.",
       "v-redruth-2-lbl": "Guarding the port sparred gallery",
@@ -429,13 +449,74 @@
       "t1-s2-lbl": "Shifting powder and arms aft",
       "t1-s3-lbl": "Overhearing Silver from the apple barrel",
       "t1-s4-lbl": "Cabin council counts seven against nineteen",
-      "t1-s5-lbl": "Redruth holds gallery; Gray breaks aft",
+      "t1-s5-lbl": "Redruth bars the gallery",
       "t2-s1-lbl": "Severing the anchor hawser at night",
       "t2-s2-lbl": "Catching the overhanging jib-boom",
       "t2-s3-lbl": "Striking the Jolly Roger on deck",
       "t2-s4-lbl": "Spying Hands concealing a bloody dirk",
       "t2-s5-lbl": "Duel aloft on the mizzen cross-trees",
-      "section-line": "A–A′   Stern to bow, looking to port"
+      "section-line": "A–A′   Stern to bow, looking to port",
+      "lbl-after-deck": "After-deck",
+      "lbl-fore-companion": "Fore companion",
+      "lbl-tiller": "Tiller",
+      "lbl-main-mast": "Mainmast",
+      "lbl-berth": "Six berths, three to a side",
+      "lbl-upper": "Starboard  ·  deck",
+      "lbl-lower": "Port  ·  below deck",
+      "lbl-undercut": "Plan at the same scale",
+      "lbl-offsets": "Body plan",
+      "lbl-after": "Aft",
+      "lbl-forward": "Forward",
+      "lbl-sole": "Keel   0 ft",
+      "lbl-water": "Waterline   10.5 ft",
+      "lbl-hold": "Depth in hold",
+      "lbl-length": "Length on deck",
+      "lbl-breadth": "Extreme breadth",
+      "lbl-spacing": "Between masts",
+      "lbl-schedule": "Principal dimensions",
+      "lbl-estimates": "After Spider, Plymouth, 1796",
+      "lbl-proportion": "Spider’s 173 tons scaled to 200 by the cube root.",
+      "lbl-assumptions": "The rig, fittings and divisions are assumed.",
+      "lbl-mast-note": "The mainmast is taken to carry the mizzen cross-trees.",
+      "lbl-break": "34 ft omitted from both masts",
+      "lbl-tip": "Topmasts shown at the heel only",
+      "lbl-guide": "Assumed division",
+      "lbl-obscured": "Hidden edge",
+      "lbl-through": "Timber in section",
+      "lbl-beyond": "Beyond the cut",
+      "lbl-water-cask": "Water cask",
+      "lbl-chain": "Deadeyes",
+      "lbl-step": "Mast step",
+      "lbl-keelson": "Keelson",
+      "lbl-joint": "Scarf",
+      "lbl-foot": "ft",
+      "lbl-inch": "in",
+      "lbl-metres": "m",
+      "lbl-hatch": "Hatch",
+      "lbl-rudder": "Rudder",
+      "lbl-sternport": "Stern port",
+      "lbl-dishes": "Hanging dishes",
+      "lbl-light": "Lamp",
+      "lbl-cage": "Cage",
+      "lbl-frame": "Deck beam",
+      "lbl-shrouds": "Shrouds",
+      "lbl-boom": "Main boom",
+      "weather": "Weather bow",
+      "foredeck": "Forecastle rail",
+      "shrouds": "Mizzen shrouds",
+      "hunter-bow": "First sight of land",
+      "hunter-bow-note": "Jim joins Hunter and the doctor on the weather bow.",
+      "hunter-cabin": "The council below",
+      "hunter-cabin-note": "The captain takes Hunter into his confidence before the boats go ashore.",
+      "hunter-boat": "Looking for a landing",
+      "hunter-boat-note": "Hunter takes the doctor ashore in the jolly-boat to look for a defensible position.",
+      "anderson-deck": "Weighing anchor",
+      "anderson-deck-note": "The boatswain calls the men to the capstan. They weigh anchor to Silver’s song.",
+      "dick-barrel": "Silver’s recruit",
+      "dick-barrel-note": "Beside the barrel, Silver wins Dick over with stories of his old shipmates.",
+      "lbl-overall": "Length on deck    71.4 ft",
+      "ladder-foot": "Foot of the forecastle ladder",
+      "rush": "Forward end of the gallery"
     },
     "tells": {
       "lbl-swivel-gun": "long-nine-swivel-cannon",
@@ -488,21 +569,28 @@
       {
         "id": "smollett-security-refit",
         "label": "Smollett’s refit",
-        "note": "The arms and powder go aft beneath the cabin. The faithful hands berth close by.",
+        "note": "The dashed line follows the powder from the fore hold to the locker beneath the cabin. Hatching marks the new quarters and Redruth’s line of defence.",
         "place_ids": [
           "space-under-the-cabin",
           "six-stern-berths",
-          "hispaniola-sparred-gallery"
+          "hispaniola-sparred-gallery",
+          "fore-hold",
+          "companion"
         ]
       },
       {
         "id": "sea-adventure-combat-stations",
         "label": "The fight for the ship",
-        "note": "Jim boards from the coracle. Hands comes after him on deck and in the rigging.",
+        "note": "Follow Jim over the jib-boom and aft to the mainmast. Dots trace his detour below to spy on Hands. The two meet again in the rigging.",
         "place_ids": [
           "ben-gunns-handmade-boat",
           "hispaniola-deck",
-          "hispaniola-cabin"
+          "hispaniola-cabin",
+          "hispaniola-bowsprit",
+          "hispaniola-main-mast",
+          "hispaniola-mizzen-cross-trees",
+          "hispaniola-after-deck",
+          "hispaniola-fore-companion"
         ]
       }
     ],
