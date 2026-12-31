@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,949 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,951 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 5325 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -161,7 +161,7 @@ The reader’s **Links** view lets you inspect 5325 connections, including 270 j
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
 | [Tom Jones](#tom-jones) | chronicle | 1 book | 100 | 13 |
-| [Treasure Island](#treasure-island) | chronicle | 1 book | 135 | 30 |
+| [Treasure Island](#treasure-island) | chronicle | 1 book | 137 | 30 |
 | [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 55 | 7 |
 | [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 58 | 6 |
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
@@ -1688,9 +1688,9 @@ Events follow an ordinal narrative sequence from the old captain’s arrival at 
 
 Jim Hawkins narrates thirty-one chapters while Dr. Livesey narrates chapters sixteen through eighteen to cover the parallel boat evacuation from the Hispaniola to the stockade; both strands converge when Jim climbs the palisade.
 
-The exact year is blanked as 17—, while Treasure Island’s bearings are withheld because Flint’s bar silver and arms remain unlifted. Two minor textual inconsistencies occur: Pew arrives around three yet Bones cries six hours until ten, and chapter XXVII follows XVI.
+Jim leaves the year incomplete and withholds the island’s bearings because silver and arms remain buried. He places Pew’s arrival near three, though Bones counts six hours until ten. The chapter after XVI is headed XXVII in this edition. Counting the landing as day one puts the doctor’s dawn visit and the treasure hunt on day four, though Jim recalls the tow as four days earlier. He is unsure which night he heard the stranded men and gives no date for sailing home.
 
-[Source 1](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), I>) · [Source 3](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), III>) · [Source 6](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VI>) · [Source 7](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VII>) · [Source 11](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XI>) · [Source 16](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVI>) · [Source 17](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVII>) · [Source 18](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII>) · [Source 34](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIV>)
+Source 1 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), I · Source 3 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), III · Source 6 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VI · Source 7 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VII · Source 11 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XI · Source 13 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIII · Source 14 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVI · Source 17 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVII · Source 18 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII · Source 19 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIX · Source 25 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIV · Source 30 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXX · Source 33 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIII · Source 34 — Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIV
 
 <a id="tyrant-philosophers-gate"></a>
 ## [Days of Shattered Faith](../data/tyrant-philosophers-gate-timeline/geography.json)

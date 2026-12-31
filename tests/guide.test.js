@@ -160,6 +160,12 @@ test("companion chronology notes follow their sources without changing the origi
   assert.match(text, /<a id="story"><\/a>/);
   assert.ok(text.includes("Duration unknown.") && text.includes("[Source 2](<https://example.org/b>)"));
   assert.equal(companionNotes(text, [w]), text);
+  w.geography.standard = 4;
+  w.geography.sources[0] = "A printed edition, III";
+  w.geography.chronology.refs = [0, 1];
+  const printed = companionNotes(source, [w]);
+  assert.ok(printed.includes("Source 1 — A printed edition, III · [Source 2](<https://example.org/b>)"));
+  assert.equal(companionNotes(printed, [w]), printed);
   w.geography.chronology.refs = [];
   assert.throws(() => companionNotes(source, [w]), /Missing chronology evidence/);
 });

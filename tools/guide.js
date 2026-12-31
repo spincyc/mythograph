@@ -259,7 +259,12 @@ function companionNotes(source, timelines) {
     if (!c?.refs.length) throw Error("Missing chronology evidence for " + id);
     const anchor = timelineAnchor(w);
     const heading = `<a id="${anchor}"></a>\n## [${title}](../data/${id}/geography.json)`;
-    const citations = c.refs.map(n => `[Source ${n + 1}](<${g.sources[n]}>)`);
+    // A printed edition and a chapter are a citation, never a file address.
+    const citations = c.refs.map(n => {
+      const source = g.sources[n];
+      if (g.standard === 4 && !/^https?:\/\//i.test(source)) return `Source ${n + 1} — ${source}`;
+      return `[Source ${n + 1}](<${source}>)`;
+    });
     return [heading, c.basis, c.travel, c.uncertainty, citations.join(" · ")].filter(Boolean).join("\n\n");
   });
   const marker = "<!-- guide companion-timelines -->";

@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 165 timelines. Their 29,949 events and 5325 links each have a locator and at least one source. The 79 genealogies have 2796 cards and 642 named forms with context. Each card identifies a scene or passage and cites its evidence. The 261 analytical diagrams use 15 forms with 280 zoomable zones and 5544 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 165 timelines. Their 29,951 events and 5325 links each have a locator and at least one source. The 79 genealogies have 2796 cards and 642 named forms with context. Each card identifies a scene or passage and cites its evidence. The 261 analytical diagrams use 15 forms with 280 zoomable zones and 5544 indexed stops.
 
 <!-- /guide -->
 
@@ -209,7 +209,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
 | Tigana | [chronicle · 66](../data/tigana-timeline/geography.json) | [42 / 8 / 9](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
 | Tom Jones | [chronicle · 100](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
-| Treasure Island | [chronicle · 135](../data/treasure-island-timeline/geography.json) | [39 / 2 / 61](../data/treasure-island-company/geography.json) | — | — |
+| Treasure Island | [chronicle · 137](../data/treasure-island-timeline/geography.json) | [39 / 2 / 64](../data/treasure-island-company/geography.json) | — | — |
 | Days of Shattered Faith | [chronicle · 55](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
 | House of Open Wounds | [chronicle · 58](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
 | City of Last Chances | [chronicle · 58](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
