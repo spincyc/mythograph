@@ -363,7 +363,8 @@ const AtlasLabels = ((base) => {
       const lb = [cx - w, cy - h, cx + w, cy + h];
       labels.push(lb);
       const name = names.get(row.place);
-      const point = places.settlements[name] || places.estimates[name] || places.details[name];
+      // A second projection opens the same place. Routes retain the primary point.
+      const point = row.target || places.settlements[name] || places.estimates[name] || places.details[name];
       if (point) settlements.push({ name, display: text, x: point[0], y: point[1], kind: "illustrated", suppressMarker: true, bodyR: 0,
         label: { lb, ox: x - point[0], oy: y - point[1], anchor, fontSize: size, fits: true } });
     }

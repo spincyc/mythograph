@@ -31,10 +31,16 @@ test("both names of one stop can open it, without a duplicate label over the pla
   const group = { byId: { places: new Map([["door", { name: "South door" }]]) } };
   const sheet = { scope: { place_ids: ["door"] } };
   const rows = [20, 60].map((y) => ({ ...label, y, place: "door", text: "Door" }));
+  const second = { ...rows[1], projection: "plan", target: [20, 59] };
+  assert.throws(() => engraving([{ ...second, target: [0, -1] }], "test"));
+  assert.throws(() => engraving([{ ...second, projection: undefined }], "test"));
+  rows[1] = engraving([second], "test")[0];
   const places = engravedPlaces(group, sheet, { rows, positions: { door: [21, 23] } });
   const compiled = { ...places, settlements: { "South door": [21, 23] }, engraved: rows };
   const layout = labels.layout(c, compiled);
   assert.equal(layout.settlements.length, 2);
+  assert.equal(layout.settlements[1].y, 59);
+  assert.deepEqual(compiled.settlements["South door"], [21, 23]);
   assert.equal(layout.settlements[1].name, "South door");
   assert.ok(layout.settlements[1].label.lb[1] > 50);
   assert.equal(labels(c, compiled), "");

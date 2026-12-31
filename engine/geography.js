@@ -2991,7 +2991,10 @@ function geometry(spec, file, origin = file, options = {}) {
   if (geography.engraving) {
     const ids = new Set(Object.values(places.ids || {}));
     places.engraved = geography.engraving.filter((row) => row.text);
-    for (const row of places.engraved) if (row.place) expect(ids.has(row.place), at + ".engraving", "name of unknown place " + row.place);
+    for (const row of places.engraved) {
+      if (row.place) expect(ids.has(row.place), at + ".engraving", "name of unknown place " + row.place);
+      if (row.target) expect(geography.chart === "elevation", at + ".engraving", "only a second projection may relocate the point");
+    }
   }
   return { geography, land, places, passages };
 }

@@ -5,7 +5,7 @@ const pens = "paper land ink faint water deep blue wood ochre rust shade pale".s
 const materials = "timber plank stone brick iron earth sand rock".split(" ");
 const roles = "cut beyond hidden assumed joint ground level scale plan dimension contour index sounding shore water cover relief frame title key place leader".split(" ");
 const common = ["role", "material", "minZoom", "maxZoom", "opacity", "fill"];
-const lettering = [...common, "text", "place", "x", "y", "size", "weight", "italic", "ls", "anchor", "rotate"];
+const lettering = [...common, "text", "place", "projection", "target", "x", "y", "size", "weight", "italic", "ls", "anchor", "rotate"];
 const line = [...common, "d", "stroke", "sw", "dash"];
 
 function engraving(rows, at) {
@@ -23,6 +23,13 @@ function engraving(rows, at) {
     if (type) {
       string(row.text, loc + ".text");
       if (row.place !== undefined) string(row.place, loc + ".place");
+      if (row.target !== undefined || row.projection !== undefined) {
+        expect(row.place, loc, "a projected point needs a place");
+        choice(row.projection, loc + ".projection", ["plan", "section", "detail"]);
+        expect(list(row.target, loc + ".target").length === 2, loc, "expected a projected point");
+        number(row.target[0], loc + ".target[0]", 0, 1400);
+        number(row.target[1], loc + ".target[1]", 0, 960);
+      }
       number(row.x, loc + ".x", 0, 1400);
       number(row.y, loc + ".y", 0, 960);
       number(row.size, loc + ".size", 1, 180);
