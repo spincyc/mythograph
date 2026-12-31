@@ -62,8 +62,15 @@ const bearings = (c, make) => c.source("geography", (d) => {
 });
 
 const PLANTED = [
-  ["a set points outside its plate", (c) => c.source(`sheets/${FIRST}`, (d) => {
-    d.plate = { layers: [{ id: "here" }], sets: [{ id: "route", layer_ids: ["elsewhere"] }] };
+  ["a set pointing outside its plate", (c) => c.source(`sheets/${FIRST}`, (d) => {
+    d.plate = {
+      references: ["Inlet", "Bay"].map(title => ({ title, url: "https://example.org/" + title, take: "Spacing of soundings." })),
+      base: { shows: ["The harbour"], basis: "Measured from the survey." },
+      layers: [{ id: "here", label: "Landing" }],
+      sets: [{ id: "route", label: "Approach", layer_ids: ["elsewhere"] }],
+      depth: [{ from: 1, shows: "Coast" }, { from: 2, shows: "Soundings" }, { from: 4, shows: "Tides" }],
+      print: { format: "A1" },
+    };
   }), /"elsewhere", which is not in plate_layers/],
   ["a citation that does not exist", (c) => c.source("entities", (d) => (d.entities[0].refs = ["nope"])), /"nope", which is not in citations/],
   ["a sheet shows an unknown place", (c) => c.source(`sheets/${FIRST}`, (d) => d.scope.place_ids.push("nope")), /"nope", which is not in places/],
