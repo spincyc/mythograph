@@ -276,10 +276,25 @@ function accommodation(d) {
       line([[a, sole(a) + 0.64], [a + (a < x + w / 2 ? 1 : -1) * 0.64, sole(a) + 1.24]], 0.31, fine);
     }
   }
-  // Window beyond the centreline of the sternpost.
-  const win = [[1.44, first], [2.16, first], [2.16, last], [1.29, last]];
-  beyond(win, { ...close, sw: 0.5 });
-  for (const f of [1/3, 2/3]) seam([lerp(win[0], win[3], f), lerp(win[1], win[2], f)], fine);
+  // The open stern window lies beside the post, beyond the section.
+  // Profile the rebate and the projecting sill without cutting the post.
+  const win = [[1.38, first], [2.29, first], [2.17, last], [1.27, last]];
+  beyond(win, { sw: 0.92 });
+  for (const [z, dir, reach] of [[first, -1, 2.68], [last, 1, 2.48]]) {
+    const edge = z + dir * 0.24;
+    beyond([[1.21, z], [reach, z], [reach, z + dir * 0.11], [reach - 0.17, edge],
+      [1.21, edge]], { sw: 0.98 });
+    seam([[1.27, z + dir * 0.11], [reach, z + dir * 0.11]], close);
+    for (const j of [1.44, 2.12]) beyond(circle(j, z + dir * 0.12, 0.046, 9), { sw: 0.19, ...fine });
+  }
+  for (const f of [0.19, 0.64, 0.82]) {
+    line([lerp(win[0], win[1], f), lerp(win[3], win[2], f)], 0.39, f === 0.82 ? close : {});
+  }
+  for (const f of [0.17, 0.83]) {
+    const z = first + (last - first) * f;
+    beyond(rect(1.44, z - 0.12, 1.92, z + 0.12), { sw: 0.45, ...close });
+    seam([[1.63, z - 0.12], [1.63, z + 0.12]], fine);
+  }
 
   const [a, b, , height] = table, top = sole(b) + height;
   beyond(rect(a, top - 0.14, b, top), { ...close, sw: 0.62 });
@@ -540,6 +555,16 @@ function deckFittings(d) {
   }
 }
 
+// Carry a few offsets from the half-plan to the body curves even when
+// the page is seen whole. The numbers give distances, not frame counts.
+const matched = new Set([10, 25, 50, 65]);
+const stationMark = (d, at, label, st) => {
+  const [x, y] = label;
+  d.rule([at, [x, y + 3]], 0.56, { role: "plan" });
+  d.rule(circle(...at, 1.53, 12), 0.46, { closed: true, fill: "ink", role: "plan" });
+  d.text(d.feet(st), label, 11.3, { role: "dimension", italic: true });
+};
+
 function deckPlan(d) {
   const { L, B, beam, masts, stations, close, fine, line, assumed, beyond, cut, plan, point, text, rule } = d;
   const first = hull.counter.at(-1)[0], edge = hull.railBreadth;
@@ -585,7 +610,11 @@ function deckPlan(d) {
       rule([[p[0], a], [q[0], b]], 0.33, { stroke: "faint", opacity: 0.69, role: "plan" });
     trace([[x, e], [x, e - 0.46]], 0.7);
     trace([[x, -e], [x, -e + 0.46]], 0.7);
-    text(d.feet(x), [q[0], q[1] - 8], 6.2, { ...close, role: "dimension", italic: true });
+    const index = Math.round(x / d.k);
+    if (matched.has(index)) {
+      stationMark(d, q, index === 65 ? [q[0] + 12, q[1] - 19] : [q[0], q[1] - 10], x);
+    }
+    else text(d.feet(x), [q[0], q[1] - 8], 6.2, { ...close, role: "dimension", italic: true });
   }
   for (const side of sign) {
     trace(outline(side), 1.53);
@@ -684,7 +713,10 @@ function bodyPlan(d) {
       if (foot > hull.keel) line([[0, foot], curve[0]], 0.52);
       line([...curve, [side * beam(st), rail(st)]], st === aft.at(-1).x ? 1.11 : 0.55);
       const dx = (j > 4 ? j - 4 : 0) * 0.38;
-      text(d.feet(st), at(side * (beam(st) + dx), rail(st) + 0.54), 3.43,
+      if (matched.has(Math.round(st / d.k))) {
+        const q = at(side * beam(st), rail(st));
+        stationMark(d, q, [q[0] + (j === 1 ? 11 : -8), q[1] - (i ? 29 : 22)], st);
+      } else text(d.feet(st), at(side * (beam(st) + dx), rail(st) + 0.54), 3.43,
         { ...fine, rotate: -70, anchor: "start" });
     }
     for (const edge of [deck, rail]) line(set.map(p => [side * beam(p.x), edge(p.x)]), 0.88);
@@ -694,11 +726,13 @@ function bodyPlan(d) {
   name("offsets", [x, y + 26], 15, { ls: 2.5 });
 }
 
-// Place coordinates are for the section. The boats stand at their points of
-// embarkation when selected. No vessel is made part of the background.
+// Night travel is along the outside of the ship in plan. All other
+// stations, including the daylight boarding, are in section.
 function locations(d) {
-  const { deck, point, sole, masts } = d, [m] = masts;
+  const { deck, point, plan, sole, masts } = d, [m] = masts;
   const [barrel, , , h] = fittings.apple;
+  const [hawser] = lerp(fittings.hawse, fittings.hawser,
+    (fittings.hawse[1] - hull.water) / (fittings.hawse[1] - fittings.hawser[1]));
   return {
     "hispaniola": point(34, 4.8),
     "space-under-the-cabin": point(8.73, 7.51),
@@ -713,7 +747,7 @@ function locations(d) {
     "apple-barrel": point(barrel, deck(barrel) + h / 2),
     "jolly-boat": point(-4.37, hull.water),
     "hispaniolas-gigs": point(41.67, deck(41.67) + 1.12),
-    "ben-gunns-handmade-boat": point(...lerp(fittings.hawse, fittings.hawser, (fittings.hawse[1] - hull.water) / (fittings.hawse[1] - fittings.hawser[1]))),
+    "ben-gunns-handmade-boat": plan(hawser, -4.6),
     "hispaniola-bowsprit": point(...lerp(rig.jibBoom[0], rig.jibBoom[1], 0.36)),
     "hispaniola-fore-companion": point(53.36, deck(53.36) + 0.81),
     "hispaniola-main-mast": point(m.station, m.partner + 1.82),
@@ -808,7 +842,7 @@ function lettering(d, sectionLine, title) {
   inPlan("main-deck", plan(34, -6.31), 14.5, { ls: 2.13, maxZoom: arm });
   name("lower", [68, 596], 13.8, { ...left, ...italic, ls: 0.6 });
   name("upper", [68, 882], 13.8, { ...left, ...italic, ls: 0.6 });
-  name("undercut", [570, 921], 13.6, { ls: 2.4 });
+  name("undercut", [570, 930], 13, { ls: 1.4 });
 
   level(hull.water, 86.38, 71.25, measured("water", hull.water), { italic: true });
   level(0, 86.38, 60.8, measured("sole", 0));
@@ -831,7 +865,9 @@ function lettering(d, sectionLine, title) {
   name("boom", point(7.71, 25.92), 6.44, close);
   name("shrouds", point(17.18, 27.85), 6.11, { ...right, ...close });
   name("rudder", point(-4.12, 4.45), 6.28, { ...right, ...close });
-  name("sternport", point(2.64, 14.4), 3.66, { ...left, ...fine });
+  name("sternport", [48, 356], 11.4, left);
+  rule([[118, 352], [136, 352], point(1.93, 14.83)], 0.51);
+  rule(circle(...point(1.93, 14.83), 1.07, 10), 0.39, { closed: true, fill: "ink" });
   name("chain", point(58.19, 18.94), 3.5, { ...left, ...fine });
   name("frame", point(37.57, 12.19), 2.78, { ...fine, rotate: -90, anchor: "end" });
   const [apple, , barrel, height] = fittings.apple;

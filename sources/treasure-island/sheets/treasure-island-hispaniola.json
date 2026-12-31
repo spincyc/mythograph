@@ -16,7 +16,7 @@
   "tier": "atlas",
   "canon_only": true,
   "idea": "An archival naval cutaway of the Hispaniola schooner from the stern powder space, after-cabin, six stern berths, port sparred gallery, galley, and forecastle up to the waist apple barrel, brass nine-pounder swivel gun, bowsprit, and mizzen cross-trees.",
-  "note": "The section runs forward from the stern. The plan locates the cut and the fittings to either side. Stevenson gives the burden and the use of the spaces. The hull takes its proportions from the draught of Spider, about 173 tons, scaled to the stated 200 tons. The internal divisions, rig and fittings are reconstructed. The powder covers and the paths between stations are inferred. The small boats are marked at the ship where the crew board or leave.",
+  "note": "The section runs forward from the stern. The plan locates the cut and the fittings to either side. Stevenson gives the burden and the use of the spaces. The hull takes its proportions from the draught of Spider, about 173 tons, scaled to the stated 200 tons. The internal divisions, rig and fittings are reconstructed. The powder covers and the paths between stations are inferred. The plan shows Jim’s night passage astern, here assumed to starboard. His drift offshore lies beyond the sheet. The section resumes next day as he leaps from the swell. Its height is estimated.",
   "sources": [
     "ti-u0008",
     "ti-u0009",
@@ -111,6 +111,10 @@
       "ti-sinking-surplus-arms-rallying-abraham-gray",
       "ti-hands-unjackets-the-long-nine-trelaw",
       "ti-overhearing-cabin-quarrel-and-severi",
+      "ti-drifting-in-the-coracle-and-partiall",
+      "ti-peeking-into-cabin-fight-as-ship-swe",
+      "ti-watchmen-wake-too-late-narrator-sleeps",
+      "ti-sighting-and-chasing-the-unsteered-h",
       "ti-schooner-charges-down-coracle-as-nar",
       "ti-hawkins-boards-deck-and-finds-obrien",
       "ti-foraging-in-the-ransacked-cabin-and",
@@ -166,7 +170,7 @@
           "itinerary_id": "treasure-island/jim-hawkins",
           "major": true,
           "time": "Bristol to North Inlet",
-          "note": "Jim Hawkins moving from cabin and galley to the waist apple barrel, later cutting the anchor hawser, climbing aboard over the jib-boom, foraging in the ransacked cabin, and ascending the mizzen shrouds above Israel Hands.",
+          "note": "Jim overhears Silver from the apple barrel. Later he cuts the hawser at night and peers through the stern window. Next day he catches the jib-boom and eventually climbs the mizzen shrouds to escape Hands.",
           "refs": [
             "ti-u0010",
             "ti-u0012",
@@ -286,12 +290,29 @@
       "id": "hisp-hands-duel",
       "work_id": "treasure-island",
       "name": "Hawser, helm & mizzen cross-trees",
-      "note": "Tracks Jim Hawkins’s solo recapture of the drifting schooner from the cut anchor cable at the bowsprit to the final pistol shot from the mizzen cross-trees.",
+      "note": "By night Jim works his way from the hawser to the stern window. After a drift offshore he catches the jib-boom next day and fights Hands for the schooner.",
       "stops": [
         {
           "id": "hisp-duel/cut-hawser",
           "event_id": "ti-overhearing-cabin-quarrel-and-severi",
-          "note": "In the dark Jim cuts the anchor cable. As the schooner swings free, he sees the two watchmen struggling in the cabin."
+          "note": "Jim fears the recoil will overturn the coracle. When a puff of wind slackens the hawser, he cuts all but two strands. He waits for slack again before cutting those.",
+          "refs": [
+            "ti-u0024"
+          ]
+        },
+        {
+          "id": "hisp-duel/stern-window",
+          "event_id": "ti-peeking-into-cabin-fight-as-ship-swe",
+          "note": "Jim pushes the coracle astern and catches a trailing cord. He pulls himself up to the cabin window and sees the watchmen struggling. The ebb sweeps him out to sea."
+        },
+        {
+          "id": "hisp-duel/next-day",
+          "event_id": "ti-schooner-charges-down-coracle-as-nar",
+          "note": "After drifting offshore overnight Jim sights the schooner again. He paddles after her until a gust sends her straight at him. A swell brings the spar within reach.",
+          "refs": [
+            "ti-u0024",
+            "ti-u0025"
+          ]
         },
         {
           "id": "hisp-duel/board-jib",
@@ -361,10 +382,10 @@
       "v-jim-5-note": "Summoned aft over Spanish wine and raisins, Jim reports every word of Silver’s conspiracy as the officers count seven honest hands against nineteen.",
       "v-jim-6-lbl": "Slipping ashore in the lead gig",
       "v-jim-6-note": "When Smollett grants shore leave at Skeleton Island, Jim drops into the fore-sheets of the lighter lead gig and bolts into the coastal thicket.",
-      "v-jim-7-lbl": "Cutting the hawser from the coracle",
-      "v-jim-7-note": "Drifting out at night in Ben Gunn’s hide skiff, Jim slices the taut anchor hawser strand by strand and glimpses Hands fighting O’Brien astern.",
+      "v-jim-7-lbl": "Two cuts in the slack hawser",
+      "v-jim-7-note": "Jim fears the recoil will overturn the coracle. When a puff of wind slackens the hawser, he cuts all but two strands. He waits for slack again before cutting those.",
       "v-jim-8-lbl": "Boarding over the overhanging jib-boom",
-      "v-jim-8-note": "Jim catches the jib-boom as the schooner bears down. His leap drives the coracle under water.",
+      "v-jim-8-note": "Jim leaps as the jib-boom passes overhead. He catches it with one hand and hears the schooner strike his coracle.",
       "v-jim-9-lbl": "Foraging in the ransacked cabin",
       "v-jim-9-note": "Jim finds brandy and biscuits in the ransacked cabin. He later returns for a silk handkerchief to bind Hands’s thigh.",
       "v-jim-10-lbl": "Creeping down the sparred gallery",
@@ -463,7 +484,7 @@
       "lbl-berth": "Six berths, three to a side",
       "lbl-upper": "Starboard  ·  deck",
       "lbl-lower": "Port  ·  below deck",
-      "lbl-undercut": "Plan at the same scale",
+      "lbl-undercut": "Plan at the same scale   ·   Stations in feet from aft",
       "lbl-offsets": "Body plan",
       "lbl-after": "Aft",
       "lbl-forward": "Forward",
@@ -494,7 +515,7 @@
       "lbl-metres": "m",
       "lbl-hatch": "Hatch",
       "lbl-rudder": "Rudder",
-      "lbl-sternport": "Stern port",
+      "lbl-sternport": "Stern window",
       "lbl-dishes": "Hanging dishes",
       "lbl-light": "Lamp",
       "lbl-cage": "Cage",
@@ -516,7 +537,16 @@
       "dick-barrel-note": "Beside the barrel, Silver wins Dick over with stories of his old shipmates.",
       "lbl-overall": "Length on deck    71.4 ft",
       "ladder-foot": "Foot of the forecastle ladder",
-      "rush": "Forward end of the gallery"
+      "rush": "Forward end of the gallery",
+      "v-stern-lbl": "At the stern window by night",
+      "v-stern-note": "Jim pushes the coracle astern and catches a trailing cord. He pulls himself up to the cabin window and sees the watchmen struggling. The ebb sweeps him out to sea.",
+      "v-swell-lbl": "Under the bows next day",
+      "v-swell-note": "After drifting offshore overnight Jim sights the schooner again. He paddles after her until a gust sends her straight at him. A swell brings the spar within reach.",
+      "brk-drift": "Overnight drift offshore, Ch. XXIII–XXIV",
+      "astern": "Coracle at the stern window",
+      "swell": "Coracle on the swell",
+      "night": "Night",
+      "day": "Next day"
     },
     "tells": {
       "lbl-swivel-gun": "long-nine-swivel-cannon",
@@ -569,7 +599,7 @@
       {
         "id": "smollett-security-refit",
         "label": "Smollett’s refit",
-        "note": "The dashed line follows the powder from the fore hold to the locker beneath the cabin. Hatching marks the new quarters and Redruth’s line of defence.",
+        "note": "Dashes follow the powder aft. Hatching marks the new berths and the gallery Redruth guards.",
         "place_ids": [
           "space-under-the-cabin",
           "six-stern-berths",
@@ -581,7 +611,7 @@
       {
         "id": "sea-adventure-combat-stations",
         "label": "The fight for the ship",
-        "note": "Follow Jim over the jib-boom and aft to the mainmast. Dots trace his detour below to spy on Hands. The two meet again in the rigging.",
+        "note": "Night in plan, from hawser to stern window. Jim drifts offshore. Next day in section he leaps from the swell to the jib-boom.",
         "place_ids": [
           "ben-gunns-handmade-boat",
           "hispaniola-deck",

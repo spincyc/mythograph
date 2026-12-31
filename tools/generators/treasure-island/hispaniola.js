@@ -64,7 +64,10 @@ const SOLO_ROUTES = [
       { visit: "u0013-weather-bow", pid: "weather" },
       { pid: "hispaniola-cabin", lblKey: "v-jim-5-lbl", noteKey: "v-jim-5-note", refs: ["ti-u0013", "ti-u0014"] },
       { pid: "hispaniolas-gigs", lblKey: "v-jim-6-lbl", noteKey: "v-jim-6-note", refs: ["ti-u0014"] },
-      { pid: "ben-gunns-handmade-boat", lblKey: "v-jim-7-lbl", noteKey: "v-jim-7-note", refs: ["ti-u0024", "ti-u0025"] },
+      { pid: "ben-gunns-handmade-boat", lblKey: "v-jim-7-lbl", noteKey: "v-jim-7-note", refs: ["ti-u0024"] },
+      { visit: "u0024-ben-gunns-handmade-boat-3", pid: "astern", lblKey: "v-stern-lbl", noteKey: "v-stern-note" },
+      { visit: "u0025-ben-gunns-handmade-boat", pid: "swell", lblKey: "v-swell-lbl", noteKey: "v-swell-note",
+        refs: ["ti-u0024", "ti-u0025"] },
       { pid: "hispaniola-bowsprit", lblKey: "v-jim-8-lbl", noteKey: "v-jim-8-note", refs: ["ti-u0025", "ti-u0026"] },
       { visit: "u0026-forecastle", pid: "foredeck" },
       { visit: "u0026-main-mast" },
@@ -210,6 +213,8 @@ const TOUR_STOP_SPEC = {
   "hisp-mutiny/cabin-council": { pid: "hispaniola-cabin", lbl: "t1-s4-lbl" },
   "hisp-mutiny/gray-rallies": { pid: "hispaniola-sparred-gallery", lbl: "t1-s5-lbl" },
   "hisp-duel/cut-hawser": { pid: "ben-gunns-handmade-boat", lbl: "t2-s1-lbl" },
+  "hisp-duel/stern-window": { pid: "astern", lbl: "v-stern-lbl" },
+  "hisp-duel/next-day": { pid: "swell", lbl: "v-swell-lbl" },
   "hisp-duel/board-jib": { pid: "hispaniola-bowsprit", lbl: "t2-s2-lbl" },
   "hisp-duel/strike-flag": { pid: "hispaniola-deck", lbl: "t2-s3-lbl" },
   "hisp-duel/hidden-dirk": { pid: "hispaniola-fore-companion", lbl: "t2-s4-lbl" },
@@ -228,7 +233,7 @@ const mast = "hispaniola-main-mast", trees = "hispaniola-mizzen-cross-trees", ji
 // Keep the side of the ship and the real landings of the two ladders in
 // feet until the last projection. A passage that leaves the page is broken.
 function connections(plate) {
-  const { point, deck: sheer, sole, rail, masts: [main], aloft } = plate;
+  const { point, plan, beam, deck: sheer, sole, rail, masts: [main], aloft } = plate;
   const p = (x, z) => round(point(x, z));
   const top = x => p(x, sheer(x) + 1.47);
   const lower = x => p(x, (x < spaces.gallery[1] ? sole(x) : spaces.forwardSole) + 1.62);
@@ -242,6 +247,8 @@ function connections(plate) {
   // Jim's first arrival is above the forward quarters, and Hands never
   // reaches the cross-trees. The omitted part of the rig contains his stop.
   const extra = {
+    astern: [coracle, round(plan(-7.95, -2.95))],
+    swell: [coracle, p(93.06, structure.water + 4.26)],
     weather: [deck, top(66.41)],
     foredeck: [forecastle, top(63.17)],
     "ladder-foot": [forecastle, lower(c)],
@@ -249,7 +256,14 @@ function connections(plate) {
     shrouds: [mast, shroud(low)],
   };
   const ascent = [p(main.chains[1], rail(main.chains[1]) + 1.27), shroud(low), shroud(high)];
-  const board = [p(80, structure.water), p(86.86, structure.water + 0.54), p(87.31, 21.62)];
+  // The ebb takes the coracle down the outside of the ship. Plan is
+  // the only view that shows this turn without crossing the hold.
+  const along = [68, 65, 61, 56, 51, 45, 40, 35, 30, 25, 20, 15, 10, 5, 0, -4.7]
+    .map(x => round(plan(x, -beam(x) - 1.73)));
+  along.push(round(plan(-6.68, -5.25)), round(plan(-7.73, -4.13)));
+  // Only the capture of the spar is projected in profile. The intervening
+  // drift at sea has neither station nor bearing on this sheet.
+  const board = [p(89.43, 14.86), p(88.52, 20.61)];
   const spar = [p(...rig.jibBoom[0]), p(71.6, 18.04), top(66.39)];
   const stern = [p(1.65, 13.77), p(-2.92, 13.68)];
   const locker = (structure.beamStations[2] + structure.beamStations[3]) / 2;
@@ -272,7 +286,9 @@ function connections(plate) {
   connect("weather", deck, top(53.86), top(45));
   connect(deck, gigs, top(39.12));
   connect(gigs, coracle, "brk-jim-ashore");
-  connect(coracle, jib, ...board);
+  connect(coracle, "astern", ...along);
+  connect("astern", "swell", "brk-drift");
+  connect("swell", jib, ...board);
   connect(jib, "foredeck", ...spar);
   connect("foredeck", mast, top(52.5), top(39), top(32));
   connect(mast, cabin, top(19.45), ...down);
@@ -319,18 +335,18 @@ function connections(plate) {
     const via = track.get(from + "/" + to);
     if (!via?.length) throw Error("Missing passage " + from + " to " + to);
     if (typeof via[0] === "string") return { break: via[0] };
-    const embarking = [boat, gigs, coracle].some(id => from === id || to === id);
+    const embarking = [boat, gigs, coracle, "swell"].some(id => from === id || to === id);
     return { mode: embarking ? "sea" : "land", via };
   };
-  return { extra, passage, board, spar, ascent, cargo, top, lower };
+  return { extra, passage, along, board, spar, ascent, cargo, top, lower };
 }
 
 function layers(sheet, plate, paths) {
-  const { point, plan, positions, sole, bottom } = plate;
-  const { board, spar, ascent, cargo, top, lower } = paths;
+  const { point, plan, positions, sole, bottom, deck: sheer } = plate;
+  const { along, board, spar, ascent, cargo, top, lower, extra } = paths;
   const { locker, berths: beds, berthInboard, berthLength, galleryInner, galleryBreadth } = spaces;
   const p = (x, z) => round(point(x, z));
-  const at = id => round(positions[id]);
+  const at = id => round(positions[id] || extra[id][1]);
   const area = (points, hatch = "diag") => ({ points: points.map(round), hatch, opacity: 0.24 });
   const line = (points, width, dash) => ({ points: points.map(round), width, ...(dash ? { dash } : {}) });
   const mark = (at, kind) => ({ at: round(at), r: 4.1, kind });
@@ -358,22 +374,39 @@ function layers(sheet, plate, paths) {
     ],
     lines: [
       line([foreStore, ...cargo, aftStore], 2.25, [6, 3]),
-      line([lower(a), lower(33.6), lower(b)], 2.2),
+      line([p(a, sole(a) + 2.63), p(33.6, 10.85), p(b, spaces.forwardSole + 2.63)], 2.2),
       line([plan(a+0.35, galleryInner), plan(a+0.35, galleryInner+galleryBreadth)], 3.8),
     ],
     markers: [mark(at(companion), "diamond"), mark(foreStore, "diamond"), mark(aftStore, "diamond")],
   };
+  // Give the long deck routes two distinct heights and separate their
+  // returns at the foot of the fore ladder, even in a monochrome impression.
+  const across = x => p(x, sheer(x) + 2.86);
+  const title = key => sheet.wording.captions[key];
+  // Show the crest under the estimated point of the leap. Keep the
+  // offshore interval empty between the night and daylight tracks.
+  const [sx, sy] = at("swell");
+  const wave = (w, h, fall) => ({
+    ...line([[sx - w, sy + h + fall], [sx, sy + h], [sx + w, sy + h + fall]], 1.19, [44, 1]),
+    smooth: true,
+  });
   const fight = {
-    ...header("sea-adventure-combat-stations"), kind: "front",
+    ...header("sea-adventure-combat-stations"), kind: "current",
     lines: [
-      line([p(...fittings.hawse), at(coracle)], 3.4),
-      line([at(coracle), ...board, at(jib), ...spar, top(52), top(42), at(deck), at(mast)], 2.55, [13, 2]),
+      line([plan(plate.L - structure.railBreadth, -2.04), at(coracle)], 2.9),
+      line([at(coracle), ...along, at("astern")], 2.55, [10, 4]),
+      wave(20, 5.4, 4.02), wave(12, 9.67, 2.36),
+      line([at("swell"), ...board, at(jib), ...spar, across(59), across(52), across(42), across(35), across(26), at(mast)], 2.55, [13, 2]),
       line([lower(6.3), lower(spaces.ladderAft[0]), lower(spaces.gallery[0]), lower(33.6),
-        lower(spaces.gallery[1]), lower(spaces.ladderFore[0]), at(ladder)], 2.2, [2, 3]),
-      line([at(aft), top(15), at(mast), ascent[0], ascent[1]], 2.65),
+        lower(spaces.gallery[1]), lower(spaces.ladderFore[0] - 0.96), p(spaces.ladderFore[1] - 1.33, sheer(spaces.ladderFore[1]) + 0.33), at(ladder)], 2.2, [2, 3]),
+      line([at(aft), across(15), across(20), at(mast), ascent[0], ascent[1]], 2.65),
       line([ascent[2], at(trees)], 2.65),
     ],
-    markers: [coracle, jib, aft, mast, trees, ladder].map(id => mark(at(id), "ring")),
+    markers: [
+      ...[coracle, jib, aft, mast, trees, ladder].map(id => mark(at(id), "ring")),
+      { ...mark(at("astern"), "ring"), label: title("night") },
+      { ...mark(at("swell"), "ring"), label: title("day") },
+    ],
   };
   return [refit, fight];
 }

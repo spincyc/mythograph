@@ -25,7 +25,7 @@
       "name": "Jim Hawkins",
       "major": true,
       "time": "Bristol to North Inlet",
-      "note": "Jim Hawkins moving from cabin and galley to the waist apple barrel, later cutting the anchor hawser, climbing aboard over the jib-boom, foraging in the ransacked cabin, and ascending the mizzen shrouds above Israel Hands.",
+      "note": "Jim overhears Silver from the apple barrel. Later he cuts the hawser at night and peers through the stern window. Next day he catches the jib-boom and eventually climbs the mizzen shrouds to escape Hands.",
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
       "stops": [
         "Hispaniola Cabin",
@@ -36,6 +36,8 @@
         "Hispaniola Cabin",
         "Hispaniola’s Gigs",
         "Ben Gunn’s Coracle",
+        "Coracle at the stern window",
+        "Coracle on the swell",
         "The Bowsprit",
         "Forecastle rail",
         "The Main-mast",
@@ -118,9 +120,27 @@
         {
           "id": "jim-hawkins/hisp-07",
           "place": "Ben Gunn’s Coracle",
-          "label": "Cutting the hawser from the coracle",
-          "locator": "XXIII · XXIV",
-          "note": "Drifting out at night in Ben Gunn’s hide skiff, Jim slices the taut anchor hawser strand by strand and glimpses Hands fighting O’Brien astern.",
+          "label": "Two cuts in the slack hawser",
+          "locator": "XXIII",
+          "note": "Jim fears the recoil will overturn the coracle. When a puff of wind slackens the hawser, he cuts all but two strands. He waits for slack again before cutting those.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0024" }
+        },
+        {
+          "id": "jim-hawkins/u0024-ben-gunns-handmade-boat-3",
+          "place": "Coracle at the stern window",
+          "label": "At the stern window by night",
+          "locator": "XXIII",
+          "note": "Jim pushes the coracle astern and catches a trailing cord. He pulls himself up to the cabin window and sees the watchmen struggling. The ebb sweeps him out to sea.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0024" }
+        },
+        {
+          "id": "jim-hawkins/u0025-ben-gunns-handmade-boat",
+          "place": "Coracle on the swell",
+          "label": "Under the bows next day",
+          "locator": "XXIV",
+          "note": "After drifting offshore overnight Jim sights the schooner again. He paddles after her until a gust sends her straight at him. A swell brings the spar within reach.",
           "refs": [5, 6],
           "told": { "from": "treasure-island/u0024", "through": "treasure-island/u0025" }
         },
@@ -129,7 +149,7 @@
           "place": "The Bowsprit",
           "label": "Boarding over the overhanging jib-boom",
           "locator": "XXIV · XXV",
-          "note": "Jim catches the jib-boom as the schooner bears down. His leap drives the coracle under water.",
+          "note": "Jim leaps as the jib-boom passes overhead. He catches it with one hand and hears the schooner strike his coracle.",
           "refs": [6, 7],
           "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
         },
@@ -829,18 +849,39 @@
     },
     {
       "name": "Hawser, helm & mizzen cross-trees",
-      "note": "Tracks Jim Hawkins’s solo recapture of the drifting schooner from the cut anchor cable at the bowsprit to the final pistol shot from the mizzen cross-trees.",
+      "note": "By night Jim works his way from the hawser to the stern window. After a drift offshore he catches the jib-boom next day and fights Hands for the schooner.",
       "refs": [5, 6, 7, 8],
-      "stops": ["Ben Gunn’s Coracle", "The Bowsprit", "Hispaniola Deck", "The Fore Companion", "The Mizzen Cross-trees"],
+      "stops": [
+        "Ben Gunn’s Coracle", "Coracle at the stern window", "Coracle on the swell", "The Bowsprit",
+        "Hispaniola Deck", "The Fore Companion", "The Mizzen Cross-trees"
+      ],
       "visits": [
         {
           "id": "hisp-duel/cut-hawser",
           "place": "Ben Gunn’s Coracle",
           "label": "Severing the anchor hawser at night",
           "locator": "XXIII",
-          "note": "In the dark Jim cuts the anchor cable. As the schooner swings free, he sees the two watchmen struggling in the cabin.",
+          "note": "Jim fears the recoil will overturn the coracle. When a puff of wind slackens the hawser, he cuts all but two strands. He waits for slack again before cutting those.",
           "refs": [5],
           "told": { "from": "treasure-island/u0024" }
+        },
+        {
+          "id": "hisp-duel/stern-window",
+          "place": "Coracle at the stern window",
+          "label": "At the stern window by night",
+          "locator": "XXIII",
+          "note": "Jim pushes the coracle astern and catches a trailing cord. He pulls himself up to the cabin window and sees the watchmen struggling. The ebb sweeps him out to sea.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0024" }
+        },
+        {
+          "id": "hisp-duel/next-day",
+          "place": "Coracle on the swell",
+          "label": "Under the bows next day",
+          "locator": "XXIV",
+          "note": "After drifting offshore overnight Jim sights the schooner again. He paddles after her until a gust sends her straight at him. A swell brings the spar within reach.",
+          "refs": [5, 6],
+          "told": { "from": "treasure-island/u0024", "through": "treasure-island/u0025" }
         },
         {
           "id": "hisp-duel/board-jib",
