@@ -1,69 +1,660 @@
 {
   "settlements": {
-    "London": { "at": "London", "offset": [12, -13], "kind": "capital", "major": true },
-    "Paris": { "at": "Paris", "offset": [-10, 10], "kind": "city", "minZoom": 2 },
-    "Turin": { "at": "Turin", "offset": [8, 7], "kind": "city", "minZoom": 2 },
-    "Brindisi": { "at": "Brindisi", "offset": [10, -6], "kind": "port" },
-    "Suez": { "at": "Suez", "offset": [12, 1], "kind": "port" },
-    "Aden": { "at": "Aden", "offset": [-13, 9], "kind": "port" },
-    "Bombay": { "at": "Bombay", "offset": [-12, -7], "kind": "port" },
-    "Allahabad": { "at": "Allahabad", "offset": [-10, -8], "kind": "city", "minZoom": 2 },
-    "Benares": { "at": "Benares", "offset": [8, -8], "kind": "city", "minZoom": 3 },
-    "Calcutta": { "at": "Calcutta", "offset": [12, -9], "kind": "port" },
-    "Singapore": { "at": "Singapore", "offset": [-12, 7], "kind": "port" },
-    "Hong Kong": { "at": "Hong Kong", "offset": [0, -18], "kind": "port", "major": true },
-    "Yokohama": { "at": "Yokohama", "offset": [-10, -12], "kind": "port", "major": true },
-    "San Francisco": { "at": "San Francisco", "offset": [-10, 17], "kind": "port", "major": true },
-    "Ogden": { "at": "Ogden", "offset": [0, 24], "kind": "city" },
-    "Medicine Bow": { "at": "Medicine Bow", "offset": [-8, -9], "kind": "city", "minZoom": 2 },
-    "Fort Kearney": { "at": "Fort Kearney", "offset": [-9, 15], "kind": "fortress", "minZoom": 2 },
-    "Omaha": { "at": "Omaha", "offset": [0, 19], "kind": "city" },
-    "Chicago": { "at": "Chicago", "offset": [4, -15], "kind": "city" },
-    "New York": { "at": "New York", "offset": [10, 14], "kind": "port", "major": true },
-    "Queenstown": { "at": "Queenstown", "offset": [-8, 11], "kind": "port", "minZoom": 2 },
-    "Dublin": { "at": "Dublin", "offset": [-8, -7], "kind": "port", "minZoom": 2 },
-    "Liverpool": { "at": "Liverpool", "offset": [-10, -10], "kind": "port", "minZoom": 1.7 }
+    "London": { "at": [701.6, 208.3], "offset": [12, -8], "major": true, "kind": "capital" },
+    "Paris": { "at": [708.7, 223.3], "offset": [9, 6], "minZoom": 1.6, "kind": "capital" },
+    "Brindisi": { "at": [766.1, 274.6], "offset": [10, -4], "kind": "port" },
+    "Suez": { "at": [820.1, 341], "offset": [10, 4], "major": true, "kind": "port" },
+    "Aden": { "at": [866, 448.4], "offset": [-10, 12], "kind": "port" },
+    "Bombay": { "at": [968.8, 409.2], "offset": [-11, 5], "major": true, "kind": "port" },
+    "Allahabad": { "at": [1001.9, 369.3], "offset": [-10, -10], "minZoom": 1.5, "kind": "city" },
+    "Benares": { "at": [1006.2, 370.1], "offset": [10, -4], "minZoom": 2.2, "kind": "city" },
+    "Calcutta": { "at": [1026, 387.3], "offset": [11, -6], "major": true, "kind": "port" },
+    "Singapore": { "at": [1083.1, 520.1], "offset": [-11, 6], "major": true, "kind": "port" },
+    "Hong Kong": { "at": [1121.2, 389], "offset": [-11, -5], "major": true, "kind": "port" },
+    "Shanghai": { "at": [1148.1, 333.3], "offset": [-10, -6], "kind": "port" },
+    "Yokohama": { "at": [1215, 307.1], "offset": [11, 5], "major": true, "kind": "port" },
+    "San Francisco": { "at": [248.5, 292.4], "offset": [-11, 5], "major": true, "kind": "port" },
+    "Sacramento": { "at": [251.8, 287.4], "offset": [9, -5], "minZoom": 2.2, "kind": "city" },
+    "Reno": { "at": [258, 281.5], "offset": [9, -6], "minZoom": 2.4, "kind": "town" },
+    "Ogden": { "at": [287, 270.9], "offset": [-8, 16], "kind": "city" },
+    "Salt Lake City": { "at": [287.2, 273.9], "offset": [10, 7], "minZoom": 2.2, "kind": "city" },
+    "Medicine Bow": { "at": [308.2, 266.8], "offset": [0, -11], "minZoom": 1.8, "kind": "town" },
+    "Fort Kearney station": { "at": [334.8, 274.6], "offset": [-9, 13], "minZoom": 1.8, "kind": "fortress" },
+    "Omaha": { "at": [345.8, 270.9], "offset": [0, 16], "major": true, "kind": "city" },
+    "Chicago": { "at": [376.7, 267.1], "offset": [0, -13], "kind": "city" },
+    "New York": { "at": [427, 274.1], "offset": [11, 6], "major": true, "kind": "port" },
+    "Queenstown Harbour": { "at": [669.4, 204.7], "offset": [-10, 11], "minZoom": 1.7, "kind": "port" },
+    "Dublin": { "at": [676.9, 195.3], "offset": [-9, -5], "minZoom": 2, "kind": "port" },
+    "Liverpool": { "at": [686.6, 192.5], "offset": [-12, -9], "major": true, "kind": "port" }
   },
-  "estimates": { "180° from Japan": "180° from Japan", "180° towards America": "180° towards America" },
+  "estimates": {
+    "Kholby": { "at": [996.4, 375], "minZoom": 1.8 },
+    "Pillaji": { "at": [1000.3, 370.9], "minZoom": 2.2 },
+    "Pacific": { "at": [41.9, 277.3], "minZoom": 2 },
+    "One hundred and eightieth meridian": { "at": [1358.1, 277.3], "minZoom": 1.6 }
+  },
+  "details": {
+    "Dover": { "at": [704.8, 209.2], "minZoom": 2.4, "kind": "port", "offset": [9, 4] },
+    "Calais": { "at": [706.9, 210.3], "minZoom": 2.6, "kind": "port", "offset": [9, 6] },
+    "Mont Cenis": { "at": [725.5, 245.8], "minZoom": 2.4, "kind": "pass", "offset": [-9, -4] },
+    "Turin": { "at": [728.3, 247], "minZoom": 1.8, "kind": "town", "offset": [9, 4] },
+    "Port Said": { "at": [819.2, 333.1], "minZoom": 2, "kind": "port", "offset": [9, -4] },
+    "Suez Canal": { "at": [819.3, 336.9], "minZoom": 2, "kind": "landmark", "offset": [9, -3] },
+    "Red Sea": { "at": [840.9, 395.9], "minZoom": 1.5, "kind": "landmark", "offset": [9, 4] },
+    "Strait of Bab-el-Mandeb": { "at": [859.9, 449.5], "minZoom": 1.9, "kind": "pass", "offset": [-9, 6] },
+    "Western Ghauts": { "at": [974.1, 429.6], "minZoom": 1.8, "kind": "landmark", "offset": [-9, 5] },
+    "Burhampoor": { "at": [981.2, 395.2], "minZoom": 2.2, "kind": "town", "offset": [-9, 8] },
+    "Rothal": { "at": [994, 377.5], "minZoom": 2.8, "kind": "town", "offset": [9, 8] },
+    "Bundelcund": { "at": [992.9, 369.4], "minZoom": 2, "kind": "landmark", "offset": [-9, -6] },
+    "Vindhia Mountains": { "at": [986.3, 380.9], "minZoom": 2, "kind": "landmark", "offset": [-9, -6] },
+    "Kallenger": { "at": [999.2, 372.5], "minZoom": 2.8, "kind": "village", "offset": [9, 8] },
+    "Ganges": { "at": [1011.7, 368.4], "minZoom": 1.6, "kind": "landmark", "offset": [9, -5] },
+    "Chandernagor": { "at": [1026, 385.5], "minZoom": 2.8, "kind": "town", "offset": [-9, -4] },
+    "Andaman Islands": { "at": [1042.3, 452], "minZoom": 1.7, "kind": "landmark", "offset": [9, 4] },
+    "Straits of Malacca": { "at": [1069.6, 504.4], "minZoom": 1.7, "kind": "pass", "offset": [-9, 5] },
+    "Formosa": { "at": [1146.4, 380.3], "minZoom": 1.7, "kind": "landmark", "offset": [9, 4] },
+    "Straits of Fo-Kien": { "at": [1140.1, 374.7], "minZoom": 2, "kind": "pass", "offset": [-9, -4] },
+    "Nagasaki": { "at": [1179.1, 323.8], "minZoom": 1.8, "kind": "port", "offset": [-9, 5] },
+    "Sierra Nevada": { "at": [258.8, 291.1], "minZoom": 1.9, "kind": "landmark", "offset": [-9, 6] },
+    "Great Salt Lake": { "at": [285, 271.1], "minZoom": 2, "kind": "landmark", "offset": [-9, -5] },
+    "Wahsatch Mountains": { "at": [288.7, 273], "minZoom": 2.2, "kind": "landmark", "offset": [9, -5] },
+    "Bridger Pass": { "at": [303.7, 268.9], "minZoom": 2.6, "kind": "pass", "offset": [-9, 6] },
+    "Evans Pass": { "at": [311, 271], "minZoom": 2.6, "kind": "pass", "offset": [9, 6] },
+    "Julesburg": { "at": [322.8, 272.4], "minZoom": 2.4, "kind": "town", "offset": [9, 5] },
+    "North Platte": { "at": [328.3, 271.6], "minZoom": 2.4, "kind": "town", "offset": [9, -5] },
+    "Platte River": { "at": [329.6, 272.4], "minZoom": 2.1, "kind": "landmark", "offset": [9, 5] },
+    "Des Moines": { "at": [354.6, 268.7], "minZoom": 2.2, "kind": "town", "offset": [9, 5] },
+    "Mississippi": { "at": [366.2, 302.3], "minZoom": 1.6, "kind": "landmark", "offset": [9, 4] },
+    "Hudson": { "at": [427.4, 268.6], "minZoom": 2.3, "kind": "landmark", "offset": [9, -5] },
+    "Sandy Hook": { "at": [427, 275.8], "minZoom": 2.8, "kind": "landmark", "offset": [9, 6] },
+    "Banks of Newfoundland": { "at": [513.7, 250.5], "minZoom": 1.5, "kind": "landmark", "offset": [9, 4] },
+    "Fastnet Light": { "at": [664.6, 207.5], "minZoom": 2, "kind": "landmark", "offset": [-9, 8] },
+    "No. 7, Saville Row": { "at": [697.5, 204.8], "minZoom": 3.4, "kind": "landmark", "offset": [-9, -5] },
+    "Reform Club": { "at": [703.5, 210.8], "minZoom": 3.8, "kind": "landmark", "offset": [9, 5] },
+    "Suez quay": { "at": [823.1, 344.2], "minZoom": 3.2, "kind": "port", "offset": [9, 5] },
+    "Pagoda on Malabar Hill": { "at": [964.6, 412.9], "minZoom": 3.2, "kind": "landmark", "offset": [-9, 6] },
+    "Pagoda of Pillaji": { "at": [1003.6, 367.7], "minZoom": 3.2, "kind": "landmark", "offset": [9, -5] },
+    "Judge Obadiah’s courthouse": { "at": [1022.9, 390.3], "minZoom": 3.4, "kind": "landmark", "offset": [-9, 6] },
+    "Victoria port": { "at": [1118.1, 392.1], "minZoom": 3.2, "kind": "port", "offset": [-9, 6] },
+    "Benten (Japanese quarter)": { "at": [1218.1, 310], "minZoom": 3.2, "kind": "landmark", "offset": [9, 6] },
+    "Floating quay of San Francisco": { "at": [251.5, 289.3], "minZoom": 3.2, "kind": "port", "offset": [9, -5] },
+    "Bridge at Medicine Bow": { "at": [311.6, 264.6], "minZoom": 2.8, "kind": "bridge", "offset": [9, -5] },
+    "Cunard pier": { "at": [424, 271], "minZoom": 3.2, "kind": "port", "offset": [-9, -5] },
+    "Custom House": { "at": [684, 196], "minZoom": 3.4, "kind": "landmark", "offset": [-9, 6] }
+  },
   "titles": {
-    "North America": { "at": [338, 152], "size": 17, "kind": "polity" },
-    "North Atlantic": { "at": [545, 245], "size": 17, "kind": "sea", "angle": -9 },
-    "Asia": { "at": [1040, 163], "size": 21, "kind": "polity" },
-    "Africa": { "at": [743, 337], "size": 17, "kind": "polity" },
-    "Indian Ocean": { "at": [933, 443], "size": 17, "kind": "sea" },
-    "180° · One crossing": { "at": [128, 262], "size": 14, "kind": "sea" },
-    "General Grant": { "at": [1292, 262], "size": 14, "kind": "sea" },
-    "Ship and watch show nine": { "at": [131, 286], "size": 17, "kind": "chamber" },
-    "Morning and evening": { "at": [131, 308], "size": 14, "kind": "warning" },
-    "Four minutes per degree": { "at": [700, 515], "size": 15, "kind": "chamber" },
-    "A day gained going east": { "at": [700, 545], "size": 22, "kind": "polity" },
-    "180° W · +12 h": { "at": [76, 579], "size": 15, "kind": "chamber" },
-    "135° W · +15 h": { "at": [200.5, 579], "size": 15, "kind": "chamber" },
-    "90° W · +18 h": { "at": [367, 579], "size": 15, "kind": "chamber" },
-    "45° W · +21 h": { "at": [533.5, 579], "size": 15, "kind": "chamber" },
-    "0° · Start and return": { "at": [700, 579], "size": 15, "kind": "chamber" },
-    "45° E · +3 h": { "at": [866.5, 579], "size": 15, "kind": "chamber" },
-    "90° E · +6 h": { "at": [1033, 579], "size": 15, "kind": "chamber" },
-    "135° E · +9 h": { "at": [1199.5, 579], "size": 15, "kind": "chamber" },
-    "180° E · +12 h": { "at": [1324, 579], "size": 15, "kind": "chamber" },
-    "Friday · 20 December": { "at": [190, 648], "size": 17, "kind": "polity" },
-    "Saturday · 21 December": { "at": [1210, 648], "size": 17, "kind": "polity" },
-    "Station · 8.50 p.m.": { "at": [190, 904], "size": 19, "kind": "chamber" },
-    "Club deadline · 8.45 p.m.": { "at": [1210, 904], "size": 19, "kind": "chamber" },
-    "By Fogg’s calendar": { "at": [438, 731], "size": 18, "kind": "chamber" },
-    "5 minutes late": { "at": [438, 774], "size": 26, "kind": "warning" },
-    "He goes home": { "at": [438, 832], "size": 17, "kind": "chamber" },
-    "Aouda proposes": { "at": [700, 653], "size": 26, "kind": "polity" },
-    "A wedding tomorrow?": { "at": [700, 890], "size": 19, "kind": "chamber" },
-    "Passepartout learns it will be Sunday": { "at": [700, 922], "size": 17, "kind": "warning" },
-    "From station to deadline": { "at": [962, 731], "size": 17, "kind": "chamber" },
-    "23 hours 55 minutes": { "at": [962, 774], "size": 22, "kind": "warning" },
-    "He wins by seconds": { "at": [962, 832], "size": 17, "kind": "chamber" }
+    "North America": { "at": [299.8, 167.5], "size": 17.5, "kind": "polity", "wrap": 8 },
+    "South America": { "at": [478.7, 615.5], "size": 18, "kind": "polity", "wrap": 8 },
+    "Europe": { "at": [832.8, 188.1], "size": 18, "kind": "polity" },
+    "Africa": { "at": [770.1, 478.2], "size": 20, "kind": "polity" },
+    "Asia": { "at": [1046.8, 222.4], "size": 22, "kind": "polity" },
+    "Australia": { "at": [1194.3, 684.1], "size": 17, "kind": "polity" },
+    "Pacific Ocean": { "at": [131.9, 434.6], "size": 20, "kind": "sea" },
+    "Atlantic Ocean": { "at": [559.8, 353.5], "size": 20, "kind": "sea" },
+    "Indian Ocean": { "at": [980.4, 578.1], "size": 20, "kind": "sea" },
+    "Mediterranean Sea": { "at": [771.6, 313.5], "size": 11.4, "kind": "sea", "wrap": 13 },
+    "Arabian Sea": { "at": [925, 440.8], "size": 14.5, "kind": "sea" },
+    "Bay of Bengal": { "at": [1025.4, 454.5], "size": 13.5, "kind": "sea", "wrap": 7 },
+    "Chinese seas": { "at": [1121.6, 443.3], "size": 13.5, "kind": "sea", "wrap": 8 },
+    "Rocky Mountains": { "at": [280.2, 227.4], "size": 14.5, "kind": "range", "angle": 46 },
+    "Alps": { "at": [741.3, 236.2], "size": 14.5, "kind": "range", "angle": -12 },
+    "Himalayas": { "at": [1015.4, 329.8], "size": 15, "kind": "range", "angle": 12 },
+    "Andes": { "at": [425.2, 681], "size": 15, "kind": "range", "angle": 76 },
+    "Equator": { "at": [139.3, 514.4], "size": 12.5, "kind": "sea" },
+    "Tropic of Cancer": { "at": [139.3, 368.4], "size": 12, "kind": "sea" },
+    "Tropic of Capricorn": { "at": [161.4, 659.2], "size": 12, "kind": "sea" },
+    "180° W": { "at": [62, 35], "size": 12.5, "kind": "chamber" },
+    "120° W": { "at": [257.3, 35], "size": 12.5, "kind": "chamber" },
+    "60° W": { "at": [478.7, 35], "size": 12.5, "kind": "chamber" },
+    "0° Greenwich": { "at": [700, 35], "size": 13, "kind": "chamber" },
+    "60° E": { "at": [921.3, 35], "size": 12.5, "kind": "chamber" },
+    "120° E": { "at": [1142.7, 35], "size": 12.5, "kind": "chamber" },
+    "180° E": { "at": [1338, 35], "size": 12.5, "kind": "chamber" },
+    "+12 h · 180° W": { "at": [94, 920], "size": 12.5, "kind": "chamber" },
+    "+15 h": { "at": [202, 920], "size": 12.5, "kind": "chamber" },
+    "+18 h": { "at": [368, 920], "size": 12.5, "kind": "chamber" },
+    "+21 h": { "at": [534, 920], "size": 12.5, "kind": "chamber" },
+    "0° · +24 h (+1 day)": { "at": [700, 920], "size": 13, "kind": "chamber" },
+    "+3 h": { "at": [866, 920], "size": 12.5, "kind": "chamber" },
+    "+6 h": { "at": [1032, 920], "size": 12.5, "kind": "chamber" },
+    "+9 h": { "at": [1198, 920], "size": 12.5, "kind": "chamber" },
+    "+12 h · 180° E": { "at": [1306, 920], "size": 12.5, "kind": "chamber" },
+    "Around the 1872 World": { "at": [230, 712], "size": 21, "kind": "polity" },
+    "Around the World in Eighty Days": { "at": [230, 742], "size": 15.5, "kind": "plain" },
+    "by Jules Verne": { "at": [230, 764], "size": 14.5, "kind": "plain" },
+    "Equirectangular · 0° Greenwich · 15° = 1 h": { "at": [230, 790], "size": 12, "kind": "plain" },
+    "2,000 miles at the equator": { "at": [230, 831], "size": 13.5, "kind": "plain" },
+    "Chart key": { "at": [969, 728], "size": 15, "kind": "polity" },
+    "Major port or railhead": { "at": [896, 763.5], "size": 13.5, "kind": "plain", "align": "left" },
+    "Estimated fictional site": { "at": [896, 789.5], "size": 13.5, "kind": "plain", "align": "left" },
+    "1872 trunk railway": { "at": [896, 815.5], "size": 13.5, "kind": "plain", "align": "left" },
+    "1872 steamer corridor": { "at": [896, 841.5], "size": 13.5, "kind": "plain", "align": "left" },
+    "180° meridian seam": { "at": [896, 865.5], "size": 13.5, "kind": "plain", "align": "left" }
   },
   "regions": {
-    "The eastward circuit": [14, 14, 1372, 587],
-    "Two evenings in London": [14, 608, 1372, 337],
-    "Separate passages": [1067, 172, 251, 185],
-    "Through India": [904, 200, 184, 162]
+    "London & Western Europe": [622.9, 144.5, 197.2, 178.1],
+    "Suez, Red Sea & Indian Ocean": [765.2, 285.1, 154.8, 212.4],
+    "British India": [910.6, 319.7, 169.4, 157.9],
+    "Malacca, China Seas & Japan": [988.3, 259.1, 283.8, 309],
+    "Pacific Ocean & United States": [36, 216.6, 445.4, 133.7],
+    "North Atlantic & Irish Approach": [373, 156.7, 350.4, 167.1]
+  },
+  "ids": {
+    "London": "london",
+    "Paris": "paris",
+    "Brindisi": "brindisi",
+    "Suez": "suez",
+    "Aden": "aden",
+    "Bombay": "bombay",
+    "Allahabad": "allahabad",
+    "Benares": "benares",
+    "Calcutta": "calcutta",
+    "Singapore": "singapore",
+    "Hong Kong": "hong-kong",
+    "Shanghai": "shanghai",
+    "Yokohama": "yokohama",
+    "San Francisco": "san-francisco",
+    "Sacramento": "sacramento",
+    "Reno": "reno",
+    "Ogden": "ogden",
+    "Salt Lake City": "salt-lake-city",
+    "Medicine Bow": "medicine-bow",
+    "Fort Kearney station": "fort-kearney-station",
+    "Omaha": "omaha",
+    "Chicago": "chicago",
+    "New York": "new-york",
+    "Queenstown Harbour": "queenstown-harbour",
+    "Dublin": "dublin",
+    "Liverpool": "liverpool",
+    "Kholby": "kholby",
+    "Pillaji": "pillaji",
+    "Pacific": "pacific",
+    "One hundred and eightieth meridian": "one-hundred-and-eightieth-meridian",
+    "Dover": "dover",
+    "Calais": "calais",
+    "Mont Cenis": "mont-cenis",
+    "Turin": "turin",
+    "Port Said": "port-said",
+    "Suez Canal": "suez-canal",
+    "Red Sea": "red-sea",
+    "Strait of Bab-el-Mandeb": "strait-of-bab-el-mandeb",
+    "Western Ghauts": "western-ghauts",
+    "Burhampoor": "burhampoor",
+    "Rothal": "rothal",
+    "Bundelcund": "bundelcund",
+    "Vindhia Mountains": "vindhia-mountains",
+    "Kallenger": "kallenger",
+    "Ganges": "ganges",
+    "Chandernagor": "chandernagor",
+    "Andaman Islands": "andaman-islands",
+    "Straits of Malacca": "straits-of-malacca",
+    "Formosa": "formosa",
+    "Straits of Fo-Kien": "straits-of-fo-kien",
+    "Nagasaki": "nagasaki",
+    "Sierra Nevada": "sierra-nevada",
+    "Great Salt Lake": "great-salt-lake",
+    "Wahsatch Mountains": "wahsatch-mountains",
+    "Bridger Pass": "bridger-pass",
+    "Evans Pass": "evans-pass",
+    "Julesburg": "julesburg",
+    "North Platte": "north-platte",
+    "Platte River": "platte-river",
+    "Des Moines": "des-moines",
+    "Mississippi": "mississippi",
+    "Hudson": "hudson",
+    "Sandy Hook": "sandy-hook",
+    "Banks of Newfoundland": "banks-of-newfoundland",
+    "Fastnet Light": "fastnet-light",
+    "No. 7, Saville Row": "saville-row-house",
+    "Reform Club": "reform-club",
+    "Suez quay": "suez-quay",
+    "Pagoda on Malabar Hill": "pagoda-on-malabar-hill",
+    "Pagoda of Pillaji": "pagoda-of-pillaji",
+    "Judge Obadiah’s courthouse": "judge-obadiahs-courthouse",
+    "Victoria port": "victoria-port",
+    "Benten (Japanese quarter)": "benten",
+    "Floating quay of San Francisco": "floating-quay-of-san-francisco",
+    "Bridge at Medicine Bow": "bridge-at-medicine-bow",
+    "Cunard pier": "cunard-pier",
+    "Custom House": "custom-house",
+    "Indian Ocean": "indian-ocean",
+    "Bay of Bengal": "bay-of-bengal",
+    "Chinese seas": "chinese-seas",
+    "Rocky Mountains": "rocky-mountains"
+  },
+  "told": {
+    "Europe": "around-the-world-in-eighty-days/u0005",
+    "Asia": "around-the-world-in-eighty-days/u0006",
+    "Indian Ocean": "around-the-world-in-eighty-days/u0009",
+    "Bay of Bengal": "around-the-world-in-eighty-days/u0016",
+    "Chinese seas": "around-the-world-in-eighty-days/u0020",
+    "Rocky Mountains": "around-the-world-in-eighty-days/u0026"
+  },
+  "about": {
+    "London": {
+      "note": "Capital of England and starting and finishing point of Phileas Fogg’s eighty-day circumnavigation, departed on 2nd October at 8:45 p.m. and regained in time to win the Reform Club wager on Saturday, 21st December.",
+      "locator": "CHAPTER I.; CHAPTER IV.; CHAPTER XXXIV.; CHAPTER XXXVII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0001", "through": "around-the-world-in-eighty-days/u0037" },
+      "holds": ["No. 7, Saville Row", "Reform Club"]
+    },
+    "Paris": {
+      "note": "French capital and Passepartout’s native city, crossed in driving rain between the Northern and Lyons stations during Fogg’s outward dash toward Mont Cenis and Brindisi.",
+      "locator": "CHAPTER I.; CHAPTER IV.; CHAPTER VIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0001", "through": "around-the-world-in-eighty-days/u0008" }
+    },
+    "Brindisi": {
+      "note": "Italian Adriatic port reached by Fogg on Saturday, 5th October at 4:00 p.m. to embark aboard the Indian mail steamer Mongolia an hour later.",
+      "locator": "CHAPTER VI.; CHAPTER VII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006", "through": "around-the-world-in-eighty-days/u0007" }
+    },
+    "Suez": {
+      "note": "Fast-growing Egyptian port at the Red Sea mouth of the Suez Canal reached by the Mongolia on 9th October, where Fix first sees Fogg’s passport, questions Passepartout, and telegraphs Scotland Yard.",
+      "locator": "CHAPTER VI.; CHAPTER VII.; CHAPTER VIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006", "through": "around-the-world-in-eighty-days/u0008" },
+      "holds": ["Suez quay"]
+    },
+    "Aden": {
+      "note": "Located at the opposite end of the Red Sea, 1,310 miles from Suez. 1,310 miles from Suez and 1,650 miles from Bombay; 25,000 inhabitants; fortifications likened to Gibraltar of the Indian Ocean; vast cisterns. Earlier port on Fogg’s circuitous route from London to Bombay.",
+      "locator": "CHAPTER VI.; CHAPTER IX.; CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006", "through": "around-the-world-in-eighty-days/u0024" }
+    },
+    "Bombay": {
+      "note": "Western Indian port and terminus of the Great Indian Peninsula Railway reached by the Mongolia two days ahead of schedule on 20th October, where Fogg visas his passport, Fix finds no warrant, and Passepartout enters Malabar Hill’s pagoda.",
+      "locator": "CHAPTER IX.; CHAPTER X.",
+      "told": { "from": "around-the-world-in-eighty-days/u0009", "through": "around-the-world-in-eighty-days/u0010" },
+      "holds": ["Pagoda on Malabar Hill"]
+    },
+    "Allahabad": {
+      "note": "Venerated Indian city at the junction of the Ganges and Jumna where the interrupted rail line resumes, reached by Kiouni at ten o’clock on 24th October so Fogg can dress Aouda, gift Kiouni, and board the Calcutta train.",
+      "locator": "CHAPTER XI.; CHAPTER XIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0011", "through": "around-the-world-in-eighty-days/u0014" }
+    },
+    "Benares": {
+      "note": "Sacred Ganges city eighty miles east of Allahabad reached by rail at 12:30 p.m. on 24th October, where Sir Francis Cromarty bids farewell to rejoin his troops.",
+      "locator": "CHAPTER X.; CHAPTER XIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010", "through": "around-the-world-in-eighty-days/u0014" }
+    },
+    "Calcutta": {
+      "note": "Capital of British India divided into black town and European brick quarters where Fogg and Passepartout arrive on 25th October, are tried before Judge Obadiah, post two thousand pounds bail, and board the Rangoon.",
+      "locator": "CHAPTER XIV.; CHAPTER XV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0014", "through": "around-the-world-in-eighty-days/u0015" },
+      "holds": ["Judge Obadiah’s courthouse"]
+    },
+    "Singapore": {
+      "note": "Flat, park-like island port off the Malacca peninsula where the Rangoon arrives half a day early on 31st October, allowing Fogg and Aouda a carriage drive while Passepartout buys mangoes.",
+      "locator": "CHAPTER XVII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0017" }
+    },
+    "Hong Kong": {
+      "note": "British island colony off the Chinese coast—the last English jurisdiction on Fogg’s route—where Aouda learns Jeejeeh retired to Europe, Fix drugs Passepartout, and Fogg charters the Tankadere after missing the Carnatic.",
+      "locator": "CHAPTER XVI.; CHAPTER XVIII.; CHAPTER XX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0016", "through": "around-the-world-in-eighty-days/u0020" },
+      "holds": ["Victoria port"]
+    },
+    "Shanghai": {
+      "note": "800 miles from Hong Kong along the Chinese coast; starting port of the American steamer leaving on the 11th at seven in the evening. Eight hundred miles from Hong Kong and at least twelve miles up the Shanghai River; Tankadere is still three miles short at seven o’clock. Port off which the Yokohama steamer picks up Fogg’s party from the Tankadere.",
+      "locator": "CHAPTER XX.; CHAPTER XXI.; CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0020", "through": "around-the-world-in-eighty-days/u0024" }
+    },
+    "Yokohama": {
+      "note": "Principal Japanese mail-steamer port on the Bay of Yeddo divided into a European quarter and native Benten, where penniless Passepartout joins Batulcar’s troupe before reuniting with Fogg to board the General Grant.",
+      "locator": "CHAPTER XXII.; CHAPTER XXIII.; CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0022", "through": "around-the-world-in-eighty-days/u0024" },
+      "holds": ["Benten (Japanese quarter)"]
+    },
+    "San Francisco": {
+      "note": "Californian Pacific port reached by the General Grant on 3rd December where Fogg’s party lands on tidal floating quays, encounters Colonel Stamp Proctor in a political riot on Montgomery Street, and boards the New York train.",
+      "locator": "CHAPTER XXIV.; CHAPTER XXV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0024", "through": "around-the-world-in-eighty-days/u0025" },
+      "holds": ["Floating quay of San Francisco"]
+    },
+    "Sacramento": {
+      "note": "Capital of California 120 miles north-east of San Francisco, passed around midnight in six hours; starting-point of the Central Pacific eastward.",
+      "locator": "CHAPTER XXVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026" }
+    },
+    "Reno": {
+      "note": "Station reached at midday for a twenty-minute breakfast stop.",
+      "locator": "CHAPTER XXVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026" }
+    },
+    "Ogden": {
+      "note": "Junction dividing the Central Pacific from the Union Pacific. Reached at two o’clock for a six-hour stopover to Salt Lake City by a branch road. Departure point at Great Salt Lake nearly 900 miles from San Francisco.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXVII.; CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Salt Lake City": {
+      "note": "Mormon capital along the Pacific Railroad corridor. Checkerboard town between the Jordan banks and Wahsatch Range spurs, enclosed by an 1853 clay-and-pebble wall, holding the prophet’s mansion, court-house, arsenal, blue-brick houses, pavilioned hotels, and palisaded temple quarter.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXVII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0027" }
+    },
+    "Medicine Bow": {
+      "note": "Next stopping place one mile beyond the halted train on the far side of Medicine Creek rapids.",
+      "locator": "CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Fort Kearney station": {
+      "note": "Garrisoned station where the uncoupled passenger cars finally brake to a halt less than a hundred feet short of the platform. Fortified rail station where wounded passengers are carried in, Aouda and Fix wait overnight through snow, and Fogg returns from the south at seven a.m. Starting point at most 200 miles as the birds fly from Omaha; linked by a branch road to Saint Joseph.",
+      "locator": "CHAPTER XXIX.; CHAPTER XXX.; CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0029", "through": "around-the-world-in-eighty-days/u0031" }
+    },
+    "Omaha": {
+      "note": "Nebraska rail hub on the Missouri fixed by President Lincoln as the eastern terminus of the Union Pacific, reached by Mudge’s wind-sledge in time for Fogg’s party to jump straight onto a Chicago express.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0031" }
+    },
+    "Chicago": {
+      "note": "Destination Fogg asks if Proctor is bound for. City rebuilt from its ruins on Lake Michigan, 900 miles from New York, reached at four p.m. on the 10th.",
+      "locator": "CHAPTER XXIX.; CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0029", "through": "around-the-world-in-eighty-days/u0031" }
+    },
+    "New York": {
+      "note": "Great Atlantic port terminus of Fogg’s American rail crossing reached at 11:15 p.m. on 11th December, forty-five minutes after the Cunard liner China sailed, forcing Fogg to board Captain Speedy’s Henrietta.",
+      "locator": "CHAPTER XXXI.; CHAPTER XXXII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0031", "through": "around-the-world-in-eighty-days/u0032" },
+      "holds": ["Cunard pier"]
+    },
+    "Queenstown Harbour": {
+      "note": "Irish mail-steamer port passed at 10 p.m. on 20th December and entered at high tide at 1 a.m. on 21st December.",
+      "locator": "CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033" }
+    },
+    "Dublin": {
+      "note": "Reached at dawn on 21st December by express mail train leaving Queenstown at 1:30 a.m.",
+      "locator": "CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033" }
+    },
+    "Liverpool": {
+      "note": "English port reached via Queenstown and Dublin at 11:40 a.m. on what Fogg believes is Saturday, 21st December, where Fix arrests and later frees him before Fogg charters a special train to London.",
+      "locator": "CHAPTER XXXIII.; CHAPTER XXXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033", "through": "around-the-world-in-eighty-days/u0034" },
+      "holds": ["Custom House"]
+    },
+    "Kholby": {
+      "note": "Hamlet in a glade of dates and acacias with bungalows and workmen’s cabins, 15 miles past Rothal and 50 miles short of Allahabad where the rail line ends.",
+      "locator": "CHAPTER XI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0011" }
+    },
+    "Pillaji": {
+      "note": "Bundelcund locality housing the temple whose priests drug Aouda for a dawn suttee before Fogg’s party rescues her.",
+      "locator": "CHAPTER XII.; CHAPTER XIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0012", "through": "around-the-world-in-eighty-days/u0014" }
+    },
+    "Pacific": {
+      "note": "Four-thousand-seven-hundred-mile ocean crossed smoothly in twenty-one days by the paddle-steamer General Grant from Yokohama over the 180th meridian to San Francisco.",
+      "locator": "CHAPTER XXIII.; CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0023", "through": "around-the-world-in-eighty-days/u0024" }
+    },
+    "One hundred and eightieth meridian": {
+      "note": "Exact antipodes of London, crossed by the General Grant on 23rd November, nine days after leaving Yokohama; 12 hours different from London.",
+      "locator": "CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0024" }
+    },
+    "Dover": {
+      "note": "Destination of the 8:45 p.m. train Fogg plans to catch that evening. First target named by Fogg for their departure.",
+      "locator": "CHAPTER III.; CHAPTER IV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0003", "through": "around-the-world-in-eighty-days/u0004" }
+    },
+    "Calais": {
+      "note": "Cross-channel target named by Fogg.",
+      "locator": "CHAPTER IV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0004" }
+    },
+    "Mont Cenis": {
+      "note": "Way-point on the London to Suez rail-and-steamboat route. Passage crossed between Paris and Turin.",
+      "locator": "CHAPTER III.; CHAPTER VII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0003", "through": "around-the-world-in-eighty-days/u0007" }
+    },
+    "Turin": {
+      "note": "Reached via Mont Cenis on Friday, October 4th at 6:35 a.m.; departed Friday at 7:20 a.m.",
+      "locator": "CHAPTER VII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0007" }
+    },
+    "Port Said": {
+      "note": "Port where the Mongolia was sighted the day before reaching Suez.",
+      "locator": "CHAPTER VI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006" }
+    },
+    "Suez Canal": {
+      "note": "Great canal visible from the British consul’s window, cutting the old Cape of Good Hope route between England and India by at least half.",
+      "locator": "CHAPTER VI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006" }
+    },
+    "Red Sea": {
+      "note": "Sea dotted with fishing-smacks and ancient-galley-style coasting boats; stretches 1,310 miles from Suez to Aden. Long narrow capricious gulf; 1,310 miles from Suez to Aden.",
+      "locator": "CHAPTER VI.; CHAPTER IX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006", "through": "around-the-world-in-eighty-days/u0009" }
+    },
+    "Strait of Bab-el-Mandeb": {
+      "note": "Means ‘The Bridge of Tears’ in Arabic; passed on the night after sighting Mocha on 13th October.",
+      "locator": "CHAPTER IX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0009" }
+    },
+    "Western Ghauts": {
+      "note": "Mountain chain crossed by the Great Indian Peninsula Railway east of Tannah on the line from Bombay toward Burhampoor.",
+      "locator": "CHAPTER X.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010" }
+    },
+    "Burhampoor": {
+      "note": "North-east of the Western Ghauts along the railway line. Train stops here at 12:30 p.m. for breakfast.",
+      "locator": "CHAPTER X.; CHAPTER XI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010", "through": "around-the-world-in-eighty-days/u0011" }
+    },
+    "Rothal": {
+      "note": "One end of the Great Indian Peninsula Railway section to Allahabad prematurely reported as newly opened; fifteen miles before Kholby, where the track actually ends.",
+      "locator": "CHAPTER III.; CHAPTER XI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0003", "through": "around-the-world-in-eighty-days/u0011" }
+    },
+    "Bundelcund": {
+      "note": "Wild, nearly independent Indian region of palm glades, syenite plains, and Vindhia forests skirted by the railway and crossed by Fogg’s party on Kiouni, where they rescue Aouda from suttee.",
+      "locator": "CHAPTER X.; CHAPTER XII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010", "through": "around-the-world-in-eighty-days/u0012" },
+      "holds": ["Pillaji"]
+    },
+    "Vindhia Mountains": {
+      "note": "Main chain crossed by 8:00 p.m.; lower spurs descended the next morning; district north of them plagued by murder and pillage.",
+      "locator": "CHAPTER XII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0012" }
+    },
+    "Kallenger": {
+      "note": "Village on the Cani river passed near noon, 12 miles south-west of Allahabad.",
+      "locator": "CHAPTER XII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0012" }
+    },
+    "Ganges": {
+      "note": "Met by the railway at Benares. Sacred river meeting the Jumna at Allahabad; valley followed eastward from Benares past Behar and Ghazipur.",
+      "locator": "CHAPTER X.; CHAPTER XIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010", "through": "around-the-world-in-eighty-days/u0014" }
+    },
+    "Chandernagor": {
+      "note": "French town passed south-eastward before Calcutta. French town passed in darkness.",
+      "locator": "CHAPTER X.; CHAPTER XIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010", "through": "around-the-world-in-eighty-days/u0014" }
+    },
+    "Andaman Islands": {
+      "note": "Principal island crowned by 2,400-foot Saddle Peak, forested with palms, arecs, bamboo, teakwood, mimosa, and tree-ferns, and coastal swiftlet swarms.",
+      "locator": "CHAPTER XVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0016" }
+    },
+    "Straits of Malacca": {
+      "note": "Passage giving access to the China seas. Separates the Malacca peninsula from Sumatra; dotted with mountainous craggy islets.",
+      "locator": "CHAPTER XVI.; CHAPTER XVII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0016", "through": "around-the-world-in-eighty-days/u0017" }
+    },
+    "Formosa": {
+      "note": "Island separated from the Chinese coast by the Straits of Fo-Kien.",
+      "locator": "CHAPTER XXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0021" }
+    },
+    "Straits of Fo-Kien": {
+      "note": "Rough strait between Formosa and the Chinese coast full of eddies and counter-currents, entered in the small hours after 8th November.",
+      "locator": "CHAPTER XXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0021" }
+    },
+    "Nagasaki": {
+      "note": "Located at the extreme south of Japan; port of call on the Shanghai-to-San Francisco steamer route. Stop between Shanghai and Yokohama on the Yokohama steamer.",
+      "locator": "CHAPTER XX.; CHAPTER XXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0020", "through": "around-the-world-in-eighty-days/u0024" }
+    },
+    "Sierra Nevada": {
+      "note": "Mountain range with winding curves, narrow defiles, precipices, torrents, cascades, and gigantic pines, almost devoid of bridges or tunnels.",
+      "locator": "CHAPTER XXVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026" }
+    },
+    "Great Salt Lake": {
+      "note": "Fishless, intensely saline Utah lake seventy miles long and thirty-five wide passed on 6th December; Towle’s translation renders its elevation as three miles eight hundred feet above sea level rather than 3,800 feet.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXVII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0027" }
+    },
+    "Wahsatch Mountains": {
+      "note": "Range crossed east of the Great Salt Lake. Mountain spurs bounding Salt Lake City opposite the Jordan. Jagged range marking the start of the heavily subsidised mountain rail section.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXVII.; CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Bridger Pass": {
+      "note": "Continental watershed divide at 7,524 feet above sea level, reached at eleven in the morning.",
+      "locator": "CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Evans Pass": {
+      "note": "Highest elevation of the entire rail journey at 8,092 feet above sea level.",
+      "locator": "CHAPTER XXIX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0029" }
+    },
+    "Julesburg": {
+      "note": "Stop on the southern branch of the Platte River where the Union Pacific was inaugurated on 23rd October 1867.",
+      "locator": "CHAPTER XXIX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0029" }
+    },
+    "North Platte": {
+      "note": "Important town reached at nine in the morning between the two rejoining arms of the Platte River.",
+      "locator": "CHAPTER XXIX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0029" }
+    },
+    "Platte River": {
+      "note": "River whose left bank and southern branch guide the line west from Omaha. Its two arms reunite around North Platte and flow into the Missouri just above Omaha. Frozen river whose right bank the railroad follows, crossed directly by Mudge’s sledge about noon roughly 20 miles from Omaha.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXIX.; CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0031" }
+    },
+    "Des Moines": {
+      "note": "Iowa city passed on the way to Chicago.",
+      "locator": "CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0031" }
+    },
+    "Mississippi": {
+      "note": "River on whose banks Nauvoo stood. River crossed during the night at Davenport into Rock Island, Illinois.",
+      "locator": "CHAPTER XXVII.; CHAPTER XXXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0027", "through": "around-the-world-in-eighty-days/u0031" }
+    },
+    "Hudson": {
+      "note": "River whose right-bank rail station stands directly opposite the Cunard pier. River crossed via Jersey City ferryboat and walked by Fogg next morning looking for departing steamers. River entrance marked by a lighthouse passed an hour after leaving New York.",
+      "locator": "CHAPTER XXXI.; CHAPTER XXXII.; CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0031", "through": "around-the-world-in-eighty-days/u0033" }
+    },
+    "Sandy Hook": {
+      "note": "Point rounded by the Henrietta to enter open ocean.",
+      "locator": "CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033" }
+    },
+    "Banks of Newfoundland": {
+      "note": "Dangerous wintry waters notorious for fogs and gales passed on 13th December as the barometer drops and wind shifts south-east.",
+      "locator": "CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033" }
+    },
+    "Fastnet Light": {
+      "note": "Lighthouse sighted on 20th December as the stripped Henrietta approaches the Irish coast.",
+      "locator": "CHAPTER XXXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0033" }
+    },
+    "No. 7, Saville Row": {
+      "note": "Phileas Fogg’s methodical London residence at No. 7, Saville Row—formerly Richard Brinsley Sheridan’s house—equipped with electric bells, speaking-tubes, synchronized clocks, and Passepartout’s forgotten gas burner.",
+      "locator": "CHAPTER I.; CHAPTER II.; CHAPTER IV.; CHAPTER XXXV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0001", "through": "around-the-world-in-eighty-days/u0035" }
+    },
+    "Reform Club": {
+      "note": "Imposing Pall Mall clubhouse containing Fogg’s habitual dining-room, libraries, large hall, reading-room, and great saloon, where he seals the eighty-day wager and returns at 8:44:57 p.m. on 21st December.",
+      "locator": "CHAPTER I.; CHAPTER III.; CHAPTER XXXVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0001", "through": "around-the-world-in-eighty-days/u0036" }
+    },
+    "Suez quay": {
+      "note": "Busy waterfront lined by a 2,000-yard jetty pier extending into the roadstead.",
+      "locator": "CHAPTER VI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006" }
+    },
+    "Pagoda on Malabar Hill": {
+      "note": "Two polygonal towers, rich Brahmin ornamentation, sacred flagging; barred to Christians and shoes.",
+      "locator": "CHAPTER X.",
+      "told": { "from": "around-the-world-in-eighty-days/u0010" }
+    },
+    "Pagoda of Pillaji": {
+      "note": "Two miles from the forest hiding-spot; where the drugged widow will spend the night before her dawn burning. Brick-and-wood temple with minarets looming above the trees, 100 steps from the stream and pyre; rear wall lacks windows or doors.",
+      "locator": "CHAPTER XII.; CHAPTER XIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0012", "through": "around-the-world-in-eighty-days/u0013" }
+    },
+    "Judge Obadiah’s courthouse": {
+      "note": "Modest non-private house twenty minutes from the station, containing a barred-window holding room and an adjoining court-room with a big wall clock.",
+      "locator": "CHAPTER XV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0015" }
+    },
+    "Victoria port": {
+      "note": "Busy Hong Kong port packed with international men-of-war, trading ships, junks, sempas, tankas, and flower-boats.",
+      "locator": "CHAPTER XIX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0019" }
+    },
+    "Benten (Japanese quarter)": {
+      "note": "Native Japanese quarter of Yokohama named for the sea goddess Benten, with cedar groves, temples, bridges, shops, and lantern-lit night streets. Holds Batulcar’s theatre, reached a quarter-hour after Passepartout follows the placard clown back into the quarter.",
+      "locator": "CHAPTER XXII.; CHAPTER XXIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0022", "through": "around-the-world-in-eighty-days/u0023" }
+    },
+    "Floating quay of San Francisco": {
+      "note": "Tidal floating wharf with worm-eaten planks, berthed clippers, multi-deck Sacramento steamboats, and perched cormorants and pelicans.",
+      "locator": "CHAPTER XXV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0025" }
+    },
+    "Bridge at Medicine Bow": {
+      "note": "Ruinous suspension-bridge with snapped iron wires spanning swollen Medicine Creek rapids, collapsing into the water right after the train leaps across at 100 mph.",
+      "locator": "CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Cunard pier": {
+      "note": "Pier left by Fogg’s party after missing the China.",
+      "locator": "CHAPTER XXXII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0032" }
+    },
+    "Custom House": {
+      "note": "Locked iron-barred prison room with a wooden bench, table, and striking clock, plus an exterior portico where Aouda and Passepartout wait in the cold.",
+      "locator": "CHAPTER XXXIV.",
+      "told": { "from": "around-the-world-in-eighty-days/u0034" }
+    },
+    "Indian Ocean": {
+      "note": "Crossed from Aden to Bombay (1,650 miles) with favourable north-west winds.",
+      "locator": "CHAPTER IX.",
+      "told": { "from": "around-the-world-in-eighty-days/u0009" }
+    },
+    "Bay of Bengal": {
+      "note": "Sea crossed by the Rangoon from Calcutta past the Andaman Islands under favourable winds.",
+      "locator": "CHAPTER XVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0016" }
+    },
+    "Chinese seas": {
+      "note": "Waters familiar to John Bunsby and his four mariners. Boisterous waters subject to fierce gales around the equinoxes and crowded with landward-bound ships.",
+      "locator": "CHAPTER XX.; CHAPTER XXI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0020", "through": "around-the-world-in-eighty-days/u0021" }
+    },
+    "Rocky Mountains": {
+      "note": "Mountain range where the railway grade never exceeds 112 feet per mile. Crossed at Bridger Pass (7,524 feet) with Laramie Peak visible along the northern and eastern horizon.",
+      "locator": "CHAPTER XXVI.; CHAPTER XXVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0026", "through": "around-the-world-in-eighty-days/u0028" }
+    },
+    "Europe": {
+      "note": "Continent of Fogg’s origin and return and the destination to which Aouda’s cousin Jeejeeh retired before Fogg invites her to travel there under his protection.",
+      "locator": "CHAPTER V.; CHAPTER XVIII.",
+      "told": { "from": "around-the-world-in-eighty-days/u0005", "through": "around-the-world-in-eighty-days/u0018" }
+    },
+    "Asia": {
+      "note": "Continent containing the Asian colonies Fix watches from Suez and telegraphed in vain by anxious Londoners awaiting word of Phileas Fogg in December.",
+      "locator": "CHAPTER VI.; CHAPTER XXXVI.",
+      "told": { "from": "around-the-world-in-eighty-days/u0006", "through": "around-the-world-in-eighty-days/u0036" }
+    }
   }
 }

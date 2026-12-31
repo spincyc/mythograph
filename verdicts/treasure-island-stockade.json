@@ -1,0 +1,368 @@
+{
+  "sheet": "treasure-island-stockade",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "54e365863ac14eb1",
+      "words": "32482d41d8dfafca",
+      "maker": "henrik-draw",
+      "judge": "gideon-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 6,
+        "legibility": 8,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "Direct plan-to-section architectural contradiction inside the Block House: Fortified Knoll Plan draws the stone hearth slab and iron fire-basket in the southwest corner and a firewood musket table centered on the north wall directly along the section cut line, whereas North–South Architectural Section (north on left, south on right, section arrows looking east) places the stone hearth slab and iron fire-basket against the north wall on the left and omits the cut north firewood musket table.",
+          "where": "Fortified Knoll Plan Block House SW corner (x≈760, y≈268) vs. North–South Architectural Section Block House left/north interior (x≈508, y≈742) across all styles",
+          "misleads": true
+        },
+        {
+          "what": "Featured tour stop 'Loyalists charge out the south door' (stk-siege/sortie, stop 6 of 'Occupation, truce & the morning storm') falsely claims 'Dr. Livesey, Squire Trelawney, and Abraham Gray cut down Job Anderson and drive the raiders back into the woods.' In Ch. XXI, Squire Trelawney never leaves the Block House (he remains in the centre supporting wounded Captain Smollett); Dr. Livesey, Abraham Gray, and Jim Hawkins make the sortie, and Gray alone cuts down Job Anderson.",
+          "where": "data/treasure-island-stockade/book-01.json (and sources/treasure-island/sheets/treasure-island-stockade.json) visit stk-siege/sortie",
+          "misleads": true
+        },
+        {
+          "what": "Featured tour stop 'Mutineers breach the north palisade' (stk-siege/breach, stop 5 of 'Occupation, truce & the morning storm') falsely states that boarders are 'thrusting a cutlass through a loophole.' In Ch. XXI, one pirate wrenches Hunter's musket through a loophole and stuns him, another fires a pistol through a loophole, and a third runs around to the south doorway to attack Dr. Livesey with a cutlass.",
+          "where": "data/treasure-island-stockade/book-01.json (and sources/treasure-island/sheets/treasure-island-stockade.json) visit stk-siege/breach",
+          "misleads": true
+        },
+        {
+          "what": "Protagonist route note for 'Jim Hawkins' inaccurately places him 'loading muskets at the south loophole during the storm' (in Ch. XXI Smollett assigns Livesey to the south door and tells Jim to stand by and load across the house, e.g. loading Joyce's west-side musket), and tour stop stk-siege/survey contradicts both Ch. XIX and the plate's own 'Raised pine floor & tables' section label by calling it 'the sandy-floored log-house' (the floor is unsquared pine trunks raised 1–1.5 ft above the sand, merely sprinkled by windblown sand).",
+          "where": "data/treasure-island-stockade/book-01.json (and sources/treasure-island/sheets/treasure-island-stockade.json) route 'Jim Hawkins' note and visit stk-siege/survey",
+          "misleads": true
+        },
+        {
+          "what": "Because 'The Stockade' settlement sits at a single coordinate on the south palisade (874,358), character routes whose labels explicitly name the eastern or northern paling—Long John Silver's 'Approaches the eastern paling' (stop 2→3), Jim Hawkins's 'Slips over eastern paling' (stop 6), Dr. Livesey's 'Departs north with chart' (stop 5), and 'Mutineers breach the north palisade' (Occupation stop 4→5)—visibly funnel through the south fence or loop backwards out the south door around the east clearing; every doorway passage also routes straight over the centre of the sunken iron-kettle spring pool (874,306), and compass.py reports 'FAR stockade adjacent trees' (48% plan width apart).",
+          "where": "data/treasure-island-stockade/places.json and passages.json; visible in desktop/phone reader journey views for Jim Hawkins, Long John Silver, and Occupation, truce & the morning storm",
+          "misleads": true
+        },
+        {
+          "what": "In Fortified Knoll Plan, the darker canopy shadow strips for 'The Stockade Woods' (north) and 'The Strip of Wood' (south) terminate abruptly inside the surrounding lighter forest fill at east and west rather than blending cleanly into the encircling woodland.",
+          "where": "Fortified Knoll Plan northern and southern forest bands near x≈460 and x≈1240 (parchment-nw.png, parchment-ne.png)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "treasure-island-stockade-parchment.png": "dda381e4b94cc283",
+        "treasure-island-stockade-parchment-nw.png": "da81ed44a0773d4e",
+        "treasure-island-stockade-parchment-ne.png": "eea28b82ab6c1bc8",
+        "treasure-island-stockade-parchment-sw.png": "fd844686417f16a1",
+        "treasure-island-stockade-parchment-se.png": "e5d0a795cc1dbcff",
+        "treasure-island-stockade-relief.png": "0cc69c78431f7296",
+        "treasure-island-stockade-ink.png": "61fce11a6ad06174",
+        "treasure-island-stockade-reader-desktop.png": "c19375c6197b650f",
+        "treasure-island-stockade-reader-desktop-journey-Jim-Hawkins-1.png": "11dac2adb1742529",
+        "treasure-island-stockade-reader-desktop-journey-Long-John-Silver-3.png": "cdde831fd0af5086",
+        "treasure-island-stockade-reader-desktop-journey-Occupation--truce---the-morning-storm-4.png": "293ee96f34f26fb8",
+        "treasure-island-stockade-reader-phone.png": "f944f84ee9519252",
+        "treasure-island-stockade-reader-phone-journey-Jim-Hawkins-1.png": "bb9bc5167fc5ad0a",
+        "treasure-island-stockade-reader-phone-journey-Long-John-Silver-3.png": "35feccc759ca9a93",
+        "treasure-island-stockade-reader-phone-journey-Occupation--truce---the-morning-storm-4.png": "29f28c50224522c7"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "5827d71e62cdd54e",
+      "words": "2ebfc98d4fe2a8ce",
+      "maker": "henrik-draw",
+      "judge": "lucille-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Direct plan-to-section architectural contradiction inside the Block House: Fortified Knoll Plan draws the stone hearth slab and iron fire-basket in the southwest corner and a firewood musket table centered on the north wall directly along the section cut line, whereas North–South Architectural Section (north on left, south on right, section arrows looking east) places the stone hearth slab and iron fire-basket against the north wall on the left and omits the cut north firewood musket table.",
+          "now": "Fixed: Fortified Knoll Plan now places the stone hearth slab and iron fire-basket in the southeast corner and retains the four firewood musket tables (north, west, east, southwest), and North–South Architectural Section (looking east) now orthographically aligns with it—showing the cut north firewood musket table against the north wall on the left, the centered east firewood table beneath two east loopholes across the middle, and the stone hearth slab with flared dark iron fire-basket at the southeast end beside the south doorway."
+        },
+        {
+          "fault": "Featured tour stop 'Loyalists charge out the south door' (stk-siege/sortie, stop 6 of 'Occupation, truce & the morning storm') falsely claims 'Dr. Livesey, Squire Trelawney, and Abraham Gray cut down Job Anderson and drive the raiders back into the woods.' In Ch. XXI, Squire Trelawney never leaves the Block House (he remains in the centre supporting wounded Captain Smollett); Dr. Livesey, Abraham Gray, and Jim Hawkins make the sortie, and Gray alone cuts down Job Anderson.",
+          "now": "Fixed: stk-siege/sortie now accurately states that Smollett orders the garrison out the south door with cutlasses, Dr. Livesey slashes his assailant on the slope, Abraham Gray follows Jim round the east corner to cut down Job Anderson, and the three sprint back inside (matching Ch. XXI, u0022 ¶39–47)."
+        },
+        {
+          "fault": "Featured tour stop 'Mutineers breach the north palisade' (stk-siege/breach, stop 5 of 'Occupation, truce & the morning storm') falsely states that boarders are 'thrusting a cutlass through a loophole.' In Ch. XXI, one pirate wrenches Hunter's musket through a loophole and stuns him, another fires a pistol through a loophole, and a third runs around to the south doorway to attack Dr. Livesey with a cutlass.",
+          "now": "Fixed: stk-siege/breach now accurately describes four mutineers vaulting the northern paling through smoke, shooting Joyce dead, wrenching Hunter’s musket through a loophole to stun him, and rushing Livesey at the south doorway with a cutlass as O’Brien straddles the fence (matching Ch. XXI, u0022 ¶31–48)."
+        },
+        {
+          "fault": "Protagonist route note for 'Jim Hawkins' inaccurately places him 'loading muskets at the south loophole during the storm' (in Ch. XXI Smollett assigns Livesey to the south door and tells Jim to stand by and load across the house, e.g. loading Joyce's west-side musket), and tour stop stk-siege/survey contradicts both Ch. XIX and the plate's own 'Raised pine floor & tables' section label by calling it 'the sandy-floored log-house' (the floor is unsquared pine trunks raised 1–1.5 ft above the sand, merely sprinkled by windblown sand).",
+          "now": "Fixed: the Jim Hawkins route note now reads 'loading muskets inside during the morning storm' without misplacing him at a south loophole, and stk-siege/survey now reads 'the pine-log house with its floor raised above the sand' in agreement with Ch. XIX (u0020 ¶22) and the section label."
+        },
+        {
+          "fault": "Because 'The Stockade' settlement sits at a single coordinate on the south palisade (874,358), character routes whose labels explicitly name the eastern or northern paling—Long John Silver's 'Approaches the eastern paling' (stop 2→3), Jim Hawkins's 'Slips over eastern paling' (stop 6), Dr. Livesey's 'Departs north with chart' (stop 5), and 'Mutineers breach the north palisade' (Occupation stop 4→5)—visibly funnel through the south fence or loop backwards out the south door around the east clearing; every doorway passage also routes straight over the centre of the sunken iron-kettle spring pool (874,306), and compass.py reports 'FAR stockade adjacent trees' (48% plan width apart).",
+          "now": "Fixed: Jim Hawkins stop 6 now crosses directly over the eastern paling to Trees Outside the Stockade (1166,304); Dr. Livesey stop 6 crosses directly over the northern paling to The Stockade Woods (874,108); Occupation stop 5 sits at the northern palisade (874,108); Silver’s stop 2 is now accurately labelled 'Approaches under white flag' without falsely claiming an eastern entry; every doorway passage in passages.json now routes cleanly around the west (852,306) or east (898,308) edge of the kettle spring pool (874,306); and compass.py now reports 0 do not fit."
+        },
+        {
+          "fault": "In Fortified Knoll Plan, the darker canopy shadow strips for 'The Stockade Woods' (north) and 'The Strip of Wood' (south) terminate abruptly inside the surrounding lighter forest fill at east and west rather than blending cleanly into the encircling woodland.",
+          "now": "Fixed: Fortified Knoll Plan now draws one continuous 360-degree scalloped outer canopy band enveloping a seamless inner forest fill all around the clearing, eliminating the abrupt north/south strip terminations across Parchment, Blueprint, and Ink."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Long John Silver visit 'Walks Jim to palisade' (long-john-silver/u0031-stockade, locator XXX, caption v-sil-parole) falsely claims Silver 'Leads Jim deliberately down the sandy slope on a rope and sits upon a stump during Livesey’s fence talk.' In Ch. XXX ('On Parole', u0031 ¶27–34, ¶39–45), Silver explicitly takes Jim’s word of honour and stalks out 'with his hand on my shoulder,' leaving Jim untethered so Dr. Livesey urges him to jump the fence and Jim refuses solely on parole; Silver does not put a rope/line around Jim’s waist until Ch. XXXI (u0032 ¶8, ¶12) after breakfast when setting off on the treasure hunt.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (v-sil-parole) and data/treasure-island-stockade/book-01.json (long-john-silver/u0031-stockade)",
+          "misleads": true
+        },
+        {
+          "what": "Captain Smollett’s route note and visit 'Orders sortie & takes wounds' (captain-smollett/u0022-stockade, locator XXI, caption v-smo-order) falsely state that he takes 'two musket wounds' during the breach. In Ch. XXI (u0022 ¶32, ¶38, ¶44, ¶47) and Ch. XXII (u0023 ¶5), musket fire from the woods is explicitly 'useless,' the four boarders leave their muskets in the woods and attack at the loopholes with pistols and cutlasses ('flashes and reports of pistol-shots'; 'the pistol still smoking in his hand'), and Job Anderson shoots Smollett first with a pistol ball through the shoulder-blade before a second ball strikes his calf.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (Captain Smollett route note, v-smo-order) and data/treasure-island-stockade/book-01.json (captain-smollett/u0022-stockade)",
+          "misleads": true
+        },
+        {
+          "what": "Long John Silver’s route note and visit 'Holds house & quells revolt' (long-john-silver/u0028-block-house, caption v-sil-occupy) inaccurately state that Silver holds the Block House 'with six men.' In Ch. XXVIII (u0029 ¶4) and Ch. XXIX (u0030 ¶8), there are six surviving buccaneers all told including Silver—meaning Silver holds the house with five men (matching this sheet’s own George Merry visit 'with five fellow mutineers' and stk-camp/captured 'six occupying pirates').",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (Long John Silver route note, v-sil-occupy) and data/treasure-island-stockade/book-01.json (long-john-silver/u0028-block-house)",
+          "misleads": true
+        },
+        {
+          "what": "Two Ch. XVIII click-open notes misstate how Tom Redruth is shot and how muskets survive the swamped jolly-boat: featured tour stop stk-siege/redruth-flag states Redruth was 'Shot while rushing the palisade,' whereas in Ch. XVIII (u0019 ¶7–10) the party has already reached the south palisade, driven off Anderson’s seven men, reloaded, and walked down the outside of the paling to inspect the dead mutineer when a pistol cracks from the bush and hits Redruth; and Squire Trelawney’s visit v-tre-strip ('Dash through live-oak strip') says he crosses 'after salvaging muskets from the swamped boat,' whereas in Ch. XVII (u0018 ¶39–40) and Ch. XVIII (u0019 ¶5) three of the five muskets go down with the boat (only Livesey and Smollett keep theirs dry) and Trelawney’s own gun is useless.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (stk-siege/redruth-flag, v-tre-strip) and data/treasure-island-stockade/book-01.json",
+          "misleads": true
+        },
+        {
+          "what": "In Fortified Knoll Plan, the thin unlabelled oval outline inside the blue Stockade Tidal Shore water (x≈982–1084, y≈444–465) has no interior detail, label, or Architectural Key entry, so at framed-print distance it reads as an unexplained stray contour loop rather than a clear depiction of the swamped jolly-boat or tidal shoal.",
+          "where": "Fortified Knoll Plan, lower-right tidal water beside 'Stockade Tidal Shore' (parchment-ne.png, relief.png, ink.png)",
+          "misleads": false
+        },
+        {
+          "what": "In North–South Architectural Section, the corner fir flagstaff ends visually at the Block House roof eave rather than indicating its lower trunk continuing behind the porch to the log-wall corner, and on narrow phone viewports (390px) the active overlay banner clips both overlay summary sentences vertically; additionally, in Parchment and Ink the dark italic woodland names have slightly softer contrast over the shaded canopy than the clearing labels.",
+          "where": "North–South Architectural Section at x≈848 (parchment-se.png), Fortified Knoll Plan woodland labels (parchment-ne.png, ink.png), and phone overlay header (reader-phone-overlays-*.png)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "treasure-island-stockade-parchment.png": "8d0a9ce02a90ebeb",
+        "treasure-island-stockade-parchment-nw.png": "21ab7ae7dc5bbb70",
+        "treasure-island-stockade-parchment-ne.png": "82b55f8c6e352621",
+        "treasure-island-stockade-parchment-sw.png": "2bfdaa83ee39065c",
+        "treasure-island-stockade-parchment-se.png": "e7e995251cc37bb3",
+        "treasure-island-stockade-relief.png": "dfe4ec6c1bc689b8",
+        "treasure-island-stockade-ink.png": "0f5b47280809a56d",
+        "treasure-island-stockade-reader-desktop.png": "456eaec8a1882081",
+        "treasure-island-stockade-reader-desktop-journey-Jim-Hawkins.png": "a6f1e1f87d102aef",
+        "treasure-island-stockade-reader-desktop-journey-Dr--Livesey.png": "e92cd1ba8cfc8650",
+        "treasure-island-stockade-reader-desktop-journey-Long-John-Silver.png": "1b190effcdc9e601",
+        "treasure-island-stockade-reader-desktop-overlays-loophole-firing-sectors.png": "91b59e49ec8372d5",
+        "treasure-island-stockade-reader-desktop-overlays-northern-breach-sortie.png": "1df49dbdaf4a49f3",
+        "treasure-island-stockade-reader-phone.png": "f5352c31e9980724",
+        "treasure-island-stockade-reader-phone-journey-Jim-Hawkins.png": "37278330aa206403",
+        "treasure-island-stockade-reader-phone-journey-Dr--Livesey.png": "8ae39b10c082fbfe",
+        "treasure-island-stockade-reader-phone-journey-Long-John-Silver.png": "b11e3ea1d555cdaa",
+        "treasure-island-stockade-reader-phone-overlays-loophole-firing-sectors.png": "b56603bd26878cb8",
+        "treasure-island-stockade-reader-phone-overlays-northern-breach-sortie.png": "7daa31084b810140"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "5827d71e62cdd54e",
+      "words": "82096e3da60160a7",
+      "maker": "henrik-draw",
+      "judge": "frederick-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Long John Silver visit 'Walks Jim to palisade' (long-john-silver/u0031-stockade, locator XXX, caption v-sil-parole) falsely claims Silver 'Leads Jim deliberately down the sandy slope on a rope and sits upon a stump during Livesey’s fence talk.' In Ch. XXX ('On Parole', u0031 ¶27–34, ¶39–45), Silver explicitly takes Jim’s word of honour and stalks out 'with his hand on my shoulder,' leaving Jim untethered so Dr. Livesey urges him to jump the fence and Jim refuses solely on parole; Silver does not put a rope/line around Jim’s waist until Ch. XXXI (u0032 ¶8, ¶12) after breakfast when setting off on the treasure hunt.",
+          "now": "Fixed: v-sil-parole (long-john-silver/u0031-stockade) now accurately states that Silver 'Walks Jim deliberately down the sandy slope with his hand on Jim’s shoulder, leaving him untethered on parole during Livesey’s fence talk,' matching Ch. XXX (u0031 ¶27–34, ¶39–45)."
+        },
+        {
+          "fault": "Captain Smollett’s route note and visit 'Orders sortie & takes wounds' (captain-smollett/u0022-stockade, locator XXI, caption v-smo-order) falsely state that he takes 'two musket wounds' during the breach. In Ch. XXI (u0022 ¶32, ¶38, ¶44, ¶47) and Ch. XXII (u0023 ¶5), musket fire from the woods is explicitly 'useless,' the four boarders leave their muskets in the woods and attack at the loopholes with pistols and cutlasses ('flashes and reports of pistol-shots'; 'the pistol still smoking in his hand'), and Job Anderson shoots Smollett first with a pistol ball through the shoulder-blade before a second ball strikes his calf.",
+          "now": "Fixed: Captain Smollett’s route note and visit v-smo-order (captain-smollett/u0022-stockade) now both accurately state 'two pistol wounds' during the breach, matching Ch. XXI (u0022 ¶32, ¶38, ¶44, ¶47) and Ch. XXII (u0023 ¶5)."
+        },
+        {
+          "fault": "Long John Silver’s route note and visit 'Holds house & quells revolt' (long-john-silver/u0028-block-house, caption v-sil-occupy) inaccurately state that Silver holds the Block House 'with six men.' In Ch. XXVIII (u0029 ¶4) and Ch. XXIX (u0030 ¶8), there are six surviving buccaneers all told including Silver—meaning Silver holds the house with five men (matching this sheet’s own George Merry visit 'with five fellow mutineers' and stk-camp/captured 'six occupying pirates').",
+          "now": "Fixed: Long John Silver’s route note and visit v-sil-occupy (long-john-silver/u0028-block-house) now both accurately state 'with five men' (six buccaneers all told including Silver), matching Ch. XXVIII (u0029 ¶4) and Ch. XXIX (u0030 ¶8)."
+        },
+        {
+          "fault": "Two Ch. XVIII click-open notes misstate how Tom Redruth is shot and how muskets survive the swamped jolly-boat: featured tour stop stk-siege/redruth-flag states Redruth was 'Shot while rushing the palisade,' whereas in Ch. XVIII (u0019 ¶7–10) the party has already reached the south palisade, driven off Anderson’s seven men, reloaded, and walked down the outside of the paling to inspect the dead mutineer when a pistol cracks from the bush and hits Redruth; and Squire Trelawney’s visit v-tre-strip ('Dash through live-oak strip') says he crosses 'after salvaging muskets from the swamped boat,' whereas in Ch. XVII (u0018 ¶39–40) and Ch. XVIII (u0019 ¶5) three of the five muskets go down with the boat (only Livesey and Smollett keep theirs dry) and Trelawney’s own gun is useless.",
+          "now": "Partially fixed: stk-siege/redruth-flag is fixed and now accurately states 'Shot from the bush outside the palisade' (Ch. XVIII, u0019 ¶9–10). However, Squire Trelawney’s visit v-tre-strip (squire-trelawney/u0019-strip-of-wood) remains unresolved—it was rewritten to 'after salvaging powder and two dry muskets from the swamped boat,' which still contradicts Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶5–6, ¶29) because all second-load powder and stores went down with the boat and were left behind, Trelawney’s own gun was useless, and only Livesey and Smollett kept their two muskets dry."
+        },
+        {
+          "fault": "In Fortified Knoll Plan, the thin unlabelled oval outline inside the blue Stockade Tidal Shore water (x≈982–1084, y≈444–465) has no interior detail, label, or Architectural Key entry, so at framed-print distance it reads as an unexplained stray contour loop rather than a clear depiction of the swamped jolly-boat or tidal shoal.",
+          "now": "Unchanged (non-misleading visual polish; picture hash 5827d71e62cdd54e did not change after Round 2’s return to source). Carried forward as a non-misleading polish note."
+        },
+        {
+          "fault": "In North–South Architectural Section, the corner fir flagstaff ends visually at the Block House roof eave rather than indicating its lower trunk continuing behind the porch to the log-wall corner, and on narrow phone viewports (390px) the active overlay banner clips both overlay summary sentences vertically; additionally, in Parchment and Ink the dark italic woodland names have slightly softer contrast over the shaded canopy than the clearing labels.",
+          "now": "Unchanged (non-misleading visual polish; picture hash 5827d71e62cdd54e did not change after Round 2’s return to source). Carried forward as a non-misleading polish note."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Unresolved from Round 2: Squire Trelawney’s visit 'Dash through live-oak strip' (squire-trelawney/u0019-strip-of-wood, caption v-tre-strip) falsely claims he 'Crosses the live-oak strip beside Smollett and Livesey after salvaging powder and two dry muskets from the swamped boat.' In Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶5–6, ¶29), the entire second load of powder and provisions sinks to the bottom and is left behind ('leaving behind us the poor jolly-boat and a good half of all our powder and provisions'), Trelawney takes a complete header leaving his own gun useless, and only Livesey and Smollett keep their two muskets dry while wading ashore (Smollett then hands his dry musket to Trelawney in the wood).",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (v-tre-strip) and data/treasure-island-stockade/book-01.json (squire-trelawney/u0019-strip-of-wood)",
+          "misleads": true
+        },
+        {
+          "what": "Tom Redruth’s route note (rt-redruth) and visit 'Dash through live-oak strip' (tom-redruth/u0019-strip-of-wood, caption v-red-strip) falsely claim Redruth is 'struggling through the shoreward wood under heavy rations' and 'Carries salvaged provisions across the shoreward wood behind the officers as musket fire opens.' In Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶3–10, ¶29), Redruth takes a header into three feet of water and the entire second boatload of stores sinks at the bottom—no rations or provisions are salvaged or carried through the wood—and no musket fire opens during the crossing (the mutineers ashore have no muskets yet per Ch. XVI u0017 ¶25; the loyalists fire the first volley after reaching the south palisade, and a pistol cracks from the bush afterward to hit Redruth).",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (rt-redruth, v-red-strip) and data/treasure-island-stockade/book-01.json (route 'Tom Redruth' note and tom-redruth/u0019-strip-of-wood)",
+          "misleads": true
+        },
+        {
+          "what": "Job Anderson’s Ch. XVIII visits 'Leads southwest corner rush' (job-anderson/u0019-strip-of-wood, v-and-strip) and 'Driven back to trees' (job-anderson/u0019-stockade-2, v-and-repulse) miscount the raiding party by one: v-and-strip says Anderson 'Charges out of the shoreward wood with seven mutineers' (implying eight total) and v-and-repulse says he 'Pulls his six surviving raiders back into the trees' (implying seven survivors). In Ch. XVIII (u0019 ¶7–8), 'seven mutineers--Job Anderson, the boatswain, at their head' appear—seven all told including Anderson (six others beside him), leaving six survivors all told (five others beside him) when one falls, matching this sheet’s own v-smo-volley ('Anderson’s seven-man rush') and sources/treasure-island/itineraries.json.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (v-and-strip, v-and-repulse) and data/treasure-island-stockade/book-01.json (job-anderson/u0019-strip-of-wood, job-anderson/u0019-stockade-2)",
+          "misleads": true
+        },
+        {
+          "what": "Featured tour stop 'Merry serves the Black Spot' (stk-camp/black-spot) and George Merry’s visit 'Serves deposition Black Spot' (george-merry/u0030-block-house, v-mer-spot) falsely state that George Merry personally serves the blackened slip to Silver. In Ch. XXIX (u0030 ¶8–10, ¶17–19), the five conspirators push an unnamed hesitant comrade forward as their deputation to pass the cut Bible slip hand-to-hand to Silver ('Step up, lad... Hand it over, lubber'), while George Merry—who wrote 'Depposed' on the paper—steps in afterward as spokesman for the council.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (stk-camp/black-spot, v-mer-spot) and data/treasure-island-stockade/book-01.json (stk-camp/black-spot, george-merry/u0030-block-house)",
+          "misleads": true
+        },
+        {
+          "what": "Unchanged visual polish in Fortified Knoll Plan: the thin unlabelled oval outline inside the blue Stockade Tidal Shore water (x≈982–1084, y≈444–465) lacks interior detail, a label, or an Architectural Key symbol, reading as an unexplained loop; and 'The Strip of Wood' sits across the darker shadowed southern forest border in Parchment and Ink with softer contrast than the clearing labels.",
+          "where": "Fortified Knoll Plan, lower-right tidal water beside 'Stockade Tidal Shore' and southern forest strip (parchment-ne.png, relief.png, ink.png)",
+          "misleads": false
+        },
+        {
+          "what": "Minor section and reader polish: in North–South Architectural Section, the fir flagstaff ends visually at the porch roof eave rather than indicating its trunk continuing behind the porch to the log-wall corner, the leftmost live-oak crown slightly overlaps the upper right rail of the south paling, and the Union Jack flag renders a red diagonal saltire at high zoom; in the reader, Long John Silver’s Ch. XX parley stop ('Demands chart at porch') pins at the Block House centre rather than the outer knoll/porch, his retreat label ('Retreats into eastern trees') names a compass side left open by Ch. XX, and on 390px phone viewports the active overlay header clips both overlay summary lines vertically.",
+          "where": "North–South Architectural Section (parchment-se.png, reader-phone-journey-Long-John-Silver-4.png), data/treasure-island-stockade/book-01.json (long-john-silver/u0021-block-house-2, long-john-silver/u0021-trees-2), and phone overlay header (reader-phone-overlays-*.png)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "treasure-island-stockade-parchment.png": "8d0a9ce02a90ebeb",
+        "treasure-island-stockade-parchment-nw.png": "21ab7ae7dc5bbb70",
+        "treasure-island-stockade-parchment-ne.png": "82b55f8c6e352621",
+        "treasure-island-stockade-parchment-sw.png": "2bfdaa83ee39065c",
+        "treasure-island-stockade-parchment-se.png": "e7e995251cc37bb3",
+        "treasure-island-stockade-relief.png": "dfe4ec6c1bc689b8",
+        "treasure-island-stockade-ink.png": "0f5b47280809a56d",
+        "treasure-island-stockade-reader-desktop.png": "456eaec8a1882081",
+        "treasure-island-stockade-reader-desktop-journey-Jim-Hawkins.png": "a6f1e1f87d102aef",
+        "treasure-island-stockade-reader-desktop-journey-Long-John-Silver-4.png": "0abf4a352469bdad",
+        "treasure-island-stockade-reader-desktop-journey-Occupation--truce---the-morning-storm-5.png": "dc57349d4c4b8dd9",
+        "treasure-island-stockade-reader-desktop-overlays-loophole-firing-sectors.png": "91b59e49ec8372d5",
+        "treasure-island-stockade-reader-desktop-overlays-northern-breach-sortie.png": "1df49dbdaf4a49f3",
+        "treasure-island-stockade-reader-phone.png": "f5352c31e9980724",
+        "treasure-island-stockade-reader-phone-journey-Jim-Hawkins.png": "37278330aa206403",
+        "treasure-island-stockade-reader-phone-journey-Long-John-Silver-4.png": "2bc8c651bd3af484",
+        "treasure-island-stockade-reader-phone-journey-Occupation--truce---the-morning-storm-5.png": "d904f15af60d9b37",
+        "treasure-island-stockade-reader-phone-overlays-loophole-firing-sectors.png": "b56603bd26878cb8",
+        "treasure-island-stockade-reader-phone-overlays-northern-breach-sortie.png": "7daa31084b810140"
+      }
+    },
+    {
+      "round": 4,
+      "picture": "5827d71e62cdd54e",
+      "words": "fa05af439b5fb92e",
+      "maker": "henrik-draw",
+      "judge": "gwendolyn-judge",
+      "read": "Read and verified all Round 4 changed words—Squire Trelawney (v-tre-strip), Tom Redruth (rt-redruth, v-red-strip), Job Anderson (rt-anderson, v-and-strip, v-and-repulse), the Black Spot entries (stk-camp/black-spot, tl-black-spot, v-mer-spot, and unchanged label vl-serves-spot), and Silver’s Ch. XX retreat label (vl-stumbles-out)—plus a full audit of all 16 routes, tours, and character groups (75 visits) in data/treasure-island-stockade/book-01.json, all 9 place descriptions in places.json, limits, and geography.json overlays against Robert Louis Stevenson’s Treasure Island primary text (Ch. XV–XXII, XXVII–XXXIII; u0016–u0023, u0028–u0034) and sources/treasure-island/sheets/treasure-island-stockade.json.",
+      "answered": [
+        {
+          "fault": "Unresolved from Round 2: Squire Trelawney’s visit 'Dash through live-oak strip' (squire-trelawney/u0019-strip-of-wood, caption v-tre-strip) falsely claims he 'Crosses the live-oak strip beside Smollett and Livesey after salvaging powder and two dry muskets from the swamped boat.' In Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶5–6, ¶29), the entire second load of powder and provisions sinks to the bottom and is left behind ('leaving behind us the poor jolly-boat and a good half of all our powder and provisions'), Trelawney takes a complete header leaving his own gun useless, and only Livesey and Smollett keep their two muskets dry while wading ashore (Smollett then hands his dry musket to Trelawney in the wood).",
+          "now": "Fixed: squire-trelawney/u0019-strip-of-wood (v-tre-strip) now accurately states that Trelawney 'Crosses the live-oak strip beside Smollett and Livesey after the second boatload sinks, taking Smollett’s dry musket after his own gun gets soaked,' matching Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶3–6)."
+        },
+        {
+          "fault": "Tom Redruth’s route note (rt-redruth) and visit 'Dash through live-oak strip' (tom-redruth/u0019-strip-of-wood, caption v-red-strip) falsely claim Redruth is 'struggling through the shoreward wood under heavy rations' and 'Carries salvaged provisions across the shoreward wood behind the officers as musket fire opens.' In Ch. XVII (u0018 ¶39–42) and Ch. XVIII (u0019 ¶3–10, ¶29), Redruth takes a header into three feet of water and the entire second boatload of stores sinks at the bottom—no rations or provisions are salvaged or carried through the wood—and no musket fire opens during the crossing (the mutineers ashore have no muskets yet per Ch. XVI u0017 ¶25; the loyalists fire the first volley after reaching the south palisade, and a pistol cracks from the bush afterward to hit Redruth).",
+          "now": "Fixed: Tom Redruth’s route note (rt-redruth) and visit tom-redruth/u0019-strip-of-wood (v-red-strip) now accurately state that he wades ashore from the swamped boat without the sunken stores, dashes through the shoreward wood behind the officers toward the stockade, and takes a fatal pistol ball from the bush outside the southern paling, with no mention of salvaged rations or musket fire in the wood (matching Ch. XVII u0018 ¶39–42 and Ch. XVIII u0019 ¶3–12)."
+        },
+        {
+          "fault": "Job Anderson’s Ch. XVIII visits 'Leads southwest corner rush' (job-anderson/u0019-strip-of-wood, v-and-strip) and 'Driven back to trees' (job-anderson/u0019-stockade-2, v-and-repulse) miscount the raiding party by one: v-and-strip says Anderson 'Charges out of the shoreward wood with seven mutineers' (implying eight total) and v-and-repulse says he 'Pulls his six surviving raiders back into the trees' (implying seven survivors). In Ch. XVIII (u0019 ¶7–8), 'seven mutineers--Job Anderson, the boatswain, at their head' appear—seven all told including Anderson (six others beside him), leaving six survivors all told (five others beside him) when one falls, matching this sheet’s own v-smo-volley ('Anderson’s seven-man rush') and sources/treasure-island/itineraries.json.",
+          "now": "Fixed: Job Anderson’s route note (rt-anderson) now states 'leading six fellow mutineers,' job-anderson/u0019-strip-of-wood (v-and-strip) reads 'at the head of seven mutineers (six beside him),' and job-anderson/u0019-stockade-2 (v-and-repulse) reads 'Pulls his five surviving followers back into the trees' after one falls, matching Ch. XVIII (u0019 ¶7–8)."
+        },
+        {
+          "fault": "Featured tour stop 'Merry serves the Black Spot' (stk-camp/black-spot) and George Merry’s visit 'Serves deposition Black Spot' (george-merry/u0030-block-house, v-mer-spot) falsely state that George Merry personally serves the blackened slip to Silver. In Ch. XXIX (u0030 ¶8–10, ¶17–19), the five conspirators push an unnamed hesitant comrade forward as their deputation to pass the cut Bible slip hand-to-hand to Silver ('Step up, lad... Hand it over, lubber'), while George Merry—who wrote 'Depposed' on the paper—steps in afterward as spokesman for the council.",
+          "now": "Partially fixed: featured tour stop stk-camp/black-spot (with label tl-black-spot rewritten to 'Conspirators serve the Black Spot') and George Merry’s visit note v-mer-spot now accurately state that the five push a hesitant/unwilling comrade forward to pass the slip while Merry speaks for them (Ch. XXIX u0030 ¶8–10, ¶17–19). However, George Merry’s visit heading vl-serves-spot (label on george-merry/u0030-block-house) still reads 'Serves deposition Black Spot,' leaving the false attribution in his sidebar stop title and contradicting its own revised note."
+        },
+        {
+          "fault": "Unchanged visual polish in Fortified Knoll Plan: the thin unlabelled oval outline inside the blue Stockade Tidal Shore water (x≈982–1084, y≈444–465) lacks interior detail, a label, or an Architectural Key symbol, reading as an unexplained loop; and 'The Strip of Wood' sits across the darker shadowed southern forest border in Parchment and Ink with softer contrast than the clearing labels.",
+          "now": "Unchanged (non-misleading visual polish; picture hash 5827d71e62cdd54e stood unchanged after Round 3’s return to source)."
+        },
+        {
+          "fault": "Minor section and reader polish: in North–South Architectural Section, the fir flagstaff ends visually at the porch roof eave rather than indicating its trunk continuing behind the porch to the log-wall corner, the leftmost live-oak crown slightly overlaps the upper right rail of the south paling, and the Union Jack flag renders a red diagonal saltire at high zoom; in the reader, Long John Silver’s Ch. XX parley stop ('Demands chart at porch') pins at the Block House centre rather than the outer knoll/porch, his retreat label ('Retreats into eastern trees') names a compass side left open by Ch. XX, and on 390px phone viewports the active overlay header clips both overlay summary lines vertically.",
+          "now": "Partially addressed: Long John Silver’s Ch. XX retreat label (long-john-silver/u0021-trees-2, vl-stumbles-out) was changed from 'Retreats into eastern trees' to 'Retreats into surrounding trees,' removing the unstated compass side; the remaining visual and reader-layout polish items are unchanged since picture hash 5827d71e62cdd54e stood unchanged."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Unresolved from Round 3: George Merry’s visit label vl-serves-spot on george-merry/u0030-block-house still reads 'Serves deposition Black Spot,' falsely stating that Merry himself serves the Black Spot to Silver and contradicting both Ch. XXIX (u0030 ¶8–10, ¶17–19)—where the five conspirators push an unnamed hesitant comrade forward as deputation to pass the cut Bible slip while Merry speaks for them afterward—and the revised v-mer-spot note directly beneath the label.",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (vl-serves-spot) and data/treasure-island-stockade/book-01.json (george-merry/u0030-block-house label)",
+          "misleads": true
+        },
+        {
+          "what": "Jim Hawkins’s route note ('sneaking back into Silver’s dark ambush'), visit jim-hawkins/u0028-block-house (label 'Captured in Silver’s ambush', note 'wakes Cap’n Flint inside'), and featured tour stop stk-camp/captured (label 'Jim walks into Silver’s dark ambush', note 'wakes Silver’s parrot perched inside') falsely tell the reader that Silver set an ambush for Jim and that Jim woke a sleeping parrot. In Ch. XXVII (u0028 ¶25–34) and Ch. XXVIII (u0029 ¶4–8), the six pirates keep no watch and are snoring in drunken sleep with no expectation of Jim ('quite a pleasant surprise'), while Cap’n Flint is already awake pecking at bark (u0028 ¶27, ¶32) and her cry wakes the sleeping pirates (u0028 ¶33).",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (Jim Hawkins route note, vl-night-ambush, v-jim-ambush, tl-captured, stk-camp/captured) and data/treasure-island-stockade/book-01.json (Jim Hawkins route note, jim-hawkins/u0028-block-house, stk-camp/captured)",
+          "misleads": true
+        },
+        {
+          "what": "Minor wording and locator compression in three click-open notes: squire-trelawney/u0019-block-house (v-tre-watch, locator 'XVIII; XIX') pairs weeping beside dying Redruth (Ch. XVIII u0019 ¶14) with taking station as best shot along the north wall before u0022-stockade ('Smothers fire-basket in sand'), though Smollett assigns Trelawney to the five north loopholes only in Ch. XXI (u0022 ¶14) after the fire-basket is carried out (u0022 ¶11); tom-morgan/u0030-stockade (v-mor-council) says 'Joins the five malcontents,' which can read as Morgan plus five others rather than Morgan as one of the five (compare v-mer-council’s 'with four conspirators'); and jim-hawkins/u0023-stockade (v-jim-slip) places pocketing biscuits and pistols 'at noon,' whereas Livesey departs a little past noon (u0023 ¶7), Jim packs provisions while washing up in midday heat (u0023 ¶13–16), and he bolts over the paling later in the afternoon (u0023 ¶18–20).",
+          "where": "sources/treasure-island/sheets/treasure-island-stockade.json (v-tre-watch, v-mor-council, v-jim-slip) and data/treasure-island-stockade/book-01.json (squire-trelawney/u0019-block-house, tom-morgan/u0030-stockade, jim-hawkins/u0023-stockade)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 5,
+      "picture": "5827d71e62cdd54e",
+      "words": "fa625030c8abbf77",
+      "maker": "henrik-draw",
+      "judge": "arthur-judge",
+      "read": "Read and independently verified all Round 5 changed words—George Merry’s visit heading vl-serves-spot ('Speaks for Black Spot council', Ch. XXIX u0030 ¶8–19); Jim Hawkins’s route note ('Silver’s sleeping garrison'), visit jim-hawkins/u0028-block-house (label vl-night-ambush 'Captured in Silver’s garrison', note v-jim-ambush 'betrayed by Cap’n Flint’s cry waking the six sleeping pirates'), and tour stop stk-camp/captured (label tl-captured 'Jim walks into Silver’s garrison', note on Cap’n Flint’s cry waking the six sleeping pirates, Ch. XXVII u0028 ¶22–34 and Ch. XXVIII u0029 ¶4–8); Squire Trelawney’s v-tre-watch ('stands watch through the first night', Ch. XVIII u0019 ¶14–20 and Ch. XIX u0020 ¶27); Tom Morgan’s v-mor-council ('four fellow malcontents', Ch. XXVIII u0029 ¶41–42 and Ch. XXIX u0030 ¶5–8); and Jim Hawkins’s v-jim-slip ('midday heat' and 'later that afternoon', Ch. XXII u0023 ¶13–20)—plus a complete verification of all 16 routes, tours, and character groups (75 visits), limits, sources, geography.json overlays, map.json metadata, and all 9 place descriptions and titles in data/treasure-island-stockade/places.json against Robert Louis Stevenson’s Treasure Island primary text (Ch. XIII, XV–XXII, XXVII–XXXI, XXXIII; u0014, u0016–u0023, u0028–u0032, u0034) and sources/treasure-island/sheets/treasure-island-stockade.json.",
+      "answered": [
+        {
+          "fault": "Unresolved from Round 3: George Merry’s visit label vl-serves-spot on george-merry/u0030-block-house still reads 'Serves deposition Black Spot,' falsely stating that Merry himself serves the Black Spot to Silver and contradicting both Ch. XXIX (u0030 ¶8–10, ¶17–19)—where the five conspirators push an unnamed hesitant comrade forward as deputation to pass the cut Bible slip while Merry speaks for them afterward—and the revised v-mer-spot note directly beneath the label.",
+          "now": "Fixed: george-merry/u0030-block-house label (vl-serves-spot) now reads 'Speaks for Black Spot council,' matching both Ch. XXIX (u0030 ¶8–10, ¶17–19)—where the five push an unwilling comrade forward to pass the slip while Merry acts as spokesman—and the revised v-mer-spot note directly beneath it."
+        },
+        {
+          "fault": "Jim Hawkins’s route note ('sneaking back into Silver’s dark ambush'), visit jim-hawkins/u0028-block-house (label 'Captured in Silver’s ambush', note 'wakes Cap’n Flint inside'), and featured tour stop stk-camp/captured (label 'Jim walks into Silver’s dark ambush', note 'wakes Silver’s parrot perched inside') falsely tell the reader that Silver set an ambush for Jim and that Jim woke a sleeping parrot. In Ch. XXVII (u0028 ¶25–34) and Ch. XXVIII (u0029 ¶4–8), the six pirates keep no watch and are snoring in drunken sleep with no expectation of Jim ('quite a pleasant surprise'), while Cap’n Flint is already awake pecking at bark (u0028 ¶27, ¶32) and her cry wakes the sleeping pirates (u0028 ¶33).",
+          "now": "Fixed: all five ambush and sleeping-parrot wordings are replaced across book-01.json and treasure-island-stockade.json. Jim Hawkins’s route note now reads 'creeping back into Silver’s sleeping garrison'; jim-hawkins/u0028-block-house now carries label 'Captured in Silver’s garrison' (vl-night-ambush) and note 'Creeps back in the dark past a huge fire, is betrayed by Cap’n Flint’s cry waking the six sleeping pirates, and witnesses the Black Spot council.' (v-jim-ambush); and stk-camp/captured now carries label 'Jim walks into Silver’s garrison' (tl-captured) and note 'Creeping through the dark doorway expecting friends, Jim is betrayed by Cap’n Flint’s cry, which wakes the six sleeping pirates holding the house.' Verified against Ch. XXVII (u0028 ¶22–34) and Ch. XXVIII (u0029 ¶4–8)."
+        },
+        {
+          "fault": "Minor wording and locator compression in three click-open notes: squire-trelawney/u0019-block-house (v-tre-watch, locator 'XVIII; XIX') pairs weeping beside dying Redruth (Ch. XVIII u0019 ¶14) with taking station as best shot along the north wall before u0022-stockade ('Smothers fire-basket in sand'), though Smollett assigns Trelawney to the five north loopholes only in Ch. XXI (u0022 ¶14) after the fire-basket is carried out (u0022 ¶11); tom-morgan/u0030-stockade (v-mor-council) says 'Joins the five malcontents,' which can read as Morgan plus five others rather than Morgan as one of the five (compare v-mer-council’s 'with four conspirators'); and jim-hawkins/u0023-stockade (v-jim-slip) places pocketing biscuits and pistols 'at noon,' whereas Livesey departs a little past noon (u0023 ¶7), Jim packs provisions while washing up in midday heat (u0023 ¶13–16), and he bolts over the paling later in the afternoon (u0023 ¶18–20).",
+          "now": "Resolved in prose across all three notes: tom-morgan/u0030-stockade (v-mor-council) now reads 'Joins four fellow malcontents huddled on the sandy slope outside to vote against Silver’s leadership.' (Ch. XXVIII u0029 ¶42, Ch. XXIX u0030 ¶5–8); jim-hawkins/u0023-stockade (v-jim-slip) now reads 'Pockets biscuits and pistols in the midday heat and slips unobserved over the eastern palisade later that afternoon.' (Ch. XXII u0023 ¶13–20); and squire-trelawney/u0019-block-house (v-tre-watch) now reads 'Weeps beside dying Tom Redruth inside the cabin and stands watch through the first night in the stockade.' (Ch. XVIII u0019 ¶14–20, Ch. XIX u0020 ¶27). Only the shared sidebar label 'Guards five north loopholes' (vl-north-ports) on squire-trelawney/u0019-block-house still anticipates Trelawney’s Ch. XXI posting and is noted as minor non-misleading polish."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Sidebar heading polish: squire-trelawney/u0019-block-house (locator 'XVIII; XIX') retains the shared label 'Guards five north loopholes' (vl-north-ports) even though its revised note v-tre-watch now strictly covers weeping beside dying Tom Redruth and standing first-night watch; because Smollett assigns Trelawney to the five north loopholes later in Ch. XXI (u0022 ¶14, after stop 3 'Smothers fire-basket in sand'), a dedicated Day 1 vigil/watch heading would align cleanly with the narrowed note and stop order.",
+          "where": "data/treasure-island-stockade/book-01.json (squire-trelawney/u0019-block-house label) and sources/treasure-island/sheets/treasure-island-stockade.json (vl-north-ports)",
+          "misleads": false
+        },
+        {
+          "what": "Minor route-header span compression: Long John Silver’s route time reads 'Island Days 2 to 4' (matching his stockade parley through parole stops in Ch. XX and XXVII–XXX), while his opening offshore stop long-john-silver/u0019-stockade-tidal-shore (locator 'XVIII', 'Raids ebb-tide pork stores') occurs at the end of Island Day 1; 'Island Days 1 to 4' would cover all seven stops uniformly.",
+          "where": "data/treasure-island-stockade/book-01.json (Long John Silver route time) and sources/treasure-island/sheets/treasure-island-stockade.json (books[0].routes[3].time)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    },
+    {
+      "round": 6,
+      "picture": "5827d71e62cdd54e",
+      "words": "cc130e3b5fdc5fb2",
+      "maker": "coordinator-fix",
+      "judge": "margaret-judge",
+      "read": "Verified the sole Round 6 wording change on standing plate 5827d71e62cdd54e (words hash fa625030c8abbf77 to cc130e3b5fdc5fb2): data/treasure-island-stockade/book-01.json top-level title (mirrored from sources/treasure-island/sheets/treasure-island-stockade.json books[0].title) changed from 'The Stockade Siege & Occupation' to 'Treasure Island'. Confirmed against Robert Louis Stevenson’s Treasure Island (1883; Project Gutenberg 120, front matter u0001), sources/treasure-island/manifest.json, map.json, and companion sheets that 'Treasure Island' is the canonical novel title, replacing a non-canonical descriptive sub-label, and confirmed via hash comparison that no other click-open word field changed since Round 5. Independently reviewed all 16 routes, tours, and character groups (75 visits), limits, overlay labels/notes, and 9 place descriptions against Ch. XVI and XVIII–XXX (u0017, u0019–u0023, u0028–u0031), with check-sources.js --group treasure-island --no-generate, check.js --id treasure-island-stockade, and review.js treasure-island-stockade --all all clean.",
+      "faults": [
+        {
+          "what": "Carried-forward minor sidebar heading polish (unchanged in Round 6): squire-trelawney/u0019-block-house (locator 'XVIII; XIX') retains the shared label 'Guards five north loopholes' (vl-north-ports) while its click note v-tre-watch covers weeping beside dying Tom Redruth and standing first-night watch; Smollett posts Trelawney to the five north loopholes later in Ch. XXI (u0022) after stop 3 ('Smothers fire-basket in sand'), so a dedicated vigil/watch heading would match stop order more cleanly.",
+          "where": "data/treasure-island-stockade/book-01.json (squire-trelawney/u0019-block-house label) and sources/treasure-island/sheets/treasure-island-stockade.json (vl-north-ports)",
+          "misleads": false
+        },
+        {
+          "what": "Carried-forward minor route-header span polish (unchanged in Round 6): Long John Silver’s route time reads 'Island Days 2 to 4', whereas his opening stop long-john-silver/u0019-stockade-tidal-shore (locator 'XVIII', 'Raids ebb-tide pork stores') takes place at evening ebb tide on Island Day 1; 'Island Days 1 to 4' would span all seven stops uniformly.",
+          "where": "data/treasure-island-stockade/book-01.json (Long John Silver route time) and sources/treasure-island/sheets/treasure-island-stockade.json (books[0].routes[3].time)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    }
+  ]
+}

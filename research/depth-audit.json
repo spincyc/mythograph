@@ -40,10 +40,10 @@
     }
   },
   "counts": {
-    "sheets": 788,
-    "pass": 556,
+    "sheets": 794,
+    "pass": 561,
     "P0": 8,
-    "P1": 40,
+    "P1": 41,
     "P2": 184
   },
   "medians": {
@@ -105,10 +105,10 @@
     },
     "current": {
       "timeline": {
-        "sheets": 164,
+        "sheets": 165,
         "routes": 9,
         "stops": 99,
-        "events": 59,
+        "events": 60,
         "spec": 0,
         "relief": 0,
         "sources": 17
@@ -116,20 +116,20 @@
       "land": {
         "sheets": 180,
         "routes": 15,
-        "stops": 87,
+        "stops": 88,
         "events": 0,
         "spec": 0,
         "relief": 11,
         "sources": 13
       },
       "genealogy": {
-        "sheets": 77,
+        "sheets": 79,
         "routes": 7,
-        "stops": 41,
+        "stops": 40,
         "events": 0,
         "spec": 0,
         "relief": 0,
-        "sources": 16
+        "sources": 17
       },
       "diagram": {
         "sheets": 261,
@@ -141,9 +141,9 @@
         "sources": 6
       },
       "elevation": {
-        "sheets": 89,
+        "sheets": 92,
         "routes": 8,
-        "stops": 39,
+        "stops": 42,
         "events": 0,
         "spec": 0,
         "relief": 0,
@@ -527,9 +527,11 @@
     {"sheet":"echoes-of-the-fall-steps","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":7,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":62,"dirBytes":32421,"claims":35},"weak":[],"group":"echoes-of-the-fall","origin":"new","status":"pass","priority":"P2","required":{"spec":50},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"yggdrasil","chart":"elevation","archetype":"elevation","metrics":{"routes":9,"stops":58,"passages":49,"sources":3,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":765,"spec":0,"dirBytes":306751},"weak":[],"group":"eddas","origin":"orig","status":"fail","priority":"P0","required":{"structures":350,"routes":6,"stops":30,"passages":15},"depthScore":1,"band":"atOrAboveP25","deficits":["craft: duplicate visit notes across routes/stops (41/58, 71%)"],"warnings":[]},
     {"sheet":"eddas-kin","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":131,"dirBytes":32239,"claims":58},"weak":[],"group":"eddas","origin":"orig","status":"pass","priority":"P2","required":{"spec":50},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
-    {"sheet":"eighty-days-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":1,"stops":10,"passages":0,"sources":1,"relief":0,"survey":false,"events":28,"tracks":4,"links":7,"structures":0,"spec":0,"dirBytes":22134},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":0.8125,"band":"belowP10","deficits":[],"warnings":["routes: 1 < 5 and stops: 10 < 40"]},
-    {"sheet":"eighty-days","chart":"land","archetype":"land","metrics":{"routes":4,"stops":30,"passages":26,"sources":9,"relief":26,"survey":false,"events":0,"tracks":0,"links":0,"structures":36,"spec":0,"dirBytes":90736,"coastVertices":[11,9,8,14,18,5,19,92,6,10,12,40,32,10,16,30,21,7,21,14,6,20,5,4,6,26,13,6,23,14,10,33,13,17,18,4,435,29,6,49,11,7,11,4,4,6,7,13,18,14,6,642,7,5,7,5,15,7,6,5,16,33,86]},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":0.8099999999999999,"band":"atOrAboveP25","deficits":[],"warnings":["routes: 4 < 8","stops: 30 < 40","coastVertices: 4 < 5"]},
-    {"sheet":"eighty-days-itinerary","chart":"diagram","archetype":"diagram:itinerary","metrics":{"routes":0,"stops":0,"passages":0,"sources":1,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":10,"dirBytes":20589,"layers":{"stations":10,"travelers":6,"panels":3,"samples":18}},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"layers":{"stations":4,"travelers":1,"panels":1,"samples":1}},"depthScore":1,"band":"belowP25","deficits":[],"warnings":[]},
+    {"sheet":"eighty-days-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":3,"stops":22,"passages":0,"sources":83,"relief":0,"survey":false,"events":135,"tracks":4,"links":24,"structures":0,"spec":0,"dirBytes":206844},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":0.9,"band":"atOrAboveP25","deficits":[],"warnings":["routes: 3 < 5 and stops: 22 < 40"]},
+    {"sheet":"eighty-days","chart":"land","archetype":"land","metrics":{"routes":18,"stops":196,"passages":44,"sources":94,"relief":31,"survey":false,"events":0,"tracks":0,"links":0,"structures":220,"spec":0,"dirBytes":247042,"coastVertices":[13,9,10,19,23,5,21,109,6,16,12,48,37,12,16,33,23,8,22,20,8,21,7,5,6,31,13,7,25,16,10,39,15,17,19,6,526,29,7,53,11,9,11,5,6,7,6,14,17,10,743,56]},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
+    {"sheet":"eighty-days-henrietta","chart":"elevation","archetype":"elevation","metrics":{"routes":9,"stops":48,"passages":19,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":380,"spec":0,"dirBytes":137963},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15},"depthScore":1,"band":"belowP25","deficits":[],"warnings":[]},
+    {"sheet":"eighty-days-relations","chart":"genealogy","archetype":"genealogy","metrics":{"routes":3,"stops":17,"passages":0,"sources":136,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":76670,"nodes":30,"unions":2,"unionLinks":2,"houses":4,"edges":45,"edgeKinds":12,"annotations":3,"capsules":0,"forms":0,"genealogyOrphans":1,"genealogyComponents":3},"weak":[],"group":"eighty-days","origin":"new","status":"fail","priority":"P1","required":{"nodes":10,"edges":6,"edgeKinds":2},"depthScore":1,"band":"atOrAboveP25","deficits":["craft: 1 orphaned node (james-strand)"],"warnings":[]},
+    {"sheet":"eighty-days-itinerary","chart":"diagram","archetype":"diagram:board","metrics":{"routes":4,"stops":19,"passages":0,"sources":82,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":256,"dirBytes":124470,"claims":40},"weak":[],"group":"eighty-days","origin":"new","status":"pass","priority":"P2","required":{"spec":50},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"elder-race-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":8,"stops":103,"passages":12,"sources":10,"relief":0,"survey":false,"events":103,"tracks":5,"links":23,"structures":0,"spec":0,"dirBytes":81738},"weak":[],"group":"elder-race","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"elder-race","chart":"elevation","archetype":"elevation","metrics":{"routes":11,"stops":57,"passages":45,"sources":10,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":1205,"spec":0,"dirBytes":421735},"weak":[],"group":"elder-race","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"elder-race-voices","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":8,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":59,"dirBytes":26353,"claims":31},"weak":[],"group":"elder-race","origin":"new","status":"pass","priority":"P2","required":{"spec":50},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
@@ -901,7 +903,11 @@
     {"sheet":"tom-jones-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":8,"stops":114,"passages":0,"sources":11,"relief":0,"survey":false,"events":100,"tracks":6,"links":13,"structures":0,"spec":0,"dirBytes":110495},"weak":[],"group":"tom-jones","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"tom-jones","chart":"land","archetype":"land","metrics":{"routes":13,"stops":84,"passages":58,"sources":15,"relief":6,"survey":false,"events":0,"tracks":0,"links":0,"structures":233,"spec":0,"dirBytes":122839,"coastVertices":[22]},"weak":[],"group":"tom-jones","origin":"new","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"tom-jones-itinerary","chart":"diagram","archetype":"diagram:itinerary","metrics":{"routes":0,"stops":0,"passages":0,"sources":6,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":10,"dirBytes":37697,"layers":{"stations":18,"travelers":2,"panels":4,"samples":28}},"weak":[],"group":"tom-jones","origin":"new","status":"pass","priority":"P2","required":{"layers":{"stations":4,"travelers":1,"panels":1,"samples":1}},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
-    {"sheet":"treasure-island","chart":"land","archetype":"land","metrics":{"routes":9,"stops":69,"passages":24,"sources":1,"relief":18,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":17757,"coastVertices":[75,10]},"weak":[],"group":"treasure-island","origin":"orig","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":1,"band":"belowP10","deficits":[],"warnings":[]},
+    {"sheet":"treasure-island-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":3,"stops":24,"passages":0,"sources":92,"relief":0,"survey":false,"events":135,"tracks":4,"links":30,"structures":0,"spec":0,"dirBytes":197101},"weak":[],"group":"treasure-island","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":0.9,"band":"atOrAboveP25","deficits":[],"warnings":["routes: 3 < 5 and stops: 24 < 40"]},
+    {"sheet":"treasure-island","chart":"land","archetype":"land","metrics":{"routes":14,"stops":145,"passages":37,"sources":25,"relief":18,"survey":false,"events":0,"tracks":0,"links":0,"structures":266,"spec":0,"dirBytes":144559,"coastVertices":[403,62]},"weak":[],"group":"treasure-island","origin":"orig","status":"pass","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
+    {"sheet":"treasure-island-hispaniola","chart":"elevation","archetype":"elevation","metrics":{"routes":13,"stops":77,"passages":39,"sources":41,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":383,"spec":0,"dirBytes":146224},"weak":[],"group":"treasure-island","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15},"depthScore":1,"band":"belowP25","deficits":[],"warnings":[]},
+    {"sheet":"treasure-island-stockade","chart":"elevation","archetype":"elevation","metrics":{"routes":16,"stops":75,"passages":20,"sources":39,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":283,"spec":0,"dirBytes":222090},"weak":[],"group":"treasure-island","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15},"depthScore":0.9521428571428572,"band":"atOrAboveP25","deficits":[],"warnings":["structures: 283 < 350"]},
+    {"sheet":"treasure-island-company","chart":"genealogy","archetype":"genealogy","metrics":{"routes":2,"stops":12,"passages":0,"sources":399,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":83016,"nodes":39,"unions":2,"unionLinks":3,"houses":3,"edges":61,"edgeKinds":12,"annotations":2,"capsules":0,"forms":0,"genealogyOrphans":0,"genealogyComponents":1},"weak":[],"group":"treasure-island","origin":"new","status":"pass","priority":"P2","required":{"nodes":10,"edges":6,"edgeKinds":2},"depthScore":1,"band":"atOrAboveP25","deficits":[],"warnings":[]},
     {"sheet":"twin-peaks","chart":"land","archetype":"land","metrics":{"routes":17,"stops":59,"passages":41,"sources":20,"relief":12,"survey":false,"events":0,"tracks":0,"links":0,"structures":874,"spec":0,"dirBytes":348077,"coastVertices":[]},"weak":["https://en.wikipedia.org/wiki/List_of_Twin_Peaks_episodes","https://en.wikipedia.org/wiki/Twin_Peaks:_Fire_Walk_with_Me","https://en.wikipedia.org/wiki/Twin_Peaks_season_3"],"group":"twin-peaks","origin":"orig","status":"fail","priority":"P2","required":{"routes":8,"stops":40,"passages":18,"relief":6,"coastVertices":5},"depthScore":1,"band":"atOrAboveP25","deficits":["weak_citation: en.wikipedia.org"],"warnings":[]},
     {"sheet":"tyrant-philosophers-gate-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":6,"stops":94,"passages":1,"sources":84,"relief":0,"survey":false,"events":55,"tracks":3,"links":7,"structures":0,"spec":0,"dirBytes":84740},"weak":[],"group":"tyrant-philosophers","origin":"new","status":"fail","priority":"P1","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":1,"band":"atOrAboveP25","deficits":["reading access: Days of Shattered Faith, chapters 5–50, the private undertakings, side door, prison bargain, identity and knife, other fronts and the fates of the jars and monks"],"warnings":[]},
     {"sheet":"tyrant-philosophers-tent-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":6,"stops":97,"passages":0,"sources":58,"relief":0,"survey":false,"events":58,"tracks":5,"links":6,"structures":0,"spec":0,"dirBytes":78311},"weak":[],"group":"tyrant-philosophers","origin":"new","status":"fail","priority":"P1","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40]},"depthScore":1,"band":"atOrAboveP25","deficits":["reading access: House of Open Wounds, chapters 5–51, the full inquiry into weaponising cures, the rear guard’s route, the end of Caeleen’s contract and her final answer"],"warnings":[]},

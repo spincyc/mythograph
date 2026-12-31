@@ -1,0 +1,303 @@
+{
+  "version": 2,
+  "sheet_id": "eighty-days-henrietta",
+  "group": "eighty-days",
+  "title": "Around the World in Eighty Days",
+  "name": "Iron Hull, Burning Decks",
+  "subtitle": "Cross-section of Captain Speedy’s Henrietta across three days in the winter Atlantic",
+  "kind": "Section",
+  "kicker": "Jules Verne",
+  "author": "Jules Verne",
+  "category": "Literary & historical",
+  "companion": "eighty-days",
+  "brief": "eighty-days",
+  "reader_question": "How does Phileas Fogg drive the iron-hulled Henrietta across the winter Atlantic by burning her wooden upperworks deck by deck?",
+  "recommended_form": "elevation",
+  "tier": "atlas",
+  "canon_only": true,
+  "idea": "A measured naval architectural cross-section of Captain Speedy’s iron-hulled screw steamer Henrietta, opposing the permanent iron hull, engine room, and furnaces against the sixty-thousand-dollar wooden upperworks—poop-deck, locked cabin, bunks, spare deck, masts, spars, and railings—marked across three days of burning to Fastnet Light.",
+  "note": "Longitudinal naval cutaway of Captain Andrew Speedy’s twenty-year-old, iron-hulled screw trading steamer Henrietta, which Phileas Fogg diverts from her Bordeaux run toward Liverpool in December 1872. The reference cross-section separates the intact iron hull, screw machinery, boilers, and depleted coal bunkers from the wooden upperworks Fogg buys for $60,000 when coal gives out 707 miles west of Liverpool. Toggleable daily demolition overlays distinguish the three burning stages from 18 to 20 December until the stripped iron hulk enters Queenstown Harbour. Exact hull length, beam, and interior deck dimensions are unstated in the text and drawn schematically from contemporary iron screw traders.",
+  "sources": [
+    "awed-u0032",
+    "awed-u0033"
+  ],
+  "scope": {
+    "theater_ids": [
+      "north-atlantic"
+    ],
+    "place_ids": [
+      "henrietta",
+      "captain-speedys-cabin",
+      "sandy-hook",
+      "long-island",
+      "fire-island",
+      "atlantic",
+      "banks-of-newfoundland",
+      "fastnet-light",
+      "irish-coast",
+      "queenstown-harbour"
+    ],
+    "entity_ids": [
+      "phileas-fogg",
+      "captain-speedy",
+      "passepartout",
+      "fix",
+      "aouda",
+      "engineer-of-the-henrietta",
+      "crew-of-the-henrietta"
+    ],
+    "event_ids": [
+      "ev-awed-negotiating-with-captain-speedy-aboard",
+      "ev-awed-fetching-the-party-and-boarding",
+      "ev-awed-fogg-takes-command-of-the",
+      "ev-awed-rough-seas-off-newfoundland-and",
+      "ev-awed-buying-the-henriettas-woodwork-for",
+      "ev-awed-burning-the-ship-down-to"
+    ],
+    "custody_chain_ids": [
+      "cust-henrietta-wooden-upperworks"
+    ],
+    "item_ids": [
+      "henrietta-wooden-upperworks",
+      "sixty-thousand-dollars-in-bank-bills-for",
+      "phileas-foggs-carpet-bag"
+    ],
+    "system_ids": [
+      "transatlantic-irish-mail-relay"
+    ]
+  },
+  "books": [
+    {
+      "id": "eighty-days-henrietta-crossing",
+      "work_id": "around-the-world-in-eighty-days",
+      "title": "Around the World in Eighty Days",
+      "unit": "book",
+      "series": "Around the World in Eighty Days",
+      "limits": "Verne specifies that the Henrietta is a twenty-year-old iron-hulled, wood-superstructured trading screw steamer making 11 to 12 knots, valued at $50,000, and lists every wooden structure chopped up and fed to the furnaces—poop, cabins, bunks, spare deck, masts, spars, railings, and deck—between 18 and 20 December. Overall hull length, beam, draft, and bulkhead spacing are not given in the novel and are rendered as a schematic 1870s iron screw trader.",
+      "routes": [
+        {
+          "itinerary_id": "around-the-world-in-eighty-days/phileas-fogg",
+          "major": true,
+          "time": "12 December to 20 December 1872",
+          "note": "Fogg charters passage to Bordeaux, wins over the crew at sea, commands the bridge, buys the upperworks for $60,000, and drives the stripped hulk into Queenstown.",
+          "refs": [
+            "awed-u0032",
+            "awed-u0033"
+          ]
+        },
+        {
+          "itinerary_id": "around-the-world-in-eighty-days/captain-speedy",
+          "major": true,
+          "time": "12 December to 20 December 1872",
+          "note": "Andrew Speedy refuses Liverpool, is locked inside his cabin once past Long Island, emerges at noon on 18 December, and sells his timber superstructures while retaining the iron hull.",
+          "refs": [
+            "awed-u0032",
+            "awed-u0033"
+          ]
+        },
+        {
+          "itinerary_id": "around-the-world-in-eighty-days/passepartout"
+        },
+        {
+          "itinerary_id": "around-the-world-in-eighty-days/aouda"
+        },
+        {
+          "itinerary_id": "around-the-world-in-eighty-days/fix"
+        }
+      ]
+    }
+  ],
+  "character_groups": [
+    {
+      "id": "hen-passengers",
+      "label": "Fogg’s Party Aboard",
+      "itinerary_ids": [
+        "around-the-world-in-eighty-days/phileas-fogg",
+        "around-the-world-in-eighty-days/passepartout",
+        "around-the-world-in-eighty-days/aouda",
+        "around-the-world-in-eighty-days/fix"
+      ],
+      "note": "Fogg, Passepartout, Aouda, and Fix crossing the winter Atlantic from the Hudson waterfront to Queenstown Harbour."
+    },
+    {
+      "id": "hen-command",
+      "label": "Command & Displaced Owner",
+      "itinerary_ids": [
+        "around-the-world-in-eighty-days/phileas-fogg",
+        "around-the-world-in-eighty-days/captain-speedy"
+      ],
+      "note": "Phileas Fogg assuming command on deck while Captain Speedy remains locked in his aft cabin until the $60,000 woodwork sale."
+    }
+  ],
+  "tours": [
+    {
+      "id": "hen-three-days",
+      "work_id": "around-the-world-in-eighty-days",
+      "name": "Three days of burning timber",
+      "major": true,
+      "note": "Step-by-step progression from the Hudson charter and mid-Atlantic coal crisis through the deck-by-deck stripping of the Henrietta.",
+      "stops": [
+        {
+          "id": "hen-three-days/charter",
+          "event_id": "ev-awed-negotiating-with-captain-speedy-aboard",
+          "note": "12 December, Hudson River: Captain Speedy refuses Liverpool outright, but accepts $2,000 per passenger for passage to Bordeaux aboard his iron-hulled screw trader."
+        },
+        {
+          "id": "hen-three-days/boarding",
+          "event_id": "ev-awed-fetching-the-party-and-boarding",
+          "note": "12 December, 9:00 a.m.: Fogg fetches Aouda, Passepartout, and Fix from the St. Nicholas Hotel, and the Henrietta clears Sandy Hook in ballast."
+        },
+        {
+          "id": "hen-three-days/command",
+          "event_id": "ev-awed-fogg-takes-command-of-the",
+          "note": "13 December, open Atlantic: Once past Fire Island, Fogg wins the crew with banknotes, locks the furious captain in his cabin, and steers straight for Liverpool."
+        },
+        {
+          "id": "hen-three-days/coal-crisis",
+          "event_id": "ev-awed-rough-seas-off-newfoundland-and",
+          "note": "13–16 December, Banks of Newfoundland: Headwinds and heavy swells force full steam; the engineer warns that coal bunkers will run dry before England."
+        },
+        {
+          "id": "hen-three-days/sale",
+          "event_id": "ev-awed-buying-the-henriettas-woodwork-for",
+          "note": "18 December noon, 707 miles from Liverpool: Released from his cabin, Speedy demands $60,000 for the vessel’s timber alone—more than the ship’s $50,000 value—and keeps the iron hull."
+        },
+        {
+          "id": "hen-three-days/demolition",
+          "event_id": "ev-awed-burning-the-ship-down-to",
+          "note": "18–20 December to Queenstown: Axes strip the poop, cabins, bunks, spare deck, masts, spars, railings, and planking until the flat iron hulk reaches Queenstown past Fastnet Light."
+        }
+      ]
+    },
+    {
+      "id": "hen-speedy",
+      "work_id": "around-the-world-in-eighty-days",
+      "name": "Captain Speedy’s $60,000 bargain",
+      "note": "How the locked captain turns a mid-ocean hijacking into the most profitable deal of his career without losing his iron hull.",
+      "stops": [
+        {
+          "id": "hen-speedy/locked-cabin",
+          "event_id": "ev-awed-fogg-takes-command-of-the",
+          "note": "Confined below decks while Fogg’s seamanship drives his ship east, Speedy can only rage behind his bolted cabin door."
+        },
+        {
+          "id": "hen-speedy/wood-purchase",
+          "event_id": "ev-awed-buying-the-henriettas-woodwork-for",
+          "note": "Learning Fogg wants only the timber to feed the boilers, Speedy pockets $60,000 in crisp bills and retains title to the undamaged iron hull and screw machinery."
+        },
+        {
+          "id": "hen-speedy/iron-hulk",
+          "event_id": "ev-awed-burning-the-ship-down-to",
+          "note": "Entering Queenstown at 1 a.m. on 21 December by ship’s calendar (20 December in London time, before discovering the eastward day gained), Fogg returns the flat iron hull—burnt down to the iron sheer—and dashes for the Dublin mail train."
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "name": "Iron Hull, Burning Decks",
+      "subtitle": "S.S. Henrietta · Schematic Naval Section",
+      "ov-iron-hull-label": "Permanent iron hull & machinery",
+      "ov-iron-hull-note": "Twenty-year-old iron hull, screw shaft, boilers, furnaces, and exhausted coal bunkers retained intact by Captain Speedy at Queenstown.",
+      "ov-day1-label": "18 Dec · Poop, cabins, bunks & spare deck",
+      "ov-day1-note": "First timber wave stripped after the noon sale 707 miles west of Liverpool: aft poop-deck, cabins, bunks, and wooden spare deck.",
+      "ov-day2-label": "19 Dec · Masts, rafts & spars",
+      "ov-day2-note": "Second timber wave: fore and main masts, yards, booms, ship’s rafts, and spars sawn up as steam pressure holds against winter swells.",
+      "ov-day3-label": "20 Dec · Railings & main deck",
+      "ov-day3-note": "Final timber wave: bulwark railings and deck planking burned down to the bare iron shell before sighting Fastnet Light and entering Queenstown Harbour.",
+      "note-schematic": "Hull proportions schematic (1850s–1870s iron screw trader); burned timber elements fixed by Ch. XXXIII.",
+      "lbl-spec-title": "Schematic naval section",
+      "lbl-spec-est": "Iron screw trader · estimated proportions",
+      "lbl-spec-heading": "Bow east · stern west",
+      "lbl-band-plan": "Main deck plan",
+      "lbl-band-track": "North Atlantic crossing",
+      "lbl-mat-wood": "Wooden upperworks",
+      "lbl-mat-iron": "Iron hull",
+      "lbl-poop": "Poop-deck",
+      "lbl-cabins": "Cabins & bunks",
+      "lbl-bridge": "Bridge",
+      "lbl-spare": "Spare deck",
+      "lbl-forecastle": "Forecastle",
+      "lbl-masts": "Masts & spars",
+      "lbl-railings": "Bulwark railings",
+      "lbl-screw": "Screw & shaft",
+      "lbl-engine": "Steam engine",
+      "lbl-boilers": "Boilers & furnaces",
+      "lbl-bunkers": "Coal bunkers",
+      "lbl-hold": "Ballast hold",
+      "lbl-funnel": "Iron funnel",
+      "lbl-waterline": "Load waterline",
+      "lbl-deckline": "Iron sheer line",
+      "rt-passepartout": "Passepartout guards Aouda, befriends the crew, delivers meals to the locked captain, and leads the three-day demolition with axe and saw.",
+      "rt-aouda": "Aouda sails silently through winter gales from New York to Ireland, watching Fogg stake his fortune and burn the ship’s timber.",
+      "rt-fix": "Baffled detective Fix suspects piracy mid-ocean, watches Fogg spend $60,000 for burnable woodwork, and holds back his arrest at Queenstown.",
+      "v-fogg-1-lbl": "Hudson River charter",
+      "v-fogg-1-note": "Spotting the smoking screw trader off the Battery, Fogg offers $2,000 per passenger for Bordeaux after Speedy refuses Liverpool outright.",
+      "v-fogg-2-lbl": "Clearing Sandy Hook",
+      "v-fogg-2-note": "Returning with Aouda, Passepartout, and Fix before nine o’clock, Fogg sails out past the Hudson lighthouse around Sandy Hook in ballast.",
+      "v-fogg-3-lbl": "Skirting Long Island",
+      "v-fogg-3-note": "Through the first afternoon the Henrietta steams eastward along the Long Island shore while Fogg quietly sounds out the discontented crew.",
+      "v-fogg-4-lbl": "Taking command on the bridge",
+      "v-fogg-4-note": "Past Fire Island, Fogg wins the sailors and stokers with banknotes, bolts Speedy inside his aft cabin, and sets course straight for Liverpool.",
+      "v-fogg-5-lbl": "Full steam through winter gales",
+      "v-fogg-5-note": "Off Newfoundland, south-east gales force sails furled; Fogg drives through swamping waves until the engineer warns coal will fail before Liverpool.",
+      "v-fogg-6-lbl": "Buying the wooden upperworks",
+      "v-fogg-6-note": "Seven hundred and seven miles from Liverpool at noon on 18 December, Fogg hands Speedy $60,000 for all timber above the iron hull.",
+      "v-fogg-7-lbl": "Sighting Fastnet Light",
+      "v-fogg-7-note": "After three days of burning poop, cabins, masts, spars, and deck planking, the stripped iron hulk sights Fastnet Light on 20 December.",
+      "v-fogg-8-lbl": "Waiting for Queenstown high tide",
+      "v-fogg-8-note": "Opposite Queenstown at ten in the evening with steam failing, Fogg chooses a three-hour tidal wait to catch the faster Irish mail relay.",
+      "v-fogg-9-lbl": "Landing at Queenstown",
+      "v-fogg-9-note": "At one in the morning on high tide, Fogg shakes Speedy’s hand, returns the bare iron hull, and dashes for the Dublin mail train.",
+      "v-speedy-1-lbl": "Bordeaux passage agreed",
+      "v-speedy-1-note": "Cardiff master Andrew Speedy refuses Liverpool, charter, or purchase until $8,000 in cash for four berths overcomes his hatred of passengers.",
+      "v-speedy-2-lbl": "Locked inside the aft cabin",
+      "v-speedy-2-note": "Outmanoeuvred after Fogg bribes the occasional crew, the furious fifty-year-old owner howls behind his bolted poop-cabin door for five days.",
+      "v-speedy-3-lbl": "The $60,000 timber bargain",
+      "v-speedy-3-note": "Released on the poop-deck mid-ocean, Speedy drops his rage the instant Fogg pays $60,000 for the wood alone while leaving him hull and engine.",
+      "v-speedy-4-lbl": "Keeping the bare iron hull",
+      "v-speedy-4-note": "Now rooting for Fogg’s wager, Speedy guides the levelled hulk into Queenstown at high tide and keeps an undamaged iron hull worth $30,000.",
+      "v-pass-1-lbl": "Gasping at the $8,000 fare",
+      "v-pass-1-note": "Hurried aboard from the St. Nicholas Hotel, Passepartout sounds a prolonged exclamation down his whole vocal scale upon hearing the passage price.",
+      "v-pass-2-lbl": "Carrying meals to the captain",
+      "v-pass-2-note": "Delighted by Fogg’s seamanship and popular with the sailors, Passepartout takes careful precautions each day when bringing trays to the roaring prisoner.",
+      "v-pass-3-lbl": "Overhearing the coal crisis",
+      "v-pass-3-note": "Frightened by two days of pitching winter seas off Newfoundland, Passepartout eavesdrops on deck and learns the coal bunkers are running dry.",
+      "v-pass-4-lbl": "Hewing decks and masts for fuel",
+      "v-pass-4-note": "After unlocking the raging captain like an unchained tiger, Passepartout swings axe and saw beside the stokers in a frenzy of demolition.",
+      "v-pass-5-lbl": "Ashore for the Dublin express",
+      "v-pass-5-note": "Exhausted from feeding the furnaces down to bare iron plates, Passepartout steps ashore at one in the morning for the waiting express train.",
+      "v-aouda-1-lbl": "Boarding before nine o’clock",
+      "v-aouda-1-note": "Summoned from Broadway at a moment’s notice, Aouda boards the smoking trading steamer just as the anchor comes up in the Hudson.",
+      "v-aouda-2-lbl": "Anxious silence at sea",
+      "v-aouda-2-note": "Saying nothing as Fogg displaces Captain Speedy and turns eastward for Liverpool, Aouda watches the wintry Atlantic weather with quiet concern.",
+      "v-aouda-3-lbl": "Reaching the Irish coast",
+      "v-aouda-3-note": "Enduring rough winter swells as cabins and masts vanish into the furnaces, Aouda finally sees the beacon of Fastnet Light ahead.",
+      "v-aouda-4-lbl": "Joining the Irish mail dash",
+      "v-aouda-4-note": "Going ashore at Queenstown at one in the morning, Aouda boards the Dublin express and fast cross-channel steamer beside Fogg.",
+      "v-fix-1-lbl": "Counting Bank of England funds",
+      "v-fix-1-note": "Following Fogg aboard off the Battery, Fix gloomily reckons that more than seven thousand pounds will be spent before England.",
+      "v-fix-2-lbl": "Suspecting piracy aboard",
+      "v-fix-2-note": "Stunned by the bribed crew and locked captain, Fix concludes the supposed Bank robber is diverting the steamer to a pirate refuge.",
+      "v-fix-3-lbl": "Scoffing at Liverpool",
+      "v-fix-3-note": "When Passepartout confides the coal shortage and insists Liverpool is their port, the humiliated detective shrugs and dismisses him bluntly.",
+      "v-fix-4-lbl": "Stunned by the $60,000 sale",
+      "v-fix-4-note": "Watching Fogg pay sixty thousand dollars for timber while leaving Speedy the iron hull, Fix nearly suffers an apoplectic shock on deck.",
+      "v-fix-5-lbl": "Hesitating off Queenstown",
+      "v-fix-5-note": "As the flat iron hulk nears British territory off Ireland, Fix wrestles with mounting doubts about arresting Fogg on the spot.",
+      "v-fix-6-lbl": "Holding back the warrant",
+      "v-fix-6-note": "Refraining from an immediate arrest on the Queenstown quay, Fix boards the half-past-one train to shadow Fogg straight to Liverpool.",
+      "brk-vessel-to-track": "Vessel cutaway to North Atlantic track",
+      "brk-cabin-to-track": "Locked aft cabin to mid-Atlantic crossing",
+      "t-three-1": "Charter aboard the Henrietta",
+      "t-three-2": "Boarding off the Battery",
+      "t-three-3": "Fogg takes command on deck",
+      "t-three-4": "Newfoundland gales & coal crisis",
+      "t-three-5": "The $60,000 woodwork bargain",
+      "t-three-6": "Stripped to an iron hulk",
+      "t-speedy-1": "Speedy locked in aft cabin",
+      "t-speedy-2": "Speedy sells the wooden upperworks",
+      "t-speedy-3": "Bare iron hull at Queenstown"
+    }
+  }
+}

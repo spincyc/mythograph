@@ -107,14 +107,19 @@ const bearing = ([ax, ay], [bx, by]) => (Math.atan2(bx - ax, ay - by) * 180 / Ma
 
 test("Flint’s island keeps the bearings on the chart and the crosses in the book", () => {
   const { w, at } = companion("treasure-island");
-  const hills = ["Foremast Hill", "Spy-glass", "Mizzenmast Hill"].map(n => at(n)[1]);
+  const hills = ["Foremast Hill", "Spy-glass Hill", "Mizzenmast Hill"].map(n => at(n)[1]);
   assert.deepEqual([...hills].sort((a, b) => a - b), hills);
   // "Tall tree, Spy-glass shoulder, bearing a point to the N. of N.N.E. Skeleton Island E.S.E. and by E."
-  const tree = at("The tall pine"), skeleton = w.land.coast.find(c => c.length < 20);
+  const bearings = (w.geography.overlays || []).find(o => o.id === "flints-bearings");
+  assert.ok(bearings && bearings.defaultOn === false, "flints-bearings overlay must default off");
+  const crosses = (bearings.markers || []).filter(m => m.kind === "cross");
+  assert.equal(crosses.length, 3);
+  const tree = crosses[0].at;
+  const pointer = at("Foot of the Big Pine");
+  const skeleton = w.land.coast.reduce((a, b) => (a.length < b.length ? a : b));
   const middle = [0, 1].map(i => skeleton.reduce((sum, p) => sum + p[i], 0) / skeleton.length);
-  assert.ok(Math.abs(bearing(tree, middle) - 101.25) < 12, "Skeleton Island at " + bearing(tree, middle));
-  assert.ok(Math.abs(bearing(tree, at("Spy-glass")) - 11.25) < 8, "Spy-glass at " + bearing(tree, at("Spy-glass")));
-  for (const cross of ["The tall pine", "The bar silver", "The arms"]) assert.equal(at(cross)[6], "cross", cross);
+  assert.ok(Math.abs(bearing(pointer, middle) - 101.25) < 12, "Skeleton Island at " + bearing(pointer, middle));
+  assert.ok(Math.abs(bearing(tree, at("Spy-glass Hill")) - 11.25) < 8, "Spy-glass Hill at " + bearing(tree, at("Spy-glass Hill")));
   assert.equal(w.land.coast.length, 2);
 });
 

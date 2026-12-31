@@ -1,0 +1,169 @@
+{
+  "sheet": "eighty-days",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "e448bcfbd5976953",
+      "words": "2c46318b0a21cad1",
+      "maker": "vera-draw",
+      "judge": "miriam-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 5,
+        "legibility": 6,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "The default “Start here” tour draws a straight overland path from Suez across Arabia, the Persian Gulf, Iran, and Pakistan directly to Kholby (mode: land, via [909.3,356.6]), falsely omitting the Mongolia’s Red Sea passage past Aden across the Arabian Sea to Bombay (Ch. 6, 9, 10) and contradicting its own Suez stop note. The same tour also marks London→Suez and Medicine Bow→Queenstown Harbour as sea legs sailing overland across France (49 units near 744,249) and the United States (108 units near 427,274), and breaks directly from the 180th meridian to Medicine Bow, omitting San Francisco, Sacramento, Reno, and Ogden.",
+          "where": "data/eighty-days/passages.json (Suez→Kholby, London→Suez, One hundred and eightieth meridian→Medicine Bow, Medicine Bow→Queenstown Harbour) and reader tour “Eastward across the 180th meridian”",
+          "misleads": true
+        },
+        {
+          "what": "The “Where Fix’s warrant bites” tour routes Detective Fix by sea southward around Cape Comorin and Ceylon from Bombay to Singapore and then directly from Hong Kong to Yokohama, falsely contradicting the novel: Fix crossed India by rail to Calcutta to have Fogg arrested before Judge Obadiah (Ch. 15) and sailed with Fogg aboard the Tankadere to Shanghai (Ch. 20–21, 24). Its final Yokohama→Liverpool break also drops Fix’s Pacific and American pursuit.",
+          "where": "data/eighty-days/passages.json (Bombay→Yokohama, Yokohama→Liverpool) and reader tour “Where Fix’s warrant bites”",
+          "misleads": true
+        },
+        {
+          "what": "Every globe-circling route (Phileas Fogg, Passepartout, Fix, Aouda, Fogg’s Travelling Party, and Eastward across the 180th meridian) draws a coloured track from Yokohama to the eastern 180° E seam (1358.1,277.3) and then places a break directly to San Francisco, leaving zero route stroke from the western 180° W seam arrow (39,277.3) across the eastern Pacific to San Francisco (248.5,292.4). The Pacific crossing visually vanishes halfway across the ocean instead of continuing from the western edge into San Francisco (Ch. 24).",
+          "where": "Western Pacific (36..248, 277..292) across all global itineraries and data/eighty-days/passages.json (One hundred and eightieth meridian→San Francisco)",
+          "misleads": true
+        },
+        {
+          "what": "Kallenger is placed at 996.9,372.2, west of both Rothal (997.3,373.3) and Kholby (998.6,372.2), falsely inverting the novel’s northeastward sequence in Ch. 11–12 where the railway ends at Kholby 15 miles beyond Rothal (50 miles southwest of Allahabad) and Kiouni only passes Kallenger on the Cani river afterwards, 12 miles southwest of Allahabad en route to Pillaji.",
+          "where": "data/eighty-days/places.json (British India region, 996..1002, 369..374)",
+          "misleads": true
+        },
+        {
+          "what": "Compiled route and visit prose contains truncated and mismatched facts: John Bunsby’s route note cuts off mid-sentence at “pilot-boat No.” (dropping “43, the Tankadere”); Phileas Fogg’s Brindisi visit states “Fix and the British consul await the Mongolia at Suez”; Fix and Aouda’s Chicago visits show “Destination Fogg asks if Proctor is bound for.” instead of their actual Chicago transit notes; Phileas Fogg omits Paris while Passepartout orders Paris (CHAPTER VIII.) ahead of Brindisi (CHAPTER VI.); and the british-warrant-jurisdiction overlay note labels “Suez consulate” among “British possessions” (contradicting Ottoman Egypt in 1872 and Ch. 8’s Bombay English-ground rule) while omitting British-held Aden despite Aden carrying a valid-warrant ring marker.",
+          "where": "data/eighty-days/book-01.json (John Bunsby, Phileas Fogg/Brindisi, Fix/Chicago, Aouda/Chicago, Passepartout/Paris) and data/eighty-days/geography.json (british-warrant-jurisdiction overlay)",
+          "misleads": true
+        },
+        {
+          "what": "At resting scale, London’s oversized capital castle overlaps the lower-right rim of Liverpool’s port circle. At 2.5×–4× reader zoom, Liverpool, London, and Paris labels stack tightly touching one another, Queenstown Harbour crowds Fastnet Light, Vindhia Mountains touches Burhampoor, Allahabad and Benares markers collide, and Kholby/Pillaji labels are suppressed by surrounding clutter.",
+          "where": "British Isles (689..700, 195..207) and British India (980..1010, 368..396) in resting crop and 2.5×–4× reader views",
+          "misleads": false
+        },
+        {
+          "what": "The top-right corner diamond of the Chart Key box intrudes onto the coastal halo of southwestern Australia, while resting labels Mediterranean Sea (straddling Calabria and Sicily), NORTH AMERICA (crossing Hudson Bay), and Chinese seas (touching Luzon) cross coastlines.",
+          "where": "Chart Key corner (1114, 684), Mediterranean (764.6, 313.5), North America (292.4, 171.3), and South China Sea (1122, 442.1)",
+          "misleads": false
+        },
+        {
+          "what": "Chart Key text is set in small, low-contrast 11.6-unit italic (37 of 67 resting text lines sit under 14.5 units), its bold blue dashed steamer swatch contrasts with the barely visible hairline steamer corridors on the resting plate, it shows a plain circle while 11 of 15 resting ports use anchor icons (and keys Estimated fictional site even though none render at 1×), the “Two ways from Hong Kong to Yokohama” tour draws only Fogg’s Shanghai line rather than pairing both tracks visually, and several place notes (Aden, Shanghai, Red Sea, Chandernagor) carry duplicated phrases inherited from sources/eighty-days/geography.json.",
+          "where": "Chart Key (890..1114, 684..866), tour “Two ways from Hong Kong to Yokohama”, and data/eighty-days/places.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "eighty-days-parchment.png": "43bfef4160457c94",
+        "eighty-days-parchment-nw.png": "a2309db7fd1b3ca5",
+        "eighty-days-parchment-ne.png": "9c4a73cdf6f075a6",
+        "eighty-days-parchment-sw.png": "053ba81df3f3b8fc",
+        "eighty-days-parchment-se.png": "bd65271e0013b9fd",
+        "eighty-days-relief.png": "21707a1f04badaf1",
+        "eighty-days-ink.png": "8d1819bfcc57df94",
+        "eighty-days-reader-desktop.png": "fc827ce8e56e0b27",
+        "eighty-days-reader-desktop-journey-Phileas-Fogg.png": "1a4c746ac31c05cb",
+        "eighty-days-reader-desktop-journey-Passepartout.png": "669800266aa21701",
+        "eighty-days-reader-desktop-journey-Eastward-across-the-180th-meridian.png": "77774888654f658f",
+        "eighty-days-reader-phone.png": "aecc150382424563",
+        "eighty-days-reader-phone-journey-Phileas-Fogg.png": "9514bb30c80c62c1",
+        "eighty-days-reader-phone-journey-Passepartout.png": "66a05f64f383bd88",
+        "eighty-days-reader-phone-journey-Eastward-across-the-180th-meridian.png": "f5272b0e71bb7e3f"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "b972c142684b8a28",
+      "words": "03e9f2542a53e51e",
+      "maker": "vera-draw",
+      "judge": "hannah-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "The default “Start here” tour draws a straight overland path from Suez across Arabia, the Persian Gulf, Iran, and Pakistan directly to Kholby (mode: land, via [909.3,356.6]), falsely omitting the Mongolia’s Red Sea passage past Aden across the Arabian Sea to Bombay (Ch. 6, 9, 10) and contradicting its own Suez stop note. The same tour also marks London→Suez and Medicine Bow→Queenstown Harbour as sea legs sailing overland across France (49 units near 744,249) and the United States (108 units near 427,274), and breaks directly from the 180th meridian to Medicine Bow, omitting San Francisco, Sacramento, Reno, and Ogden.",
+          "now": "Resolved: Eastward across the 180th meridian now has 19 stops routing London→Brindisi overland, Brindisi→Suez and Suez→Bombay by sea past Aden, Bombay→Kholby→Pillaji→Calcutta overland, Calcutta→Hong Kong→Shanghai→Yokohama by sea via Singapore, 180° E→180° W→San Francisco across both halves of the Pacific, San Francisco→Medicine Bow→New York overland via Sacramento/Reno/Ogden/Omaha/Chicago, and New York→Queenstown Harbour→Dublin→Liverpool→London."
+        },
+        {
+          "fault": "The “Where Fix’s warrant bites” tour routes Detective Fix by sea southward around Cape Comorin and Ceylon from Bombay to Singapore and then directly from Hong Kong to Yokohama, falsely contradicting the novel: Fix crossed India by rail to Calcutta to have Fogg arrested before Judge Obadiah (Ch. 15) and sailed with Fogg aboard the Tankadere to Shanghai (Ch. 20–21, 24). Its final Yokohama→Liverpool break also drops Fix’s Pacific and American pursuit.",
+          "now": "Resolved: Where Fix’s warrant bites now spans 13 stops routing Fix overland by rail from Bombay to Calcutta, by sea via Singapore to Hong Kong and up the Chinese coast to Shanghai, across to Yokohama, across both halves of the Pacific via 180° E and 180° W to San Francisco, overland to New York, and across the Atlantic via Queenstown Harbour and Dublin to Liverpool."
+        },
+        {
+          "fault": "Every globe-circling route (Phileas Fogg, Passepartout, Fix, Aouda, Fogg’s Travelling Party, and Eastward across the 180th meridian) draws a coloured track from Yokohama to the eastern 180° E seam (1358.1,277.3) and then places a break directly to San Francisco, leaving zero route stroke from the western 180° W seam arrow (39,277.3) across the eastern Pacific to San Francisco (248.5,292.4). The Pacific crossing visually vanishes halfway across the ocean instead of continuing from the western edge into San Francisco (Ch. 24).",
+          "now": "Resolved: Every globe-circling itinerary and tour (Phileas Fogg, Passepartout, Fix, Aouda, Fogg’s Travelling Party, Eastward across the 180th meridian, and Where Fix’s warrant bites) now breaks from 180° E (1358.1, 277.3) to Pacific (41.9, 277.3) and draws a full visible coloured sea stroke across the eastern North Pacific into San Francisco (248.5, 292.4)."
+        },
+        {
+          "fault": "Kallenger is placed at 996.9,372.2, west of both Rothal (997.3,373.3) and Kholby (998.6,372.2), falsely inverting the novel’s northeastward sequence in Ch. 11–12 where the railway ends at Kholby 15 miles beyond Rothal (50 miles southwest of Allahabad) and Kiouni only passes Kallenger on the Cani river afterwards, 12 miles southwest of Allahabad en route to Pillaji.",
+          "now": "Resolved: Bundelcund coordinates now run strictly southwest-to-northeast in exact Ch. 11–12 order: Rothal (994.0, 377.5) → Kholby (996.4, 375.0) → Kallenger (999.2, 372.5) → Pillaji (1000.3, 370.9) → Allahabad (1001.9, 369.3)."
+        },
+        {
+          "fault": "Compiled route and visit prose contains truncated and mismatched facts: John Bunsby’s route note cuts off mid-sentence at “pilot-boat No.” (dropping “43, the Tankadere”); Phileas Fogg’s Brindisi visit states “Fix and the British consul await the Mongolia at Suez”; Fix and Aouda’s Chicago visits show “Destination Fogg asks if Proctor is bound for.” instead of their actual Chicago transit notes; Phileas Fogg omits Paris while Passepartout orders Paris (CHAPTER VIII.) ahead of Brindisi (CHAPTER VI.); and the british-warrant-jurisdiction overlay note labels “Suez consulate” among “British possessions” (contradicting Ottoman Egypt in 1872 and Ch. 8’s Bombay English-ground rule) while omitting British-held Aden despite Aden carrying a valid-warrant ring marker.",
+          "now": "Resolved: John Bunsby’s note now reads completely (“pilot-boat No. 43, the Tankadere”); Phileas Fogg’s Brindisi visit carries the Brindisi embarkation note and adds Paris (Ch. IV; Ch. VII); Passepartout’s Paris visit cites Ch. IV and Ch. VIII as his recalled ride; Fix and Aouda’s Chicago visits carry the Ch. 31 Chicago transit note; and british-warrant-jurisdiction now lists Aden among British territories and Suez (Egypt) among foreign jurisdictions."
+        },
+        {
+          "fault": "At resting scale, London’s oversized capital castle overlaps the lower-right rim of Liverpool’s port circle. At 2.5×–4× reader zoom, Liverpool, London, and Paris labels stack tightly touching one another, Queenstown Harbour crowds Fastnet Light, Vindhia Mountains touches Burhampoor, Allahabad and Benares markers collide, and Kholby/Pillaji labels are suppressed by surrounding clutter.",
+          "now": "Mostly resolved: At rest, Liverpool (686.6, 192.5) and London (701.6, 208.3) are cleanly separated with open land between them; at 2.5×–3× zoom, Liverpool/London/Paris, Queenstown Harbour/Fastnet Light, Vindhia Mountains/Burhampoor, and Allahabad/Benares are cleanly separated and Kholby displays clearly; only Pillaji (2.3 units from Allahabad) remains culled at 2.6×–3× zoom."
+        },
+        {
+          "fault": "The top-right corner diamond of the Chart Key box intrudes onto the coastal halo of southwestern Australia, while resting labels Mediterranean Sea (straddling Calabria and Sicily), NORTH AMERICA (crossing Hudson Bay), and Chinese seas (touching Luzon) cross coastlines.",
+          "now": "Resolved: The Chart Key box moved west to 846..1092 with generous sea clearance west of Australia; NORTH AMERICA sits cleanly inside Canada clear of Hudson Bay; Chinese seas sits in open water clear of Luzon; and Mediterranean Sea sits in the central Ionian basin with only its outer letter tips grazing Sicily and the Peloponnese."
+        },
+        {
+          "fault": "Chart Key text is set in small, low-contrast 11.6-unit italic (37 of 67 resting text lines sit under 14.5 units), its bold blue dashed steamer swatch contrasts with the barely visible hairline steamer corridors on the resting plate, it shows a plain circle while 11 of 15 resting ports use anchor icons (and keys Estimated fictional site even though none render at 1×), the “Two ways from Hong Kong to Yokohama” tour draws only Fogg’s Shanghai line rather than pairing both tracks visually, and several place notes (Aden, Shanghai, Red Sea, Chandernagor) carry duplicated phrases inherited from sources/eighty-days/geography.json.",
+          "now": "Partially resolved: Chart Key rows increased to 13.5 units with a matching port anchor icon, and “Two ways from Hong Kong to Yokohama” now visually draws both Fogg’s Shanghai branch and Passepartout’s direct Carnatic branch; remaining minor polish items (duplicated phrases in Aden/Shanghai/Red Sea/Chandernagor place notes, hairline resting steamer contrast, and 1× Estimated fictional site key entry) are carried forward as non-misleading observations."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In the toggleable British warrant jurisdiction overlay, Aden (866, 448.4) and Suez (820.1, 341) lack shaded zone polygons and place small r=5 ring and cross markers directly centered on top of the resting port icons where they blend into the base symbols, while the foreign cross markers (United States, Suez, Yokohama) inherit the British-valid terracotta tint (#8f3428) instead of the slate-blue (#3b5978) used for foreign shaded zones.",
+          "where": "data/eighty-days/geography.json (british-warrant-jurisdiction overlay) and reader view overlays=british-warrant-jurisdiction",
+          "misleads": false
+        },
+        {
+          "what": "Several click-through place notes still retain duplicated distance or phrasing inherited from source fields: Aden repeats “1,310 miles from Suez”, Shanghai repeats “800 miles from Hong Kong” / “Eight hundred miles from Hong Kong”, Red Sea repeats “1,310 miles from Suez to Aden”, Chandernagor repeats “French town passed”, and Chicago opens with the clipped fragment “Destination Fogg asks if Proctor is bound for.” ahead of its main city note.",
+          "where": "data/eighty-days/places.json (about entries for Aden, Shanghai, Red Sea, Chandernagor, Chicago)",
+          "misleads": false
+        },
+        {
+          "what": "At 2.5×–3× reader zoom, Pillaji (1000.3, 370.9; minZoom 2.2) remains culled by collision avoidance beside Allahabad (2.3 units away) even though Kholby renders cleanly, and on the “Two ways from Hong Kong to Yokohama” tour (296%–413% zoom) the active route strokes pass over the Formosa and Nagasaki detail labels.",
+          "where": "Bundelcund (996..1004, 368..376) and East China Sea (1140..1195, 320..385) in 2.5×–4× reader zoom views",
+          "misleads": false
+        },
+        {
+          "what": "Thirty-seven of 68 resting text lines remain below 14.5 units (notably Mediterranean Sea at 11.4 grazing Sicily and the Peloponnese, border ticks at 12.5, and Chart Key rows at 13.5), the bold blue dashed steamer swatch in the Chart Key is heavier than the delicate hairline steamer corridors at rest (and keys Estimated fictional site even though Kholby and Pillaji appear only on zoom), and on 390px phone view the multi-line overlay description bar clips its bottom line.",
+          "where": "Resting plate typography (Chart Key 846..1092, 704..878; Mediterranean Sea 771.6, 313.5) and phone reader overlay banner",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "eighty-days-parchment.png": "e5e0bc993b20ec02",
+        "eighty-days-parchment-nw.png": "281796dbce6b6a9f",
+        "eighty-days-parchment-ne.png": "31551af1959325ea",
+        "eighty-days-parchment-sw.png": "81fbde1dda402379",
+        "eighty-days-parchment-se.png": "7224836c9cde225c",
+        "eighty-days-relief.png": "05460e479610d73a",
+        "eighty-days-ink.png": "9206f3368bd27658",
+        "eighty-days-reader-desktop.png": "289132da69545561",
+        "eighty-days-reader-desktop-journey-Eastward-across-the-180th-meridian.png": "dc7129d9c090ee39",
+        "eighty-days-reader-desktop-journey-Where-Fix-s-warrant-bites.png": "ceacff24e2ef6671",
+        "eighty-days-reader-desktop-journey-Two-ways-from-Hong-Kong-to-Yokohama.png": "2d065dd4b5374dcc",
+        "eighty-days-reader-desktop-overlays-british-warrant-jurisdiction.png": "9b355821ecdcaa7a",
+        "eighty-days-reader-phone.png": "d7c047ee81619e82",
+        "eighty-days-reader-phone-journey-Eastward-across-the-180th-meridian.png": "fc9dc6113671e20a",
+        "eighty-days-reader-phone-journey-Where-Fix-s-warrant-bites.png": "49ff96056ac92931",
+        "eighty-days-reader-phone-journey-Two-ways-from-Hong-Kong-to-Yokohama.png": "f4ad2398a881df61",
+        "eighty-days-reader-phone-overlays-british-warrant-jurisdiction.png": "1cf36fc457649dcd"
+      }
+    }
+  ]
+}

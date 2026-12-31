@@ -1,171 +1,962 @@
 {
   "title": "Treasure Island",
-  "limits": "England, the voyage and the Spanish American port are off the sheet. Landings are drawn at the nearest named place.",
+  "unit": "book",
+  "series": "Treasure Island",
+  "limits": "Treasure Island is approximately nine miles long by five across, with exact latitude and longitude withheld by Jim Hawkins. Coastline bays, hills, marshes, and compass bearings follow Stevenson’s chart and text; relative interior clearances and west-coast current direction remain schematic or explicitly noted where the novel contradicts itself.",
   "sources": [
-    "https://www.gutenberg.org/cache/epub/120/pg120.txt"
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIV",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XV",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXI",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIV",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXVII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXI",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIV",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVI",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), X",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXVI",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIII"
   ],
   "routes": [
     {
-      "name": "Jim, the first day",
+      "name": "Jim Hawkins",
+      "major": true,
+      "tint": "#b52332",
+      "entity_id": "jim-hawkins",
+      "time": "Island Days 1 to 8",
+      "note": "Jim Hawkins’s unbroken island circuit: sneaking ashore from Captain Kidd’s Anchorage, meeting Ben Gunn by Two-Peaked Hill, defending the Stockade, launching the coracle from White Rock round the west coast into North Inlet, walking into capture, marching up Spy-glass Plateau, and embarking with Flint’s gold.",
       "stops": [
-        "Off the eastern coast",
         "Captain Kidd’s Anchorage",
-        "River marsh",
-        "Rocky hillside",
-        "Stockade",
-        "White rock",
-        "Stockade"
-      ],
-      "note": "Jim goes ashore with Silver’s men and sees Tom killed from the edge of the marsh. He runs to the foot of the two-pointed hill, meets Ben Gunn, and goes round by the spit to the stockade while the ship is firing on it.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 13–15, 19"
-    },
-    {
-      "name": "Jim, taking the ship",
-      "stops": [
-        "Stockade",
-        "White rock",
+        "The Second River Mouth",
+        "The Live-Oak Thicket",
+        "The Two-Peaked Hill",
+        "The Island Cemetery",
+        "The Sandy Spit",
+        "The Stockade",
+        "The Sandy Spit",
+        "Hollow Beneath the White Rock",
         "Captain Kidd’s Anchorage",
         "Haulbowline Head",
-        "Where Jim boards the schooner",
+        "Cape of the Woods",
         "North Inlet",
-        "Stockade"
+        "The Two-Peaked Hill",
+        "The Stockade",
+        "Captain Kidd’s Anchorage",
+        "The Second River Mouth",
+        "Foot of the Big Pine",
+        "Spy-glass Plateau",
+        "The Third Tall Tree",
+        "Flint’s Treasure Excavation",
+        "Spy-glass Plateau",
+        "Beach With the Gigs",
+        "North Inlet",
+        "Rum Cove",
+        "Ben Gunn’s Cave",
+        "Rum Cove",
+        "North Inlet"
       ],
-      "note": "He finds Ben Gunn’s coracle, cuts the schooner loose in the dark and wakes off the south-west cliffs. He climbs aboard as she drifts, sails round the north end with Israel Hands, beaches her in North Inlet, and walks home to find Silver in the log-house.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 22–27"
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "visits": [
+        {
+          "id": "jim-hawkins/s1-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage by ship",
+          "locator": "XIII",
+          "note": "With zero wind, ship’s boats tow the Hispaniola round the island’s corner and up the ebb-scoured passage to anchor a third of a mile off both shores.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "jim-hawkins/s2-second-river-mouth",
+          "place": "The Second River Mouth",
+          "label": "The shore-side thicket by boat",
+          "locator": "XIII",
+          "note": "Thirteen crewmen including Silver row ashore in two racing gigs while Jim stows away in the lighter leading boat and swings off into the trees.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "jim-hawkins/s3-live-oak-thicket",
+          "place": "The Live-Oak Thicket",
+          "label": "The live-oak thicket",
+          "locator": "XIV",
+          "note": "Crossing a willow marsh and a mile-long sandy open dotted with twisted oaks, the narrator crawls under the low live-oak thicket to spy on the dell.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0015" }
+        },
+        {
+          "id": "jim-hawkins/s4-two-peaked-hill",
+          "place": "The Two-Peaked Hill",
+          "label": "The twin-peaked hill",
+          "locator": "XIV",
+          "note": "Hearing Silver’s whistle and answering pirate hails, the narrator crawls free and sprints blindly into fresher pine woods at the foot of the twin-peaked hill.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0015" }
+        },
+        {
+          "id": "jim-hawkins/s5-cemetery",
+          "place": "The Island Cemetery",
+          "label": "The cemetery",
+          "locator": "XV",
+          "note": "When the cannon roars, Jim sprints under the trees toward the anchorage with Ben Gunn trotting lightly beside him past the cemetery mounds toward the fluttering Union Jack.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0016" }
+        },
+        {
+          "id": "jim-hawkins/s6-sandy-spit",
+          "place": "The Sandy Spit",
+          "label": "The sandy spit",
+          "locator": "XIX",
+          "note": "Runs from the cannonball, shifts between hiding-places, and makes a long eastward detour to shore-side trees on the sandy spit.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0020" }
+        },
+        {
+          "id": "jim-hawkins/s7-stockade",
+          "place": "The Stockade",
+          "label": "The stockade",
+          "locator": "XXI",
+          "note": "Sallies out the doorway with cutlasses into the sunlight to fight the boarders in the open.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "jim-hawkins/s8-sandy-spit",
+          "place": "The Sandy Spit",
+          "label": "The east coast",
+          "locator": "XXII",
+          "note": "Bolts unobserved over the stockade into the thick trees and threads east to the surf-lined outer beach.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "jim-hawkins/s9-hollow-beneath-the-white-rock",
+          "place": "Hollow Beneath the White Rock",
+          "label": "The hollow beneath the white rock",
+          "locator": "XXII",
+          "note": "Crawls often on all fours through brush to the white rock and drops into the hidden turf dell.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "jim-hawkins/s10-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage",
+          "locator": "XXII",
+          "note": "Shoulders the light coracle in total darkness, wades through swampy sand above the ankle, and launches keel downward into the ebbing water.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "jim-hawkins/s11-haulbowline-head",
+          "place": "Haulbowline Head",
+          "label": "The west coast sea",
+          "locator": "XXIV",
+          "note": "Waking at dawn among roaring breakers and sea-lions off Haulbowline Head, Jim steadies the spinning coracle against the western swell.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0025" }
+        },
+        {
+          "id": "jim-hawkins/s12-cape-of-the-woods",
+          "place": "Cape of the Woods",
+          "label": "Cape of the Woods",
+          "locator": "XXIV",
+          "note": "Mastering the goat-skin coracle past Cape of the Woods, Jim intercepts the unsteered Hispaniola and leaps onto her jib-boom as his craft sinks.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0025" }
+        },
+        {
+          "id": "jim-hawkins/s13-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet",
+          "locator": "XXVII",
+          "note": "With wounded Israel Hands at his heels, Jim beaches the schooner on North Inlet’s smooth sand, survives the dirk attack aloft, and slides down into waist-deep water.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0028" }
+        },
+        {
+          "id": "jim-hawkins/s14-two-peaked-hill",
+          "place": "The Two-Peaked Hill",
+          "label": "The woods",
+          "locator": "XXVII",
+          "note": "Wading ashore at sunset from North Inlet, Jim threads the dark spurs of the Two-Peaked Hill as moonrise lights the sandy pits toward the Stockade.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0028" }
+        },
+        {
+          "id": "jim-hawkins/s15-stockade",
+          "place": "The Stockade",
+          "label": "The stockade",
+          "locator": "XXVII",
+          "note": "Wades ashore, rounds the two-peaked hill’s spurs, wades mid-calf across the stream, skirts Ben Gunn’s area, crosses dark sandy pits into moonrise, and climbs the shadowed eastern palisade.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0028" }
+        },
+        {
+          "id": "jim-hawkins/s16-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage",
+          "locator": "XXXI",
+          "note": "Tied by a rope to Silver’s waist, Jim sits in the muddy gigs rowing west across Captain Kidd’s Anchorage while the sea-cook reads Flint’s bearings aloud.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "jim-hawkins/s17-second-river-mouth",
+          "place": "The Second River Mouth",
+          "label": "The second river mouth by boat",
+          "locator": "XXXI",
+          "note": "Straggle to the beach, divide between the two muddy gigs, and pull slowly across the anchorage to land at the second river mouth.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "jim-hawkins/s18-foot-of-the-big-pine",
+          "place": "Foot of the Big Pine",
+          "label": "The foot of the big pine",
+          "locator": "XXXI",
+          "note": "Climb left from miry ground up stony, spicy woodland slopes until drawn to the skeleton near the plateau’s brow.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "jim-hawkins/s19-spy-glass-plateau",
+          "place": "Spy-glass Plateau",
+          "label": "The plateau",
+          "locator": "XXXII",
+          "note": "Resting at the brow of Spy-glass Plateau, Jim hears Ben Gunn’s ghostly imitation of Flint’s dying words echo down through the tall pines.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0033" }
+        },
+        {
+          "id": "jim-hawkins/s20-third-tall-tree",
+          "place": "The Third Tall Tree",
+          "label": "The third tall tree",
+          "locator": "XXXII",
+          "note": "Walk north-west slightly downhill across open plateau summit under the Spy-glass shoulder past the first two tall trees into the thicket beneath the third giant pine.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0033" }
+        },
+        {
+          "id": "jim-hawkins/s21-excavation",
+          "place": "Flint’s Treasure Excavation",
+          "label": "The excavation",
+          "locator": "XXXIII",
+          "note": "At the rifled pit beneath the third giant pine, Jim watches the mutineers turn on Silver before Livesey, Gray, and Ben Gunn open fire from the thicket.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s22-spy-glass-plateau",
+          "place": "Spy-glass Plateau",
+          "label": "The plateau",
+          "locator": "XXXIII",
+          "note": "Hurrying across Spy-glass Plateau ahead of the scattered pirates, Jim hears Dr. Livesey explain how Ben Gunn moved the treasure months earlier.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s23-beach-with-the-gigs",
+          "place": "Beach With the Gigs",
+          "label": "The beach with the gigs",
+          "locator": "XXXIII",
+          "note": "Dash through chest-high brush to the plateau brow ahead of the mutineers, pause to rest, and walk leisurely downhill to the gigs.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s24-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet by boat",
+          "locator": "XXXIII",
+          "note": "Row in the surviving gig past the south-east corner and two-pointed hill three miles farther into North Inlet to board and anchor the Hispaniola.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s25-rum-cove",
+          "place": "Rum Cove",
+          "label": "The beach by boat",
+          "locator": "XXXIII",
+          "note": "Pull back round to Rum Cove, the closest landing to Ben Gunn’s cave.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s26-ben-gunns-cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Ben Gunn’s cave",
+          "locator": "XXXIII",
+          "note": "Climb the gentle beach slope to meet the squire and enter the cave.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "jim-hawkins/s27-rum-cove",
+          "place": "Rum Cove",
+          "label": "Rum Cove",
+          "locator": "XXXIV",
+          "note": "After days spent packing minted coins into bread-bags inside Ben Gunn’s Cave, Jim walks down to Rum Cove to embark on the final morning.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        },
+        {
+          "id": "jim-hawkins/s28-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet",
+          "locator": "XXXIV",
+          "note": "Once the gold bars and bagged coin are ferried out from Rum Cove, Jim sails aboard the Hispaniola as she weighs anchor out of North Inlet.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        }
+      ]
     },
     {
-      "name": "Jim, the treasure hunt",
+      "name": "Long John Silver",
+      "major": true,
+      "tint": "#7a2c1c",
+      "entity_id": "long-john-silver",
+      "time": "Island Days 1 to 8",
+      "note": "Silver’s movements from Captain Kidd’s Anchorage through the murder of Tom, the swamp camp, truce parley, occupied Stockade, Spy-glass treasure march, Ben Gunn’s Cave, and North Inlet embarkation.",
       "stops": [
-        "Stockade",
-        "Second river mouth",
-        "Bones on the plateau",
-        "The tall pine",
-        "Second river mouth",
+        "Captain Kidd’s Anchorage",
+        "The Second River Mouth",
+        "The Live-Oak Thicket",
+        "Stockade Tidal Shore",
+        "The Stockade",
+        "Mutineers’ Swamp Camp",
+        "The Stockade",
+        "Captain Kidd’s Anchorage",
+        "The Second River Mouth",
+        "Foot of the Big Pine",
+        "Spy-glass Plateau",
+        "The Third Tall Tree",
+        "Flint’s Treasure Excavation",
+        "Spy-glass Plateau",
+        "Beach With the Gigs",
+        "North Inlet",
         "Rum Cove",
-        "Ben Gunn’s cave"
+        "Ben Gunn’s Cave",
+        "Rum Cove",
+        "North Inlet"
       ],
-      "note": "Silver leads him on a rope behind six shovels and picks. The pit is empty. The boat then takes everyone round by sea to Ben Gunn’s cave.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 31–33"
+      "refs": [0, 1, 12, 13, 5, 14, 8, 9, 10, 11],
+      "visits": [
+        {
+          "id": "long-john-silver/s1-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage by ship",
+          "locator": "XIII",
+          "note": "Piloting the becalmed schooner by memory, Silver guides the tow-boats up the ebb-scoured fairway into Captain Kidd’s Anchorage.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "long-john-silver/s2-second-river-mouth",
+          "place": "The Second River Mouth",
+          "label": "The shore-side thicket by boat",
+          "locator": "XIII",
+          "note": "Silver leads thirteen crewmen ashore in the two gigs, unaware that Jim Hawkins has slipped out of the bows into the shore-side thicket.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "long-john-silver/s3-live-oak-thicket",
+          "place": "The Live-Oak Thicket",
+          "label": "The live-oak thicket",
+          "locator": "XIV",
+          "note": "Alan screams in the marsh and Silver murders Tom.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0015" }
+        },
+        {
+          "id": "long-john-silver/s4-stockade-tidal-shore",
+          "place": "Stockade Tidal Shore",
+          "label": "The shore",
+          "locator": "XVIII",
+          "note": "At low tide along the Stockade shore, Silver and his party raid the half-sunken pork and powder stores washed off the swamped jolly-boat.",
+          "refs": [12],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "long-john-silver/s5-stockade",
+          "place": "The Stockade",
+          "label": "The Stockade",
+          "locator": "XX",
+          "note": "Climbing the palisade under a flag of truce, Silver struggles up the sandy knoll to the log-house door and demands Flint’s chart from Captain Smollett.",
+          "refs": [13],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "long-john-silver/s6-camp-among-the-swamps",
+          "place": "Mutineers’ Swamp Camp",
+          "label": "The marshes by boat",
+          "locator": "XXII",
+          "note": "Rowing ashore from the Hispaniola by night, Silver rejoins the fever-stricken mutineers camped among the low island marshes.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "long-john-silver/s7-stockade",
+          "place": "The Stockade",
+          "label": "The stockade",
+          "locator": "XXX",
+          "note": "Holding the Stockade after Livesey’s truce, Silver wakes to Captain Flint’s alarm, claims Jim as his hostage, and faces down the black-spot council.",
+          "refs": [14],
+          "told": { "from": "treasure-island/u0031" }
+        },
+        {
+          "id": "long-john-silver/s8-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage",
+          "locator": "XXXI",
+          "note": "Seated in the leading gig pulling west across Captain Kidd’s Anchorage, Silver recites Flint’s reverse-side directions to his restless crew.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "long-john-silver/s9-second-river-mouth",
+          "place": "The Second River Mouth",
+          "label": "The second river mouth by boat",
+          "locator": "XXXI",
+          "note": "Landing at the second river mouth, Silver steadies the pirates as they heave out of the miry ground toward the western woods.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "long-john-silver/s10-foot-of-the-big-pine",
+          "place": "Foot of the Big Pine",
+          "label": "The foot of the big pine",
+          "locator": "XXXI",
+          "note": "Beside Allardyce’s compass-pointed skeleton, Silver talks down the mutineers’ dread and keeps the party climbing toward Spy-glass Plateau.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "long-john-silver/s11-spy-glass-plateau",
+          "place": "Spy-glass Plateau",
+          "label": "The plateau",
+          "locator": "XXXII",
+          "note": "When eerie singing rings across Spy-glass Plateau, Silver recognizes Ben Gunn’s voice and rallies the terrified pirates onward.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0033" }
+        },
+        {
+          "id": "long-john-silver/s12-third-tall-tree",
+          "place": "The Third Tall Tree",
+          "label": "The third tall tree",
+          "locator": "XXXII",
+          "note": "Spurred by gold fever, Silver hobbles hard on his crutch past the first two tall trees toward the giant pine above the excavation.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0033" }
+        },
+        {
+          "id": "long-john-silver/s13-excavation",
+          "place": "Flint’s Treasure Excavation",
+          "label": "The excavation",
+          "locator": "XXXIII",
+          "note": "Staring into the rifled pit, Silver slips Jim a pistol, stands his ground against the charging mutineers, and shoots George Merry dead as the ambush breaks.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s14-spy-glass-plateau",
+          "place": "Spy-glass Plateau",
+          "label": "The plateau",
+          "locator": "XXXIII",
+          "note": "Switching swiftly back to the loyalists’ side, Silver trudges over Spy-glass Plateau toward the anchorage to cut off the fleeing pirates.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s15-beach-with-the-gigs",
+          "place": "Beach With the Gigs",
+          "label": "The beach with the gigs",
+          "locator": "XXXIII",
+          "note": "Reaching the western anchorage beach first, Silver helps stave one gig and takes an oar in the surviving boat.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s16-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet by boat",
+          "locator": "XXXIII",
+          "note": "Rowing three miles up the east coast past Two-Peaked Hill, Silver helps secure the drifting Hispaniola inside North Inlet.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s17-rum-cove",
+          "place": "Rum Cove",
+          "label": "The beach by boat",
+          "locator": "XXXIII",
+          "note": "Pulling back down the east shore, Silver lands with the loyalists in the sheltered crescent of Rum Cove below Ben Gunn’s Cave.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s18-ben-gunns-cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Ben Gunn’s cave",
+          "locator": "XXXIII",
+          "note": "Entering Ben Gunn’s airy cavern beside Flint’s stacked gold bars, Silver meets Squire Trelawney’s rebuke with quiet composure.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "long-john-silver/s19-rum-cove",
+          "place": "Rum Cove",
+          "label": "Rum Cove",
+          "locator": "XXXIV",
+          "note": "Allowed his liberty while the gold is ferried out, Silver walks freely down to Rum Cove with the party to join the final boatload.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        },
+        {
+          "id": "long-john-silver/s20-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet",
+          "locator": "XXXIV",
+          "note": "Allowed his entire liberty despite the officers’ coldness, Silver sails out of North Inlet aboard the Hispaniola toward Spanish America.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        }
+      ]
     },
     {
-      "name": "Livesey",
+      "name": "Dr. Livesey",
+      "major": true,
+      "tint": "#1652b8",
+      "entity_id": "dr-livesey",
+      "time": "Island Days 1 to 8",
+      "note": "Dr. Livesey scouting Flint’s Stockade, wading from the swamped jolly-boat, marching north to parley with Ben Gunn, visiting the sick pirates at dawn, and springing the plateau ambush.",
       "stops": [
-        "Off the eastern coast",
         "Captain Kidd’s Anchorage",
-        "Stockade",
+        "The Stockade",
         "Captain Kidd’s Anchorage",
-        "Stockade",
-        "Rocky hillside",
-        "Stockade",
-        "Ben Gunn’s cave",
-        "The tall pine",
-        "Second river mouth",
+        "The Proper Landing-Place",
+        "The Stockade",
+        "Ben Gunn’s Cave",
+        "The Stockade",
+        "Ben Gunn’s Cave",
+        "Flint’s Treasure Excavation",
+        "Spy-glass Plateau",
+        "Beach With the Gigs",
+        "North Inlet",
         "Rum Cove",
-        "Ben Gunn’s cave"
+        "Ben Gunn’s Cave",
+        "Rum Cove",
+        "North Inlet"
       ],
-      "note": "He scouts the stockade and brings the party ashore in an overloaded boat. He goes to meet Ben Gunn, gives the stockade and the chart to Silver, and reaches the pine in time to save Jim and Silver.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 13, 16–18, 22, 28–33"
+      "refs": [0, 15, 16, 4, 5, 14, 10, 11],
+      "visits": [
+        {
+          "id": "dr-livesey/s1-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage by ship",
+          "locator": "XIII",
+          "note": "From the Hispaniola’s deck in Captain Kidd’s Anchorage, Dr. Livesey senses mutiny ripening and plots an escape ashore with Trelawney and Smollett.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0014" }
+        },
+        {
+          "id": "dr-livesey/s2-stockade",
+          "place": "The Stockade",
+          "label": "The stockade by boat",
+          "locator": "XVI",
+          "note": "Pulling ashore unseen behind a coastal bend, Dr. Livesey scouts Flint’s spring-fed palisade and ferries powder, rations, and medicines inside.",
+          "refs": [15],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
+          "id": "dr-livesey/s3-capt-kidds-anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Captain Kidd’s anchorage by boat",
+          "locator": "XVI",
+          "note": "Sculling back to the Hispaniola, Dr. Livesey joins Trelawney, Smollett, Redruth, and Abraham Gray in the overloaded jolly-boat.",
+          "refs": [15],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
+          "id": "dr-livesey/s4-proper-landing-place",
+          "place": "The Proper Landing-Place",
+          "label": "The proper landing-place by boat",
+          "locator": "XVII",
+          "note": "Rowing east against the fierce ebb before turning for shore, Dr. Livesey wades through three feet of surf after cannon-shot swamps the boat’s stern.",
+          "refs": [16],
+          "told": { "from": "treasure-island/u0018" }
+        },
+        {
+          "id": "dr-livesey/s5-stockade",
+          "place": "The Stockade",
+          "label": "The stockade",
+          "locator": "XXI",
+          "note": "Inside the log-house, Dr. Livesey tends dying Tom Redruth, stands watch through Silver’s parley, and fights in the cutlass sortie that clears the palisade.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "dr-livesey/s6-ben-gunns-cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Ben Gunn’s Cave",
+          "locator": "XXII",
+          "note": "Crossing the northern palisade after noon with Flint’s chart in his pocket, Dr. Livesey finds Ben Gunn at his cave and learns the treasure is already safe.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "dr-livesey/s7-stockade",
+          "place": "The Stockade",
+          "label": "The Stockade",
+          "locator": "XXX",
+          "note": "Walking south at dawn under truce through marsh mist, Dr. Livesey treats the fevered mutineers inside the Stockade and speaks with Jim on parole.",
+          "refs": [14],
+          "told": { "from": "treasure-island/u0031" }
+        },
+        {
+          "id": "dr-livesey/s8-ben-gunns-cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Ben Gunn’s Cave",
+          "locator": "XXX",
+          "note": "Learning Jim will be marched to the empty pit, Dr. Livesey hurries back to Ben Gunn’s Cave to rally Gray and Ben Gunn for an ambush.",
+          "refs": [14],
+          "told": { "from": "treasure-island/u0031" }
+        },
+        {
+          "id": "dr-livesey/s9-excavation",
+          "place": "Flint’s Treasure Excavation",
+          "label": "The excavation",
+          "locator": "XXXIII",
+          "note": "Concealed among the nutmeg-trees beside the rifled pit, Dr. Livesey opens fire with Gray and Ben Gunn to save Jim and Silver from the mutineers.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s10-spy-glass-plateau",
+          "place": "Spy-glass Plateau",
+          "label": "The plateau",
+          "locator": "XXXIII",
+          "note": "Striding ahead to cut off the pirates’ boats, Dr. Livesey recounts his secret truce and Ben Gunn’s two-month removal of Flint’s hoard.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s11-beach-with-the-gigs",
+          "place": "Beach With the Gigs",
+          "label": "The beach with the gigs",
+          "locator": "XXXIII",
+          "note": "Descending to the anchorage beach ahead of the mutineers, Dr. Livesey directs the party to stave one gig and launch the other.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s12-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet by boat",
+          "locator": "XXXIII",
+          "note": "Rowing round the south-east spit into North Inlet, Dr. Livesey helps bring the drifting Hispaniola safely to anchor.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s13-rum-cove",
+          "place": "Rum Cove",
+          "label": "The beach by boat",
+          "locator": "XXXIII",
+          "note": "Landing at Rum Cove below the two-pointed hill, Dr. Livesey leads the party up the gentle slope toward the hidden cavern.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s14-ben-gunns-cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Ben Gunn’s cave",
+          "locator": "XXXIII",
+          "note": "Reuniting with Trelawney and wounded Captain Smollett in Ben Gunn’s Cave, Dr. Livesey oversees the three-day packing of Flint’s gold.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "dr-livesey/s15-rum-cove",
+          "place": "Rum Cove",
+          "label": "Rum Cove",
+          "locator": "XXXIV",
+          "note": "From Rum Cove beach, Dr. Livesey supervises the repeated gig runs carrying wounded Captain Smollett and Flint’s bullion up to North Inlet.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        },
+        {
+          "id": "dr-livesey/s16-north-inlet",
+          "place": "North Inlet",
+          "label": "North Inlet",
+          "locator": "XXXIV",
+          "note": "Leaving powder, salt, and medicines for the three marooned pirates, Dr. Livesey weighs anchor with the Hispaniola out of North Inlet.",
+          "refs": [11],
+          "told": { "from": "treasure-island/u0035" }
+        }
+      ]
     },
     {
-      "name": "Silver",
+      "name": "Captain Smollett",
+      "tint": "#0c7c66",
+      "entity_id": "captain-smollett",
+      "time": "Island Days 1 to 8",
+      "note": "Captain Smollett holds the Hispaniola until the final jolly-boat evacuation, raises British colours at the Stockade, refuses Silver’s parley, takes two gunshot wounds in the assault, and retires to Ben Gunn’s Cave before embarking from Rum Cove.",
       "stops": [
-        "Off the eastern coast",
+        "Captain Kidd’s Anchorage", "The Proper Landing-Place", "The Stockade", "Ben Gunn’s Cave", "Rum Cove",
+        "North Inlet"
+      ],
+      "refs": [15, 16, 12, 10, 11]
+    },
+    {
+      "name": "Squire Trelawney",
+      "tint": "#6a327c",
+      "entity_id": "squire-trelawney",
+      "time": "Island Days 1 to 8",
+      "note": "Squire Trelawney rows ashore from the Hispaniola, wades through the swamped jolly-boat surf, holds the Stockade log-house loopholes as marksman, and helps load the gold from Ben Gunn’s Cave.",
+      "stops": [
+        "Captain Kidd’s Anchorage", "The Proper Landing-Place", "The Stockade", "Ben Gunn’s Cave", "Rum Cove",
+        "North Inlet"
+      ],
+      "refs": [15, 16, 12, 10, 11]
+    },
+    {
+      "name": "Abraham Gray",
+      "tint": "#236e8a",
+      "entity_id": "abraham-gray",
+      "time": "Island Days 1 to 8",
+      "note": "Abraham Gray breaks from the mutineers to join the loyalists, scouts the tidal stores, kills Job Anderson in the Stockade fight, and springs the empty-pit ambush.",
+      "stops": [
         "Captain Kidd’s Anchorage",
-        "River marsh",
-        "Stockade",
-        "Second river mouth",
-        "Bones on the plateau",
-        "The tall pine",
-        "Second river mouth",
+        "The Proper Landing-Place",
+        "The Stockade",
+        "Stockade Tidal Shore",
+        "The Stockade",
+        "Ben Gunn’s Cave",
+        "Flint’s Treasure Excavation",
+        "Spy-glass Plateau",
+        "Beach With the Gigs",
+        "North Inlet",
         "Rum Cove",
-        "Ben Gunn’s cave"
+        "Ben Gunn’s Cave",
+        "Rum Cove",
+        "North Inlet"
       ],
-      "note": "He loses the assault on the stockade, then is given it. The chart keeps him captain for one more day.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 13–14, 20–21, 27–33"
+      "refs": [15, 16, 12, 4, 10, 11]
     },
     {
       "name": "Ben Gunn",
+      "tint": "#9c6210",
+      "entity_id": "ben-gunn",
+      "time": "Marooned three years; Island Days 1 to 8",
+      "note": "Marooned three years earlier, Ben Gunn digs up Flint’s hoard alone, meets Jim by Two-Peaked Hill, lends his coracle, and guides the loyalists from the empty pit to his cave.",
       "stops": [
-        "The tall pine",
-        "Ben Gunn’s cave",
-        "Rocky hillside",
-        "Ben Gunn’s cave",
-        "The tall pine",
-        "Second river mouth",
-        "Rum Cove",
-        "Ben Gunn’s cave"
+        "The Two-Peaked Hill", "The Island Cemetery", "Flint’s Treasure Excavation", "Spy-glass Plateau",
+        "Beach With the Gigs", "North Inlet", "Rum Cove", "Ben Gunn’s Cave", "Rum Cove", "North Inlet"
       ],
-      "note": "Alone on the island, he finds the hoard and carries it on his back to his cave. The work was finished two months before the schooner came.",
-      "refs": [
-        0
-      ],
-      "time": "Before the voyage; ch. 15, 32–33"
+      "refs": [2, 10, 11]
     },
     {
-      "name": "Flint’s chart",
+      "name": "Israel Hands",
+      "tint": "#8a3c58",
+      "entity_id": "israel-hands",
+      "time": "Island Days 1 to 6",
+      "note": "Israel Hands remains aboard the Hispaniola at Captain Kidd’s Anchorage, quarrels with O’Brien in the fairway, pilots the cut-loose schooner into North Inlet, and falls from the shrouds.",
+      "stops": ["Captain Kidd’s Anchorage", "North Inlet"],
+      "refs": [17, 18]
+    },
+    {
+      "name": "George Merry",
+      "tint": "#5c4d24",
+      "entity_id": "george-merry",
+      "time": "Island Days 5 to 6",
+      "note": "George Merry leads the black-spot council inside the Stockade, rows west across Captain Kidd’s Anchorage for the Spy-glass treasure march, and is shot dead by Silver at the empty pit.",
       "stops": [
-        "Off the eastern coast",
+        "The Stockade", "Captain Kidd’s Anchorage", "The Second River Mouth", "Foot of the Big Pine",
+        "Spy-glass Plateau", "The Third Tall Tree", "Flint’s Treasure Excavation"
+      ],
+      "refs": [19, 8, 9, 10]
+    },
+    {
+      "name": "Tom Morgan",
+      "tint": "#4a5e2a",
+      "entity_id": "tom-morgan",
+      "time": "Island Days 5 to 6",
+      "note": "Tom Morgan joins Silver’s garrison inside the Stockade, climbs to the rifled pit beneath the third tall pine, and flees across the plateau toward Mizzenmast Hill before being marooned.",
+      "stops": [
+        "The Stockade", "Captain Kidd’s Anchorage", "The Second River Mouth", "Foot of the Big Pine",
+        "Spy-glass Plateau", "The Third Tall Tree", "Flint’s Treasure Excavation", "Mizzenmast Hill"
+      ],
+      "refs": [14, 8, 9, 10]
+    },
+    {
+      "name": "Flint’s three red crosses & bearings",
+      "major": true,
+      "tint": "#9c2824",
+      "note": "Traces Flint’s reverse-side compass directions across Spy-glass Plateau to the rifled pit beneath the third tall pine, Ben Gunn’s hidden cave above Rum Cove, and the unrecovered northern bar silver.",
+      "stops": [
+        "Captain Kidd’s Anchorage", "Foot of the Big Pine", "The Third Tall Tree", "Flint’s Treasure Excavation",
+        "Ben Gunn’s Cave"
+      ],
+      "refs": [8, 9, 10],
+      "visits": [
+        {
+          "id": "ti-crosses/anchorage",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Rowing west across the anchorage",
+          "locator": "XXXI",
+          "note": "Rowing west across Captain Kidd’s Anchorage from the Stockade beach, Silver reads the back of Flint’s chart aloud to line up Spy-glass Shoulder with Skeleton Island.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "ti-crosses/pointer",
+          "place": "Foot of the Big Pine",
+          "label": "Allardyce’s skeleton compass pointer",
+          "locator": "XXXI",
+          "note": "Climbing toward the plateau, the pirates stumble upon Allardyce’s bleached skeleton laid out like a human compass pointer sighting east-southeast and by east.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0032" }
+        },
+        {
+          "id": "ti-crosses/empty-pit",
+          "place": "The Third Tall Tree",
+          "label": "The empty pit under the third pine",
+          "locator": "XXXII",
+          "note": "Rushing ahead to the third giant pine beneath Spy-glass Shoulder, the diggers find a broad excavated pit with snapped pick-shaft, Walrus boards, and a single two-guinea piece.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0033" }
+        },
+        {
+          "id": "ti-crosses/ambush",
+          "place": "Flint’s Treasure Excavation",
+          "label": "Loyalist ambush at the empty pit",
+          "locator": "XXXIII",
+          "note": "From the surrounding thicket, Dr. Livesey, Abraham Gray, and Ben Gunn open fire to rescue Jim and Silver before the angry mutineers strike.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        },
+        {
+          "id": "ti-crosses/cave",
+          "place": "Ben Gunn’s Cave",
+          "label": "Flint’s gold in Ben Gunn’s cave",
+          "locator": "XXXIII",
+          "note": "Inside Ben Gunn’s airy cavern above Rum Cove sit the seven hundred thousand pounds of gold bars and mixed coins moved alone before the schooner ever arrived.",
+          "refs": [10],
+          "told": { "from": "treasure-island/u0034" }
+        }
+      ]
+    },
+    {
+      "name": "Jim’s coracle drift & North Inlet",
+      "tint": "#1b5e7a",
+      "note": "Follows Jim Hawkins’s night launch from White Rock to sever the Hispaniola’s hawser, drift past Haulbowline Head and Cape of the Woods, and beach the schooner inside North Inlet.",
+      "stops": [
+        "The Stockade", "Hollow Beneath the White Rock", "Captain Kidd’s Anchorage", "Haulbowline Head",
+        "Cape of the Woods", "North Inlet"
+      ],
+      "refs": [5, 20, 6, 18],
+      "visits": [
+        {
+          "id": "ti-coracle/slip-out",
+          "place": "The Stockade",
+          "label": "Jim slips out of the stockade",
+          "locator": "XXII",
+          "note": "While Dr. Livesey heads north to find Ben Gunn, Jim fills his pockets with biscuit and pistols and slips over the stockade paling toward the east shore.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "ti-coracle/white-rock",
+          "place": "Hollow Beneath the White Rock",
+          "label": "Launching Ben Gunn’s coracle at night",
+          "locator": "XXII",
+          "note": "In a tiny turf hollow beneath the isolated White Rock, Jim uncovers Ben Gunn’s lop-sided goat-skin coracle and carries it into the dark surf.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "ti-coracle/hawser",
+          "place": "Captain Kidd’s Anchorage",
+          "label": "Cutting the Hispaniola’s anchor hawser",
+          "locator": "XXIII",
+          "note": "Drifting beneath the Hispaniola’s bowsprit in Captain Kidd’s Anchorage, Jim saws through the taut anchor cable strand by strand while Hands and O’Brien quarrel astern.",
+          "refs": [20],
+          "told": { "from": "treasure-island/u0024" }
+        },
+        {
+          "id": "ti-coracle/haulbowline",
+          "place": "Haulbowline Head",
+          "label": "Drifting past Haulbowline Head at dawn",
+          "locator": "XXIV",
+          "note": "Waking at dawn among roaring breakers and sea-lions off Haulbowline Head, Jim fights the coastal current past the yellow sands toward Cape of the Woods.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0025" }
+        },
+        {
+          "id": "ti-coracle/board-ship",
+          "place": "Cape of the Woods",
+          "label": "Leaping aboard off Cape of the Woods",
+          "locator": "XXIV",
+          "note": "Intercepting the unsteered Hispaniola off the western cape, Jim leaps onto the jib-boom as the schooner runs his coracle under.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0025" }
+        },
+        {
+          "id": "ti-coracle/north-inlet",
+          "place": "North Inlet",
+          "label": "Beaching the Hispaniola in North Inlet",
+          "locator": "XXVI",
+          "note": "With wounded Israel Hands calling helm orders, Jim threads the narrow mouth of North Inlet past the three-masted wreck and runs the schooner softly onto flat beaching sand.",
+          "refs": [18],
+          "told": { "from": "treasure-island/u0027" }
+        }
+      ]
+    },
+    {
+      "name": "Squire’s Faithful Party",
+      "tint": "#1652b8",
+      "entity_id": "faithful-party",
+      "time": "Island Days 1 to 8",
+      "note": "Loyalist officers, estate retainers, carpenter’s mate Abraham Gray, and marooned Ben Gunn across the evacuation, stockade siege, empty-pit ambush, and Rum Cove ferry runs.",
+      "stops": [
+        "Captain Kidd’s Anchorage", "The Proper Landing-Place", "The Stockade", "Ben Gunn’s Cave", "Rum Cove",
+        "North Inlet"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16, 14, 12],
+      "members": ["Jim Hawkins", "Dr. Livesey", "Captain Smollett", "Squire Trelawney", "Abraham Gray", "Ben Gunn"]
+    },
+    {
+      "name": "Silver’s Mutineers",
+      "tint": "#7a2c1c",
+      "entity_id": "mutineers",
+      "time": "Island Days 1 to 8",
+      "note": "Long John Silver and the mutinous crew moving between Captain Kidd’s Anchorage, the fever swamp camp, the Stockade, the Spy-glass plateau, and the final marooning beach.",
+      "stops": [
         "Captain Kidd’s Anchorage",
-        "Stockade",
-        "Rocky hillside",
-        "Stockade",
-        "Second river mouth",
-        "Bones on the plateau",
-        "The tall pine"
-      ],
-      "note": "The doctor has it in his pocket when he meets Ben Gunn. Once he knows the pit is empty he hands it to Silver, who shows it to his men to save his command.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 12, 22, 29–32",
-      "members": []
-    },
-    {
-      "name": "The hoard",
-      "stops": [
-        "The tall pine",
-        "Ben Gunn’s cave",
-        "Rum Cove",
-        "North Inlet",
-        "South point of the narrows"
-      ],
-      "note": "From the pine to the cave on Ben Gunn’s back, from the cave to the beach in loads, then by boat to the schooner. The bar silver and the arms are left where Flint buried them.",
-      "refs": [
-        0
-      ],
-      "time": "Before the voyage; ch. 33–34",
-      "members": []
-    },
-    {
-      "name": "The Hispaniola",
-      "stops": [
-        "Off the eastern coast",
+        "The Second River Mouth",
+        "Mutineers’ Swamp Camp",
+        "The Stockade",
         "Captain Kidd’s Anchorage",
-        "Where Jim boards the schooner",
-        "North Inlet",
-        "South point of the narrows"
+        "The Second River Mouth",
+        "Foot of the Big Pine",
+        "Spy-glass Plateau",
+        "The Third Tall Tree",
+        "Flint’s Treasure Excavation",
+        "Mizzenmast Hill"
       ],
-      "note": "She is warped in behind Skeleton Island, cut adrift, and beached in North Inlet. Three men are left kneeling on the southern point as she sails.",
-      "refs": [
-        0
-      ],
-      "time": "Ch. 13, 22–26, 33–34",
-      "members": []
+      "refs": [0, 1, 12, 13, 5, 14, 8, 9, 10, 11, 17, 18, 19],
+      "members": ["Long John Silver", "Israel Hands", "George Merry", "Tom Morgan"]
     }
   ]
 }

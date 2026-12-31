@@ -1,24 +1,278 @@
 {
   "title": "Around the World in Eighty Days",
-  "limits": "Keep both weekdays at Suez and both dates for the Carnatic. The story gives a three-second window for Fogg’s appearance at the club. The London watch has no date. Verne explains the extra day but leaves open why nobody checked the weekday sooner.",
-  "sources": ["https://www.gutenberg.org/cache/epub/103/pg103.txt"],
+  "unit": "book",
+  "series": "Around the World in Eighty Days",
+  "limits": "Days count from Fogg’s departure on Wednesday, 2 October 1872 at 8:45 p.m. (Day 0) to the Reform Club deadline on Saturday, 21 December (Day 80) and the wedding two days later (Day 82). Travelling east gains twenty-four hours, so Fogg reaches London on Friday, 20 December while believing it is Saturday. Internal textual date slips in Verne’s text and Towle’s translation are marked as calendar seams rather than silently smoothed away.",
+  "sources": [
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER III.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER IV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XI.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XX.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXIV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXVIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER V.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVI.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER VIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER X.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XIX.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIV."
+  ],
   "routes": [
     {
-      "name": "Two rescues",
-      "refs": [0],
+      "name": "The eighty-day clock",
       "major": true,
-      "note": "In XII Fogg offers twelve hours for the rescue. In XXXVII he credits Aouda with recovering a day.",
+      "tint": "#8c3b2e",
+      "note": "Twelve decisive milestones where time is lost, bought back, or unconsciously gained between 2 October and 21 December 1872.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "stops": [
-        "Twelve hours to give",
-        "Aouda rescued",
-        "Five minutes late?",
-        "Aouda proposes",
-        "A wedding tomorrow",
-        "Wilson at last",
-        "Tomorrow is Sunday",
-        "The club door opens",
-        "Fogg credits Aouda",
-        "The wedding"
+        "Whist turns into eighty-day wager",
+        "Departure in the rain; burning gas",
+        "Train halts at Kholby",
+        "Passepartout rescues Aouda",
+        "Trial before Judge Obadiah",
+        "Chartering Bunsby’s Tankadere",
+        "Collapsing pyramid; reuniting with Fogg",
+        "Crossing the 180th meridian",
+        "Forster leaps the collapsing bridge",
+        "Burning ship; entering Queenstown",
+        "Fix arrests Fogg in Liverpool",
+        "Cab dash and gained day"
+      ],
+      "visits": [
+        {
+          "id": "tl-wager-clock/wager",
+          "place": "Whist turns into eighty-day wager",
+          "label": "Wednesday, 2nd October 1872 (6:10–7:25 p.m.)",
+          "locator": "CHAPTER III.",
+          "note": "Day 0 (2 October): Over whist at the Reform Club, talk of the Bank of England theft turns into a £20,000 bet against the Daily Telegraph’s eighty-day schedule.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0003" }
+        },
+        {
+          "id": "tl-wager-clock/departure",
+          "place": "Departure in the rain; burning gas",
+          "label": "Wednesday, 2nd October 1872 (8:40–8:45 p.m.)",
+          "locator": "CHAPTER IV.",
+          "note": "Day 0, 8:45 p.m.: Fogg and Passepartout leave Charing Cross in the rain with £20,000 in a carpet-bag, leaving Passepartout’s upstairs gas jet burning.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0004" }
+        },
+        {
+          "id": "tl-wager-clock/kholby",
+          "place": "Train halts at Kholby",
+          "label": "Tuesday, 22nd October 1872 (8:00 a.m.)",
+          "locator": "CHAPTER XI.",
+          "note": "Day 20 (22 October): Two days ahead of schedule after Bombay, the train stops short at Kholby where fifty miles of rail to Allahabad remain unbuilt.",
+          "refs": [2],
+          "told": { "from": "around-the-world-in-eighty-days/u0011" }
+        },
+        {
+          "id": "tl-wager-clock/pillaji",
+          "place": "Passepartout rescues Aouda",
+          "label": "Thursday, 24th October 1872 (just before dawn)",
+          "locator": "CHAPTER XIII.",
+          "note": "Day 22 (24 October): Fogg spends twelve hours of his margin in Bundelcund while Passepartout rises from the burning pyre disguised as the dead rajah to save Aouda.",
+          "refs": [3],
+          "told": { "from": "around-the-world-in-eighty-days/u0013" }
+        },
+        {
+          "id": "tl-wager-clock/calcutta-bail",
+          "place": "Trial before Judge Obadiah",
+          "label": "Friday, 25th October 1872 (8:30 a.m. to before 11:00 a.m.)",
+          "locator": "CHAPTER XV.",
+          "note": "Day 23 (25 October): Brought before Judge Obadiah over Passepartout’s Bombay temple shoes, Fogg posts £2,000 bail and boards the Rangoon on the tide.",
+          "refs": [4],
+          "told": { "from": "around-the-world-in-eighty-days/u0015" }
+        },
+        {
+          "id": "tl-wager-clock/tankadere",
+          "place": "Chartering Bunsby’s Tankadere",
+          "label": "Thursday, 7th November 1872 (midday)",
+          "locator": "CHAPTER XX.",
+          "note": "Day 36 (7 November): With Passepartout missing and the Carnatic sailed early, Fogg charters John Bunsby’s twenty-ton pilot-boat Tankadere for Shanghai.",
+          "refs": [5],
+          "told": { "from": "around-the-world-in-eighty-days/u0020" }
+        },
+        {
+          "id": "tl-wager-clock/yokohama-reunion",
+          "place": "Collapsing pyramid; reuniting with Fogg",
+          "label": "Thursday, 14th November 1872 (afternoon to 6:30 p.m.)",
+          "locator": "CHAPTER XXIII.",
+          "note": "Day 43 (14 November): Performing in Batulcar’s troupe at Yokohama, Passepartout spots Fogg in the audience, topples the pyramid, and rejoins the party.",
+          "refs": [6],
+          "told": { "from": "around-the-world-in-eighty-days/u0023" }
+        },
+        {
+          "id": "tl-wager-clock/meridian",
+          "place": "Crossing the 180th meridian",
+          "label": "Saturday, 23rd November 1872",
+          "locator": "CHAPTER XXIV.",
+          "note": "Day 52 (23 November): Halfway across the Pacific on the General Grant, Passepartout’s stubborn London watch strikes nine in the evening as ship’s time shows nine in the morning.",
+          "refs": [7],
+          "told": { "from": "around-the-world-in-eighty-days/u0024" }
+        },
+        {
+          "id": "tl-wager-clock/medicine-bow",
+          "place": "Forster leaps the collapsing bridge",
+          "label": "Saturday, 7th December 1872 (afternoon)",
+          "locator": "CHAPTER XXVIII.",
+          "note": "Day 66 (7 December): Refusing a detour after snow and buffaloes, Engineer Forster drives the Union Pacific train across Medicine Bow Bridge seconds before it collapses.",
+          "refs": [8],
+          "told": { "from": "around-the-world-in-eighty-days/u0028" }
+        },
+        {
+          "id": "tl-wager-clock/henrietta",
+          "place": "Burning ship; entering Queenstown",
+          "label": "18th–20th December 1872 (1:00 a.m. on Fogg’s 21st December)",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Days 77–79 (18–20 December): After buying Captain Speedy’s wooden upperworks for $60,000, Fogg feeds cabins, masts, and decks to the furnaces to reach Queenstown.",
+          "refs": [9],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "tl-wager-clock/liverpool-arrest",
+          "place": "Fix arrests Fogg in Liverpool",
+          "label": "Friday, 20th December 1872 (1:30–11:40 a.m., perceived 21st December)",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Day 79 (20 December true time; perceived 21 December): On Liverpool quay with hours in hand, Fix arrests Fogg under his warrant; release arrives hours too late for the regular London express.",
+          "refs": [9],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "tl-wager-clock/reform-club",
+          "place": "Cab dash and gained day",
+          "label": "Saturday, 21st December 1872 (8:38–8:45 p.m. and aftermath)",
+          "locator": "CHAPTER XXXVII.",
+          "note": "Day 80 (21 December, 8:44:57 p.m.): Sent to arrange a Monday wedding, Passepartout discovers it is still Saturday, drags Fogg across London, and wins the wager with three seconds left.",
+          "refs": [10],
+          "told": { "from": "around-the-world-in-eighty-days/u0037" }
+        }
+      ]
+    },
+    {
+      "name": "Four turns out of reading order",
+      "tint": "#2c688a",
+      "note": "Four moments where Jules Verne breaks chronological sequence to build suspense in London, Hong Kong, Yokohama, and the Reform Club.",
+      "refs": [11, 12, 7, 13, 10],
+      "stops": [
+        "Fix telegraphs Scotland Yard",
+        "Passepartout boards the Carnatic",
+        "Fix’s useless warrant in Yokohama",
+        "Counting final seconds; Fogg appears",
+        "Passepartout discovers it is Saturday"
+      ],
+      "visits": [
+        {
+          "id": "tl-out-of-order/suez-wire",
+          "place": "Fix telegraphs Scotland Yard",
+          "label": "Wednesday, 9th October 1872 (9:00 p.m.)",
+          "locator": "CHAPTER V.",
+          "note": "Chapter V jumps ahead to 9 October in London, showing Fix’s accusatory Suez telegram arriving at Scotland Yard before Chapters VI–VIII rewind to Suez itself.",
+          "refs": [11],
+          "told": { "from": "around-the-world-in-eighty-days/u0005" }
+        },
+        {
+          "id": "tl-out-of-order/carnatic-rewind",
+          "place": "Passepartout boards the Carnatic",
+          "label": "Thursday, 7th November 1872 (evening, around 6:30 p.m., three hours after Fix leaves)",
+          "locator": "CHAPTER XXII.",
+          "note": "After Fogg’s Tankadere crossing in Chapters XX–XXI, Chapter XXII rewinds to drugged Passepartout staggering onto the Carnatic—dated 6 November in Chapters XVIII–XX but 7 November in Chapter XXII.",
+          "refs": [12],
+          "told": { "from": "around-the-world-in-eighty-days/u0022" }
+        },
+        {
+          "id": "tl-out-of-order/yokohama-warrant",
+          "place": "Fix’s useless warrant in Yokohama",
+          "label": "Thursday, 14th November 1872 (at Yokohama English consulate)",
+          "locator": "CHAPTER XXIV.",
+          "note": "After the General Grant has already sailed, Chapter XXIV steps back to 14 November at the Yokohama consulate, where Fix finally collects a warrant powerless outside British soil.",
+          "refs": [7],
+          "told": { "from": "around-the-world-in-eighty-days/u0024" }
+        },
+        {
+          "id": "tl-out-of-order/club-then-wilson",
+          "place": "Counting final seconds; Fogg appears",
+          "label": "Saturday, 21st December 1872 (8:42–8:44:57 p.m.)",
+          "locator": "CHAPTER XXXVI.",
+          "note": "Chapter XXXVI holds the camera inside the Reform Club saloon as Fogg enters at the 57th second, saving Passepartout’s 8:05 p.m. errand to Reverend Wilson for Chapter XXXVII.",
+          "refs": [13],
+          "told": { "from": "around-the-world-in-eighty-days/u0036" }
+        },
+        {
+          "id": "tl-out-of-order/saturday-revelation",
+          "place": "Passepartout discovers it is Saturday",
+          "label": "Saturday, 21st December 1872 (8:05–8:38 p.m.)",
+          "locator": "CHAPTER XXXVII.",
+          "note": "Rewinding forty minutes behind Fogg’s entrance, Chapter XXXVII reveals why the marriage cannot be set for Monday: tomorrow is Sunday, and Fogg has gained an entire day going east.",
+          "refs": [10],
+          "told": { "from": "around-the-world-in-eighty-days/u0037" }
+        }
+      ]
+    },
+    {
+      "name": "Fix’s chase and reversal",
+      "tint": "#9c6a22",
+      "note": "How Scotland Yard’s detective moves from trailing Fogg on British territory to aiding his return to England, only to arrest an innocent man.",
+      "refs": [14, 15, 16, 7, 17],
+      "stops": [
+        "Fix wires London, boards Mongolia",
+        "Fix overhears offence; stays in Bombay",
+        "Fix confesses and drugs Passepartout",
+        "Passepartout thrashes Fix; wary alliance",
+        "Fix frees Fogg at 2:33"
+      ],
+      "visits": [
+        {
+          "id": "tl-fix-pursuit/suez-briefing",
+          "place": "Fix wires London, boards Mongolia",
+          "label": "Wednesday, 9th October 1872 (12:15 p.m.)",
+          "locator": "CHAPTER VIII.",
+          "note": "At Suez, Fix matches Fogg to the Bank of England robbery circular, presses the consul to delay his visa, wires London for a warrant, and boards the Mongolia.",
+          "refs": [14],
+          "told": { "from": "around-the-world-in-eighty-days/u0008" }
+        },
+        {
+          "id": "tl-fix-pursuit/bombay-shoes",
+          "place": "Fix overhears offence; stays in Bombay",
+          "label": "Sunday, 20th October 1872 (7:55–8:00 p.m.)",
+          "locator": "CHAPTER X.",
+          "note": "Finding no warrant at Bombay police headquarters, Fix overhears Passepartout’s temple brawl and secretly recruits the Malabar Hill priests to stall Fogg in Calcutta.",
+          "refs": [15],
+          "told": { "from": "around-the-world-in-eighty-days/u0010" }
+        },
+        {
+          "id": "tl-fix-pursuit/opium-den",
+          "place": "Fix confesses and drugs Passepartout",
+          "label": "Wednesday, 6th November 1872 (afternoon)",
+          "locator": "CHAPTER XIX.",
+          "note": "Still lacking papers on Hong Kong’s last British ground, Fix confesses his badge to Passepartout in a tavern and drugs him with opium so he cannot warn Fogg of the early Carnatic sailing.",
+          "refs": [16],
+          "told": { "from": "around-the-world-in-eighty-days/u0019" }
+        },
+        {
+          "id": "tl-fix-pursuit/grant-truce",
+          "place": "Passepartout thrashes Fix; wary alliance",
+          "label": "Saturday, 23rd November 1872 (aboard the General Grant)",
+          "locator": "CHAPTER XXIV.",
+          "note": "Powerless in Japan and the United States even with the warrant in his pocket, Fix takes a beating from Passepartout aboard the General Grant and vows to speed Fogg home to England.",
+          "refs": [7],
+          "told": { "from": "around-the-world-in-eighty-days/u0024" }
+        },
+        {
+          "id": "tl-fix-pursuit/liverpool-release",
+          "place": "Fix frees Fogg at 2:33",
+          "label": "Friday, 20th December 1872 (2:33 p.m., perceived 21st December)",
+          "locator": "CHAPTER XXXIV.",
+          "note": "After locking Fogg inside Liverpool’s Custom House, Fix learns that James Strand was arrested in Edinburgh three days earlier, opens the cell door, and takes Fogg’s only punch.",
+          "refs": [17],
+          "told": { "from": "around-the-world-in-eighty-days/u0034" }
+        }
       ]
     }
   ]

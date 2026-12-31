@@ -1,0 +1,399 @@
+{
+  "sheet": "treasure-island-hispaniola",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "aa4e892ca9f108b2",
+      "words": "dbab5c8238ab83a8",
+      "maker": "sylvia-draw",
+      "judge": "harriet-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "Tour 2 stop 4 ('Spying Hands hiding a bloody dirk') falsely states Jim peers 'down through the companion skylight after fetching wine' and watches Hands 'conceal a bloody dagger inside a coil of rope'. In Ch. XXVI (u0027 ¶13–17), Treasure Island mentions no skylight (0 occurrences); Jim creeps forward along the sparred gallery and peeks up out of the fore companion before fetching wine, and Hands retrieves ('picked, out of a coil of rope') the dirk and hides it in his jacket. This also directly contradicts Jim Hawkins's own stop 10 on the same sheet, and the plate draws a non-canonical blue skylight pane on the companion roof.",
+          "where": "book-01.json tours[1].stops[3] (hisp-duel/hidden-dirk); companion roof skylight in nw/sw quarters",
+          "misleads": true
+        },
+        {
+          "what": "Overlay 'Sea-adventure & combat stations' falsely claims to mark a ship's 'wheel', whereas Stevenson's Hispaniola is steered by a brass-mounted tiller (Ch. XXIV–XXVI: u0025 ¶25, u0026 ¶37, u0027 ¶32, where releasing the tiller lets it strike Hands across the chest; 0 mentions of a steering wheel in the novel). The plate itself draws a tiller at the stern, contradicting the overlay banner, and the overlay graphics omit any helm/tiller marker or anchor-hawser trace while adding an unmentioned swivel-gun-to-jolly-boat fire arc.",
+          "where": "geography.json overlays[1] (sea-adventure-combat-stations) and desktop/phone overlay banner",
+          "misleads": true
+        },
+        {
+          "what": "Clicking the 'Bowsprit & jib-boom' label opens the anchor-hawser description ('Taut anchor cable severed strand by strand...'), misidentifying the forward projecting spar onto which Jim leaps from the crushed coracle and crawls onto the forecastle in Ch. XXIV–XXV (u0025 ¶31, u0026 ¶3–4) as the anchor cable.",
+          "where": "places.json about['Bowsprit & jib-boom'] (mapped via wording.tells['lbl-bowsprit'] to hispaniolas-anchor-hawser)",
+          "misleads": true
+        },
+        {
+          "what": "Label 'Hispaniola’s Gigs' (plural) and its popup ('Two pirate shore boats') specify two gigs per Ch. XIII–XVII (u0014 ¶28–29, u0017 ¶4, ¶6, u0018 ¶31, where thirteen mutineers split across two racing boats and two shore guards watch one boat each), yet only one single boat is drawn beneath the bowsprit.",
+          "where": "Plate SE quarter (x≈1142, y≈668) across Parchment, Blueprint, and Ink",
+          "misleads": true
+        },
+        {
+          "what": "Long John Silver's stop 4 ('Examining the copy by the companion') falsely places his inspection of Smollett's unmarked chart copy 'On deck beside the enlarged companion' at Hispaniola Companion. In Ch. XII (u0013 ¶3–13), all hands congregate at the weather bow where Smollett questions Silver and hands him the chart copy; the companion is never mentioned in Ch. XII.",
+          "where": "book-01.json routes[1].visits[3] (long-john-silver/hisp-04)",
+          "misleads": true
+        },
+        {
+          "what": "The 'Main hold & ballast' compartment is enclosed by solid left and right bulkheads and an unbroken upper deck beam with no main hatch or ladder, leaving the loaded cargo hold architecturally inaccessible compared to the laddered Powder Space and Fore Hold.",
+          "where": "Plate lower-center hull (SW/SE boundary, Main hold & ballast)",
+          "misleads": false
+        },
+        {
+          "what": "Aft-mast shrouds and ratlines sit entirely on the aft (left) side of the mast rather than straddling the mast symmetrically like the foremast shrouds, and the dashed leader arrows for 'Hispaniola Companion' and 'Foremast' cross dashed rigging stays (most noticeable in monochrome Ink), while the main boom sits flush along the companion roof.",
+          "where": "Plate NW and NE quarters across Parchment, Blueprint, and Ink",
+          "misleads": false
+        },
+        {
+          "what": "Eight resting labels repeat the prefix 'Hispaniola' on a plate already titled 'THE HISPANIOLA', forcing 2–3 line wraps inside compartments ('Hispaniola Sparred Gallery'), and the bottom segmented proportion bar ('Estimated hull & rig proportions') has five unlabelled segments with no tonnage or reference cue.",
+          "where": "Plate interior compartment titles and bottom-center proportion bar",
+          "misleads": false
+        },
+        {
+          "what": "On the phone viewport (780x1688), activating either overlay wraps its note into a narrow column next to the bold overlay title and clips text vertically mid-sentence ('...of powder / and', '...waist / apple barrel').",
+          "where": "reader-phone-overlays-smollett-security-refit.png and reader-phone-overlays-sea-adventure-combat-stations.png top overlay banner",
+          "misleads": false
+        },
+        {
+          "what": "Chapter XVII ('The Jolly-boat’s Last Trip') appears in click locators as 'XXVII (1)' (for example 'IX; XXVII (1); XVIII; XXVI' on the swivel gun), propagating Project Gutenberg 120's chapter-heading misprint from sources/treasure-island/manifest.json.",
+          "where": "places.json and book-01.json locators and sources[] (upstream in sources/treasure-island/)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "treasure-island-hispaniola-parchment.png": "39e3fb62020483fe",
+        "treasure-island-hispaniola-parchment-nw.png": "c0ffc013951018ae",
+        "treasure-island-hispaniola-parchment-ne.png": "6abc25ad1c97741b",
+        "treasure-island-hispaniola-parchment-sw.png": "049eac505b33be3d",
+        "treasure-island-hispaniola-parchment-se.png": "afc059222d9ce580",
+        "treasure-island-hispaniola-relief.png": "1bfedb11f2626075",
+        "treasure-island-hispaniola-ink.png": "febb8485d39815aa",
+        "treasure-island-hispaniola-reader-desktop.png": "a63dd1d57891837c",
+        "treasure-island-hispaniola-reader-desktop-journey-Jim-Hawkins.png": "e6bf55ece0190ed6",
+        "treasure-island-hispaniola-reader-desktop-journey-Jim-Hawkins-4.png": "60d706fa17daeaed",
+        "treasure-island-hispaniola-reader-desktop-journey-Powder-aft---the-apple-barrel.png": "bdd2a5cae0809a44",
+        "treasure-island-hispaniola-reader-desktop-place-Hispaniola-Cabin.png": "c261da99f961ec01",
+        "treasure-island-hispaniola-reader-desktop-overlays-smollett-security-refit.png": "bb7bbdf06f3c3913",
+        "treasure-island-hispaniola-reader-desktop-overlays-sea-adventure-combat-stations.png": "f2fa9c6ff78b1633",
+        "treasure-island-hispaniola-reader-phone.png": "6ad1a7fa750cedd8",
+        "treasure-island-hispaniola-reader-phone-journey-Jim-Hawkins.png": "2eca94725768bd7f",
+        "treasure-island-hispaniola-reader-phone-journey-Jim-Hawkins-4.png": "bf3f3909bca9ac7d",
+        "treasure-island-hispaniola-reader-phone-journey-Powder-aft---the-apple-barrel.png": "8df6a93b3714c355",
+        "treasure-island-hispaniola-reader-phone-place-Hispaniola-Cabin.png": "8d07658dfbb75ccd",
+        "treasure-island-hispaniola-reader-phone-overlays-smollett-security-refit.png": "11ccfa4adc6de06c",
+        "treasure-island-hispaniola-reader-phone-overlays-sea-adventure-combat-stations.png": "4b5b17f7385b424b"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "c6b44b84dfc995be",
+      "words": "f43efa97132cfb9a",
+      "maker": "sylvia-draw",
+      "judge": "albert-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Tour 2 stop 4 ('Spying Hands hiding a bloody dirk') falsely states Jim peers 'down through the companion skylight after fetching wine' and watches Hands 'conceal a bloody dagger inside a coil of rope'. In Ch. XXVI (u0027 ¶13–17), Treasure Island mentions no skylight (0 occurrences); Jim creeps forward along the sparred gallery and peeks up out of the fore companion before fetching wine, and Hands retrieves ('picked, out of a coil of rope') the dirk and hides it in his jacket. This also directly contradicts Jim Hawkins's own stop 10 on the same sheet, and the plate draws a non-canonical blue skylight pane on the companion roof.",
+          "now": "Fixed: Tour 2 stop 4 (hisp-duel/hidden-dirk) and Israel Hands stop 5 now match Ch. XXVI (u0027 ¶13–14, 17)—Jim peeks out of the fore companion before fetching wine and watches Hands retrieve a bloody dirk from a rope coil and hide it in his jacket—and the non-canonical skylight pane has been removed from the companion roof across all styles."
+        },
+        {
+          "fault": "Overlay 'Sea-adventure & combat stations' falsely claims to mark a ship's 'wheel', whereas Stevenson's Hispaniola is steered by a brass-mounted tiller (Ch. XXIV–XXVI: u0025 ¶25, u0026 ¶37, u0027 ¶32, where releasing the tiller lets it strike Hands across the chest; 0 mentions of a steering wheel in the novel). The plate itself draws a tiller at the stern, contradicting the overlay banner, and the overlay graphics omit any helm/tiller marker or anchor-hawser trace while adding an unmentioned swivel-gun-to-jolly-boat fire arc.",
+          "now": "Fixed: Overlay 2 ('Deck & duel stations') now explicitly names the stern tiller, adds a stern tiller highlight zone/bar/ring marker and a dashed bow anchor-hawser trace plus coracle-to-jib-boom leap arc, and removes the unmentioned swivel-gun-to-jolly-boat fire arc."
+        },
+        {
+          "fault": "Clicking the 'Bowsprit & jib-boom' label opens the anchor-hawser description ('Taut anchor cable severed strand by strand...'), misidentifying the forward projecting spar onto which Jim leaps from the crushed coracle and crawls onto the forecastle in Ch. XXIV–XXV (u0025 ¶31, u0026 ¶3–4) as the anchor cable.",
+          "now": "Fixed: places.json about['Bowsprit & jib-boom'] now carries its own dedicated description of the forward spar onto which Jim leaps off Cape of the Woods (Ch. XXIV–XXV), distinct from about['Anchor hawser'] (Ch. XXIII; XXVII)."
+        },
+        {
+          "fault": "Label 'Hispaniola’s Gigs' (plural) and its popup ('Two pirate shore boats') specify two gigs per Ch. XIII–XVII (u0014 ¶28–29, u0017 ¶4, ¶6, u0018 ¶31, where thirteen mutineers split across two racing boats and two shore guards watch one boat each), yet only one single boat is drawn beneath the bowsprit.",
+          "now": "Fixed: Two distinct tethered gigs are now drawn side by side beneath the bowsprit ahead of the bow in Parchment, Blueprint, and Ink, cleanly clear of the curving anchor hawser."
+        },
+        {
+          "fault": "Long John Silver's stop 4 ('Examining the copy by the companion') falsely places his inspection of Smollett's unmarked chart copy 'On deck beside the enlarged companion' at Hispaniola Companion. In Ch. XII (u0013 ¶3–13), all hands congregate at the weather bow where Smollett questions Silver and hands him the chart copy; the companion is never mentioned in Ch. XII.",
+          "now": "Fixed: Long John Silver stop 4 (long-john-silver/hisp-04) now sits on Main Deck ('Studying the unmarked chart forward') and states that Silver inspects Smollett's unmarked copy of the chart at the weather bow per Ch. XII (u0013 ¶3–13)."
+        },
+        {
+          "fault": "The 'Main hold & ballast' compartment is enclosed by solid left and right bulkheads and an unbroken upper deck beam with no main hatch or ladder, leaving the loaded cargo hold architecturally inaccessible compared to the laddered Powder Space and Fore Hold.",
+          "now": "Fixed: Main Hold & Ballast now has a clean hatch cutout through the upper deck beam beneath Sparred Gallery and a vertical ladder descending to the hold floor just forward of the aft mast."
+        },
+        {
+          "fault": "Aft-mast shrouds and ratlines sit entirely on the aft (left) side of the mast rather than straddling the mast symmetrically like the foremast shrouds, and the dashed leader arrows for 'Hispaniola Companion' and 'Foremast' cross dashed rigging stays (most noticeable in monochrome Ink), while the main boom sits flush along the companion roof.",
+          "now": "Mostly fixed: aft-mast shrouds and ratlines now straddle the mast symmetrically, the main boom now sits well clear above the companion roof, and the Foremast leader arrow approaches in open air with zero crossings; only the horizontal dashed Companion leader arrow still crosses the vertical dashed mainsheet drop at (220, 482) (noted as a minor polish item below)."
+        },
+        {
+          "fault": "Eight resting labels repeat the prefix 'Hispaniola' on a plate already titled 'THE HISPANIOLA', forcing 2–3 line wraps inside compartments ('Hispaniola Sparred Gallery'), and the bottom segmented proportion bar ('Estimated hull & rig proportions') has five unlabelled segments with no tonnage or reference cue.",
+          "now": "Fixed: all eight redundant 'Hispaniola' prefixes have been removed so compartment titles fit cleanly in 1–2 lines, and the bottom proportion bar now carries the canonical tonnage cue '200-ton schooner (schematic) · estimated proportions'."
+        },
+        {
+          "fault": "On the phone viewport (780x1688), activating either overlay wraps its note into a narrow column next to the bold overlay title and clips text vertically mid-sentence ('...of powder / and', '...waist / apple barrel').",
+          "now": "Fixed: both active overlay banners on phone (780x1688) now wrap cleanly onto three full lines with zero vertical clipping or mid-sentence truncation."
+        },
+        {
+          "fault": "Chapter XVII ('The Jolly-boat’s Last Trip') appears in click locators as 'XXVII (1)' (for example 'IX; XXVII (1); XVIII; XXVI' on the swivel gun), propagating Project Gutenberg 120's chapter-heading misprint from sources/treasure-island/manifest.json.",
+          "now": "Fixed: all click locators and book-01.json sources[] now render cleanly as 'XVII' with zero remaining 'XXVII (1)' misprints."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Long John Silver stop 5 ('Rowing the mutineers ashore in gigs', locator 'XIII; XXII') falsely merges two separate scenes nine chapters apart into one simultaneous clause: 'Silver takes the stern-sheets of the ship’s gigs at Skeleton Island, ferrying the shore party across the anchorage while leaving two watchmen aboard.' In Ch. XIII (u0014 ¶26–29), when Silver ferries the 13-man shore party ashore in the two gigs, he leaves six mutineers aboard ('Six fellows were to stay on board') alongside the six loyalists—directly motivating Jim to slip ashore and setting up Ch. XVI's forecastle standoff—whereas Silver leaving two watchmen aboard (Hands and O’Brien) occurs days later in Ch. XXII (u0023 ¶24–25) after the mutineers have seized the schooner and been repulsed at the stockade. This also contradicts Israel Hands stop 2 and Abraham Gray stop 1 on the same sheet.",
+          "where": "book-01.json routes[1].visits[4] (long-john-silver/hisp-05) and sources/treasure-island/sheets/treasure-island-hispaniola.json wording.captions['v-silver-5-note']",
+          "misleads": true
+        },
+        {
+          "what": "Tour 1 stop 5 ('Redruth holds gallery; Gray breaks aft', locator 'XVI') falsely places Captain Smollett's thirty-second call to Abraham Gray simultaneously with Redruth guarding the sparred gallery: 'While Tom Redruth guards the sparred gallery behind mattresses, Captain Smollett calls forward and carpenter’s mate Abraham Gray cuts loose from five mutineers to join the stern party.' In Ch. XVI (u0017 ¶16, 28–36), Redruth guards the gallery behind a single mattress earlier while stores are loaded, and already retreats from the gallery and drops into the jolly-boat (¶28) before Smollett calls forward to Gray (¶29–36), leaving Smollett exposed on deck. This also contradicts Tom Redruth stop 3 on the same sheet.",
+          "where": "book-01.json tours[0].stops[4] (hisp-mutiny/gray-rallies) and sources/treasure-island/sheets/treasure-island-hispaniola.json tours[0].stops[4].note",
+          "misleads": true
+        },
+        {
+          "what": "Israel Hands stop 2 ('Blocked from the stern below', locator 'XVI') says 'Leading six forecastle hands down the fore companion to rush the loyalists from behind, Hands halts when Redruth bars the sparred passage', which overcounts the mutineer group as seven (Hands plus six others). In Ch. XIII (u0014 ¶26) and Ch. XVI (u0017 ¶4, 17–19), only six mutineers remain aboard in total ('The six scoundrels', 'If any one of you six'), and Hands leads the five other forecastle hands.",
+          "where": "book-01.json routes[2].visits[1] (israel-hands/hisp-02) and sources/treasure-island/sheets/treasure-island-hispaniola.json wording.captions['v-hands-2-note']",
+          "misleads": true
+        },
+        {
+          "what": "The horizontal dashed leader arrow for 'Companion' (x=170..280, y=482) still intersects the vertical dashed mainsheet line dropping from the outer end of the main boom to the stern rail at (220, 482); shifting the Companion label slightly higher or shortening/angling the leader would eliminate the last leader-rigging crossing across Parchment, Blueprint, and Ink.",
+          "where": "Plate SW/NW boundary (x≈220, y≈482) across Parchment, Blueprint, and Ink",
+          "misleads": false
+        },
+        {
+          "what": "Minor nautical wording polish in click notes: Jim Hawkins's route summary and stop 7 call the anchor cable the 'bowsprit hawser' rather than 'anchor hawser' (even though the plate and Anchor hawser note cleanly show it emerging from the bow hawse-hole), and Abraham Gray stop 4 refers to ferrying gold bars 'into the cabin hold' whereas Ch. XXXIV (u0035 ¶4–6) simply describes Gray and Ben Gunn ferrying treasure by boat to be stowed aboard without naming a 'cabin hold'.",
+          "where": "book-01.json routes[0].note, routes[0].visits[6] (jim-hawkins/hisp-07), and routes[6].visits[3] (abraham-gray/hisp-04)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "treasure-island-hispaniola-parchment.png": "d9b98e3fd191a7fd",
+        "treasure-island-hispaniola-parchment-nw.png": "43915f81cccd8fe1",
+        "treasure-island-hispaniola-parchment-ne.png": "92e5196d69fe3ab1",
+        "treasure-island-hispaniola-parchment-sw.png": "3753c0232e977b9b",
+        "treasure-island-hispaniola-parchment-se.png": "5e18517f188ca244",
+        "treasure-island-hispaniola-relief.png": "4988b0f029c27ccf",
+        "treasure-island-hispaniola-ink.png": "34faf2708fc5ce9b",
+        "treasure-island-hispaniola-reader-desktop.png": "245e084a4d8dc7f6",
+        "treasure-island-hispaniola-reader-desktop-journey-Jim-Hawkins.png": "b7c457f85cd429b0",
+        "treasure-island-hispaniola-reader-desktop-journey-Powder-aft---the-apple-barrel.png": "9da88dc189aa8af1",
+        "treasure-island-hispaniola-reader-desktop-journey-Hawser--helm---mizzen-cross-trees.png": "c46d6b6ff9db56ae",
+        "treasure-island-hispaniola-reader-desktop-journey-Israel-Hands.png": "074d59a48842be89",
+        "treasure-island-hispaniola-reader-desktop-overlays-smollett-security-refit.png": "a49f0f8d7b7d7636",
+        "treasure-island-hispaniola-reader-desktop-overlays-sea-adventure-combat-stations.png": "caafd8798010bf1d",
+        "treasure-island-hispaniola-reader-phone.png": "59342a731addf726",
+        "treasure-island-hispaniola-reader-phone-journey-Jim-Hawkins.png": "98f0f460b145f43b",
+        "treasure-island-hispaniola-reader-phone-journey-Powder-aft---the-apple-barrel.png": "3f0b3a66d73e0e72",
+        "treasure-island-hispaniola-reader-phone-journey-Hawser--helm---mizzen-cross-trees.png": "3493241394a2e3de",
+        "treasure-island-hispaniola-reader-phone-journey-Israel-Hands.png": "41646864ed40ac10",
+        "treasure-island-hispaniola-reader-phone-overlays-smollett-security-refit.png": "3168d8e34090025c",
+        "treasure-island-hispaniola-reader-phone-overlays-sea-adventure-combat-stations.png": "34de955b13464fa9"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "c6b44b84dfc995be",
+      "words": "412f78a215702af9",
+      "maker": "sylvia-draw",
+      "judge": "willem-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Long John Silver stop 5 ('Rowing the mutineers ashore in gigs', locator 'XIII; XXII') falsely merges two separate scenes nine chapters apart into one simultaneous clause: 'Silver takes the stern-sheets of the ship’s gigs at Skeleton Island, ferrying the shore party across the anchorage while leaving two watchmen aboard.' In Ch. XIII (u0014 ¶26–29), when Silver ferries the 13-man shore party ashore in the two gigs, he leaves six mutineers aboard ('Six fellows were to stay on board') alongside the six loyalists—directly motivating Jim to slip ashore and setting up Ch. XVI's forecastle standoff—whereas Silver leaving two watchmen aboard (Hands and O’Brien) occurs days later in Ch. XXII (u0023 ¶24–25) after the mutineers have seized the schooner and been repulsed at the stockade. This also contradicts Israel Hands stop 2 and Abraham Gray stop 1 on the same sheet.",
+          "now": "Fixed: Long John Silver stop 5 (long-john-silver/hisp-05) now cleanly separates the two episodes—ferrying thirteen mutineers ashore at Skeleton Island while six remain aboard (Ch. XIII, u0014 ¶26–29), and days later, after the stockade fight, leaving two watchmen on the schooner (Ch. XXII, u0023 ¶24–25)."
+        },
+        {
+          "fault": "Tour 1 stop 5 ('Redruth holds gallery; Gray breaks aft', locator 'XVI') falsely places Captain Smollett's thirty-second call to Abraham Gray simultaneously with Redruth guarding the sparred gallery: 'While Tom Redruth guards the sparred gallery behind mattresses, Captain Smollett calls forward and carpenter’s mate Abraham Gray cuts loose from five mutineers to join the stern party.' In Ch. XVI (u0017 ¶16, 28–36), Redruth guards the gallery behind a single mattress earlier while stores are loaded, and already retreats from the gallery and drops into the jolly-boat (¶28) before Smollett calls forward to Gray (¶29–36), leaving Smollett exposed on deck. This also contradicts Tom Redruth stop 3 on the same sheet.",
+          "now": "Fixed: Tour 1 stop 5 (hisp-mutiny/gray-rallies) now states the exact sequence from Ch. XVI (u0017 ¶16, ¶28–36)—after Tom Redruth holds the sparred gallery behind a single mattress and drops into the jolly-boat, Captain Smollett calls forward and Abraham Gray breaks from five mutineers."
+        },
+        {
+          "fault": "Israel Hands stop 2 ('Blocked from the stern below', locator 'XVI') says 'Leading six forecastle hands down the fore companion to rush the loyalists from behind, Hands halts when Redruth bars the sparred passage', which overcounts the mutineer group as seven (Hands plus six others). In Ch. XIII (u0014 ¶26) and Ch. XVI (u0017 ¶4, 17–19), only six mutineers remain aboard in total ('The six scoundrels', 'If any one of you six'), and Hands leads the five other forecastle hands.",
+          "now": "Fixed: Israel Hands stop 2 (israel-hands/hisp-02) now reads 'Leading the five other forecastle mutineers down the fore companion...', matching the six men left aboard in Ch. XIII (u0014 ¶26) and Ch. XVI (u0017 ¶4, ¶18–19)."
+        },
+        {
+          "fault": "The horizontal dashed leader arrow for 'Companion' (x=170..280, y=482) still intersects the vertical dashed mainsheet line dropping from the outer end of the main boom to the stern rail at (220, 482); shifting the Companion label slightly higher or shortening/angling the leader would eliminate the last leader-rigging crossing across Parchment, Blueprint, and Ink.",
+          "now": "Unchanged (non-blocking polish): Round 2 returned to source rather than draw, so the plate picture hash (c6b44b84dfc995be) did not change and the horizontal Companion leader arrow still crosses the vertical mainsheet drop at (220, 482); carried forward as a minor non-misleading craft note."
+        },
+        {
+          "fault": "Minor nautical wording polish in click notes: Jim Hawkins's route summary and stop 7 call the anchor cable the 'bowsprit hawser' rather than 'anchor hawser' (even though the plate and Anchor hawser note cleanly show it emerging from the bow hawse-hole), and Abraham Gray stop 4 refers to ferrying gold bars 'into the cabin hold' whereas Ch. XXXIV (u0035 ¶4–6) simply describes Gray and Ben Gunn ferrying treasure by boat to be stowed aboard without naming a 'cabin hold'.",
+          "now": "Fixed: Jim Hawkins's route summary and stop 7 now call the cable the 'anchor hawser', and Abraham Gray stop 4 now states that the gold bars are 'stowed aboard' without inventing a 'cabin hold'."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Jim Hawkins's top-level route summary falsely states Jim is 'ransacking the cabin' ('later cutting the anchor hawser, climbing aboard over the jib-boom, ransacking the cabin, and ascending the mizzen shrouds above Israel Hands'). In Ch. XXV (u0026 ¶16–18), the mutineers—not Jim—have already ransacked the after-cabin in quest of the chart ('All the lockfast places had been broken open...'), and Jim merely forages in the already-ransacked cabin for brandy and food, as the sheet's own stop 9 ('Foraging in the ransacked cabin') and After-Cabin place note ('ransacked by the mutineers') state.",
+          "where": "book-01.json routes[0].note and sources/treasure-island/sheets/treasure-island-hispaniola.json books[0].routes[0].note",
+          "misleads": true
+        },
+        {
+          "what": "Captain Smollett stop 6 ('Shoving off from the stern counter', locator 'XVI; XVII') falsely states that 'Smollett steers past the ebb tide and under cannon fire toward the stockade beach'. In Ch. XVII (u0018 ¶6, ¶38), Dr. Livesey explicitly narrates 'I was steering, while he [Captain Smollett] and Redruth, two fresh men, were at the oars': Smollett rows alongside Redruth (backing water with him under the swivel-gun shot) while directing Livesey's course at the helm.",
+          "where": "book-01.json routes[3].visits[5] (captain-smollett/hisp-06) and sources/treasure-island/sheets/treasure-island-hispaniola.json wording.captions['v-smollett-6-note']",
+          "misleads": true
+        },
+        {
+          "what": "Minor click-note wording polish: places.json about['Sparred Gallery'] ends with a subjectless duplicate fragment ('Recalled earlier defensive position where Tom Redruth lay behind his mattress.'); Tom Redruth's route summary still says plural 'behind mattresses' while Ch. XVI (u0017 ¶16), Ch. XVIII (u0019 ¶13), and the sheet's other notes specify a single mattress; and Squire Trelawney stop 4 calls the overloaded jolly-boat 'sinking' before the cannon shot and refers to the lone man Trelawney hits as 'a second pirate' rather than another pirate (u0018 ¶26–27, ¶35).",
+          "where": "places.json about['Sparred Gallery']; book-01.json routes[7].note and routes[5].visits[3] (squire-trelawney/hisp-04)",
+          "misleads": false
+        },
+        {
+          "what": "Minor visual and routing polish: the horizontal dashed Companion leader arrow still crosses the vertical dashed mainsheet drop at (220, 482) across Parchment, Blueprint, and Ink; the Fore Hold-to-Powder Space path in passages.json and the Smollett's refit dashed transfer trace angle diagonally across the Forecastle ceiling from (978, 650) to (926, 524) instead of stepping to the foot of the fore companion ladder at (918, 650); and enabling both overlays simultaneously on the 390px phone viewport clips the second overlay's note at the bottom edge of the legend bar (single overlays fit cleanly).",
+          "where": "Plate SW/NW boundary (220, 482); passages.json Fore Hold -> Powder Space and geography.json overlays[0].lines[0] in Forecastle; phone dual-overlay legend bar",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "treasure-island-hispaniola-parchment.png": "d9b98e3fd191a7fd",
+        "treasure-island-hispaniola-parchment-nw.png": "43915f81cccd8fe1",
+        "treasure-island-hispaniola-parchment-ne.png": "92e5196d69fe3ab1",
+        "treasure-island-hispaniola-parchment-sw.png": "3753c0232e977b9b",
+        "treasure-island-hispaniola-parchment-se.png": "5e18517f188ca244",
+        "treasure-island-hispaniola-relief.png": "4988b0f029c27ccf",
+        "treasure-island-hispaniola-ink.png": "34faf2708fc5ce9b",
+        "treasure-island-hispaniola-reader-desktop.png": "245e084a4d8dc7f6",
+        "treasure-island-hispaniola-reader-desktop-journey-Jim-Hawkins-4.png": "f0944c13145f6292",
+        "treasure-island-hispaniola-reader-desktop-journey-Jim-Hawkins-12.png": "0b51530ec9662fbd",
+        "treasure-island-hispaniola-reader-desktop-journey-Long-John-Silver-5.png": "a1c09f3183efb857",
+        "treasure-island-hispaniola-reader-desktop-journey-Israel-Hands-2.png": "946f91e781e6b07e",
+        "treasure-island-hispaniola-reader-desktop-journey-Captain-Smollett-6.png": "4a426a3506da80bd",
+        "treasure-island-hispaniola-reader-desktop-journey-Powder-aft---the-apple-barrel-5.png": "fc2131b93ac27c0d",
+        "treasure-island-hispaniola-reader-desktop-journey-Hawser--helm---mizzen-cross-trees-4.png": "44cded9ff4f986e5",
+        "treasure-island-hispaniola-reader-desktop-place-Sparred-Gallery.png": "f45296b9ba798fe6",
+        "treasure-island-hispaniola-reader-desktop-overlays-smollett-security-refit.png": "a49f0f8d7b7d7636",
+        "treasure-island-hispaniola-reader-desktop-overlays-sea-adventure-combat-stations.png": "caafd8798010bf1d",
+        "treasure-island-hispaniola-reader-phone.png": "59342a731addf726",
+        "treasure-island-hispaniola-reader-phone-journey-Jim-Hawkins-4.png": "3786ccdc414e402e",
+        "treasure-island-hispaniola-reader-phone-journey-Jim-Hawkins-12.png": "beb500c5b4d397bb",
+        "treasure-island-hispaniola-reader-phone-journey-Long-John-Silver-5.png": "e97a278c1356be2c",
+        "treasure-island-hispaniola-reader-phone-journey-Israel-Hands-2.png": "0c35c4b388529de8",
+        "treasure-island-hispaniola-reader-phone-journey-Captain-Smollett-6.png": "059af79d302a51fc",
+        "treasure-island-hispaniola-reader-phone-journey-Powder-aft---the-apple-barrel-5.png": "ea4502ec51c51880",
+        "treasure-island-hispaniola-reader-phone-journey-Hawser--helm---mizzen-cross-trees-4.png": "821fd4e2376a5f40",
+        "treasure-island-hispaniola-reader-phone-place-Sparred-Gallery.png": "7294a732c6ae995d",
+        "treasure-island-hispaniola-reader-phone-overlays-smollett-security-refit.png": "3168d8e34090025c",
+        "treasure-island-hispaniola-reader-phone-overlays-sea-adventure-combat-stations.png": "34de955b13464fa9"
+      }
+    },
+    {
+      "round": 4,
+      "picture": "c6b44b84dfc995be",
+      "words": "3469fb8cd0118bec",
+      "maker": "sylvia-draw",
+      "judge": "ingrid-judge",
+      "read": "Read all compiled click words (hash 3469fb8cd0118bec) across data/treasure-island-hispaniola/book-01.json, places.json, geography.json overlays, passages.json breaks, and map.json on standing plate c6b44b84dfc995be, verifying every Round 3 wording revision—Jim Hawkins's top-level route summary ('foraging in the ransacked cabin'), Captain Smollett stop 6 ('pulls at the oars with Redruth while Livesey steers'), Tom Redruth's route summary ('behind a mattress'), and Squire Trelawney stop 4 ('overloaded jolly-boat', 'dropping another pirate')—plus an exhaustive audit of every remaining character route, tour stop, character-group note, and place note against Robert Louis Stevenson's Treasure Island (Ch. VII u0008, IX–XIII u0010–u0014, XV–XVIII u0016–u0019, XXII–XXVII u0023–u0028, XXXIII–XXXIV u0034–u0035) and sources/treasure-island/. All Round 3 blocking faults are resolved, but the full-sheet audit found two remaining misleading factual errors in book-01.json (Israel Hands stop 4 / O'Brien stop 2 placing O'Brien's fatal stabbing inside the stern cabin in Ch. XXIII, and Forecastle & Deck Mutineers placing Israel Hands at the helm).",
+      "answered": [
+        {
+          "fault": "Jim Hawkins's top-level route summary falsely states Jim is 'ransacking the cabin' ('later cutting the anchor hawser, climbing aboard over the jib-boom, ransacking the cabin, and ascending the mizzen shrouds above Israel Hands'). In Ch. XXV (u0026 ¶16–18), the mutineers—not Jim—have already ransacked the after-cabin in quest of the chart ('All the lockfast places had been broken open...'), and Jim merely forages in the already-ransacked cabin for brandy and food, as the sheet's own stop 9 ('Foraging in the ransacked cabin') and After-Cabin place note ('ransacked by the mutineers') state.",
+          "now": "Fixed: book-01.json routes[0].note now reads 'foraging in the ransacked cabin', matching Ch. XXV (u0026 ¶16–18), stop 9 ('Foraging in the ransacked cabin'), and places.json about['After-Cabin']."
+        },
+        {
+          "fault": "Captain Smollett stop 6 ('Shoving off from the stern counter', locator 'XVI; XVII') falsely states that 'Smollett steers past the ebb tide and under cannon fire toward the stockade beach'. In Ch. XVII (u0018 ¶6, ¶38), Dr. Livesey explicitly narrates 'I was steering, while he [Captain Smollett] and Redruth, two fresh men, were at the oars': Smollett rows alongside Redruth (backing water with him under the swivel-gun shot) while directing Livesey's course at the helm.",
+          "now": "Fixed: book-01.json routes[3].visits[5] (captain-smollett/hisp-06) now reads 'Dropping aboard the overloaded jolly-boat alongside Gray, Smollett pulls at the oars with Redruth while Livesey steers past the ebb tide and under cannon fire.', matching Ch. XVI (u0017 ¶38) and Ch. XVII (u0018 ¶3, ¶6, ¶38)."
+        },
+        {
+          "fault": "Minor click-note wording polish: places.json about['Sparred Gallery'] ends with a subjectless duplicate fragment ('Recalled earlier defensive position where Tom Redruth lay behind his mattress.'); Tom Redruth's route summary still says plural 'behind mattresses' while Ch. XVI (u0017 ¶16), Ch. XVIII (u0019 ¶13), and the sheet's other notes specify a single mattress; and Squire Trelawney stop 4 calls the overloaded jolly-boat 'sinking' before the cannon shot and refers to the lone man Trelawney hits as 'a second pirate' rather than another pirate (u0018 ¶26–27, ¶35).",
+          "now": "Mostly fixed: book-01.json routes[7].note (Tom Redruth) now reads singular 'behind a mattress' (Ch. XVI u0017 ¶16, Ch. XVIII u0019 ¶13), and routes[5].visits[3] (squire-trelawney/hisp-04) now reads 'overloaded jolly-boat' and 'dropping another pirate' (Ch. XVII u0018 ¶26–27, ¶35). places.json about['Sparred Gallery'] still retains the trailing upstream fragment 'Recalled earlier defensive position where Tom Redruth lay behind his mattress.' (carried forward as non-blocking polish)."
+        },
+        {
+          "fault": "Minor visual and routing polish: the horizontal dashed Companion leader arrow still crosses the vertical dashed mainsheet drop at (220, 482) across Parchment, Blueprint, and Ink; the Fore Hold-to-Powder Space path in passages.json and the Smollett's refit dashed transfer trace angle diagonally across the Forecastle ceiling from (978, 650) to (926, 524) instead of stepping to the foot of the fore companion ladder at (918, 650); and enabling both overlays simultaneously on the 390px phone viewport clips the second overlay's note at the bottom edge of the legend bar (single overlays fit cleanly).",
+          "now": "Unchanged (non-blocking visual/routing polish): Round 3 returned to source for words alone, leaving the standing picture (c6b44b84dfc995be), passages.json, and geography.json untouched; carried forward as non-misleading polish."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Israel Hands stop 4 ('Drunken cabin brawl on watch', After-Cabin, locator 'XXIII') falsely places O'Brien's killing inside the cabin during Ch. XXIII ('Hands quarrels drunkenly behind the lighted stern windows and stabs his shipmate dead'), and O'Brien stop 2 (After-Cabin, locator 'XXIII') similarly labels the cabin wrestle 'Fatal brawl inside the stern cabin'. In Ch. XXIII (u0024 ¶20, ¶27), the drifting schooner's violent yaw explicitly interrupts their cabin wrestle ('I could hear feet pounding on the companion ladder and I knew that the two drunkards had at last been interrupted in their quarrel'); in Ch. XXV (u0026 ¶33), Hands states both men went on deck alive and hoisted sail together ('this man and me got the canvas on her, meaning for to sail her back'); and Jim finds O'Brien's corpse and thigh-wounded Hands amid splashes of dark blood on the lee after-deck planks (u0026 ¶7, ¶10, ¶16). This also contradicts O'Brien's own route summary ('brawls drunkenly inside the stern cabin, and dies beside the after-deck bulwarks') and stop 3 ('Slain by Hands during the drifting night', Main Deck) on the same sheet.",
+          "where": "book-01.json routes[2].visits[3] (israel-hands/hisp-04) and routes[8].visits[1] (obrien/hisp-02); sources/treasure-island/sheets/treasure-island-hispaniola.json wording.captions['v-hands-4-note'] and ['v-obrien-2-lbl']",
+          "misleads": true
+        },
+        {
+          "what": "The 'Forecastle & Deck Mutineers' character-group note falsely places 'Israel Hands at the amidships swivel gun and helm'. Israel Hands never mans the helm in Treasure Island: during the North Inlet run (Ch. XXV–XXVI, u0026 ¶36–37, u0027 ¶25, ¶29–32), thigh-wounded Hands sits propped against the after-deck bulwarks calling pilot commands ('Hands was an excellent pilot') while Jim Hawkins stands at the tiller/helm ('I lashed the tiller', 'I put the helm hard up', and releasing the tiller lets it whip across Hands's chest).",
+          "where": "book-01.json routes[12].note (Forecastle & Deck Mutineers) and sources/treasure-island/sheets/treasure-island-hispaniola.json character_groups[1].note",
+          "misleads": true
+        },
+        {
+          "what": "Minor click-note precision polish: Jim Hawkins stop 9 (jim-hawkins/hisp-09) telescopes two Ch. XXV trips below deck by bundling 'his mother’s silk handkerchief' with foraging brandy and biscuits in the mud-strewn cabin (u0026 ¶15–18), whereas Jim fetches the handkerchief on a second trip below from his own chest after bargaining with Hands and setting sail (u0026 ¶37); Israel Hands stop 5 (israel-hands/hisp-05) says Hands 'charges at grounding', whereas Hands attacks just before the keel strikes and the grounding actually interrupts his chase (u0027 ¶31–36); Jim Hawkins stop 8 (jim-hawkins/hisp-08) says 'the yawing schooner stamps the coracle underwater', whereas Jim's leap stamps the coracle under water as the schooner charges down and strikes it (u0025 ¶31); and places.json about['Sparred Gallery'] still ends with the trailing duplicate fragment 'Recalled earlier defensive position where Tom Redruth lay behind his mattress.' (from sources/treasure-island/geography.json).",
+          "where": "book-01.json routes[0].visits[7] (jim-hawkins/hisp-08), routes[0].visits[8] (jim-hawkins/hisp-09), routes[2].visits[4] (israel-hands/hisp-05); places.json about['Sparred Gallery']",
+          "misleads": false
+        },
+        {
+          "what": "Carried-forward visual and routing polish on standing plate c6b44b84dfc995be: the horizontal dashed Companion leader arrow still crosses the vertical dashed mainsheet drop at (220, 482); the Fore Hold-to-Powder Space segment in passages.json and Smollett's refit dashed transfer trace in geography.json overlays[0].lines[0] angle diagonally across the Forecastle ceiling from (978, 650) to (926, 524) instead of stepping to the foot of the fore companion ladder at (918, 650); and enabling both overlays simultaneously on the 390px phone viewport clips the second overlay's note at the bottom edge of the legend bar.",
+          "where": "Plate SW/NW boundary (220, 482); passages.json Fore Hold -> Powder Space and geography.json overlays[0].lines[0]; phone dual-overlay legend bar",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 5,
+      "picture": "c6b44b84dfc995be",
+      "words": "8b386f82d63eb00f",
+      "maker": "sylvia-draw",
+      "judge": "otto-judge",
+      "read": "Read all compiled click words (hash 8b386f82d63eb00f) across data/treasure-island-hispaniola/book-01.json, places.json, geography.json overlays and sheet note, passages.json breaks, and map.json on standing plate c6b44b84dfc995be. Verified every Round 5 wording revision against Robert Louis Stevenson's Treasure Island: Israel Hands stop 4 ('until the schooner’s sudden yaw sends both men pounding up the companion ladder', Ch. XXIII u0024 ¶10–11, ¶20, ¶27) and O’Brien stop 2 (label 'Drunken brawl inside the stern cabin' and note 'wrestles drunkenly over rum behind the lighted stern windows as the severed hawser sets them adrift', Ch. XXII u0023 ¶25, Ch. XXIII u0024 ¶11, ¶20, ¶24, ¶27, leaving O’Brien's death on the lee after-deck at stop 3, Ch. XXV u0026 ¶5–10, ¶33); Forecastle & Deck Mutineers character-group note ('Israel Hands at the amidships swivel gun and later piloting from the bulwarks', Ch. XVII u0018 ¶17–27, Ch. XXV–XXVI u0026 ¶7, ¶36–37, u0027 ¶14, ¶25–32); Jim Hawkins stop 8 ('his jump stamps the coracle under water', Ch. XXIV u0025 ¶31, Ch. XXV u0026 ¶4–7); Jim Hawkins stop 9 ('salvages brandy and biscuits (later returning to his chest for a silk handkerchief to bind Hands’s thigh)', Ch. XXV u0026 ¶15–18, ¶37); and Israel Hands stop 5 ('lunges just before the keel grounds', Ch. XXVI u0027 ¶14, ¶25–36). Independently audited all remaining character routes, tours, character groups, place cards, limits, source indices, and overlay notes against Ch. VII (u0008), IX–XIII (u0010–u0014), XV–XVIII (u0016–u0019), XXII–XXVII (u0023–u0028), and XXXIII–XXXIV (u0034–u0035), confirming all Round 4 blocking faults are resolved with zero remaining misleading factual errors.",
+      "answered": [
+        {
+          "fault": "Israel Hands stop 4 ('Drunken cabin brawl on watch', After-Cabin, locator 'XXIII') falsely places O'Brien's killing inside the cabin during Ch. XXIII ('Hands quarrels drunkenly behind the lighted stern windows and stabs his shipmate dead'), and O'Brien stop 2 (After-Cabin, locator 'XXIII') similarly labels the cabin wrestle 'Fatal brawl inside the stern cabin'. In Ch. XXIII (u0024 ¶20, ¶27), the drifting schooner's violent yaw explicitly interrupts their cabin wrestle ('I could hear feet pounding on the companion ladder and I knew that the two drunkards had at last been interrupted in their quarrel'); in Ch. XXV (u0026 ¶33), Hands states both men went on deck alive and hoisted sail together ('this man and me got the canvas on her, meaning for to sail her back'); and Jim finds O'Brien's corpse and thigh-wounded Hands amid splashes of dark blood on the lee after-deck planks (u0026 ¶7, ¶10, ¶16). This also contradicts O'Brien's own route summary ('brawls drunkenly inside the stern cabin, and dies beside the after-deck bulwarks') and stop 3 ('Slain by Hands during the drifting night', Main Deck) on the same sheet.",
+          "now": "Fixed: book-01.json routes[2].visits[3] (israel-hands/hisp-04) now states 'Hands quarrels drunkenly behind the lighted stern windows until the schooner’s sudden yaw sends both men pounding up the companion ladder' (Ch. XXIII u0024 ¶20, ¶27), and routes[8].visits[1] (obrien/hisp-02) is now labeled 'Drunken brawl inside the stern cabin' and describes O’Brien wrestling drunkenly in the cabin as the severed hawser sets them adrift, keeping his killing on the lee after-deck at stop 3 (Ch. XXV u0026 ¶5–10, ¶33)."
+        },
+        {
+          "fault": "The 'Forecastle & Deck Mutineers' character-group note falsely places 'Israel Hands at the amidships swivel gun and helm'. Israel Hands never mans the helm in Treasure Island: during the North Inlet run (Ch. XXV–XXVI, u0026 ¶36–37, u0027 ¶25, ¶29–32), thigh-wounded Hands sits propped against the after-deck bulwarks calling pilot commands ('Hands was an excellent pilot') while Jim Hawkins stands at the tiller/helm ('I lashed the tiller', 'I put the helm hard up', and releasing the tiller lets it whip across Hands's chest).",
+          "now": "Fixed: book-01.json routes[12].note (Forecastle & Deck Mutineers) now reads 'Long John Silver in the galley, Israel Hands at the amidships swivel gun and later piloting from the bulwarks, and the forecastle hands who seize the schooner.', accurately reflecting Ch. XXV–XXVI (u0026 ¶7, ¶36–37, u0027 ¶14, ¶25–32) where Hands pilots from the bulwarks while Jim mans the tiller."
+        },
+        {
+          "fault": "Minor click-note precision polish: Jim Hawkins stop 9 (jim-hawkins/hisp-09) telescopes two Ch. XXV trips below deck by bundling 'his mother’s silk handkerchief' with foraging brandy and biscuits in the mud-strewn cabin (u0026 ¶15–18), whereas Jim fetches the handkerchief on a second trip below from his own chest after bargaining with Hands and setting sail (u0026 ¶37); Israel Hands stop 5 (israel-hands/hisp-05) says Hands 'charges at grounding', whereas Hands attacks just before the keel strikes and the grounding actually interrupts his chase (u0027 ¶31–36); Jim Hawkins stop 8 (jim-hawkins/hisp-08) says 'the yawing schooner stamps the coracle underwater', whereas Jim's leap stamps the coracle under water as the schooner charges down and strikes it (u0025 ¶31); and places.json about['Sparred Gallery'] still ends with the trailing duplicate fragment 'Recalled earlier defensive position where Tom Redruth lay behind his mattress.' (from sources/treasure-island/geography.json).",
+          "now": "Mostly fixed: all three book-01.json precision items are fixed—jim-hawkins/hisp-08 now states 'as the schooner bears down and his jump stamps the coracle under water' (Ch. XXIV u0025 ¶31), jim-hawkins/hisp-09 now separates the second trip below '(later returning to his chest for a silk handkerchief to bind Hands’s thigh)' (Ch. XXV u0026 ¶15–18, ¶37), and israel-hands/hisp-05 now states Hands 'lunges just before the keel grounds' (Ch. XXVI u0027 ¶31–36). places.json about['Sparred Gallery'] still retains its trailing upstream fragment (carried forward as non-blocking prose polish)."
+        },
+        {
+          "fault": "Carried-forward visual and routing polish on standing plate c6b44b84dfc995be: the horizontal dashed Companion leader arrow still crosses the vertical dashed mainsheet drop at (220, 482); the Fore Hold-to-Powder Space segment in passages.json and Smollett's refit dashed transfer trace in geography.json overlays[0].lines[0] angle diagonally across the Forecastle ceiling from (978, 650) to (926, 524) instead of stepping to the foot of the fore companion ladder at (918, 650); and enabling both overlays simultaneously on the 390px phone viewport clips the second overlay's note at the bottom edge of the legend bar.",
+          "now": "Unchanged (non-blocking visual and routing polish): Round 4 returned to source for words alone, leaving standing plate c6b44b84dfc995be, passages.json, and geography.json unchanged; carried forward as non-misleading polish."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Minor upstream prose polish: places.json about['Sparred Gallery'] still ends with the subjectless duplicate sentence fragment 'Recalled earlier defensive position where Tom Redruth lay behind his mattress.' (grounded in Ch. XVIII u0019 ¶13, but redundant after the opening sentence).",
+          "where": "data/treasure-island-hispaniola/places.json about['Sparred Gallery']",
+          "misleads": false
+        },
+        {
+          "what": "Carried-forward visual and routing polish on standing plate c6b44b84dfc995be: the horizontal dashed Companion leader arrow crosses the vertical dashed mainsheet drop at (220, 482); the Fore Hold-to-Powder Space segment in passages.json and Smollett's refit dashed transfer trace in geography.json overlays[0].lines[0] angle diagonally across the Forecastle ceiling from (978, 650) to (926, 524) instead of stepping to the foot of the fore companion ladder at (918, 650); and enabling both overlays simultaneously on the 390px phone viewport clips the second overlay's note at the bottom edge of the legend bar.",
+          "where": "Plate SW/NW boundary (220, 482); passages.json Fore Hold -> Powder Space and geography.json overlays[0].lines[0]; phone dual-overlay legend bar",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    },
+    {
+      "round": 6,
+      "picture": "c6b44b84dfc995be",
+      "words": "8328cf6c9276dd1d",
+      "maker": "coordinator-fix",
+      "judge": "frederick-judge",
+      "read": "Audited compiled words (hash 8328cf6c9276dd1d) across data/treasure-island-hispaniola/book-01.json, places.json, geography.json, passages.json, and map.json alongside sources/treasure-island/sheets/treasure-island-hispaniola.json on standing accepted plate c6b44b84dfc995be. Confirmed that the sole wording change from Round 5 (hash 8b386f82d63eb00f) is book-01.json title (and sources/treasure-island/sheets/treasure-island-hispaniola.json books[0].title) updated from 'Aboard the Hispaniola' to 'Treasure Island'. Verified 'Treasure Island' against Robert Louis Stevenson's Treasure Island (1883; Project Gutenberg 120), sources/treasure-island/manifest.json (volumes[0].title), data/works/travel.json (book: 'Treasure Island'), and the companion Treasure Island sheets, replacing a non-canonical book title with the novel's actual title. Also confirmed check-sources.js --group treasure-island --no-generate (0 errors, 0 warnings), check.js --id treasure-island-hispaniola, review.js --all (0 must-fix, 0 look-at), and spot-checked key shipboard notes and visit locators against Ch. VII, IX-XIII, XVI-XVII, XXII-XXVII, and XXXIII-XXXIV with zero misleading claims.",
+      "faults": [
+        {
+          "what": "Minor upstream prose polish unchanged from Round 5: places.json about['Sparred Gallery'] still ends with the redundant subjectless trailing fragment 'Recalled earlier defensive position where Tom Redruth lay behind his mattress.' (grounded in Ch. XVIII, but repetitive after the opening sentence).",
+          "where": "data/treasure-island-hispaniola/places.json about['Sparred Gallery']",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    }
+  ]
+}

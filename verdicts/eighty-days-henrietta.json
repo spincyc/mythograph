@@ -1,0 +1,132 @@
+{
+  "sheet": "eighty-days-henrietta",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "73653f3dc32db181",
+      "words": "4b8b97f2f91a80ae",
+      "maker": "oskar-draw",
+      "judge": "beatrice-judge",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 9,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Overlay ov-day2 assigns the spare deck—both in its pill title, its explanatory note, and its red highlight rectangle (594,294–900,332)—to 19 December and omits the rafts, contradicting Chapter XXXIII (¶52), which explicitly states that on 18 December 'the poop, cabins, bunks, and the spare deck were sacrificed' and on 19 December 'the masts, rafts, and spars were burned'. In addition, the spare-deck highlight rectangle passes across the permanent iron funnel (x=639–679), visually shading iron inside a burned-wood overlay.",
+          "where": "Toggleable overlays ov-day1 ('18 Dec · Poop, cabins & bunks') and ov-day2 ('19 Dec · Spare deck, masts & spars') in the live reader and geography.json",
+          "misleads": true
+        },
+        {
+          "what": "Stop hen-speedy/iron-hulk states the Henrietta was 'stripped clean to the waterline' at Queenstown 'on 20 December', contradicting Chapter XXXIII (¶53, ¶62) and the cutaway plate itself—the iron hull and freeboard remain intact above the waterline as 'a flat hulk'—and conflicting without explanation with places.json, which dates entering Queenstown Harbour to '1 a.m. on 21st December' (ship’s perceived calendar vs. 20 December true London time).",
+          "where": "Tour 'Captain Speedy’s $60,000 bargain', stop 3 (hen-speedy/iron-hulk) vs. places.json ('Queenstown Harbour') and Chapter XXXIII",
+          "misleads": true
+        },
+        {
+          "what": "The aft stern in the Main Deck Plan tapers to a sharp double-ended point mirroring the bow, whereas the longitudinal elevation directly above shows an overhanging counter stern above the screw aperture; rounding the plan-view stern will align the two orthographic projections.",
+          "where": "Main deck plan panel (SW quarter, aft end of hull)",
+          "misleads": false
+        },
+        {
+          "what": "The two mast highlight polygons (310,146–420,304 and 854,140–984,280) are broad dashed rectangles enclosing large areas of empty sky rather than tighter envelopes hugging the masts, yards, and spars.",
+          "where": "Overlay ov-day2 ('19 Dec · Spare deck, masts & spars') mast highlights in the elevation panel",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "eighty-days-henrietta-parchment.png": "694c5d56e7852a76",
+        "eighty-days-henrietta-parchment-nw.png": "0435fe10365a3e6d",
+        "eighty-days-henrietta-parchment-ne.png": "619d3155d637d824",
+        "eighty-days-henrietta-parchment-sw.png": "0af9069c00335780",
+        "eighty-days-henrietta-parchment-se.png": "9dcad8fb69a2efa3",
+        "eighty-days-henrietta-relief.png": "e925d14657cb63cd",
+        "eighty-days-henrietta-ink.png": "102949c47f766987",
+        "eighty-days-henrietta-reader-desktop.png": "6fc6c66100622ae3",
+        "eighty-days-henrietta-reader-desktop-journey-Phileas-Fogg.png": "0ce9fbe4e7ef2b44",
+        "eighty-days-henrietta-reader-desktop-journey-Three-days-of-burning-timber.png": "3295c57e68c4518f",
+        "eighty-days-henrietta-reader-desktop-place-captain-speedys-cabin.png": "1135df6cdf57fbfc",
+        "eighty-days-henrietta-reader-phone.png": "c674d821f0f3e94d",
+        "eighty-days-henrietta-reader-phone-journey-Phileas-Fogg.png": "c64bac0ec9c33780",
+        "eighty-days-henrietta-reader-phone-journey-Three-days-of-burning-timber.png": "ea9d738727432dd2",
+        "eighty-days-henrietta-reader-phone-place-captain-speedys-cabin.png": "e7c53b8a08c0bfa7"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "65140e63d9740e83",
+      "words": "ee30820fbd2ee9d1",
+      "maker": "oskar-draw",
+      "judge": "dorothea-judge",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "Overlay ov-day2 assigns the spare deck—both in its pill title, its explanatory note, and its red highlight rectangle (594,294–900,332)—to 19 December and omits the rafts, contradicting Chapter XXXIII (¶52), which explicitly states that on 18 December 'the poop, cabins, bunks, and the spare deck were sacrificed' and on 19 December 'the masts, rafts, and spars were burned'. In addition, the spare-deck highlight rectangle passes across the permanent iron funnel (x=639–679), visually shading iron inside a burned-wood overlay.",
+          "now": "Fixed: ov-day1 ('18 Dec · Poop, cabins, bunks & spare deck') now carries the spare deck in its pill title, note, and two split highlight strips (x=595–637 and x=681–900) that cleanly clear the permanent iron funnel (x=639–679), while ov-day2 ('19 Dec · Masts, rafts & spars') now highlights the ship’s rafts/boats and spars in both elevation and deck plan."
+        },
+        {
+          "fault": "Stop hen-speedy/iron-hulk states the Henrietta was 'stripped clean to the waterline' at Queenstown 'on 20 December', contradicting Chapter XXXIII (¶53, ¶62) and the cutaway plate itself—the iron hull and freeboard remain intact above the waterline as 'a flat hulk'—and conflicting without explanation with places.json, which dates entering Queenstown Harbour to '1 a.m. on 21st December' (ship’s perceived calendar vs. 20 December true London time).",
+          "now": "Fixed: stop hen-speedy/iron-hulk now describes the flat iron hull as 'burnt down to the iron sheer' rather than stripped to the waterline, and explicitly reconciles '1 a.m. on 21 December by ship’s calendar (20 December in London time, before discovering the eastward day gained)' with places.json and Chapters XXXIII and XXXVII."
+        },
+        {
+          "fault": "The aft stern in the Main Deck Plan tapers to a sharp double-ended point mirroring the bow, whereas the longitudinal elevation directly above shows an overhanging counter stern above the screw aperture; rounding the plan-view stern will align the two orthographic projections.",
+          "now": "Fixed: the aft stern of the Main Deck Plan now curves smoothly into a rounded elliptical counter stern (x=152–320) aligned orthographically beneath the overhanging counter stern in the longitudinal elevation."
+        },
+        {
+          "fault": "The two mast highlight polygons (310,146–420,304 and 854,140–984,280) are broad dashed rectangles enclosing large areas of empty sky rather than tighter envelopes hugging the masts, yards, and spars.",
+          "now": "Fixed: ov-day2 now wraps the aft mast, gaff, boom, foremast, three yards, bowsprit, and rafts in ten tight individual polygon envelopes hugging each spar without enclosing empty sky."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Overlay ov-day3 ('20 Dec · Railings & main deck') highlights the bridge, forecastle, main deck, and bulwark railings cleanly across the elevation, yet on the Main Deck Plan directly below it shades only the forward forecastle wedge (x=1024–1222), leaving the bridge deckhouse, open waist deck planking, and port/starboard bulwark gunwales unhighlighted in plan view.",
+          "where": "Toggleable overlay ov-day3 ('20 Dec · Railings & main deck') in the Main Deck Plan panel (SW–SE quarters)",
+          "misleads": false
+        },
+        {
+          "what": "In the phone reader (390x844), activating any of the four overlays clips the final line or two of the overlay explanatory note at the bottom edge of the top banner because the bold overlay title and ~110-character note sit side-by-side in a fixed-height bar.",
+          "where": "Phone live reader overlay banner for ov-iron-hull, ov-day1, ov-day2, and ov-day3",
+          "misleads": false
+        },
+        {
+          "what": "The dotted leader line from 'Forecastle' crosses two diagonal dashed forestays of similar stroke weight and dash cadence before terminating on the upper forecastle rail, slightly muddying the trace at full-plate scale.",
+          "where": "Longitudinal elevation panel, bow upperworks (NE quarter, x=1120–1170, y=205–315)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "eighty-days-henrietta-parchment.png": "5a31807f69923a29",
+        "eighty-days-henrietta-parchment-nw.png": "0435fe10365a3e6d",
+        "eighty-days-henrietta-parchment-ne.png": "619d3155d637d824",
+        "eighty-days-henrietta-parchment-sw.png": "68e602a912e08916",
+        "eighty-days-henrietta-parchment-se.png": "ff3547381da509db",
+        "eighty-days-henrietta-relief.png": "fde0a111351243db",
+        "eighty-days-henrietta-ink.png": "1b1c165c0d3262c4",
+        "eighty-days-henrietta-reader-desktop.png": "b74747164102206c",
+        "eighty-days-henrietta-reader-desktop-journey-Phileas-Fogg.png": "632c849a93679a65",
+        "eighty-days-henrietta-reader-desktop-journey-Captain-Speedy.png": "83cb08ed2420e73c",
+        "eighty-days-henrietta-reader-desktop-overlays-ov-iron-hull.png": "12d3afdf09dd598c",
+        "eighty-days-henrietta-reader-desktop-overlays-ov-day1.png": "9b61605c3d8152b1",
+        "eighty-days-henrietta-reader-desktop-overlays-ov-day2.png": "ac2b7d284e538026",
+        "eighty-days-henrietta-reader-desktop-overlays-ov-day3.png": "f9e75d3ae08156e5",
+        "eighty-days-henrietta-reader-phone.png": "740ad1d456c5e84d",
+        "eighty-days-henrietta-reader-phone-journey-Phileas-Fogg.png": "c64bac0ec9c33780",
+        "eighty-days-henrietta-reader-phone-journey-Captain-Speedy.png": "c5615feb913ad436",
+        "eighty-days-henrietta-reader-phone-overlays-ov-iron-hull.png": "5b49e54b0a7821bd",
+        "eighty-days-henrietta-reader-phone-overlays-ov-day1.png": "aadacaae06e4d37f",
+        "eighty-days-henrietta-reader-phone-overlays-ov-day2.png": "52948e2b3ee642a5",
+        "eighty-days-henrietta-reader-phone-overlays-ov-day3.png": "b92faea2af08dda4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "sheet": "treasure-island",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "7edd3f99c26793a7",
+      "words": "c709280dc133181f",
+      "maker": "lucas-draw",
+      "judge": "julian-judge",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "The Block House is plotted 24.3 units (~0.27 mi / 476 yd) west of The Stockade with its left-aligned label extending across the eastern river onto the west bank, and routes zig-zag out of the Stockade to a separate Block House node and back, contradicting Stevenson’s text (Ch. XVI, XIX) where the stout log-house stands inside the six-foot Stockade palisade atop its cleared knoll.",
+          "where": "Zoomed reader views (SE quarter, places.json: The Block House [766, 654] vs The Stockade [790, 658])",
+          "misleads": true
+        },
+        {
+          "what": "Stop 1 of the featured ‘Start here’ tour (‘Flint’s three red crosses & bearings’, ti-crosses/anchorage) states ‘Rowing east across Captain Kidd’s Anchorage’, reversing the crossing 180 degrees: in Ch. XXXI the pirates launch from the Stockade beach on the east shore and row west across Captain Kidd’s Anchorage to the Second River Mouth on the west side.",
+          "where": "books/treasure-island.json & sources/treasure-island/sheets/treasure-island.json (ti-crosses/anchorage)",
+          "misleads": true
+        },
+        {
+          "what": "Character and faction routes contain false excursions and scrambled chronology: Long John Silver (routes[1]) falsely marches to The Two-Peaked Hill (Ch. XIV, where Jim fled) and onto The Sandy Spit (Ch. XXII, where Jim spied on Silver a mile away by the Hispaniola); Jim Hawkins (routes[0]) reverses Day 1 Stops 5–9 (Cemetery → Two-Peaked Hill → Stockade → Sandy Spit → Stockade, placing the Stockade before his Ch. XIX Sandy Spit detour) and omits his Ch. XXXIV embarkation from North Inlet; Squire’s Faithful Party copies Jim’s solo coracle circuit round Haulbowline Head and Cape of the Woods; Silver’s Mutineers copies Silver’s full route including Ben Gunn’s Cave and sailing from North Inlet even though the surviving mutineers are marooned; and Dr. Livesey omits his Ch. XXII march north to Ben Gunn and Ch. XXX Stockade visits advertised in his route summary.",
+          "where": "books/treasure-island.json (routes[0], routes[1], routes[2], routes[12], routes[13]; partially inherited from sources/treasure-island/itineraries.json)",
+          "misleads": true
+        },
+        {
+          "what": "In Relief style, the bottom-left Chart Key contradicts the symbols drawn on the map: the key renders static Parchment anchor-in-circle and timber-stockade house polygons, whereas Relief draws harbours as plain bullseye circles, The Stockade as a white diamond-in-square, and Mutineers’ Swamp Camp as an unkeyed white triangle (and Ben Gunn’s Cave’s arch is unkeyed across all three styles).",
+          "where": "treasure-island-relief.png (Chart Key bottom-left vs island settlement symbols; geography.json structures)",
+          "misleads": true
+        },
+        {
+          "what": "Chapter XVII (‘The Jolly-boat’s Last Trip’) is mis-cited throughout reader stop cards, place notes, and sources as ‘XXVII (1)’ (and Ch. XXVII as ‘XXVII (2)’), propagating a Project Gutenberg #120 heading misprint directly into public locators.",
+          "where": "places.json, geography.json, books/treasure-island.json (inherited from sources/treasure-island/citations.json)",
+          "misleads": true
+        },
+        {
+          "what": "Mutineers’ Swamp Camp (a transient story-moment camp with a tent/triangle marker) is baked onto the resting reference plate as a major settlement even though it belongs solely to the toggleable ‘Low fever swamps & pirate camp’ overlay, while permanent chart landmark The White Rock (and Spy-glass Plateau) are hidden behind minZoom 1.6 at rest (Tier 2 D2 reference-only discipline).",
+          "where": "Resting plates in Parchment, Relief, and Ink (center-south [694, 568] vs SE spit [877.9, 769.4])",
+          "misleads": false
+        },
+        {
+          "what": "Multiple resting-plate labels collide with rivers, mountain peaks, hill ridges, and forest canopies across Parchment, Relief, and Ink: the eastern river slices vertically through ‘The Stockade’ (with knoll ridges behind it) and its source touches the baseline of ‘Ben Gunn’s Cave’; the western river cuts straight through ‘The Island Marshes’ and ‘Mutineers’ Swamp Camp’; ‘Spy-glass Hill’ overlaps western forest trees; ‘Mizzenmast Hill’ and ‘Haulbowline Head’ sit across mountain summit peaks; ‘The Two-Peaked Hill’ touches mountain peaks and crowds ‘North Inlet’; and ‘The Proper Landing-Place’ overlaps shore pines.",
+          "where": "treasure-island-parchment.png, zoomed quarters nw/ne/sw/se, relief.png, and ink.png",
+          "misleads": false
+        },
+        {
+          "what": "Dynamic overlay labels collide with base labels: in ‘Flint’s three crosses & compass bearing’, the red pill ‘E.S.E. by E. to Skeleton Island’ sits directly over ‘Captain Kidd’s Anchorage’ and its anchor mark, while at zoomed phone scale ‘Arms cache’ and ‘Bar silver’ collide with ‘The Northern Sand-Hill’ and ‘The North Silver Cache’ (and ‘Spy-glass shoulder, N.N.E.’ drops ‘a point N. of’, though the line draws the ~12° N. by E. bearing); in ‘Low fever swamps & pirate camp’, the ‘Fever swamps’ pill overlaps the eastern river beside ‘The Stockade’.",
+          "where": "Reader desktop & phone views with overlays flints-bearings and fever-swamps active",
+          "misleads": false
+        },
+        {
+          "what": "Reader tour stop cards display seven mid-phrase truncated headings (‘Fragrant climb uphill and discovery of’, ‘Gold fever to the third giant’, ‘Mutiny at the empty pit broken’, ‘Reunion in Ben Gunn’s cave amid’, ‘Overhearing cabin quarrel and severing last’, ‘Schooner charges down coracle as narrator’, ‘Tobacco, grim philosophy, and piloting into’), 23 raw Title-Case headline fragments pasted as visit notes, duplicate consecutive notes at Spy-glass Plateau/Excavation, 28 mechanically prefixed copy-pasted notes (‘Long John Silver · …’, ‘Dr. Livesey · …’, ‘Ben Gunn · …’), and Jim’s Stop 15 heading reads ‘Ben Gunn’s handmade boat’ instead of ‘Cape of the Woods’.",
+          "where": "books/treasure-island.json (routes[0], routes[1], routes[2], routes[6], routes[10], routes[11])",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "treasure-island-parchment.png": "071425d06cb19a26",
+        "treasure-island-parchment-nw.png": "be09eb3885fdd809",
+        "treasure-island-parchment-ne.png": "43842f8962fc3595",
+        "treasure-island-parchment-sw.png": "54ea6243e66ec674",
+        "treasure-island-parchment-se.png": "b10840c17e6324b9",
+        "treasure-island-relief.png": "a920687a7f618bec",
+        "treasure-island-ink.png": "a4f90035d66db7f6",
+        "treasure-island-reader-desktop.png": "236caabe4732b9b7",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins.png": "bd2ee6045fa7cd27",
+        "treasure-island-reader-desktop-journey-Long-John-Silver.png": "100d0e1e2d68aa52",
+        "treasure-island-reader-phone.png": "0544e41f4b67af6f",
+        "treasure-island-reader-phone-journey-Jim-Hawkins.png": "86aaefcacb687a7f",
+        "treasure-island-reader-phone-journey-Long-John-Silver.png": "e7426ed7bbac5e54"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "20cfa88b053a46f2",
+      "words": "22280fbe329c4f9f",
+      "maker": "lucas-draw",
+      "judge": "graham-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 6
+      },
+      "answered": [
+        {
+          "fault": "The Block House is plotted 24.3 units (~0.27 mi / 476 yd) west of The Stockade with its left-aligned label extending across the eastern river onto the west bank, and routes zig-zag out of the Stockade to a separate Block House node and back, contradicting Stevenson’s text (Ch. XVI, XIX) where the stout log-house stands inside the six-foot Stockade palisade atop its cleared knoll.",
+          "now": "Fixed: The Block House node is unified into The Stockade ([792, 656]) east of the river, with no separate node or route zig-zag."
+        },
+        {
+          "fault": "Stop 1 of the featured ‘Start here’ tour (‘Flint’s three red crosses & bearings’, ti-crosses/anchorage) states ‘Rowing east across Captain Kidd’s Anchorage’, reversing the crossing 180 degrees: in Ch. XXXI the pirates launch from the Stockade beach on the east shore and row west across Captain Kidd’s Anchorage to the Second River Mouth on the west side.",
+          "now": "Fixed: ti-crosses/anchorage heading and note now correctly state rowing west across Captain Kidd’s Anchorage, matching Ch. XXXI."
+        },
+        {
+          "fault": "Character and faction routes contain false excursions and scrambled chronology: Long John Silver (routes[1]) falsely marches to The Two-Peaked Hill (Ch. XIV, where Jim fled) and onto The Sandy Spit (Ch. XXII, where Jim spied on Silver a mile away by the Hispaniola); Jim Hawkins (routes[0]) reverses Day 1 Stops 5–9 (Cemetery → Two-Peaked Hill → Stockade → Sandy Spit → Stockade, placing the Stockade before his Ch. XIX Sandy Spit detour) and omits his Ch. XXXIV embarkation from North Inlet; Squire’s Faithful Party copies Jim’s solo coracle circuit round Haulbowline Head and Cape of the Woods; Silver’s Mutineers copies Silver’s full route including Ben Gunn’s Cave and sailing from North Inlet even though the surviving mutineers are marooned; and Dr. Livesey omits his Ch. XXII march north to Ben Gunn and Ch. XXX Stockade visits advertised in his route summary.",
+          "now": "Fixed in stop lists (Silver drops Two-Peaked Hill and Sandy Spit; Jim’s Day 1 order and Ch. XXXIV North Inlet embarkation fixed; Livesey’s Ch. XXII and XXX visits added; Squire’s Faithful Party and Silver’s Mutineers deduplicated), though places.within and Captain Smollett introduce two remaining route defects logged below."
+        },
+        {
+          "fault": "In Relief style, the bottom-left Chart Key contradicts the symbols drawn on the map: the key renders static Parchment anchor-in-circle and timber-stockade house polygons, whereas Relief draws harbours as plain bullseye circles, The Stockade as a white diamond-in-square, and Mutineers’ Swamp Camp as an unkeyed white triangle (and Ben Gunn’s Cave’s arch is unkeyed across all three styles).",
+          "now": "Fixed: Relief now draws matching blue anchor circles and brown timber-stockade icons on both map and Chart Key, Cave shelter arch is keyed across all three styles, and Mutineers’ Swamp Camp is removed from rest."
+        },
+        {
+          "fault": "Chapter XVII (‘The Jolly-boat’s Last Trip’) is mis-cited throughout reader stop cards, place notes, and sources as ‘XXVII (1)’ (and Ch. XXVII as ‘XXVII (2)’), propagating a Project Gutenberg #120 heading misprint directly into public locators.",
+          "now": "Fixed: zero XXVII (1) or XXVII (2) locators remain across data/treasure-island and sources/treasure-island; citations cleanly distinguish XVII and XXVII."
+        },
+        {
+          "fault": "Mutineers’ Swamp Camp (a transient story-moment camp with a tent/triangle marker) is baked onto the resting reference plate as a major settlement even though it belongs solely to the toggleable ‘Low fever swamps & pirate camp’ overlay, while permanent chart landmark The White Rock (and Spy-glass Plateau) are hidden behind minZoom 1.6 at rest (Tier 2 D2 reference-only discipline).",
+          "now": "Fixed: Mutineers’ Swamp Camp is zoom-gated (minZoom 1.7) off the resting plate, while The White Rock and Spy-glass Plateau now display cleanly at rest."
+        },
+        {
+          "fault": "Multiple resting-plate labels collide with rivers, mountain peaks, hill ridges, and forest canopies across Parchment, Relief, and Ink: the eastern river slices vertically through ‘The Stockade’ (with knoll ridges behind it) and its source touches the baseline of ‘Ben Gunn’s Cave’; the western river cuts straight through ‘The Island Marshes’ and ‘Mutineers’ Swamp Camp’; ‘Spy-glass Hill’ overlaps western forest trees; ‘Mizzenmast Hill’ and ‘Haulbowline Head’ sit across mountain summit peaks; ‘The Two-Peaked Hill’ touches mountain peaks and crowds ‘North Inlet’; and ‘The Proper Landing-Place’ overlaps shore pines.",
+          "now": "Largely fixed: all river, peak, ridge, and forest collisions are cleared across Parchment, Relief, and Ink, leaving only minor coastline touches at Haulbowline Head, North Inlet, and The Proper Landing-Place."
+        },
+        {
+          "fault": "Dynamic overlay labels collide with base labels: in ‘Flint’s three crosses & compass bearing’, the red pill ‘E.S.E. by E. to Skeleton Island’ sits directly over ‘Captain Kidd’s Anchorage’ and its anchor mark, while at zoomed phone scale ‘Arms cache’ and ‘Bar silver’ collide with ‘The Northern Sand-Hill’ and ‘The North Silver Cache’ (and ‘Spy-glass shoulder, N.N.E.’ drops ‘a point N. of’, though the line draws the ~12° N. by E. bearing); in ‘Low fever swamps & pirate camp’, the ‘Fever swamps’ pill overlaps the eastern river beside ‘The Stockade’.",
+          "now": "Fixed: both bearing pills include Stevenson’s verbatim phrasing and clear all base labels on desktop and zoomed phone, and Fever swamps clears the eastern river and Stockade."
+        },
+        {
+          "fault": "Reader tour stop cards display seven mid-phrase truncated headings (‘Fragrant climb uphill and discovery of’, ‘Gold fever to the third giant’, ‘Mutiny at the empty pit broken’, ‘Reunion in Ben Gunn’s cave amid’, ‘Overhearing cabin quarrel and severing last’, ‘Schooner charges down coracle as narrator’, ‘Tobacco, grim philosophy, and piloting into’), 23 raw Title-Case headline fragments pasted as visit notes, duplicate consecutive notes at Spy-glass Plateau/Excavation, 28 mechanically prefixed copy-pasted notes (‘Long John Silver · …’, ‘Dr. Livesey · …’, ‘Ben Gunn · …’), and Jim’s Stop 15 heading reads ‘Ben Gunn’s handmade boat’ instead of ‘Cape of the Woods’.",
+          "now": "Fixed: all 72 visit records now carry complete headings (including Cape of the Woods), full grammatical sentences, zero duplicate consecutive notes, and zero mechanical name prefixes."
+        }
+      ],
+      "faults": [
+        {
+          "what": "places.within containment (‘The Second River Mouth’ inside ‘Captain Kidd’s Anchorage’ and ‘Stockade Tidal Shore’ inside ‘The Stockade’) causes journeys.js to silently swallow both container stops in rendered routes: on Jim Hawkins, Long John Silver, George Merry, Tom Morgan, and Silver’s Mutineers, the Ch. XXXI gig crossing from The Stockade to The Second River Mouth draws as a straight overland line along the northern shore instead of rowing west across Captain Kidd’s Anchorage (contradicting Ch. XXXI and the stop cards); Stop 1 (‘Captain Kidd’s Anchorage’) floats visually disconnected from the route line in open water on Long John Silver and Silver’s Mutineers; and Silver’s Ch. XX Stockade truce parley and Abraham Gray’s Ch. XXI Stockade defense are bypassed directly from Stockade Tidal Shore to Mutineers’ Swamp Camp or Flint’s Treasure Excavation.",
+          "where": "places.json (within), passages.json, and desktop/phone reader renders for Jim Hawkins, Long John Silver, and Silver’s Mutineers",
+          "misleads": true
+        },
+        {
+          "what": "Captain Smollett (routes[3]) falsely attributes Dr. Livesey’s Ch. XVI scouting and supply-ferrying round-trip (‘Captain Kidd’s Anchorage → The Stockade → Captain Kidd’s Anchorage’ and note ‘ferries stores ashore to the Stockade’) to Captain Smollett, who stayed continuously aboard the Hispaniola holding the forecastle mutineers at pistol-point until Ch. XVII’s fifth jolly-boat trip (Ch. XVI–XVII); in addition, Captain Smollett, Squire Trelawney, Jim Hawkins, Long John Silver, and Dr. Livesey route directly overland (‘Ben Gunn’s Cave → North Inlet’, mode ‘land’) across Two-Peaked Hill rather than embarking by boat via Rum Cove → North Inlet as narrated in Ch. XXXIV and drawn on Squire’s Faithful Party (impossible for wounded Captain Smollett, who could not walk and lay on a mattress aboard ship).",
+          "where": "books/treasure-island.json (routes[0..4]), passages.json (‘Ben Gunn’s Cave → North Inlet’), and sources/treasure-island/itineraries.json & sheets/treasure-island.json",
+          "misleads": true
+        },
+        {
+          "what": "In the toggleable ‘Anchorages, tides & west-coast current’ overlay (currents-tides), the blue West-coast current curve passes through waypoint [306, 804], cutting directly across the right border of the bottom-left Chart Key box (x: 42–328, y: 718–916).",
+          "where": "geography.json (overlays[1].lines[1]) and treasure-island-reader-desktop-overlays-currents-tides.png",
+          "misleads": false
+        },
+        {
+          "what": "Minor resting-plate coastline clearances and mixed hill typography remain across Parchment, Relief, and Ink: ‘Haulbowline Head’ sits directly across the dark southern headland coastline stroke, the final ‘t’ of ‘North Inlet’ crowds the inlet shoreline and anchor circle rim, ‘The Proper Landing-Place’ spans across both coastlines of the narrow eastern spit and the shoals dash, and the four peer island hills split between italic range titles (‘Spy-glass Hill’, ‘Foremast Hill’) and upright roman settlement labels (‘Mizzenmast Hill’, ‘The Two-Peaked Hill’).",
+          "where": "places.json (settlements and titles) and zoomed quarters nw/ne/sw/se in Parchment, Relief, and Ink",
+          "misleads": false
+        },
+        {
+          "what": "At zoomed reader magnification (~296% desktop Silver’s Mutineers), ‘Flint’s Treasure Excavation’ crowds closely against the ascenders of ‘Spy-glass Plateau’, dynamic label layout bumps ‘The Proper Landing-Place’ upward against the bottom edge of ‘The Stockade’ square icon, and ‘Mutineers’ Swamp Camp’ renders a tent/camp icon (minZoom 1.7) not listed in the Chart Key.",
+          "where": "places.json (settlements offsets/kinds) and treasure-island-reader-desktop-journey-Silver-s-Mutineers.png",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "treasure-island-parchment.png": "2a6ca6c6795464a2",
+        "treasure-island-parchment-nw.png": "00a35554369aec6d",
+        "treasure-island-parchment-ne.png": "25ada6e1b73dcb90",
+        "treasure-island-parchment-sw.png": "1a7dd43188a14702",
+        "treasure-island-parchment-se.png": "fc7b2b0e65ecf029",
+        "treasure-island-parchment-crop-40-700-320-240.png": "0c653e2848ed2fce",
+        "treasure-island-parchment-crop-560-550-450-370.png": "0d155da0d17c8c63",
+        "treasure-island-relief.png": "609dd4d907b9bab9",
+        "treasure-island-relief-crop-40-700-320-240.png": "0e9566e2633414a5",
+        "treasure-island-relief-crop-560-550-450-370.png": "92d32229b0ee0ed3",
+        "treasure-island-ink.png": "8e8435a7e6caf61c",
+        "treasure-island-ink-crop-40-700-320-240.png": "241b26fb68582e59",
+        "treasure-island-ink-crop-560-550-450-370.png": "4df78a2f7da5b0c4",
+        "treasure-island-reader-desktop.png": "4d15f38b931f4a59",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins.png": "cfb10e859fe15e2d",
+        "treasure-island-reader-desktop-journey-Long-John-Silver.png": "cab8cf9910d8a60e",
+        "treasure-island-reader-desktop-journey-Dr--Livesey.png": "5156adb971e74e4f",
+        "treasure-island-reader-desktop-journey-Flint-s-three-red-crosses---bearings.png": "e59a7cf4ea1c96a5",
+        "treasure-island-reader-desktop-journey-Squire-s-Faithful-Party.png": "ea61da64fbea550d",
+        "treasure-island-reader-desktop-journey-Silver-s-Mutineers.png": "3254d36096ca2a1c",
+        "treasure-island-reader-desktop-overlays-flints-bearings.png": "451d40fa45da1954",
+        "treasure-island-reader-desktop-overlays-currents-tides.png": "b373a4e4533c91dd",
+        "treasure-island-reader-desktop-overlays-fever-swamps.png": "6a52d78be2635b44",
+        "treasure-island-reader-phone.png": "2127dbc978391e89",
+        "treasure-island-reader-phone-journey-Jim-Hawkins.png": "95439b98b27da23a",
+        "treasure-island-reader-phone-journey-Long-John-Silver.png": "e2bc7fbf8febdc48",
+        "treasure-island-reader-phone-journey-Dr--Livesey.png": "0c5aa5d8473c8b86",
+        "treasure-island-reader-phone-journey-Flint-s-three-red-crosses---bearings.png": "151c8750bd95fd7a",
+        "treasure-island-reader-phone-journey-Squire-s-Faithful-Party.png": "4f4dc17db1fb53f6",
+        "treasure-island-reader-phone-journey-Silver-s-Mutineers.png": "f2678fcbb375a93f",
+        "treasure-island-reader-phone-overlays-flints-bearings.png": "56c0f5f483df569f",
+        "treasure-island-reader-phone-overlays-currents-tides.png": "f2391a05e566302c",
+        "treasure-island-reader-phone-overlays-fever-swamps.png": "ccbbda11d3a8415d"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "9e6114b87be5c1f6",
+      "words": "e44522a550ced061",
+      "maker": "lucas-draw",
+      "judge": "edward-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 6
+      },
+      "answered": [
+        {
+          "fault": "places.within containment (‘The Second River Mouth’ inside ‘Captain Kidd’s Anchorage’ and ‘Stockade Tidal Shore’ inside ‘The Stockade’) causes journeys.js to silently swallow both container stops in rendered routes: on Jim Hawkins, Long John Silver, George Merry, Tom Morgan, and Silver’s Mutineers, the Ch. XXXI gig crossing from The Stockade to The Second River Mouth draws as a straight overland line along the northern shore instead of rowing west across Captain Kidd’s Anchorage (contradicting Ch. XXXI and the stop cards); Stop 1 (‘Captain Kidd’s Anchorage’) floats visually disconnected from the route line in open water on Long John Silver and Silver’s Mutineers; and Silver’s Ch. XX Stockade truce parley and Abraham Gray’s Ch. XXI Stockade defense are bypassed directly from Stockade Tidal Shore to Mutineers’ Swamp Camp or Flint’s Treasure Excavation.",
+          "now": "Fixed: places.within now retains only Hollow Beneath the White Rock inside The White Rock; Stop 1 (Captain Kidd’s Anchorage) connects cleanly on Long John Silver and Silver’s Mutineers, Ch. XXXI draws a genuine sea rowing leg west across Captain Kidd’s Anchorage to The Second River Mouth on Jim, Silver, Merry, Morgan, and Silver’s Mutineers, and Stockade Tidal Shore routes cleanly through The Stockade on Silver and Gray."
+        },
+        {
+          "fault": "Captain Smollett (routes[3]) falsely attributes Dr. Livesey’s Ch. XVI scouting and supply-ferrying round-trip (‘Captain Kidd’s Anchorage → The Stockade → Captain Kidd’s Anchorage’ and note ‘ferries stores ashore to the Stockade’) to Captain Smollett, who stayed continuously aboard the Hispaniola holding the forecastle mutineers at pistol-point until Ch. XVII’s fifth jolly-boat trip (Ch. XVI–XVII); in addition, Captain Smollett, Squire Trelawney, Jim Hawkins, Long John Silver, and Dr. Livesey route directly overland (‘Ben Gunn’s Cave → North Inlet’, mode ‘land’) across Two-Peaked Hill rather than embarking by boat via Rum Cove → North Inlet as narrated in Ch. XXXIV and drawn on Squire’s Faithful Party (impossible for wounded Captain Smollett, who could not walk and lay on a mattress aboard ship).",
+          "now": "Fixed in route topology and Smollett’s Ch. XVI stop list: Captain Smollett now omits Livesey’s Ch. XVI ferry round-trip, and Captain Smollett, Squire Trelawney, Jim Hawkins, Long John Silver, and Dr. Livesey (plus Gray, Gunn, and Faithful Party) all embark by boat via Ben Gunn’s Cave → Rum Cove → North Inlet with the overland Cave → North Inlet passage removed. However, newly added Ch. XXXIV Rum Cove/North Inlet visit notes for Jim Hawkins and Long John Silver introduce new textual contradictions logged in Round 3 Fault 1."
+        },
+        {
+          "fault": "In the toggleable ‘Anchorages, tides & west-coast current’ overlay (currents-tides), the blue West-coast current curve passes through waypoint [306, 804], cutting directly across the right border of the bottom-left Chart Key box (x: 42–328, y: 718–916).",
+          "now": "Chart Key collision fixed: West-coast current shifted east to x 344–364 clear of the bottom-left Chart Key box (x 42–328), though the adjusted curve now cuts across the resting base label Cape of the Woods (logged as Round 3 Fault 4)."
+        },
+        {
+          "fault": "Minor resting-plate coastline clearances and mixed hill typography remain across Parchment, Relief, and Ink: ‘Haulbowline Head’ sits directly across the dark southern headland coastline stroke, the final ‘t’ of ‘North Inlet’ crowds the inlet shoreline and anchor circle rim, ‘The Proper Landing-Place’ spans across both coastlines of the narrow eastern spit and the shoals dash, and the four peer island hills split between italic range titles (‘Spy-glass Hill’, ‘Foremast Hill’) and upright roman settlement labels (‘Mizzenmast Hill’, ‘The Two-Peaked Hill’).",
+          "now": "Partially fixed: all four peer hills (Spy-glass Hill, Foremast Hill, The Two-Peaked Hill, Mizzenmast Hill) now share unified italic range typography and North Inlet clears its anchor rim, but Haulbowline Head still straddles the SW headland coastline and The Proper Landing-Place still spans both coastlines of the eastern spit and the shoals dash (carried forward in Round 3 Fault 5)."
+        },
+        {
+          "fault": "At zoomed reader magnification (~296% desktop Silver’s Mutineers), ‘Flint’s Treasure Excavation’ crowds closely against the ascenders of ‘Spy-glass Plateau’, dynamic label layout bumps ‘The Proper Landing-Place’ upward against the bottom edge of ‘The Stockade’ square icon, and ‘Mutineers’ Swamp Camp’ renders a tent/camp icon (minZoom 1.7) not listed in the Chart Key.",
+          "now": "Fixed: at 296% desktop Silver’s Mutineers zoom, Flint’s Treasure Excavation sits well clear of Spy-glass Plateau, The Proper Landing-Place stays cleanly below its anchor away from The Stockade icon, and Mutineers’ Swamp Camp renders as a standard landmark dot instead of an unkeyed tent icon."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Newly authored Ch. XXXIV Rum Cove and North Inlet visit notes contradict explicit statements in Stevenson’s novel: Jim Hawkins Stop 27 (v-jim-rum-cove-34) states that for three days Jim ‘helps haul bagged coin and gold bars down from Ben Gunn’s Cave to Rum Cove’, whereas Ch. XXXIV explicitly states that Jim was ‘not much use at carrying’ and was kept busy all day in the cave packing minted money into bread-bags while the grown men carried the gold bars to the beach; and Long John Silver Stops 19–20 (v-sil-rum-cove-34, v-sil-embark) state that Silver worked ‘under guard’ and was ‘Kept under close guard’, whereas Ch. XXXIV explicitly states that ‘Silver, I should say, was allowed his entire liberty’.",
+          "where": "data/treasure-island/books/treasure-island.json (routes[0] Stop 27, routes[1] Stops 19–20) and sources/treasure-island/sheets/treasure-island.json (wording.captions v-jim-rum-cove-34, v-sil-rum-cove-34, v-sil-embark)",
+          "misleads": true
+        },
+        {
+          "what": "Abraham Gray (routes[5]) omits the loyalist garrison’s truce evacuation from The Stockade to Ben Gunn’s Cave and routes directly west from The Stockade across The Island Marshes to Flint’s Treasure Excavation via a bespoke land passage (‘The Stockade → Flint’s Treasure Excavation’), contradicting Ch. XXXIII where the surviving loyalists evacuated the Stockade to Ben Gunn’s Cave before Silver’s occupation and Dr. Livesey ran to the cave to take Gray and Ben Gunn on the NE-to-SW diagonal across the island to the third tall pine.",
+          "where": "data/treasure-island/books/treasure-island.json (routes[5] stops 5–6), data/treasure-island/passages.json (‘The Stockade → Flint’s Treasure Excavation’), sources/treasure-island/itineraries.json (abraham-gray), and reader desktop view for Abraham Gray",
+          "misleads": true
+        },
+        {
+          "what": "Seven blue-grey dashed ‘Shoals and tidal flats’ pen segments ([858, 144] to [772, 173]) run straight across dry forested land on the northern slope of the Two-Peaked Hill peninsula south of North Inlet’s mouth, slashing visibly across the green tree canopies across Parchment, Relief, monochrome Ink, the enlarged NE quarter, and zoomed phone views.",
+          "where": "data/treasure-island/geography.json (structures pen dashes near x 772–858, y 144–173), resting plates (parchment, relief, ink), treasure-island-parchment-ne.png, and reader phone view",
+          "misleads": false
+        },
+        {
+          "what": "In the toggleable ‘Anchorages, tides & west-coast current’ overlay (currents-tides), shifting the blue West-coast current curve eastward cleared the Chart Key box, but the segment between [312, 620] and [290, 502] now cuts directly through the resting base label ‘Cape of the Woods’.",
+          "where": "data/treasure-island/geography.json (overlays[1].lines[1]) and treasure-island-reader-desktop-overlays-currents-tides.png",
+          "misleads": false
+        },
+        {
+          "what": "Two resting-plate coastline label crossings carried from Round 2 remain across Parchment, Relief, and Ink: ‘Haulbowline Head’ ([416.7, 872.8], offset [0, 18]) still straddles the dark SW headland shoreline stroke, and ‘The Proper Landing-Place’ ([827.4, 675.3], offset [14, 14]) still spans across both coastlines of the narrow eastern sandy spit and the offshore shoals dash (while zoomed flints-bearings places the ‘Arms cache’ cross at [812, 102], 112 units east of ‘The Northern Sand-Hill’ detail landmark at [704, 72], and Day 1 Ch. XIII shore landings reuse ‘The Second River Mouth’ rather than ‘The River Mouth’).",
+          "where": "data/treasure-island/places.json (settlements & details), geography.json (overlays[0].markers[2]), treasure-island-parchment-sw.png, treasure-island-parchment-se.png, and zoomed phone flints-bearings view",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "treasure-island-parchment.png": "5e5b83b553ab2fb5",
+        "treasure-island-parchment-nw.png": "f370a6b71a72b7c5",
+        "treasure-island-parchment-ne.png": "e40e8b14bbae2db3",
+        "treasure-island-parchment-sw.png": "b9b545be7d233487",
+        "treasure-island-parchment-se.png": "35c4701e8c87c919",
+        "treasure-island-relief.png": "9efdbe79d8b6d2aa",
+        "treasure-island-ink.png": "46215ae9cff80cc4",
+        "treasure-island-reader-desktop.png": "d2f97f2d38188269",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins.png": "15478db7ab8a404d",
+        "treasure-island-reader-desktop-journey-Long-John-Silver.png": "bfca8abf9db20e69",
+        "treasure-island-reader-desktop-journey-Captain-Smollett.png": "b2606edca4aa5fe6",
+        "treasure-island-reader-desktop-overlays-currents-tides.png": "837575ef48d0854f",
+        "treasure-island-reader-phone.png": "bcf42db359298e79",
+        "treasure-island-reader-phone-journey-Jim-Hawkins.png": "e78bad78df0604f1",
+        "treasure-island-reader-phone-journey-Long-John-Silver.png": "9c14f9edb4cafc47",
+        "treasure-island-reader-phone-journey-Captain-Smollett.png": "2a7e5def31ba9642",
+        "treasure-island-reader-phone-overlays-currents-tides.png": "4833cacdca7799f8"
+      }
+    },
+    {
+      "round": 4,
+      "picture": "c991d1a63bfe9f8c",
+      "words": "c2e75ae4205527ee",
+      "maker": "lucas-draw",
+      "judge": "bernard-judge",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Newly authored Ch. XXXIV Rum Cove and North Inlet visit notes contradict explicit statements in Stevenson’s novel: Jim Hawkins Stop 27 (v-jim-rum-cove-34) states that for three days Jim ‘helps haul bagged coin and gold bars down from Ben Gunn’s Cave to Rum Cove’, whereas Ch. XXXIV explicitly states that Jim was ‘not much use at carrying’ and was kept busy all day in the cave packing minted money into bread-bags while the grown men carried the gold bars to the beach; and Long John Silver Stops 19–20 (v-sil-rum-cove-34, v-sil-embark) state that Silver worked ‘under guard’ and was ‘Kept under close guard’, whereas Ch. XXXIV explicitly states that ‘Silver, I should say, was allowed his entire liberty’.",
+          "now": "Fixed: verified in books/treasure-island.json and rendered desktop/phone stop cards that Jim Hawkins Stop 27 now states he spent days packing minted coins into bread-bags inside Ben Gunn’s Cave before walking down to Rum Cove on the final morning, and Long John Silver Stops 19–20 now explicitly state Silver was allowed his liberty / entire liberty, matching Ch. XXXIV."
+        },
+        {
+          "fault": "Abraham Gray (routes[5]) omits the loyalist garrison’s truce evacuation from The Stockade to Ben Gunn’s Cave and routes directly west from The Stockade across The Island Marshes to Flint’s Treasure Excavation via a bespoke land passage (‘The Stockade → Flint’s Treasure Excavation’), contradicting Ch. XXXIII where the surviving loyalists evacuated the Stockade to Ben Gunn’s Cave before Silver’s occupation and Dr. Livesey ran to the cave to take Gray and Ben Gunn on the NE-to-SW diagonal across the island to the third tall pine.",
+          "now": "Fixed: the bespoke ‘The Stockade → Flint’s Treasure Excavation’ passage is deleted from passages.json, and Abraham Gray (routes[5]) now routes from The Stockade north to Ben Gunn’s Cave and then along the NE-to-SW diagonal to Flint’s Treasure Excavation in both books/treasure-island.json and rendered desktop/phone reader views, matching Ch. XXXIII."
+        },
+        {
+          "fault": "Seven blue-grey dashed ‘Shoals and tidal flats’ pen segments ([858, 144] to [772, 173]) run straight across dry forested land on the northern slope of the Two-Peaked Hill peninsula south of North Inlet’s mouth, slashing visibly across the green tree canopies across Parchment, Relief, monochrome Ink, the enlarged NE quarter, and zoomed phone views.",
+          "now": "Fixed: North Inlet shoal dashes in geography.json ([857.9, 113.6] to [693.7, 201.8]) now curve cleanly down the middle of the North Inlet water channel with zero segments touching dry land or green tree canopies across Parchment, Relief, Ink, the enlarged NE crops, and zoomed phone views."
+        },
+        {
+          "fault": "In the toggleable ‘Anchorages, tides & west-coast current’ overlay (currents-tides), shifting the blue West-coast current curve eastward cleared the Chart Key box, but the segment between [312, 620] and [290, 502] now cuts directly through the resting base label ‘Cape of the Woods’.",
+          "now": "Fixed: the West-coast current curve in geography.json (overlays[1].lines[1]) now swings west to x=216–222 around Cape of the Woods while staying east of the Chart Key box (x=344–364), clearing both the Chart Key and the ‘Cape of the Woods’ base label cleanly in desktop and phone overlay views."
+        },
+        {
+          "fault": "Two resting-plate coastline label crossings carried from Round 2 remain across Parchment, Relief, and Ink: ‘Haulbowline Head’ ([416.7, 872.8], offset [0, 18]) still straddles the dark SW headland shoreline stroke, and ‘The Proper Landing-Place’ ([827.4, 675.3], offset [14, 14]) still spans across both coastlines of the narrow eastern sandy spit and the offshore shoals dash (while zoomed flints-bearings places the ‘Arms cache’ cross at [812, 102], 112 units east of ‘The Northern Sand-Hill’ detail landmark at [704, 72], and Day 1 Ch. XIII shore landings reuse ‘The Second River Mouth’ rather than ‘The River Mouth’).",
+          "now": "Mostly fixed: ‘Haulbowline Head’ ([408.2, 865.2], offset [14, -2]) now sits cleanly inland clear of the SW headland coastline, and the ‘Arms cache’ red cross moved west to [728, 96] right beside ‘The Northern Sand-Hill’ ([712, 68]). ‘The Proper Landing-Place’ lifted off the inner spit shore (offset [14, -4]) but still crosses the outer eastern coastline and offshore shoals dash, and Day 1 Ch. XIII shore landings still reuse ‘The Second River Mouth’; both minor non-misleading polish items are noted below."
+        }
+      ],
+      "faults": [
+        {
+          "what": "‘The Proper Landing-Place’ label ([828.2, 675.9], offset [14, -4]) lifts clear of the western cove shoreline of the narrow eastern spit, but its horizontal text still crosses the outer eastern coastline stroke (between ‘er’ and ‘L’) and the offshore dashed shoals line (through ‘nd’) across Parchment, Relief, and monochrome Ink.",
+          "where": "data/treasure-island/places.json (settlements['The Proper Landing-Place']), resting plates (parchment, relief, ink), and enlarged SE crops (crop-640-560-300-280)",
+          "misleads": false
+        },
+        {
+          "what": "Two minor resting-plate edge touches remain in Parchment and monochrome Ink: the initial ‘S’ of ‘Spy-glass Plateau’ slightly overlaps the eastern edge of the western pine forest canopy (and its trailing ‘u’ sits close to the western river bank), while the final ‘d’ of ‘Haulbowline Head’ lightly grazes the western foot stroke of the adjacent mountain peak cluster.",
+          "where": "data/treasure-island/places.json (settlements['Spy-glass Plateau'], settlements['Haulbowline Head']), treasure-island-parchment-sw.png, and crop-340-700-320-240 in parchment and ink",
+          "misleads": false
+        },
+        {
+          "what": "Minor zoomed-reader polish: Day 1 Ch. XIII shore landings on Jim Hawkins, Long John Silver, and Silver’s Mutineers reuse the western ‘The Second River Mouth’ settlement node rather than ‘The River Mouth’ detail landmark ~70 units east (though Stop 2 cards title it ‘The shore-side thicket by boat’), and at >230% magnification ‘The Stockade Knoll’ (minZoom 2.3) sits partly over the tree symbols behind the Stockade.",
+          "where": "data/treasure-island/books/treasure-island.json (routes[0], routes[1], routes[13]), data/treasure-island/places.json (details['The Stockade Knoll']), and zoomed phone/desktop reader views",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "treasure-island-parchment.png": "374def630cbcc7bb",
+        "treasure-island-parchment-nw.png": "0d90a9fcb35b7351",
+        "treasure-island-parchment-ne.png": "cc5fd890023d734f",
+        "treasure-island-parchment-sw.png": "b77f7f706a02a555",
+        "treasure-island-parchment-se.png": "35deb017739ef4f2",
+        "treasure-island-parchment-crop-650-80-300-260.png": "1b28e2f465eeef37",
+        "treasure-island-parchment-crop-640-560-300-280.png": "11fdb3074bb3a4cf",
+        "treasure-island-parchment-crop-340-700-320-240.png": "cde19990137ddd7b",
+        "treasure-island-relief.png": "da074ebf0931d8a2",
+        "treasure-island-relief-crop-650-80-300-260.png": "6fd7433ea32016fd",
+        "treasure-island-relief-crop-640-560-300-280.png": "262cbe15364f056d",
+        "treasure-island-relief-crop-340-700-320-240.png": "107e96b053cf5d45",
+        "treasure-island-ink.png": "1c99db78650cde9f",
+        "treasure-island-ink-crop-650-80-300-260.png": "b95ccb50cc6974e5",
+        "treasure-island-ink-crop-640-560-300-280.png": "b79f8684a6d2d80b",
+        "treasure-island-ink-crop-340-700-320-240.png": "e9a8898d118424e3",
+        "treasure-island-reader-desktop.png": "cecf029245713272",
+        "treasure-island-reader-desktop-overlays-flints-bearings.png": "05438d9bb0c2dfa3",
+        "treasure-island-reader-desktop-overlays-currents-tides.png": "cb2daf88cfb86535",
+        "treasure-island-reader-desktop-overlays-fever-swamps.png": "866af669e5609631",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins.png": "9257c109afb5ad25",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins-27.png": "c4e64b23a6b8d31b",
+        "treasure-island-reader-desktop-journey-Jim-Hawkins-28.png": "222a2f9dd009eea7",
+        "treasure-island-reader-desktop-journey-Long-John-Silver.png": "38a5eae5ada13bb4",
+        "treasure-island-reader-desktop-journey-Long-John-Silver-19.png": "08788853ef3b5f26",
+        "treasure-island-reader-desktop-journey-Long-John-Silver-20.png": "32f19610ac0615c2",
+        "treasure-island-reader-desktop-journey-Abraham-Gray.png": "954cfddc7a522697",
+        "treasure-island-reader-desktop-journey-Dr--Livesey.png": "a8d9398d37e72bcb",
+        "treasure-island-reader-desktop-journey-Captain-Smollett.png": "ca990c6fcdff6a1b",
+        "treasure-island-reader-desktop-journey-Flint-s-three-red-crosses---bearings.png": "f6a54bff9efa4f43",
+        "treasure-island-reader-desktop-journey-Squire-s-Faithful-Party.png": "c6c39fa8955491d8",
+        "treasure-island-reader-desktop-journey-Silver-s-Mutineers.png": "1901372030c6cbea",
+        "treasure-island-reader-phone.png": "5fc278fc539632df",
+        "treasure-island-reader-phone-overlays-flints-bearings.png": "002fe1a730b6c7b0",
+        "treasure-island-reader-phone-overlays-currents-tides.png": "6a3288734d79c272",
+        "treasure-island-reader-phone-overlays-fever-swamps.png": "3b136161243f555a",
+        "treasure-island-reader-phone-journey-Jim-Hawkins.png": "b47cf80b8ee5f7c1",
+        "treasure-island-reader-phone-journey-Jim-Hawkins-27.png": "eaaf835a082de3ca",
+        "treasure-island-reader-phone-journey-Jim-Hawkins-28.png": "7c32da9e3396daf6",
+        "treasure-island-reader-phone-journey-Long-John-Silver.png": "8d164bd6799627af",
+        "treasure-island-reader-phone-journey-Long-John-Silver-19.png": "bdfd40bf5eff6522",
+        "treasure-island-reader-phone-journey-Long-John-Silver-20.png": "f306c3b8510c83c4",
+        "treasure-island-reader-phone-journey-Abraham-Gray.png": "f7b24610963ad148",
+        "treasure-island-reader-phone-journey-Dr--Livesey.png": "2de833bd4b0e1edf",
+        "treasure-island-reader-phone-journey-Captain-Smollett.png": "0e658b96f222a17d",
+        "treasure-island-reader-phone-journey-Flint-s-three-red-crosses---bearings.png": "d6bc1c6899c6f2ca",
+        "treasure-island-reader-phone-journey-Squire-s-Faithful-Party.png": "d724ec7f08acf280",
+        "treasure-island-reader-phone-journey-Silver-s-Mutineers.png": "f5738ed4fd4d780b"
+      }
+    }
+  ]
+}

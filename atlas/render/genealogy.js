@@ -42,6 +42,11 @@ const AtlasGenealogy = ((base, scene) => {
     alliance: { label: "Alliance", glyph: "↔", dash: [5.5, 3], width: 1.5, arrow: false, group: "union", layer: "structural" },
     betrayal: { label: "Betrayal", glyph: "⚡", dash: [6, 2.2, 1.8, 2.2], width: 1.75, arrow: true, group: "loop", layer: "structural" },
     enmity: { label: "Enmity", glyph: "✕", dash: [3.5, 2.8], width: 1.6, arrow: false, group: "loop", layer: "structural" },
+    killing: { label: "Killing", glyph: "⚔", dash: [5.5, 2.5], width: 1.7, arrow: true, group: "loop", layer: "structural" },
+    dealing: { label: "Contract / Wager", glyph: "⇌", dash: [5, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
+    rescue: { label: "Rescue", glyph: "✚", dash: null, width: 1.6, arrow: true, group: "union", layer: "structural" },
+    disguise: { label: "Disguise", glyph: "◌", dash: [3.5, 2.5], width: 1.5, arrow: true, group: "special", layer: "overlay" },
+    sibling: { label: "Sibling", glyph: "‖", dash: [3, 2], width: 1.45, arrow: false, group: "blood", layer: "structural" },
     worship: { label: "Worship", glyph: "☼", dash: [2.5, 3], width: 1.45, arrow: true, group: "divine", layer: "structural" },
     succession: { label: "Succession", glyph: "♕", dash: null, width: 1.6, arrow: true, group: "union", layer: "structural" },
     rebirth: { label: "Rebirth", glyph: "↻", dash: [5, 2.5], width: 1.65, arrow: true, group: "special", layer: "structural" },
@@ -62,14 +67,14 @@ const AtlasGenealogy = ((base, scene) => {
     blood: {
       id: "blood",
       label: "Blood & Union",
-      edges: new Set(["parent", "biological", "blood-imprint", "ancestor", "kin", "secret-parent", "divine", "marriage", "liaison", "recursive-liaison"]),
+      edges: new Set(["parent", "biological", "blood-imprint", "ancestor", "kin", "sibling", "secret-parent", "divine", "marriage", "liaison", "recursive-liaison"]),
       unions: new Set(["marriage", "liaison", "secret", "incest", "crossworld"]),
       capsules: false,
     },
     political: {
       id: "political",
       label: "Dynastic & Institutional",
-      edges: new Set(["bond", "adoptive", "foster", "oath", "patronage", "professed", "command", "service", "office", "membership", "alliance", "betrayal", "enmity", "worship", "succession", "marriage", "eugenics", "substitution", "secret-parent"]),
+      edges: new Set(["bond", "adoptive", "foster", "oath", "patronage", "professed", "command", "service", "office", "membership", "alliance", "betrayal", "enmity", "killing", "dealing", "rescue", "disguise", "worship", "succession", "marriage", "eugenics", "substitution", "secret-parent"]),
       unions: new Set(["marriage", "breeding", "secret"]),
       capsules: false,
     },
@@ -4359,6 +4364,11 @@ const AtlasGenealogy = ((base, scene) => {
     alliance: { glyph: "↔", label: "allied with", s: "M-5 0H5M-2.4-2.8L-5 0L-2.4 2.8M2.4-2.8L5 0L2.4 2.8" },
     betrayal: { glyph: "⚡", label: "betrays", f: "M1.2-5.8L-4.2 0.4H0.4L-1.2 5.8L4.2-0.4H-0.4Z" },
     enmity: { glyph: "✕", label: "enemy of", s: "M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" },
+    killing: { glyph: "⚔", label: "kills", s: "M0-5.4V5.4M-3.6-1.6H3.6" },
+    dealing: { glyph: "⇌", label: "contracts with", s: "M-4.4-2.2H4.4M-4.4 2.2H4.4", f: dot(-4.4, -2.2, 1.2) + dot(4.4, 2.2, 1.2) },
+    rescue: { glyph: "✚", label: "rescues", s: "M0-4.6V4.6M-4.6 0H4.6" },
+    disguise: { glyph: "◌", label: "disguised as", s: dot(0, 0, 4.6) + "M-3.2 3.2L3.2-3.2" },
+    sibling: { glyph: "‖", label: "sibling of", s: "M-2.2-4.6V4.6M2.2-4.6V4.6" },
     worship: { glyph: "☼", label: "worships", s: dot(0, 0, 2.8) + "M0-5.6V-3.6M0 3.6V5.6M-5.6 0H-3.6M3.6 0H5.6" },
     succession: { glyph: "♕", label: "succeeds to office", s: "M-4.6 3.6H4.6L5-2.6L2 0.4L0-4L-2 0.4L-5-2.6Z" },
     rebirth: { glyph: "↻", label: "reborn into", s: "M4.6-1.6A4.9 4.9 0 1 0 4.7 1.6", f: "M6.6-3.8L4.9 1L1.9-2.6Z" },
@@ -5614,6 +5624,11 @@ const AtlasGenealogy = ((base, scene) => {
     if (hasEdge("alliance")) push("alliance", "↔", kl.alliance || "alliance", edgeColor(c, "alliance"));
     if (hasEdge("betrayal")) push("betrayal", "⚡", kl.betrayal || "betrayal", edgeColor(c, "betrayal"));
     if (hasEdge("enmity")) push("enmity", "✕", kl.enmity || "enmity", edgeColor(c, "enmity"));
+    if (hasEdge("killing")) push("killing", "⚔", kl.killing || "killing", edgeColor(c, "killing"));
+    if (hasEdge("dealing")) push("dealing", "⇌", kl.dealing || "dealing", edgeColor(c, "dealing"));
+    if (hasEdge("rescue")) push("rescue", "✚", kl.rescue || "rescue", edgeColor(c, "rescue"));
+    if (hasEdge("disguise")) push("disguise", "◌", kl.disguise || "disguise", edgeColor(c, "disguise"));
+    if (hasEdge("sibling")) push("sibling", "∼", kl.sibling || "sibling", edgeColor(c, "sibling"));
     if (hasEdge("worship")) push("worship", "☼", kl.worship || "worship", edgeColor(c, "worship"));
     if (hasEdge("succession")) push("succession", "♕", kl.succession || "succeeds to office", edgeColor(c, "succession"));
     if (hasEdge("rebirth")) push("rebirth", "↻", kl.rebirth || "reborn into", edgeColor(c, "rebirth"));

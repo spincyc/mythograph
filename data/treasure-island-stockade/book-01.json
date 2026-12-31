@@ -1,0 +1,881 @@
+{
+  "title": "Treasure Island",
+  "series": "Treasure Island",
+  "limits": "Stevenson specifies the six-foot gate-less pine palisade, stump-strewn sandy knoll, sunken iron-kettle spring, open roof smoke hole, corner fir flagstaff, firewood tables, and loophole count (five north, two each east, west, and south). Exact interior dimensions and clearing width are not stated and are drawn proportionally as architectural estimates.",
+  "sources": [
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XIX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXI",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXVII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXVIII",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXIX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXX",
+    "Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVI"
+  ],
+  "routes": [
+    {
+      "name": "Jim Hawkins",
+      "major": true,
+      "tint": "#b52822",
+      "time": "Island Days 1 to 4",
+      "note": "Jim Hawkins climbing over the palisade at dusk, loading muskets inside during the morning storm, slipping out over the east paling, and later creeping back into Silver’s sleeping garrison.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "stops": [
+        "The Stockade Woods", "The Stockade", "The Block House", "The Stockade", "The Block House",
+        "Trees Outside the Stockade", "The Block House", "The Stockade"
+      ],
+      "visits": [
+        {
+          "id": "jim-hawkins/u0020-stockade-woods",
+          "place": "The Stockade Woods",
+          "label": "Hears round-shot in firs",
+          "locator": "XIX",
+          "note": "Hears ship round-shot crashing through the firs after Ben Gunn sets parley terms and circles toward the fort.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0020" }
+        },
+        {
+          "id": "jim-hawkins/u0020-stockade",
+          "place": "The Stockade",
+          "label": "Climbs the southern paling",
+          "locator": "XVIII; XIX",
+          "note": "Skirts the shoreward trees at dusk and climbs safe over the six-foot paling to rejoin the loyalists.",
+          "refs": [1, 0],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0020" }
+        },
+        {
+          "id": "jim-hawkins/u0020-block-house",
+          "place": "The Block House",
+          "label": "Surveys the pine log-house",
+          "locator": "XIX; XX",
+          "note": "Examines the unsquared pine log-house, sunken iron-kettle spring, and roof smoke hole, then watches Silver’s truce parley.",
+          "refs": [0, 2],
+          "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0021" }
+        },
+        {
+          "id": "jim-hawkins/u0022-stockade-2",
+          "place": "The Stockade",
+          "label": "South-door cutlass sortie",
+          "locator": "XXI",
+          "note": "Sallies out the south doorway with a cutlass, dodges Anderson’s hanger round the east corner, and tumbles down the sand.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "jim-hawkins/u0022-block-house-3",
+          "place": "The Block House",
+          "label": "Sprints back under cover",
+          "locator": "XXI",
+          "note": "Sprints back inside the log-house before retreating pirates can reclaim their muskets along the north wood-line.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "jim-hawkins/u0023-stockade",
+          "place": "Trees Outside the Stockade",
+          "label": "Slips over eastern paling",
+          "locator": "XXII",
+          "note": "Pockets biscuits and pistols in the midday heat and slips unobserved over the eastern palisade later that afternoon.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "jim-hawkins/u0028-block-house",
+          "place": "The Block House",
+          "label": "Captured in Silver’s garrison",
+          "locator": "XXVII; XXVIII; XXIX",
+          "note": "Creeps back in the dark past a huge fire, is betrayed by Cap’n Flint’s cry waking the six sleeping pirates, and witnesses the Black Spot council.",
+          "refs": [5, 6, 7],
+          "told": { "from": "treasure-island/u0028", "through": "treasure-island/u0030" }
+        },
+        {
+          "id": "jim-hawkins/u0031-stockade",
+          "place": "The Stockade",
+          "label": "Parole talk at the spars",
+          "locator": "XXX",
+          "note": "Walks down to the palisade under parole, refuses Livesey’s call to vault, and reveals the Hispaniola’s north-inlet berth.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0031" }
+        }
+      ],
+      "entity_id": "jim-hawkins"
+    },
+    {
+      "name": "Dr. Livesey",
+      "major": true,
+      "tint": "#1f5f7a",
+      "time": "Island Days 1 to 4",
+      "note": "Dr. Livesey scouting Flint’s fort, defending the south doorway in the cutlass sortie, ceding the fort under truce, and returning across the palisade at dawn to tend feverish pirates.",
+      "refs": [0, 1, 3, 4, 6, 8, 9],
+      "stops": [
+        "The Stockade", "The Strip of Wood", "The Block House", "The Stockade", "The Block House",
+        "The Stockade Woods", "The Block House", "The Stockade", "The Stockade Woods"
+      ],
+      "visits": [
+        {
+          "id": "dr-livesey/u0017-stockade",
+          "place": "The Stockade",
+          "label": "Scouts Flint’s spring fort",
+          "locator": "XVI",
+          "note": "Pulls ashore behind the coastal bend and discovers Flint’s spring-fed knoll and gate-less pine palisade.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
+          "id": "dr-livesey/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash through live-oak strip",
+          "locator": "XVIII",
+          "note": "Runs across the shoreward wood with Trelawney, Smollett, Gray, and Redruth after the jolly-boat founders.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "dr-livesey/u0019-block-house",
+          "place": "The Block House",
+          "label": "Holds south porch doorway",
+          "locator": "XVIII; XIX; XXI",
+          "note": "Tends dying Tom Redruth inside the drafty cabin, serves as garrison cook, and holds the south doorway.",
+          "refs": [1, 0, 3],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0022" }
+        },
+        {
+          "id": "dr-livesey/u0022-stockade-2",
+          "place": "The Stockade",
+          "label": "Cuts down doorway attacker",
+          "locator": "XXI",
+          "note": "Pursues a boarder out the porch into sunlight and cuts him down across the face on the slope.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "dr-livesey/u0022-block-house-3",
+          "place": "The Block House",
+          "label": "Sprints back under cover",
+          "locator": "XXI",
+          "note": "Sprints back inside through the south doorway to tend wounded Captain Smollett before fire resumes.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "dr-livesey/u0023-stockade-woods",
+          "place": "The Stockade Woods",
+          "label": "Departs north with chart",
+          "locator": "XXII",
+          "note": "Vaults the northern paling armed with Flint’s chart after noon and marches into the dense firs.",
+          "refs": [4],
+          "told": { "from": "treasure-island/u0023" }
+        },
+        {
+          "id": "dr-livesey/u0031-block-house",
+          "place": "The Block House",
+          "label": "Treats feverish mutineers",
+          "locator": "XXVIII; XXX",
+          "note": "Returns at sunrise after ceding the fort under truce to dose feverish Merry, Dick, and wounded John.",
+          "refs": [6, 8],
+          "told": { "from": "treasure-island/u0029", "through": "treasure-island/u0031" }
+        },
+        {
+          "id": "dr-livesey/u0031-stockade",
+          "place": "The Stockade",
+          "label": "Awaits Jim on parole",
+          "locator": "XXX",
+          "note": "Steps outside the spars on parole, rebukes Jim’s desertion, and presses him to leap free.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0031" }
+        },
+        {
+          "id": "dr-livesey/u0031-stockade-woods-2",
+          "place": "The Stockade Woods",
+          "label": "Marches back into firs",
+          "locator": "XXX",
+          "note": "Shakes Jim’s hand through the timber palisade, nods coolly to Silver, and strides back into the woods.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0031" }
+        }
+      ],
+      "entity_id": "dr-livesey"
+    },
+    {
+      "name": "Captain Smollett",
+      "major": true,
+      "tint": "#2b6944",
+      "time": "Island Days 1 to 2",
+      "note": "Captain Smollett raising the Union Jack on the felled fir, refusing Silver’s terms at the south porch, directing the loophole defence, and taking two pistol wounds during the breach.",
+      "refs": [1, 2, 3],
+      "stops": ["The Strip of Wood", "The Stockade", "The Block House", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "captain-smollett/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash through live-oak strip",
+          "locator": "XVIII",
+          "note": "Leads the drenched party out of the live-oak strip straight onto the middle of the south palisade.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "captain-smollett/u0019-stockade",
+          "place": "The Stockade",
+          "label": "Repels southwest corner rush",
+          "locator": "XVIII",
+          "note": "Beats off Anderson’s seven-man rush at the southwest corner and hoists bleeding Tom Redruth over the fence.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "captain-smollett/u0019-block-house",
+          "place": "The Block House",
+          "label": "Raises Union Jack & parleys",
+          "locator": "XVIII; XX",
+          "note": "Steps a trimmed fir flagstaff in the cabin corner, defies the evening cannonade, and rejects Silver’s parley.",
+          "refs": [1, 2],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0021" }
+        },
+        {
+          "id": "captain-smollett/u0022-stockade",
+          "place": "The Stockade",
+          "label": "Orders sortie & takes wounds",
+          "locator": "XXI",
+          "note": "Assigns all eleven loopholes, orders the cutlass sortie from the door, and takes two pistol wounds in the breach.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "captain-smollett/u0022-block-house-2",
+          "place": "The Block House",
+          "label": "Tallies surviving garrison",
+          "locator": "XXI",
+          "note": "Rests inside the clearing smoke supported by Trelawney, declaring four loyalists against nine mutineers improved odds.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "captain-smollett"
+    },
+    {
+      "name": "Long John Silver",
+      "major": true,
+      "tint": "#8e4a18",
+      "time": "Island Days 2 to 4",
+      "note": "Silver throwing his crutch over the paling for his truce parley, later holding the Block House with five men, outmanoeuvring the Black Spot council, and granting Jim’s parole at the fence.",
+      "refs": [1, 2, 5, 6, 7, 8],
+      "stops": [
+        "Stockade Tidal Shore", "Trees Outside the Stockade", "The Stockade", "The Block House",
+        "Trees Outside the Stockade", "The Block House", "The Stockade"
+      ],
+      "visits": [
+        {
+          "id": "long-john-silver/u0019-stockade-tidal-shore",
+          "place": "Stockade Tidal Shore",
+          "label": "Raids ebb-tide pork stores",
+          "locator": "XVIII",
+          "note": "Commands armed mutineers from the gig’s stern-sheets while they wade out with the loyalists’ uncovered pork.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "long-john-silver/u0021-trees",
+          "place": "Trees Outside the Stockade",
+          "label": "Approaches under white flag",
+          "locator": "XX",
+          "note": "Approaches the palisade from the outer trees alongside a companion waving a white cloth.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "long-john-silver/u0021-stockade-2",
+          "place": "The Stockade",
+          "label": "Vaults fence with crutch",
+          "locator": "XX",
+          "note": "Throws his wooden crutch across the six-foot fence and vaults briskly onto the soft inner sand.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "long-john-silver/u0021-block-house-2",
+          "place": "The Block House",
+          "label": "Demands chart at porch",
+          "locator": "XX",
+          "note": "Toils up the stump-strewn knoll to demand Flint’s chart at the porch, then spits into the kettle spring.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "long-john-silver/u0021-trees-2",
+          "place": "Trees Outside the Stockade",
+          "label": "Retreats into surrounding trees",
+          "locator": "XX",
+          "note": "Ploughs furiously down the sand, clears the palisade only with aid after several slips, and vanishes among the trees.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "long-john-silver/u0028-block-house",
+          "place": "The Block House",
+          "label": "Holds house & quells revolt",
+          "locator": "XXVII; XXVIII; XXIX",
+          "note": "Holds the captured log-house with five men, checks Morgan’s knife, and crushes Merry’s Black Spot with Flint’s chart.",
+          "refs": [5, 6, 7],
+          "told": { "from": "treasure-island/u0028", "through": "treasure-island/u0030" }
+        },
+        {
+          "id": "long-john-silver/u0031-stockade",
+          "place": "The Stockade",
+          "label": "Walks Jim to palisade",
+          "locator": "XXX",
+          "note": "Walks Jim deliberately down the sandy slope with his hand on Jim’s shoulder, leaving him untethered on parole during Livesey’s fence talk.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0031" }
+        }
+      ],
+      "entity_id": "long-john-silver"
+    },
+    {
+      "name": "Abraham Gray",
+      "tint": "#446c84",
+      "note": "Abraham Gray dashing through the shore wood, scouting lost pork at ebb tide, guarding the five north loopholes, and cutting down Job Anderson in the open.",
+      "refs": [0, 1, 3],
+      "stops": ["The Strip of Wood", "Stockade Tidal Shore", "The Block House", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "abraham-gray/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash through live-oak strip",
+          "locator": "XVIII",
+          "note": "Races with the loyalist officers through the coastal strip of wood toward the southern paling.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "abraham-gray/u0019-stockade-tidal-shore-2",
+          "place": "Stockade Tidal Shore",
+          "label": "Scouts ebb-tide stores",
+          "locator": "XVIII",
+          "note": "Steals down armed with Hunter at low tide to salvage lost pork, finding Silver’s armed boat crew ahead.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "abraham-gray/u0022-block-house",
+          "place": "The Block House",
+          "label": "Guards five north loopholes",
+          "locator": "XIX; XXI",
+          "note": "Stands disciplined watch beside Trelawney at the five northern loopholes where the chief danger lies.",
+          "refs": [0, 3],
+          "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0022" }
+        },
+        {
+          "id": "abraham-gray/u0022-stockade-2",
+          "place": "The Stockade",
+          "label": "Cuts down Job Anderson",
+          "locator": "XXI",
+          "note": "Follows Jim east around the log-house in the cutlass charge and cuts down boatswain Job Anderson.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "abraham-gray/u0022-block-house-3",
+          "place": "The Block House",
+          "label": "Sprints back under cover",
+          "locator": "XXI",
+          "note": "Dashes back inside through the south porch alongside Livesey and Jim once the raiders break.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "abraham-gray"
+    },
+    {
+      "name": "Squire Trelawney",
+      "tint": "#6a4180",
+      "note": "Squire Trelawney rushing into Flint’s fort, smothering the iron fire-basket in sand before battle, shooting down boarders at the north wall, and tending wounded Smollett.",
+      "refs": [0, 1, 3],
+      "stops": ["The Strip of Wood", "The Block House", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "squire-trelawney/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash through live-oak strip",
+          "locator": "XVIII",
+          "note": "Crosses the live-oak strip beside Smollett and Livesey after the second boatload sinks, taking Smollett’s dry musket after his own gun gets soaked.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "squire-trelawney/u0019-block-house",
+          "place": "The Block House",
+          "label": "Guards five north loopholes",
+          "locator": "XVIII; XIX",
+          "note": "Weeps beside dying Tom Redruth inside the cabin and stands watch through the first night in the stockade.",
+          "refs": [1, 0],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0020" }
+        },
+        {
+          "id": "squire-trelawney/u0022-stockade",
+          "place": "The Stockade",
+          "label": "Smothers fire-basket in sand",
+          "locator": "XXI",
+          "note": "Carries the glowing iron fire-basket outdoors before the storm and smothers its embers in soft sand.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "squire-trelawney/u0022-block-house",
+          "place": "The Block House",
+          "label": "Shoots stormers from north",
+          "locator": "XXI",
+          "note": "Fires down stormers vaulting the northern paling, then steadies wounded Captain Smollett as smoke lifts.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "squire-trelawney"
+    },
+    {
+      "name": "Job Anderson",
+      "tint": "#9c2f44",
+      "note": "Job Anderson leading six fellow mutineers against the southwest paling, rallying the northern storm from the firs, and falling outside the eastern wall in Gray’s counter-charge.",
+      "refs": [1, 3],
+      "stops": ["The Strip of Wood", "The Stockade", "The Stockade Woods", "The Block House"],
+      "visits": [
+        {
+          "id": "job-anderson/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Leads southwest corner rush",
+          "locator": "XVIII",
+          "note": "Charges out of the shoreward wood at the head of seven mutineers (six beside him) toward the southwest corner of the stockade.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "job-anderson/u0019-stockade-2",
+          "place": "The Stockade",
+          "label": "Driven back to trees",
+          "locator": "XVIII",
+          "note": "Pulls his five surviving followers back into the trees after the garrison’s volley drops one attacker.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "job-anderson/u0022-stockade-woods",
+          "place": "The Stockade Woods",
+          "label": "Rallies northern boarding party",
+          "locator": "XXI",
+          "note": "Gathers the main boarding force under cover of the dense northern firs for the morning assault.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "job-anderson/u0022-block-house",
+          "place": "The Block House",
+          "label": "Roars at middle loophole",
+          "locator": "XXI",
+          "note": "Swarms the north fence, roars through the middle loophole, and dies beneath Gray’s cutlass east of the house.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "job-anderson"
+    },
+    {
+      "name": "George Merry",
+      "tint": "#7d5b1a",
+      "note": "George Merry occupying the dark Block House with Silver’s band, leading the slope-side Black Spot council, and taking Dr. Livesey’s fever doses at sunrise.",
+      "refs": [6, 7, 8],
+      "stops": ["The Block House", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "george-merry/u0029-block-house",
+          "place": "The Block House",
+          "label": "Holds occupied log-house",
+          "locator": "XXVIII",
+          "note": "Occupies the darkened Block House with five fellow mutineers when Jim stumbles through the doorway.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0029" }
+        },
+        {
+          "id": "george-merry/u0030-stockade",
+          "place": "The Stockade",
+          "label": "Outdoor Black Spot council",
+          "locator": "XXIX",
+          "note": "Steps outside to the dying slope fire with four conspirators to cut a Black Spot from Dick’s Bible.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0030" }
+        },
+        {
+          "id": "george-merry/u0030-block-house",
+          "place": "The Block House",
+          "label": "Speaks for Black Spot council",
+          "locator": "XXIX; XXX",
+          "note": "Speaks for the five after an unwilling comrade passes Silver the blackened deposition slip, yields to the chart, and takes fever medicine at dawn.",
+          "refs": [7, 8],
+          "told": { "from": "treasure-island/u0030", "through": "treasure-island/u0031" }
+        }
+      ],
+      "entity_id": "george-merry"
+    },
+    {
+      "name": "Tom Morgan",
+      "tint": "#6e4e34",
+      "note": "Tom Morgan drawing his knife against Jim inside the captured cabin, joining the outdoor revolt by the fire, and backing down once Silver shows Flint’s chart.",
+      "refs": [6, 7, 8],
+      "stops": ["The Block House", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "tom-morgan/u0029-block-house",
+          "place": "The Block House",
+          "label": "Draws knife against Jim",
+          "locator": "XXVIII",
+          "note": "Recognizes Jim inside the torchlit cabin and springs with a drawn blade until Silver threatens him down.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0029" }
+        },
+        {
+          "id": "tom-morgan/u0030-stockade",
+          "place": "The Stockade",
+          "label": "Outdoor Black Spot council",
+          "locator": "XXIX",
+          "note": "Joins four fellow malcontents huddled on the sandy slope outside to vote against Silver’s leadership.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0030" }
+        },
+        {
+          "id": "tom-morgan/u0030-block-house",
+          "place": "The Block House",
+          "label": "Tends fire after council",
+          "locator": "XXIX; XXX",
+          "note": "Marches back inside behind Merry and later tends the morning fire while Silver walks Jim to the fence.",
+          "refs": [7, 8],
+          "told": { "from": "treasure-island/u0030", "through": "treasure-island/u0031" }
+        }
+      ],
+      "entity_id": "tom-morgan"
+    },
+    {
+      "name": "Richard Joyce",
+      "tint": "#4c6a42",
+      "note": "Richard Joyce hauling powder and biscuit over the palisade on the first landing, standing watch at the western loopholes, and falling shot through the head.",
+      "refs": [1, 3, 9],
+      "stops": ["The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "richard-joyce/u0017-stockade",
+          "place": "The Stockade",
+          "label": "Hauls first cargo ashore",
+          "locator": "XVI",
+          "note": "Rows powder, biscuit, and cognac ashore with Livesey and Hunter, guarding the stores inside the palisade.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
+          "id": "richard-joyce/u0019-block-house",
+          "place": "The Block House",
+          "label": "Dies at western loopholes",
+          "locator": "XVIII; XXI",
+          "note": "Defends the two western loopholes under Smollett’s orders and dies shot through the head during the storm.",
+          "refs": [1, 3],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "richard-joyce"
+    },
+    {
+      "name": "John Hunter",
+      "tint": "#2e6d68",
+      "note": "John Hunter ferrying stores behind the coastal bend, scouting ebb-tide salvage with Gray, helping raise the fir flagstaff, and falling stunned at the eastern wall.",
+      "refs": [1, 3, 9],
+      "stops": ["The Stockade", "Stockade Tidal Shore", "The Block House"],
+      "visits": [
+        {
+          "id": "john-hunter/u0017-stockade-2",
+          "place": "The Stockade",
+          "label": "Hauls first cargo ashore",
+          "locator": "XVI",
+          "note": "Pulls the jolly-boat behind the coastal bend and heaves the first munitions over the six-foot fence.",
+          "refs": [9],
+          "told": { "from": "treasure-island/u0017" }
+        },
+        {
+          "id": "john-hunter/u0019-stockade-tidal-shore-2",
+          "place": "Stockade Tidal Shore",
+          "label": "Scouts ebb-tide stores",
+          "locator": "XVIII",
+          "note": "Creeps out to the ebb-tide shore with Gray to recover pork and spots mutineers armed with muskets.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "john-hunter/u0019-block-house",
+          "place": "The Block House",
+          "label": "Stunned at eastern loopholes",
+          "locator": "XVIII; XXI",
+          "note": "Helps Smollett plant the fir flagstaff, guards the two eastern loopholes, and falls stunned when his musket is wrenched.",
+          "refs": [1, 3],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0022" }
+        }
+      ],
+      "entity_id": "john-hunter"
+    },
+    {
+      "name": "Tom Redruth",
+      "tint": "#6c5942",
+      "note": "Tom Redruth dashing through the shoreward wood after the jolly-boat swamps, taking a fatal pistol ball from the bush outside the southern paling, and dying beneath the Union Jack.",
+      "refs": [1],
+      "stops": ["The Strip of Wood", "The Stockade", "The Block House"],
+      "visits": [
+        {
+          "id": "tom-redruth/u0019-strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash through live-oak strip",
+          "locator": "XVIII",
+          "note": "Wades ashore from the swamped boat without the sunken stores and dashes through the shoreward wood behind the officers toward the stockade.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "tom-redruth/u0019-stockade",
+          "place": "The Stockade",
+          "label": "Shot outside southern paling",
+          "locator": "XVIII",
+          "note": "Drops mortally wounded outside the southern paling and is hoisted over the six-foot fence by his friends.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "tom-redruth/u0019-block-house",
+          "place": "The Block House",
+          "label": "Dies beneath British colours",
+          "locator": "XVIII",
+          "note": "Lies along the pine-log wall asking for a prayer before dying beneath the spare British colours.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        }
+      ],
+      "entity_id": "tom-redruth"
+    },
+    {
+      "name": "Occupation, truce & the morning storm",
+      "major": true,
+      "tint": "#a82d26",
+      "note": "Walks the architectural defences of Flint’s fort from Redruth’s fall and Silver’s truce climb through the morning breach and cutlass counter-charge.",
+      "refs": [0, 1, 2, 3],
+      "stops": [
+        "The Block House", "The Stockade", "The Stockade Knoll", "The Block House", "The Stockade Woods",
+        "The Stockade"
+      ],
+      "visits": [
+        {
+          "id": "stk-siege/redruth-flag",
+          "place": "The Block House",
+          "label": "Redruth dies & colours hoisted",
+          "locator": "XVIII",
+          "note": "Shot from the bush outside the palisade, Tom Redruth dies inside the log-house as Captain Smollett hoists the Union Jack atop a lopped fir pole in the corner.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "stk-siege/survey",
+          "place": "The Stockade",
+          "label": "Jim surveys the pine log-house",
+          "locator": "XIX",
+          "note": "Climbing over the six-foot fence, Jim inspects the pine-log house with its floor raised above the sand, sunken iron-kettle spring, roof smoke hole, and encircling tall firs.",
+          "refs": [0],
+          "told": { "from": "treasure-island/u0020" }
+        },
+        {
+          "id": "stk-siege/parley",
+          "place": "The Stockade Knoll",
+          "label": "Silver vaults under flag of truce",
+          "locator": "XX",
+          "note": "Under a white flag, Silver tosses his crutch across the gate-less palisade, scrambles up the sandy knoll, and demands Flint’s chart from Smollett at the porch.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "stk-siege/stations",
+          "place": "The Block House",
+          "label": "Smollett assigns all eleven loopholes",
+          "locator": "XXI",
+          "note": "Anticipating an assault, Smollett assigns defenders to all four walls—five northern loopholes and two each east, west, and south—with stacked firewood as musket tables.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "stk-siege/breach",
+          "place": "The Stockade Woods",
+          "label": "Mutineers breach the north palisade",
+          "locator": "XXI",
+          "note": "Four mutineers vault the northern paling through smoke, shooting Joyce dead, wrenching Hunter’s musket through a loophole to stun him, and rushing Livesey at the south doorway with a cutlass as O’Brien straddles the fence.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "stk-siege/sortie",
+          "place": "The Stockade",
+          "label": "Loyalists charge out the south door",
+          "locator": "XXI",
+          "note": "Smollett orders the garrison out the south door with cutlasses; Dr. Livesey slashes his assailant on the slope, Abraham Gray follows Jim round the east corner to cut down Job Anderson, and the three sprint back inside.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        }
+      ]
+    },
+    {
+      "name": "Capture, Black Spot & Livesey’s dawn visit",
+      "tint": "#205f7d",
+      "note": "Shows the same pine log-house inverted under mutineer control, from Cap’n Flint’s alarm in the dark to Silver’s Black Spot trial and Dr. Livesey’s medical truce.",
+      "refs": [5, 6, 7, 8],
+      "stops": ["The Block House", "The Stockade Knoll", "The Block House", "The Stockade"],
+      "visits": [
+        {
+          "id": "stk-camp/captured",
+          "place": "The Block House",
+          "label": "Jim walks into Silver’s garrison",
+          "locator": "XXVII",
+          "note": "Creeping through the dark doorway expecting friends, Jim is betrayed by Cap’n Flint’s cry, which wakes the six sleeping pirates holding the house.",
+          "refs": [5],
+          "told": { "from": "treasure-island/u0028" }
+        },
+        {
+          "id": "stk-camp/morgans-knife",
+          "place": "The Stockade Knoll",
+          "label": "Silver checks Tom Morgan’s knife",
+          "locator": "XXVIII",
+          "note": "Inside the torchlit cabin Silver stops Tom Morgan’s knife, holds off the angry crew by pirate articles, and lets five malcontents step outside into the clearing to hold council.",
+          "refs": [6],
+          "told": { "from": "treasure-island/u0029" }
+        },
+        {
+          "id": "stk-camp/black-spot",
+          "place": "The Block House",
+          "label": "Conspirators serve the Black Spot",
+          "locator": "XXIX",
+          "note": "Re-entering with a blackened disc cut from Dick’s Bible, the five push a hesitant comrade forward to pass the deposition Black Spot while George Merry speaks for them, until Silver flattens the revolt with Flint’s genuine chart.",
+          "refs": [7],
+          "told": { "from": "treasure-island/u0030" }
+        },
+        {
+          "id": "stk-camp/dawn-parole",
+          "place": "The Stockade",
+          "label": "Livesey’s dawn visit & parole talk",
+          "locator": "XXX",
+          "note": "At sunrise Dr. Livesey climbs the palisade to dose the malarial mutineers, then speaks privately with Jim across the paling; bound by parole, Jim refuses to flee and tells Livesey where the Hispaniola lies.",
+          "refs": [8],
+          "told": { "from": "treasure-island/u0031" }
+        }
+      ]
+    },
+    {
+      "name": "Captain Smollett’s Garrison",
+      "tint": "#1f5f7a",
+      "entity_id": "stockade-garrison",
+      "note": "The loyalist defenders who fortify Flint’s log-house, endure the anchorage cannonade, and fight off the morning storm at the loopholes and south porch.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "members": [
+        "Jim Hawkins", "Dr. Livesey", "Captain Smollett", "Squire Trelawney", "Abraham Gray", "John Hunter",
+        "Richard Joyce", "Tom Redruth"
+      ],
+      "stops": ["The Strip of Wood", "The Stockade", "The Block House", "The Stockade Knoll"],
+      "visits": [
+        {
+          "id": "stockade-garrison/strip-of-wood",
+          "place": "The Strip of Wood",
+          "label": "Dash across the shoreward wood",
+          "locator": "XVIII",
+          "note": "Five drenched loyalists dash across the live-oak strip toward the southern paling under pursuit.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "stockade-garrison/stockade",
+          "place": "The Stockade",
+          "label": "Defend and sally at the paling",
+          "locator": "XVIII; XXI",
+          "note": "Defenders hoist wounded Redruth over the six-foot fence and later charge across the open clearing with cutlasses.",
+          "refs": [1, 3],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0022" }
+        },
+        {
+          "id": "stockade-garrison/block-house",
+          "place": "The Block House",
+          "label": "Hold the loopholed pine log-house",
+          "locator": "XVIII; XIX; XXI",
+          "note": "Garrison fortifies all eleven loopholes, plants the Union Jack on a corner fir, and endures the ship’s cannonade.",
+          "refs": [1, 0, 3],
+          "told": { "from": "treasure-island/u0019", "through": "treasure-island/u0022" }
+        },
+        {
+          "id": "stockade-garrison/knoll",
+          "place": "The Stockade Knoll",
+          "label": "Keep watch over the sandy knoll",
+          "locator": "XIX; XX",
+          "note": "Survivors bury Tom Redruth in the soft sand and hold watch over the stump-strewn hilltop clearing.",
+          "refs": [0, 2],
+          "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0021" }
+        }
+      ]
+    },
+    {
+      "name": "Silver’s Stormers & Occupiers",
+      "tint": "#9c3224",
+      "entity_id": "mutineers",
+      "note": "The mutineers who approach under truce, vault the northern paling, and later occupy the Block House after Dr. Livesey cedes the fort.",
+      "refs": [1, 2, 3, 5, 6, 7, 8],
+      "members": ["Long John Silver", "Job Anderson", "George Merry", "Tom Morgan"],
+      "stops": [
+        "Stockade Tidal Shore", "Trees Outside the Stockade", "The Stockade", "The Stockade Woods",
+        "The Block House"
+      ],
+      "visits": [
+        {
+          "id": "stockade-besiegers/stockade-tidal-shore",
+          "place": "Stockade Tidal Shore",
+          "label": "Raid uncovered stores at ebb tide",
+          "locator": "XVIII",
+          "note": "Armed mutineers raid uncovered pork at ebb tide while the schooner shells the rising British flag.",
+          "refs": [1],
+          "told": { "from": "treasure-island/u0019" }
+        },
+        {
+          "id": "stockade-besiegers/trees",
+          "place": "Trees Outside the Stockade",
+          "label": "Parley approach from outer trees",
+          "locator": "XX",
+          "note": "Silver emerges from the outer trees under a white cloth and retreats back through the branches after parley fails.",
+          "refs": [2],
+          "told": { "from": "treasure-island/u0021" }
+        },
+        {
+          "id": "stockade-besiegers/stockade",
+          "place": "The Stockade",
+          "label": "Vault the six-foot timber paling",
+          "locator": "XX; XXI",
+          "note": "Silver vaults the paling under truce before raiders later swarm the north fence as O’Brien straddles the stakes.",
+          "refs": [2, 3],
+          "told": { "from": "treasure-island/u0021", "through": "treasure-island/u0022" }
+        },
+        {
+          "id": "stockade-besiegers/stockade-woods",
+          "place": "The Stockade Woods",
+          "label": "Cover fire from the northern firs",
+          "locator": "XXI",
+          "note": "Mutineer marksmen fire from the dense northern firs to cover four boarders rushing the palisade.",
+          "refs": [3],
+          "told": { "from": "treasure-island/u0022" }
+        },
+        {
+          "id": "stockade-besiegers/block-house",
+          "place": "The Block House",
+          "label": "Storm north ports & occupy the cabin",
+          "locator": "XXI; XXVII; XXVIII; XXIX; XXX",
+          "note": "Four stormers breach the northern loopholes, and six surviving pirates later hold the ceded cabin for the Black Spot council.",
+          "refs": [3, 5, 6, 7, 8],
+          "told": { "from": "treasure-island/u0022", "through": "treasure-island/u0031" }
+        }
+      ]
+    }
+  ]
+}

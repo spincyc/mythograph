@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,707 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,949 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 5278 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 5325 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -95,7 +95,7 @@ The reader’s **Links** view lets you inspect 5278 connections, including 270 j
 | [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 79 | 10 |
 | [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 72 | 6 |
 | [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 67 | 9 |
-| [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
+| [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 135 | 24 |
 | [Elder Race](#elder-race) | chronicle | 2 books | 103 | 23 |
 | [The Empty Throne](#empty-throne) | chronicle | 2 books | 101 | 11 |
 | [The Expert System](#expert-system) | chronicle | 2 books | 27 | 11 |
@@ -161,6 +161,7 @@ The reader’s **Links** view lets you inspect 5278 connections, including 270 j
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
 | [Tom Jones](#tom-jones) | chronicle | 1 book | 100 | 13 |
+| [Treasure Island](#treasure-island) | chronicle | 1 book | 135 | 30 |
 | [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 55 | 7 |
 | [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 58 | 6 |
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
@@ -979,13 +980,13 @@ Spacing counts selected moments. The cuts mark a change of book and the turn int
 <a id="eighty-days"></a>
 ## [Around the World in Eighty Days](../data/eighty-days-timeline/geography.json)
 
-Towle III fixes the deadline. Each step follows a selected scene in the journey. The station clocks in XXXIV and the correction in XXXVII describe one arrival. Switch to chapter order to see the club door open before the wedding errand is explained.
+Days are measured from Phileas Fogg’s departure from London on Wednesday, 2nd October 1872 at 8:45 p.m. (t = 0) through the Reform Club wager deadline at 8:45 p.m. on Saturday, 21st December 1872 (t = 80), followed by his wedding forty-eight hours later (t = 82). Travelling eastward across 360 degrees of longitude gains twenty-four hours, so Fogg reaches London on Friday, 20th December (t = 79) while believing it is Saturday, 21st December.
 
-In XXXVII Fogg credits Aouda. Her proposal sends Passepartout to Wilson, where he learns tomorrow is Sunday. The station arrival left them 23 hours 55 minutes. Scene spacing shows sequence only.
+The narrative flashes forward in chapter 5 to Fix’s Suez telegram arriving at Scotland Yard before rewinding in chapters 6–8 to Suez; splits to follow Passepartout aboard the Carnatic and in Yokohama (chapters 22–23) after Fogg’s Tankadere voyage (chapter 21); and shifts to the Reform Club in chapter 36 before rewinding in chapter 37 to Passepartout’s 8:05 p.m. errand to Reverend Samuel Wilson.
 
-Keep both weekdays at Suez and both dates for the Carnatic. The story gives a three-second window for Fogg’s appearance at the club. The London watch has no date. Verne explains the extra day but leaves open why nobody checked the weekday sooner.
+Verne’s text and George M. Towle’s 1873 translation preserve several internal timetable and geographic quirks rather than reconciling them: Suez arrival is called both Wednesday and Friday 9th October; the Carnatic’s prior sailing is dated both 5th and 6th November; the Pacific crossing from 14th November to 3rd December spans twenty calendar days without explicitly crediting the dateline shift; Reno, Ogden, China departure, and Henrietta Atlantic times clash internally; the Union Pacific conductor is shot in chapter 29 yet commands the train in chapter 30; the Great Salt Lake elevation is rendered as three miles eight hundred feet; London clocks strike 8:50 p.m.; and Passepartout is billed for 1,920 hours (eighty full days) of gas after returning on day seventy-nine.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/103/pg103.txt>)
+[Source 3](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER III.>) · [Source 5](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER V.>) · [Source 7](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER VII.>) · [Source 18](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XVIII.>) · [Source 22](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXII.>) · [Source 24](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXIV.>) · [Source 27](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXVII.>) · [Source 29](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXIX.>) · [Source 30](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXX.>) · [Source 34](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIV.>) · [Source 37](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVII.>) · [Source 26](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXVI.>) · [Source 31](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXI.>) · [Source 33](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIII.>) · [Source 36](<Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVI.>)
 
 <a id="elder-race"></a>
 ## [Elder Race](../data/elder-race-timeline/geography.json)
@@ -1679,6 +1680,17 @@ XI and XII cover the same days. A coach reaches London at the end of XI. XII ret
 The roads have no common clock. Between X.5 and X.6 the delivery itself goes untold. The narrator offers two reasons for Susan to speak, a love of justice and Tom’s good looks. He leaves the choice open.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/6593/pg6593.txt>) · [Source 6](<Henry Fielding, The History of Tom Jones, a Foundling, Project Gutenberg 6593 · IX.2, 7 and X.2, 5–7, 9 · Mrs Waters, the signed muff and Sophia’s escape>) · [Source 7](<Henry Fielding, The History of Tom Jones, a Foundling, Project Gutenberg 6593 · XI.2–3, 9–10 and XII.2–4, 6, 8–11, 13–14 · the cousins, the second pursuit and the post road>) · [Source 11](<Henry Fielding, The History of Tom Jones, a Foundling, Project Gutenberg 6593 · XVIII.7–13 · Summer, Bridget, the withheld letter, discharge and the two families>)
+
+<a id="treasure-island"></a>
+## [Treasure Island](../data/treasure-island-timeline/geography.json)
+
+Events follow an ordinal narrative sequence from the old captain’s arrival at the Admiral Benbow through Squire Trelawney’s Bristol preparations, the Hispaniola’s voyage, the struggle on Treasure Island, and the survivors’ return. The narrator blanks the year as 17—, while Bones’s account-book records the 12th of June, 1745 and Squire Trelawney dates his Bristol letter March 1.
+
+Jim Hawkins narrates thirty-one chapters while Dr. Livesey narrates chapters sixteen through eighteen to cover the parallel boat evacuation from the Hispaniola to the stockade; both strands converge when Jim climbs the palisade.
+
+The exact year is blanked as 17—, while Treasure Island’s bearings are withheld because Flint’s bar silver and arms remain unlifted. Two minor textual inconsistencies occur: Pew arrives around three yet Bones cries six hours until ten, and chapter XXVII follows XVI.
+
+[Source 1](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), I>) · [Source 3](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), III>) · [Source 6](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VI>) · [Source 7](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), VII>) · [Source 11](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XI>) · [Source 16](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVI>) · [Source 17](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVII>) · [Source 18](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XVIII>) · [Source 34](<Robert Louis Stevenson, Treasure Island (1883; Project Gutenberg 120), XXXIV>)
 
 <a id="tyrant-philosophers-gate"></a>
 ## [Days of Shattered Faith](../data/tyrant-philosophers-gate-timeline/geography.json)

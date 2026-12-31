@@ -1,6 +1,248 @@
 {
   "title": "Around the World in Eighty Days",
-  "limits": "The outer panels follow scenes. At centre, measure each stay from its own beginning. The party spends two hours in Salt Lake City during the six-hour rail stop. The bars cannot be added. The Carnatic’s departure date is disputed.",
-  "sources": ["https://www.gutenberg.org/cache/epub/103/pg103.txt"],
-  "routes": []
+  "unit": "book",
+  "limits": "All timetable figures, solar-shift calculations, major outlays (£2,000 for Kiouni, £2,000 Calcutta bail, $60,000 for the Henrietta’s timber, and roughly £19,000 total spent leaving £1,000 split between Passepartout and Fix), and jurisdictional rules are cited directly from the novel. Smaller unitemized fares and minor incidentals omitted by Verne stay unestimated.",
+  "sources": [
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER III.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER VII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER IX.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XIV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XVII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XI.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XX.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER I.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER VIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXIV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXVI.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER IV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXX.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XV.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER V."
+  ],
+  "routes": [
+    {
+      "name": "Daily Telegraph schedule vs. reality",
+      "major": true,
+      "tint": "#235480",
+      "note": "Follows the paper’s eight-leg eighty-day allowance against the actual shocks—Kholby’s gap, the Hong Kong typhoon, the prairie raid, and the Atlantic coal crisis.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "stops": [
+        "Wager memorandum & 80-day limit", "Fogg’s travel journal", "Kholby rail halt", "Chartering the Tankadere",
+        "Fri 20 Dec arrival & cab dash"
+      ],
+      "visits": [
+        {
+          "id": "it-timetable/memorandum",
+          "place": "Wager memorandum & 80-day limit",
+          "label": "Wager memorandum & 80-day limit",
+          "locator": "CHAPTER III.",
+          "note": "Chapter III: Signed at the Reform Club against the Daily Telegraph’s tally—London to Suez (7 days), Bombay (13), Calcutta (3), Hong Kong (13), Yokohama (6), San Francisco (22), New York (7), and London (9).",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0003" }
+        },
+        {
+          "id": "it-timetable/journal",
+          "place": "Fogg’s travel journal",
+          "label": "Fogg’s travel journal",
+          "locator": "CHAPTER VII.; CHAPTER IX.; CHAPTER XIV.; CHAPTER XVII.; CHAPTER XXXIV.",
+          "note": "Fogg logs each arrival’s exact gain or loss beside the printed plan: zero margin at Suez, two days gained at Bombay, erased in Bundelcund, and clawed back across two oceans.",
+          "refs": [1, 2, 3, 4, 5],
+          "told": { "from": "around-the-world-in-eighty-days/u0007", "through": "around-the-world-in-eighty-days/u0034" }
+        },
+        {
+          "id": "it-timetable/kholby",
+          "place": "Kholby rail halt",
+          "label": "Kholby rail halt",
+          "locator": "CHAPTER XI.",
+          "note": "The newspaper assumed a completed Indian trunk line; Kholby’s fifty-mile break swallows Bombay’s two-day bonus and forces the elephant march across Bundelcund.",
+          "refs": [6],
+          "told": { "from": "around-the-world-in-eighty-days/u0011" }
+        },
+        {
+          "id": "it-timetable/tankadere",
+          "place": "Chartering the Tankadere",
+          "label": "Chartering the Tankadere",
+          "locator": "CHAPTER XX.",
+          "note": "When storms delay the Rangoon and the Carnatic sails early, Fogg bypasses the missed link by chartering the Tankadere eight hundred miles north to intercept the Shanghai steamer.",
+          "refs": [7],
+          "told": { "from": "around-the-world-in-eighty-days/u0020" }
+        },
+        {
+          "id": "it-timetable/finish",
+          "place": "Fri 20 Dec arrival & cab dash",
+          "label": "Fri 20 Dec arrival & cab dash",
+          "locator": "CHAPTER XXXVII.",
+          "note": "After nearly three hours detained at Liverpool and thinking himself five minutes late, Fogg still beats the 115,200-minute deadline with three seconds to spare.",
+          "refs": [8],
+          "told": { "from": "around-the-world-in-eighty-days/u0037" }
+        }
+      ]
+    },
+    {
+      "name": "Four minutes per degree eastward",
+      "tint": "#1b5f5c",
+      "note": "How circling east toward the rising sun adds twenty-four hours to Fogg’s diary while Passepartout’s watch keeps true London time.",
+      "refs": [5, 6, 8, 9, 10, 11],
+      "stops": [
+        "Passepartout’s family watch", "Crossing the 180th meridian", "Special train arrives in London",
+        "Passepartout learns it is Saturday"
+      ],
+      "visits": [
+        {
+          "id": "it-solar-gain/watch",
+          "place": "Passepartout’s family watch",
+          "label": "Passepartout’s family watch",
+          "locator": "CHAPTER I.; CHAPTER VIII.; CHAPTER XI.; CHAPTER XXIV.; CHAPTER XXXVII.",
+          "note": "Refusing to reset his family pocket watch to local noon, Passepartout unknowingly carries Greenwich time around the globe as the sun marches four minutes earlier per degree east.",
+          "refs": [9, 10, 6, 11, 8],
+          "told": { "from": "around-the-world-in-eighty-days/u0001", "through": "around-the-world-in-eighty-days/u0037" }
+        },
+        {
+          "id": "it-solar-gain/meridian",
+          "place": "Crossing the 180th meridian",
+          "label": "Crossing the 180th meridian",
+          "locator": "CHAPTER XXIV.",
+          "note": "On 23 November at the 180th meridian, ship’s time and Passepartout’s London watch both strike nine—morning on deck, evening in London—marking twelve hours gained.",
+          "refs": [11],
+          "told": { "from": "around-the-world-in-eighty-days/u0024" }
+        },
+        {
+          "id": "it-solar-gain/station",
+          "place": "Special train arrives in London",
+          "label": "Special train arrives in London",
+          "locator": "CHAPTER XXXIV.",
+          "note": "Stepping onto the London platform at 8:50 p.m. on Friday, 20 December, Fogg counts eighty solar noons passed and concludes he is five minutes past Saturday’s 8:45 p.m. limit.",
+          "refs": [5],
+          "told": { "from": "around-the-world-in-eighty-days/u0034" }
+        },
+        {
+          "id": "it-solar-gain/saturday",
+          "place": "Passepartout learns it is Saturday",
+          "label": "Passepartout learns it is Saturday",
+          "locator": "CHAPTER XXXVII.",
+          "note": "Hearing from Reverend Wilson that tomorrow is Sunday, Passepartout realizes 360 degrees east have quietly granted twenty-four hours—leaving twenty-three hours and fifty-five minutes at arrival.",
+          "refs": [8],
+          "told": { "from": "around-the-world-in-eighty-days/u0037" }
+        }
+      ]
+    },
+    {
+      "name": "The £20,000 carpet-bag & Barings cheque",
+      "tint": "#6a4e08",
+      "note": "Traces how Fogg stakes half his £40,000 fortune at Barings and spends nearly £19,000 defending the wager.",
+      "refs": [0, 6, 7, 8, 12, 13, 14, 15, 16, 17],
+      "stops": [
+        "Fogg’s £20,000 wager cheque", "Phileas Fogg’s carpet-bag", "£2,000 for elephant Kiouni",
+        "£2,000 Calcutta court bail", "$60,000 for Henrietta woodwork", "£1,000 split & gas bill"
+      ],
+      "visits": [
+        {
+          "id": "it-carpet-bag/cheque",
+          "place": "Fogg’s £20,000 wager cheque",
+          "label": "Fogg’s £20,000 wager cheque",
+          "locator": "CHAPTER III.; CHAPTER XXXV.; CHAPTER XXXVI.",
+          "note": "Fogg writes a £20,000 cheque on Barings to back his bet and deposits it with the five Reform Club antagonists until 8:45 p.m. on 21 December.",
+          "refs": [0, 12, 13],
+          "told": { "from": "around-the-world-in-eighty-days/u0003", "through": "around-the-world-in-eighty-days/u0036" }
+        },
+        {
+          "id": "it-carpet-bag/bag",
+          "place": "Phileas Fogg’s carpet-bag",
+          "label": "Phileas Fogg’s carpet-bag",
+          "locator": "CHAPTER IV.; CHAPTER XX.; CHAPTER XXX.",
+          "note": "Loaded with £20,000 in Bank of England notes, the carpet-bag passes from Fogg to Passepartout at departure, back to Fogg in Hong Kong, and to Aouda at Fort Kearney.",
+          "refs": [14, 7, 15],
+          "told": { "from": "around-the-world-in-eighty-days/u0004", "through": "around-the-world-in-eighty-days/u0030" }
+        },
+        {
+          "id": "it-carpet-bag/kiouni",
+          "place": "£2,000 for elephant Kiouni",
+          "label": "£2,000 for elephant Kiouni",
+          "locator": "CHAPTER XI.",
+          "note": "At Kholby, Fogg pays £2,000 outright for the elephant Kiouni rather than lose days waiting for transport across Bundelcund.",
+          "refs": [6],
+          "told": { "from": "around-the-world-in-eighty-days/u0011" }
+        },
+        {
+          "id": "it-carpet-bag/bail",
+          "place": "£2,000 Calcutta court bail",
+          "label": "£2,000 Calcutta court bail",
+          "locator": "CHAPTER XV.",
+          "note": "In Calcutta, Fogg forfeits £2,000 bail before Judge Obadiah so the Malabar Hill shoe trial cannot detain the party past the Rangoon’s sailing.",
+          "refs": [16],
+          "told": { "from": "around-the-world-in-eighty-days/u0015" }
+        },
+        {
+          "id": "it-carpet-bag/henrietta",
+          "place": "$60,000 for Henrietta woodwork",
+          "label": "$60,000 for Henrietta woodwork",
+          "locator": "CHAPTER XXXIII.",
+          "note": "In the mid-Atlantic, Fogg pays Captain Speedy $60,000 for the Henrietta’s wooden upperworks—the single largest outlay of the voyage.",
+          "refs": [17],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "it-carpet-bag/settlement",
+          "place": "£1,000 split & gas bill",
+          "label": "£1,000 split & gas bill",
+          "locator": "CHAPTER XXXVII.",
+          "note": "Roughly £19,000 spent cancels the £20,000 wager prize; Fogg splits the leftover £1,000 equally between Passepartout and Fix, deducting the Saville Row gas bill from Passepartout’s share.",
+          "refs": [8],
+          "told": { "from": "around-the-world-in-eighty-days/u0037" }
+        }
+      ]
+    },
+    {
+      "name": "Fix’s warrant across colonial borders",
+      "tint": "#36602f",
+      "note": "Shows why imperial legal borders repeatedly frustrate Fix until Liverpool—three days after the true thief is already behind bars.",
+      "refs": [7, 10, 11, 15, 17, 18],
+      "stops": [
+        "Fix’s Suez telegraph to Rowan", "Fix’s Scotland Yard warrant", "Fix’s useless Yokohama warrant",
+        "Liverpool arrest on British quay"
+      ],
+      "visits": [
+        {
+          "id": "it-warrant-law/dispatch",
+          "place": "Fix’s Suez telegraph to Rowan",
+          "label": "Fix’s Suez telegraph to Rowan",
+          "locator": "CHAPTER V.; CHAPTER VIII.",
+          "note": "From Suez on 9 October, Fix wires Commissioner Rowan at Scotland Yard requesting an arrest warrant mailed directly to Bombay.",
+          "refs": [18, 10],
+          "told": { "from": "around-the-world-in-eighty-days/u0005", "through": "around-the-world-in-eighty-days/u0008" }
+        },
+        {
+          "id": "it-warrant-law/warrant",
+          "place": "Fix’s Scotland Yard warrant",
+          "label": "Fix’s Scotland Yard warrant",
+          "locator": "CHAPTER XX.; CHAPTER XXIV.; CHAPTER XXX.; CHAPTER XXXIII.",
+          "note": "Chasing Fogg by mail steamer, the warrant misses Bombay and Hong Kong before landing at the English consulate in Yokohama on 14 November.",
+          "refs": [7, 11, 15, 17],
+          "told": { "from": "around-the-world-in-eighty-days/u0020", "through": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "it-warrant-law/yokohama",
+          "place": "Fix’s useless Yokohama warrant",
+          "label": "Fix’s useless Yokohama warrant",
+          "locator": "CHAPTER XXIV.",
+          "note": "Outside British possessions, a London arrest warrant has zero authority; Japan and the United States would require formal extradition proceedings.",
+          "refs": [11],
+          "told": { "from": "around-the-world-in-eighty-days/u0024" }
+        },
+        {
+          "id": "it-warrant-law/liverpool",
+          "place": "Liverpool arrest on British quay",
+          "label": "Liverpool arrest on British quay",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Holding back even at Queenstown, Fix serves the warrant the moment Fogg steps ashore at Liverpool, only to free him hours later after news of James Strand’s arrest.",
+          "refs": [17],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ]
+    }
+  ]
 }

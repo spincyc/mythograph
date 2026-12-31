@@ -19,7 +19,7 @@ function pack(at, sheet, change = files => files) {
   fs.writeFileSync(path.join(dir, "pack.json"), JSON.stringify({ sheets: [sheet], files }));
   return path.join(dir, "pack.json");
 }
-const record = (round, at) => put(round.read === undefined && round.pack === "" ? { ...round, pack: pack(at, "treasure-island") } : round, at);
+const record = (round, at) => put(round.read === undefined && round.pack === "" ? { ...round, pack: pack(at, round.sheet || "treasure-island") } : round, at);
 
 // A desk with one real sheet on it, and a sound first round.
 function desk(t, sheet = "treasure-island") {
@@ -146,8 +146,12 @@ test("a round names the pictures that were looked at", t => {
 
 test("no judge waves through what the review says must be fixed", t => {
   const { edit, at, good, sheet } = desk(t);
-  edit("map.json", m => { m.standard = 3; });
-  const round = { ...good, picture: pictureOf(sheet, at.dataDir), words: wordsOf(sheet, at.dataDir) };
+  edit("places.json", p => {
+    p.titles = { ...(p.titles || {}), "The diggers find an empty pit": { at: [700, 500], angle: 0, size: 12, kind: "region" } };
+    p.ids = { "The diggers find an empty pit": "jim-hawkins/s1-capt-kidds-anchorage" };
+  });
+  const form = blank(sheet, { ...at, maker: good.maker });
+  const round = { ...good, ...form, judge: good.judge, scores: good.scores, faults: good.faults, verdict: "accept", captions: form.captions.map(c => ({ ...c, true: true })) };
   assert.throws(() => record(round, at), /the review says that \d+ things? must be fixed first/);
   assert.equal(record({ ...round, verdict: "return", return_to: "draw" }, at).state, "returned");
 });
@@ -223,7 +227,7 @@ test("nothing examined is no pass when something was named, and is said when not
   assert.equal(run("no-such-sheet").status, 1);
   assert.equal(run("--group", "no-such-group").status, 1);
   assert.match(run("--picture", "treasure-island").stdout, /^[0-9a-f]{16}\n$/);
-  assert.match(run("--blank", "treasure-island", "--maker", "Hand One").stdout, /"round": 1,[\s\S]*"maker": "Hand One"/);
+  assert.match(run("--blank", "treasure-island", "--maker", "Hand One").stdout, /"round": \d+,[\s\S]*"maker": "Hand One"/);
   const all = run();
   assert.match(all.stdout, /Verdicts: not run\.|\d+ of \d+ active sheets? accepted(?: \(\d+(?: of \d+)? retired verified\))?\./);
 });
@@ -253,10 +257,11 @@ test("CLI output and --json cleanly separate active and retired (STAGE=off) verd
 });
 
 test("each caption that tells of an event is held against its record", t => {
-  const { at, good, edit, sheet } = desk(t);
+  const { at, good, edit, sheet } = desk(t, "narnia");
+  const bookFile = "books/" + fs.readdirSync(path.join(at.dataDir, sheet, "books")).sort()[0];
   // The words of the caption are in the note, and the note says the opposite.
-  edit("books/treasure-island.json", b => { const r = b.routes[0]; r.visits = r.stops.map((place, i) => ({ id: "hunt/stop-" + i, place, label: "Stop", locator: "chapter 6", note: "The diggers find a full pit.", refs: [0] })); });
-  edit("places.json", p => { p.ids = { "The diggers find an empty pit": "hunt/stop-0" }; });
+  edit(bookFile, b => { const r = b.routes[0]; r.stops = r.stops.slice(0, 2); r.visits = [{ id: "hunt/stop-0", place: r.stops[0], label: "Digging", locator: "chapter 6", note: "The diggers find a full pit.", refs: [0] }, { id: "hunt/stop-1", place: r.stops[1], label: "Return", locator: "chapter 7", note: "Lanterns burn low along the eastern ridge.", refs: [0] }]; });
+  edit("places.json", p => { p.titles = { ...(p.titles || {}), "The diggers find an empty pit": { at: [700, 500], angle: 0, size: 12, kind: "region" } }; p.ids = { "The diggers find an empty pit": "hunt/stop-0" }; });
   const form = blank(sheet, { ...at, maker: "Hand One" });
   assert.deepEqual(form.captions, [{ text: "The diggers find an empty pit", source: "hunt/stop-0", says: "The diggers find a full pit.", true: null }]);
   const round = { ...good, ...form, judge: "Eye One", scores: good.scores, faults: good.faults, verdict: "accept" }, answer = yes => ({ ...round, captions: [{ ...form.captions[0], true: yes }] });

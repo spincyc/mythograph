@@ -1,0 +1,442 @@
+{
+  "title": "Around the World in Eighty Days",
+  "unit": "book",
+  "series": "Around the World in Eighty Days",
+  "limits": "Verne specifies that the Henrietta is a twenty-year-old iron-hulled, wood-superstructured trading screw steamer making 11 to 12 knots, valued at $50,000, and lists every wooden structure chopped up and fed to the furnaces—poop, cabins, bunks, spare deck, masts, spars, railings, and deck—between 18 and 20 December. Overall hull length, beam, draft, and bulkhead spacing are not given in the novel and are rendered as a schematic 1870s iron screw trader.",
+  "sources": [
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXII.",
+    "Jules Verne, Around the World in Eighty Days (trans. George M. Towle, 1873; Project Gutenberg 103), CHAPTER XXXIII."
+  ],
+  "routes": [
+    {
+      "name": "Phileas Fogg",
+      "major": true,
+      "tint": "#9c2f24",
+      "time": "12 December to 20 December 1872",
+      "note": "Fogg charters passage to Bordeaux, wins over the crew at sea, commands the bridge, buys the upperworks for $60,000, and drives the stripped hulk into Queenstown.",
+      "refs": [0, 1],
+      "stops": [
+        "Henrietta", "Sandy Hook", "Long Island", "Fire Island", "Banks of Newfoundland", "Atlantic",
+        "Fastnet Light", "Irish coast", "Queenstown Harbour"
+      ],
+      "visits": [
+        {
+          "id": "phileas-fogg/hen-1",
+          "place": "Henrietta",
+          "label": "Hudson River charter",
+          "locator": "CHAPTER XXXII.",
+          "note": "Spotting the smoking screw trader off the Battery, Fogg offers $2,000 per passenger for Bordeaux after Speedy refuses Liverpool outright.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "phileas-fogg/hen-2",
+          "place": "Sandy Hook",
+          "label": "Clearing Sandy Hook",
+          "locator": "CHAPTER XXXII.; CHAPTER XXXIII.",
+          "note": "Returning with Aouda, Passepartout, and Fix before nine o’clock, Fogg sails out past the Hudson lighthouse around Sandy Hook in ballast.",
+          "refs": [0, 1],
+          "told": { "from": "around-the-world-in-eighty-days/u0032", "through": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-3",
+          "place": "Long Island",
+          "label": "Skirting Long Island",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Through the first afternoon the Henrietta steams eastward along the Long Island shore while Fogg quietly sounds out the discontented crew.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-4",
+          "place": "Fire Island",
+          "label": "Taking command on the bridge",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Past Fire Island, Fogg wins the sailors and stokers with banknotes, bolts Speedy inside his aft cabin, and sets course straight for Liverpool.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-5",
+          "place": "Banks of Newfoundland",
+          "label": "Full steam through winter gales",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Off Newfoundland, south-east gales force sails furled; Fogg drives through swamping waves until the engineer warns coal will fail before Liverpool.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-6",
+          "place": "Atlantic",
+          "label": "Buying the wooden upperworks",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Seven hundred and seven miles from Liverpool at noon on 18 December, Fogg hands Speedy $60,000 for all timber above the iron hull.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-7",
+          "place": "Fastnet Light",
+          "label": "Sighting Fastnet Light",
+          "locator": "CHAPTER XXXIII.",
+          "note": "After three days of burning poop, cabins, masts, spars, and deck planking, the stripped iron hulk sights Fastnet Light on 20 December.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-8",
+          "place": "Irish coast",
+          "label": "Waiting for Queenstown high tide",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Opposite Queenstown at ten in the evening with steam failing, Fogg chooses a three-hour tidal wait to catch the faster Irish mail relay.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "phileas-fogg/hen-9",
+          "place": "Queenstown Harbour",
+          "label": "Landing at Queenstown",
+          "locator": "CHAPTER XXXIII.",
+          "note": "At one in the morning on high tide, Fogg shakes Speedy’s hand, returns the bare iron hull, and dashes for the Dublin mail train.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ],
+      "entity_id": "phileas-fogg"
+    },
+    {
+      "name": "Captain Speedy",
+      "major": true,
+      "tint": "#1f5c6e",
+      "time": "12 December to 20 December 1872",
+      "note": "Andrew Speedy refuses Liverpool, is locked inside his cabin once past Long Island, emerges at noon on 18 December, and sells his timber superstructures while retaining the iron hull.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Captain Speedy’s cabin", "Atlantic", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "captain-speedy/hen-1",
+          "place": "Henrietta",
+          "label": "Bordeaux passage agreed",
+          "locator": "CHAPTER XXXII.",
+          "note": "Cardiff master Andrew Speedy refuses Liverpool, charter, or purchase until $8,000 in cash for four berths overcomes his hatred of passengers.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "captain-speedy/hen-2",
+          "place": "Captain Speedy’s cabin",
+          "label": "Locked inside the aft cabin",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Outmanoeuvred after Fogg bribes the occasional crew, the furious fifty-year-old owner howls behind his bolted poop-cabin door for five days.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "captain-speedy/hen-3",
+          "place": "Atlantic",
+          "label": "The $60,000 timber bargain",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Released on the poop-deck mid-ocean, Speedy drops his rage the instant Fogg pays $60,000 for the wood alone while leaving him hull and engine.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "captain-speedy/hen-4",
+          "place": "Queenstown Harbour",
+          "label": "Keeping the bare iron hull",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Now rooting for Fogg’s wager, Speedy guides the levelled hulk into Queenstown at high tide and keeps an undamaged iron hull worth $30,000.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ],
+      "entity_id": "captain-speedy"
+    },
+    {
+      "name": "Passepartout",
+      "tint": "#2b6e44",
+      "note": "Passepartout guards Aouda, befriends the crew, delivers meals to the locked captain, and leads the three-day demolition with axe and saw.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Captain Speedy’s cabin", "Banks of Newfoundland", "Atlantic", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "passepartout/hen-1",
+          "place": "Henrietta",
+          "label": "Gasping at the $8,000 fare",
+          "locator": "CHAPTER XXXII.",
+          "note": "Hurried aboard from the St. Nicholas Hotel, Passepartout sounds a prolonged exclamation down his whole vocal scale upon hearing the passage price.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "passepartout/hen-2",
+          "place": "Captain Speedy’s cabin",
+          "label": "Carrying meals to the captain",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Delighted by Fogg’s seamanship and popular with the sailors, Passepartout takes careful precautions each day when bringing trays to the roaring prisoner.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "passepartout/hen-3",
+          "place": "Banks of Newfoundland",
+          "label": "Overhearing the coal crisis",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Frightened by two days of pitching winter seas off Newfoundland, Passepartout eavesdrops on deck and learns the coal bunkers are running dry.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "passepartout/hen-4",
+          "place": "Atlantic",
+          "label": "Hewing decks and masts for fuel",
+          "locator": "CHAPTER XXXIII.",
+          "note": "After unlocking the raging captain like an unchained tiger, Passepartout swings axe and saw beside the stokers in a frenzy of demolition.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "passepartout/hen-5",
+          "place": "Queenstown Harbour",
+          "label": "Ashore for the Dublin express",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Exhausted from feeding the furnaces down to bare iron plates, Passepartout steps ashore at one in the morning for the waiting express train.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ],
+      "entity_id": "passepartout"
+    },
+    {
+      "name": "Aouda",
+      "tint": "#7a3b74",
+      "note": "Aouda sails silently through winter gales from New York to Ireland, watching Fogg stake his fortune and burn the ship’s timber.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Fire Island", "Fastnet Light", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "aouda/hen-1",
+          "place": "Henrietta",
+          "label": "Boarding before nine o’clock",
+          "locator": "CHAPTER XXXII.",
+          "note": "Summoned from Broadway at a moment’s notice, Aouda boards the smoking trading steamer just as the anchor comes up in the Hudson.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "aouda/hen-2",
+          "place": "Fire Island",
+          "label": "Anxious silence at sea",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Saying nothing as Fogg displaces Captain Speedy and turns eastward for Liverpool, Aouda watches the wintry Atlantic weather with quiet concern.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "aouda/hen-3",
+          "place": "Fastnet Light",
+          "label": "Reaching the Irish coast",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Enduring rough winter swells as cabins and masts vanish into the furnaces, Aouda finally sees the beacon of Fastnet Light ahead.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "aouda/hen-4",
+          "place": "Queenstown Harbour",
+          "label": "Joining the Irish mail dash",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Going ashore at Queenstown at one in the morning, Aouda boards the Dublin express and fast cross-channel steamer beside Fogg.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ],
+      "entity_id": "aouda"
+    },
+    {
+      "name": "Fix",
+      "tint": "#8f561a",
+      "note": "Baffled detective Fix suspects piracy mid-ocean, watches Fogg spend $60,000 for burnable woodwork, and holds back his arrest at Queenstown.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Fire Island", "Banks of Newfoundland", "Atlantic", "Irish coast", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "fix/hen-1",
+          "place": "Henrietta",
+          "label": "Counting Bank of England funds",
+          "locator": "CHAPTER XXXII.",
+          "note": "Following Fogg aboard off the Battery, Fix gloomily reckons that more than seven thousand pounds will be spent before England.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "fix/hen-2",
+          "place": "Fire Island",
+          "label": "Suspecting piracy aboard",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Stunned by the bribed crew and locked captain, Fix concludes the supposed Bank robber is diverting the steamer to a pirate refuge.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "fix/hen-3",
+          "place": "Banks of Newfoundland",
+          "label": "Scoffing at Liverpool",
+          "locator": "CHAPTER XXXIII.",
+          "note": "When Passepartout confides the coal shortage and insists Liverpool is their port, the humiliated detective shrugs and dismisses him bluntly.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "fix/hen-4",
+          "place": "Atlantic",
+          "label": "Stunned by the $60,000 sale",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Watching Fogg pay sixty thousand dollars for timber while leaving Speedy the iron hull, Fix nearly suffers an apoplectic shock on deck.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "fix/hen-5",
+          "place": "Irish coast",
+          "label": "Hesitating off Queenstown",
+          "locator": "CHAPTER XXXIII.",
+          "note": "As the flat iron hulk nears British territory off Ireland, Fix wrestles with mounting doubts about arresting Fogg on the spot.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "fix/hen-6",
+          "place": "Queenstown Harbour",
+          "label": "Holding back the warrant",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Refraining from an immediate arrest on the Queenstown quay, Fix boards the half-past-one train to shadow Fogg straight to Liverpool.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ],
+      "entity_id": "fix"
+    },
+    {
+      "name": "Three days of burning timber",
+      "major": true,
+      "tint": "#b53c1e",
+      "note": "Step-by-step progression from the Hudson charter and mid-Atlantic coal crisis through the deck-by-deck stripping of the Henrietta.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Sandy Hook", "Fire Island", "Banks of Newfoundland", "Atlantic", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "hen-three-days/charter",
+          "place": "Henrietta",
+          "label": "Charter aboard the Henrietta",
+          "locator": "CHAPTER XXXII.",
+          "note": "12 December, Hudson River: Captain Speedy refuses Liverpool outright, but accepts $2,000 per passenger for passage to Bordeaux aboard his iron-hulled screw trader.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "hen-three-days/boarding",
+          "place": "Sandy Hook",
+          "label": "Boarding off the Battery",
+          "locator": "CHAPTER XXXII.",
+          "note": "12 December, 9:00 a.m.: Fogg fetches Aouda, Passepartout, and Fix from the St. Nicholas Hotel, and the Henrietta clears Sandy Hook in ballast.",
+          "refs": [0],
+          "told": { "from": "around-the-world-in-eighty-days/u0032" }
+        },
+        {
+          "id": "hen-three-days/command",
+          "place": "Fire Island",
+          "label": "Fogg takes command on deck",
+          "locator": "CHAPTER XXXIII.",
+          "note": "13 December, open Atlantic: Once past Fire Island, Fogg wins the crew with banknotes, locks the furious captain in his cabin, and steers straight for Liverpool.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "hen-three-days/coal-crisis",
+          "place": "Banks of Newfoundland",
+          "label": "Newfoundland gales & coal crisis",
+          "locator": "CHAPTER XXXIII.",
+          "note": "13–16 December, Banks of Newfoundland: Headwinds and heavy swells force full steam; the engineer warns that coal bunkers will run dry before England.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "hen-three-days/sale",
+          "place": "Atlantic",
+          "label": "The $60,000 woodwork bargain",
+          "locator": "CHAPTER XXXIII.",
+          "note": "18 December noon, 707 miles from Liverpool: Released from his cabin, Speedy demands $60,000 for the vessel’s timber alone—more than the ship’s $50,000 value—and keeps the iron hull.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "hen-three-days/demolition",
+          "place": "Queenstown Harbour",
+          "label": "Stripped to an iron hulk",
+          "locator": "CHAPTER XXXIII.",
+          "note": "18–20 December to Queenstown: Axes strip the poop, cabins, bunks, spare deck, masts, spars, railings, and planking until the flat iron hulk reaches Queenstown past Fastnet Light.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ]
+    },
+    {
+      "name": "Captain Speedy’s $60,000 bargain",
+      "tint": "#3a5c84",
+      "note": "How the locked captain turns a mid-ocean hijacking into the most profitable deal of his career without losing his iron hull.",
+      "refs": [1],
+      "stops": ["Captain Speedy’s cabin", "Henrietta", "Queenstown Harbour"],
+      "visits": [
+        {
+          "id": "hen-speedy/locked-cabin",
+          "place": "Captain Speedy’s cabin",
+          "label": "Speedy locked in aft cabin",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Confined below decks while Fogg’s seamanship drives his ship east, Speedy can only rage behind his bolted cabin door.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "hen-speedy/wood-purchase",
+          "place": "Henrietta",
+          "label": "Speedy sells the wooden upperworks",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Learning Fogg wants only the timber to feed the boilers, Speedy pockets $60,000 in crisp bills and retains title to the undamaged iron hull and screw machinery.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        },
+        {
+          "id": "hen-speedy/iron-hulk",
+          "place": "Queenstown Harbour",
+          "label": "Bare iron hull at Queenstown",
+          "locator": "CHAPTER XXXIII.",
+          "note": "Entering Queenstown at 1 a.m. on 21 December by ship’s calendar (20 December in London time, before discovering the eastward day gained), Fogg returns the flat iron hull—burnt down to the iron sheer—and dashes for the Dublin mail train.",
+          "refs": [1],
+          "told": { "from": "around-the-world-in-eighty-days/u0033" }
+        }
+      ]
+    },
+    {
+      "name": "Fogg’s Party Aboard",
+      "entity_id": ["aouda", "fix", "passepartout", "phileas-fogg"],
+      "tint": "#6e387a",
+      "note": "Fogg, Passepartout, Aouda, and Fix crossing the winter Atlantic from the Hudson waterfront to Queenstown Harbour.",
+      "refs": [0, 1],
+      "stops": [
+        "Henrietta", "Sandy Hook", "Fire Island", "Banks of Newfoundland", "Atlantic", "Fastnet Light",
+        "Queenstown Harbour"
+      ],
+      "members": ["Phileas Fogg", "Passepartout", "Aouda", "Fix"]
+    },
+    {
+      "name": "Command & Displaced Owner",
+      "entity_id": ["captain-speedy", "phileas-fogg"],
+      "tint": "#2c5f72",
+      "note": "Phileas Fogg assuming command on deck while Captain Speedy remains locked in his aft cabin until the $60,000 woodwork sale.",
+      "refs": [0, 1],
+      "stops": ["Henrietta", "Captain Speedy’s cabin", "Atlantic", "Queenstown Harbour"],
+      "members": ["Phileas Fogg", "Captain Speedy"]
+    }
+  ]
+}
