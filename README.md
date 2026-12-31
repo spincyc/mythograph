@@ -401,6 +401,8 @@ The release workflow builds the downloadable readers, relief cache and optional 
 - The [standalone vector edition](https://github.com/spincyc/mythograph/releases) is `mythograph-vector.html`. It holds the same books as the site. Individual collection downloads include relief where available.
 - When [a release](https://github.com/spincyc/mythograph/releases) includes **print plate packs**, each `plates-<id>.tar.zst` contains three 8,400 × 5,760 world plates in the [styles for that chart](docs/styles.md), including a lossless 8-bit grayscale `ink.png`. For any single regional or character journey sheet, use the reader's **Export** button or `node tools/export.js`.
 
+For a [standard 4 plate](docs/maps.md#standard-4), run `node tools/print.js treasure-island` from the checkout. The planned paper for this chart is A1. The command writes a vector PDF and a 300 dpi PNG to `.scratch/print/`. Add `--set landfall` for the tidal approach and the marshes, or `--style parchment` for the warm edition. Print at actual size and check the length printed beside the key.
+
 ## Build your own atlas
 
 For sheet craft, form selection, procedural drawing helpers and registration rules, start with [AGENTS.md](AGENTS.md), [docs/briefs/README.md](docs/briefs/README.md), [docs/briefs/forms.md](docs/briefs/forms.md) and [docs/kit.md](docs/kit.md).

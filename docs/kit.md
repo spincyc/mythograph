@@ -37,7 +37,15 @@ The kit began as a box of ready-made drawings. They still serve the examples and
 | Drawn peaks, tree symbols, waves and tufts of grass on land | The model of heights, and tone or fine texture for what covers the ground |
 | `emblems.js` as decoration | Words. A sign stands only where the key explains it |
 
-`terrain.js` gives a coast and rivers for invented land. It knows no heights, so its `range` is a stopgap until [the base](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) can be computed.
+### Measured ground and sections
+
+Read the table in `tools/generators/<group>/base/`. Keep the units and the citations with the measures. Positions in the shared ground use the same origin. The three editions use the same paths.
+
+- `relief(base, { project, reserve })` in [relief.js](../tools/kit/relief.js) returns the surface, streams and engraving rows. `project` takes a point from the ground to the sheet. Reserve the space needed for lettering. Supply the chart’s soundings separately from spot heights. With `draw: false`, the same model gives `height(x, y)` and `profile(a, b, n)` for a cut. The profile includes both ends and gives distance and height in ground units.
+- `section({ x, y, planY, scale, rows })` in [section.js](../tools/kit/section.js) projects a station and height with `point`, the same station and an offset with `plan`. A positive offset is behind the cut. Give `body` the actual faces in section, so the hatch ends at joints. Use the same conversion for the dimensions, levels and scale.
+- `engravedPlaces(group, sheet, { positions, rows })` in [engraving.js](../tools/kit/engraving.js) keeps one stop per source place. Give each name its `place` id. For a second view give it a `projection` (`plan`, `section` or `detail`) and a `target` computed in that view. This leaves the route in its original coordinates. A leader is one continuous drawn stroke from near the name to near the point.
+
+The island and its stockade share [one model](../tools/generators/treasure-island/base/island.json). Inspect the profile against the footing and the shore before putting a building on it. A river may cross the contours correctly at rest and still end short of a confluence in the finer drawing.
 
 ### shapes.js
 
@@ -506,7 +514,7 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 
 ## Limits and traps
 
-- The library allows 48 KiB for a plain land map, **128 KiB** for an illustrated land map that includes `geography.structures` or `geography.lines`, 224 KiB when it is a city plan with `"survey": true` at `"standard": 3` (`tools/build.js:plateLimit()` and `tools/review.js`), 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. Note that `tools/kit/write.js`'s `LIMIT.land` constant prints against the 48 KiB base figure even on illustrated land maps, whereas `tools/review.js` and the site builder enforce 128 KiB when structures or lines are present. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
+- A measured map with an engraving has the same 320 KiB allowance as a section. The library allows 48 KiB for a plain land map, **128 KiB** for an illustrated land map that includes `geography.structures` or `geography.lines`, 224 KiB when it is a city plan with `"survey": true` at `"standard": 3` (`tools/build.js:plateLimit()` and `tools/review.js`), 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. Note that `tools/kit/write.js`'s `LIMIT.land` constant prints against the 48 KiB base figure even on illustrated land maps, whereas `tools/review.js` and the site builder enforce 128 KiB when structures or lines are present. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
 - Land maps clip roads to the land. A frame or scale bar drawn as roads over the sea does not show. Use `geography.panels` for frames and `geography.scale` for the one scale bar, which sits in the cartouche.
 - At `"standard": 3` an elevation keeps the tint of every shape in all three styles, turned to blue or grey of the same lightness. An engraved dragon costs 10 to 30 KB, a person 8 to 10 KB and an emblem about 3 KB. Set `fine: false` on small ones.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.

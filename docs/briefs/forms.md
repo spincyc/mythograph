@@ -2,7 +2,7 @@
 
 Read [the museum plate](README.md) first. It says what every plate is made of: a base, layers, depth and a print. This page says what those four are on each form, and where each form goes wrong.
 
-All plates stand on one grid of **1400 × 960** units. Keep 16 units clear inside the border. Not everything below can be done with today’s tools: [the handoff](../handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) says what is missing and in which order it is built. The helpers are in [the drawing kit](../kit.md), the fields in [the map specifications](../maps.md), the palettes in [the styles](../styles.md).
+All plates stand on one grid of **1400 × 960** units. Keep 16 units clear inside the border. [The handoff](../handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) lists what remains to be built. The helpers are in [the drawing kit](../kit.md), the fields in [the map specifications](../maps.md), the palettes in [the styles](../styles.md).
 
 ## Four tiers, in this order
 
@@ -62,6 +62,10 @@ The ground says where the places are. The base says what lies there. For each wo
 - A building or a ship has a base as well: one table of levels, lengths and thicknesses in the measure of the book, with the source of each number. Every section, plan and inset of it reads that table.
 - A change to the base changes every plate that uses it. They are all looked at again.
 
+Read the units before joining a survey to the book. On Stevenson’s chart the three-mile bar gives a length slightly greater than the narrator’s nine miles. The chart does not give the unit of the soundings. The book puts Spy-glass three to four hundred feet *above the other hills*. Keep the readings apart. Let the shore, the figures in the channels and the relative rise of the hill survive, and say where the estimate of absolute height came from.
+
+A place can have two quite different sizes on paper. The stockade and landing nearly meet at the scale of the island. Use the same distance in the enlarged view. If a line ends on a part in the plan, check it against that plan, even if the journey visits the part in section. Follow every route across the cut, especially a turn at a ladder or the change from wading to walking.
+
 ### One clock
 
 A ruler is a promise that equal lengths are equal times. Few books keep it: most have a stretch with dates, a stretch told in days, and a stretch where only the order is known.
@@ -85,6 +89,8 @@ The base is what is there before anybody arrives. Everything that happens lies i
 - **Sets** open several layers at once, because together they tell something: the first day ashore, the treasure and its bearings, the siege from both sides. The view lists them in `plate.sets`. A set has a name a reader understands and no more than about five layers.
 - The same layer has the same `id`, colour and line on every plate of the book, so that it can be followed from the timeline to the map and into the building.
 - Two layers that will be on together must stay apart in black ink too: give each its own line or hatching, not only its own colour.
+
+Open the named set by its address. Turn a member off and reopen the address the reader gives back. Then try the other pane. Inspect the marks in ink, both at rest and at the scale of the print. A second layer can hide a sounding or turn a hidden edge into the apparent course of a traveller.
 
 ---
 

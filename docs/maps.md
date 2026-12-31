@@ -257,7 +257,7 @@ The review cannot tell whether a sheet is true to its book or good to look at. N
 
 ### The full review at standard 3
 
-Every sheet is held to this list as well, unless it is one of the older sheets in `tools/review/baseline.json`. A new sheet also says `"standard": 3` in its `map.json`, because the painters draw by the new rules only then. For an older sheet the review prints how many of these faults it is allowed to keep. `--strict --all` lists them.
+Every sheet is held to this list as well, unless it is one of the older sheets in `tools/review/baseline.json`. The same review applies at [standard 4](#standard-4). For an older sheet the review prints how many of these faults it is allowed to keep. `--strict --all` lists them.
 
 | Check | MUST FIX when | LOOK AT when |
 | --- | --- | --- |
@@ -280,7 +280,12 @@ A title on a curve is measured letter by letter, and a wrapped title line by lin
 
 ### Standard 4
 
-Standard 4 is standard 3 and [the museum plate](briefs/README.md) above it: a base computed from measured things, layers in sets, depth in three steps and a print. The engine does not accept `"standard": 4` yet, and [the handoff](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) says what it will turn on. Until then the plan of such a sheet is held by `check-fitness.js --plan` (the `plate` of [its view](sources.md)), and its look by the judge.
+Set `"standard": 4` in `map.json`. Plan the [museum plate](briefs/README.md) in the source view and run `node tools/check-fitness.js --group <group> --plan`. The [kit](kit.md#measured-ground-and-sections) supplies the drawing. The two painters read the following fields.
+
+- A land map or elevation has an ordered `geography.engraving` of paths and text. Keep geographic outlines and places as well, for passages, picking and comparison. Every path has `d` and a named fill or a stroke with width `sw`. Use a `role` to distinguish the lines and a `material` for cut faces. Text carries `text`, `x`, `y` and `size`. The [validator](../engine/engraving.js) lists the pens and materials. A row appears at `minZoom` and disappears at `maxZoom`. Make a new impression at each threshold. Cropping an earlier impression loses detail.
+- `geography.sets` names combinations of the sheet’s own overlays by `id`, `label` and `layer_ids`. Keep the layers off at rest. Use `#treasure-island?set=landfall` in the reader. A timeline layer can follow `track_ids`, a relations layer `edge_ids`. This keeps the emphasis on the actual marks when the layout changes.
+- A timeline era carries its `clock`. Give every tick its source references and every change of scale a legend. An order ruler measures sequence alone. A relations plate gives rank to names set on open paper. Look at the least important names and the lines between groups in ink.
+- Run `node tools/print.js <sheet>` for the paper and set in the plan. Choose `--base` for a clear impression, `--set <id>` for a named set, or `--format A3|A2|A1|24x36` for different paper. Chromium sets the type and Poppler samples the PDF. Check the key, the length of the bar and the smallest lettering at actual size. The defaults write both files under `.scratch/print/`.
 
 ### Older sheets may only get better
 
