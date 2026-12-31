@@ -16,7 +16,7 @@
   "tier": "atlas",
   "canon_only": true,
   "idea": "An archival naval cutaway of the Hispaniola schooner from the stern powder space, after-cabin, six stern berths, port sparred gallery, galley, and forecastle up to the waist apple barrel, brass nine-pounder swivel gun, bowsprit, and mizzen cross-trees.",
-  "note": "Longitudinal naval architectural cross-section of Squire Trelawney’s two-hundred-ton Bristol schooner, showing strictly reference hull decks, bulkheads, masts, rigging, and text-named spaces at rest. Captain Smollett’s pre-voyage arms relocation, Redruth’s sparred-gallery defence, Jim’s apple-barrel eavesdropping, and the duel aloft with Israel Hands layer dynamically through toggleable overlays and solo character routes; exact hull beam and mast dimensions are unstated in the text and marked estimated.",
+  "note": "The section runs forward from the stern. The plan locates the cut and the fittings to either side. Stevenson gives the burden and the use of the spaces. The hull takes its proportions from the draught of Spider, about 173 tons, scaled to the stated 200 tons. The internal divisions, rig and fittings are reconstructed.",
   "sources": [
     "ti-u0008",
     "ti-u0009",
@@ -54,7 +54,12 @@
       "apple-barrel",
       "jolly-boat",
       "hispaniolas-gigs",
-      "ben-gunns-handmade-boat"
+      "ben-gunns-handmade-boat",
+      "hispaniola-bowsprit",
+      "hispaniola-fore-companion",
+      "hispaniola-main-mast",
+      "hispaniola-mizzen-cross-trees",
+      "hispaniola-after-deck"
     ],
     "entity_ids": [
       "jim-hawkins",
@@ -429,12 +434,104 @@
       "t2-s2-lbl": "Catching the overhanging jib-boom",
       "t2-s3-lbl": "Striking the Jolly Roger on deck",
       "t2-s4-lbl": "Spying Hands concealing a bloody dirk",
-      "t2-s5-lbl": "Duel aloft on the mizzen cross-trees"
+      "t2-s5-lbl": "Duel aloft on the mizzen cross-trees",
+      "section-line": "A–A′   Stern to bow, looking to port"
     },
     "tells": {
       "lbl-swivel-gun": "long-nine-swivel-cannon",
       "lbl-hawser": "hispaniolas-anchor-hawser",
       "lbl-cross-trees": "ti-shrouds-standoff-thrown-dirk-and-hands"
+    }
+  },
+  "axes": {
+    "across": "none",
+    "down": "depth",
+    "why": "The ship changes heading under sail. The stern remains at the left throughout.",
+    "says": "section-line"
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "F. H. af Chapman, Architectura Navalis Mercatoria, plate XL, 1768",
+        "url": "https://commons.wikimedia.org/wiki/File:Plate_40_Architectura_navalis_mercatoria.JPG",
+        "take": "Carry the same rake and rising sheer through the whole length, with stations registered to the plan."
+      },
+      {
+        "title": "Halifax, schooner, 1768",
+        "url": "https://commons.wikimedia.org/wiki/File:HMS_Halifax_(1768).jpg",
+        "take": "Tie the sheer plan to the waterlines and the narrowing of the ends."
+      },
+      {
+        "title": "Spider, Plymouth, 1796, ZAZ6095",
+        "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-85886",
+        "take": "Read off the rise of the sheer, the depth of the hold and the spacing of the masts in the schooner conversion."
+      },
+      {
+        "title": "Chaleur, inboard details and deck arrangement",
+        "url": "https://commons.wikimedia.org/wiki/File:HMS_Chaleur_2.jpg",
+        "take": "Let the steps, mast heels and cabin bulkheads read distinctly against empty hold space."
+      }
+    ],
+    "base": {
+      "ids": [
+        "hispaniola"
+      ],
+      "shows": [
+        "Longitudinal section and deck plan",
+        "Keel, waterline and deck levels",
+        "Cabin, forecastle, galley and rig"
+      ],
+      "basis": "The novel specifies the burden, accommodation and fittings. The 1796 Spider draught supplies proportions. Berth positions, scantlings and rig heights are assumed.",
+      "scale": "Feet and metres at one scale for the hull and its fittings."
+    },
+    "layers": [
+      {
+        "id": "smollett-security-refit",
+        "label": "Smollett’s refit",
+        "note": "The arms and powder go aft beneath the cabin. The faithful hands berth close by.",
+        "place_ids": [
+          "space-under-the-cabin",
+          "six-stern-berths",
+          "hispaniola-sparred-gallery"
+        ]
+      },
+      {
+        "id": "sea-adventure-combat-stations",
+        "label": "The fight for the ship",
+        "note": "Jim boards from the coracle. Hands comes after him on deck and in the rigging.",
+        "place_ids": [
+          "ben-gunns-handmade-boat",
+          "hispaniola-deck",
+          "hispaniola-cabin"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "command",
+        "label": "Who holds the schooner",
+        "layer_ids": [
+          "smollett-security-refit",
+          "sea-adventure-combat-stations"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "Sheer, decks and principal divisions, tied to a plan."
+      },
+      {
+        "from": 2.4,
+        "shows": "Deck beams, bulkheads, ladders, berths and the mast steps."
+      },
+      {
+        "from": 6,
+        "shows": "The fastening of spars, close joints and small dimensions."
+      }
+    ],
+    "print": {
+      "format": "A1"
     }
   }
 }

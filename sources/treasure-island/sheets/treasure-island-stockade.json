@@ -16,7 +16,7 @@
   "tier": "atlas",
   "canon_only": true,
   "idea": "An architectural section and fortified knoll survey of the Stockade and Block House showing the six-foot pine palisade, five northern and six flanking loopholes, iron-kettle spring, roof smoke hole, corner fir flagstaff, firewood musket tables, and encircling woods.",
-  "note": "Combined architectural section and fortified knoll survey of Captain Flint’s hilltop enclosure near the southern shore, drawn strictly reference-only at rest with the six-foot gate-less pine palisade, sand-and-stump knoll, loopholed pine log-house (five northern and six flanking loopholes), sunken iron-kettle spring, open roof smoke hole, corner fir flagstaff, and encircling woods. Loophole firing sectors, the northern palisade breach, and solo defender and occupier routes layer dynamically via toggleable overlays and tours; exact log-house floor dimensions and clearing radius are estimated from textual capacity (~forty men).",
+  "note": "A north–south section passes through the house and porch. The paling stands six feet high. The sloping ground leaves a gap beneath the floor. The number of loopholes and the position of the spring follow the text. The widths of the clearing and the house are estimated.",
   "sources": [
     "ti-u0017",
     "ti-u0018",
@@ -460,7 +460,88 @@
       "gl-mut-trees": "Parley approach from outer trees",
       "gl-mut-woods": "Cover fire from the northern firs",
       "gl-mut-palisade": "Vault the six-foot timber paling",
-      "gl-mut-house": "Storm north ports & occupy the cabin"
+      "gl-mut-house": "Storm north ports & occupy the cabin",
+      "section-line": "A–A′   North to south, looking east"
+    }
+  },
+  "axes": {
+    "across": "S",
+    "down": "depth",
+    "says": "section-line"
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "Kingsley Plantation House, longitudinal section, 2005",
+        "url": "https://commons.wikimedia.org/wiki/File:Longitudinal_section_-_Kingsley_Plantation,_House,_11676_Palmetto_Avenue,_Jacksonville,_Duval_County,_FL_HABS_FL-478-B_(sheet_7_of_10).png",
+        "take": "Keep the level marks clear of the walls and show the line of the cut on the plan."
+      },
+      {
+        "title": "Line of a sewer from the Savoy Wharf, 1844",
+        "url": "https://commons.wikimedia.org/wiki/File:Longitudinal_section_-_sewer,_London,_1844_(BL_Maps_Crace_Port_18.13).tif",
+        "take": "Carry one datum beneath the whole slope, tying it to the measured landmarks above."
+      }
+    ],
+    "base": {
+      "ids": [
+        "island",
+        "stockade"
+      ],
+      "shows": [
+        "Plan of the enclosure",
+        "Section along the knoll through house and porch",
+        "Spring and edge of the clearing"
+      ],
+      "basis": "The text fixes the paling height, wall openings, spring and raised floor. The enclosure, timbers and profile between known points are estimated.",
+      "scale": "Feet and metres. The plan identifies the cut through the north wall and the south porch."
+    },
+    "layers": [
+      {
+        "id": "loophole-firing-sectors",
+        "label": "The watch at the walls",
+        "note": "The defenders cover the clearing through the loopholes in the log walls.",
+        "place_ids": [
+          "block-house",
+          "stockade-woods"
+        ]
+      },
+      {
+        "id": "northern-breach-sortie",
+        "label": "Over the north fence",
+        "note": "The attackers climb the northern paling and the defenders go out through the south door.",
+        "place_ids": [
+          "stockade",
+          "block-house",
+          "knoll"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "assault",
+        "label": "The assault on the house",
+        "layer_ids": [
+          "loophole-firing-sectors",
+          "northern-breach-sortie"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The knoll, enclosure and house in section and in plan."
+      },
+      {
+        "from": 2.4,
+        "shows": "Round logs and courses, open loopholes, floor and porch."
+      },
+      {
+        "from": 6,
+        "shows": "The spring fitting, joints, and the small offsets above sand."
+      }
+    ],
+    "print": {
+      "format": "A1"
     }
   }
 }

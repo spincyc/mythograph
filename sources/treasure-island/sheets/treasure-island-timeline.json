@@ -3,7 +3,7 @@
   "sheet_id": "treasure-island-timeline",
   "group": "treasure-island",
   "title": "Treasure Island",
-  "name": "Six Parts, From the Benbow to Bristol",
+  "name": "The voyage of the Hispaniola",
   "subtitle": "Winter at the Admiral Benbow, the Bristol voyage, four fighting days, and Dr. Livesey’s parallel chapters",
   "kicker": "Robert Louis Stevenson",
   "author": "Robert Louis Stevenson",
@@ -16,75 +16,150 @@
   "tier": "timeline",
   "canon_only": true,
   "idea": "An archival multi-axis chronicle across six parts and four tracks—Jim Hawkins, Loyalist Officers & Stockade, Flint’s buccaneers & mutineers, and Retrospective Account—mapping story time against reading order and theaters from the Admiral Benbow to Ben Gunn’s Cave.",
-  "note": "Multi-axis 2D chronology spanning all thirty-four chapters and six parts of Treasure Island across four tracks: Jim Hawkins, Loyalist Officers & Stockade, Flint’s buccaneers & mutineers, and the Retrospective Account. Scale bands separate the winter weeks at the Admiral Benbow and the Atlantic passage from four days of island fighting (Chapters XIII–XXXIII) and three-plus days hauling gold (about eight island days in all), while the Reading Order projection exposes Dr. Livesey’s three-chapter rewind (XVI, XVII [printed XXVII], and XVIII) aligned beside Jim’s landing and meeting with Ben Gunn. Every place-attested event links to its charted location so hovering or selecting highlights paired Tier 2 plates.",
+  "note": "Jim Hawkins tells most of the voyage. Dr Livesey takes up the account when the company divides. The ruler orders the scenes. Only the dates stated in the book are known, and gaps on the page give no measure of elapsed time.",
   "calendar_title": "Treasure Island · Winter in England, the Bristol Voyage, Four Fighting Days & the Haul Home (17—)",
-  "axis_title": "Story sequence (17—)",
+  "axis_title": "Story order · no time scale",
   "axis_marks": [
     {
       "id": "tick-seam-clock",
+      "t": 84,
+      "label": "Pew · about 3 p.m.",
+      "major": true,
       "era_id": "era-old-buccaneer",
-      "t": 92,
-      "label": "Pew: 3 vs. 4 (Ch. III)"
+      "refs": [
+        "ti-u0004"
+      ],
+      "locator": "III"
     },
     {
       "id": "tick-seam-1745",
-      "era_id": "era-old-buccaneer",
       "t": 187,
-      "label": "1745 entry (17—)"
+      "label": "Ledger · 12 June 1745",
+      "major": false,
+      "era_id": "era-old-buccaneer",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
     },
     {
       "id": "tick-march-bristol",
+      "t": 205,
+      "label": "Letter · 1 March 17—",
+      "major": true,
       "era_id": "era-sea-cook",
-      "t": 226,
-      "label": "Mar. 1, 17— (Ch. VII)"
+      "refs": [
+        "ti-u0008"
+      ],
+      "locator": "VII"
+    },
+    {
+      "id": "tick-bristol-weigh",
+      "t": 300,
+      "label": "Before dawn",
+      "major": true,
+      "era_id": "era-sea-cook",
+      "refs": [
+        "ti-u0011"
+      ],
+      "locator": "X"
     },
     {
       "id": "tick-landfall",
-      "era_id": "era-sea-cook",
       "t": 374,
-      "label": "Landfall (Ch. XII)"
+      "label": "Moonlit landfall",
+      "major": true,
+      "era_id": "era-sea-cook",
+      "refs": [
+        "ti-u0012",
+        "ti-u0013"
+      ],
+      "locator": "XI; XII"
     },
     {
       "id": "tick-seam-xxvii",
+      "t": 458,
+      "label": "Day 1 · Cannon shot",
+      "major": true,
       "era_id": "era-shore-stockade",
-      "t": 454,
-      "label": "Ch. XVII [printed XXVII]"
+      "refs": [
+        "ti-u0016",
+        "ti-u0018"
+      ],
+      "locator": "XV; XVII"
     },
     {
       "id": "tick-day2-siege",
-      "era_id": "era-shore-stockade",
       "t": 582,
-      "label": "Day 2 · Ch. XXI"
+      "label": "Day 2 · Assault",
+      "major": true,
+      "era_id": "era-shore-stockade",
+      "refs": [
+        "ti-u0020",
+        "ti-u0021",
+        "ti-u0022"
+      ],
+      "locator": "XIX; XX; XXI"
     },
     {
       "id": "tick-night2-coracle",
-      "era_id": "era-sea-adventure",
       "t": 651,
-      "label": "Night 2 · Ch. XXIII"
+      "label": "Night 2 · Adrift",
+      "major": true,
+      "era_id": "era-sea-adventure",
+      "refs": [
+        "ti-u0023",
+        "ti-u0024"
+      ],
+      "locator": "XXII; XXIII"
     },
     {
       "id": "tick-day3-inlet",
-      "era_id": "era-sea-adventure",
       "t": 765,
-      "label": "Day 3 · Ch. XXVI"
+      "label": "Day 3 · North Inlet",
+      "major": true,
+      "era_id": "era-sea-adventure",
+      "refs": [
+        "ti-u0025",
+        "ti-u0027",
+        "ti-u0030"
+      ],
+      "locator": "XXIV; XXVI; XXIX"
     },
     {
       "id": "tick-night3-spot",
+      "t": 843,
+      "label": "Night 3 · Black spot",
+      "major": true,
       "era_id": "era-captain-silver",
-      "t": 851,
-      "label": "Night 3 · Ch. XXIX"
+      "refs": [
+        "ti-u0030"
+      ],
+      "locator": "XXIX"
     },
     {
       "id": "tick-day4-pit",
+      "t": 934,
+      "label": "Day 4 · Empty pit",
+      "major": true,
       "era_id": "era-captain-silver",
-      "t": 965,
-      "label": "Days 4–8 · Cave"
+      "refs": [
+        "ti-u0031",
+        "ti-u0033",
+        "ti-u0034"
+      ],
+      "locator": "XXX; XXXII; XXXIII"
     },
     {
       "id": "tick-seam-withheld",
-      "era_id": "era-frame",
       "t": 1010,
-      "label": "Year 17— withheld"
+      "label": "Jim writes · 17—",
+      "major": true,
+      "era_id": "era-frame",
+      "refs": [
+        "ti-u0002"
+      ],
+      "locator": "I"
     }
   ],
   "time_unit": "Story sequence",
@@ -444,7 +519,7 @@
     {
       "id": "preset-full-voyage",
       "label": "All six parts & frame",
-      "note": "Displays the full narrative span from Billy Bones’s winter arrival at the Admiral Benbow through the Bristol voyage, four fighting days and the gold haul at Treasure Island (about eight island days), the return home, and Jim’s retrospective frame.",
+      "note": "From the winter at the inn to the voyage home.",
       "default": true,
       "projection": "story",
       "fit_axes": false
@@ -473,7 +548,7 @@
     {
       "id": "preset-island-days",
       "label": "The island days (Parts III–VI)",
-      "note": "Zooms cleanly into the four days of fighting and three-plus days hauling gold across shore, stockade, sea adventure, and Ben Gunn’s Cave.",
+      "note": "Four days of fighting and the loading of the treasure.",
       "projection": "story",
       "domain": [
         400,
@@ -485,7 +560,7 @@
   "books": [
     {
       "work_id": "treasure-island",
-      "limits": "Jim Hawkins withholds the exact year as 17—, and Squire Trelawney dates his Bristol letter only March 1, 17—, while Billy Bones’s account-book fixes a June 12, 1745 entry. Island fighting spans four days (Chapters XIII–XXXIII), followed by three-plus days hauling gold to the Hispaniola (about eight island days in all). Story time is scaled sequentially across the six parts so winter in England and weeks at sea do not crush the island days. Chapter I states no writing place for the retrospective frame, so that lone opening entry remains unlinked to a map coordinate."
+      "limits": "The landing counts as day one. Jim and Livesey describe the same cannon shot from shore and boat. After the fourth day the gold takes several days to load. Jim gives no date for the sailing."
     }
   ],
   "tours": [
@@ -823,6 +898,74 @@
       "ti-weighing-anchor-past-pleading-maroon": "Weighing anchor past pleading marooned mutineers",
       "ti-port-in-spanish-america-and-silvers": "Port in Spanish America and Silver’s escape",
       "ti-return-to-bristol-and-after-lives-of": "Return to Bristol and after-lives of survivors"
+    }
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "Joseph Priestley, A New Chart of History, 1769",
+        "url": "https://commons.wikimedia.org/wiki/File:A_new_chart_of_history._J._Priestley_LLD._FRS._Invt._et_del._-_To_Benjamin_Franklin_LL._D.F.R.S._this_chart_is_in_testimony_of_(IA_dr_a-new-chart-of-history-j-priestley-lld-frs-invt-et-del-to-benjamin-6747000).jpg",
+        "take": "Align the chief divisions across every track and let small events fall silent at a distance."
+      },
+      {
+        "title": "Ibry, Trains from Paris to Lyon, 1878",
+        "url": "https://commons.wikimedia.org/wiki/File:Ibry%27s_Visual_Train_Schedule.png",
+        "take": "Carry the same ruled interval down through the bands so that meetings are visible."
+      }
+    ],
+    "base": {
+      "shows": [
+        "Sequence of the voyage",
+        "Accounts of Hawkins and Livesey",
+        "The company and the mutineers"
+      ],
+      "basis": "The order of the scenes follows the two narrators. Only dated observations in the text furnish calendar marks.",
+      "scale": "Story order. Widths carry no elapsed time."
+    },
+    "layers": [
+      {
+        "id": "hawkins",
+        "label": "Jim’s account",
+        "note": "Jim leaves the schooner and later absents himself from the stockade.",
+        "track_ids": [
+          "track-jim"
+        ]
+      },
+      {
+        "id": "loyalists",
+        "label": "The officers",
+        "note": "Livesey takes up the account while Jim is ashore.",
+        "track_ids": [
+          "track-loyalists"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "accounts",
+        "label": "The two accounts",
+        "layer_ids": [
+          "hawkins",
+          "loyalists"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The turns of the story, its narrators and a stroke for each event."
+      },
+      {
+        "from": 1.6,
+        "shows": "Chapters separate within the six parts."
+      },
+      {
+        "from": 2.8,
+        "shows": "Every scene opens at its place in the story, with its participants."
+      }
+    ],
+    "print": {
+      "format": "A1"
     }
   }
 }

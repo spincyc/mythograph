@@ -16,7 +16,7 @@
   "tier": "relations",
   "canon_only": true,
   "idea": "An archival faction and progression chart tracing Captain Flint’s old Walrus veterans, Squire Trelawney’s estate retainers, and the Hispaniola’s Bristol recruits through oaths, Abraham Gray’s and Ben Gunn’s defections, battle deaths, maroonings, and Silver’s escape.",
-  "note": "Canonical Tier 3 character-relations and progression plate organizing the expedition’s cast across three faction bands—Squire Trelawney’s faithful party and estate retainers, Captain Flint’s Walrus veterans and mutineers, and West Country civilians, Crown officers, and Bristol shipmates. Tracks every text-grounded tie of command, service, oath, bond, dealing, enmity, betrayal, rescue, and killing from the Admiral Benbow muster to the final casualties, three maroonings, and Silver’s night escape in Spanish America.",
+  "note": "The company is arranged by party. Jim links the people at the inn with the officers and the men who served with Flint. Lines distinguish command and service from kinship, violence and rescue.",
   "sources": [
     "ti-u0002",
     "ti-u0003",
@@ -486,6 +486,111 @@
       "six-forecastle-mutineers": "Five left · slash Gray",
       "ben-gunns-messmates": "Passing crew · maroon Gunn",
       "revenue-officers": "Mounted squad · scatter raid"
+    }
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "Ernst Haeckel, Stammbaum der Herrentiere, 1906",
+        "url": "https://commons.wikimedia.org/wiki/File:Haeckel_-_Stammbaum_der_Herrentiere.jpg",
+        "take": "Use size, weight and italic to give rank to names on open paper."
+      },
+      {
+        "title": "Carte généalogique de la maison de Plantagenette",
+        "url": "https://commons.wikimedia.org/wiki/File:Carte_genealogique_de_la_maison_de_Plantagenette_et_des_Ducs_de_Normandie_-_avec_les_branches_et_les_alliances_quelles_ont_(IA_dr_carte-genealogique-de-la-maison-de-plantagenette-et-des-ducs-de-normandie-13272248).jpg",
+        "take": "Join separated groups by carefully spaced lines with an unambiguous branch point."
+      }
+    ],
+    "base": {
+      "shows": [
+        "The parties, command and kin",
+        "The company named in the narrative"
+      ],
+      "basis": "The names and connections come from the novel. Alignment shows allegiance and office, without implying descent.",
+      "scale": "By party and office. Distance has no numerical value."
+    },
+    "layers": [
+      {
+        "id": "service",
+        "label": "Command and service",
+        "note": "Smollett and Silver exercise different kinds of authority aboard the ship.",
+        "relationship_ids": [
+          "rel-ben-gunn-captain-flint-service",
+          "rel-billy-bones-captain-flint-service",
+          "rel-captain-smollett-abraham-gray-command",
+          "rel-captain-smollett-squire-trelawney-service",
+          "rel-captain-smollett-squire-trelawney-command",
+          "rel-captain-smollett-faithful-party-command",
+          "rel-captain-smollett-hispaniola-crew-command",
+          "rel-long-john-silver-dick-johnson-command",
+          "rel-israel-hands-captain-flint-service",
+          "rel-long-john-silver-israel-hands-command",
+          "rel-job-anderson-mutineers-command",
+          "rel-john-hunter-squire-trelawney-service",
+          "rel-squire-trelawney-john-hunter-command",
+          "rel-long-john-silver-captain-flint-service",
+          "rel-long-john-silver-captain-smollett-service",
+          "rel-long-john-silver-squire-trelawney-service",
+          "rel-long-john-silver-hispaniola-crew-command",
+          "rel-long-john-silver-mutineers-command",
+          "rel-pew-pews-buccaneers-command",
+          "rel-richard-joyce-squire-trelawney-service",
+          "rel-squire-trelawney-richard-joyce-command",
+          "rel-tom-redruth-squire-trelawney-service",
+          "rel-squire-trelawney-tom-redruth-command",
+          "rel-supervisor-dance-king-george-service",
+          "rel-supervisor-dance-revenue-officers-command"
+        ]
+      },
+      {
+        "id": "losses",
+        "label": "Violence and rescue",
+        "note": "Those who kill and those who save another life cut across the parties.",
+        "relationship_ids": [
+          "rel-abraham-gray-job-anderson-killing",
+          "rel-ben-gunn-long-john-silver-rescue",
+          "rel-captain-flint-allardyce-killing",
+          "rel-captain-flint-six-strong-seamen-buried",
+          "rel-dr-livesey-billy-bones-rescue",
+          "rel-israel-hands-obrien-killing",
+          "rel-jim-hawkins-israel-hands-killing",
+          "rel-long-john-silver-george-merry-killing",
+          "rel-long-john-silver-tom-killing",
+          "rel-squire-trelawney-mutineer-shot-on-deck-2",
+          "rel-faithful-party-john-head-wounded-killing",
+          "rel-mutineers-alan-killing",
+          "rel-mutineers-richard-joyce-killing",
+          "rel-mutineers-tom-redruth-killing",
+          "rel-revenue-officers-pew-killing"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "allegiance",
+        "label": "Authority and its cost",
+        "layer_ids": [
+          "service",
+          "losses"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The principal names, parties and bonds between them."
+      },
+      {
+        "from": 2.4,
+        "shows": "Offices, lesser names and affiliations."
+      },
+      {
+        "from": 6,
+        "shows": "The particular tie and the evidence for it."
+      }
+    ],
+    "print": {
+      "format": "A1"
     }
   }
 }
