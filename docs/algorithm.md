@@ -16,7 +16,7 @@ Five rules carry the weight.
 2. **Every row knows where it came from.** Paragraph numbers follow a fact from the book to the note a reader opens. The paragraph evidence stays in `$CORPUS`. The public sheet carries the chapter.
 3. **A checker that examined nothing fails.** Each one prints how many things it looked at.
 4. **Write facts once.** A person, place or scene has one record and one id. Sheets select ids. Drawing code holds shapes, never facts. Where one place lies from another, how far it is, and when a thing happened are facts, also when they look like layout.
-5. **What two sheets both show, they show alike.** A book has one ground and one clock. Every plate says how it is cut from them, and is held against them and against its siblings. A plate that is beautiful, checked and accepted alone can still contradict the one beside it.
+5. **What two sheets both show, they show alike.** A book has one ground, one base and one clock. Every plate says how it is cut from them, and is held against them and against its siblings. A plate that is beautiful, checked and accepted alone can still contradict the one beside it.
 
 ## A companion, not a read-along
 
@@ -50,20 +50,17 @@ The work has two halves, and they need different hands.
 
 **The border is `sources/<group>/`.** Research ends when everything there is written, cited and judged. The picture begins there and reads it by id. Neither side needs to know how the other works.
 
-### Three-layer separation, unified museum style, and four-tier canonical hierarchy
+### Facts, choice, plate
 
-To pair museum-grade visual craft with straightforward, non-speculative canon tracking — and to let any research agent or visual engine share the exact same verified facts — the work separates into three layers governed by one visual language and four canonical tiers:
+Between the book and the wall lie three things, and each can be changed without touching the one before it.
 
-1. **Shared Engine-Agnostic Research (`sources/<group>/`):** Non-visual facts verified against primary text (`check_units.py`, `supplement.py --second`, `check_registry.py`, `facts.py`, `claims.py`, `check-sources.js --facts`). Every scene accounts for its location under [the source rules](sources.md). Events carry all available `place_ids[]` (linking Tier 1 timelines to Tier 2 maps), and every itinerary carries unbroken solo character routes plus optional character-group membership (`group_id`, `group_label`). Textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `sources/<group>/structures.json` — never admitted into visual sheet scopes. Any agent or visual engine can export canonical facts via `sliceSource(g, { canonicalOnly: true })` or `node tools/export-research.js --group <g> --mode canonical` (or include archival non-visual research via `--mode full`).
-2. **Four-Tier Canonical Blueprint (`fitness.json`, `sheets/*.json`) — Strict Production Order:** Stage 4 locks *what* each sheet shows and its `tier` (`"timeline"`, `"atlas"`, `"relations"`, or `"structure"`), in strict order, before any drawing begins:
-   - **Tier 1 (`"timeline"`, first in a new set):** **2D multi-axis zoom-resolution timelines.** As many meaningful 2D axes as fit the work (Story Time × Worlds/Realms, Reading Order, Geographic Theaters, Volumes, or Characters), progressive 3-tier semantic zoom (`1×` framed milestones + density rug → `1.6×` chapter/arc beats → `2.8×+` full scene resolution), and `place_ids[]` linkage for every located event so side-by-side reader view highlights locations on paired Tier 2 maps with independent pan & zoom on both panes.
-   - **Tier 2 (`"atlas"`):** **Reference maps, city plans, cutaways & spatial diagrams.** Strictly reference-only base plates (`land`, `city`, `stars`, and clean architectural `elevation` cutaways with zero baked story captions) in the shared museum style, layering world phenomena (e.g. Earth-Fae currents, Canopy, fronts, zones) via toggleable `geography.overlays[]` and character movement via unbroken solo `books[].routes` and `character_groups`. Paired side-by-side with Tier 1 timelines.
-   - **Tier 3 (`"relations"`):** **Genealogies, character relations & progressions.** Canonical bloodlines, marriages, adoptions, succession, oaths/bonds, faction ties, and character/group progressions. Explicit bloodline pedigrees (`form: "genealogy"`) keep the 60% descent/marriage/adoption/succession floor; broader Tier 3 character-relation and progression sheets (`tier: "relations"` with `relations`, `genealogy:relations`, or `diagram:*` forms) are not restricted to blood-only ties.
-   - **Tier 4 (`"structure"`):** **Canonical structural systems of works.** Strictly non-speculative systems grounded in the text — magic systems, class/rank hierarchies, institutional rosters, calendars/almanacs, cosmologies, and object custody chains.
-   - **No speculative visuals:** `"speculative"` tier is disallowed. No admitted visual sheet may scope `epistemic_thread_ids`, `hypothesis_ids`, or speculative hypotheses.
-3. **Unified Museum-Grade Visual Craft (Stage 5 `draw` and Stage 6 `judge`):** Every sheet across Mythograph belongs to **one coherent archival museum-print visual system** (`engine/styles/*.json`: Parchment / Chronicle / Folio / Pedigree, Relief / Blueprint / Survey / Obsidian, and monochrome Ink), sufficient for printing and framing (A3 / A2 / A1 / 24×36). Visual engines consume Layers 1 and 2 strictly by id. Bespoke per-book over-theming, dark-ground chiaroscuro storybook paintings (`horizon: 958`), axis-less painted timelines (`picture` mode), and per-book cartoon `cast.js`/`folk.js` character dioramas are retired.
+1. **The facts** in `sources/<group>/`, proved against the text and free of any drawing. Every scene accounts for its place under [the source rules](sources.md), every event carries its `place_ids[]`, and every main journey is one unbroken way. Doubts, riddles, `epistemic_threads` and `hypotheses` stay here, in `structures.json`. Another program can have the facts with `node tools/export-research.js --group <g> --mode canonical`, or with the doubts through `--mode full`.
+2. **The choice** in `fitness.json` and `sheets/*.json`: which plates the book deserves, in [four tiers](briefs/forms.md#four-tiers-in-this-order) (`timeline`, `atlas`, `relations`, `structure`), and for each a plan of what it is measured against, what its base shows, which layers lie over it, what a closer look adds, and how it is printed.
+3. **The plate** in `data/<sheet>/`, drawn to [the museum standard](briefs/README.md). It has a **base**, the standard background with the ground and the places, computed from measured things and shared by all plates of that ground. Over it lie **layers**, all off at rest, which the reader switches on alone or in sets. It has **depth**: a closer look finds new true things and not larger ones. And it has a **print** that can be framed.
 
-- **Research never draws.** It holds no colour, no coordinate of a plate and no idea for a sheet. It writes down what an artist would need: how something looks, how far, how many, in what order.
+These are serious books, and the plates are serious works: survey maps, measured sections and charts, drawn from how things really are. They look like one collection because they share one craft, and never because they share one set of drawn hills, chairs and trees.
+
+- **Research never draws.** It holds no colour, no coordinate of a plate and no idea for a sheet. It writes down what an artist would need: how something looks, how big it is, what it is made of, how far, how many, in what order.
 - **The picture side adds no facts.** If a drawing needs something that no source says, whoever draws asks one question in writing with `$CORPUS/tools/look.py ask`, and goes on with something else. The question becomes a job of its own, a researcher answers it with its sources, and the sheet waits for that answer and for no other. If a fact is wrong, it goes back to research with the paragraph.
 - **The two run side by side.** One group can be read while another is drawn. More readers never disturb a painter, and a picture that fails its judge never sends anybody back to the book, unless the verdict says `source` or `read`.
 
@@ -86,7 +83,7 @@ A new helper starts with `$CORPUS/docs/research-guide.md`. It gives five steps t
 | | 2 · Resolve | `$CORPUS/registry/<group>/` | `check_registry.py` | careful |
 | | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py`, `compass.py`, `check-clock.js --facts`, `check-journeys.js --facts` | careful; questions from outside the book: any |
 | picture | 4 · Choose | `sources/<group>/fitness.json` and `sheets/*.json` | `check-fitness.js` | eyes |
-| | 5 · Draw | `tools/generators/<group>/ground.json`, then `data/<sheet>/` | `check.js`, `review.js`, `check-ground.js`, `check-clock.js`, `check-journeys.js` | eyes |
+| | 5 · Draw | `ground.json` and `base/` in `tools/generators/<group>/`, then `data/<sheet>/` | `check.js`, `review.js`, `check-ground.js`, `check-clock.js`, `check-journeys.js` | eyes |
 | | 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` | eyes |
 | | 7 · Publish | the registers and the library | `make verify`, `check_leakage.py` | a tool |
 
@@ -148,6 +145,7 @@ Write the public facts, in plain original prose, with no trace of how anything i
 - Write each note with the cited paragraphs open. Every actor, act, object and place in one clause must come from the same scene. Two scenes make two clauses.
 - `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs, a chapter at a time, to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
 - Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It goes one question at a time. `look.py ask` puts the question, `look.py answer` stores the finding in `research.json` with its citations, and refuses an answer that rests on one page that only repeats others. An honest “not found”, with what was searched, is an answer too. A finding never replaces what the book says. If they differ, say so in the note.
+- **How big things are, and what they are made of.** A plate drawn to scale needs numbers: the length of a ship, the height of a hill, the thickness of a wall, how such a thing was built in its time. Take from the book what it gives. Where it is silent, ask with `look.py ask` for a real thing of the same kind, place and date: a draught, a survey, a rule book of the trade. The finding goes into `research.json` with its measure, its unit and its source, and the plate says that this size is borrowed. A size that nobody can prove is `estimated`, with what it was estimated from.
 - **Where places lie.** The readers noted which place lies north of, above or how far from which. `compass.py --write --by NAME` carries what they agree on into `geography.bearings`, one record for two places. Where the book says both ways, somebody reads the paragraphs and decides. A relation that stays in a sentence, as in `spatial_clues`, holds no plate to anything.
 - **What the clock counts.** Each era says in `clock` whether a step of `t` is a year, a day, an hour, or only the next thing that happens. A milestone that sums up finer scenes names them in `covers` and stands among them, so that one happening is not told at two times. `check-clock.js --facts` looks.
 - **Who goes where.** Each main journey stops wherever its traveller acts, and at the right gate: see [stops, legs and milestones](sources.md#stops-legs-and-milestones). `check-journeys.js --group G --facts` must be clean before anything is drawn. A wrong stop is mended here, never on the plate.
@@ -157,17 +155,19 @@ Write the public facts, in plain original prose, with no trace of how anything i
 
 Decide which pictures the work deserves. [The four-tier form guide](briefs/forms.md) gives what each tier and form is for.
 
-- **Strict four-tier canonical order (`timeline` → `atlas` → `relations` → `structure`):**
-  1. **Tier 1 (`tier: "timeline"`, first in a new set for works with chronology):** Commission a 2D multi-axis zoom-resolution timeline with `place_ids[]` linkage for every located event for side-by-side reader map sync.
-  2. **Tier 2 (`tier: "atlas"`):** Commission strictly reference-only base maps (`land`, `city`, `stars`) and clean architectural cutaways (`elevation`), layering world phenomena via toggleable `geography.overlays[]` and unbroken solo character routes + `character_groups` dynamically in the reader — never baked character paths, storybook paintings, cartoon dioramas, or resting story captions.
-  3. **Tier 3 (`tier: "relations"`):** Commission genealogies, character relations, faction ties, and character/group progressions. Bloodline pedigrees (`form: "genealogy"`) keep the 60% descent/marriage/adoption/succession floor; broader character-relation and progression sheets (`tier: "relations"` with `relations`, `genealogy:relations`, or `diagram:*`) are not limited to blood ties.
-  4. **Tier 4 (`tier: "structure"`):** Commission strictly canonical structural systems grounded in text (magic systems, rank hierarchies, rosters, calendars/almanacs, cosmologies, custody chains).
-- **No speculative visuals:** Never admit `"speculative"` sheets, unreliable-narrator riddle boards, competing identity hypotheses, or any sheet scoping `epistemic_thread_ids` or `hypothesis_ids`. Keep those records archival in `sources/<group>/structures.json`.
+- Admit in the order of [the four tiers](briefs/forms.md#four-tiers-in-this-order): `timeline`, `atlas`, `relations`, `structure`. A work with four events or more leads with a timeline.
+- **Nothing speculative.** No riddle boards, no competing identities, no sheet that scopes `epistemic_thread_ids` or `hypothesis_ids`.
 - List the candidates for each volume, each arc and the whole. For each, write its `tier` (`"timeline"`, `"atlas"`, `"relations"`, or `"structure"`), the question it answers and the ids that answer it. Drop any whose question another sheet already answers, and write down why.
 - Before you rank, look at what others have drawn, mapped and written about the book, so that these sheets show what nobody has shown, or show it better.
 - Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks. A second does it again from the list that `check-fitness.js --blind` prints, which has letters for ids and no word of the first ranking, and `fitness.json` names both when they admit the same set. Write every idea at the same length, the refused ones too: a list with ten short ideas and five long ones has told its reader everything. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
 - Each admitted sheet gets a view, `sheets/<sheet-id>.json`: its tier, its question, its form, its one idea in a sentence, and the ids it shows. A map, plan or cutaway also gets its `axes`, and a timeline its `axis_title` and `axis_marks`: [one ground](briefs/forms.md#one-ground), [one clock](briefs/forms.md#one-clock).
+- **Plan the plate** in `plate` of the view, before a line is drawn. `check-fitness.js --group <group> --plan` holds it.
+  - `references`: two real plates of the same kind or more, from [the wall](briefs/README.md#the-wall) or better ones, each with what ours has to do as well.
+  - `base`: what the standard background shows, its scale, and which sizes are measured and which are estimated.
+  - `layers` and `sets`: what can be laid over it, each with the ids it shows, and which layers together tell something.
+  - `depth`: what is read from across the room, at arm’s length and under the glass.
+  - `print`: the paper it is composed for, and the set that is printed, if any.
 - Choose a cutaway with the plan of the same places open. The line of the cut is part of the choice, because it decides what can stand beside what.
 - Ask now for what each picture needs and no source says, so that research can answer while the first sheets are drawn.
 
@@ -175,23 +175,34 @@ Decide which pictures the work deserves. [The four-tier form guide](briefs/forms
 
 Apply the tier order to a new set of sheets. When repairing a published set, start with the sheet named in the repair after checking its facts and ground. Recheck every other sheet that uses the changed material.
 
-Write the drawing code in Mythograph’s unified archival museum-print visual system (`engine/styles/*.json`). It reads the sources, holds only shapes, and gives the same bytes every time. Whoever draws does no research: a missing fact is asked for, and the place stays open until the answer comes. Looking at real architectural, historical, or cartographic references to see how a structure or landform works is drawing.
+The drawing code reads the sources, holds only shapes, and gives the same bytes every time. Whoever draws does no research on the book: a missing fact is asked for, and the place stays open until the answer comes. Looking at real ships, houses, landscapes and plates to see how they are made is drawing, and it is not optional.
 
-- **Lay the ground first.** Where two plates share places, `ground.json` says once where each lies, and every plate takes its positions from there with `tools/kit/ground.js`. It is a job of its own, before the first of them is drawn. When it moves, all of them are checked again.
-- Start from the shared builders in [the drawing kit](kit.md) and the shared stock styles in [docs/styles.md](styles.md). Hand placement is for clear archival composition, not for bespoke per-book over-theming or repairing what the kit should do. If the kit cannot do it, improve the kit.
-- Work from large to small. Before any detail, the hierarchy, axes, masses, and print legibility must read clearly at framed-print distance (A3/A2/A1/24×36).
-- A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, journeys follow the roads that are drawn, zero speculative items or hypotheses appear on the sheet, and base plates (`land`, `city`, `stars`, and clean architectural `elevation` cutaways) stay strictly reference-only at rest with dynamic `geography.overlays[]` and `books[].routes`.
+Work in this order, and look at the picture after each step.
+
+1. **The wall.** Open the plates named under `references`. Write down in five lines what makes them serious: line, tone, type, density, empty paper.
+2. **The ground.** Where two plates share places, `ground.json` says once where each lies, and every plate takes its positions from there with `tools/kit/ground.js`. It is a job of its own, before the first of them is drawn.
+3. **[The base](briefs/forms.md#one-base).** It belongs to the same job. Heights, coast, water and cover, or the table of measures of a building, or the ruler and its lanes. Everything that can be computed from them is computed. Finish the base before anything is laid on it: with all layers off it has to be a plate that somebody would frame. When the ground or a base moves, every plate that uses it is checked again.
+4. **The layers**, one after another, each looked at alone and then in its sets, in colour and in black ink.
+5. **The depth.** Fill the second and third step until a closer look is worth it, in the crowded parts and in the empty ones.
+6. **The print.** Make it at the size of the view, look at the whole from three metres and at the corners from thirty centimetres.
+
+- Start from the builders in [the drawing kit](kit.md). If the kit cannot do it, improve the kit, and never fall back on a drawn sign.
+- Work from large to small. If the masses, the axes and the great names do not hold from across the room, no detail will help.
+- A sheet made to this standard says `"standard": 4` in its `map.json`, as soon as [the tools know it](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet). That is everything of standard 3 and [the museum plate](briefs/README.md) above it. Of standard 3, `review.js` holds: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, journeys follow the roads that are drawn, nothing speculative appears, and a base plate shows nothing that happens.
+- A sheet at standard 3 keeps its place on the site until it is drawn again. It is no model for a new one.
 - `check-ground.js --sheet` holds a map, plan or cutaway against the bearings and distances of the book, the ground and its siblings, `check-clock.js --sheet` a timeline against its clock, and `check-journeys.js --sheet` the stops of its main journeys against the scenes. All must be clean. `compass.py --sheet` shows every note of the readers behind them with its paragraph, and `--missing` lists the places the story visits and no map shows.
-- `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them across every stock style and in side-by-side timeline + map pairing.
+- `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them, in every style, at every depth, and with the timeline and the map side by side.
 
 ### 6 · Judge
 
-Someone who did not draw the sheet looks at the pictures against the museum-print standard and says what is wrong.
+Someone who did not draw the sheet looks at the pictures and says what is wrong.
 
-- The judge sees the pictures across all stock styles, the sheet’s question, and the unified museum-print standard ([docs/briefs/README.md](briefs/README.md#what-good-looks-like)). Not the code, not the author’s reasons, not earlier verdicts.
+- The judge sees the pictures in every style and at every depth, the print at full size, the sheet’s question, and [the museum plate](briefs/README.md). Not the code, not the author’s reasons, not earlier verdicts.
+- **They hang it beside the real thing.** First of all they lay the print next to each plate named under `references`, and write down which of the two looks more serious and why. The scale of the scores is set by those plates, never by our other sheets. In December 2026 sheets full of drawn chairs and sawtooth pines were given 8 and 9, because each judge had only seen more of the same.
+- They look for [the signs of a cartoon](briefs/README.md#signs-of-a-cartoon). One of them in plain sight sends the sheet back to `draw`, whatever else it does well.
 - They look at the sheet beside each sibling that shows the same places, and say of each whether the two agree. `check-verdicts.js --blank` lists them, and refuses an accept while one is unanswered or contradicts, or while `check-ground.js`, `check-clock.js` or `check-journeys.js` finds a fault.
 - They walk every main journey with the book open, stop by stop: `check-journeys.js --walk SHEET` prints each leg as the plate has it beside the words of the book. No tool sees which gate, which bank or which side of a wall. In the last review of a whole book, ten of the seventeen faults that misled were of this kind.
-- They answer the inspection questions in [the craft guide](briefs/README.md#6-look-and-write-down-what-is-wrong) and score composition, craft, legibility and insight out of 10. The bar is a museum-grade archival plate that a publisher would print and a reader would frame (A3/A2/A1/24×36) — never bespoke storybook over-theming.
+- They answer the inspection questions in [the museum plate](briefs/README.md#look-and-write-down-what-is-wrong) and score composition, craft, legibility and insight out of 10, by [the scale given there](briefs/README.md#what-the-scores-mean).
 - **Accept** needs every score at 7 or more, an average of 7.5, and no fault that misleads. Otherwise the verdict names the stage to return to: draw, choose, source or read.
 - The verdict is stored with a hash of the sheet’s data, so it lapses when the sheet changes. If only words changed, only the words are read again. Each round has a new judge.
 

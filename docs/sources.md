@@ -231,7 +231,7 @@ research.json: version layer summary? findings
 finding: id kind title? note real_geo? refs
 
 sheet.json: version sheet_id group title name subtitle? kind? former? kicker? author category
-    companion? lead? brief reader_question idea? recommended_form tier? axes? canon_only?
+    companion? lead? brief reader_question idea? recommended_form tier? axes? plate? canon_only?
     character_groups? note sources scope books? tours? presets? modes? default_mode? actors?
     groupings? annotations? emblems? edge_lenses? node_kinds? all_estimated? key_labels?
     key_entries? headings? region_labels? feature_labels? axis_title? axis_marks? time_unit?
@@ -241,6 +241,7 @@ sheet.json: version sheet_id group title name subtitle? kind? former? kicker? au
     # former: The volumes before the sheet was drawn again, in their old order. Old shared links count on it.
     # idea: The one thing the sheet should teach, in a sentence.
     # axes: What the plate means as ground. Every map, plan and cutaway has it.
+    # plate: The plan of a museum plate: what it is measured against, its base, its layers, what each depth of zoom adds, and the print. A sheet to standard 4 has it.
     # canon_only: When true (enforced unconditionally on standard-3 sheets), drawing engines filter to canonical facts only and omit hypotheses and epistemic threads.
     # character_groups: Per-character-group route collections shown on or split from the canonical map.
     # axis_title: What the ruler of a timeline measures, printed at rest: years, days of the journey, or the order of the story, not to scale.
@@ -277,6 +278,27 @@ axes: across down says? why? insets?
     # why: Why the plate has no direction.
 inset: place_ids across down why?
     # place_ids: The places that stand in a frame or a corner of their own and are held only against one another.
+plate: references base layers sets? depth print
+    # references: Real plates of the same kind that hang beside this one when it is drawn and when it is judged.
+    # base: The standard background: what is there before anything happens. All plates of one ground, building or clock share it.
+    # layers: What a reader can lay over the base, one at a time or together. Nothing here is drawn at rest.
+    # sets: Layers that tell something together, opened with one choice.
+    # depth: What can be seen from across the room, at arm’s length and under the glass. Each step adds something true.
+reference: title maker? year? url take
+    # take: What this plate does that ours has to do as well, in words that can be checked by looking.
+base: ids? shows basis scale?
+    # ids: The files tools/generators/<group>/base/<id>.json it is computed from. Every plate of the atlas tier has one.
+    # basis: Which sizes, heights and positions are measured, by whom, and which are estimated and from what.
+    # scale: The scale of the drawing, or why it has none.
+layer: id label note? itinerary_ids? event_ids? event_link_ids? track_ids? place_ids? entity_ids?
+    relationship_ids? item_ids? system_ids?
+    # id: The id of the overlay, where the layer is one.
+layer_set: id label layer_ids note?
+depth: from shows
+    # from: The zoom at which it appears; the first is 1.
+print: format set_id?
+    # format: The paper the plate is composed for. It has to hold on the others too.
+    # set_id: The set that is printed over the base. Without it the base hangs alone.
 ```
 <!-- /records -->
 

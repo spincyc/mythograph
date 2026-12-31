@@ -1,14 +1,14 @@
-# Shared archival museum-print styles
+# The three editions
 
-Every sheet across Mythograph belongs to **one coherent archival museum-print visual system**, defined in [engine/styles/](../engine/styles/) and engineered to print and frame cleanly at A3, A2, A1, and 24×36:
+Every plate is printed in three editions, as an engraving used to be sold plain, coloured or on dark paper. They live in [engine/styles/](../engine/styles/) and belong to the whole library: no book has a theme, a palette or a paper of its own.
 
-| File | ID | Chart labels | Role |
-| --- | --- | --- | --- |
-| [10-parchment.json](../engine/styles/10-parchment.json) | `parchment` | **Parchment** (land), **Chronicle** (timeline), **Folio** (elevation / diagram), **Pedigree** (genealogy) | Warm archival paper print with engraved linework and restrained mineral tints |
-| [20-relief.json](../engine/styles/20-relief.json) | `relief` | **Relief** (land), **Blueprint** (timeline / elevation), **Survey** (urban), **Obsidian** (genealogy / diagram / stars) | High-contrast shaded relief, architectural blueprint, and dark-ground analytical display |
-| [30-ink.json](../engine/styles/30-ink.json) | `ink` | **Ink** (all charts) | Lossless monochrome archival plate using stroke weight, dash patterns, and hatching instead of colour |
+| ID and file | Name on the sheet | What it is on [a museum plate](briefs/README.md) |
+| --- | --- | --- |
+| `parchment`, [10-parchment.json](../engine/styles/10-parchment.json) | **Parchment** (land), **Chronicle** (timeline), **Folio** (cutaway, board), **Pedigree** (tree) | The engraving: fine dark lines on clean ivory paper, a few muted washes, relief by engraved shading |
+| `relief`, [20-relief.json](../engine/styles/20-relief.json) | **Relief** (land), **Blueprint** (timeline, cutaway), **Survey** (city), **Obsidian** (tree, board, stars) | The survey: continuous tone from the model of heights on land, light lines on a dark ground for measured drawings |
+| `ink`, [30-ink.json](../engine/styles/30-ink.json) | **Ink** (all) | The proof: black on white, everything by width of line, dash and hatching. What cannot be told apart here is not told apart |
 
-**Policy (D1):** Do not invent bespoke per-book style themes, dark-ground chiaroscuro storybook paintings, or custom palette overrides for individual works in the main library. Visual clarity comes from the book’s geography, chronology, architecture, kinship, and structure rendered cleanly inside the shared style system.
+The paper is clean in all three: no stains, no torn or darkened edges, no grain that covers a line. The files still hold the washes, stamps and textures of the older sheets. They go sheet by sheet as [standard 4](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) arrives.
 
 ## Adding a custom style (external engines)
 

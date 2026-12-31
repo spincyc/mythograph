@@ -1,5 +1,7 @@
 # Unified Museum-Print & Four-Tier Canonical Refactor Report
 
+> A report on finished work, not a rule. Its four decisions stand. The picture of quality it describes was raised on 31 December 2026 by [the museum plate](briefs/README.md), because the plates had been measured only against each other.
+
 **Date:** 29–30 December 2026  
 **Scope:** Shared visual system (`engine/styles/*.json`), 2D multi-axis zoom-LOD timelines across all 8 published books, reference-only maps & architectural cutaways with toggleable `geography.overlays[]`, independent-zoom Timeline ↔ Map split-view reader, 4-tier non-speculative canonical taxonomy, Malazan-scale timeline optimization, Solar Cycle claims closure (`46,006 / 46,006`), and guidance supersession.  
 **Repository state:** Built cleanly atop `1935f039` (with Malazan fourth-review reconciliation Steps 1–3 applied).

@@ -1,179 +1,200 @@
-# Unified Museum-Print Visual Standard & Authoring Handbook
+# The museum plate
 
-Every sheet across Mythograph belongs to **one coherent archival museum-print visual system** (`engine/styles/*.json`: **Parchment / Chronicle / Folio / Pedigree**, **Relief / Blueprint / Survey / Obsidian**, and monochrome **Ink**), engineered for both interactive reading and framed print reproduction at **A3, A2, A1, and 24×36**.
+The books are serious works, and so are the plates. Each one is made as a survey office, a shipwright, an architect or an engraver would have made it, and could hang in a museum beside theirs. It is drawn from how things are, to scale, and it still has something to say when one stands a hand’s breadth away.
 
-Read this handbook alongside [AGENTS.md](../../AGENTS.md), [the algorithm](../algorithm.md), [the four-tier form guide](forms.md), and [the drawing kit](../kit.md) before designing or drawing any sheet.
+This page says what every plate has to be and how to look at one. [The forms](forms.md) says the same for each kind. [The algorithm](../algorithm.md) says when each step is done and who does it.
 
-## Governing visual policy
+## What every plate has
 
-1. **One unified museum-grade visual system (D1):**
-   - Every plate shares the stock archival palettes, engraved typography, crisp margins, frame geometry, and clean structural hierarchy defined in [docs/styles.md](../styles.md).
-   - **Retired approaches:** Do not build bespoke per-book aesthetic over-theming, dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), axis-less painted timelines (`picture` mode), or per-book cartoon `cast.js`/`folk.js` character dioramas. Uniform archival card grids and consistent library layouts are strengths of a museum print series, never faults.
-   - Base maps (`land`, `city`, `stars`) and clean architectural cutaways (`elevation`) remain **strictly reference-only at rest**. World phenomena (currents, barriers, fronts, zones, Canopy) toggle dynamically through `geography.overlays[]`, and character paths layer dynamically through unbroken solo `books[].routes` and `character_groups`.
-2. **Four-tier canonical artifact hierarchy — strict production order (D2):**
-   - **Tier 1 (`tier: "timeline"`) — 2D Multi-Axis Zoom-Resolution Timelines:** First in a new set for any work with chronology. For repairs see [step 5](../algorithm.md#5--draw). Multiple meaningful 2D axes (Story Time × Worlds/Realms, Reading Order, Geographic Theaters, Volumes, or Characters), progressive 3-tier semantic zoom (`1×` framed milestones + density rug → `1.6×` chapter/arc beats → `2.8×+` full scene detail), and **`place_ids[]` linkage for every located event** so side-by-side reader view highlights locations on paired Tier 2 map(s) with independent pan & zoom on both panes.
-   - **Tier 2 (`tier: "atlas"`) — Maps, City Plans, Cutaways & Spatial Diagrams:** Strictly reference-only base plates in the shared museum style + dynamic `geography.overlays[]` + unbroken solo routes and `character_groups`. Paired side-by-side with Tier 1 timelines.
-   - **Tier 3 (`tier: "relations"`) — Genealogies, Character Relations & Progressions:** Shared museum style covering canonical bloodlines, marriages, adoptions, succession, oaths/bonds, faction ties, and character/group progressions. Explicit bloodline pedigrees (`form: "genealogy"`) enforce the 60% descent/marriage/adoption/succession floor; broader character-relation and progression sheets (`tier: "relations"` with `relations`, `genealogy:relations`, or `diagram:*` forms) are not restricted to blood-only ties.
-   - **Tier 4 (`tier: "structure"`) — Canonical Structural Elements of Works:** Strictly non-speculative systems grounded in text — magic systems, class/rank hierarchies, institutional rosters, calendars/almanacs, cosmologies, and object custody chains.
-3. **No speculative visuals (D3):**
-   - `"speculative"` tier is disallowed across schemas, compiler, checkers, and sheets.
-   - Textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `sources/<group>/structures.json`. No admitted visual sheet may scope `epistemic_thread_ids`, `hypothesis_ids`, or speculative hypothesis toggles.
-
-## What good looks like
-
-Open archival benchmarks and clean reference sheets before drafting. Two historic public-domain prints anchor the visual bar for information density and typographic clarity:
-
-- **Charles Joseph Minard’s *Carte figurative* of the 1812 Russian campaign (1869):** carries six variables cleanly on one restrained archival sheet with zero decorative noise.
-- **Joseph Priestley’s *Chart of Biography* (1765):** sets 2,000 lives on one crisp, measurable coordinate scale so patterns emerge immediately from structure rather than illustration.
-
-Within Mythograph, inspect clean archival plates with `python3 tools/shots.py <id> --reader`:
-
-| Reference sheet | Tier & form | What to match |
+| | What it is | How to tell that it is right |
 | --- | --- | --- |
-| `treasure-island`, `dracula-map`, `wuthering-heights-map` | Tier 2 · `land` reference map | Strictly reference-only base cartography, crisp coastline/relief, clean typography, unbroken solo protagonist and companion routes layered dynamically |
-| `sherlock-holmes`, `solar-nessus`, `solar-viron` | Tier 2 · `city` urban survey | Legible river/street spine, graded landmark hierarchy, clean reference-only plate with dynamic routes |
-| `dune-genealogy`, `solar-cycle-genealogy` | Tier 3 · `genealogy` | Clear vertical/banded hierarchy, unified couples and drop lines, zoom-1 connectivity across bands (with standard-3 ≥11 type) |
-| Structured multi-axis timelines (`timelineSheet`) | Tier 1 · `timeline` | Explicit 2D coordinate axes in Chronicle / Blueprint / Ink, 3-tier semantic zoom without label collisions, `place_ids[]` linkage for every located event to Tier 2 maps |
-| Clean architectural cutaways & boards (`cutawaySheet`, `boardSheet`) | Tier 2 / Tier 4 | Shared Folio / Blueprint / Ink palette, crisp architectural walls/hatches or uniform museum cards, toggleable `geography.overlays[]`, zero resting story clutter |
+| **Base** | The standard background: what is there before anybody arrives. Ground, water, walls, places, ruler. It is [computed from measured things](forms.md#one-base) and shared by all plates of the same ground | With every layer off it is a plate that somebody would frame |
+| **Layers** | Everything that happens: journeys, parties, tides, fronts, sight lines, who knows what. [Each is laid over the base alone or in a set](forms.md#layers), and all are off at rest | Any one of them, and every set, can be read over the base, also in black ink |
+| **Depth** | Three distances: across the room, at arm’s length, under the glass. [Each form](forms.md) says at which zoom they begin | Each step shows true things that were not there before. Nothing only gets bigger |
+| **Print** | The base alone or with one set, on A3, A2, A1 or 24×36, with margin, title, key, scale and sources | It can be framed as it comes from the printer. Larger paper carries more of the depth |
 
-Every new or rebuilt sheet needs eight qualities:
+The view plans all four in [`plate`](../sources.md) before anything is drawn.
 
-1. **Unified archival museum-print craft:** Reads as part of one curated, print-worthy Mythograph atlas across Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, and monochrome Ink at A3/A2/A1/24×36.
-2. **Clear structural hierarchy in five seconds:** Axes, regions, bands, or architectural sections organize the page cleanly at framed-print distance before any small label is read.
-3. **Strictly canonical and text-verified:** Every place, person, event, date, and link comes from `sources/<group>/` with chapter/locator evidence. Zero speculative sheets, zero invented geography passed off as fixed.
-4. **Complete for a lover of the book:** Every major event, location, character route, lineage, or system is present under the names the text uses.
-5. **Effortlessly legible across zoom tiers:** No colliding labels, no lines running through words or unrelated cards, no type at rest under 11 units (aim ≥15 for primary resting labels so laptop and print legibility stay crisp).
-6. **Clean negative space and composition:** Balanced margins, purposeful grouping, and no empty unmotivated quarters or cluttered corners.
-7. **Plain, concrete prose:** Two or three short present-tense sentences per note; no academic or workshop jargon; curly quotes.
-8. **Built for the interactive reader:** Side-by-side Tier 1 timeline ↔ Tier 2 map place sync (`place_ids[]`), toggleable `geography.overlays[]`, unbroken solo routes (`routes[0]` protagonist + solo companions) and `character_groups`, working cleanly on desktop and phone.
+**What does not change:** one visual system for the whole library and no theme for a single book; [the four tiers](forms.md#four-tiers-in-this-order); nothing speculative; every word, place and date from `sources/<group>/`; [one ground, one base and one clock](forms.md#what-all-plates-of-a-book-share).
 
-## Before you start
+## The wall
 
-Follow the branch rules in [AGENTS.md](../../AGENTS.md). Keep temporary files, previews, and scratchpads in `.scratch/`.
+Real plates of each kind. Open them, enlarge a corner, and work against them. They are looked at and never copied into this repository. A view names at least two of these, or better ones nearer to its subject.
+
+| For | Plate | What to take |
+| --- | --- | --- |
+| Coasts and islands | [San Diego Entrance and Approaches](https://commons.wikimedia.org/wiki/File:1853_U.S.C.S._Map_of_San_Diego_Bay_%5E_Los_Coronados_-_Geographicus_-_SanDiego-uscs-1853.jpg), US Coast Survey, 1853 | The best model for an island: land modelled by light, a quiet sea of soundings, dotted lines of depth, an ocean named in wide spaced letters, a plain title in open water |
+| | [Diego Suarez Bay](https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_1002_Diego_Suarez_Bay_to_Andranoaombi_Bay,_Published_1892.jpg), Admiralty chart 1002, 1892 | Relief only where somebody surveyed it. The unknown inside of the land stays white, and the title stands there |
+| Relief | [Dufour map, sheet XVIII](https://commons.wikimedia.org/wiki/File:Swisstopo_Dufourkarte_BLATT_XVIII_BRIEG_AIROLO_LT_TK_018_1854.tiff), Switzerland, 1854 | Mountains by hachures and nothing else, from one light. Glaciers are bare paper |
+| Settled country | [Staffordshire LXVIII.NE](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_-_Staffordshire_Sheet_LXVIII.NE_-_1886.png), Ordnance Survey, 1886 | Hairlines, one tint for water, woods with a natural edge, names spaced over the area they name |
+| Cities | [Nuova Pianta di Roma, 5 of 12](https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Nolli-Nuova_Pianta_di_Roma_(1748)_05-12.JPG), G. B. Nolli, 1748 | Dark blocks, light streets, and the inside of churches and courts open like the streets |
+| Ships | [Schooner *Lettie G. Howard*, inboard profile](https://www.loc.gov/item/ny1621/), sheets 14 and 15, Historic American Engineering Record | How a ship in section is drawn: cut timbers hatched, planking fine, sizes in a table, and “could not be determined” where nobody knows |
+| | [*Architectura Navalis Mercatoria*, plate 40](https://commons.wikimedia.org/wiki/File:Plate_40_Architectura_navalis_mercatoria.JPG), F. H. af Chapman, 1768 | Hulls of the eighteenth century: side, plan and body on one grid |
+| | [Ship *Balclutha*, inboard profile, sheet 34](https://www.loc.gov/item/ca1493/), 1988 | A small outline of the ship with the part on this sheet in black |
+| Buildings | [Phoenix Mill, longitudinal section](https://www.loc.gov/item/ct0109/), sheet 6, 1974 | Every stone its own, the rhythm of the joists, floor levels at both sides, hatched ground |
+| | [Kingsley Plantation House, longitudinal section](https://commons.wikimedia.org/wiki/File:Longitudinal_section_-_Kingsley_Plantation,_House,_11676_Palmetto_Avenue,_Jacksonville,_Duval_County,_FL_HABS_FL-478-B_(sheet_7_of_10).png), sheet 7, 2005 | Levels at the left, scales in feet and metres, two small plans that show the cut |
+| | [St Peter’s, Bramante’s project](https://commons.wikimedia.org/wiki/File:Letarouilly_Le_Vatican_et_la_basilique_de_Saint-Pierre_7007523_Coupe_longitudinale_projet_de_Bramante.png), P. Letarouilly, printed 1882 | The cut mass in one even hatch, the rooms white, the ornament finer than the structure |
+| Ground in section | [Naturgemälde der Anden](https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_-_Ideen_zu_einer_Geographie_der_Pflanzen_nebst_einem_Naturgem%C3%A4lde_der_Tropenl%C3%A4nder_-_000012142.jpg), A. von Humboldt and A. Bonpland, 1807 | Half picture and half labelled section, between tables of height |
+| | [Line of a sewer from the Savoy Wharf](https://commons.wikimedia.org/wiki/File:Longitudinal_section_-_sewer,_London,_1844_(BL_Maps_Crace_Port_18.13).tif), London, 1844 | A datum, two honest scales for length and height, and the streets named above |
+| Time | [A New Chart of History](https://commons.wikimedia.org/wiki/File:A_new_chart_of_history._J._Priestley_LLD._FRS._Invt._et_del._-_To_Benjamin_Franklin_LL._D.F.R.S._this_chart_is_in_testimony_of_(IA_dr_a-new-chart-of-history-j-priestley-lld-frs-invt-et-del-to-benjamin-6747000).jpg), J. Priestley, 1769 | The model for a timeline: one even scale above and below, places as bands, names as large as what they name, few washes |
+| | [Trains from Paris to Lyon](https://commons.wikimedia.org/wiki/File:Ibry%27s_Visual_Train_Schedule.png), Ibry, in É.-J. Marey, 1878 | The model for journeys: places as lines, hours across, and the slope is the speed |
+| | [*Carte figurative* of the Russian campaign](https://commons.wikimedia.org/wiki/File:Minard.png), C. J. Minard, 1869 | Six measures in two colours, with the cold tied to the march by thin lines |
+| Descent and order | [Stammbaum der Herrentiere](https://commons.wikimedia.org/wiki/File:Haeckel_-_Stammbaum_der_Herrentiere.jpg), E. Haeckel, 1906 | No boxes. Rank by bold, roman and italic, joined by hairlines |
+
+This list was made on 31 December 2026 from the catalogue records and middle-sized pictures. Three kinds are thin: relief of whole regions, a plan of a town by a survey office, and a real engraved pedigree. Whoever finds a better plate puts it in. The Library of Congress often refuses a program. Leave it alone then, and look for the same sheet on Wikimedia Commons under its title, as with the Kingsley house, or ask the owner to open it.
+
+## True to the thing
+
+- **Form follows measure.** Whatever is drawn has a size in feet, metres, miles or days, from the book or from a real thing of the same kind, and all of it stands at one scale. If the size is not known, [ask](../algorithm.md#3--source), and until then leave an outline marked “assumed”.
+- **Look at the real thing.** Before you draw a schooner, a log house or a granite hill, look at the draught, the survey or the photograph of one. Draw how it is built and why it stands.
+- **Nothing is an icon.** A sign from a box of signs tells the reader that nobody looked. If a thing is too small to be drawn truly at this distance, it is a point with a name, and its form comes when one is near enough.
+- **Compute what can be computed.** Shading, contours, streams, the edge of a wood, a ruler. What is drawn by feeling looks it.
+- **Mood comes from truth.** A bare hill at its real height over a real anchorage is more forbidding than a dark sky.
+- **Leave out.** Empty paper is part of a plate. An ornament that says nothing goes.
+
+## How it is drawn
+
+The numbers come from those who draw for archives. They are given in millimetres on paper, because a print is what is measured. On A2 one unit of the 1400 × 960 grid is 0.34 mm.
+
+**Line.** Never one width for everything. These are the widths for a building at 1:48 in the [guidelines of the Historic American Buildings Survey](https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf) (4.3.1), and the units they make on A2:
+
+| Line | Millimetres | Units |
+| --- | --- | --- |
+| Joints, boards, courses of stone, contours | 0.1 | 0.3 |
+| Light edge, small step in a surface | 0.2 | 0.6 |
+| Medium edge | 0.3 | 0.9 |
+| Heavy edge, great depth behind it | 0.4 | 1.2 |
+| Cut through, and the outline of the whole | 0.5, in a ship 0.6 to 0.8 | 1.5 to 2.4 |
+| Ground | 0.6 | 1.8 |
+
+What is cut is at least five times as heavy as a joint.
+
+**Section.** The body that is cut is filled after its material, as the [guidelines for ships](https://www.nps.gov/subjects/heritagedocumentation/upload/Guidelines-For-Recording-Historic-Ships_508.pdf) (4.6) ask: end grain, plank, stone, brick, earth, iron. Boards and stones that are seen are drawn one by one, or in one corner that fades out, and never laid on as a pattern. Depth comes from the width of the line and not from shadows. The cut goes through doors and stairs. Heights count from one datum.
+
+**Relief.** The light comes from the north-west, on every map. The flat land stays the lightest. There are two ways, and an edition uses one of them, with or without contours: continuous shading, or hachures. Hachures run down the steepest slope, in rows, as long as the step between two contours, denser and thicker as it gets steeper: level ground is white, and at 45 degrees it is black. Every fifth contour is about twice as heavy and carries its height, set in italics.
+
+**Water.** The shore is a fine line. Then lines of equal depth, soundings with their unit and what they count from, and one or two flat tints. Rivers begin as a hair and widen.
+
+**Type.** Water in italics, land in roman, regions in spaced capitals over their whole extent, rivers along their course. At least 11 units at rest. In print nothing is under 6 points, and the measures and notes of a section have 3 mm where there is room.
+
+**Colour and paper.** Two to four quiet washes, or a tint along a border. Clean paper with no texture. The base is always quieter than a layer.
+
+**Around the plate.** One thin frame line, with a graduated border where there is a grid. Scale in the measure of the book and in metres. A title set in type. An imprint with who made it, when, and from which sources.
+
+**What the paper carries.** With the key beside the plate, as `engine/print-layout.js` sets it, 6 points allow this much of the depth:
+
+| Paper | One unit | Names down to | Pixels at 300 to the inch |
+| --- | --- | --- | --- |
+| A3 | 0.23 mm | zoom 1.2 | 4961 × 3508 |
+| A2 | 0.34 mm | zoom 1.75 | 7016 × 4961 |
+| A1 | 0.48 mm | zoom 2.5 | 9933 × 7016 |
+| 24×36 | 0.50 mm | zoom 2.6 | 10800 × 7200 |
+
+So A2 reaches arm’s length on a timeline, and A1 and 24×36 reach it on every form. What is read under the glass belongs to the screen. If the wall needs it, draw that part larger in an inset. Lines and type are printed as vectors, and only shading as a picture. Nothing important stands within 10 mm of the edge, where the frame covers it.
+
+## Signs of a cartoon
+
+One of these in plain sight, in any edition, sends a sheet back to be drawn again, whatever else it does well.
+
+| Sign | What a serious plate does |
+| --- | --- |
+| One outline of one width round everything | At least four widths, each with a meaning, and the cut the heaviest |
+| The same little mountain or tree again and again, sawtooth pines, trees like lollipops | Relief from the model of heights. Woods as tone or fine texture with a natural edge, single trees only where the scale allows |
+| Furniture, guns, barrels and beds as signs, or not to scale | The object from its measures, tried against a door and a person’s height |
+| People and animals acting on the base | Nobody. What they do is a layer |
+| Glow or rings round a coast | A fine shore, lines of depth, one or two steps of tint |
+| Stained paper, burnt or dark edges, clouds, a painted sky | Clean paper |
+| Shadows under boxes, rounded cards, ribbons and scrolls | No box, or a hairline. A title set in type |
+| A large ornate compass, sea monsters, ships to fill the sea | A small rose or an arrow in open water, and soundings |
+| A strong colour for each region | A few washes, or a tint along the border |
+| One typeface in one size, all level | Roman, italic and spaced capitals, placed along what they name |
+| Pins, emoji, bull’s-eyes | A small survey sign that the key explains |
+| A coast or a wood like a blob, a river like a hose | Shapes that water and rock would make, finer as one comes nearer |
+| Empty rooms and floors that float | Thickness of walls, beams, foundations and ground |
+| Flat brown earth | The rock and soil that lie there, in their beds |
+| Dashes for ropes and rails | A thin full line. Dashes mean hidden or assumed |
+| Events in even rows of cards, pastel ribbons, connectors with corners | True time, bands of hairlines, silence left empty |
+| Something invented to fill a gap | White paper, and “not described” |
+
+## What the scores mean
+
+The plates named under `references` set the scale. Our own sheets never do.
+
+| Score | The plate |
+| --- | --- |
+| 9 | Would be chosen before the reference |
+| 8 | Can hang beside it, and nobody asks which one is ours |
+| 7 | Could stand in an atlas from a good publisher. Somebody who knows the craft finds things to improve and nothing to be ashamed of |
+| 6 | A good illustration in a book |
+| 5 | A clear graphic for a web page |
+| 4 and less | A drawing for children, a slide, or a plate that cannot be read |
+
+Below 7 in any of the four scores the sheet is drawn again. A sign of a cartoon keeps craft below 7.
+
+## Look, and write down what is wrong
 
 ```sh
-node --version                         # 26 or later
-node tools/check.js --id <id>          # check a single sheet
-python3 tools/shots.py <id> --reader   # render plate + desktop + phone views (Chromium only)
-python3 tools/shots.py solar-whorl --reader --select "with=solar-cycle-timeline"
+python3 tools/shots.py <id> --reader                              # every edition, the quarters, desk and phone
+python3 tools/shots.py <id> --only plate --close 700,480,2.5      # the plate at zoom 2.5 with X,Y in the middle: arm’s length
+python3 tools/shots.py <id> --only plate --close 700,480,6        # under the glass
+python3 tools/shots.py <id> --reader --select "overlays=<id>"     # one layer; also journey=, visit=, event=, place=, with=
 ```
 
-**Never run `node tools/export.js` without `--plan`.** A full export writes ~18 GB.
+A `--crop` and the quarters only enlarge the plate at rest, so they show line and type and never the depth. The editions are `parchment`, `relief` and `ink`. For `journey=NAME#1-9`, visits and pairs of sheets see `--help`. Answer in writing, every round:
 
-## The job, step by step
+1. **Beside the real thing.** Lay the plate next to each reference at the same width, then a corner next to a corner. Which looks more serious? Which three things decide it?
+2. **Across the room.** What reads first? Is that what the plate is about? Does the base hold with everything else off?
+3. **At arm’s length, under the glass.** What is new at each step? Where does it only get bigger, blur or stay empty?
+4. **Truth of form.** Take five drawn things. How big is each by the scale? Is that so in the book, and in life?
+5. **Line, light and type.** Do heavy and thin lines mean something? Does all shading come from one side? Does any label touch another, sit on a line, or leave open which mark it names?
+6. **Layers.** Switch on each alone, each set, and everything. What becomes hard to read, in colour and in ink?
+7. **Ways.** Follow each main journey from stop to stop (`check-journeys.js --walk <id>`). Is every stop on its mark, on the right side of the river and the wall, and does each leg leave the right way?
+8. **Beside its siblings.** Three places on two plates: do they lie the same way from one another, on the same hill and the same shore? Can one tell from the plate alone which way it looks?
+9. **Measured.** Two lengths by the scale bar, or two gaps on the ruler. Does the book agree, or does the plate say that it is not to scale?
+10. **The book.** What would a careful reader say is missing or wrong?
+11. **The print.** At full size, from three metres and from thirty centimetres. Would you hang it?
 
-### 1. Read the verified sources and commission
+`review.js` finds collisions, small type, wrong geometry and forbidden content. Clear every `MUST FIX`. It cannot see whether a plate is any good.
 
-All literary facts live in `sources/<group>/` (see [docs/sources.md](../sources.md)):
+## Redraw
 
-- `manifest.json`, `citations.json`, `scenes.json`, `entities.json`, `geography.json`, `itineraries.json`, `chronology.json`, `structures.json`, optional `research.json`
-- `fitness.json` and `sheets/<sheet-id>.json` (the sheet’s tier, question, form, idea, and scoped record IDs)
-- The drawing commission in `.scratch/choose/<group>/<sheet>.md` when available. For a redraw after scratch cleanup, the accepted view and fitness record are the commission.
-
-Drawing code reads facts exclusively by ID through `tools/kit/source.js` and holds zero literary facts of its own. Where a place lies and when a thing happened are such facts: open the siblings of your sheet and take both from the [one ground](forms.md#one-ground) and the [one clock](forms.md#one-clock) of the book.
-
-### 2. Gather the evidence
-
-All literary research belongs to Stage 0–3 ([docs/algorithm.md](../algorithm.md)) and is stored in `sources/<group>/` before drawing begins. If a drawing needs a missing factual detail, request it via research (`$CORPUS/tools/look.py ask`) rather than inventing it.
-
-Rules for sources across the entire repository:
-
-- **Primary texts first:** Read the public-domain or legally owned primary edition directly whenever available, and cite printed edition + chapter/section (`Author, Title (Edition), Ch. 4`).
-- **Hard copyright and anti-leakage boundary (every public file):** Strictly **`<12` consecutive verbatim words** from any copyrighted work anywhere in JSON, JS, SVG, tests, or docs. Paraphrase all prose freshly. Never include private repository names, local filesystem paths, local ebook filenames, raw ebook/PDF files, copyrighted maps/images, or internal SHA-256 verification hashes.
-- **Secondary sources only when primary text is unavailable:** Corroborate across two sources, mark uncertainty explicitly, and never use unauthorized copies or scraped summary mills.
-- **Published maps of invented places** are in copyright: learn relative spatial relations from them and draw original vector geometry grounded in the text.
-
-### 3. Compose on the 1400 × 960 museum grid
-
-Block out the structure before details: frame margins (keep ≥14–16 units inside the border rule), title block, coordinate axes or projection box, key placement, and reading order. Inspect the bare layout first so major proportions are settled before polishing labels.
-
-### 4. Write a deterministic generator
-
-Commit the generator at `tools/generators/<group>/` (or `tools/generators/<id>.js`), built on [the drawing kit](../kit.md) helpers (`timelineSheet`, `landSheet`, `citySheet`, `cutawaySheet`, `genealogySheet`, `boardSheet`). Running the generator twice must produce identical bytes, and `node tools/check-sources.js --group <group>` verifies both source integrity and exact byte reproducibility.
-
-### 5. Build by tier standards
-
-- **Tier 1 (`timeline`):** Configure meaningful 2D axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`), 3-tier semantic zoom (`lod`/`minZoom` + density rug), and `place_ids[]` linkage for every located event.
-- **Tier 2 (`atlas`):** Keep resting base plates (`land`, `city`, `stars`, architectural `elevation`) strictly reference-only. Put world phenomena in `geography.overlays[]` and unbroken solo routes + `character_groups` in `books[].routes` / `passages.json`.
-- **Tier 3 (`relations`):** Build crisp museum-print pedigrees (`genealogy`) or character-relation/progression charts (`relations` / `genealogy:relations` / `diagram:board`) with clear zoom-1 connectivity.
-- **Tier 4 (`structure`):** Build canonical structural diagrams (magic systems, rank hierarchies, rosters, calendars, cosmologies, custody chains) in clean Folio / Obsidian / Ink typography. Zero speculative hypotheses.
-
-### 6. Look, and write down what is wrong
-
-```sh
-python3 tools/shots.py <id> --reader
-python3 tools/shots.py <id> --only plate --crop 0,0,700,480
-node tools/review.js <id> --all
-```
-
-Leave out `--styles` to render **all three stock styles** and every enlarged quarter. The IDs are `parchment`, `relief` and `ink`. The [names on the sheet](../styles.md) vary by form. On a timeline the same three are called Chronicle, Blueprint and Ink.
-
-Inspect the reader on desktop and phone, including the paired timeline and map, active routes and overlays. Use `--select 'journey=NAME#1'` for the first trip under that name. If a character leads several volumes, `--select 'visit=ID'` selects a particular stop by its full visit ID. Use the canonical ID in `place=ID`. Answer these ten questions in writing every round.
-
-1. **Five-second structure:** What structure, axis, or spatial layout reads first at framed-print distance (A3/A2/A1/24×36)?
-2. **Museum-print coherence:** Does the plate belong unmistakably to Mythograph’s shared archival visual language across all stock styles (including monochrome Ink), with zero storybook chiaroscuro, cartoon dioramas, or bespoke aesthetic drift?
-3. **Space and balance:** Where is there unmotivated empty canvas, and where is typography or geometry crowded?
-4. **Typographic legibility:** Do any labels touch, sit over a line, shrink below legible print/laptop size, or become ambiguous about which mark they name?
-5. **Traceability:** Can you follow every route, link, overlay, or progression cleanly from start to finish without visual tangles? Walk each main journey with `node tools/check-journeys.js --walk <id>` and the book: is every stop on the right mark, on the right side of the river and the wall, and does every leg leave the right way?
-6. **Canonical completeness and truth:** What would a careful reader of the book say is missing, inaccurate, or speculative? Are textual doubts kept out of the visual plate?
-7. **Tier compliance & layering:** On Tier 1 timelines, are 2D axes explicit, zoom tiers clean, and 100% of located events place-linked (`place_ids[]`)? On Tier 2 maps/cutaways, is the resting base plate strictly reference-only with toggleable `geography.overlays[]` and unbroken solo routes + `character_groups`?
-8. **Reader & side-by-side behavior:** Do selections, overlays, volume filters, and side-by-side timeline ↔ map highlights work cleanly on both desktop and phone?
-9. **Beside its siblings:** Put the plate next to every other one that shows the same places. Name three places on both: do they lie the same way from one another? Can a reader tell from the plate alone which way it looks?
-10. **Measured:** Take two lengths on the plate, two distances of the scale bar or two gaps on the ruler. Does the book agree, or does the plate say that it is not to scale? Are the places where the story stops most often named at rest?
-
-`review.js` checks collisions, type size (`≥11` at rest), road/river geometry, base-map cleanliness, speculative-content bans, and wording. Clear every `MUST FIX` finding before judging.
-
-### 7. Redraw
-
-Fix structural issues first, then typography, then fine linework:
+Large things first: the choice of the cut or the frame, then masses, line, type, detail.
 
 | If you see | Do this |
 | --- | --- |
-| Crowded resting timeline labels | Move chapter beats to `minZoom: 1.6` (`lod: 2`) and scene beats to `minZoom: 2.8` (`lod: 3`), keeping framed milestones + density rug clean at `1×`. |
-| Timeline events not highlighting the map | Attach `place_ids[]` via each event’s `scene_id` in `sources/<group>/scenes.json` so side-by-side reader sync highlights every stop. |
-| World phenomena cluttering or missing from a base plate | Keep the base plate strictly reference-only and move phenomena (currents, Canopy, fronts, barriers, zones) into toggleable `geography.overlays[]`. |
-| Protagonist split into chapter chunks or unrelated travellers bundled | Give the protagonist one unbroken route (`routes[0]`) per volume, solo routes for major companions/antagonists, and `character_groups` for parties/factions. |
-| Flat or oval coast / rectangular biomes | Project verified parent geometry (`tools/kit/map.js` or `tools/kit/terrain.js`); never smooth an oval or draw 4-corner forest boxes. |
-| Cutaway drifting into dark painted scenery or cartoon figures | Return to clean architectural cross-section geometry in the shared Folio / Blueprint / Ink styles with crisp hatches, measured levels, and zero resting story captions. |
-| A cutaway that puts places on another side than the plan | Choose its line on the plan, set `axes`, and place everything with `onSection` from `ground.json`. What does not lie along the line goes behind, into an inset, or off the plate. |
-| A stop on the wrong mark, or a leg that leaves the wrong way | Mend the visit, the bearing or `within_id` in the [sources](../sources.md#stops-legs-and-milestones), then draw again. Never move the pin alone. |
-| An overlay that covers what the book leaves clear | It is a claim like any other: give its edge a place that the book names, or leave the edge open. |
-| Places in the wrong direction or at the wrong distance | Mend `ground.json`, not the one plate, and draw every sheet that uses it again. |
-| Crossed lines on a genealogy or relations chart | Reorder columns/bands so linked characters sit side by side before adding bends; keep core cross-band ties visible at `1×` zoom. |
-| Speculative claims or hypothesis toggles appearing on a plate | Remove them from the sheet and view scope; keep doubts/riddles strictly archival in `sources/<group>/structures.json`. |
+| It looks like an illustration beside the reference | Take the first of your three reasons and mend that alone, everywhere. Then look again |
+| The base is dull without its layers | Work on the base: heights, light, water, cover, or the cut and its materials. More layers will not help |
+| A closer look brings nothing | Find out what is there: springs, soundings, joints, hours. Ask research. Never fill with texture |
+| The resting plate is crowded | Give the lesser names and parts a `minZoom`. Never make them smaller |
+| Places lie in the wrong direction or distance | Mend `ground.json` or the base, not the one plate, and draw every sheet that uses it again |
+| A cutaway puts a place on another side than the plan | Choose its line on the plan, and place everything with `onSection` |
+| A stop on the wrong mark, a leg that leaves the wrong way | Mend the visit, the bearing or `within_id` in [the sources](../sources.md#stops-legs-and-milestones), then draw again |
+| A layer that covers what the book leaves clear | Give its edge a place that the book names, or leave the edge open |
+| Events that leave the map dark | Give their scenes `place_ids[]` in `scenes.json` |
+| Crossing lines between people | Put those who are linked side by side before you bend a line |
 
-### 8. Write plain words
+## Plain words
 
-- **Title:** Clear archival subject name as the book uses it.
-- **Sheet note:** Aim under 120 words (`review.js` warns over 150). State what is shown, what the text fixes, and what is estimated.
-- **Item / visit / event notes:** Two or three crisp present-tense sentences under 45 words. No templated boilerplate (“X passes through Y during Z”).
-- **Locators:** Standard printed chapter/section citations (“Ch. 13–15”, “Book II, Ch. 4”).
-- **Typography:** Curly quotes (`’`, `“`, `”`), sentence-case headings, no exclamation marks, no workshop or UI-button jargon. Tell the whole story ([a companion, not a read-along](../algorithm.md#a-companion-not-a-read-along)).
+- The title is the name of the subject as the book uses it.
+- The note of a sheet has fewer than 120 words: what is shown, what the text fixes, what is borrowed from a real thing, what is estimated.
+- The note of a place, visit or event has two or three short sentences in the present tense, under 45 words, and says something that only this book says.
+- Chapters are cited as a printed book would (“Ch. 13–15”). Curly quotes, no exclamation marks, no words of the workshop or the screen.
+- The whole story is told: [a companion, not a read-along](../algorithm.md#a-companion-not-a-read-along).
 
-### 9. Register and verify
+## Register and verify
 
-1. Generate `data/<id>/` deterministically from `tools/generators/`, set `"standard": 3` and the canonical `"tier"` (`"timeline"`, `"atlas"`, `"relations"`, or `"structure"`), and set `data/<id>/STAGE` (`wip`, `beta`, or `live`).
-2. Register shared metadata (`data/works/<subject>.json`, `sources/<group>/manifest.json`, `sources/registry.json`, and `data/site.json` once all sheets pass Stage 6 verdicts; use `patches/<group>.json` in parallel waves).
-3. Never hand-edit `<!-- guide ... -->` blocks in `README.md` or `docs/` — refresh them with `node tools/guide.js` and verify with `node tools/guide.js --check`.
-4. Verify:
+1. The generator in `tools/generators/<group>/` writes `data/<id>/` and gives the same bytes every time. Set `standard`, `tier` and `STAGE`.
+2. Register the sheet in `data/works/<subject>.json`, `sources/<group>/manifest.json` and `sources/registry.json`. In parallel waves use `patches/<group>.json`.
+3. Run these for the sheet:
 
 ```sh
 node tools/check.js --id <id>
 node tools/review.js <id> --all
 node tools/check-sources.js --group <group>
-node tools/check-fitness.js --group <group>
+node tools/check-fitness.js --group <group>    # the choice, and the plan of the plate
 node tools/check-ground.js --sheet <id>        # a map, plan or cutaway: against the book, the ground and its siblings
 node tools/check-clock.js --sheet <id>         # a timeline: against its clock
 node tools/check-journeys.js --sheet <id>      # the stops of its main journeys, or the places of its milestones
-python3 tools/shots.py <id> --reader --select "journey=<name>"
 ```
 
-## When it is done
-
-- [ ] Sheet belongs to its exact canonical tier (`timeline`, `atlas`, `relations`, or `structure`) and carries zero speculative content (`epistemic_thread_ids`, `hypothesis_ids`, or `hypotheses`).
-- [ ] All stock styles (including monochrome Ink) read cleanly at framed-print and desktop/phone sizes.
-- [ ] Tier 1 timelines use explicit 2D multi-axis projections, 3-tier semantic zoom, and `place_ids[]` linkage for every located event.
-- [ ] Tier 2 maps and cutaways keep reference-only resting plates with dynamic `geography.overlays[]`, unbroken solo routes, and `character_groups`.
-- [ ] It agrees with every sibling that shows the same places or times, and says at rest which way it is cut or what its ruler measures.
-- [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, `check-fitness.js`, `check-ground.js --sheet`, `check-clock.js --sheet` and `check-journeys.js --sheet` pass.
-- [ ] An independent judge who did not draw the sheet has recorded an `accept` verdict verified by `node tools/check-verdicts.js <id>` ([verdicts/README.md](../../verdicts/README.md)).
+4. Somebody who did not draw it judges it, and [`check-verdicts.js`](../../verdicts/README.md) says `accept`.

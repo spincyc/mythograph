@@ -2,7 +2,7 @@
 
 **[Explore Mythograph](https://spincyc.github.io/mythograph/)** · [How a book becomes a set of sheets](docs/algorithm.md) · [Try the example atlas](https://spincyc.github.io/mythograph/examples/)
 
-Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph, and drawn in one coherent archival museum-print visual system: 2D multi-axis timelines, reference maps and architectural cutaways with toggleable overlays, genealogies and character relations, and canonical structural diagrams. Every mark leads back to its chapter. The same engine turns your own JSON maps into standalone offline readers or static web apps.
+Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph, and drawn as a set of plates: timelines, maps, sections of buildings and ships, family trees and diagrams, with layers that a reader lays over them. Every mark leads back to its chapter. The same engine turns your own JSON maps into standalone offline readers or static web apps.
 
 [![The Mythograph library: a large plate for each book, with its question](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 

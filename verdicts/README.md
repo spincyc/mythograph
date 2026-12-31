@@ -28,7 +28,7 @@ A file holds the `sheet` and its `rounds`, oldest first. Each round has these fi
 | `verdict` | `accept` or `return` |
 | `return_to` | `draw`, `choose`, `source` or `read`; `null` when accepted |
 
-A sheet is accepted when every score is 7 or more, their mean is 7.5 or more, and no fault misleads. The judge evaluates every plate against the unified archival museum-print standard ([docs/briefs/README.md](../docs/briefs/README.md)), the four-tier canonical hierarchy ([docs/briefs/forms.md](../docs/briefs/forms.md)), print/framing legibility across all stock styles (Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, and monochrome Ink), and zero speculative visuals. The checker refuses an `accept` below that bar. It also refuses one
+A sheet is accepted when every score is 7 or more, their mean is 7.5 or more, and no fault misleads. The judge lays the plate beside the real plates that its view names, and scores by [the scale that belongs to them](../docs/briefs/README.md#what-the-scores-mean), never by our other sheets. Rounds from before 2027 were scored without that comparison. They still say that a sheet may stand on the site, and nothing about how it would hang beside a real map. The checker refuses an `accept` below that bar. It also refuses one
 
 - that names no fault, for no picture is without a weakest thing,
 - with a caption that is not true, or a fault that is called false or wrong and is said not to mislead,

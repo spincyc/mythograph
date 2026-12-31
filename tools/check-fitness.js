@@ -4,6 +4,7 @@
 // counted here from the sources, so the file holds only judgements.
 //
 //   node tools/check-fitness.js --group coldfire          exits 1 when something is wrong
+//   node tools/check-fitness.js --group coldfire --plan   the same, and every admitted sheet has its plate planned
 //   node tools/check-fitness.js                           every group of sources/registry.json
 //   node tools/check-fitness.js --group coldfire --json   the counts as data
 //   node tools/check-fitness.js --group coldfire --draft  a first fitness.json from the views, to fill in
@@ -96,6 +97,32 @@ const someNames = shown => [...shown].map(r => r.record.name || r.record.label |
 const said = s => (s.match(/[\p{L}\d][\p{L}\d’'-]*/gu) || []).length;
 const wordCount = n => `${n} word${n === 1 ? "" : "s"}`;
 
+// The plan of a museum plate (docs/briefs/README.md): what it is measured against, what lies under
+// the layers, which layers there are, and what a closer look adds. The schema holds its shape.
+const LEAST_TAKE = 6;
+function planned(source, { plate, tier }, complain) {
+  const { references, layers, sets = [], depth, print } = plate, laid = new Set();
+  for (const r of references) if (said(r.take) < LEAST_TAKE) complain(`has the reference “${r.title}” and takes from it only “${r.take}”. Say in ${LEAST_TAKE} words or more what our plate has to do as well`);
+  if (tier === "atlas" && !plate.base.ids?.length) complain("has a base and does not name in ids the file it is computed from");
+  if (new Set(references.map(r => r.url)).size < 2) complain("is measured against one plate twice. Name two different ones");
+  for (const l of layers) {
+    if (laid.has(l.id)) complain(`has two layers “${l.id}”`);
+    laid.add(l.id);
+    if (!Object.keys(l).some(k => k.endsWith("_ids"))) complain(`has a layer “${l.id}” that names no records. Say with ids what it shows`);
+    evidence(source, l, text => complain(`has a layer “${l.id}” that ${text}`));
+  }
+  const names = new Set();
+  for (const s of sets) {
+    if (names.has(s.id)) complain(`has two sets “${s.id}”`);
+    names.add(s.id);
+    for (const id of s.layer_ids) if (!laid.has(id)) complain(`has a set “${s.id}” with the layer “${id}”, which it does not have. It has ${[...laid].join(", ")}`);
+  }
+  if (print.set_id && !names.has(print.set_id)) complain(`prints the set “${print.set_id}”, which it does not have`);
+  if (depth[0].from !== 1) complain(`says first what can be seen from zoom ${depth[0].from}. The first step is the whole plate, from 1`);
+  for (const [i, d] of depth.entries()) if (i && d.from <= depth[i - 1].from) complain(`has a step of depth from ${d.from} after one from ${depth[i - 1].from}. Each lies closer than the one before`);
+  for (const [i, d] of depth.entries()) if (depth.slice(0, i).some(b => [...words(b.shows)].join(" ") === [...words(d.shows)].join(" "))) complain(`shows the same from zoom ${d.from} as before: “${d.shows}”. A closer look adds something`);
+}
+
 // Who beats whom, followed through. Returns a ring of candidates, or null.
 function ring(pairs) {
   const below = Map.groupBy(pairs, p => p.better), state = new Map();
@@ -110,7 +137,7 @@ function ring(pairs) {
   return null;
 }
 
-function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_DIR } = {}) {
+function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_DIR, plan = false } = {}) {
   const file = path.join(sourcesDir, group, "fitness.json"), errors = [], notes = [];
   const say = text => errors.push(text);
   const report = { group, errors, notes, candidates: [], volumes: [] };
@@ -147,6 +174,9 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
         if (view.reader_question.trim() !== c.question.trim()) wrong("asks a different question in its view");
         if (!view.idea) wrong("has no idea written in its view");
         else if (said(view.idea) < LEAST_IDEA) wrong(`has an idea of ${wordCount(said(view.idea))} in its view: “${view.idea}”. Say what the picture looks like, in ${LEAST_IDEA} words or more`);
+        if (view.plate) planned(source, view, text => wrong(`${text} (plate, in its view)`));
+        else if (plan) wrong("has no plan of its plate. Write plate in its view: references, base, layers, depth and print");
+        if (plan && view.tier === "atlas" && !view.axes) wrong("does not say in its view which way it is cut (axes)");
       }
     } else if (view) wrong("is rejected but the group still has a view of it");
 
@@ -312,8 +342,9 @@ function print(r) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { group: { type: "string" }, json: { type: "boolean" }, draft: { type: "boolean" }, blind: { type: "boolean" }, key: { type: "boolean" }, help: { type: "boolean" } } });
-  if (values.help) return console.log("node tools/check-fitness.js [--group GROUP] [--json | --draft | --blind | --key]");
+  const { values } = parseArgs({ options: { group: { type: "string" }, json: { type: "boolean" }, draft: { type: "boolean" }, blind: { type: "boolean" }, key: { type: "boolean" }, plan: { type: "boolean" }, help: { type: "boolean" } } });
+  if (values.help) return console.log("node tools/check-fitness.js [--group GROUP] [--plan] [--json | --draft | --blind | --key]");
+  if (values.plan && !values.group) throw new Error("--plan needs --group. Most books are not planned yet.");
   const groups = values.group
     ? [values.group]
     : Object.entries(loadRegistry().groups)
@@ -329,7 +360,7 @@ function main() {
     const list = blind(values.group, JSON.parse(fs.readFileSync(path.join(SOURCES_DIR, values.group, "fitness.json"), "utf8")));
     return console.log(JSON.stringify(values.key ? Object.fromEntries(list.map(c => [c.letter, c.id])) : list.map(({ id, ...rest }) => rest), null, 1));
   }
-  const reports = groups.map(g => check(g));
+  const reports = groups.map(g => check(g, { plan: values.plan }));
   if (values.json) console.log(JSON.stringify(values.group ? reports[0] : reports, null, 2));
   else reports.forEach(print);
   if (reports.some(r => r.errors.length)) process.exitCode = 1;

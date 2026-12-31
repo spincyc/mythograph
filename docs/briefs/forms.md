@@ -1,89 +1,27 @@
-# The Four-Tier Canonical Form Guide
+# The forms
 
-Read [the Unified Museum-Print Visual Standard](README.md) first. This guide defines Mythograph’s **four-tier canonical artifact hierarchy** (strict production order), explains which chart form belongs to each tier, specifies museum-print layout rules on the shared **1400 × 960** grid (keeping ≥14–16 units clear inside the border rule, resting type ≥11 and primary labels ≥15), and documents how each form avoids common failure modes.
+Read [the museum plate](README.md) first. It says what every plate is made of: a base, layers, depth and a print. This page says what those four are on each form, and where each form goes wrong.
 
-For procedural helpers see [the drawing kit](../kit.md); for exact JSON fields see [map specifications](../maps.md); for the shared stock palettes see [docs/styles.md](../styles.md).
+All plates stand on one grid of **1400 × 960** units. Keep 16 units clear inside the border. Not everything below can be done with today’s tools: [the handoff](../handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) says what is missing and in which order it is built. The helpers are in [the drawing kit](../kit.md), the fields in [the map specifications](../maps.md), the palettes in [the styles](../styles.md).
 
-## Four-tier canonical hierarchy (strict production order)
+## Four tiers, in this order
 
-For repairs to a published set follow [step 5](../algorithm.md#5--draw).
+A new set is made from the first tier to the last. To repair a published set, follow [step 5](../algorithm.md#5--draw).
 
-Every book produces strictly non-speculative canonical sheets in Tier 1 → Tier 4 order. **`"speculative"` visuals are disallowed**; textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `sources/<group>/structures.json`.
+| Tier | `tier` | What it holds | Forms |
+| --- | --- | --- | --- |
+| 1 | `timeline` | When everything happens, where, and to whom. It leads for every work with four events or more | [Timeline](#timeline) |
+| 2 | `atlas` | Where everything is | [Map](#map), [city map](#city-map), [star chart](#star-chart), [cutaway](#cutaway), [phases](#phases) |
+| 3 | `relations` | Who belongs to whom, and how that changes | [Family tree and relations](#family-tree) |
+| 4 | `structure` | How a thing in the book works: a rule of magic, an order of ranks, a crew, a calendar, the hands an object passes through | [Board](#board) |
 
-| Tier | `tier` value | Artifact class | Chart forms | Styles | Production order |
-| --- | --- | --- | --- | --- | --- |
-| **Tier 1** | `"timeline"` | **2D Multi-Axis Zoom-Resolution Timelines** | [Timeline](#timeline) (`timeline`) | Chronicle · Blueprint · Ink | **Always first** (required lead sheet for works with ≥4 chronology events) |
-| **Tier 2** | `"atlas"` | **Maps, City Plans, Cutaways & Spatial Diagrams** | [Map](#map) (`land`), [City map](#city-map) (`land` + `survey: true`), [Star chart](#star-chart) (`stars`), [Cutaway](#cutaway) (`elevation`), [Phases](#phases) (`land` + `phases`) | Parchment / Folio · Relief / Blueprint / Survey · Ink | **Second** (paired side-by-side with Tier 1 timelines) |
-| **Tier 3** | `"relations"` | **Genealogies, Character Relations & Progressions** | [Family tree & Relations](#family-tree) (`genealogy`, `relations`, `genealogy:relations`, `diagram:board`) | Pedigree / Folio · Obsidian · Ink | **Third** |
-| **Tier 4** | `"structure"` | **Canonical Structural Systems of Works** | [Structural board](#board) (`diagram:board` or structured archetypes) | Folio · Obsidian · Ink | **Fourth** |
-
----
-
-## Tier 1 — Timeline
-
-<a id="timeline"></a>
-
-**First in a new set** for any work with chronology (`≥4` events). A Tier 1 timeline is an analytical, print-grade 2D coordinate chart in the shared **Chronicle**, **Blueprint**, and **Ink** styles — **never** an axis-less painted scene (`picture` mode is retired).
-
-### Multi-axis 2D projections
-
-Expose as many meaningful 2D axes as fit the work via `geography.dynamic.projections`, `projectionLabels`, `tracks`, and `theaters`:
-
-| Projection ID | Axes | Best for |
-| --- | --- | --- |
-| `story` | Story Time × Worlds / Realms / Tracks | Multi-realm epics, deep-time histories, parallel subplots |
-| `reading-2d` / `reading` | Story Time × Reading Order | Flashbacks, frame narratives, nested accounts, nonlinear books |
-| `theaters` | Story Time × Geographic Theaters | Multi-continent or multi-planet campaigns |
-| `volumes` | Story Time × Volumes / Books | Multi-volume series and prequels/sequels |
-| `characters` | Story Time × Characters / Parties | Ensemble narratives and converging lifelines |
-| `dual` / `curve-2d` | Coupled dual clocks or dilation curves | Time dilation, parallel worlds running at different rates |
-
-Choose the base `archetype` (`chronicle`, `braid`, `clock`, `warp`, or `cycle`) to match the primary temporal geometry of the text.
-
-### Progressive 3-tier semantic zoom resolution
-
-Design every Tier 1 timeline so it reads cleanly both as a framed print and under deep interactive zoom using `lod` (`0..4`) and `minZoom`:
-
-| Zoom tier | Magnification | What renders |
-| --- | --- | --- |
-| **Print overview** | `1×` | Major structural milestones (`major: true`, `minZoom: 1`), era/track bands, axis ticks, major causal/temporal links, and a subtle **density rug** showing full event cadence without text clutter |
-| **Chapter / arc resolution** | `1.6×` | Chapter and arc turning points (`minZoom: 1.5–1.8`), secondary spans, and mid-tier causal links |
-| **Full scene resolution** | `2.8×+` | Complete scene-level chronology (`minZoom: 2.6–3.0`), fine beat labels, and full cross-links |
-
-### Linkage for every located event (`place_ids[]`) & side-by-side map sync
-
-Account for every event. When the book places a scene, carry every canonical `place_ids[]` entry from its `scene_id` in `sources/<group>/scenes.json` via `tools/kit/source.js`. If the scene is unlocated, explain why in `no_place`. A location named only in the text can be recorded under `other_places`. Check these exceptions against the book and report them separately. Never assign an invented map pin to a reflection or an editorial appendix. In Mythograph’s side-by-side reader view, hovering or selecting a linked timeline event highlights its location(s) on the paired Tier 2 map(s) while keeping pan and zoom completely independent on both panes.
-
-### One clock
-
-<a id="one-clock"></a>
-
-A ruler is a promise that equal lengths are equal times. Few books keep it: most have a stretch with dates, a stretch told in days, and a stretch where only the order is known.
-
-- **Say what is measured.** Each era in `chronology.json` has a `clock`: `years`, `days`, `hours`, or `order`. The view gives `axis_title`, the same in plain words, and the generator passes it on as `geography.axis.measures`, which prints it in the key at rest: “Days of the journey”, or “In order, not to scale”.
-- **No length without a measure.** Where the clock is `order`, no gap and no bar says how long anything took. Give the span its `duration` in words, and call the bars in the key what they are, with `key_labels.span`.
-- **A tick is a fact.** Every mark on the ruler stands in `axis_marks` of the view with `refs`. A year typed into a generator is a year nobody checked. Do not turn a chapter number or the order of volumes into years.
-- **One happening, one time.** A milestone at rest stands among the scenes it `covers`.
-
-`node tools/check-clock.js --sheet <sheet>` holds the plate to this.
-
-**Build with:** [`timelineSheet`](../kit.md#sheetstimelinejs) (`standard: 3`, `tier: "timeline"`).
-
-**Goes wrong as:** axis-less painted timelines (`picture` mode); resting `1×` label pile-ups instead of 3-tier semantic zoom; events missing `place_ids[]`; dates running against axis order; a ruler that looks like years and counts chapters; a bar for ten years shorter than a bar for one summer; links slicing across event labels; speculative alternate-theory timelines.
+**Nothing speculative is drawn.** Doubts, riddles, `epistemic_threads` and `hypotheses` stay in `sources/<group>/structures.json`. The tier `"speculative"` does not exist.
 
 ---
 
-## Tier 2 — Atlas (Maps, City Plans, Cutaways & Spatial Diagrams)
-
-Every Tier 2 plate uses Mythograph’s shared archival museum-print styles (**Parchment / Relief / Survey / Folio / Blueprint / Ink**) and follows one strict architectural rule:
-
-> **Strictly reference-only base plates + dynamic `geography.overlays[]` + dynamic solo character routes & `character_groups`.**
-
-At rest, a Tier 2 plate renders **only the reference geography or architecture**. Never bake character paths, custody tracks, story-moment vignettes/cartoon figures, `warning`/event callouts, or route `owners` (`K.belongs`) onto a base map.
+## What all plates of a book share
 
 ### One ground
-
-<a id="one-ground"></a>
 
 All the maps, plans and cutaways of a book are pictures of one ground. A reader opens them side by side, so a town that lies north on one and beside the lake on the other makes both worthless.
 
@@ -107,127 +45,211 @@ All the maps, plans and cutaways of a book are pictures of one ground. A reader 
 
 **A guess looks like one.** A place that no record places stands under `estimates`. The note names what is a guess: “unnamed lanes are estimated” is false when most of the named places are.
 
-### Toggleable world overlays (`geography.overlays[]`)
+### One base
 
-Layer canonical world phenomena — such as Earth-Fae currents, the Forest Canopy, storm fronts, political borders, magical barriers, or seismic fault zones — as toggleable overlays in `geography.overlays[]` (`kind`: `current`, `barrier`, `fault`, `front`, `zone`, `route`, `annotation`; each with `id`, `label`, `note`, `defaultOn`, optional `lines`, `polygons`, `markers`). Readers can toggle each phenomenon cleanly on or off over the reference plate without polluting the base map.
+The ground says where the places are. The base says what lies there. For each world it is one file, `tools/generators/<group>/base/<world>.json`, and holds only what somebody measured or had to decide, each with its `basis`:
 
-### Unbroken solo character paths & `character_groups`
+- the coast, the lakes and the courses of the named rivers;
+- spot heights, and the lines of the ridges, valleys and cliffs;
+- soundings and the edge of the shoals;
+- what covers the ground: rock, wood, marsh, sand, tilled land;
+- roads, walls and built ground.
 
-Lead every volume in `books[].routes` with **one unbroken protagonist route** (`routes[0]`) tracing their full arc across the sheet, followed by individual solo routes for each major companion or antagonist, plus `members`-backed `character_groups` for traveling companies or factions. Never split one protagonist into partial chapter-chunk sub-routes (“Part I”, “Act II”), and never bundle separate travellers into grab-bag routes. Use `passages.json` to follow drawn roads/rivers/coasts and record narrative cuts cleanly with `break`.
+**Everything else is computed from it:** the model of heights, and from that the shading, the contours, the small streams, the lines of equal depth, the slope and the edge of each wood. Then a hill has the same height and the same flank on the map, on the enlarged plan and in the section. The ground line of a section is cut from the model along its line, and is never drawn by eye.
+
+- A real place takes its heights and coast from a survey in the public domain, named in `basis`.
+- An invented place is modelled the way land forms. Water runs downhill and joins, valleys widen toward the sea, coasts are steep where the ridges meet them and low where the rivers do. Then the book corrects it: what the text calls steep, bare, wooded or in sight of something is so on the model.
+- A building or a ship has a base as well: one table of levels, lengths and thicknesses in the measure of the book, with the source of each number. Every section, plan and inset of it reads that table.
+- A change to the base changes every plate that uses it. They are all looked at again.
+
+### One clock
+
+A ruler is a promise that equal lengths are equal times. Few books keep it: most have a stretch with dates, a stretch told in days, and a stretch where only the order is known.
+
+- **Say what is measured.** Each era in `chronology.json` has a `clock`: `years`, `days`, `hours`, or `order`. The view gives `axis_title`, the same in plain words, and the generator passes it on as `geography.axis.measures`, which prints it in the key at rest: “Days of the journey”, or “In order, not to scale”.
+- **One scale, or say so.** Eras with the same clock have the same length for a day. Where one must be wider, its own scale is printed under its name, and the change is drawn as a break in the ruler.
+- **No length without a measure.** Where the clock is `order`, no gap and no bar says how long anything took. Give the span its `duration` in words, and call the bars in the key what they are, with `key_labels.span`.
+- **A tick is a fact.** Every mark on the ruler stands in `axis_marks` of the view with `refs`. A year typed into a generator is a year nobody checked. Do not turn a chapter number or the order of volumes into years. The days between two proved dates may be counted by the calendar.
+- **One happening, one time.** A milestone at rest stands among the scenes it `covers`.
+
+`node tools/check-clock.js --sheet <sheet>` holds the plate to this.
+
+### Layers over the base
+
+<a id="layers"></a>
+
+The base is what is there before anybody arrives. Everything that happens lies in a layer above it, and all layers are off at rest.
+
+- **Phenomena** are `geography.overlays[]`: a current, a tide, a front, a border, a barrier, a line of sight, a fault. `kind` is one of `current`, `barrier`, `fault`, `front`, `zone`, `route` or `annotation`, and each has an `id`, a `label` and a `note`. An overlay is a claim like any other: give its edge a place that the book names, or leave the edge open.
+- **Journeys** are `books[].routes`. The first of a volume is the whole way of the one who carries it, unbroken. Then come the others, one route each, and `character_groups` for those who travel together. Never cut one person’s way into parts, and never bundle strangers. `passages.json` leads each leg along the roads, stairs and coasts that are drawn, and marks a gap in the telling with `break`.
+- **Sets** open several layers at once, because together they tell something: the first day ashore, the treasure and its bearings, the siege from both sides. The view lists them in `plate.sets`. A set has a name a reader understands and no more than about five layers.
+- The same layer has the same `id`, colour and line on every plate of the book, so that it can be followed from the timeline to the map and into the building.
+- Two layers that will be on together must stay apart in black ink too: give each its own line or hatching, not only its own colour.
+
+---
+
+## Tier 1
+
+### Timeline
+
+A chart of time that can be measured, drawn like the charts of Priestley, Minard and Marey. Time runs from left to right.
+
+**Base.** The ruler with its true calendar: years, months, days or hours, with a fine line carried through the whole plate at the main divisions. The lanes: the places of the story, in the order in which they lie on the ground, or the lives, the volumes or the parties. Then whatever the sky and the season give and research has proved: day and night, the moon, the tide, winter. These are quiet tones and hairlines behind everything else.
+
+**Layers.** Each person as one line that moves from lane to lane as they travel, and meets the others where they meet. What leads to what. How long things last. Who knows what, and since when. The hands an object passes through.
+
+**Depth.**
+
+| From | What can be read |
+| --- | --- |
+| 1 | The shape of the whole story: the lanes, the great turns by name, and one fine stroke for every event there is, so that the rush and the silence of the telling can be seen |
+| about 1.6 | The chapters and arcs by name, and the lesser spans |
+| about 2.8 | Every scene with its date or hour, its place and who is there |
+
+**Views.** Offer the axes that show something, in `geography.dynamic.projections`: `story` (time by world or track), `theaters` (time by place), `characters` (time by life), `volumes`, `reading-2d` (time by the order of telling), `dual` or `curve-2d` (two clocks). Lead with places when the story moves, with lives when it spans generations, and with the order of telling when the book is told out of order.
+
+**Every located event names its places.** Carry all `place_ids[]` of its scene in `scenes.json` through `tools/kit/source.js`, so that the map beside it lights up. If a scene has no place, say why in `no_place`. A place that is only named goes under `other_places`. Never give a reflection or an appendix a pin.
+
+**Craft.** The ruler and the lines carry the plate, and boxes do not. A lane is a pair of hairlines or a quiet tone, not a coloured ribbon. A connection is a thin line that is lighter than the names. Signs are few, small and drawn with the pen: a stroke, a ring, a cross. Names stand on the paper without a halo, in one family of type with clear steps of size.
+
+**Build with** [`timelineSheet`](../kit.md#sheetstimelinejs).
+
+**Goes wrong as:** rounded tracks and pastel ribbons, like the plan of an underground line; bars with caps, like the plan of a project; a ruler with no dates; one summer drawn longer than ten years without a word; a lane whose height means nothing; a plate at rest that is empty, or so full that nothing leads; dates that run against the axis; lines through names.
+
+---
+
+## Tier 2
+
+At rest every plate of this tier shows only what is there. No way of a person, no scene, no figure acting, no caption of an event, and no part that belongs to one journey (`K.belongs`).
 
 ### Map
 
-<a id="map"></a>
+**Use it** when land, sea, roads and distances shape the work (`chart: "land"`). Draw it as a survey office would.
 
-**Use it** when geography, terrain, seas, roads, and distances shape the work (`chart: "land"`, `tier: "atlas"`).
+**Base.** Relief from the model of heights, lit from the north-west, with contours or hachures over it. Water as it runs. The sea floor as far as it is known: shallows, lines of equal depth, soundings. Cover shown by tone and fine texture with a natural edge. Roads and settlements in the size they have. The frame carries the grid, the scale and north.
 
-- **Compose:** Fit the primary geography cleanly across the 1400 × 960 frame. Keep `flat` and `conic` projections north-up when using `geography.compass`; use `polar: true` for polar projections. For invented lands without compass orientation in the text, omit the compass and scale bar and explain why in `note`. Use `panels` for multi-scale insets; give another world or off-map realm a framed inset rather than standing it in open sea.
-- **Real ground:** Project public-domain Natural Earth vectors via `tools/kit/map.js` (`flat`, `conic`, `polar`, `globe`) and place towns from cited gazetteer `real_geo` coordinates in the sources, never from numbers in the generator.
-- **Invented ground:** Take every position from the [one ground](#one-ground), which holds the bearings and distances of the book. Turn travel times into distances with one stated pace, and compare them. Sculpt plausible coasts, deltas, ranges, and rivers with `tools/kit/terrain.js`; mark conjectured positions as `estimates`.
-- **Zoom first, split last:** Do not split a world map into regional `land` maps when camera zoom (`<= 4×`, backed by `5600 × 3840` HD relief and 3-tier vector LOD) already shows the theater cleanly. Add a second spatial sheet only for: (1) an urban street plan (`survey: true`, ≥4× scale), (2) an architectural `elevation` cutaway, (3) a distinct geological epoch or sunken landmass, (4) a single settlement holding >40% of a volume’s protagonist stops across ≥12 places, or (5) a tiny precinct exceeding `>6×` parent polygon resolution.
-- **Coastline inheritance:** Any justified sub-regional map must crop and affine-project verified polygons from its parent `land.json` — never smooth a sparse oval into a floating blob coast or draw 4-corner rectangular forest/desert patches.
+**Layers.** Journeys, parties, fronts, currents, borders, what can be seen from where, weather.
 
-**Sizes:** Country/sea titles 18–30; ranges/rivers/regions 12–18 (`along` curve when helpful); 3–8 `major` settlements; 12–40 standard settlements; zoom-gated landmarks in `places.details` (`minZoom: 1.5–2.5`); 4–8 `places.regions`; resting type ≥11 (≥15 for primary labels).
+**Depth.**
 
-**Goes wrong as:** baked character routes or event captions on the resting plate; oval floating coastlines or 4-corner rectangular biomes; duplicate regional sheets for zoomable theaters; fractured protagonist sub-routes; straight-line journeys crossing open sea; unlabelled estimates.
+| From | What can be read |
+| --- | --- |
+| 1 | The mass of the land: ranges, valleys, coast, main rivers, the great names |
+| 2 to 3 | Contours with their heights, side valleys, paths, soundings, the edges of the woods, every named place |
+| 6 and more | Single buildings, springs, cliffs, rocks awash, fords, spot heights, small names. The coast and the rivers gain bends that were not there before |
+
+**Real ground.** Take the coast and rivers from Natural Earth or a better public survey with `tools/kit/map.js` (`flat`, `conic`, `polar`, `globe`), heights from a public elevation model, and towns from the gazetteer positions in `real_geo` of the sources. Never type them into a generator.
+
+**Invented ground.** Positions come from [the ground](#one-ground), everything else from [the base](#one-base). Turn travel times into distances with one stated pace and compare them. Find a real landscape of the same rock, climate and size, look at how it was surveyed, and name it under `references`. If the book never says where north is, draw no compass and no scale bar, and say why in the `note`.
+
+**Zoom first, split last.** A second map earns its place when it changes the kind of picture: a street plan at four times the scale or more, a cutaway, another age of the land, or one settlement that holds more than two fifths of the main journey at twelve places or more. A map of a region takes its coast and its base from the parent. A small area at a larger scale, another world or a dream goes into a framed inset (`panels`), never into the open sea.
+
+**Sizes.** Countries and seas 18 to 30 units; ranges, rivers and regions 12 to 18, set along the thing they name; primary names 15 and more; nothing at rest under 11.
+
+**Goes wrong as:** rows of little mountains and little trees; one patch of every kind of country on a small island; hills that no water has touched; a coast like the edge of a biscuit; a glow or rings round the shore; blank ground between the names; ships, monsters and a large compass to fill the sea; an unmarked guess; a way straight across a bay.
 
 ### City map
 
-<a id="city-map"></a>
+**Use it** when streets, gates, bridges and walking distances govern the story (`survey: true`, `layout: "urban"`). The measure is Nolli’s plan of Rome: the built ground is dark, and streets, courts and great rooms are light and can be walked through.
 
-**Use it** when streets, gates, bridges, quarters, and walking distances govern the story (`chart: "land"`, `survey: true`, `layout: "urban"`, `tier: "atlas"`).
+- **Base.** The river, the walls and gates, the main streets, then the blocks. Fixed by the book first, grown with [`citySheet`](../kit.md#sheetscityjs) afterwards, on ground that has slopes. Say which streets are invented.
+- **Layers.** Journeys through the gates and over the bridges, quarters and their lords, a fire, a siege, day and night.
+- **Depth.** Quarters and the great buildings; then blocks, streets and squares by name; then single houses, courts, stairs, wells and the plans of the great rooms.
+- No tool sees a way that goes through a wall on a plan without a coast. Follow each journey by eye.
 
-- Draw the river, walls, gates, and primary arterial streets first; grow invented city blocks cleanly with [`citySheet`](../kit.md#sheetscityjs) and state which elements are text-fixed vs. reconstructed in `note`.
-- Follow the exact same reference-only base plate + dynamic `geography.overlays[]` + solo route / `character_groups` rules as continental maps. Route every journey through gates and across bridges, never through masonry walls. No tool sees this yet on a plan without a coast: follow each journey by eye.
-- Keep `night: true` only when a city’s lighting is explicitly part of its architectural survey; stay within the shared stock styles.
-
-**Goes wrong as:** identical bent grids; streets ending at rivers without bridges; walls with no gate where a road enters; baked character trails or story captions on the base plan.
+**Goes wrong as:** the same bent grid everywhere; streets that end at a river without a bridge; walls without a gate where a road enters; roofs drawn as toys.
 
 ### Star chart
 
-<a id="star-chart"></a>
+**Use it** for travel between worlds and stations (`chart: "stars"`), drawn like a plate of a printed star atlas: magnitudes by the size of a disc, orbits as true ellipses to a stated scale, a grid that can be read.
 
-**Use it** for travel between worlds, orbital systems, or stellar sectors (`chart: "stars"`, `tier: "atlas"`).
-
-- Arrange systems so spatial hierarchy (core, rim, jump corridors, orbital zones) reads immediately. Use `bodies`, `orbits`, `belts`, `lanes`, and optional `geography.overlays[]` (e.g. jump-gate networks, imperial borders) cleanly within the shared stock styles.
-- Keep resting star plates strictly reference-only and layer vessel/character voyages dynamically through `books[].routes`.
+- **Base.** Bodies, orbits, belts, lanes and the grid. No glow and no painted nebula where the book has none.
+- **Layers.** Voyages, borders, gates, what light has already arrived.
+- **Depth.** Systems; then worlds with their orbits and periods; then moons, stations and landing places.
 
 ### Cutaway
 
-<a id="cutaway"></a>
+**Use it** for a building, a ship, a mine, a tower or a mountain that is lived in (`chart: "elevation"`). It is a **measured section**: a formal drawing that a shipwright or an architect could build from, as far as the book lets us know the thing. It is no doll’s house with the front off.
 
-**Use it** for architectural buildings, castles, ships, stations, towers, mines, caverns, or vertically layered structural spaces (`chart: "elevation"`, `tier: "atlas"`).
+**Choose the line first.** A section can show only what lies along one line. Lay a ruler on the plan of the same places and choose the line that passes through the most of what matters. Then `across` is that way, and the places stand on the plate in the order in which the line meets them.
 
-- **Choose the line first.** A section can show only what lies along one line. Lay a ruler on the plan of the same places and choose the line that passes through the most of what matters, such as from the hills through the town to the harbor. Then `across` is that way, and the places stand on the plate in the order in which the line meets them.
-- **What lies off the line** has three honest places: behind the cut, smaller and higher; in an inset; or not on this plate. It never moves along the line to fill a gap. Two places at right angles to the line stand close together on it, however far apart they are.
-- **When no line will do,** because the places lie all around, a cutaway is the wrong form. Draw the plan, or cut one building.
-- **Spread, never swap.** Give a crowded stretch more room with `even` in `onSection`. It changes distances, which a section need not keep, and never the order.
-- **Unified museum-print cutaway craft:** Render clean, legible architectural cross-sections in Mythograph’s shared **Folio**, **Blueprint**, and **Ink** styles — measured walls, decks, shafts, chambers, foundations, architectural hatches (`brick`, `diagonal`, `cross`, `horizontal`, `wave`), altitude axes or scale rules where the text fixes heights, and optional toggleable `geography.overlays[]` (e.g. airflow, light shafts, magical currents, siege breaches).
-- **Zero resting story captions is valid and preferred:** Like base maps, a clean Tier 2 architectural cutaway does not require baked story captions at rest; dynamic character routes (`books[].routes` routed through doorways and stairs via `passages.json`) and `overlays` carry the narrative movement cleanly.
-- **Retired approaches:** Do **not** build dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), cartoon `cast.js`/`folk.js` character dioramas, copy-pasted stick creatures, lollipop trees, or sawtooth zigzags.
+- What lies off the line has three honest places: behind the cut, drawn thinner; in an inset; or not on this plate. It never moves along the line to fill a gap.
+- When no line will do, because the places lie all around, a cutaway is the wrong form. Draw the plan, or cut one building.
+- `even` in `onSection` gives a crowded stretch more room. It changes distances and never the order, and the plate then says that it is not to scale.
 
-**Build with:** [`cutawaySheet`](../kit.md#sheetscutawayjs), `tools/kit/ground.js`, `tools/kit/shapes.js`, and `tools/kit/buildings.js` (keep plate under 320 KiB).
+**Base.** One true scale for everything, from the [table of measures](#one-base).
 
-**Goes wrong as:** places strung out by story or by looks, so that the section puts the lake on the side where the plan has the town; no word of which way it is cut; a drawn compass on a plate whose places keep no direction.
+| What | How it is drawn |
+| --- | --- |
+| Cut through: walls, hull, decks, vaults, rock, earth | The heaviest line, and the body filled dark or hatched after its material |
+| Beyond the cut: doors, stairs, far walls, rigging | Medium and thin lines, lighter with distance |
+| Known to be there but hidden | Thin broken line |
+| Assumed, because no record gives it | Thin outline with no material, and the word “assumed” in the key |
+| Ground | The profile cut from the model of heights, with its soil and rock |
+| Around it | A datum with levels, a scale bar, the main measures, a small plan with the line A–A′, and rooms named or numbered to a key |
+
+The paper behind the drawing is plain. The sky is empty paper, and the sea is a waterline with a quiet tone below it.
+
+**Layers.** Who is where and how they move. What happened in which room. Air, water, fire, smoke, light. Stores and arms. The building before and after.
+
+**Depth.**
+
+| From | What can be read |
+| --- | --- |
+| 1 | The mass in its true proportion, the cut, the levels and the main rooms |
+| 2 to 3 | How it is built: frames, beams, courses of stone, treads, doors, the furniture the book names, all to scale |
+| 6 and more | Joints, ironwork, ropes and blocks, tools, the numbers of every measure |
+
+**Real things.** Before the first line, find how such a thing was really built: the draught of a ship of that tonnage and year, the survey of a house of that kind. Its sizes go into the sources through `look.py ask`, with where they come from. Then every object is drawn from its measures. A chair is as high as a chair, and a door lets a person through.
+
+**A cutaway needs no story captions.** The journeys and layers tell what happened. If it has one, the caption stands within 120 units of its place or has a leader.
+
+**Build with** [`cutawaySheet`](../kit.md#sheetscutawayjs), `tools/kit/ground.js` and the pens of `tools/kit/paths.js`. The plate may weigh 320 KiB.
+
+**Goes wrong as:** one outline round everything; flat brown earth; furniture as signs, a bed the size of a gun; empty rooms with a name in them; stairs like a saw; a sky with clouds or stains; battlements, pines and pointed windows put in for mood; a thing in the wrong order along the cut; no word of which way it is cut.
 
 ### Phases
 
-<a id="phases"></a>
-
-**Use it** when one fixed architectural or geographic plan changes across 3–6 dated stages — a siege, battle, fire, or flood (`chart: "land"`, `phases`, `tier: "atlas"`).
-
-- Repeat one identical base plan across 3–6 windows via [`phasesSheet`](../kit.md#sheetsphasesjs). Give each stage a date/locator and draw only what changes; keep losses permanent in subsequent frames; distinguish sides by both colour and line treatment so monochrome Ink stays crystal clear.
+**Use it** when one place changes over three to six dated stages, such as a siege or a flood (`chart: "land"`, `phases`). Repeat one base in every window with [`phasesSheet`](../kit.md#sheetsphasesjs) and draw only what changes. What is lost stays lost. Sides differ by line and hatching as well as colour. The measure is the plate of a military atlas.
 
 ---
 
-## Tier 3 — Relations (Genealogies, Character Relations & Progressions)
+## Tier 3
+
+### Family tree and relations
 
 <a id="family-tree"></a>
 
-**Third in production order** (`tier: "relations"`). Covers both canonical bloodline pedigrees and non-blood character networks, faction allegiances, oaths, offices, and character/group progressions across volumes — all rendered in Mythograph’s shared **Pedigree / Folio**, **Obsidian**, and **Ink** styles.
-
-### Two Tier 3 forms
-
-| Form | `form` value | When to use | Lineage check |
+| Form | `form` | When | Floor |
 | --- | --- | --- | --- |
-| **Bloodline pedigree** | `"genealogy"` (or `"genealogy:bands"`, `"genealogy:facing"`, `"genealogy:fan"`) | Descent, marriage, adoption, succession, cloning, or canonical identity transfer drives the work | Enforces the **≥60% lineage floor** (`tools/review/lineage.js` — descent, marriage, adoption, succession, copying, canonical identity transfer) |
-| **Character relations & progressions** | `"relations"`, `"genealogy:relations"`, or `"diagram:board"` | Oaths, patronage, faction membership, institutional offices, rivalries, alliances, or character/group role shifts across volumes | **Not restricted to the blood-only 60% floor** — tracks canonical social, political, and progression ties cleanly |
+| Pedigree | `"genealogy"`, or with `:bands`, `:facing`, `:fan` | Descent, marriage, adoption or succession drives the work | At least 60% of the ties pass on life or self (`tools/review/lineage.js`) |
+| Relations | `"relations"`, `"genealogy:relations"`, `"diagram:board"` | Oaths, patronage, faction, office, rivalry, and how they change | None |
 
-### Composition and legibility rules
+The measure is the engraved pedigree. The names do the work, the lines are thin and exact, and the order of the generations can be seen from across the room.
 
-- **Clear archival hierarchy:** Order generations top-to-bottom on pedigrees (`bands`, `facing`, or `fan` compositions in [`genealogySheet`](../kit.md#sheetsgenealogyjs)), or group by faction/era/progression stage on relation plates. Place linked individuals adjacent to minimize crossings (aim `<1` crossing per 10 people).
-- **Zoom-1 connectivity:** Keep primary cross-band ties visible at `1×` zoom so bands never look visually severed; reserve minor secondary ties for selection focus or closer zoom.
-- **Consistent museum typography:** Keep cards legible (resting type ≥11, anchor figures highlighted with `solid: true` and `size: 13–16`), unify couples with `unions`, track aliases/titles/masks on one card via `forms` (or co-hosted pairs via `capsule`), and use `certainty` (`canonical`, `inferred`, `disputed`, `false-belief`) faithfully — never speculative hypothesis branches.
-- **Tours:** Auto-registered node stops let `books[].routes` trace a lineage, succession, or character progression through the sheet.
+- **Base.** The people in their generations or parties, and descent and marriage. A name stands on the paper. A box round it has to mean something, such as a ruler or one who carries the book.
+- **Layers.** Each kind of tie that is not blood: oath, debt, love, service, killing. How the party stands in each volume.
+- **Depth.** The houses and the main names; then dates, titles and masks; then the ground for every tie.
+- Order generations from top to bottom, or group by faction. Put linked people side by side; aim at less than one crossing for ten people. Couples share one mark (`unions`). A person has one place, and other names stand there too (`forms`, `capsule`).
+- The ties between bands can be seen at zoom 1, and more than half of all ties can.
+- `certainty` follows the sources: `canonical`, `inferred`, `disputed`, `false-belief`.
 
-**Goes wrong as:** severed lower bands with >50% of ties hidden behind `minZoom > 1`; lines running through cards or words; a non-blood cast mislabelled as bare `form: "genealogy"` instead of `relations`; one person duplicated across two cards instead of `forms`; ungrounded speculation.
+**Goes wrong as:** an organisation chart with cards and shadows; bands that hang apart because their ties are hidden; lines through names; one person on two cards; a company of friends called a family.
 
 ---
 
-## Tier 4 — Structure (Canonical Structural Systems)
+## Tier 4
 
-<a id="board"></a>
+### Board
 
-**Fourth in production order** (`tier: "structure"`). Strictly non-speculative structural systems explicitly grounded in the primary text, rendered in Mythograph’s shared **Folio**, **Obsidian**, and **Ink** styles.
+**Use it** for a thing in the book that has an order of its own: the rules of a magic and what they cost, ranks and who holds them, a crew of eight or more with its losses, a calendar, five realms or more in their stated relation, the hands through which a sword passes, each with its chapter. The measure is the scientific plate, on which position always means something.
 
-### What belongs in Tier 4
+- **Base.** The order itself: the grid, the ring, the ladder, the sequence.
+- **Layers.** Who holds what in which volume, one case followed through, exceptions.
+- **Depth.** The order; then every member by name; then the evidence and the numbers.
+- Give every mark a place that means something, and put equals in an equal grid. A circle is for something that returns.
+- At most twelve words on a card, and the rest in its `note`. Colours by name (`red`, `teal`, `ink` …) and only with `means` in the key.
+- Follow an order with a tour in `books[].routes`.
+- Build with [`boardSheet`](../kit.md#sheetsboardjs) and [`tools/kit/board.js`](../kit.md#boardjs).
 
-- **Magic & world systems:** Documented rules, schools, currents, elemental laws, costs, and interactions explicitly described in the text.
-- **Class, rank & institutional hierarchies:** Guilds, priesthoods, military commands, noble orders, courts, and offices with cited holders.
-- **Institutional rosters:** Crews, companies, councils, or garrisons (≥8 named members with ≥3 dated changes: joined, promoted, departed, killed) laid out across volumes.
-- **Calendars & almanacs:** Canonical months, seasons, liturgical or astronomical cycles, and dating systems used by the book.
-- **Cosmologies:** Documented orders of realms, spheres, or worlds (≥5 text-fixed realms with stated relations; use a Tier 2 cutaway when vertically cross-sectioned).
-- **Object custody chains:** Canonical chains of ownership for pivotal artifacts, letters, blades, or relics where every transfer cites its chapter.
-
-### Strictly disallowed in Tier 4
-
-- Unreliable-narrator riddle boards, competing identity hypothesis boards, `geography.hypotheses` toggles, or any sheet scoping `epistemic_thread_ids` or `hypothesis_ids`. All textual riddles and doubts stay strictly archival in `sources/<group>/structures.json`.
-
-### Composition and craft (`diagram:board`)
-
-- Build deterministically with [`boardSheet`](../kit.md#sheetsboardjs) and declarative helpers in [`tools/kit/board.js`](../kit.md#boardjs) (`grid`, `correspondenceComb`, `nestedFrames`, `custodyRibbon`, `roster`, `gateRing`, `tornTrunk`, `meaning`).
-- **Clean uniform museum cards are welcomed:** Do not distort card sizes artificially to avoid uniformity — use a crisp `grid` where items are peers, and reserve stepped sizes for genuine structural hierarchy.
-- **Meaningful axes & restraint:** Assign every mark to a meaningful coordinate, keep card text concise (≤12 words on a card; details live in `note`), use palette colour names (`red`, `orange`, `gold`, `green`, `teal`, `blue`, `violet`, `rose`, `ink`) strictly with `means` keys, and verify every mark reads clearly in monochrome Ink.
-- **Curated tours:** Attach `books[].routes` step-through tours whenever a structural board follows an order (e.g. a custody chain, institutional succession, or letter sequence).
-
-**Goes wrong as:** speculative riddle/hypothesis boards; walls of prose stuffed into cards; decorative wheels where the book has no cycle; unkeyed colours; text under 11 units; empty `routes: []` on sequential structures.
+**Goes wrong as:** a slide with boxes and arrows; prose in cards; a wheel where nothing turns; colour without a key; a board of theories.

@@ -4,7 +4,7 @@ Updated on 31 December 2026. This page is a snapshot, not a rule: [the algorithm
 
 ```sh
 node tools/check-verdicts.js                  # which sheets are accepted, returned or changed since
-node tools/check-fitness.js                   # 4-tier non-speculative compliance across published books
+node tools/check-fitness.js                   # the choice of plates, and the plan of each museum plate
 cd $CORPUS && make status GROUP=<group>       # which jobs are done, ready or waiting
 ```
 
@@ -18,6 +18,7 @@ The best visual companions to these books that anybody has made: every fact read
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
 3. Take Coldfire, Gene Wolfe (*The Wizard Knight*, *Pirate Freedom*, *The Sorcerer’s House*, and the 12-volume *Solar Cycle*), *Dracula*, *Wuthering Heights*, *The War of the Worlds*, and *Malazan* through the process. **Done:** all **9** books (**62** active sheets) are published in [data/site.json](../data/site.json).
 4. Second review from cold, unified museum-print 4-tier refactor (D1–D4), Phase 2B cutaway modernization across all 29 dark-ground cutaways, reader callout scroll polish, Malazan Stage 3–7 native production & retirement of superseded legacy sheets, and Research Queue Batch 1 (*Treasure Island* and *Around the World in Eighty Days* through Stage 3). **Done** (30 December 2026).
+5. Raise every plate to [the museum plate](briefs/README.md), one book after another. The guidance is written, no sheet meets it yet: see [the first run](#first-the-museum-plate-on-treasure-island).
 
 ## What each book has
 
@@ -30,7 +31,7 @@ The best visual companions to these books that anybody has made: every fact read
 | Dracula | complete (29 chapters read; **3,875 of 3,875 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`dracula-timeline` R5 **8.00**, `dracula-map` R3 `--words` **8.25**, all Phase 2B archival cutaways modernized & accepted **8.00–9.00**); Stages 0–6 settled in DAG | yes |
 | Wuthering Heights | complete (34 chapters read; **2,789 of 2,789 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`wuthering-heights-timeline` R7 **8.25**, `wuthering-heights-map` R3 **8.25**, all Phase 2B archival cutaways modernized & accepted **8.50–9.25**); Stages 0–6 settled in DAG | yes |
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
-| The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#first-the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
+| The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
 | Treasure Island | Stage 3 complete (`35` units read, `948` facts); Stages 4–6 visuals & `sources/treasure-island/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`treasure-island-timeline` R2 **7.75**, `treasure-island` R4 **7.75**, `treasure-island-hispaniola` R6 `--words` **7.75**, `treasure-island-stockade` R6 `--words` **7.75**, `treasure-island-company` R2 **7.50**) | pending `sheets/*` claims |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
@@ -55,7 +56,46 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ## Next steps, in order
 
-### First: the Solar Cycle on one ground and one clock
+### First: the museum plate, on *Treasure Island*
+
+The owner asked on 31 December 2026 for plates of museum quality: serious, measured, true to how things look, printable and framed, with details that appear as one comes closer, and with layers to lay over a standard background. The guidance now says what that is: [the museum plate](briefs/README.md), [the forms](briefs/forms.md) and stages 3 to 6 of [the algorithm](algorithm.md). **No sheet meets it yet.** The accepted ones were measured against each other and not against real plates, and many show [the signs of a cartoon](briefs/README.md#signs-of-a-cartoon). They stay on the site until each is drawn again.
+
+One book goes first, to prove the standard and to build the tools: *Treasure Island*. The text is in the public domain, its five sheets cover the main forms (timeline, map, ship in section, stockade, company), and it is not in `data/site.json`, so nothing public depends on it.
+
+#### The museum plate: what the tools cannot do yet
+
+Built in this order, each step only as far as *Treasure Island* needs it. A step is done when its last column is true **and every other sheet still has the same picture at rest**, because a changed picture ends a verdict. New behaviour therefore hangs on `"standard": 4`.
+
+| | What | Where | Today | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | `"standard": 4` | `engine/spec.js`, and some 70 comparisons with 3 in `engine/`, `atlas/`, `tools/` | Only 3 is accepted | 4 means everything of 3 and what follows here; the pictures of all accepted sheets are compared before and after |
+| 2 | A model of heights from `base/<id>.json` | `tools/relief.py`, a compiler beside it, `atlas/render/terrain.js`, `atlas/canvas/land.js` | `relief.py` computes heights for one style and throws them away. The other two styles stamp drawn peaks and trees | One file gives shading, contours with heights, streams, lines of equal depth, slope and wood edges in all three styles, and the profile under a section |
+| 3 | Measured sections | A new `tools/kit/section.js`, `atlas/render/elevation.js`, `atlas/canvas/elevation.js`, `engine/geography.js` | The width of a line follows the kind of part. No difference between cut and beyond, no materials, no scale bar. Paper grain, dark corners and sky are switches of the edition and not of a sheet | Cut, beyond, hidden and assumed each have their line. Bodies are filled by material. The scale, the levels, the measures and a small plan with A–A′ come from the table of the base |
+| 4 | A true ruler | `atlas/render/timeline-layout.js`, `engine/geography.js`, `tools/kit/sheets/timeline.js` | The width of an era follows the number of its events, and the plate does not say so. The `clock` of an era is not read | Equal times have equal lengths or the scale is printed. Months, days and hours come from the clock. Moon, tide and season from the sources can lie behind |
+| 5 | Layers in sets | `engine/geography.js`, `atlas/reader/state.js`, `split.js`, `explorer.js` | Overlays can be switched on one by one on maps and cutaways. Four fixed views. Nothing on timelines | The sets of `plate.sets` stand in the reader on every form, and in its address |
+| 6 | Depth | The same painters | Coasts, rivers and woods stay as they are at every zoom, and the relief blurs from about 4×. On cutaways, parts and titles know no `minZoom` | Each step in `plate.depth` can be seen, in the browser and in the export alike (`shots.py --close` shows it) |
+| 7 | The print | `engine/print-layout.js`, which only a test uses so far, and a command for it | An export of the plate in one size, at zoom 1, with no paper, margin or caption. A land map may weigh 128 KiB (`plateLimit` in `tools/build.js`), and contours with soundings can need more | One command makes a PDF and a picture at A3, A2, A1 or 24×36 with title, key, scale and sources, at 300 dots to the inch, with or without a set. Larger paper carries the finer depth |
+| 8 | Checks | `tools/review/` | Some rules would refuse a measured drawing: “Type under 11” on small measures that appear later, “Ground drawn as a box”, “One stamp repeated” on treads and frames | At standard 4 those let true drawing pass, and the signs of a cartoon that a script can see are found: one width for all lines, stamps, glows, clouds, a cutaway without scale |
+
+Two smaller things on the way: the painter for the browser and the one for the export differ on stairs, ropes and thin lines; and `tidy()` in `tools/kit/write.js` hides short thin lines until zoom 1.5, so that they are missing in print.
+
+#### The first run
+
+1. **Research.** Stevenson’s own chart of the island, printed with the book in 1883 and in the public domain, is not in the sources: its coast, hills, soundings, bearings and scale of three miles are the first thing the base needs. Where it differs from the text, the text stands and the note says so. Its rows of little trees are not a model for ours. `bearings` and `clock` are open, and there is no `research.json`: no measure of a schooner of 200 tons, of a log house and its stockade, of ship’s guns, of tides, or of a real island like it. The text gives about nine miles by five. Two events run backwards on the clock, twelve things are missing on the ruler, ten stops on the ship and one on the map. Two places of the ship have no evidence.
+2. **Choice.** Each of the five views gets its `plate`, and the maps and cutaways their `axes`. `check-fitness.js --group treasure-island --plan` holds both. Without `--plan` it passes a book that nobody has planned.
+3. **Tools**, steps 1 to 3 of the table, then 4 to 8 as the plates need them.
+4. **Ground and base**: the island once, the ship once, the stockade cut from the island. The bases are looked at alone before anything is drawn on them.
+5. **The plates**: map, ship, stockade, timeline, company. Then their prints. This run departs from the order of the tiers, because the map and the ship put the new tools to the test. The next book begins with its timeline again.
+6. **Judges** who have drawn nothing here, with the real plates beside ours.
+7. **What the run taught** goes into the guidance, in the page that owns the subject. This section is then cut down to what is left.
+
+*Treasure Island* waits with step 3B below until its new plates are accepted: its words will change with its views. *Around the World in Eighty Days* can go ahead.
+
+After that the other books follow one by one, those on the site first.
+
+### The Solar Cycle on one ground and one clock
+
+The repair of its sources, steps 1 to 3 below, does not depend on the museum plate and can go on beside it.
 
 On 30–31 December the first pass settled 384 records of direction or distance, aligned the clock, then laid 301 place IDs on three local grids. The Whorl cutaway went first. Inspect it beside Viron. Looking east, north falls on the left. Blood’s villa, Viron and Lake Limna follow one another from north to south. The pole line belongs in its own west–east inset. Horn remembers the lake to the north in *On Blue’s Waters*, chapter 14. The journeys in *Lake*, chapter 6 and *Exodus*, chapter 13 put it south. The sources preserve the contrary reading.
 
@@ -137,9 +177,7 @@ Detailed private execution checklist (including `$CORPUS` claim counts, Storage 
 
 - **A map can be right and still send people the wrong way.** Places, stops and legs are three things. Check all three.
 - **Look at the picture before you believe the numbers.** `review.js` said “0 to fix” of every sheet that a judge returned.
-- **Base maps and architectural cutaways stay strictly reference-only at rest.** Draw only coastlines, relief, water, roads, walls, streets, architectural structure, and reference names on Tier 2 plates; layer world phenomena via toggleable `geography.overlays[]` and character paths via `books[].routes` / `character_groups`.
-- **Timelines come first in a new set and link every located event to its place.** Every Tier 1 timeline uses explicit 2D multi-axis projections with 3-tier semantic zoom and `place_ids[]` so side-by-side reader view syncs with Tier 2 maps.
-- **No speculative visuals.** Keep `epistemic_threads`, `hypotheses`, and `riddles` archival in `sources/<group>/structures.json`; never admit them onto visual sheets.
+- **We get used to our own work.** Judges gave 7.75 to 9.00 to cutaways full of drawn chairs and sawtooth pines, because all they had to compare them with was more of the same. Look at a real survey map or a real ship’s draught first, every time.
 - **Keep `sources/registry.json` metadata complete (`subject`, `title`, `author`).** `tools/site-books.js` keys `data/site.json` `limited` notices by `registry.groups[group].title`.
 - **Sort `present_ids` alphabetically in generated sheet JSON.** Unsorted kebab-case ID arrays can accidentally match glossary or dramatis-personae word runs in `check_leakage.py`.
 - **Push policy:** Follow the workspace branch rules in both repos. Keep commits local unless the owner authorizes a push.

@@ -100,7 +100,7 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
   - To emphasize a couple, set the union’s `color` (hex, ignored in Ink) and `weight` (partner stroke width from 1 to 8). Use a dashed `bond` edge with a pinned label for a tie outside the family, such as blackmail in [Middlemarch](../data/middlemarch/geography.json).
   - optional `keyLabels` (`{ "possession?", "substitution?" }`), the book's own word for those two validated key entries (such as "riding" in the Solar Cycle or "succeeds" for an office; other transmission edge kinds use built-in renderer labels),
   - at [`"standard": 3`](kit.md#sheetsgenealogyjs) the tree is an engraved plate: no type under 11, a key made from the kinds that are drawn, and links with `minZoom` above 1 shown only as arcs when a person is chosen. A union may then give `drops`, the bends of the line to each child in the order of `children`, and `legs`, the bends from each partner in the order of `partners`. An optional `form` says how the plate is composed: `{ "kind": "bands" }`, `"facing"` or `"fan"`. A fan may add `rings`, faint ovals behind the cards, each as `[x, y, rx, ry]`,
-  - optional `dynamic` (`{ "eras?", "lenses?", "presets?" }`) for era-gated progressive disclosure and edge-channel lenses (see [kit.md](kit.md#genealogy-primitives-cookbook)),
+  - optional `dynamic` (`{ "eras?", "lenses?", "presets?" }`) for era-gated progressive disclosure and edge-channel lenses (see [kit.md](kit.md#genealogy--relations-primitives-cookbook)),
   - optional `annotations`, `cartouche`, `subtitle` for the title box, and `panels`. All `nodes` auto-register as routable stops for lineage/paradox traces without double-labeling. On a companion genealogy the Explorer lists each book’s routes as tours. Selecting one returns to the full tree and numbers the cards in tour order. Accepts no nonempty land features. See [The Winden Knot](../data/dark-genealogy/geography.json) and [The Solar Cycle · Genealogy](../data/solar-cycle-genealogy/geography.json).
 - On a `timeline` chart (five-archetype chronological engine powered by shared deterministic layout in `atlas/render/timeline-layout.js`), provide:
   - `archetype` (`"chronicle"` | `"braid"` | `"clock"` | `"warp"` | `"cycle"`) and `calendar` (dating system note),
@@ -277,6 +277,10 @@ Every sheet is held to this list as well, unless it is one of the older sheets i
 | Boards and cutaways | The sheet has a fault that `boardSheet` or `cutawaySheet` would have refused, such as water drawn as a rectangle. | A heading gives a number and does not say what it counts. |
 
 A title on a curve is measured letter by letter, and a wrapped title line by line. Uniform archival museum cards are valid by default and require no `geography.uniform` excuse.
+
+### Standard 4
+
+Standard 4 is standard 3 and [the museum plate](briefs/README.md) above it: a base computed from measured things, layers in sets, depth in three steps and a print. The engine does not accept `"standard": 4` yet, and [the handoff](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) says what it will turn on. Until then the plan of such a sheet is held by `check-fitness.js --plan` (the `plate` of [its view](sources.md)), and its look by the judge.
 
 ### Older sheets may only get better
 

@@ -23,6 +23,22 @@ Pass a part as `scene` to `finish` or `writeSheet`. It writes `geography.structu
 
 Every figure and building takes `(x, y, options)`: the middle of the thing and the ground it stands on. All accept `scale`, `flip` and `turn`. At scale 1 a grown person is 16 units tall, and everything else is drawn to match, so give everything on one floor the same scale. Things face right until flipped. Up to scale 1.5 a person is a plain ink silhouette; larger, they are dressed.
 
+### What does not belong on a museum plate
+
+The kit began as a box of ready-made drawings. They still serve the examples and the sheets of standard 3. On [a museum plate](briefs/README.md) nothing is a ready-made sign, so these stay out:
+
+| Leave out | Use instead |
+| --- | --- |
+| Everything in `figures.js`: people, animals, furniture, trees, ships | The thing drawn from its measures, with `strokes`, `pen` and `hatch` of [`paths.js`](#pathsjs). People are layers, not drawings |
+| `battlement`, `window`, `door`, `stairs`, `column`, `ladder`, `roof` as they come | The same parts with their real sizes: so many treads of so many inches, a door of so many feet |
+| `wall({ stuff })` and the five fixed hatches | The body of a cut filled by `hatch(outline, { angle, gap, w, cross })`, one pattern for each material |
+| `cloud`, `sun`, `moon`, `skyline`, `glow` | Empty paper |
+| `cable` for rope | A thin full line. A broken line means hidden |
+| Drawn peaks, tree symbols, waves and tufts of grass on land | The model of heights, and tone or fine texture for what covers the ground |
+| `emblems.js` as decoration | Words. A sign stands only where the key explains it |
+
+`terrain.js` gives a coast and rivers for invented land. It knows no heights, so its `range` is a stopgap until [the base](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) can be computed.
+
 ### shapes.js
 
 | Call | Draws |
@@ -208,7 +224,7 @@ console.log(built.report);
 | --- | --- |
 | `form` | `"chronicle"`, `"cycle"` or `"braid"` (structured 2D multi-axis timelines in the shared Chronicle / Blueprint / Ink styles). By default what the sheet recommends |
 | `tints` | A colour for each track, region, actor or tour |
-| `picture` | **Retired for new/refactored sheets.** Axis-less painted timelines are deprecated under the unified museum-print standard; use structured 2D multi-axis projections (`story`, `reading-2d`, `theaters`, `volumes`, `characters`) with 3-tier semantic zoom and `place_ids[]` linkage for every located event instead. |
+| `picture` | Retired. A timeline has axes |
 | `lead` | The few links that carry the argument, drawn heavy |
 | `major` | The few events to set large. By default what the sources call major |
 | `breaks` | Eras after which years are passed over |
@@ -226,7 +242,7 @@ When an era holds too much, its lesser dates wait for a closer view first. Then 
 
 #### Multi-axis 2D zoom-resolution timelines (Tier 1 standard)
 
-Every Tier 1 timeline uses explicit 2D coordinate axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`, `curve-2d`, with custom `dynamic.projectionLabels` and `dynamic.theaters`) in the shared archival **Chronicle**, **Blueprint**, and **Ink** styles — never axis-less painted scenes (`picture` mode is retired for new and refactored sheets):
+Every Tier 1 timeline uses explicit 2D coordinate axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`, `curve-2d`, with custom `dynamic.projectionLabels` and `dynamic.theaters`) as [the form guide](briefs/forms.md#timeline) says. In the layout:
 
 - **3-tier semantic zoom:** Set `lod` / `minZoom` so `1×` framed-print overview shows major milestones + a density rug, `1.6×` opens chapter/arc beats, and `2.8×+` reveals full scene detail without resting label collisions.
 - **Linkage for every located event (`place_ids[]`):** Every located timeline event links to its canonical `scene_id` → `place_ids[]` so hovering or selecting an event in side-by-side reader mode highlights its location(s) on the paired Tier 2 map(s) while preserving independent pan & zoom on both panes.
@@ -431,7 +447,7 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 
 #### scene.js
 
-`atmosphere`, `mist`, `pool`, `shaft` and `rays` are air and light. `terrain`, `sward` and `cavern` are ground with lit and shaded slopes. `pondOn` lays water in a hollow, `stream` runs it along rock, and `shoreline` lets land go under it. `icicles` hangs ice from a roof in clusters, each piece different. `steps` names a stack of worlds. `lifeline(line, marks, { tint, edge, ink, width })` is the line of a [painted timeline](#a-timeline-as-a-painting), with its marks.
+`atmosphere`, `mist`, `pool`, `shaft` and `rays` are air and light. `terrain`, `sward` and `cavern` are ground with lit and shaded slopes. `pondOn` lays water in a hollow, `stream` runs it along rock, and `shoreline` lets land go under it. `icicles` hangs ice from a roof in clusters, each piece different. `steps` names a stack of worlds. `lifeline(line, marks, { tint, edge, ink, width })` is the line of a painted timeline, a form that is retired, with its marks.
 
 #### palette.js
 
@@ -461,18 +477,18 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 | `faults(sheet)`, `tidy(part)`, `weigh(spec)`, `picture(spec)`, `LIMIT` | The checks alone; rounding and joining strokes; the plate's bytes; the picture; base limits in KiB (`LIMIT.land` is 48 KiB; `tools/build.js:plateLimit()` and `tools/review.js` raise land maps with `geography.structures` or `geography.lines` to 128 KiB) |
 | `node tools/kit/sheet.js [out.jpg]` | The contact sheet |
 
-## A scene in eight steps
+## A measured section in eight steps
 
-1. **Read for facts.** Work from a primary edition — a public-domain text (Project Gutenberg, Wikisource, Internet Archive) or a legally owned offline edition / private local text corpus — and list what the text fixes: how many rooms, their order and colours, what stands where, who is present at the moment you draw. Note each chapter, keep all public prose original (`<12` consecutive verbatim words from any copyrighted source), and say in the sheet's `note` what the text leaves open (see [How to draw a work](briefs/README.md#2-gather-the-evidence) for sourcing and `tools/generators/` + `STAGE` registration).
-2. **Choose one moment and one cut.** A cutaway shows the inside of one building at one time. Decide the ground line, the floor levels and the order of rooms, and write them as named numbers at the top of the script: `FLOOR = 598`.
-3. **Lay the rooms by arithmetic.** Compute each room's left and right edge in a loop from its width, so one change moves the rest. Never type a coordinate that another can be worked out from.
-4. **Draw back to front.** Sky, far hills and town; then the building's mass (`wall`, `roof`, `tower`); then each room (`shape(..., "cutaway")`), its windows and hangings; then furniture; then people. Later shapes cover earlier ones.
-5. **Furnish only what the text names.** Use `rooms` from `cutaway()` or your own room list to stand things on the right floor. One scale for everything indoors, one for everything outside.
-6. **People tell the moment.** Give the two or three who matter a pose and a tint that reads against their room. Everyone else goes in a `crowd`, or plain at a small scale. Keep the middle of a room clear if the story clears it.
-7. **Name and route.** Put rooms in `places.settlements`, captions in `places.titles`, small things in `places.details` with a `minZoom`. Give every leg of every route a passage with a `via` bend through a doorway, or the reader's trail cuts through walls. Each route needs `refs` into the book's `sources`.
-8. **Write, look, redraw.** End with `finish(module.exports)`. Open `picture.svg` and judge it as a hostile art director would: does it read at thumbnail size, is anything generic, does anything contradict the text, is any corner empty or crowded? Redraw at least four times.
+1. **Take the measures.** The [table of the base](briefs/forms.md#one-base) gives levels, lengths and thicknesses with their sources. What is missing is asked for with `$CORPUS/tools/look.py ask`. The sheet’s `note` says what is borrowed from a real thing of the kind and what is assumed.
+2. **Choose the line of the cut** on the plan of the same places, and the one scale. Write the scale and the levels as named numbers at the top of the script, in the measure of the book, and convert them in one function. Never type a coordinate that another can be worked out from.
+3. **Draw what is cut** first: ground, walls, hull, decks. Heaviest line, filled by material. If the plate does not hold with this alone, the line or the scale is wrong.
+4. **Draw what stands beyond,** from near to far, in thinner and lighter lines.
+5. **Build before you furnish.** Frames, beams, treads and courses at their real spacing. Then the things the text names, each from its real size.
+6. **Letter and measure.** Rooms in `places.settlements`, headings in `places.titles`, small things in `places.details` with a `minZoom`. Then levels, scale bar, measures and the small plan with the line A–A′.
+7. **Lay the ways.** Every leg of a route gets a passage with a `via` bend through a door or up a stair, or the trail cuts through walls. Each route needs `refs` into the book’s `sources`.
+8. **Write, look, redraw.** End with `finish(module.exports)`, put the picture beside its reference plates, and [write down what is wrong](briefs/README.md#look-and-write-down-what-is-wrong).
 
-A map follows the same steps with a projection instead of a floor plan, and a tree with generations instead of floors.
+A map follows the same steps with a projection and a model of heights, a tree with generations.
 
 The sheet writer accepts HTTP and HTTPS addresses and printed citations. For an unlinked edition, give the author, title, edition and passage, as in `H. G. Wells, The War of the Worlds (1898), II.10, The Epilogue`. A middle dot can also separate the title from the locator. Each list has its own numbering. When `geography.sources` is supplied, the writer uses that list for the sheet. Keep book references in the order their route and visit indices expect.
 
@@ -495,7 +511,6 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 - At `"standard": 3` an elevation keeps the tint of every shape in all three styles, turned to blue or grey of the same lightness. An engraved dragon costs 10 to 30 KB, a person 8 to 10 KB and an emblem about 3 KB. Set `fine: false` on small ones.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.
 - **`smooth` + `rough` adds jitter, not geography:** Never wrap a sparse 20–30-point oval in `smooth(..., closed)` + `rough()` to manufacture a 100–200-vertex floating coastline, and never pass 4-point axis-aligned rectangles into `smooth`/`rough` to fabricate `land.forests` or `land.deserts`. Both `tools/review.js` and `tools/depth.js` fail over-subdivided floating blob coastlines and rectangular biome patches. For any justified sub-regional `land` sheet (see [forms.md](briefs/forms.md#map)), crop and affine-project verified polygons from the parent `land.json` rather than redrawing freehand ovals.
-- **Unified archival museum-print `elevation` plates (no storybook chiaroscuro):** Render architectural and structural cutaways in Mythograph’s shared **Folio**, **Blueprint**, and **Ink** styles with crisp walls, decks, chambers, hatches, measured levels/scales, and toggleable `geography.overlays[]` for world phenomena — keeping the resting base plate clean and reference-only (zero resting story captions is valid and preferred). Do not use dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), cartoon `cast.js`/`folk.js` character dioramas, copy-pasted stick creatures, lollipop circle-on-stick trees, sawtooth zigzags, or flat unlabelled colour stripes.
 - `survey: true` gives a land map straight coasts and civic marks, but the library then calls it a city map. Leave it out for a map of countries.
 - The atlas draws one kind of ship. Put `ships` only where that ship is right, and name the rest with sea titles.
 - Static plates do not draw routes. A journey shows on the plate only as roads, rails or sea lanes drawn into `land.roads`. Sea lanes are faint: lay one three to five times, a unit apart.

@@ -5,6 +5,7 @@
     python3 tools/shots.py coldfire --reader --contact --select "journey=Black Sun Rising"
     python3 tools/shots.py solar-whorl --reader --select "with=solar-cycle-timeline"
     python3 tools/shots.py coldfire --only plate --styles relief --crop 700,0,350,240
+    python3 tools/shots.py coldfire --only plate --no-quarters --close 700,480,2.5 --close 700,480,6
     python3 tools/shots.py --spec data/coldfire/map.json --only plate
 
 For each sheet the pack holds the plate and its four enlarged quarters
@@ -12,6 +13,9 @@ in every style and, with --reader, the live reader at the size of a desk
 and of a phone, at rest and with each --select applied. --contact adds one
 picture that shows the whole pack. A pack.json beside the pictures lists every
 file with its size, and every problem.
+
+A crop and a quarter enlarge the plate as it is at rest. --close draws it again as it is
+at that zoom, with everything that appears only there, and X,Y in the middle.
 
 A selection is node=ID, event=ID, item=ID, visit=ID, place=ID, journey=NAME
 or another key of the reader's address. A tour opens at its first stop, journey=NAME#4
@@ -71,7 +75,8 @@ DRAW = """
 const { library } = require("./tools/data");
 const { plateStyle } = require("./tools/build");
 const map = require("./atlas/cartography");
-const { ids, spec, styles } = JSON.parse(process.argv[1]);
+const journeys = require("./atlas/journeys");
+const { ids, spec, styles, close } = JSON.parse(process.argv[1]);
 const relief = !styles.length || styles.includes("relief");
 const { worlds, shared } = library({ ids: ids.length ? ids : undefined, spec: spec || undefined,
   ...(relief ? { reliefTier: "web" } : { vectorOnly: true }) });
@@ -84,7 +89,8 @@ const out = worlds.map(w => {
   if (unknown.length || !wanted.length) throw Error(`Unknown style ${unknown.join(", ")} on ${w.id}. Choose from ${names.join(", ")}`);
   return { id: w.id, drawings: wanted.map(style => {
     const p = map.plate({ ...w, assets: shared }, style);
-    return { style, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style><![CDATA[${shared.font}]]></style>${p.ground}${p.labels}</svg>` };
+    return { style, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style><![CDATA[${shared.font}]]></style>${p.ground}${p.labels}</svg>`,
+      close: close.map(box => journeys.sheet({ ...w, assets: shared }, p, box, w.id, [], 1400, undefined, { preserveCrop: true })) };
   }) };
 });
 fs.writeSync(1, JSON.stringify(out));
@@ -312,6 +318,22 @@ def together(cameras, jobs):
     return results
 
 
+def look(value):
+    try:
+        x, y, zoom = (float(n) for n in value.split(","))
+    except ValueError:
+        raise argparse.ArgumentTypeError("write a closer look as x,y,zoom")
+    if not (0 <= x <= 1400 and 0 <= y <= 960 and 1 < zoom <= 44):
+        raise argparse.ArgumentTypeError("a closer look needs a point of the 1400 by 960 grid and a zoom over 1, up to 44")
+    return x, y, zoom
+
+
+def closer(x, y, zoom):
+    """The part of the plate that fills the window at this zoom, kept inside the frame."""
+    w, h = 1400 / zoom, 960 / zoom
+    return [round(min(max(x - w / 2, 0), 1400 - w), 3), round(min(max(y - h / 2, 0), 960 - h), 3), round(w, 3), round(h, 3)]
+
+
 def box(value):
     try:
         x, y, w, h = (float(n) for n in value.split(","))
@@ -323,13 +345,14 @@ def box(value):
 
 
 def plates(cameras, args, out):
-    sheets = node(DRAW, {"ids": args.sheets, "spec": args.spec, "styles": args.styles})
+    boxes = [closer(*view) for view in args.close]
+    sheets = node(DRAW, {"ids": args.sheets, "spec": args.spec, "styles": args.styles, "close": boxes})
     with TemporaryDirectory(prefix="mythograph-shots.") as tmp:
-        def shoot(drawing, stem, crops):
-            page = Path(tmp) / f"{stem}.html"
+        def shoot(svg, stem, crops, zoom=None):
+            page = Path(tmp) / f"{stem}{crops[0][0]}.html"
             page.write_text("<!doctype html><meta charset=utf-8><style>html,body{margin:0;overflow:hidden}"
                             "svg{display:block;width:100vw;height:100vh;font-family:Cartographer,Georgia,serif}</style>"
-                            + drawing["svg"], encoding="utf-8")
+                            + svg, encoding="utf-8")
 
             def steps(camera):
                 shots = []
@@ -341,7 +364,7 @@ def plates(cameras, args, out):
                     yield from camera.evaluating(f"document.querySelector('svg').setAttribute('viewBox', '{x:g} {y:g} {w:g} {h:g}')")
                     dest = yield from camera.shooting(out / f"{stem}{tail}.png")
                     # The box says that this is a piece, so that nobody measures it as if it were the plate.
-                    shots.append({"file": dest.name, "kind": "plate", **({"box": [x, y, w, h]} if tail.startswith("-crop-") else {}), **({} if fonts else {"problem": "a font did not load"})})
+                    shots.append({"file": dest.name, "kind": "plate", **({"box": [x, y, w, h]} if zoom or tail.startswith("-crop-") else {}), **({"zoom": zoom} if zoom else {}), **({} if fonts else {"problem": "a font did not load"})})
                 return shots
             return steps
 
@@ -349,9 +372,12 @@ def plates(cameras, args, out):
         for sheet in sheets:
             for drawing in sheet["drawings"]:
                 quarters = () if args.no_quarters else QUARTERS.items()
-                jobs.append(shoot(drawing, f"{sheet['id']}-{drawing['style']}", [
+                stem = f"{sheet['id']}-{drawing['style']}"
+                jobs.append(shoot(drawing["svg"], stem, [
                     ("", (0, 0, 1400, 960)), *((f"-{name}", crop) for name, crop in quarters),
                     *((f"-crop-{'-'.join(f'{n:g}' for n in crop)}", crop) for crop in args.crop)]))
+                for (x, y, zoom), crop, svg in zip(args.close, boxes, drawing["close"]):
+                    jobs.append(shoot(svg, stem, [(f"-close-{x:g}-{y:g}-{zoom:g}", crop)], zoom))
         return [shot for shots in together(cameras, jobs) for shot in shots]
 
 
@@ -499,6 +525,7 @@ def main():
     ap.add_argument("--reader", action="store_true", help="also open each sheet in the live reader")
     ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID, visit=ID, journey=NAME or journey=NAME#4-9 (repeat)")
     ap.add_argument("--crop", action="append", default=[], type=box, metavar="X,Y,W,H", help="extra enlargement (repeat)")
+    ap.add_argument("--close", action="append", default=[], type=look, metavar="X,Y,ZOOM", help="the plate as it is at this zoom, details and all (repeat)")
     ap.add_argument("--no-quarters", action="store_true", help="skip the four enlarged quarters")
     ap.add_argument("--contact", action="store_true", help="also put the whole pack on one picture, contact.png")
     ap.add_argument("--tabs", type=int, default=4, help="pages open at once (default 4)")
@@ -523,7 +550,7 @@ def main():
 
     os.nice(10)
     pack = []
-    per_style = 1 + (0 if args.no_quarters else len(QUARTERS)) + len(args.crop)
+    per_style = 1 + (0 if args.no_quarters else len(QUARTERS)) + len(args.crop) + len(args.close)
     many = len(args.sheets or [1]) * ((args.only != "reader") * (len(args.styles) or 3) * per_style + live * 2 * (1 + len(args.select)))
     small = many <= 8
     with turn(small=small), TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:

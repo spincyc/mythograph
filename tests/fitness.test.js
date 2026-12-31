@@ -58,6 +58,37 @@ function group(t) {
 }
 const says = (report, pattern) => assert.ok(report.errors.some(e => pattern.test(e)), `${pattern} not in: ${report.errors.join(" / ") || "no errors"}`);
 
+test("the plan of a plate names real plates, real layers and three depths", t => {
+  const { run, dir } = group(t), file = path.join(dir, "sheets", "coldfire.json"), view = read(file), route = read(path.join(dir, "itineraries.json")).itineraries[0].id;
+  const plate = {
+    references: [{ title: "Isle of Skye", url: "https://example.org/skye", take: "hills modelled by light alone, without one drawn symbol" }, { title: "Mount Rainier", url: "https://example.org/rainier", take: "contours that carry their heights at every fifth line" }],
+    base: { ids: ["erna"], shows: ["relief", "coast"], basis: "Distances from the text, heights estimated." },
+    layers: [{ id: "road", label: "The road east", itinerary_ids: [route] }],
+    sets: [{ id: "all", label: "Everything", layer_ids: ["road"] }],
+    depth: [{ from: 1, shows: "ranges and seas" }, { from: 2, shows: "towns and passes" }, { from: 5, shows: "single buildings and spot heights" }],
+    print: { format: "A2", set_id: "all" },
+  };
+  const as = change => { const p = structuredClone(plate); change?.(p); fs.writeFileSync(file, JSON.stringify({ ...view, plate: p })); return run(); };
+  assert.deepEqual(as().errors, []);
+  says(as(p => { p.references[1].url = p.references[0].url; }), /measured against one plate twice/);
+  says(as(p => { p.references[0].take = "nice hills"; }), /takes from it only “nice hills”/);
+  says(as(p => { delete p.base.ids; }), /does not name in ids the file it is computed from/);
+  says(as(p => { delete p.layers[0].itinerary_ids; }), /layer “road” that names no records/);
+  says(as(p => { p.layers[0].itinerary_ids = ["nobody"]; }), /layer “road” that shows itinerary_ids “nobody”, which is not in the sources/);
+  says(as(p => { p.sets[0].layer_ids = ["river"]; }), /set “all” with the layer “river”, which it does not have/);
+  says(as(p => { p.print.set_id = "night"; }), /prints the set “night”/);
+  says(as(p => { p.depth[0].from = 1.5; }), /The first step is the whole plate/);
+  says(as(p => { p.depth[2].from = 2; }), /Each lies closer than the one before/);
+  says(as(p => { p.depth[2].shows = p.depth[1].shows; }), /A closer look adds something/);
+  // A book that was never planned passes, and does not when its plan is asked for.
+  as();
+  const asked = check("coldfire", { sourcesDir: path.dirname(dir), plan: true }).errors;
+  assert.ok(asked.some(e => /coldfire-timeline.*has no plan of its plate/.test(e)), asked.join("\n"));
+  assert.ok(!asked.some(e => /^coldfire has no plan/.test(e)));
+  fs.writeFileSync(file, JSON.stringify({ ...view, plate, axes: undefined }));
+  assert.ok(check("coldfire", { sourcesDir: path.dirname(dir), plan: true }).errors.some(e => /^coldfire does not say .* which way it is cut/.test(e)));
+});
+
 test("a full record passes, and its counts come from the sources", t => {
   const { run } = group(t), report = run();
   assert.deepEqual([report.errors, report.notes], [[], []]);

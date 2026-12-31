@@ -92,6 +92,10 @@
       "$ref": "#/$defs/axes",
       "description": "What the plate means as ground. Every map, plan and cutaway has it."
     },
+    "plate": {
+      "$ref": "#/$defs/plate",
+      "description": "The plan of a museum plate: what it is measured against, its base, its layers, what each depth of zoom adds, and the print. A sheet to standard 4 has it."
+    },
     "canon_only": {
       "type": "boolean",
       "description": "When true (enforced unconditionally on standard-3 sheets), drawing engines filter to canonical facts only and omit hypotheses and epistemic threads."
@@ -973,6 +977,225 @@
         },
         "why": {
           "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "plate": {
+      "type": "object",
+      "required": [
+        "references",
+        "base",
+        "layers",
+        "depth",
+        "print"
+      ],
+      "properties": {
+        "references": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "description": "Real plates of the same kind that hang beside this one when it is drawn and when it is judged."
+        },
+        "base": {
+          "$ref": "#/$defs/base",
+          "description": "The standard background: what is there before anything happens. All plates of one ground, building or clock share it."
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "description": "What a reader can lay over the base, one at a time or together. Nothing here is drawn at rest."
+        },
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/layer_set"
+          },
+          "description": "Layers that tell something together, opened with one choice."
+        },
+        "depth": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/depth"
+          },
+          "description": "What can be seen from across the room, at arm’s length and under the glass. Each step adds something true."
+        },
+        "print": {
+          "$ref": "#/$defs/print"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "title",
+        "url",
+        "take"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "maker": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "year": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "take": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "What this plate does that ours has to do as well, in words that can be checked by looking."
+        }
+      },
+      "additionalProperties": false
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "shows",
+        "basis"
+      ],
+      "properties": {
+        "ids": {
+          "$ref": "common.schema.json#/$defs/ids",
+          "description": "The files tools/generators/<group>/base/<id>.json it is computed from. Every plate of the atlas tier has one."
+        },
+        "shows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "basis": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Which sizes, heights and positions are measured, by whom, and which are estimated and from what."
+        },
+        "scale": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "The scale of the drawing, or why it has none."
+        }
+      },
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The id of the overlay, where the layer is one."
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "itinerary_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "event_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "event_link_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "track_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "relationship_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "item_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "system_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    },
+    "layer_set": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "layer_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "layer_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "depth": {
+      "type": "object",
+      "required": [
+        "from",
+        "shows"
+      ],
+      "properties": {
+        "from": {
+          "type": "number",
+          "minimum": 1,
+          "description": "The zoom at which it appears; the first is 1."
+        },
+        "shows": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "print": {
+      "type": "object",
+      "required": [
+        "format"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "A3",
+            "A2",
+            "A1",
+            "24x36"
+          ],
+          "description": "The paper the plate is composed for. It has to hold on the others too."
+        },
+        "set_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The set that is printed over the base. Without it the base hangs alone."
         }
       },
       "additionalProperties": false
