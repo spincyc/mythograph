@@ -1,95 +1,160 @@
 [
-  { "from": "Captain Kidd’s Anchorage", "to": "The Second River Mouth", "mode": "sea", "via": [[692,716]] },
-  { "from": "The Second River Mouth", "to": "The Live-Oak Thicket", "mode": "land", "via": [[680,648]] },
-  { "from": "The Live-Oak Thicket", "to": "The Two-Peaked Hill", "mode": "land", "via": [[724,518], [746,434]] },
-  { "from": "The Two-Peaked Hill", "to": "The Island Cemetery", "mode": "land", "via": [[768,344]] },
-  { "from": "The Island Cemetery", "to": "The Sandy Spit", "mode": "land", "via": [[806,512], [860,622]] },
-  { "from": "The Sandy Spit", "to": "The Stockade", "mode": "land", "via": [[868,680], [838,660]] },
-  { "from": "The Sandy Spit", "to": "Hollow Beneath the White Rock", "mode": "land", "via": [[876,744]] },
+  { "from": "Captain Kidd’s Anchorage", "to": "The Shore-Side Thicket", "mode": "sea", "via": [[737,599]] },
+  { "from": "The Shore-Side Thicket", "to": "The Marshy Tract", "mode": "land", "via": [[726,574]] },
+  { "from": "The Marshy Tract", "to": "The Live-Oak Thicket", "mode": "land", "via": [[738,546], [739,535]] },
+  {
+    "from": "The Live-Oak Thicket",
+    "to": "The Two-Peaked Hill",
+    "mode": "land",
+    "via": [[765,473], [772,430], [811,383], [840,346]]
+  },
+  {
+    "from": "The Two-Peaked Hill",
+    "to": "The Island Cemetery",
+    "mode": "land",
+    "via": [[840,346], [811,383], [793,430]]
+  },
+  {
+    "from": "The Island Cemetery",
+    "to": "The Sandy Spit",
+    "mode": "land",
+    "via": [[823,481], [835,530], [855,576], [857,614]]
+  },
+  { "from": "The Sandy Spit", "to": "The Stockade", "mode": "land", "via": [[857,612], [850,580], [827,563]] },
+  { "from": "The Stockade", "to": "Treasure Island East Coast", "mode": "land", "via": [[827,563], [844,560]] },
+  {
+    "from": "Treasure Island East Coast",
+    "to": "The Ridge of the Spit",
+    "mode": "land",
+    "via": [[862,594], [859,626]]
+  },
+  { "from": "The Ridge of the Spit", "to": "Hollow Beneath the White Rock", "mode": "land", "via": [[859,644]] },
   {
     "from": "Hollow Beneath the White Rock",
     "to": "Captain Kidd’s Anchorage",
     "mode": "sea",
-    "via": [[838,764], [796,746]]
+    "via": [[850,630], [829,616], [788,609]]
+  },
+  { "from": "Captain Kidd’s Anchorage", "to": "The Anchorage Fairway", "mode": "sea", "via": [[742,612]] },
+  {
+    "from": "The Anchorage Fairway",
+    "to": "The West Coast Sea",
+    "mode": "sea",
+    "via": [[715,625], [705,644], [708,680], [707,711], [686,759], [632,772], [596,762]]
   },
   {
-    "from": "Captain Kidd’s Anchorage",
-    "to": "Haulbowline Head",
+    "from": "The West Coast Sea",
+    "to": "Cape of the Woods",
     "mode": "sea",
-    "via": [[676,762], [666,826], [646,898], [526,922], [412,906]]
+    "via": [[548,687], [524,618], [495,593]]
   },
-  { "from": "Haulbowline Head", "to": "Cape of the Woods", "mode": "sea", "via": [[358,816], [340,718], [336,622]] },
   {
     "from": "Cape of the Woods",
     "to": "North Inlet",
     "mode": "sea",
-    "via": [[336,476], [368,336], [420,186], [516,78], [646,26], [794,36], [868,84], [852,126], [762,134], [704,174]]
+    "via": [
+      [487,574], [465,530], [476,417], [514,307], [567,205], [579,119], [632,64], [709,59], [780,90], [815,160],
+      [794,212], [768,242], [757,258], [735,278]
+    ]
   },
-  { "from": "North Inlet", "to": "The Two-Peaked Hill", "mode": "land", "via": [[732,256], [762,276]] },
-  { "from": "The Two-Peaked Hill", "to": "The Stockade", "mode": "land", "via": [[818,422], [822,540]] },
-  { "from": "The Stockade", "to": "Captain Kidd’s Anchorage", "mode": "sea", "via": [[786,686], [762,704]] },
-  { "from": "The Second River Mouth", "to": "Foot of the Big Pine", "mode": "land", "via": [[624,714]] },
-  { "from": "Foot of the Big Pine", "to": "Spy-glass Plateau", "mode": "land", "via": [[582,708]] },
-  { "from": "Spy-glass Plateau", "to": "The Third Tall Tree", "mode": "land", "via": [[546,664]] },
-  { "from": "The Third Tall Tree", "to": "Flint’s Treasure Excavation", "mode": "land", "via": [[516,654]] },
-  { "from": "Flint’s Treasure Excavation", "to": "Spy-glass Plateau", "mode": "land", "via": [[540,676]] },
-  { "from": "Spy-glass Plateau", "to": "Beach With the Gigs", "mode": "land", "via": [[606,720]] },
+  {
+    "from": "North Inlet",
+    "to": "North-East Island Woods",
+    "mode": "land",
+    "via": [[729,314], [754,340], [795,363]]
+  },
+  {
+    "from": "North-East Island Woods",
+    "to": "The Stockade",
+    "mode": "land",
+    "via": [[780,435], [791,485], [809,523], [802,560]]
+  },
+  {
+    "from": "The Stockade",
+    "to": "Captain Kidd’s Anchorage",
+    "mode": "sea",
+    "via": [[798,583], [793,595], [776,603]]
+  },
+  { "from": "Captain Kidd’s Anchorage", "to": "The Second River Mouth", "mode": "sea", "via": [[737,599]] },
+  { "from": "The Second River Mouth", "to": "Foot of the Big Pine", "mode": "land", "via": [[715,573]] },
+  { "from": "Foot of the Big Pine", "to": "Spy-glass Plateau", "mode": "land", "via": [[684,553]] },
+  { "from": "Spy-glass Plateau", "to": "The Third Tall Tree", "mode": "land", "via": [[649,546]] },
+  { "from": "The Third Tall Tree", "to": "Flint’s Treasure Excavation", "mode": "land", "via": [[643.53,544.67]] },
+  { "from": "Flint’s Treasure Excavation", "to": "Spy-glass Plateau", "mode": "land", "via": [[649,546]] },
+  { "from": "Spy-glass Plateau", "to": "Beach With the Gigs", "mode": "land", "via": [[676,553], [703,575]] },
   {
     "from": "Beach With the Gigs",
     "to": "North Inlet",
     "mode": "sea",
     "via": [
-      [676,774], [670,844], [752,864], [886,836], [932,706], [928,526], [924,354], [916,198], [868,118], [762,134],
-      [704,176]
+      [715,615], [706,645], [710,680], [715,716], [763,771], [827,756], [884,699], [902,568], [946,410], [945,314],
+      [927,238], [833,199], [785,223], [760,251], [736,276]
     ]
   },
   {
     "from": "North Inlet",
     "to": "Rum Cove",
     "mode": "sea",
-    "via": [[704,176], [762,134], [860,124], [902,196], [916,286]]
+    "via": [[736,276], [760,251], [785,223], [833,199], [927,238], [945,314], [927,342], [894,349]]
   },
-  { "from": "Rum Cove", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[850,342]] },
-  { "from": "The Live-Oak Thicket", "to": "Stockade Tidal Shore", "mode": "land", "via": [[746,646]] },
-  { "from": "Stockade Tidal Shore", "to": "The Stockade", "mode": "land", "via": [[790,666]] },
-  { "from": "The Stockade", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[744,606]] },
+  { "from": "Rum Cove", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[844,349]] },
+  {
+    "from": "The Shore-Side Thicket",
+    "to": "The Live-Oak Thicket",
+    "mode": "land",
+    "via": [[731,565], [738,546], [739,535]]
+  },
+  { "from": "The Live-Oak Thicket", "to": "Stockade Tidal Shore", "mode": "land", "via": [[769,547], [789,569]] },
+  { "from": "Stockade Tidal Shore", "to": "The Stockade", "mode": "land", "via": [[798,582]] },
+  { "from": "The Stockade", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[782,561]] },
   {
     "from": "Captain Kidd’s Anchorage",
     "to": "The Proper Landing-Place",
     "mode": "sea",
-    "via": [[786,712], [818,698]]
+    "via": [[776,603], [793,595]]
   },
-  { "from": "The Proper Landing-Place", "to": "The Stockade", "mode": "land", "via": [[812,662]] },
-  { "from": "The Stockade", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[826,548], [836,440]] },
+  { "from": "The Proper Landing-Place", "to": "The Stockade", "mode": "land", "via": [[798,582]] },
+  { "from": "The Stockade", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[811,545], [808,483], [820,415]] },
   {
     "from": "Ben Gunn’s Cave",
     "to": "Flint’s Treasure Excavation",
     "mode": "land",
-    "via": [[752,420], [668,494], [584,586]]
+    "via": [[765,403], [734,470], [686,507]]
   },
   {
     "from": "The Island Cemetery",
     "to": "Flint’s Treasure Excavation",
     "mode": "land",
-    "via": [[668,496], [584,586]]
+    "via": [[754,463], [721,501], [686,507]]
   },
   {
-    "from": "Captain Kidd’s Anchorage",
+    "from": "The Anchorage Fairway",
     "to": "North Inlet",
     "mode": "sea",
     "via": [
-      [676,762], [666,826], [646,898], [516,924], [386,896], [334,736], [328,558], [372,330], [442,168], [548,62],
-      [684,24], [826,48], [868,102], [824,128], [750,140], [702,178]
+      [715,625], [705,644], [708,680], [707,711], [686,759], [632,772], [596,762], [572,737], [548,687], [524,618],
+      [481,574], [465,530], [476,417], [514,307], [567,205], [579,119], [632,64], [709,59], [780,90], [815,160],
+      [794,212], [768,242], [757,258], [735,278]
     ]
   },
-  { "from": "Flint’s Treasure Excavation", "to": "Mizzenmast Hill", "mode": "land", "via": [[522,744]] },
-  { "from": "Captain Kidd’s Anchorage", "to": "Foot of the Big Pine", "mode": "sea", "via": [[686,728], [642,728]] },
-  { "from": "Foot of the Big Pine", "to": "The Third Tall Tree", "mode": "land", "via": [[562.2,672.3]] },
+  {
+    "from": "Flint’s Treasure Excavation",
+    "to": "Mizzenmast Hill",
+    "mode": "land",
+    "via": [[629,564], [640,601], [642,633]]
+  },
+  { "from": "Foot of the Big Pine", "to": "The Third Tall Tree", "mode": "land", "via": [[684,553], [658,548]] },
   {
     "from": "The Stockade",
     "to": "Hollow Beneath the White Rock",
     "mode": "land",
-    "via": [[844,662], [872,694], [876,742]]
+    "via": [[827,563], [850,580], [857,614], [859,638]]
   },
-  { "from": "The Second River Mouth", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[664,632]] }
+  {
+    "from": "Captain Kidd’s Anchorage",
+    "to": "The West Coast Sea",
+    "mode": "sea",
+    "via": [[737,613], [727,619], [715,625], [705,644], [708,680], [707,711], [686,759], [632,772], [596,762]]
+  },
+  { "from": "The Second River Mouth", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[745,564]] }
 ]

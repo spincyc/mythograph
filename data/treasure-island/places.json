@@ -1,165 +1,381 @@
 {
   "settlements": {
-    "North Inlet": { "at": [693.1, 248.2], "offset": [-16, 8], "major": true, "kind": "illustrated" },
-    "Ben Gunn’s Cave": { "at": [824, 340], "offset": [-14, 4], "major": true, "kind": "illustrated" },
-    "Rum Cove": { "at": [872.4, 351.2], "offset": [18, 4], "major": true, "kind": "illustrated" },
-    "Cape of the Woods": { "at": [369.6, 570.8], "offset": [-16, -4], "major": true, "kind": "illustrated" },
-    "The Stockade": { "at": [788, 650], "offset": [14, -12], "major": true, "kind": "illustrated" },
-    "The Proper Landing-Place": { "at": [828.2, 675.9], "offset": [14, -4], "major": true, "kind": "illustrated" },
-    "Captain Kidd’s Anchorage": { "at": [736, 730], "offset": [0, 14], "major": true, "kind": "illustrated" },
-    "Spy-glass Plateau": { "at": [558, 682], "offset": [0, -10], "major": true, "kind": "illustrated" },
-    "The White Rock": { "at": [876.5, 771.2], "offset": [16, 4], "major": true, "kind": "illustrated" },
-    "Haulbowline Head": { "at": [408.2, 865.2], "offset": [14, -2], "major": true, "kind": "illustrated" },
-    "Mutineers’ Swamp Camp": { "at": [684, 566], "offset": [-14, -8], "minZoom": 1.7, "kind": "landmark" },
-    "Stockade Tidal Shore": { "at": [800.8, 680.2], "offset": [10, 12], "minZoom": 2, "kind": "landmark" },
-    "The Sandy Spit": { "at": [862.2, 716.6], "offset": [14, 0], "minZoom": 1.6, "kind": "landmark" },
-    "Hollow Beneath the White Rock": { "at": [866.5, 784.4], "offset": [14, 14], "minZoom": 2.1, "kind": "landmark" },
-    "The Second River Mouth": { "at": [648.9, 708.1], "offset": [-12, -10], "minZoom": 1.7, "kind": "landmark" },
-    "Beach With the Gigs": { "at": [637.3, 753.6], "offset": [-14, 6], "minZoom": 2, "kind": "port" },
-    "Foot of the Big Pine": { "at": [604, 728], "offset": [-10, 12], "minZoom": 1.7, "kind": "landmark" },
-    "The Third Tall Tree": { "at": [512, 624], "offset": [-12, -10], "minZoom": 1.6, "kind": "landmark" },
-    "Flint’s Treasure Excavation": { "at": [496, 652], "offset": [-14, 8], "minZoom": 2, "kind": "landmark" },
-    "The Island Cemetery": { "at": [748, 396], "offset": [12, 4], "minZoom": 1.8, "kind": "landmark" },
-    "The Live-Oak Thicket": { "at": [704, 594], "offset": [-12, 4], "minZoom": 1.9, "kind": "landmark" }
+    "Beach Near the Stockade": { "at": [797.81, 583.23], "kind": "illustrated", "minZoom": 6 },
+    "Beach With the Gigs": { "at": [716.88, 586.2], "kind": "illustrated", "minZoom": 6 },
+    "Ben Gunn’s Cave": { "at": [806.01, 335.98], "kind": "illustrated", "minZoom": 1 },
+    "The Block House": { "at": [798, 579.85], "kind": "illustrated", "minZoom": 6 },
+    "The Fever Bog": { "at": [761.79, 542.81], "kind": "illustrated", "minZoom": 6 },
+    "The Broad Reedy Fen": { "at": [769.11, 530.81], "kind": "illustrated", "minZoom": 2.4 },
+    "Cape of the Woods": { "at": [499.31, 579.64], "kind": "illustrated", "minZoom": 1 },
+    "Captain Kidd’s Anchorage": { "at": [755.66, 605.8], "kind": "illustrated", "minZoom": 1 },
+    "The Island Cemetery": { "at": [798.25, 451.96], "kind": "illustrated", "minZoom": 2.4 },
+    "Treasure Island East Coast": { "at": [880.44, 567.05], "kind": "illustrated", "minZoom": 1 },
+    "The Eastern Watercourse": { "at": [762.14, 448.46], "kind": "illustrated", "minZoom": 2.4 },
+    "The Anchorage Fairway": { "at": [727.46, 618.82], "kind": "illustrated", "minZoom": 2.4 },
+    "Foot of the Big Pine": { "at": [694.13, 568.36], "kind": "illustrated", "minZoom": 2.4 },
+    "Foremast Hill": { "at": [679.73, 110.93], "kind": "illustrated", "minZoom": 1 },
+    "Haulbowline Head": { "at": [587.24, 728.91], "kind": "illustrated", "minZoom": 1 },
+    "Hollow Beneath the White Rock": { "at": [859.71, 647.18], "kind": "illustrated", "minZoom": 6 },
+    "The Island Marshes": { "at": [770.9, 558.14], "kind": "illustrated", "minZoom": 1 },
+    "The Stockade Knoll": { "at": [798, 580.27], "kind": "illustrated", "minZoom": 6 },
+    "The Little Green Dell": { "at": [742.98, 535.43], "kind": "illustrated", "minZoom": 2.4 },
+    "The Little Point": { "at": [780.69, 589.53], "kind": "illustrated", "minZoom": 2.4 },
+    "The Live-Oak Thicket": { "at": [743.94, 515.36], "kind": "illustrated", "minZoom": 2.4 },
+    "The Marshy Tract": { "at": [731.49, 565.44], "kind": "illustrated", "minZoom": 6 },
+    "Mizzenmast Hill": { "at": [656.05, 661.2], "kind": "illustrated", "minZoom": 1 },
+    "North Inlet Narrows": { "at": [755.64, 257.7], "kind": "illustrated", "minZoom": 2.4 },
+    "North Inlet": { "at": [729.01, 308.75], "kind": "illustrated", "minZoom": 1 },
+    "The Open Sandy Country": { "at": [714.28, 508.7], "kind": "illustrated", "minZoom": 2.4 },
+    "The Proper Landing-Place": { "at": [798, 583.25], "kind": "illustrated", "minZoom": 2.4 },
+    "The River Mouth": { "at": [740.58, 583.2], "kind": "illustrated", "minZoom": 2.4 },
+    "Rum Cove": { "at": [868.11, 352.14], "kind": "illustrated", "minZoom": 1 },
+    "The Northern Sand-Hill": { "at": [740.91, 242.32], "kind": "illustrated", "minZoom": 2.4 },
+    "The Sandy Spit": { "at": [857.84, 631.11], "kind": "illustrated", "minZoom": 2.4 },
+    "The Second River Mouth": { "at": [724.92, 583.46], "kind": "illustrated", "minZoom": 2.4 },
+    "The Shore-Side Thicket": { "at": [724.13, 581.86], "kind": "illustrated", "minZoom": 6 },
+    "The Shore Woods": { "at": [789.97, 584.39], "kind": "illustrated", "minZoom": 6 },
+    "Stockade Tidal Shore": { "at": [798.11, 583.34], "kind": "illustrated", "minZoom": 6 },
+    "Skeleton Island": { "at": [767.95, 625.57], "kind": "illustrated", "minZoom": 1 },
+    "Skeleton Island Straits": { "at": [708.98, 669.26], "kind": "illustrated", "minZoom": 2.4 },
+    "Spy-glass Hill": { "at": [575.01, 402.79], "kind": "illustrated", "minZoom": 1 },
+    "Spy-glass Plateau": { "at": [657.76, 547.6], "kind": "illustrated", "minZoom": 1 },
+    "The Stockade": { "at": [798, 580.48], "kind": "illustrated", "minZoom": 1 },
+    "The Stockade Woods": { "at": [798, 578.91], "kind": "illustrated", "minZoom": 6 },
+    "The Third Tall Tree": { "at": [643.32, 544.67], "kind": "illustrated", "minZoom": 2.4 },
+    "The Three-Masted Wreck": { "at": [690.85, 326.63], "kind": "illustrated", "minZoom": 2.4 },
+    "The Two-Peaked Hill": { "at": [827.51, 307.65], "kind": "illustrated", "minZoom": 1 },
+    "The West Coast Sea": { "at": [571.92, 737.22], "kind": "illustrated", "minZoom": 1 },
+    "The Yellow-Sand Bay": { "at": [546.86, 607.73], "kind": "illustrated", "minZoom": 1 },
+    "The White Rock": { "at": [859.73, 646.78], "kind": "illustrated", "minZoom": 1 },
+    "North-East Island Woods": { "at": [819.99, 394.71], "kind": "illustrated", "minZoom": 2.4 },
+    "The Black Crag": { "at": [683.71, 165.58], "kind": "illustrated", "minZoom": 2.4 },
+    "The Ridge of the Spit": { "at": [858.87, 638.07], "kind": "illustrated", "minZoom": 6 }
   },
-  "estimates": { "The Two-Peaked Hill": [806, 294], "Mizzenmast Hill": [536, 804] },
-  "details": {
-    "The North Silver Cache": [772, 240, 1.7, "landmark"],
-    "The Northern Sand-Hill": [712, 68, 1.8, "landmark"],
-    "The Three-Masted Wreck": [674, 246, 1.7, "ruin"],
-    "North Inlet Narrows": [796, 134, 1.8, "port"],
-    "The River Mouth": [718, 694, 1.8, "landmark"],
-    "The Eastern Watercourse": [744, 466, 2, "landmark"],
-    "The Little Green Dell": [684, 636, 2, "landmark"],
-    "Beach Near the Stockade": [754, 688, 2.2, "landmark"],
-    "The Stockade Knoll": [792, 630, 2.3, "landmark"]
+  "estimates": {
+    "Ben Gunn’s Coracle": [859.85, 647.18],
+    "Mutineers’ Swamp Camp": [768.52, 554.51],
+    "Flint’s Treasure Excavation": [643.73, 544.67],
+    "The North Silver Cache": [683.71, 166.38],
+    "The Strip of Wood": [798, 581.75],
+    "Treasure Island": [686.28, 396.45],
+    "Trees Outside the Stockade": [798.19, 580.82],
+    "The Two Swampy Rivers": [733.82, 576.31],
+    "Wood Under the Union Jack": [797.71, 578.99]
   },
-  "titles": {
-    "The Open Sea": { "at": [1156, 468], "angle": 0, "size": 20, "kind": "sea" },
-    "The West Coast Sea": { "at": [192, 344], "angle": 0, "size": 19, "kind": "sea" },
-    "The Yellow-Sand Bay": { "at": [386, 730], "angle": -76, "size": 14.8, "kind": "sea" },
-    "Skeleton Island Straits": { "at": [646, 916], "angle": 0, "size": 14.8, "kind": "sea" },
-    "Spy-glass Hill": { "at": [576, 412], "angle": 0, "size": 18, "kind": "range" },
-    "Foremast Hill": { "at": [556, 224], "angle": 0, "size": 15.2, "kind": "range" },
-    "The Two-Peaked Hill": { "at": [806, 272], "angle": 0, "size": 15.2, "kind": "range" },
-    "Mizzenmast Hill": { "at": [536, 792], "angle": 0, "size": 15.2, "kind": "range" },
-    "Skeleton Island": { "at": [792, 858], "angle": 0, "size": 16, "kind": "region" },
-    "The Open Sandy Country": { "at": [810, 468], "angle": 0, "size": 14.8, "kind": "plain", "wrap": 14 },
-    "The Island Marshes": { "at": [674, 598], "angle": 0, "size": 14.8, "kind": "marsh", "wrap": 11 },
-    "Flint’s Island": { "at": [1153, 78], "size": 24.5, "kind": "polity" },
-    "Treasure Island": { "at": [1153, 124], "size": 15.5, "kind": "plain" },
-    "Robert Louis Stevenson": { "at": [1153, 147], "size": 15, "kind": "plain" },
-    "1 mile": { "at": [1153, 189], "size": 14.8, "kind": "plain" },
-    "Positions are estimated": { "at": [1153, 214], "size": 14.6, "kind": "plain" },
-    "Chart key": { "at": [185, 743], "size": 15, "kind": "polity" },
-    "Harbour or anchorage": { "at": [96, 780], "size": 14.6, "kind": "plain", "align": "left" },
-    "Timber stockade": { "at": [96, 810], "size": 14.6, "kind": "plain", "align": "left" },
-    "Cave shelter": { "at": [96, 840], "size": 14.6, "kind": "plain", "align": "left" },
-    "Shoals and tidal flats": { "at": [96, 870], "size": 14.6, "kind": "plain", "align": "left" },
-    "Woods and marshes": { "at": [96, 898], "size": 14.6, "kind": "plain", "align": "left" }
+  "details": {},
+  "titles": {},
+  "within": {
+    "Beach Near the Stockade": "Treasure Island",
+    "Beach With the Gigs": "Treasure Island",
+    "Ben Gunn’s Cave": "The Two-Peaked Hill",
+    "The Block House": "The Stockade",
+    "The Fever Bog": "The Island Marshes",
+    "The Broad Reedy Fen": "The Island Marshes",
+    "Mutineers’ Swamp Camp": "The Island Marshes",
+    "Cape of the Woods": "Treasure Island",
+    "Captain Kidd’s Anchorage": "Treasure Island",
+    "The Island Cemetery": "Treasure Island",
+    "Treasure Island East Coast": "Treasure Island",
+    "The Eastern Watercourse": "Treasure Island",
+    "Foot of the Big Pine": "Spy-glass Hill",
+    "Foremast Hill": "Treasure Island",
+    "Haulbowline Head": "Treasure Island",
+    "Hollow Beneath the White Rock": "The White Rock",
+    "The Island Marshes": "Treasure Island",
+    "The Stockade Knoll": "The Stockade",
+    "The Little Green Dell": "Treasure Island",
+    "The Little Point": "Treasure Island",
+    "The Live-Oak Thicket": "Treasure Island",
+    "The Marshy Tract": "The Island Marshes",
+    "Mizzenmast Hill": "Treasure Island",
+    "North Inlet Narrows": "North Inlet",
+    "The North Silver Cache": "Treasure Island",
+    "North Inlet": "Treasure Island",
+    "The Open Sandy Country": "Treasure Island",
+    "The Proper Landing-Place": "Treasure Island",
+    "The River Mouth": "Captain Kidd’s Anchorage",
+    "Rum Cove": "Treasure Island",
+    "The Northern Sand-Hill": "North Inlet",
+    "The Sandy Spit": "Treasure Island",
+    "The Shore-Side Thicket": "Treasure Island",
+    "The Shore Woods": "Treasure Island",
+    "Stockade Tidal Shore": "Treasure Island",
+    "Spy-glass Hill": "Treasure Island",
+    "Spy-glass Plateau": "Treasure Island",
+    "The Stockade": "Treasure Island",
+    "The Stockade Woods": "Treasure Island",
+    "The Strip of Wood": "Treasure Island",
+    "The Three-Masted Wreck": "North Inlet",
+    "Trees Outside the Stockade": "The Stockade Woods",
+    "The Two-Peaked Hill": "Treasure Island",
+    "The Two Swampy Rivers": "The Island Marshes",
+    "The Yellow-Sand Bay": "Treasure Island",
+    "The White Rock": "The Sandy Spit",
+    "Wood Under the Union Jack": "The Stockade Woods",
+    "North-East Island Woods": "Treasure Island",
+    "The Black Crag": "Treasure Island",
+    "The Ridge of the Spit": "The Sandy Spit"
   },
-  "within": { "Hollow Beneath the White Rock": "The White Rock" },
-  "regions": {
-    "Treasure Island": [280, 20, 740, 916],
-    "Captain Kidd’s Anchorage": [576, 558, 380, 326],
-    "Spy-glass Plateau": [358, 520, 460, 380],
-    "North Inlet": [512, 36, 440, 370]
-  },
+  "regions": {},
   "ids": {
-    "North Inlet": "north-inlet",
-    "Ben Gunn’s Cave": "ben-gunns-cave",
-    "Rum Cove": "rum-cove",
-    "Cape of the Woods": "cape-of-the-woods",
-    "The Stockade": "stockade",
-    "The Proper Landing-Place": "proper-landing-place",
-    "Captain Kidd’s Anchorage": "capt-kidds-anchorage",
-    "Spy-glass Plateau": "spy-glass-plateau",
-    "The White Rock": "white-rock",
-    "Haulbowline Head": "haulbowline-head",
-    "Mutineers’ Swamp Camp": "camp-among-the-swamps",
-    "Stockade Tidal Shore": "stockade-tidal-shore",
-    "The Sandy Spit": "sandy-spit",
-    "Hollow Beneath the White Rock": "hollow-beneath-the-white-rock",
-    "The Second River Mouth": "second-river-mouth",
-    "Beach With the Gigs": "beach-with-the-gigs",
-    "Foot of the Big Pine": "foot-of-the-big-pine",
-    "The Third Tall Tree": "third-tall-tree",
-    "Flint’s Treasure Excavation": "excavation",
-    "The Island Cemetery": "cemetery",
-    "The Live-Oak Thicket": "live-oak-thicket",
-    "The Two-Peaked Hill": "two-peaked-hill",
-    "Mizzenmast Hill": "mizzenmast-hill",
-    "The North Silver Cache": "north-cache",
-    "The Northern Sand-Hill": "sand-hill",
-    "The Three-Masted Wreck": "three-masted-wreck",
-    "North Inlet Narrows": "north-inlet-narrows",
-    "The River Mouth": "river-mouth",
-    "The Eastern Watercourse": "eastern-watercourse",
-    "The Little Green Dell": "little-green-dell",
     "Beach Near the Stockade": "beach-near-the-stockade",
+    "Beach With the Gigs": "beach-with-the-gigs",
+    "Ben Gunn’s Cave": "ben-gunns-cave",
+    "The Block House": "block-house",
+    "The Fever Bog": "bog",
+    "The Broad Reedy Fen": "broad-reedy-fen",
+    "Cape of the Woods": "cape-of-the-woods",
+    "Captain Kidd’s Anchorage": "capt-kidds-anchorage",
+    "The Island Cemetery": "cemetery",
+    "Treasure Island East Coast": "east-coast",
+    "The Eastern Watercourse": "eastern-watercourse",
+    "The Anchorage Fairway": "fairway",
+    "Foot of the Big Pine": "foot-of-the-big-pine",
+    "Foremast Hill": "foremast-hill",
+    "Haulbowline Head": "haulbowline-head",
+    "Hollow Beneath the White Rock": "hollow-beneath-the-white-rock",
+    "The Island Marshes": "island-marshes",
     "The Stockade Knoll": "knoll",
-    "The West Coast Sea": "west-coast-sea",
-    "The Yellow-Sand Bay": "yellow-sand-bay",
+    "The Little Green Dell": "little-green-dell",
+    "The Little Point": "little-point",
+    "The Live-Oak Thicket": "live-oak-thicket",
+    "The Marshy Tract": "marshy-tract",
+    "Mizzenmast Hill": "mizzenmast-hill",
+    "North Inlet Narrows": "north-inlet-narrows",
+    "North Inlet": "north-inlet",
+    "The Open Sandy Country": "open-sandy-country",
+    "The Proper Landing-Place": "proper-landing-place",
+    "The River Mouth": "river-mouth",
+    "Rum Cove": "rum-cove",
+    "The Northern Sand-Hill": "sand-hill",
+    "The Sandy Spit": "sandy-spit",
+    "The Second River Mouth": "second-river-mouth",
+    "The Shore-Side Thicket": "shore-side-thicket",
+    "The Shore Woods": "shore-woods",
+    "Stockade Tidal Shore": "stockade-tidal-shore",
+    "Skeleton Island": "skeleton-island",
     "Skeleton Island Straits": "skeleton-island-straits",
     "Spy-glass Hill": "spy-glass-hill",
-    "Foremast Hill": "foremast-hill",
-    "Skeleton Island": "skeleton-island",
-    "The Open Sandy Country": "open-sandy-country",
-    "The Island Marshes": "island-marshes",
-    "Treasure Island": "treasure-island-isle"
-  },
-  "told": {
-    "The Open Sea": "treasure-island/u0024",
-    "The West Coast Sea": "treasure-island/u0025",
-    "The Yellow-Sand Bay": "treasure-island/u0025",
-    "Skeleton Island Straits": "treasure-island/u0014",
-    "Spy-glass Hill": "treasure-island/u0007",
-    "Foremast Hill": "treasure-island/u0013",
-    "The Two-Peaked Hill": "treasure-island/u0015",
-    "Mizzenmast Hill": "treasure-island/u0025",
-    "Skeleton Island": "treasure-island/u0007",
-    "The Open Sandy Country": "treasure-island/u0015",
-    "The Island Marshes": "treasure-island/u0020",
-    "Treasure Island": "treasure-island/u0002"
+    "Spy-glass Plateau": "spy-glass-plateau",
+    "The Stockade": "stockade",
+    "The Stockade Woods": "stockade-woods",
+    "The Third Tall Tree": "third-tall-tree",
+    "The Three-Masted Wreck": "three-masted-wreck",
+    "The Two-Peaked Hill": "two-peaked-hill",
+    "The West Coast Sea": "west-coast-sea",
+    "The Yellow-Sand Bay": "yellow-sand-bay",
+    "The White Rock": "white-rock",
+    "North-East Island Woods": "north-east-island-woods",
+    "The Black Crag": "black-crag",
+    "The Ridge of the Spit": "spit-lookout",
+    "Ben Gunn’s Coracle": "ben-gunns-handmade-boat",
+    "Mutineers’ Swamp Camp": "camp-among-the-swamps",
+    "Flint’s Treasure Excavation": "excavation",
+    "The North Silver Cache": "north-cache",
+    "The Strip of Wood": "strip-of-wood",
+    "Treasure Island": "treasure-island-isle",
+    "Trees Outside the Stockade": "trees",
+    "The Two Swampy Rivers": "two-swamps",
+    "Wood Under the Union Jack": "wood-under-the-union-jack"
   },
   "about": {
-    "North Inlet": {
-      "note": "Narrow-mouthed, calm northern estuary lined with big pines and flat beaching sand beyond the Cape of the Woods, where Jim and Hands beach the Hispaniola and the loyalists later load Flint’s gold.",
-      "locator": "XXV; XXVI; XXVII; XXX; XXXIII; XXXIV",
-      "told": { "from": "treasure-island/u0026", "through": "treasure-island/u0035" },
-      "holds": ["The Northern Sand-Hill", "The Three-Masted Wreck", "North Inlet Narrows"]
+    "Beach Near the Stockade": {
+      "note": "Shoreline near the stockade where pirates axe the jolly-boat to pieces.",
+      "locator": "XIX",
+      "told": { "from": "treasure-island/u0020" }
+    },
+    "Beach With the Gigs": {
+      "note": "Shore below the plateau where the two gigs lie until Livesey smashes one with a pick-axe.",
+      "locator": "XXXIII",
+      "told": { "from": "treasure-island/u0034" }
     },
     "Ben Gunn’s Cave": {
       "note": "Large, airy, sandy-floored cavern reached by a gentle slope from Rum Cove, holding a clear spring and fern-hung pool, salted goat meat, hearth fire, coin heaps, and stacked gold bars. Nearly a mile inland from the beach; where the narrator spends days sorting international gold coins into bread-bags.",
       "locator": "XXXIII; XXXIV",
       "told": { "from": "treasure-island/u0034", "through": "treasure-island/u0035" }
     },
-    "Rum Cove": {
-      "note": "Nearest landing beach to Ben Gunn’s cave, linked by a gentle upward slope. Nearly a mile from the cave and three miles by boat from the Hispaniola, used as staging pile for gold bars and coin sacks.",
-      "locator": "XXXIII; XXXIV",
-      "told": { "from": "treasure-island/u0034", "through": "treasure-island/u0035" }
+    "The Block House": {
+      "note": "Stout pine-log fortress inside the stockade enclosing a spring in an iron kettle and pierced with loopholes on all sides, serving first as the loyalists’ citadel and later as Silver’s camp where Jim is captured.",
+      "locator": "XVI; XVIII; XIX; XX; XXI; XXII; XXVII; XXVIII; XXIX; XXX",
+      "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0031" }
+    },
+    "The Fever Bog": {
+      "note": "Malaria-infested swamp where the pirates camped, ignoring elementary rules of health.",
+      "locator": "XXX",
+      "told": { "from": "treasure-island/u0031" }
+    },
+    "The Broad Reedy Fen": {
+      "note": "Sun-steamed marsh through which the nearest little stream drains toward the anchorage, crowded with wild ducks and circling marsh-birds.",
+      "locator": "XIV",
+      "told": { "from": "treasure-island/u0015" }
     },
     "Cape of the Woods": {
       "note": "Charted promontory north of the yellow-sand bay covered in tall green pines growing down to the water’s margin. Surf-fringed cape visible ahead over treetops from the plateau brow.",
       "locator": "XXIV; XXXII",
       "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0033" }
     },
-    "The Stockade": {
-      "note": "Six-foot timber palisade enclosing a clear knoll, spring, and loopholed log-house near the southern shore; fortified by the loyalists, stormed by the mutineers, and later yielded to Silver under Livesey’s truce.",
-      "locator": "XIII; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXVII; XXIX; XXX; XXXI; XXXIII",
-      "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0034" },
-      "holds": ["The Stockade Knoll"]
+    "Captain Kidd’s Anchorage": {
+      "note": "Land-locked southern basin behind Skeleton Island ringed by grey wooded shores, tidal flats, and a sandy spit, used by old buccaneers for careening and by the Hispaniola as her first anchorage.",
+      "locator": "XII; XIII; XIV; XV; XVI; XVII; XIX; XXII; XXIV; XXV; XXVII; XXVIII; XXXI; XXXII; XXXIII",
+      "told": { "from": "treasure-island/u0013", "through": "treasure-island/u0034" },
+      "holds": ["The Anchorage Fairway", "The River Mouth", "The Second River Mouth"]
+    },
+    "The Island Cemetery": {
+      "note": "Mounded burial spot passed along the trees where Ben Gunn sometimes prays on imagined Sundays.",
+      "locator": "XV",
+      "told": { "from": "treasure-island/u0016" }
+    },
+    "Treasure Island East Coast": {
+      "note": "External coastline pounded by incessant surf rollers foaming along the beach.",
+      "locator": "XXII",
+      "told": { "from": "treasure-island/u0023" }
+    },
+    "The Eastern Watercourse": {
+      "note": "Most easterly river draining toward Captain Kidd’s anchorage, shallow enough to wade mid-calf near the hill spurs.",
+      "locator": "XXVII",
+      "told": { "from": "treasure-island/u0028" }
+    },
+    "The Anchorage Fairway": {
+      "note": "Anchorage channel where a brisk, bubbling ebb current carries the coracle straight down onto the Hispaniola’s hawser.",
+      "locator": "XXIII",
+      "told": { "from": "treasure-island/u0024" }
+    },
+    "Foot of the Big Pine": {
+      "note": "Half a mile uphill near the plateau brow where Allardyce’s stripped skeleton lies entwined in green creeper.",
+      "locator": "XXXI",
+      "told": { "from": "treasure-island/u0032" }
+    },
+    "Foremast Hill": {
+      "note": "Northernmost of the island’s three conical hills running southward.",
+      "locator": "XII",
+      "told": { "from": "treasure-island/u0013" }
+    },
+    "Haulbowline Head": {
+      "note": "Headland bound with forty- or fifty-foot cliffs fringed with massive fallen rocks where breakers roar and sea lions gather.",
+      "locator": "XXIV",
+      "told": { "from": "treasure-island/u0025" }
+    },
+    "Hollow Beneath the White Rock": {
+      "note": "Tiny green-turf hollow directly below the white rock, hidden by banks and knee-deep underwood, holding a small goat-skin tent.",
+      "locator": "XXII",
+      "told": { "from": "treasure-island/u0023" }
+    },
+    "The Island Marshes": {
+      "note": "Low, fever-ridden swampland roughly half a mile from the stockade where Alan is killed and the mutineers pitch camp beside a roaring bonfire, exposing themselves to malaria.",
+      "locator": "XIX; XX; XXII; XXV; XXVII",
+      "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0028" },
+      "holds": [
+        "The Fever Bog", "The Broad Reedy Fen", "The Marshy Tract", "Mutineers’ Swamp Camp",
+        "The Two Swampy Rivers"
+      ]
+    },
+    "The Stockade Knoll": {
+      "note": "Steep incline covered in thick tree stumps and soft sand rising from the palisade up to the block house.",
+      "locator": "XX",
+      "told": { "from": "treasure-island/u0021" }
+    },
+    "The Little Green Dell": {
+      "note": "Sunlit grass clearing ringed tightly with trees beside the marsh where Silver kills Tom.",
+      "locator": "XIV",
+      "told": { "from": "treasure-island/u0015" }
+    },
+    "The Little Point": {
+      "note": "Coastal point shielding the landing-place from the pursuing pirate gig.",
+      "locator": "XVII",
+      "told": { "from": "treasure-island/u0018" }
+    },
+    "The Live-Oak Thicket": {
+      "note": "Low, contorted, thatch-thick evergreen oak cover descending from a sandy knoll to the edge of the broad reedy fen.",
+      "locator": "XIV",
+      "told": { "from": "treasure-island/u0015" }
+    },
+    "The Marshy Tract": {
+      "note": "Swampy belt dense with willows, bulrushes, and outlandish swamp trees crossed first by the narrator.",
+      "locator": "XIV",
+      "told": { "from": "treasure-island/u0015" }
+    },
+    "Mizzenmast Hill": {
+      "note": "Bare, dark hill right beside Haulbowline Head near the south-west end. Rough, cliffy height into which the plateau rises toward the south. Hill toward which the three surviving mutineers flee across the open plateau.",
+      "locator": "XXIV; XXXI; XXXIII",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0034" }
+    },
+    "North Inlet Narrows": {
+      "note": "Channel passing close to the southern sand spit where the three marooned pirates kneel begging and shoot at Silver.",
+      "locator": "XXXIV",
+      "told": { "from": "treasure-island/u0035" }
+    },
+    "North Inlet": {
+      "note": "Narrow-mouthed, calm northern estuary lined with big pines and flat beaching sand beyond the Cape of the Woods, where Jim and Hands beach the Hispaniola and the loyalists later load Flint’s gold.",
+      "locator": "XXV; XXVI; XXVII; XXX; XXXIII; XXXIV",
+      "told": { "from": "treasure-island/u0026", "through": "treasure-island/u0035" },
+      "holds": ["North Inlet Narrows", "The Northern Sand-Hill", "The Three-Masted Wreck"]
+    },
+    "The Open Sandy Country": {
+      "note": "Undulating mile-long stretch of sand dotted with pines, unknown flowering plants, rock-ledge rattlesnakes, and twisted pale-leaved evergreen oaks.",
+      "locator": "XIV",
+      "told": { "from": "treasure-island/u0015" }
     },
     "The Proper Landing-Place": {
       "note": "Narrow belt of sand exposed by the ebb beneath clustering trees behind the little point, thirty or forty strokes from where the boat sinks in three feet of water.",
       "locator": "XVII",
       "told": { "from": "treasure-island/u0018" }
     },
-    "Captain Kidd’s Anchorage": {
-      "note": "Land-locked southern basin behind Skeleton Island ringed by grey wooded shores, tidal flats, and a sandy spit, used by old buccaneers for careening and by the Hispaniola as her first anchorage.",
-      "locator": "XII; XIII; XIV; XV; XVI; XVII; XIX; XXII; XXIV; XXV; XXVII; XXVIII; XXXI; XXXII; XXXIII",
-      "told": { "from": "treasure-island/u0013", "through": "treasure-island/u0034" },
-      "holds": ["The Sandy Spit", "The Second River Mouth", "The River Mouth"]
+    "The River Mouth": {
+      "note": "Point where the stream flows into the anchorage right beside the moored pirate gigs. Wooded shore where a large pirate campfire glows and a gig rows back and forth to the schooner.",
+      "locator": "XVI; XIX",
+      "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0020" }
+    },
+    "Rum Cove": {
+      "note": "Nearest landing beach to Ben Gunn’s cave, linked by a gentle upward slope. Nearly a mile from the cave and three miles by boat from the Hispaniola, used as staging pile for gold bars and coin sacks.",
+      "locator": "XXXIII; XXXIV",
+      "told": { "from": "treasure-island/u0034", "through": "treasure-island/u0035" }
+    },
+    "The Northern Sand-Hill": {
+      "note": "Weapon cache buried in a dune at the northern cape of the north inlet on a slightly north-of-east bearing.",
+      "locator": "VI",
+      "told": { "from": "treasure-island/u0007" }
+    },
+    "The Sandy Spit": {
+      "note": "Low sandy spit enclosing the anchorage to the east, joined at half-water to Skeleton Island. Narrow spit separating the anchorage along its eastern side from open water; topped by a bushy ridge overlooking the Hispaniola more than a mile away. Eastern spit seen beyond the anchorage alongside the eastern lowlands and open sea.",
+      "locator": "XIX; XXII; XXXII",
+      "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0033" },
+      "holds": ["Hollow Beneath the White Rock", "The White Rock", "The Ridge of the Spit"]
+    },
+    "The Second River Mouth": {
+      "note": "Landing point where the second river flows down a woody cleft of the Spy-glass through miry, matted ground.",
+      "locator": "XXXI",
+      "told": { "from": "treasure-island/u0032" }
+    },
+    "The Shore-Side Thicket": {
+      "note": "Trees reaching right down to high-water mark into which Jim swings from the grounded bow and sprints inland.",
+      "locator": "XIII",
+      "told": { "from": "treasure-island/u0014" }
+    },
+    "The Shore Woods": {
+      "note": "Trees bordering the beach from which advancing pirate voices sound as the drenched men wade in.",
+      "locator": "XVII",
+      "told": { "from": "treasure-island/u0018" }
+    },
+    "Stockade Tidal Shore": {
+      "note": "Tidal ground uncovered at ebb tide beyond the wood in front of the stockade where lost stores lie and a current runs.",
+      "locator": "XVIII",
+      "told": { "from": "treasure-island/u0019" }
+    },
+    "Skeleton Island": {
+      "note": "Small rocky islet lying off the southern end of Treasure Island that shelters Captain Kidd’s Anchorage and serves as the east-southeast compass sighting landmark from Allardyce’s skeleton.",
+      "locator": "VI; XII; XIII; XIX; XXII; XXXI; XXXII",
+      "told": { "from": "treasure-island/u0007", "through": "treasure-island/u0033" }
+    },
+    "Skeleton Island Straits": {
+      "note": "Narrow southern entrance channel into Captain Kidd’s Anchorage scoured deeper than charted by a strong ebb current, through which Silver pilots the Hispaniola and the ebb later sweeps the cut-loose schooner.",
+      "locator": "XIII; XVII; XXIII; XXXIII",
+      "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0034" }
+    },
+    "Spy-glass Hill": {
+      "note": "Tallest central conical hill of Treasure Island, rising steeply with a sheer cliffside and pine-clad shoulder that carries the landmark tree sighting toward Flint’s cache.",
+      "locator": "VI; VII; XII; XIII; XIV; XXII; XXIV; XXVII; XXXI; XXXII",
+      "told": { "from": "treasure-island/u0007", "through": "treasure-island/u0033" },
+      "holds": ["Foot of the Big Pine"]
     },
     "Spy-glass Plateau": {
       "note": "200-to-300-foot pine-dotted plateau with towering trees rising 40 to 50 feet above neighbours, approached half a mile uphill through fragrant broom, flowering shrubs, nutmeg thickets, pines, and sliding gravel. Westward-tilted open summit of wide-spaced pines, nutmeg, and azalea commanding views of Cape of the Woods, the western bay, the anchorage, Skeleton Island, the spit, and eastern sea. Bushy high ground sloping downhill toward the gigs, overlooking three fleeing pirates heading for Mizzenmast Hill.",
@@ -167,127 +383,33 @@
       "told": { "from": "treasure-island/u0032", "through": "treasure-island/u0034" },
       "holds": ["The Third Tall Tree", "Flint’s Treasure Excavation"]
     },
-    "The White Rock": {
-      "note": "Island landmark beneath which Ben Gunn conceals his handmade boat. High, isolated, peculiarly white rock rising out of low bushes further down the eastern spit. Rough-sided rock rising above scrub roughly an eighth of a mile south of the ridge, standing right over a tiny turf hollow.",
-      "locator": "XV; XIX; XXII",
-      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0023" },
-      "holds": ["Hollow Beneath the White Rock"]
+    "The Stockade": {
+      "note": "Six-foot timber palisade enclosing a clear knoll, spring, and loopholed log-house near the southern shore; fortified by the loyalists, stormed by the mutineers, and later yielded to Silver under Livesey’s truce.",
+      "locator": "XIII; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXVII; XXIX; XXX; XXXI; XXXIII",
+      "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0034" },
+      "holds": ["The Block House", "The Stockade Knoll"]
     },
-    "Haulbowline Head": {
-      "note": "Headland bound with forty- or fifty-foot cliffs fringed with massive fallen rocks where breakers roar and sea lions gather.",
-      "locator": "XXIV",
-      "told": { "from": "treasure-island/u0025" }
-    },
-    "Mutineers’ Swamp Camp": {
-      "note": "Mutineers’ inland camp across the island from North Inlet.",
-      "locator": "XXVI",
-      "told": { "from": "treasure-island/u0027" }
-    },
-    "Stockade Tidal Shore": {
-      "note": "Tidal ground uncovered at ebb tide beyond the wood in front of the stockade where lost stores lie and a current runs.",
-      "locator": "XVIII",
-      "told": { "from": "treasure-island/u0019" }
-    },
-    "The Sandy Spit": {
-      "note": "Low sandy spit enclosing the anchorage to the east, joined at half-water to Skeleton Island. Narrow spit separating the anchorage along its eastern side from open water; topped by a bushy ridge overlooking the Hispaniola more than a mile away. Eastern spit seen beyond the anchorage alongside the eastern lowlands and open sea.",
-      "locator": "XIX; XXII; XXXII",
-      "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0033" }
-    },
-    "Hollow Beneath the White Rock": {
-      "note": "Tiny green-turf hollow directly below the white rock, hidden by banks and knee-deep underwood, holding a small goat-skin tent.",
-      "locator": "XXII",
-      "told": { "from": "treasure-island/u0023" }
-    },
-    "The Second River Mouth": {
-      "note": "Landing point where the second river flows down a woody cleft of the Spy-glass through miry, matted ground.",
-      "locator": "XXXI",
-      "told": { "from": "treasure-island/u0032" }
-    },
-    "Beach With the Gigs": {
-      "note": "Shore below the plateau where the two gigs lie until Livesey smashes one with a pick-axe.",
-      "locator": "XXXIII",
-      "told": { "from": "treasure-island/u0034" }
-    },
-    "Foot of the Big Pine": {
-      "note": "Half a mile uphill near the plateau brow where Allardyce’s stripped skeleton lies entwined in green creeper.",
-      "locator": "XXXI",
-      "told": { "from": "treasure-island/u0032" }
+    "The Stockade Woods": {
+      "note": "Dense girdle of tall firs and sea-side live-oaks pressing close around the stockade clearing, from which mutineers snipe at the garrison and launch their northern charge.",
+      "locator": "XIX; XXI; XXII; XXVIII; XXX",
+      "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0031" },
+      "holds": ["Trees Outside the Stockade", "Wood Under the Union Jack"]
     },
     "The Third Tall Tree": {
       "note": "Giant nearly 200-foot pine with cottage-thick red trunk visible far at sea east and west, shading an underwood thicket containing the rifled old excavation.",
-      "locator": "XXXII",
-      "told": { "from": "treasure-island/u0033" }
-    },
-    "Flint’s Treasure Excavation": {
-      "note": "Empty dig beneath the tall pine bordered by nutmeg-trees, containing packing boards, Ben Gunn’s broken pick-axe haft, and one two-guinea coin.",
-      "locator": "XXXIII",
-      "told": { "from": "treasure-island/u0034" }
-    },
-    "The Island Cemetery": {
-      "note": "Mounded burial spot passed along the trees where Ben Gunn sometimes prays on imagined Sundays.",
-      "locator": "XV",
-      "told": { "from": "treasure-island/u0016" }
-    },
-    "The Live-Oak Thicket": {
-      "note": "Low, contorted, thatch-thick evergreen oak cover descending from a sandy knoll to the edge of the broad reedy fen.",
-      "locator": "XIV",
-      "told": { "from": "treasure-island/u0015" }
-    },
-    "The Two-Peaked Hill": {
-      "note": "Craggy, pine-clad twin-peaked hill rising at the north-east quarter of Treasure Island, bordered by tall live-oaks and concealing Ben Gunn’s cavern high above Rum Cove.",
-      "locator": "XIV; XV; XXVII; XXXIII",
-      "told": { "from": "treasure-island/u0015", "through": "treasure-island/u0034" },
-      "holds": ["Ben Gunn’s Cave"]
-    },
-    "Mizzenmast Hill": {
-      "note": "Bare, dark hill right beside Haulbowline Head near the south-west end. Rough, cliffy height into which the plateau rises toward the south. Hill toward which the three surviving mutineers flee across the open plateau.",
-      "locator": "XXIV; XXXI; XXXIII",
-      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0034" }
-    },
-    "The North Silver Cache": {
-      "note": "Northern silver-bar hiding spot sited from the east hummock ten fathoms south of a face-shaped dark crag.",
-      "locator": "VI",
-      "told": { "from": "treasure-island/u0007" }
-    },
-    "The Northern Sand-Hill": {
-      "note": "Weapon cache buried in a dune at the northern cape of the north inlet on a slightly north-of-east bearing.",
-      "locator": "VI",
-      "told": { "from": "treasure-island/u0007" }
+      "locator": "XXXI; XXXII",
+      "told": { "from": "treasure-island/u0032", "through": "treasure-island/u0033" }
     },
     "The Three-Masted Wreck": {
       "note": "Dilapidated three-masted ship at the calm southern end of North Inlet, draped with dripping seaweed and blooming shore bushes. Flower-mantled wreck illuminated brightly by the last sunset rays slanting through a woodland glade.",
       "locator": "XXVI; XXVII",
       "told": { "from": "treasure-island/u0027", "through": "treasure-island/u0028" }
     },
-    "North Inlet Narrows": {
-      "note": "Channel passing close to the southern sand spit where the three marooned pirates kneel begging and shoot at Silver.",
-      "locator": "XXXIV",
-      "told": { "from": "treasure-island/u0035" }
-    },
-    "The River Mouth": {
-      "note": "Point where the stream flows into the anchorage right beside the moored pirate gigs. Wooded shore where a large pirate campfire glows and a gig rows back and forth to the schooner.",
-      "locator": "XVI; XIX",
-      "told": { "from": "treasure-island/u0017", "through": "treasure-island/u0020" }
-    },
-    "The Eastern Watercourse": {
-      "note": "Most easterly river draining toward Captain Kidd’s anchorage, shallow enough to wade mid-calf near the hill spurs.",
-      "locator": "XXVII",
-      "told": { "from": "treasure-island/u0028" }
-    },
-    "The Little Green Dell": {
-      "note": "Sunlit grass clearing ringed tightly with trees beside the marsh where Silver kills Tom.",
-      "locator": "XIV",
-      "told": { "from": "treasure-island/u0015" }
-    },
-    "Beach Near the Stockade": {
-      "note": "Shoreline near the stockade where pirates axe the jolly-boat to pieces.",
-      "locator": "XIX",
-      "told": { "from": "treasure-island/u0020" }
-    },
-    "The Stockade Knoll": {
-      "note": "Steep incline covered in thick tree stumps and soft sand rising from the palisade up to the block house.",
-      "locator": "XX",
-      "told": { "from": "treasure-island/u0021" }
+    "The Two-Peaked Hill": {
+      "note": "Craggy, pine-clad twin-peaked hill rising at the north-east quarter of Treasure Island, bordered by tall live-oaks and concealing Ben Gunn’s cavern high above Rum Cove.",
+      "locator": "XIV; XV; XXVII; XXXIII",
+      "told": { "from": "treasure-island/u0015", "through": "treasure-island/u0034" },
+      "holds": ["Ben Gunn’s Cave"]
     },
     "The West Coast Sea": {
       "note": "Waters a quarter-mile off Haulbowline Head with a long unbroken swell, steady gentle south breeze, and strong coastal current.",
@@ -299,81 +421,127 @@
       "locator": "XXIV; XXXII",
       "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0033" }
     },
-    "Skeleton Island Straits": {
-      "note": "Narrow southern entrance channel into Captain Kidd’s Anchorage scoured deeper than charted by a strong ebb current, through which Silver pilots the Hispaniola and the ebb later sweeps the cut-loose schooner.",
-      "locator": "XIII; XVII; XXIII; XXXIII",
-      "told": { "from": "treasure-island/u0014", "through": "treasure-island/u0034" }
+    "The White Rock": {
+      "note": "Island landmark beneath which Ben Gunn conceals his handmade boat. High, isolated, peculiarly white rock rising out of low bushes further down the eastern spit. Rough-sided rock rising above scrub roughly an eighth of a mile south of the ridge, standing right over a tiny turf hollow.",
+      "locator": "XV; XIX; XXII",
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0023" },
+      "holds": ["Hollow Beneath the White Rock"]
     },
-    "Spy-glass Hill": {
-      "note": "Tallest central conical hill of Treasure Island, rising steeply with a sheer cliffside and pine-clad shoulder that carries the landmark tree sighting toward Flint’s cache.",
-      "locator": "VI; VII; XII; XIII; XIV; XXII; XXIV; XXVII; XXXI; XXXII",
-      "told": { "from": "treasure-island/u0007", "through": "treasure-island/u0033" },
-      "holds": ["Spy-glass Plateau", "Foot of the Big Pine", "The Third Tall Tree", "Flint’s Treasure Excavation"]
+    "North-East Island Woods": {
+      "note": "Open wood around the hill spurs, low sandy-pitted brushland, and the grove fronting the stockade lit by moonshine.",
+      "locator": "XXVII",
+      "told": { "from": "treasure-island/u0028" }
     },
-    "Foremast Hill": {
-      "note": "Northernmost of the island’s three conical hills running southward.",
-      "locator": "XII",
-      "told": { "from": "treasure-island/u0013" }
+    "The Black Crag": {
+      "note": "The face on this crag marks the point from which Flint measures south to the silver bars.",
+      "locator": "VI",
+      "told": { "from": "treasure-island/u0007" }
     },
-    "Skeleton Island": {
-      "note": "Small rocky islet lying off the southern end of Treasure Island that shelters Captain Kidd’s Anchorage and serves as the east-southeast compass sighting landmark from Allardyce’s skeleton.",
-      "locator": "VI; XII; XIII; XIX; XXII; XXXI; XXXII",
-      "told": { "from": "treasure-island/u0007", "through": "treasure-island/u0033" }
+    "The Ridge of the Spit": {
+      "note": "Jim climbs through bushes from the surf to the crest. From here he can see Silver alongside the Hispaniola, more than a mile away.",
+      "locator": "XXII",
+      "told": { "from": "treasure-island/u0023" }
     },
-    "The Open Sandy Country": {
-      "note": "Undulating mile-long stretch of sand dotted with pines, unknown flowering plants, rock-ledge rattlesnakes, and twisted pale-leaved evergreen oaks.",
-      "locator": "XIV",
-      "told": { "from": "treasure-island/u0015" }
+    "Ben Gunn’s Coracle": {
+      "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
+      "locator": "XV; XXII; XXIII; XXIV",
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0025" }
     },
-    "The Island Marshes": {
-      "note": "Low, fever-ridden swampland roughly half a mile from the stockade where Alan is killed and the mutineers pitch camp beside a roaring bonfire, exposing themselves to malaria.",
-      "locator": "XIX; XX; XXII; XXV; XXVII",
-      "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0028" },
-      "holds": ["Mutineers’ Swamp Camp"]
+    "Mutineers’ Swamp Camp": {
+      "note": "Mutineers’ inland camp across the island from North Inlet.",
+      "locator": "XXVI",
+      "told": { "from": "treasure-island/u0027" }
+    },
+    "Flint’s Treasure Excavation": {
+      "note": "Empty dig beneath the tall pine bordered by nutmeg-trees, containing packing boards, Ben Gunn’s broken pick-axe haft, and one two-guinea coin.",
+      "locator": "XXXIII",
+      "told": { "from": "treasure-island/u0034" }
+    },
+    "The North Silver Cache": {
+      "note": "Northern silver-bar hiding spot sited from the east hummock ten fathoms south of a face-shaped dark crag.",
+      "locator": "VI",
+      "told": { "from": "treasure-island/u0007" }
+    },
+    "The Strip of Wood": {
+      "note": "Separates the party’s approach from the stockade; forty paces from the weapon swap brings them to its edge, and another stretch lies in front of the stockade toward the shore.",
+      "locator": "XVIII",
+      "told": { "from": "treasure-island/u0019" }
     },
     "Treasure Island": {
       "note": "Unlocated tropical island roughly nine miles long by five across, shaped like a rising dragon with three hills, two fine harbours, malarial swamps, and Flint’s buried hoard, its exact bearings withheld because silver and arms remain there.",
       "locator": "I; VI; IX; X; XI; XII; XIII; XV; XVIII; XIX; XX; XXII; XXIV; XXV; XXVI; XXXIV",
       "told": { "from": "treasure-island/u0002", "through": "treasure-island/u0035" },
       "holds": [
-        "North Inlet",
-        "Ben Gunn’s Cave",
-        "Rum Cove",
-        "Cape of the Woods",
-        "The Stockade",
-        "The Proper Landing-Place",
-        "Captain Kidd’s Anchorage",
-        "Spy-glass Plateau",
-        "The White Rock",
-        "Haulbowline Head",
-        "Mutineers’ Swamp Camp",
-        "Stockade Tidal Shore",
-        "The Sandy Spit",
-        "Hollow Beneath the White Rock",
-        "The Second River Mouth",
-        "Beach With the Gigs",
-        "Foot of the Big Pine",
-        "The Third Tall Tree",
-        "Flint’s Treasure Excavation",
-        "The Island Cemetery",
-        "The Live-Oak Thicket",
-        "The Two-Peaked Hill",
-        "Mizzenmast Hill",
-        "The North Silver Cache",
-        "The Northern Sand-Hill",
-        "The Three-Masted Wreck",
-        "North Inlet Narrows",
-        "The River Mouth",
-        "The Eastern Watercourse",
-        "The Little Green Dell",
         "Beach Near the Stockade",
-        "The Stockade Knoll"
+        "Beach With the Gigs",
+        "Ben Gunn’s Cave",
+        "The Block House",
+        "The Fever Bog",
+        "The Broad Reedy Fen",
+        "Cape of the Woods",
+        "Captain Kidd’s Anchorage",
+        "The Island Cemetery",
+        "Treasure Island East Coast",
+        "The Eastern Watercourse",
+        "The Anchorage Fairway",
+        "Foot of the Big Pine",
+        "Foremast Hill",
+        "Haulbowline Head",
+        "Hollow Beneath the White Rock",
+        "The Island Marshes",
+        "The Stockade Knoll",
+        "The Little Green Dell",
+        "The Little Point",
+        "The Live-Oak Thicket",
+        "The Marshy Tract",
+        "Mizzenmast Hill",
+        "North Inlet Narrows",
+        "North Inlet",
+        "The Open Sandy Country",
+        "The Proper Landing-Place",
+        "The River Mouth",
+        "Rum Cove",
+        "The Northern Sand-Hill",
+        "The Sandy Spit",
+        "The Second River Mouth",
+        "The Shore-Side Thicket",
+        "The Shore Woods",
+        "Stockade Tidal Shore",
+        "Spy-glass Hill",
+        "Spy-glass Plateau",
+        "The Stockade",
+        "The Stockade Woods",
+        "The Third Tall Tree",
+        "The Three-Masted Wreck",
+        "The Two-Peaked Hill",
+        "The Yellow-Sand Bay",
+        "The White Rock",
+        "North-East Island Woods",
+        "The Black Crag",
+        "The Ridge of the Spit",
+        "Mutineers’ Swamp Camp",
+        "Flint’s Treasure Excavation",
+        "The North Silver Cache",
+        "The Strip of Wood",
+        "Trees Outside the Stockade",
+        "The Two Swampy Rivers",
+        "Wood Under the Union Jack"
       ]
     },
-    "The Open Sea": {
-      "note": "Billowing waters beyond the narrows where flying sprays drench the coracle for hours.",
-      "locator": "XXIII",
-      "told": { "from": "treasure-island/u0024" }
+    "Trees Outside the Stockade": {
+      "note": "Forest just outside the stockade whose upper branches catch the rosy morning sun and conceal Silver’s retreat.",
+      "locator": "XX",
+      "told": { "from": "treasure-island/u0021" }
+    },
+    "The Two Swampy Rivers": {
+      "note": "Two swampy little rivers draining into the pond-like haven amid poisonously bright shoreline foliage.",
+      "locator": "XIII",
+      "told": { "from": "treasure-island/u0014" }
+    },
+    "Wood Under the Union Jack": {
+      "note": "Woodland less than a quarter-mile ahead of Jim above which the Union Jack rises after cannon and musket volleys.",
+      "locator": "XV",
+      "told": { "from": "treasure-island/u0016" }
     }
   }
 }

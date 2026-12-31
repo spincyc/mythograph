@@ -20,10 +20,10 @@ test("a closer look stays inside the frame and names a point and a zoom", () => 
 
 test("what waits for a zoom is on the close view and not on the plate at rest", () => {
   const { worlds: [w], shared } = library({ ids: ["treasure-island"], vectorOnly: true });
-  const [name, late] = Object.entries(w.places.details).find(([, d]) => { const from = Array.isArray(d) ? d[2] : d.minZoom; return from > 1.5 && from < 4; });
-  const [x, y] = Array.isArray(late) ? late : late.at, box = [Math.min(Math.max(x - 175, 0), 1050), Math.min(Math.max(y - 120, 0), 720), 350, 240];
+  const { text: name, x, y } = w.geography.engraving.find(r => r.text === "Cemetery" && r.minZoom === 2.4);
+  const box = [Math.min(Math.max(x - 175, 0), 1050), Math.min(Math.max(y - 120, 0), 720), 350, 240];
   const p = map.plate({ ...w, assets: shared }, "parchment"), text = svg => svg.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const word = name.split(/\s+/).at(-1);
-  assert.ok(!text(p.labels).includes(word), `${name} is on the plate at rest`);
+  assert.ok(!text(p.ground + p.labels).includes(word), `${name} is on the plate at rest`);
   assert.ok(text(journeys.sheet({ ...w, assets: shared }, p, box, "close", [], 1400, undefined, { preserveCrop: true })).includes(word), `${name} is missing at zoom 4`);
 });
