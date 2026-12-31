@@ -15,9 +15,10 @@
   "recommended_form": "elevation",
   "tier": "atlas",
   "canon_only": true,
-  "idea": "An architectural section and fortified knoll survey of the Stockade and Block House showing the six-foot pine palisade, five northern and six flanking loopholes, iron-kettle spring, roof smoke hole, corner fir flagstaff, firewood musket tables, and encircling woods.",
-  "note": "A north–south section passes through the house and porch. The paling stands six feet high. The sloping ground leaves a gap beneath the floor. The number of loopholes and the position of the spring follow the text. The widths of the clearing and the house are estimated.",
+  "idea": "The slope governs the defence. A section follows it from the north wood to the shore, passing through the middle loophole, floor, south doorway and spring. The plan shows how the garrison covers the open ground.",
+  "note": "The cut follows the slope from the north wood through the house and porch to the shore. Stevenson gives the six-foot paling, the gap under the floor and five northern loopholes. We read the two openings at the short ends as two at each. The Halifax works of 1751 supply comparisons for timber size, picket depth and clear height. Spans, roof pitch, fittings and heights above the shore are estimates. From the Wood Under the Union Jack the plan runs south to the Beach Near the Stockade, where the pirates break up the jolly-boat.",
   "sources": [
+    "ti-u0016",
     "ti-u0017",
     "ti-u0018",
     "ti-u0019",
@@ -29,7 +30,10 @@
     "ti-u0029",
     "ti-u0030",
     "ti-u0031",
-    "ti-u0032"
+    "ti-u0032",
+    "ti-res-piers-peninsular",
+    "ti-res-edwards-peninsular",
+    "ti-res-stevenson-loghouse"
   ],
   "scope": {
     "theater_ids": [
@@ -41,6 +45,7 @@
       "knoll",
       "stockade-woods",
       "strip-of-wood",
+      "proper-landing-place",
       "stockade-tidal-shore",
       "beach-near-the-stockade",
       "wood-under-the-union-jack",
@@ -144,7 +149,7 @@
       "title": "Treasure Island",
       "unit": "book",
       "series": "Treasure Island",
-      "limits": "Stevenson specifies the six-foot gate-less pine palisade, stump-strewn sandy knoll, sunken iron-kettle spring, open roof smoke hole, corner fir flagstaff, firewood tables, and loophole count (five north, two each east, west, and south). Exact interior dimensions and clearing width are not stated and are drawn proportionally as architectural estimates.",
+      "limits": "The text fixes the six-foot gateless paling, spring, roof vent and raised floor. Stevenson gives five northern loopholes and two southern ones. This reading allows two at each short end. Timber estimates use the Halifax works of 1751. House and clearing spans are inferred.",
       "routes": [
         {
           "itinerary_id": "treasure-island/jim-hawkins",
@@ -372,7 +377,7 @@
       "v-and-strip": "Charges out of the shoreward wood at the head of seven mutineers (six beside him) toward the southwest corner of the stockade.",
       "v-and-repulse": "Pulls his five surviving followers back into the trees after the garrison’s volley drops one attacker.",
       "v-and-woods": "Gathers the main boarding force under cover of the dense northern firs for the morning assault.",
-      "v-and-breach": "Swarms the north fence, roars through the middle loophole, and dies beneath Gray’s cutlass east of the house.",
+      "v-and-breach": "Swarms over the north fence and roars through the middle loophole.",
       "v-mer-occupy": "Occupies the darkened Block House with five fellow mutineers when Jim stumbles through the doorway.",
       "v-mer-council": "Steps outside to the dying slope fire with four conspirators to cut a Black Spot from Dick’s Bible.",
       "v-mer-spot": "Speaks for the five after an unwilling comrade passes Silver the blackened deposition slip, yields to the chart, and takes fever medicine at dawn.",
@@ -461,7 +466,61 @@
       "gl-mut-woods": "Cover fire from the northern firs",
       "gl-mut-palisade": "Vault the six-foot timber paling",
       "gl-mut-house": "Storm north ports & occupy the cabin",
-      "section-line": "A–A′   North to south, looking east"
+      "section-line": "A–A′   North to south, looking east",
+      "detail-title": "A–A′   Detail of the house",
+      "plan-title": "Plan at the loopholes",
+      "survey-title": "The slope to the shore",
+      "house-scale": "House detail",
+      "plan-scale": "Plan and profile",
+      "datum": "Shore datum",
+      "ridge": "Ridge",
+      "eaves": "Wall head",
+      "floor": "Floor",
+      "floor-air": "Air under the floor",
+      "base-key": "Cut pine",
+      "base-beyond": "Seen beyond",
+      "base-hidden": "Hidden",
+      "base-assumed": "Assumed",
+      "source-byline": "R. L. Stevenson   ·   Treasure Island   ·   Part IV",
+      "source-fixed": "The paling stands six feet high. It has no gate.",
+      "source-slits": "Five loopholes face north, two south. Two per short wall are assumed.",
+      "source-floor": "In places the floor stands one to one and a half feet clear of the sand.",
+      "source-halifax": "Halifax, 1751   ·   Timber size, clear height and picket depth.",
+      "source-assumed": "Spans, roof pitch, fittings and levels above the shore are estimated.",
+      "paling": "Open pine paling",
+      "fir-wood": "Fir wood",
+      "shore-wood": "Shore wood",
+      "shore": "Tidal shore",
+      "spring": "Spring",
+      "vent": "Square smoke hole",
+      "hearth": "Stone hearth",
+      "loophole": "Middle loophole",
+      "kettle": "Bottomless iron kettle",
+      "door": "South doorway",
+      "knoll": "Sandy knoll",
+      "profile": "North wood to tidal shore",
+      "landing": "Landing",
+      "contour-unit": "Contours in feet",
+      "live-oaks": "Live oaks",
+      "beach": "Beach",
+      "north-wood": "North wood",
+      "outer-trees": "Outer trees",
+      "log-end": "Round pine",
+      "east-of-house": "East of the log-house",
+      "truce-porch": "South porch",
+      "southwest-corner": "Southwest corner",
+      "middle-slit": "Middle north loophole",
+      "east-fence": "Eastern paling",
+      "south-door": "South doorway",
+      "north-fence": "Northern paling",
+      "vl-wade": "Wades ashore",
+      "v-wade": "The boat sinks in shallow water. Five of the company wade ashore with what arms they can save.",
+      "vl-fall": "Falls east of the house",
+      "v-fall": "Gray follows Jim out of the house and cuts down Anderson at the eastern wall.",
+      "floor-measure": "Floor   26′ 6″",
+      "eaves-measure": "Wall head   35′ 2″",
+      "ridge-measure": "Ridge   38′ 2″",
+      "log-end-measure": "Round pine   6″"
     }
   },
   "axes": {
@@ -492,14 +551,14 @@
         "Section along the knoll through house and porch",
         "Spring and edge of the clearing"
       ],
-      "basis": "The text fixes the paling height, wall openings, spring and raised floor. The enclosure, timbers and profile between known points are estimated.",
+      "basis": "The cut follows the slope from the north wood through the house and porch to the shore. Stevenson gives the six-foot paling, the gap under the floor and five northern loopholes. We read the two openings at the short ends as two at each. The Halifax works of 1751 supply comparisons for timber size, picket depth and clear height. Spans, roof pitch, fittings and heights above the shore are estimates.",
       "scale": "Feet and metres. The plan identifies the cut through the north wall and the south porch."
     },
     "layers": [
       {
         "id": "loophole-firing-sectors",
         "label": "The watch at the walls",
-        "note": "The defenders cover the clearing through the loopholes in the log walls.",
+        "note": "The dotted sectors are estimates. The middle loophole commands the north paling.",
         "place_ids": [
           "block-house",
           "stockade-woods"
@@ -508,7 +567,7 @@
       {
         "id": "northern-breach-sortie",
         "label": "Over the north fence",
-        "note": "The attackers climb the northern paling and the defenders go out through the south door.",
+        "note": "Solid arrows show the attack, broken arrows the sortie. The diamond marks O’Brien. Paths are approximate.",
         "place_ids": [
           "stockade",
           "block-house",
@@ -523,7 +582,8 @@
         "layer_ids": [
           "loophole-firing-sectors",
           "northern-breach-sortie"
-        ]
+        ],
+        "note": "Boarders can reach the corners between fields of fire."
       }
     ],
     "depth": [

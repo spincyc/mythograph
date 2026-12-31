@@ -1,101 +1,252 @@
 [
-  { "from": "The Block House", "to": "The Stockade", "via": [[862,288], [852,306], [866,336]], "mode": "land" },
-  { "from": "The Block House", "to": "The Stockade Knoll", "via": [[862,288], [850,306], [834,322]], "mode": "land" },
-  { "from": "The Stockade Knoll", "to": "The Stockade", "via": [[858,344]], "mode": "land" },
-  { "from": "The Stockade", "to": "The Strip of Wood", "via": [[898,378]], "mode": "land" },
-  { "from": "The Strip of Wood", "to": "Stockade Tidal Shore", "via": [[986,412], [1062,434]], "mode": "land" },
-  { "from": "The Stockade", "to": "Stockade Tidal Shore", "via": [[988,378], [1064,416]], "mode": "land" },
-  { "from": "The Stockade", "to": "Trees Outside the Stockade", "via": [[1036,356], [1154,336]], "mode": "land" },
-  {
-    "from": "The Block House",
-    "to": "Trees Outside the Stockade",
-    "via": [[886,288], [898,308], [992,318], [1114,312], [1154,306]],
-    "mode": "land"
-  },
-  {
-    "from": "The Block House",
-    "to": "The Stockade Woods",
-    "via": [[886,288], [902,312], [1028,294], [1038,186], [962,134], [896,122]],
-    "mode": "land"
-  },
-  {
-    "from": "The Stockade",
-    "to": "The Stockade Woods",
-    "via": [[692,368], [578,318], [576,170], [684,110]],
-    "mode": "land"
-  },
-  {
-    "from": "Stockade Tidal Shore",
-    "to": "Trees Outside the Stockade",
-    "via": [[1162,398], [1174,348]],
-    "mode": "land"
-  },
-  {
-    "from": "Stockade Tidal Shore",
-    "to": "The Block House",
-    "via": [[1024,412], [946,368], [900,314], [886,288]],
-    "mode": "land"
-  },
-  {
-    "from": "The Strip of Wood",
-    "to": "The Block House",
-    "via": [[868,376], [852,336], [852,306], [862,288]],
-    "mode": "land"
-  },
   {
     "from": "The Stockade Woods",
     "to": "The Stockade",
     "directed": true,
-    "names": ["Jim Hawkins"],
-    "via": [[1052,108], [1168,166], [1170,292], [1126,368], [1024,366]],
-    "mode": "land"
-  },
-  {
-    "from": "The Block House",
-    "to": "The Stockade",
-    "directed": true,
-    "names": ["Jim Hawkins"],
-    "via": [[886,288], [902,310], [984,324], [1006,342]],
-    "mode": "land"
+    "mode": "land",
+    "via": [[124,593.5], [152,667], [204.5,716], [274.5,719.5], [477.5,719.5], [537,716], [540.5,663.5], [530,579.5]]
   },
   {
     "from": "The Stockade",
     "to": "The Block House",
     "directed": true,
-    "names": ["Jim Hawkins"],
-    "via": [[912,336], [896,312], [886,288]],
-    "mode": "land"
+    "mode": "land",
+    "via": [[502,562], [474,570.8], [446,565.5], [425,569], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
+  },
+  {
+    "from": "The Block House",
+    "to": "East of the log-house",
+    "directed": true,
+    "mode": "land",
+    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [407.5,523.5], [404,495.5], [383,485]]
+  },
+  {
+    "from": "East of the log-house",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [[383,485], [404,495.5], [407.5,523.5], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
+  },
+  {
+    "from": "The Block House",
+    "to": "Eastern paling",
+    "directed": true,
+    "mode": "land",
+    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [411,502.5], [425,464], [421.5,422]]
+  },
+  {
+    "from": "Eastern paling",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [[421.5,422], [425,464], [411,502.5], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
+  },
+  {
+    "from": "The Block House",
+    "to": "The Stockade",
+    "directed": true,
+    "mode": "land",
+    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [425,569], [446,565.5], [474,570.8], [502,562]]
+  },
+  {
+    "from": "The Stockade",
+    "to": "The Proper Landing-Place",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [558,569], [621,576], [638.5,590], [726,579.5], [799.5,562], [852,555], [911.5,548], [967.5,572.5],
+      [1006,576], [1058.5,562], [1132,572.5], [1202,565.5]
+    ]
+  },
+  {
+    "from": "The Proper Landing-Place",
+    "to": "The Strip of Wood",
+    "directed": true,
+    "mode": "land",
+    "via": [[1202,565.5], [1132,572.5], [1058.5,562], [1006,576], [967.5,572.5], [911.5,548]]
+  },
+  {
+    "from": "The Strip of Wood",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [799.5,562], [726,579.5], [638.5,590], [621,576], [558,569], [516,555], [502,562], [474,570.8], [446,565.5],
+      [425,569], [404,563.8], [390,562], [383,560.1], [372.5,558.5]
+    ]
+  },
+  {
+    "from": "The Block House",
+    "to": "The Stockade Knoll",
+    "directed": true,
+    "mode": "land",
+    "via": [[372.5,558.5], [383,560.1], [390,562], [404,563.8], [432,565.5], [446,562]]
+  },
+  {
+    "from": "The Stockade Knoll",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [[446,562], [432,565.5], [404,563.8], [390,562], [383,560.1], [372.5,558.5]]
+  },
+  {
+    "from": "The Block House",
+    "to": "The Stockade Woods",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [372.5,558.5], [383,560.1], [390,562], [404,563.8], [400.5,618], [376,635.5], [323.5,628.5], [292,614.5],
+      [222,579.5], [173,565.5]
+    ]
+  },
+  {
+    "from": "The Stockade Woods",
+    "to": "The Block House",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [173,565.5], [222,579.5], [292,614.5], [323.5,628.5], [376,635.5], [400.5,618], [404,563.8], [390,562],
+      [383,560.1], [372.5,558.5]
+    ]
+  },
+  {
+    "from": "The Stockade",
+    "to": "The Stockade Woods",
+    "directed": true,
+    "mode": "land",
+    "via": [[530,579.5], [540.5,663.5], [537,716], [477.5,719.5], [274.5,719.5], [204.5,716], [152,667], [124,593.5]]
+  },
+  {
+    "from": "The Strip of Wood",
+    "to": "The Stockade",
+    "directed": true,
+    "mode": "land",
+    "via": [[799.5,562], [726,579.5], [638.5,590], [621,576], [558,569]]
+  },
+  { "from": "The Block House", "to": "South doorway", "directed": true, "mode": "land", "via": [[372.5,558.5]] },
+  { "from": "South doorway", "to": "The Block House", "directed": true, "mode": "land", "via": [[372.5,558.5]] },
+  {
+    "from": "Stockade Tidal Shore",
+    "to": "Trees Outside the Stockade",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [1261.5,537.5], [1244,544.5], [1202,565.5], [1132,572.5], [1058.5,562], [1006,576], [967.5,572.5],
+      [911.5,548], [855.5,555], [782,569], [691,544.5]
+    ]
+  },
+  {
+    "from": "Trees Outside the Stockade",
+    "to": "The Stockade",
+    "directed": true,
+    "mode": "land",
+    "via": [[586,516.5], [561.5,537.5]]
+  },
+  {
+    "from": "The Stockade",
+    "to": "South porch",
+    "directed": true,
+    "mode": "land",
+    "via": [[502,562], [474,570.8], [446,565.5], [425,569], [404,563.8]]
+  },
+  {
+    "from": "South porch",
+    "to": "Trees Outside the Stockade",
+    "directed": true,
+    "mode": "land",
+    "via": [[425,569], [446,565.5], [474,570.8], [502,562], [516,555], [561.5,537.5], [586,516.5]]
   },
   {
     "from": "Trees Outside the Stockade",
     "to": "The Block House",
     "directed": true,
-    "names": ["Jim Hawkins"],
-    "via": [[1154,280], [1062,288], [964,314], [896,308], [886,288]],
-    "mode": "land"
+    "mode": "land",
+    "via": [
+      [586,516.5], [561.5,537.5], [516,555], [502,562], [474,570.8], [446,565.5], [425,569], [404,563.8], [390,562],
+      [383,560.1], [372.5,558.5]
+    ]
   },
   {
-    "from": "The Stockade Woods",
+    "from": "The Strip of Wood",
+    "to": "Stockade Tidal Shore",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [911.5,548], [967.5,572.5], [1006,576], [1058.5,562], [1132,572.5], [1202,565.5], [1244,544.5],
+      [1261.5,537.5]
+    ]
+  },
+  {
+    "from": "Stockade Tidal Shore",
     "to": "The Block House",
     "directed": true,
-    "names": ["Dr. Livesey"],
-    "via": [[844,122], [728,154], [716,266], [798,326], [852,308], [862,288]],
-    "mode": "land"
+    "mode": "land",
+    "via": [
+      [1261.5,537.5], [1244,544.5], [1202,565.5], [1132,572.5], [1058.5,562], [1006,576], [967.5,572.5],
+      [911.5,548], [852,555], [799.5,562], [726,579.5], [638.5,590], [621,576], [558,569], [516,555], [502,562],
+      [474,570.8], [446,565.5], [425,569], [404,563.8], [390,562], [383,560.1], [372.5,558.5]
+    ]
+  },
+  {
+    "from": "The Strip of Wood",
+    "to": "Southwest corner",
+    "directed": true,
+    "mode": "land",
+    "via": [[754,579.5], [687.5,618], [628,677.5], [561.5,705.5]]
+  },
+  {
+    "from": "Southwest corner",
+    "to": "The Stockade Woods",
+    "directed": true,
+    "mode": "land",
+    "via": [[477.5,719.5], [274.5,719.5], [204.5,716], [152,667], [124,593.5]]
   },
   {
     "from": "The Stockade Woods",
-    "to": "The Block House",
+    "to": "Middle north loophole",
     "directed": true,
-    "names": ["Job Anderson", "Silver’s Stormers & Occupiers"],
-    "via": [[874,124], [812,148], [720,184], [718,274], [796,324], [852,308], [862,288]],
-    "mode": "land"
+    "mode": "land",
+    "via": [[145,541], [201,534], [222,537.5], [264,544.5], [292,555]]
   },
   {
-    "from": "The Stockade Woods",
-    "to": "The Stockade",
+    "from": "Middle north loophole",
+    "to": "East of the log-house",
     "directed": true,
-    "names": ["Occupation, truce & the morning storm"],
-    "via": [[954,124], [1042,182], [1038,284], [978,344]],
-    "mode": "land"
+    "mode": "land",
+    "via": [[309.5,544.5], [309.5,499], [323.5,485]]
+  },
+  {
+    "from": "The Stockade",
+    "to": "Stockade Tidal Shore",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [558,569], [621,576], [638.5,590], [726,579.5], [799.5,562], [852,555], [911.5,548], [967.5,572.5],
+      [1006,576], [1058.5,562], [1132,572.5], [1202,565.5], [1244,544.5], [1261.5,537.5]
+    ]
+  },
+  {
+    "from": "The Stockade",
+    "to": "The Stockade Knoll",
+    "directed": true,
+    "mode": "land",
+    "via": [[484.5,565.5], [470.5,562]]
+  },
+  {
+    "from": "The Block House",
+    "to": "Northern paling",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [372.5,558.5], [383,560.1], [390,562], [404,563.8], [400.5,618], [376,635.5], [323.5,628.5], [292,614.5],
+      [260.5,572.5]
+    ]
+  },
+  {
+    "from": "Northern paling",
+    "to": "East of the log-house",
+    "directed": true,
+    "mode": "land",
+    "via": [[260.5,523.5], [302.5,495.5], [320,481.5]]
   }
 ]
