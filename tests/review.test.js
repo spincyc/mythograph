@@ -114,7 +114,7 @@ test("review.js exits 1 while anything must be fixed, and prints JSON on request
 
   const good = run("treasure-island");
   assert.equal(good.status, 0, good.stderr);
-  assert.match(good.stdout, /^treasure-island · Flint’s Island · 0 things to fix, \d+ to look at$/m);
+  assert.match(good.stdout, /^treasure-island · Treasure Island · 0 things to fix, \d+ to look at$/m);
   assert.equal(run("no-such-sheet").status, 1);
 });
 

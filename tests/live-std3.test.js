@@ -75,7 +75,7 @@ test("a board says what a colour means, and the engine holds it to the key", () 
 function lifted(id, dir) {
   fs.cpSync(path.join(root, "data", id), dir, { recursive: true });
   const spec = path.join(dir, "map.json"), doc = JSON.parse(fs.readFileSync(spec));
-  fs.writeFileSync(spec, JSON.stringify({ ...doc, standard: 3 }));
+  fs.writeFileSync(spec, JSON.stringify({ ...doc, standard: doc.standard ?? 3 }));
 }
 
 const COMPARE = String.raw`
@@ -153,7 +153,7 @@ test("the reader draws the plate that was judged, on every kind of sheet and in 
   for (const s of said) {
     if (!s.forget) assert.ok(close(s), `${s.sheet} in ${s.style}: the reader draws another picture, ${JSON.stringify(s)}`);
     // The defect this was written for: a reader that does not know the standard.
-    else assert.ok(!close(s) && (s.mean >= 2.5 || s.worst >= 20), `${s.sheet} in ${s.style}: a reader without standard 3 must be found out, ${JSON.stringify(s)}`);
+    else assert.ok(!close(s) && (s.mean >= 2.5 || s.worst >= 20), `${s.sheet} in ${s.style}: a reader without the sheet standard must be found out, ${JSON.stringify(s)}`);
   }
 });
 

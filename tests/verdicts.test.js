@@ -48,7 +48,7 @@ test("a verdict stands while the picture stands", t => {
   assert.throws(() => record({ ...short, judge: "Hand One" }, at), /who made the sheet/);
   assert.equal(record(short, at).state, "accepted");
   assert.equal(now().mean, 7.5, "the scores of the picture stand");
-  edit("places.json", p => { const s = Object.values(p.settlements).find(s => s.major) || Object.values(p.settlements)[0]; s.at = [s.at[0] + 6, s.at[1]]; });
+  edit("geography.json", g => { g.engraving.find(row => row.role === "title").x += 6; });
   assert.equal(now().state, "stale");
 });
 
@@ -63,7 +63,7 @@ test("whoever knows an accepted sheet may confirm a small mend, and no more than
     fs.writeFileSync(path.join(dir, "pack.json"), JSON.stringify({ sheets: [sheet], files }));
     return path.join(dir, "pack.json");
   };
-  const move = by => edit("places.json", p => { const s = Object.values(p.settlements)[0]; s.at = [s.at[0] + by, s.at[1]]; });
+  const move = by => edit("geography.json", g => { g.engraving.find(row => row.role === "title").x += by; });
   const first = shots("first", 0);
   assert.equal(put({ pack: first }).state, "accepted");
   move(6);
@@ -169,7 +169,7 @@ test("no judge waves through what the review says must be fixed", t => {
   const { edit, at, good, sheet } = desk(t);
   edit("places.json", p => {
     p.titles = { ...(p.titles || {}), "The diggers find an empty pit": { at: [700, 500], angle: 0, size: 12, kind: "region" } };
-    p.ids = { "The diggers find an empty pit": "jim-hawkins/s1-capt-kidds-anchorage" };
+    p.ids["The diggers find an empty pit"] = "jim-hawkins/s1-capt-kidds-anchorage";
   });
   const form = blank(sheet, { ...at, maker: good.maker });
   const round = { ...good, ...form, judge: good.judge, scores: good.scores, faults: good.faults, verdict: "accept", captions: form.captions.map(c => ({ ...c, true: true })) };
@@ -198,7 +198,7 @@ test("a new round follows the old ones and needs a new judge and a new picture",
   const { at, good, edit, put, sheet } = desk(t);
   put({ verdict: "return", return_to: "draw" });
   assert.throws(() => put({ round: 2, judge: "Eye Two" }), /accepts the very picture that round 1 returned/);
-  edit("places.json", p => { const s = Object.values(p.settlements)[0]; s.at = [s.at[0] + 9, s.at[1] + 9]; });
+  edit("geography.json", g => { g.engraving.find(row => row.role === "title").x += 9; });
   const next = blank(sheet, at);
   assert.equal(next.round, 2);
   assert.deepEqual(next.answered, [{ fault: "The sea is a little empty.", now: "" }]);
