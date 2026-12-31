@@ -321,14 +321,15 @@ test("a board is asked again what its builder refuses, and speaks to no screen",
   has(full(drawn(board)[0]), "Board misprint", /./);
 });
 
-test("every older sheet of the library has its count, and no sheet at standard 3 has one", () => {
+test("every older sheet of the library has its count, and no sheet at standard 3 or 4 has one", () => {
   const counts = read(), missing = [], extra = [];
   for (const ref of discoverMaps()) {
-    const id = path.dirname(ref), three = JSON.parse(fs.readFileSync(path.join(root, "data", ref), "utf8")).standard === 3;
-    if (!three && !counts[id]) missing.push(id);
-    if (three && counts[id]) extra.push(id);
+    const id = path.dirname(ref), { standard } = JSON.parse(fs.readFileSync(path.join(root, "data", ref), "utf8"));
+    const fullReview = standard === 3 || standard === 4;
+    if (!fullReview && !counts[id]) missing.push(id);
+    if (fullReview && counts[id]) extra.push(id);
   }
-  assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, "a new sheet says \"standard\": 3 in its map.json. No sheet is added to the counts");
+  assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, "Only legacy sheets have allowances. New sheets take the full review");
 });
 
 test("letters are struck only when a line runs through them", () => {
