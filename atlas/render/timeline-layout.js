@@ -4405,7 +4405,7 @@ const AtlasTimelineLayout = ((base) => {
         sNorm = clamp((ev.at[0] - xL) / xSpan, 0, 1);
       }
       return {
-        norm: round(sNorm),
+        norm: geom.ruled ? sNorm : round(sNorm),
         id: ev.id,
         label: ev.name,
         sub: conciseDate(ev),
@@ -8796,7 +8796,9 @@ const AtlasTimelineLayout = ((base) => {
       if (!defs.length) return null;
       const tracks = defs.map((d, i) => ({ id: d.id, label: d.label, kind: "world", tint: d.color || PAL[i % PAL.length] }));
       const valid = new Set(tracks.map((t) => t.id));
-      const events = (geo.events || []).map((e) => ({ ...e, track: valid.has(e.theater) ? e.theater : tracks[0].id }));
+      const unknown = geo.standard === 4 && geo.events.some((e) => !valid.has(e.theater));
+      if (unknown) tracks.push({ id: "unlocated", label: "No location" });
+      const events = (geo.events || []).map((e) => ({ ...e, track: valid.has(e.theater) ? e.theater : unknown ? "unlocated" : tracks[0].id }));
       return { ...geo, tracks, events, spans: [] };
     }
     if (proj === "volumes") {
@@ -8840,16 +8842,320 @@ const AtlasTimelineLayout = ((base) => {
       if (actors.length < 2) return null;
       const tracks = actors.map((a, i) => ({ id: `act-${a.id}`, label: a.label, kind: "character", tint: a.color || PAL[i % PAL.length] }));
       const actorSet = new Set(actors.map((a) => a.id));
+      if (geo.standard === 4 && geo.events.some((e) => !e.actors?.some((id) => actorSet.has(id))))
+        tracks.push({ id: "others", label: "Other scenes" });
       const events = (geo.events || [])
         .map((e) => {
           const lead = (e.actors || []).find((id) => actorSet.has(id));
-          return lead ? { ...e, track: `act-${lead}` } : null;
+          return lead ? { ...e, track: `act-${lead}` } : geo.standard === 4 ? { ...e, track: "others" } : null;
         })
         .filter(Boolean);
       if (!events.length) return null;
       return { ...geo, tracks, events, spans: [] };
     }
     return null;
+  }
+
+  // A chronicle with a single clock. Give the entire domain to the scale before
+  // setting any type. Even the white space between eras belongs to the clock.
+  function chronicleRuler(geo) {
+    const columns = engravedColumns(geo), clock = columns[0].era.clock;
+    if (!geo.axis?.measures || !clock || columns.some((c) => c.era.clock !== clock))
+      throw Error("timeline: a ruled chronicle needs one clock and a printed measure");
+    if (columns.some((c, i) => !(c.t1 > c.t0) || c.t0 < columns[i - 1]?.t1))
+      throw Error("timeline: era intervals must run forward without overlap");
+    if (geo.scale?.segments?.some((s) => s.mode === "log" || s.breakAfter) || geo.spans?.length)
+      throw Error("timeline: the single ruler does not support broken scales or spans");
+    const scale = createScale({
+      unit: clock, xLeft: 157.5, xRight: 1365,
+      segments: [{ t0: columns[0].t0, t1: columns.at(-1).t1 }],
+    });
+    for (const c of columns) {
+      c.x0 = scale.project(c.t0);
+      c.x1 = scale.project(c.t1);
+    }
+    const ticks = (geo.axis.ticks || []).map((t) => {
+      if (!Number.isFinite(t.t) || !t.refs?.length) throw Error(`timeline: "${t.label}" needs a clock position and source`);
+      if (t.segment && !columns.some((c) => c.id === t.segment)) throw Error(`timeline: unknown era "${t.segment}"`);
+      columnOf(columns, { ...t, name: t.label });
+      return { ...t, x: scale.project(t.t) };
+    }).sort((a, b) => a.x - b.x);
+    const axis = { ...geo.axis, y: 155, xLeft: scale.xLeft, xRight: scale.xRight, ticks };
+    return { columns, axis, scale };
+  }
+
+  // The vertical divisions pass through the plate, stopping for the words
+  // actually in print at this depth. No halos or white rectangles.
+  function chronicleGrid(ink, columns, axis, bottom) {
+    const type = ink.items.filter((it) => it.text && (it.layer === "events" || it.layer === "tracks")).map((it) => {
+      const width = typeW(it.text, it.size, it);
+      const offset = it.anchor === "start" ? 0 : it.anchor === "end" ? width : width / 2;
+      const box = it.angle === -90
+        ? wordsBox(it.x - 0.85 * it.size, it.y + offset - width, it.size * 1.15, width)
+        : wordsBox(it.x - offset, it.y - 0.85 * it.size, width, it.size * 1.15);
+      return { box, it };
+    }).sort((a, b) => a.box[1] - b.box[1]);
+    const grid = new Set(axis.ticks.filter((t) => t.major).map((t) => t.x));
+    const borders = new Set([...columns.map((c) => c.x0), axis.xRight]);
+    for (const x of new Set([...grid, ...borders])) {
+      const edge = borders.has(x);
+      const gaps = type.filter(({ box: b }) => x >= b[0] - 2 && x <= b[2] + 2);
+      for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
+        let y = edge ? 80 : axis.y, d = "";
+        for (const { box, it } of gaps) {
+          if (minZoom < it.minZoom || minZoom >= it.maxZoom) continue;
+          if (box[1] > y + 2) d += `M${x} ${y}V${round(box[1] - 2)}`;
+          y = Math.max(y, round(box[3] + 2));
+        }
+        if (y < bottom) d += `M${x} ${y}V${bottom}`;
+        if (d) ink.line("grid", d, edge ? "pen" : "grid", edge ? 0.65 : 0.4, { op: edge ? 0.72 : 1, minZoom, maxZoom });
+      }
+    }
+  }
+
+  // A pair of matching rules. A crowded caption takes a second line below
+  // the foot, never another position on the rule.
+  function drawChronicleRuler(ink, columns, axis, bottom) {
+    const { xLeft, xRight, y, ticks } = axis;
+    for (const line of [y, bottom]) {
+      ink.line("axis", `M${PAGE.left} ${line}H${xRight}`, "pen", 1.35);
+      ink.line("axis", `M${xLeft} ${line === y ? line - 3 : line + 3}H${xRight}`, "pen", 0.4);
+    }
+    for (const col of columns) {
+      const width = col.x1 - col.x0 - 8, x = (col.x0 + col.x1) / 2;
+      const title = col.era.shortLabel || col.era.label;
+      const size = width < 80 ? 11 : 14;
+      const tracking = width < 80 ? 0 : 0.9;
+      const head = fitWords(title.toUpperCase(), width, size, { tracking }) || setLines(title, width, size);
+      const dates = col.era.dates ? setLines(col.era.dates, width, 11.5, { italic: true }) : [];
+      const top = 117 - (head.length * (size + 1) + dates.length * 12) / 2;
+      head.forEach((s, i) => ink.text("eras", s, x, top + size + i * (size + 1), size, { tracking }));
+      dates.forEach((s, i) => ink.text("eras", s, x, top + head.length * (size + 1) + (i + 1) * 12, 11.5, { italic: true, ink: "date" }));
+      col.head = head;
+      col.headSize = size;
+      col.headBox = wordsBox(col.x0, 80, col.x1 - col.x0, y - 80);
+    }
+    const ends = [];
+    for (const tick of ticks) {
+      const { x, major, label } = tick, size = major ? 12 : 11, w = typeW(label, size, { italic: !major });
+      const cx = clamp(x, PAGE.left + w / 2, PAGE.right - w / 2);
+      let row = 0;
+      while (ends[row] + 8 > cx - w / 2) row++;
+      ends[row] = cx + w / 2;
+      const base = bottom + 24 + row * 18;
+      if (base > 890) throw Error(`timeline: no room on the ruler for "${label}"`);
+      ink.line("axis", `M${x} ${y - 10}V${y}M${x} ${bottom}V${bottom + 9}`, "pen", major ? 1.35 : 0.7);
+      ink.text("axis", label, cx, base, size, { italic: !major });
+    }
+  }
+
+  // A named turn has its own place in the band. Alternate sides of the rule
+  // and keep neighbours in order, even when one must be led out sideways.
+  function chronicleNames(ink, track, col, events) {
+    const named = events.filter((e) => !e._lodDetail);
+    for (const side of [-1, 1]) {
+      const row = named.filter((e, i) => (i % 2 ? 1 : -1) === side);
+      const step = (col.x1 - col.x0) / row.length;
+      row.forEach((ev, i) => {
+        const [x, y] = ev.at, room = side < 0 ? y - track.yTop : track.yBottom - y;
+        const width = Math.min(198, step - 9);
+        const words = ev.shortName || ev.name;
+        for (let size = ev.major ? 16 : 13; size >= 11; size--) {
+          const lines = fitWords(words, width, size, {}, 5);
+          if (!lines || lines.length * (size + 1) + 23 > room) continue;
+          const w = widest(lines, size), h = lines.length * (size + 1);
+          const cx = clamp(x, col.x0 + step * i + 4 + w / 2, col.x0 + step * (i + 1) - 4 - w / 2);
+          const top = side < 0 ? y - 19 - h : y + 19;
+          const end = [round(clamp(x, cx - w / 2 + 2, cx + w / 2 - 2)), y + side * 16];
+          const of = ["event", ev];
+          ev._labelBox = wordsBox(cx - w / 2, top, w, h);
+          ev._stem = [[x, y + side * 7], end];
+          ink.line("events", polyPath(ev._stem, false), "pen", 0.45, { op: 0.85, maxZoom: 2.8, of });
+          lines.forEach((line, k) => ink.text("events", line, cx, top + size + k * (size + 1), size, { of, maxZoom: 2.8 }));
+          return;
+        }
+        throw Error(`timeline: "${words}" needs a shorter name or more space in "${track.label}"`);
+      });
+    }
+  }
+
+  // Push overlapping names apart in their original order, using only the free
+  // paper between the two ends. The tick they refer to never moves.
+  function registerPositions(row, left, right) {
+    let cursor = left;
+    for (const item of row) {
+      item.center = Math.max(item.position, cursor + item.width / 2);
+      cursor = item.center + item.width / 2;
+    }
+    cursor = right;
+    for (let i = row.length - 1; i >= 0; i--) {
+      const item = row[i];
+      item.center = Math.min(item.center, cursor - item.width / 2);
+      cursor = item.center - item.width / 2;
+    }
+    return cursor >= left;
+  }
+
+  // At arm's length the headings of chapters line up with their first
+  // scenes. In a passage told twice each account has a line of its own.
+  function chapterRegister(ink, track, events) {
+    const words = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator)
+      .map((e) => ({ text: e.locator, width: typeW(e.locator, 7.2, { italic: true }) + 4, position: e.at[0] }));
+    if (!registerPositions(words, track.xLeft + 2, track.xRight - 2)) return;
+    const depth = { minZoom: 1.6, maxZoom: 2.8 };
+    for (const { position, center, text } of words) {
+      ink.line("tracks", `M${position} ${track.yTop}L${round(center)} ${round(track.yTop + 5)}`, "pen", 0.45, depth);
+      ink.text("tracks", text, center, track.yTop + 12, 7.2, { ...depth, italic: true });
+    }
+  }
+
+  // Turn the small type along the tick like the register at the foot of an
+  // engraved chart. Keep full scene names ahead of dates and further particulars.
+  function sceneRegister(ink, track, col, events) {
+    if (!events.length) return;
+    const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 19;
+    for (const fields of [["locator", "date", "sceneLabel"], ["locator", "date"], ["locator"], []]) {
+      for (const size of [5.6, 4.8, 4]) {
+        const pitch = size * 1.18;
+        const row = events.map((e) => {
+          const title = setLines(e.name, room, size);
+          const note = fields.map((k) => e[k]).filter(Boolean).join(" · ");
+          const detail = note ? setLines(note, room, size, { italic: true }) : [];
+          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.8 };
+        });
+        if (!registerPositions(row, col.x0 + 2, col.x1 - 2)) continue;
+        for (const { e, center, title, detail, position, width } of row) {
+          const of = ["event", e], top = y - 15;
+          for (const [lines, italic] of [[title, false], [detail, true]]) {
+            const side = italic ? 1 : -1;
+            if (lines.length && Math.abs(position - center) > 1)
+              ink.line("events", polyPath([[position, y + side * 7], [center, y + side * 13]], false), "pen", 0.35, { minZoom: 2.8, of });
+            lines.forEach((s, i) => ink.text("events", s, center + size * 0.3 + (i - (lines.length - 1) / 2) * pitch, y + side * 15,
+              size, { angle: -90, anchor: italic ? "end" : "start", of, minZoom: 2.8, italic }));
+          }
+          const h = widest(title, size);
+          e._sceneBox = wordsBox(center - width / 2, top - h, width, h);
+        }
+        return;
+      }
+    }
+  }
+
+  // A layer follows the original track even after the reader changes the
+  // ordinate. Its sample in the key and its stroke use the same dash.
+  function accountTraces(ink, overlays, events) {
+    let left = 850;
+    for (const [i, overlay] of overlays.entries()) {
+      const selected = events.filter((e) => overlay.track_ids.includes(e._sourceTrack)).sort((a, b) => a.t - b.t);
+      if (!selected.length) continue;
+      const pen = i % 2 ? "accent" : "jump", dash = overlay.dash || (i % 2 ? [5, 2.5] : undefined);
+      const stroke = (layer, d) => ink.line(layer, d, pen, 2.2, { dash, overlay });
+      if (selected.length > 1) stroke("tracks", polyPath(selected.map((e) => e.at), false));
+      for (const { at: [x, y] } of selected) ink.line("events", `M${x} ${y - 6}v12`, pen, 1.8, { overlay });
+      stroke("frame", `M${left} 916h32`);
+      ink.text("frame", overlay.label, left + 40, 920, 13, { overlay, anchor: "start", ink: pen });
+      left += typeW(overlay.label, 13) + 74;
+    }
+  }
+
+  function prepareChronicle(geo, view) {
+    const ink = engraver(), { axis, columns, scale } = chronicleRuler(geo);
+    const { xLeft, xRight } = axis, top = axis.y, bottom = 818;
+    const projection = view?.norm.projection || "story";
+    const reading = projection === "reading-2d" || projection === "reading";
+    const remap = ["theaters", "characters", "volumes"].includes(projection);
+    const source = geo.events.map((e, i) => ({ ...e, _sourceTrack: e.track, _origIdx: e._origIdx ?? i }));
+    const mapped = remap ? reaxisEngraved({ ...geo, events: source }, projection) : null;
+    const events = mapped?.events || source;
+    const tracks = (mapped?.tracks || geo.tracks || []).map((t) => ({ ...t }));
+    if (!tracks.length) tracks.push({ id: "__all__", label: "" });
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const rowOf = (ev) => tracks.find((t) => t.id === ev.track) || tracks[0];
+    const rows = tracks.map((track) => events.filter((e) => rowOf(e) === track).sort((a, b) => a.t - b.t));
+    const weights = rows.map((r, i) => tracks[i].weight || Math.max(3, Math.sqrt(r.length)));
+    const sum = weights.reduce((s, n) => s + n, 0);
+    const order = events.map((e) => e.readingOrder ?? e._origIdx);
+    const first = Math.min(...order), last = Math.max(...order);
+    let cursor = top;
+    tracks.forEach((tr, i) => {
+      const yTop = cursor;
+      cursor = round(cursor + (bottom - top) * weights[i] / sum);
+      Object.assign(tr, { _idx: i, xLeft, xRight, yTop, yBottom: cursor });
+      if (reading) return;
+      const line = round((tr.yTop + tr.yBottom) / 2);
+      if (i % 2) ink.fill("tracks", `M${xLeft} ${yTop}H${xRight}V${cursor}H${xLeft}Z`, "trim", { op: 0.08 });
+      if (i) ink.line("tracks", `M${PAGE.left} ${yTop}H${xRight}`, "pen", 0.65);
+      ink.line("tracks", `M${xLeft} ${line}H${xRight}`, "pen", 0.45);
+      const words = setLines(tr.label.toUpperCase(), xLeft - PAGE.left - 14, 14, { tracking: 0.8 });
+      words.forEach((s, k) => ink.text("tracks", s, xLeft - 12, line + 5 + (k - (words.length - 1) / 2) * 16, 14, { anchor: "end", tracking: 0.8 }));
+    });
+    for (const e of events) {
+      const col = columnOf(columns, e), tr = rowOf(e);
+      if (!Number.isFinite(e.t)) throw Error(`timeline: "${e.name}" needs a clock position`);
+      const y = reading ? top + 12 + (bottom - top - 24) * ((e.readingOrder ?? e._origIdx) - first) / (last - first || 1)
+        : (tr.yTop + tr.yBottom) / 2;
+      e.at = [scale.project(e.t), round(y)];
+      e._trackObj = tr;
+      e._lodDetail = (e.minZoom ?? 1) > 1;
+      e._effMinZoom = 1; // The stroke remains selectable before the words appear.
+      e._r = 4;
+      col.items.push(e);
+    }
+    drawChronicleRuler(ink, columns, axis, bottom);
+    if (reading) {
+      const byReading = [...events].sort((a, b) => a.at[1] - b.at[1]);
+      const words = byReading.filter((e, i) => e.locator && e.locator !== byReading[i - 1]?.locator)
+        .map((e) => ({ text: e.locator, position: e.at[1], width: 12 }));
+      if (registerPositions(words, top + 2, bottom - 2)) {
+        for (const { text, position, center } of words) {
+          ink.text("tracks", text, xLeft - 11, center + 3, 11, { anchor: "end", italic: true });
+          ink.line("tracks", `M${xLeft} ${position}L${xLeft - 7} ${round(center)}`, "pen", 0.5);
+        }
+      }
+      ink.line("tracks", polyPath(byReading.map((e) => e.at), false), "trim", 0.9);
+    } else {
+      rows.forEach((row, i) => {
+        const tr = tracks[i];
+        // A change of ordinate may bring two accounts of the same instant
+        // onto one track. Leave a separate target for each, on one vertical.
+        for (let j = 0; j < row.length;) {
+          let end = j + 1;
+          while (end < row.length && row[end].at[0] === row[j].at[0]) end++;
+          for (let k = j; k < end; k++) row[k].at[1] += (k - (end - 1 + j) / 2) * 16;
+          j = end;
+        }
+        for (const col of columns) {
+          const inCell = row.filter((e) => col.items.includes(e));
+          if (!remap) chronicleNames(ink, tr, col, inCell);
+          sceneRegister(ink, tr, col, inCell);
+        }
+        chapterRegister(ink, tr, row);
+      });
+    }
+    chronicleGrid(ink, columns, axis, bottom);
+    for (const e of events) {
+      const [x, y] = e.at, length = e.major ? 14 : 8;
+      ink.line("events", `M${x} ${y - length / 2}v${length}`, "pen", e.major ? 1.4 : 0.7, { of: ["event", e] });
+    }
+    const kinds = [...new Set(events.map((e) => "event:" + (e.kind || "milestone")))];
+    const key = [{ id: "ruler", kinds: ["ruler"], label: axis.measures }, { id: "event", kinds, label: "Event" }];
+    ink.text("axis", axis.measures, 36, 921, 16, { anchor: "start" });
+    ink.line("frame", "M360 912v8", "pen", 0.7);
+    ink.text("frame", key[1].label, 370, 920, 13, { anchor: "start" });
+    ink.line("frame", "M455 909v14", "pen", 1.4);
+    ink.text("frame", "Turning point", 465, 920, 13, { anchor: "start" });
+    if (reading) ink.text("axis", "Reading order", xLeft - 10, 124, 14, { anchor: "end", italic: true });
+    accountTraces(ink, geo.overlays || [], events);
+    // A causal connection is read by selecting its scene. Drawing every
+    // connection through the bands would obscure the alignment of accounts.
+    const links = (geo.links || []).map((l, i) => {
+      const fromEv = eventById.get(l.from), toEv = eventById.get(l.to);
+      return { ...l, _idx: l._idx ?? i, fromEv, toEv, _hidden: true, ...computeInlineLinkGeom(fromEv, toEv, l) };
+    });
+    return engravedGeom(geo, view, {
+      ink, columns, tracks, events, eventById, links, scale, axis, plotBottom: bottom,
+      key, clusters: [], breaks: [], spans: [], crossings: 0,
+    });
   }
 
   // The fields the reader, the hit test and the review expect of any timeline.
@@ -8863,9 +9169,9 @@ const AtlasTimelineLayout = ((base) => {
     }
     const eras = p.eras || p.columns.map((c) => ({ ...c.era, _idx: c.i, xLeft: c.x0, xRight: c.x1, yTop: head0(c), yBottom: p.plotBottom, _hdr: { lines: c.head || [], fontSize: c.headSize || MAJOR_TYPE, tracking: c.headTracking || 0 } }));
     function head0(c) { return c.headBox?.[1] ?? PAGE.rule; }
-    const scale = p.course ? null : createScale({ unit: geo.scale?.unit, xLeft: p.columns[0].x0, xRight: p.columns.at(-1).x1, breakGap: 1,
+    const scale = p.course ? null : p.scale || createScale({ unit: geo.scale?.unit, xLeft: p.columns[0].x0, xRight: p.columns.at(-1).x1, breakGap: 1,
       segments: p.columns.map((c) => ({ id: c.id, t0: c.t0, t1: c.t1, weight: c.x1 - c.x0, mode: c.mode, logKnee: c.logKnee })) });
-    if (scale) p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
+    if (scale && !p.scale) p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
     const trackById = new Map(p.tracks.map((t) => [t.id, t]));
     for (const e of p.events) if (e._trackObj) e._trackObj = trackById.get(e._trackObj.id) || e._trackObj;
     const engravedSignByEvent = new Map();
@@ -8882,6 +9188,7 @@ const AtlasTimelineLayout = ((base) => {
       spans: p.spans, events: p.events, eventById: p.eventById, links: p.links, ribbons: p.ribbons || [], sessions: p.sessions || [], synchronies: [], correspondences: [],
       channels: null, clockMeta: null, warpMeta: null, storyCurve: [], annotations: [], diagramStops: new Set(p.events.map((e) => e.name)), adjById,
       roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
+      ...(p.scale ? { ruled: true } : {}),
       clusters: p.clusters, crossings: p.crossings, key: p.key, engraving: p.ink.items, scale, trackBreaks: [],
       lodEvents: p.lodEvents || [], lodLinks: p.lodLinks || [], restingEventCount: p.restingEventCount ?? p.events.length,
       readingSegments: p.readingSegments || [],
@@ -9546,7 +9853,8 @@ const AtlasTimelineLayout = ((base) => {
   // A view that lays the plate out by reading order uses the older layouts.
   function prepareEngraved(geo, dynamicView, context) {
     const form = geo.archetype || "chronicle";
-    const placed = isPlaced(geo), lay = placed ? preparePlaced : form === "braid" ? prepareConvergence : form === "chronicle" || form === "cycle" ? prepareEngravedBands : null;
+    const placed = isPlaced(geo), ruled = geo.standard === 4 && form === "chronicle" && !placed;
+    const lay = ruled ? prepareChronicle : placed ? preparePlaced : form === "braid" ? prepareConvergence : form === "chronicle" || form === "cycle" ? prepareEngravedBands : null;
     const dynKey = dynamicView ? dynamicViewKey(geo, dynamicView) : "";
     if (dynKey === "") {
       if (!lay) throw Error(`timeline: the ${form} form is not drawn to standard 3; use chronicle, cycle or braid`);
@@ -9557,7 +9865,7 @@ const AtlasTimelineLayout = ((base) => {
       norm.projection === norm.defaultProjection ||
       ((form === "chronicle" || form === "cycle") && (norm.projection === "calendar-worlds" || norm.projection === "story"));
     const multiAxisProj = !placed && (norm.projection === "reading-2d" || norm.projection === "theaters" || norm.projection === "volumes" || norm.projection === "characters");
-    if (!lay || (!isDefaultEngraved && !multiAxisProj)) return null;
+    if (!lay || (!ruled && !isDefaultEngraved && !multiAxisProj)) return null;
     const raw = (geo.events || []).map((ev, i) => (norm.variantDate && ev.tAlt !== undefined ? { ...ev, _origIdx: i, t: ev.tAlt, tAlt: ev.t, segment: undefined, era: undefined, _variantActive: true } : { ...ev, _origIdx: i }));
     const filter = computeMatchedEvents(geo, raw, norm, context);
     if (!filter.matched.length && !placed) return null;
@@ -9572,6 +9880,15 @@ const AtlasTimelineLayout = ((base) => {
       spans: (geo.spans || []).map((s, i) => ({ ...s, _idx: i })).filter((s) => !keep || ((!books || !s.books?.length || s.books.some((b) => books.has(b))) && (!norm.trackIds || norm.trackIds.includes(s.track)))),
     };
     if (keep && geo.eras?.length) kept.eras = geo.eras.filter((era) => kept.events.some((e) => (e.segment ? e.segment === (era.segment || era.id) || e.segment === era.id : e.era === era.id || (e.t >= era.t0 && e.t <= era.t1))));
+    if (ruled) {
+      if (keep && kept.axis) {
+        const ids = new Set(kept.eras.map((e) => e.segment || e.id));
+        kept.axis = { ...kept.axis, ticks: kept.axis.ticks.filter((t) => ids.has(t.segment)) };
+      }
+      const geom = prepareChronicle(kept, { norm, dynKey, refit: Boolean(keep), filter });
+      applySpotlightFlags(geom, geo, norm, filter);
+      return geom;
+    }
     let activeLay = lay;
     const baseKept = kept;
     if (norm.projection === "reading-2d") {

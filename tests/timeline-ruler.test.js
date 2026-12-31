@@ -1,0 +1,136 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const timeline = require("../atlas/render/timeline");
+const { geometry } = require("../engine/geography");
+const { timelineSheet } = require("../tools/kit/sheets/timeline");
+
+function chronicle(clock = "order") {
+  const eras = [
+    { id: "early", label: "Early", t0: 0, t1: 20, clock },
+    { id: "late", label: "Late", t0: 30, t1: 100, clock },
+  ];
+  const tracks = [{ id: "bay", label: "Bay" }, { id: "pier", label: "Pier" }];
+  const events = [
+    ["a", 5, "bay", 2], ["b", 10, "bay", 3], ["c", 10, "pier", 4],
+    ["d", 15, "pier", 5], ["e", 80, "bay", 1],
+  ].map(([id, t, track_id, reading_order]) => ({
+    id, name: "Scene " + id, t, era_id: t < 20 ? "early" : "late", track_id, reading_order,
+    kind: "milestone", locator: "Part " + reading_order, refs: ["part"],
+  }));
+  Object.assign(events[3], { scene_id: "arrival", people: [{ entity_id: "ann" }, { entity_id: "ben", role: "mentioned" }] });
+  const sheet = {
+    sheet_id: "tale", scope: {}, axis_title: clock === "order" ? "Story order · no time scale" : "Days",
+    axis_marks: [
+      { t: 10, era_id: "early", label: "A bell", major: true, refs: ["bell"] },
+      { t: 11, era_id: "early", label: "Second bell", refs: ["bell"] },
+      { t: 80, era_id: "late", label: "The tide turns", major: true, refs: ["part"] },
+    ],
+    plate: {
+      layers: tracks.map(({ id, label }) => ({ id, label: label + " account", track_ids: [id] })),
+      sets: [{ id: "both", label: "Both", layer_ids: ["bay", "pier"] }],
+    },
+  };
+  const group = {
+    chronology: { eras, tracks, events, links: [] }, sources: { part: "Tale, I", bell: "Tale, II" },
+    sheets: { tale: sheet }, unitOf: new Map(), manifest: { volumes: [] },
+    byId: {
+      events: new Map(events.map((e) => [e.id, e])),
+      scenes: new Map([["arrival", { place_ids: ["port"] }]]),
+      places: new Map([["port", { name: "Harbour" }]]),
+      entities: new Map([["ann", { name: "Ann" }], ["ben", { name: "Ben" }]]),
+    },
+  };
+  const { map, geography, places } = timelineSheet(group, sheet, { standard: 4, tier0: ["a", "b", "c", "e"], tier1: [] });
+  const compiled = geometry({ ...map, geography, places }, sheet.sheet_id);
+  return { ...compiled.geography, standard: map.standard };
+}
+
+const style = { layers: {}, paper: "white", pen: "black", ink: true };
+const svg = (geo, geom, opts) => timeline(style, geo, geom, { name: "Tale" }, opts);
+
+test("a single ruler sets eras, gaps, cited ticks, every stroke and the playhead", () => {
+  for (const clock of ["order", "days"]) {
+    const geo = chronicle(clock), geom = timeline.prepare(geo), { axis, scale, events, eras } = geom;
+    assert.equal(scale.unit, clock);
+    const unit = (axis.xRight - axis.xLeft) / 100;
+    const near = (a, b) => assert.ok(Math.abs(a - b) <= 0.11, `${a} != ${b}`);
+    near(eras[0].xRight - eras[0].xLeft, 20 * unit);
+    near(eras[1].xLeft - eras[0].xRight, 10 * unit);
+    near(eras[1].xRight - eras[1].xLeft, 70 * unit);
+    const plate = svg(geo, geom);
+    assert.ok(plate.includes(geo.axis.measures));
+    assert.equal(axis.ticks.length, 3);
+    for (const t of axis.ticks) {
+      assert.ok(plate.includes(t.label));
+      assert.equal(t.x, scale.project(t.t));
+      assert.equal(geo.sources[t.refs[0]], t.t < 20 ? "Tale, II" : "Tale, I");
+    }
+    for (const e of events) {
+      assert.equal(e.at[0], scale.project(e.t));
+      assert.equal(timeline.samplePlayhead(geom, { eventId: e.id }).x, e.at[0]);
+      assert.equal(e._effMinZoom, 1);
+    }
+    assert.equal(events[1].at[0], events[2].at[0]);
+    assert.equal(events[1].at[0], axis.ticks[0].x);
+    assert.notEqual(events[1].at[1], events[2].at[1]);
+  }
+});
+
+test("reading order changes the ordinate and refitting keeps only ticks on the new ruler", () => {
+  const geo = chronicle(), story = timeline.prepare(geo), reading = timeline.prepare(geo, { projection: "reading-2d" });
+  assert.equal(reading.events.length, story.events.length);
+  for (const e of story.events) assert.equal(reading.eventById.get(e.id).at[0], e.at[0]);
+  assert.ok(reading.eventById.get("e").at[1] < reading.eventById.get("a").at[1]);
+  const late = timeline.prepare(geo, { domain: [30, 100], fitAxes: true });
+  assert.deepEqual(late.axis.ticks.map((t) => t.t), [80]);
+  assert.equal(late.events[0].at[0], late.axis.ticks[0].x);
+});
+
+test("coincident accounts keep two targets and their original layers on a common geographical lane", () => {
+  const geo = chronicle();
+  geo.dynamic.theaters = [{ id: "inlet", label: "Inlet" }];
+  for (const e of geo.events) e.theater = "inlet";
+  const geom = timeline.prepare(geo, { projection: "theaters" });
+  const first = geom.eventById.get("b"), second = geom.eventById.get("c");
+  assert.equal(first.at[0], second.at[0]);
+  assert.notEqual(first.at[1], second.at[1]);
+  const shown = timeline.engravedItems(style, geom, null, { activeOverlays: ["pier"] });
+  assert.equal(shown.filter((it) => it.overlay && it.layer === "events").length, 2);
+});
+
+test("the same lettering and account strokes serve both painters, with independent depth and layers", () => {
+  const geo = chronicle(), geom = timeline.prepare(geo);
+  const rest = svg(geo, geom);
+  assert.doesNotMatch(rest, /Scene d|Part 5|Bay account|Pier account/);
+  assert.match(svg(geo, geom, { zoomRatio: 1.6 }), /Part 5/);
+  const close = svg(geo, geom, { zoomRatio: 2.8 });
+  assert.deepEqual(geo.events[3].place_ids, ["port"]);
+  assert.match(close, /Scene d/);
+  assert.match(close, /Harbour · Ann/);
+  assert.doesNotMatch(close, /Ben/);
+  const one = svg(geo, geom, { activeOverlays: { pier: true } });
+  assert.match(one, /Pier account/);
+  assert.doesNotMatch(one, /Bay account/);
+  const activeOverlays = new Set(geo.sets[0].layer_ids);
+  const both = timeline.engravedItems(style, geom, null, { activeOverlays });
+  assert.deepEqual(both.filter((i) => i.overlay && i.text).map((i) => i.text), ["Bay account", "Pier account"]);
+  assert.equal(both.filter((i) => i.overlay && i.layer === "tracks" && i.dash).length, 1);
+  const lettering = [];
+  const ctx = {
+    save() {}, restore() {}, fillRect() {}, translate() {}, rotate() {}, stroke() {}, fill() {}, setLineDash() {},
+    fillText(s) { lettering.push(s); },
+  };
+  const opts = { activeOverlays, zoomRatio: 2.8 };
+  timeline.paintEngraved(ctx, { ...style, font: { face: "serif", weight: 600 } }, geom, { name: "Tale" }, opts, (d) => d);
+  assert.deepEqual(lettering, [...svg(geo, geom, opts).matchAll(/<text [^>]+>([^<]*)<\/text>/g)].map((m) => m[1]));
+});
+
+test("a tick without evidence or outside its own era cannot be printed", () => {
+  const geo = chronicle();
+  geo.axis.ticks[0].refs = [];
+  assert.throws(() => timeline.prepare(geo), /source/);
+  geo.axis.ticks[0].refs = [0];
+  geo.axis.ticks[0].t = 80;
+  assert.throws(() => timeline.prepare(geo), /outside/);
+});

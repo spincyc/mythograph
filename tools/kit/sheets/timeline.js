@@ -81,6 +81,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   if (braid && braid.ribbons.length < 2) throw new Error(`${id}: the braid form needs layout.threads, the people and armies to follow`);
   if (layout.picture && braid) throw new Error(`${id}: a picture goes with the chronicle and the cycle, not with the braid`);
   const art = layout.picture && painted(id, layout.picture, events.map((e) => ({ id: e.id, name: named(e, e.name), major: Boolean(large ? large.has(e.id) : e.major) })), lead);
+  const ruled = layout.standard === 4 && form === "chronicle" && !art;
   // A span of years that are not on the plate has nowhere to stand, and a painting has no bands for one.
   const spans = braid || art ? [] : pick(ch.spans, scope.span_ids).filter((s) => eras.some((e) => e.t0 <= s.t1 && e.t1 >= s.t0));
   const tracks = braid ? list(layout.regions) : pick(ch.tracks, scope.track_ids);
@@ -201,14 +202,19 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
     for (const a of evActors) usedActors.add(a);
     const sc = e.scene_id ? group.byId.scenes?.get(e.scene_id) : null;
     const placeIds = list(e.place_ids).length ? list(e.place_ids) : [...new Set([...(sc?.place_id ? [sc.place_id] : []), ...(e.place_id ? [e.place_id] : []), ...list(sc?.place_ids)])];
+    const scene = ruled && [
+      ...placeIds.map((p) => group.byId.places?.get(p)?.name),
+      ...presentAt(e).map((p) => group.byId.entities?.get(p)?.name),
+    ].filter(Boolean).join(" · ");
     return clean({
       id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
       ...(lodCap ? { lod } : {}),
       minZoom,
       theater,
       place_ids: placeIds.length ? placeIds : undefined,
+      sceneLabel: scene || undefined,
       books: booksOf(e), actors: evActors, readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
-      locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
+      locator: (ruled && sheet.wording?.captions?.[`loc-${e.locator}`]) || e.locator, note: e.note, refs: src.refs(list(e.refs)),
     });
   });
 
@@ -236,12 +242,19 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
     return [...new Set(projs)];
   })();
 
+  const ticks = list(sheet.axis_marks).filter((m) => eraIds.has(m.era_id)).map((m) => clean({
+    t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined, refs: ruled ? src.refs(list(m.refs)) : undefined,
+  }));
+  const eraKind = ruled ? { narrative: "era", frame: "era" } : {};
+  const trackKind = ruled ? { ...TRACK_KIND, character: "personal", frame: "thread" } : TRACK_KIND;
   const geography = clean({
     chart: "timeline", archetype: form, calendar: sheet.calendar_title || ch.calendar_label || sheet.subtitle, note: sheet.note, keyLabels: sheet.key_labels,
-    eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind, ...art?.eras[e.id] })),
+    eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, clock: ruled ? e.clock : undefined, kind: eraKind[e.kind] || e.kind, ...art?.eras[e.id] })),
     scale: list(layout.breaks).length && !art ? { segments: eras.map((e) => clean({ id: e.id, t0: e.t0, t1: e.t1, breakAfter: layout.breaks.includes(e.id) || undefined })) } : undefined,
-    axis: (list(sheet.axis_marks).length || sheet.axis_title) && !braid && !art ? { label: sheet.axis_title, measures: ch.eras.some((e) => e.clock) ? sheet.axis_title : undefined, ticks: list(sheet.axis_marks).filter((m) => eraIds.has(m.era_id)).map((m) => clean({ t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined })) } : undefined,
-    [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({ id: t.id, label: named(t, t.label), sublabel: t.sublabel, kind: TRACK_KIND[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length] })),
+    axis: (list(sheet.axis_marks).length || sheet.axis_title) && !braid && !art ? { label: sheet.axis_title, measures: ch.eras.some((e) => e.clock) ? sheet.axis_title : undefined, ticks } : undefined,
+    [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({ id: t.id, label: named(t, t.label), sublabel: t.sublabel, kind: trackKind[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length] })),
+    overlays: ruled ? list(sheet.plate?.layers).map(({ id, label, note, track_ids }) => clean({ id, label, note, track_ids, kind: "annotation", defaultOn: false })) : undefined,
+    sets: ruled ? sheet.plate?.sets : undefined,
     ribbons: braid?.ribbons, sessions: braid?.sessions,
     spans: spans.map((s) => clean({ id: s.id, label: named(s, s.label), track: s.track_id, t0: s.t0, t1: s.t1, kind: SPAN_KIND[s.kind] || s.kind, certainty: CERTAINTY[s.certainty], books: booksOf(s), actors: here(s), note: s.note })),
     cycle: form === "cycle" && ch.loops ? clean({

@@ -469,7 +469,7 @@
     if (geom.engraving) {
       if (geom.scene) AC.drawElevationBase(ctx, c, data, geom.scene, view || [0, 0, world[2], world[3]], opts);
       timelineMod.paintEngraved(ctx, c, geom, data, opts, getPath2D);
-      if (!geom.scene && c.layers.texture && (!disp || disp.terrain !== false)) blitPlateTexture(ctx, view || [0, 0, world[2], world[3]], c.fade, 0.32, 0.72, 0.1);
+      if (!geom.scene && !geom.ruled && c.layers.texture && (!disp || disp.terrain !== false)) blitPlateTexture(ctx, view || [0, 0, world[2], world[3]], c.fade, 0.32, 0.72, 0.1);
       ctx.restore();
       return;
     }
@@ -2960,6 +2960,16 @@
   function drawTimelineLOD(ctx, c, data, geom, viewBox, opts = {}) {
     if (!timelineMod || !geom) return null;
     const zoom = Math.max(1, opts.zoomRatio || 1);
+    // On the ruled plate both painters read the same depth-specific lettering.
+    // Only its target changes here. Every event stroke stays live.
+    if (geom.ruled) {
+      let labeledTotal = 0;
+      for (const ev of geom.events) {
+        ev._liveLabelBox = zoom >= 2.8 ? ev._sceneBox || [...ev.at, ...ev.at] : null;
+        if (zoom >= 2.8 ? ev._sceneBox : ev._labelBox) labeledTotal++;
+      }
+      return { visibleTotal: geom.events.length, labeledTotal, allTotal: geom.events.length, zoomRatio: zoom };
+    }
     const lodEvents = geom.lodEvents || [];
     const lodLinks = geom.lodLinks || [];
     const totalEvents = (geom.events || []).length;

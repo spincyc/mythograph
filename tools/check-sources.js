@@ -708,7 +708,7 @@ const UNSEEN = new Set((
 const NAMED = new Set(["ids", "told", "settlements", "estimates", "details", "titles"]);
 // What a renderer types under these keys is a fact, however short.
 const PRINTED = new Set([
-  "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel",
+  "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel", "sceneLabel",
   "place", "limits", "time", "series", "description", "summary", "subtitle", "basis", "uncertainty", "travel", "calendar", "detail",
   "kicker", "caption", "heading", "break", "aliases", "author",
 ]);

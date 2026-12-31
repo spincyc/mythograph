@@ -1,5 +1,6 @@
 const AtlasTimeline = ((base, layout, elevation, labels) => {
   const { circle, esc, group, path, rect, round, text, world } = base;
+  const overlaysMod = typeof module !== "undefined" ? require("./overlays") : null;
 
   const LINK_META = {
     causal: { label: "Causal link", glyph: "", dash: null, width: 1.25, arrow: true, group: "causal" },
@@ -404,6 +405,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       return dimOf.get(of[1]);
     };
     const shown = [...titleItems(data, geom), ...geom.engraving].filter((it) => {
+      if (it.overlay && !(overlaysMod || AtlasOverlays).isVisible(it.overlay, opts)) return false;
       if (c.layers[it.layer] === false || (disp && disp[LAYER_SWITCH[it.layer]] === false)) return false;
       if ((it.minZoom ?? 1) > zoom || (it.maxZoom !== undefined && zoom >= it.maxZoom)) return false;
       return !region || it.text === undefined || (it.x >= region[0] && it.x <= region[0] + region[2]);
@@ -418,7 +420,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
           op = Math.min(0.48, op * 2.05);
         } else if (it.layer === "tracks" && !isTxt && it.stroke && it.stroke !== "none") {
           op = Math.min(1, op * 1.2);
-        } else if (it.layer === "tracks" && isTxt) {
+        } else if (it.layer === "tracks" && isTxt && !geom.ruled) {
           halo = true;
           op = Math.min(1, Math.max(0.95, op * 1.15));
         } else if (it.layer === "links") {
@@ -461,6 +463,17 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   function titleItems(data, geom) {
     // On a painted course the author sets the title too.
     if (!data?.name || geom.course) return [];
+    if (geom.ruled) {
+      const title = data.name.toUpperCase();
+      let size = 26;
+      while (size > 14 && layout.measureText(title, size, { tracking: 2.5 }) > 1040) size--;
+      return [
+        { layer: "frame", d: "M14 14H1386V946H14Z", stroke: "pen", width: 0.9 },
+        { layer: "frame", text: title, x: 35, y: 55, size, tracking: 2.5, anchor: "start" },
+        ...(data.author ? [{ layer: "frame", text: data.author, x: 1365, y: 55, size: 16, italic: true, anchor: "end" }] : []),
+        { layer: "frame", d: "M26 80H1365M26 890H1365", stroke: "pen", width: 0.8 },
+      ];
+    }
     const name = data.name, note = geom.calendar || data.title || "";
     let size = FONT_SCALE_TITLE;
     while (size > 15 && layout.measureText(name, size, { bold: true, tracking: 0.6 }) > 1060) size -= 0.5;
@@ -855,7 +868,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       }
     }
     flush();
-    if ((opts?.zoomRatio ?? 1) > 1.05) out += renderTimelineLODSVG(c, geom, opts);
+    if (!geom.ruled && (opts?.zoomRatio ?? 1) > 1.05) out += renderTimelineLODSVG(c, geom, opts);
     if (opts.playhead) out += renderPlayheadSVG(c, geom, opts.playhead);
     return out;
   }
@@ -918,7 +931,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   }
 
   function render(c, geo, geom, data, opts = {}) {
-    if (geom.engraving) return renderEngraved(c, geom, data, opts) + (geom.scene ? "" : grain(c, data, opts));
+    if (geom.engraving) return renderEngraved(c, geom, data, opts) + (geom.scene || geom.ruled ? "" : grain(c, data, opts));
     const disp = opts.displayOpts || null;
     const crop = opts.timelineSlice?.plot;
     const region = opts.timelineSlice?.region;
@@ -1703,6 +1716,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   }
 
   function ornament(c, data, opts = {}) {
+    if (data.geography?.standard === 4 && (data.geography.archetype ?? "chronicle") === "chronicle" && data.geography.axis) return "";
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
     if (c.elevation) return elevation.ornament(c, data, opts);
