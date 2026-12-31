@@ -21,6 +21,7 @@ const {
 const { loadSchemas, outline } = require("./kit/schema");
 const { EVENT_SIGN } = require("./kit/timeline");
 const { sources: validateSources } = require("../engine/geography");
+const { WAY, angle, nested } = require("./kit/ground");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const MIN_COVERAGE = 0.95;
@@ -122,8 +123,8 @@ const POINTS_TO = {
   "entities.relationships.from_id": "entities", "entities.relationships.to_id": "entities",
   "entities.entities.era_id": "reading_eras", "entities.entities.forms.era_id": "reading_eras", "entities.houses.era_id": "reading_eras",
   "entities.shared_names.ids": "entities", "geography.shared_names.ids": "places",
-  "geography.connections.from_id": "places", "geography.connections.to_id": "places",
-  "chronology.links.from_id": "events", "chronology.links.to_id": "events",
+  "geography.connections.from_id": "places", "geography.connections.to_id": "places", "geography.bearings.from_id": "places", "geography.bearings.to_id": "places",
+  "chronology.links.from_id": "events", "chronology.links.to_id": "events", "chronology.events.covers": "events",
   "structures.links.from_id": "items systems_and_motifs", "structures.links.to_id": "items systems_and_motifs",
   "structures.custody_chains.transitions.from.id": "entities", "structures.custody_chains.transitions.to.id": "entities",
 };
@@ -191,7 +192,7 @@ function checkIdentity(g, report) {
   for (const it of g.itineraries.itineraries) unique(it.visits, `itineraries ${it.id}`, (v) => `${v.id} ${theater(v)}`);
   for (const sheet of Object.values(g.sheets)) for (const kind of ["presets", "actors", "headings", "annotations"]) unique(sheet[kind], `sheets/${sheet.sheet_id}.${kind}`);
 
-  for (const [label, list] of [["connections", g.geography.connections], ["relationships", g.entities.relationships], ["links", g.chronology.links], ["links", g.structures.links]]) {
+  for (const [label, list] of [["connections", g.geography.connections], ["bearings", g.geography.bearings], ["relationships", g.entities.relationships], ["links", g.chronology.links], ["links", g.structures.links]]) {
     for (const r of list || []) if (r.from_id === r.to_id) report.fail(`${label} ${r.id}: starts and ends at ${r.from_id}`);
   }
   for (const start of g.geography.places) {
@@ -200,6 +201,33 @@ function checkIdentity(g, report) {
       if (seen.has(p.id)) { report.fail(`geography ${start.id}: within_id leads back to ${p.id}`); break; }
       seen.add(p.id);
     }
+  }
+}
+
+// ---- where places lie ------------------------------------------------------------
+
+/**
+ * Where one place lies from another is written once. Every sheet of the group is held against it
+ * (tools/check-ground.js), so a book that says both ways needs somebody to decide.
+ */
+function checkBearings(g, report) {
+  const pairs = new Map();
+  for (const b of g.geography.bearings || []) {
+    const label = `geography ${b.id}`;
+    if (!b.bearing && !b.level && b.distance === undefined) report.fail(`${label}: gives no bearing, no level and no distance`);
+    if ((b.distance === undefined) !== (b.unit === undefined)) report.fail(`${label}: a distance and its unit go together`);
+    if (b.bearing && nested(g.byId.places, b.from_id, b.to_id)) report.fail(`${label}: one of the two is part of the other (within_id), so neither lies ${b.bearing} of the other`);
+    const open = b.certainty === "disputed" || b.certainty === "false-belief";
+    if (open && !b.note) report.fail(`${label}: is ${b.certainty} and has no note that says why it does not stand`);
+    if (open) continue;
+    const back = b.from_id > b.to_id, key = [b.from_id, b.to_id].sort().join(" ");
+    for (const o of pairs.get(key) || []) {
+      const way = (r, turn) => WAY[r.bearing].map((n) => (turn ? -n : n));
+      if (b.bearing && o.b.bearing && angle(way(b, back), way(o.b, o.back)) > 90) report.fail(`${label}: says the opposite of ${o.b.id}. Settle it from the pages: the one that falls is certainty "disputed" or "false-belief", with a note`);
+      else if (b.bearing && o.b.bearing) report.fail(`${label}: ${o.b.id} gives a bearing of the same two places. Write one record with the refs of both`);
+      if (b.level && o.b.level) report.fail(`${label}: ${o.b.id} gives a level of the same two places. Write one record`);
+    }
+    pairs.set(key, [...(pairs.get(key) || []), { b, back }]);
   }
 }
 
@@ -969,6 +997,7 @@ function validateSeparatedGroup(group, entry, opts) {
   // These follow ids from record to record, so every id must lead somewhere.
   const sound = !errors.length;
   if (sound) {
+    checkBearings(g, report);
     checkFamily(g, except);
     checkStage(g, docs, report, except);
     checkCustody(g, except);

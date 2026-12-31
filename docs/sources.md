@@ -42,6 +42,9 @@ Use `--facts` while a group has no sheets yet, or while they are being drawn.
 10. **Keep change by volume.** What is true of a person only in one volume goes in `volume_states`, with a citation from that volume.
 11. **Keep research and textual doubts apart.** Outside research goes in `research.json` with its own source and never replaces what the book says. Textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `structures.json` and may not be scoped onto admitted visual sheets (`tier: "speculative"` is disallowed).
 12. **Keep settings in the sheet file.** Short labels, tiers (`timeline`, `atlas`, `relations`, `structure`), and the wording of a key belong to one sheet, not to the facts. Texts that only one sheet uses are in its `wording`.
+13. **Write relations down, not only in words.** `geography.bearings` has one record for two places: `to_id` lies `bearing` of `from_id`, stands `above` or `below` it (`level`), or is so far from it (`distance` and `unit`). Every plate is held against it. If the book says both ways, both records stay: the one that falls is `disputed` or `false-belief`, and its `note` says why. Sentences such as `spatial_clues` help whoever draws, and bind nobody.
+14. **Say what the clock counts.** `clock` of an era says what a step of `t` means: `years`, `days`, `hours`, or `order`. Leave `calendar_date` out when the book gives none. A chapter is no date. A milestone names in `covers` the finer events that it sums up, and stands among them. A span where the clock is only `order` has its `duration` in words.
+15. **Say how a sheet is cut.** The view of a map, plan or cutaway has `axes`, and that of a timeline `axis_title` and `axis_marks` with `refs`: see [one ground](briefs/forms.md#one-ground) and [one clock](briefs/forms.md#one-clock).
 
 A road on a map has a `basis`. `text` means the book uses the name. `real` means the road is real and the book does not name it. `editor` means the label was made for the map.
 
@@ -120,7 +123,7 @@ union: id partner_ids child_ids? kind label? dates? note locator refs certainty?
 relationship: id from_id to_id kind layer? label note locator refs certainty? witness? told? allow?
 shared: name ids
 
-geography.json: version theaters places connections regions named_features? named_roads?
+geography.json: version theaters places connections bearings? regions named_features? named_roads?
     shared_names?
 theater: id name climate? scale_clues? elevation_layers lighting_and_atmosphere?
     architectural_and_natural_motifs? note locator refs allow?
@@ -134,6 +137,12 @@ connection: id from_id to_id mode? directed break? duration_or_distance? elevati
     traveler_ids? note? locator? refs? certainty? witness? allow?
     # break: Why the text leaves this leg open.
     # note: Only what the visits do not say. It needs its own refs and locator.
+bearing: id from_id to_id bearing? level? distance? unit? note? locator refs certainty? witness?
+    allow?
+    # to_id: Read as: to_id lies BEARING of from_id.
+    # level: to_id is above or below from_id.
+    # unit: The unit of distance, as the book has it. The two go together.
+    # note: Only for a bearing that the book disputes: why this one stands, or falls.
 region: id name theater_id place_ids note locator? refs? allow?
 feature: id name kind theater_id note locator refs allow?
 road: id name kind theater_id basis note locator? refs? allow?
@@ -165,12 +174,16 @@ scene: id work_id unit order story_order title place_id? place_ids? no_place? ot
 chronology.json: version calendar_label? calendar_basis uncertainty_note travel_note? refs
     calendar_seams eras tracks spans events frame_interruptions links loops?
 seam: id title description locator refs certainty? witness? allow?
-era: id label dates kind t0 t1 summary? note? refs?
+era: id label dates kind t0 t1 summary? note? refs? clock?
+    # clock: What a step of t means in this era. order: t only puts things one after another, and the distance between two of them says nothing.
 track: id label sublabel? kind description?
-span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs allow?
-event: id scene_id name reading_order story_order calendar_date t era_id track_id kind work_ids
-    people? major? note locator refs certainty? witness? told? allow?
+span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs allow? duration?
+    # duration: How long it lasts, in the words of the book, or "not told". An era whose clock is order needs it, because the length of the bar says nothing there.
+event: id scene_id name reading_order story_order calendar_date? t era_id track_id kind work_ids
+    people? major? note locator refs certainty? witness? told? allow? covers?
+    # calendar_date: The date as the book gives it. Left out when it gives none; a chapter is no date.
     # t: Position on the story clock.
+    # covers: The finer events this one sums up. It stands among them on the clock, not before the first or after the last.
 person: entity_id? label? role?
     # label: For someone who has no record.
     # role: present: on stage. subject: what the scene is about, but not there. teller: tells it later. descendant: only a descendant is there. mentioned: only named. voice: speaks from elsewhere, as by telephone. Left out, it means present.
@@ -202,7 +215,7 @@ research.json: version layer summary? findings
 finding: id kind title? note real_geo? refs
 
 sheet.json: version sheet_id group title name subtitle? kind? former? kicker? author category
-    companion? lead? brief reader_question idea? recommended_form tier? canon_only?
+    companion? lead? brief reader_question idea? recommended_form tier? axes? canon_only?
     character_groups? note sources scope books? tours? presets? modes? default_mode? actors?
     groupings? annotations? emblems? edge_lenses? node_kinds? all_estimated? key_labels?
     key_entries? headings? region_labels? feature_labels? axis_title? axis_marks? time_unit?
@@ -211,8 +224,10 @@ sheet.json: version sheet_id group title name subtitle? kind? former? kicker? au
     # kind: One word for the tab, such as Family, where the way it is drawn says another.
     # former: The volumes before the sheet was drawn again, in their old order. Old shared links count on it.
     # idea: The one thing the sheet should teach, in a sentence.
+    # axes: What the plate means as ground. Every map, plan and cutaway has it.
     # canon_only: When true (enforced unconditionally on standard-3 sheets), drawing engines filter to canonical facts only and omit hypotheses and epistemic threads.
     # character_groups: Per-character-group route collections shown on or split from the canonical map.
+    # axis_title: What the ruler of a timeline measures, printed at rest: years, days of the journey, or the order of the story, not to scale.
 scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids? era_ids?
     estimate_place_ids? event_ids? event_link_ids? frame_interruption_ids? house_ids? item_ids?
     place_ids? region_ids? relationship_ids? road_ids? settlement_place_ids? span_ids? system_ids?
@@ -236,8 +251,16 @@ annotation: id kind title text? note? entity_ids? locator? refs?
 emblem: id system_id? name? heading? subheading note? locator? refs?
 labelled: id text kind? lens_ids?
 named: id label
-mark: id? t label major? era_id?
+mark: id? t label major? era_id? refs? locator?
+    # refs: Where the book, or an event with these refs, gives this date. A ruler without them is an opinion.
 character_group: id label entity_id? itinerary_ids note?
+axes: across down says? why? insets?
+    # across: The way that runs from left to right on the plate. none: left and right mean no direction, and why says so.
+    # down: The way that lies downward: S on a map with north at the top, depth on a section.
+    # says: The key in wording.captions of the line that tells the reader so at rest, such as section-line. A section and a plate without direction need it.
+    # why: Why the plate has no direction.
+inset: place_ids across down why?
+    # place_ids: The places that stand in a frame or a corner of their own and are held only against one another.
 ```
 <!-- /records -->
 
@@ -300,6 +323,7 @@ The reader once had a control, “I have read up to…”, that hid later volume
 - Time runs one way. On one track, `t` does not go back as the story goes on. The visits of a journey follow the story order of their scenes, and where they have no scenes, mostly the order of their chapters. A journey into the past is one step back and needs one reason.
 - A record that cites more than six chapters names at least half of them in its locator. Whoever cites everything can never cite the wrong chapter.
 - At most three records share a note, a scene title or an event name, also when only a number differs.
+- Two bearings of the same two places do not contradict each other unless one of them is marked as doubtful, and none is given between a place and what lies inside it.
 - Nobody is his own ancestor or has two sets of birth parents.
 - An event lies in the years of its era. Its people are those of its scene.
 - A visit is at a place of its scene, or at one inside or around it (`within_id`), and the traveller is in the scene.
@@ -312,7 +336,7 @@ The reader once had a control, “I have read up to…”, that hid later volume
 
 It warns when an event falls outside the life of someone who is there, since that may be a ghost. It prints how many things it looked at. If it looked at none, it fails.
 
-It cannot know whether a note is true. `claims.py` does that, below.
+It cannot know whether a note is true. `claims.py` does that, below. Whether the plates agree with the book and with one another is asked by `tools/check-ground.js` and `tools/check-clock.js`.
 
 ## Where the facts come from
 

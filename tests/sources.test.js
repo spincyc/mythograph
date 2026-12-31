@@ -55,6 +55,12 @@ const turned = (list, key) => { const first = list[0][key]; list.forEach((r, i) 
 const crowned = (d) => d.unions.find((u) => u.child_ids?.length);
 
 // What the review planted, and the words the checker must answer with.
+/** Adds bearings between two places that do not lie inside each other. */
+const bearings = (c, make) => c.source("geography", (d) => {
+  const [a, b] = d.places.filter((p) => !p.within_id && p.refs && p.locator);
+  d.bearings = make({ id: "brg-new", from_id: a.id, to_id: b.id, locator: a.locator, refs: a.refs }, b.id);
+});
+
 const PLANTED = [
   ["a citation that does not exist", (c) => c.source("entities", (d) => (d.entities[0].refs = ["nope"])), /"nope", which is not in citations/],
   ["a sheet shows an unknown place", (c) => c.source(`sheets/${FIRST}`, (d) => d.scope.place_ids.push("nope")), /"nope", which is not in places/],
@@ -161,6 +167,11 @@ const PLANTED = [
   ["a fact in single quotes", (c) => typed(c, "const NOTE = { name: 'Duel at Dawn' };"), /types "Duel at Dawn"/],
   ["a fact in a template", (c) => typed(c, "const NOTE = (who) => ({ text: `${who} dies at dawn beside the northern gate` });"), /types " dies at dawn beside the northern gate"/],
   ["a renderer that loads a finished sheet", (c) => typed(c, `const old = () => require("../../../data/${CLOCK}/geography.json");`), /a finished sheet; facts come from sources/],
+  ["two bearings that say the opposite", (c) => bearings(c, (one, two) => [{ ...one, bearing: "S" }, { ...one, id: "again", from_id: two, to_id: one.from_id, bearing: "SE" }]), /again: says the opposite of brg-new/],
+  ["a bearing that falls and does not say why", (c) => bearings(c, (one) => [{ ...one, bearing: "S", certainty: "disputed" }]), /is disputed and has no note/],
+  ["a distance in no measure", (c) => bearings(c, (one) => [{ ...one, distance: 12 }]), /a distance and its unit go together/],
+  ["a bearing to nowhere", (c) => bearings(c, (one) => [{ ...one, bearing: "S", to_id: "atlantis" }]), /"atlantis", which is not in places/],
+  ["a milestone that covers no event", (c) => c.source("chronology", (d) => (d.events[0].covers = ["nope"])), /"nope", which is not in events/],
   ["a missing sheet", (c) => fs.rmSync(path.join(c.dataDir, CLOCK), { recursive: true }), /the sheet is missing/],
 ];
 

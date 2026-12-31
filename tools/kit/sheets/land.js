@@ -373,7 +373,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   const realms = new Set(scoped.map((p) => p.theater_id));
   if (!theaters && realms.size > 1) faults.push(`The sheet holds places of ${realms.size} theaters: ${[...realms].join(", ")}. Say in ground.theaters which of them this ground shows. The others need insets.`);
   if (pinned.moved.length) notes.push(...pinned.moved.map((m) => `${m.name} is moved ${m.by} ${m.units} from its true place.`));
-  if (layout.relations !== false) faults.push(...M.contradictions(list(layout.relations || geo.relations), spot, { notes, names: Object.fromEntries(geo.places.map((p) => [p.id, p.name])) }));
+  if (layout.relations !== false) faults.push(...M.contradictions(list(layout.relations || (geo.bearings || []).filter((b) => (b.bearing || b.distance) && !["disputed", "false-belief"].includes(b.certainty))), spot, { notes, names: Object.fromEntries(geo.places.map((p) => [p.id, p.name])) }));
 
   // Roads, then the journeys that use them.
   const point = (v) => { if (Array.isArray(v)) return v; if (!spot[v]) throw Error(`${id}: a road goes through ${v}, which is not on the sheet`); return spot[v]; };

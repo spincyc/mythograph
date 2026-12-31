@@ -221,7 +221,7 @@ function sheetIdOf(entry) {
 // Every list of records in a group, by file. byId has one index for each.
 const RECORDS = Object.freeze({
   entities: ["eras", "houses", "entities", "unions", "relationships"],
-  geography: ["theaters", "places", "connections", "regions", "named_features", "named_roads"],
+  geography: ["theaters", "places", "connections", "bearings", "regions", "named_features", "named_roads"],
   itineraries: ["itineraries"],
   scenes: ["scenes"],
   chronology: ["calendar_seams", "eras", "tracks", "spans", "events", "frame_interruptions", "links"],
@@ -669,6 +669,11 @@ function sliceSource(g, { work_ids: workIds = null, canonicalOnly = false } = {}
       }
       if (u.witness && !retained.entities.has(u.witness)) delete u.witness;
     }
+  }
+  for (const e of retained.events.values()) if (e.covers && !(e.covers = e.covers.filter((id) => retained.events.has(id))).length) delete e.covers;
+  for (const [id, b] of [...retained.bearings]) {
+    if (!retained.places.has(b.from_id) || !retained.places.has(b.to_id)) retained.bearings.delete(id);
+    else if (b.witness && !retained.entities.has(b.witness)) delete b.witness;
   }
   for (const [id, c] of [...retained.connections]) {
     if (!retained.places.has(c.from_id) || !retained.places.has(c.to_id)) {

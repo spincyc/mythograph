@@ -32,6 +32,12 @@
         "$ref": "#/$defs/connection"
       }
     },
+    "bearings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bearing"
+      }
+    },
     "regions": {
       "type": "array",
       "items": {
@@ -267,6 +273,76 @@
         "note": {
           "$ref": "common.schema.json#/$defs/text",
           "description": "Only what the visits do not say. It needs its own refs and locator."
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bearing": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Read as: to_id lies BEARING of from_id."
+        },
+        "bearing": {
+          "enum": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "level": {
+          "enum": [
+            "above",
+            "below"
+          ],
+          "description": "to_id is above or below from_id."
+        },
+        "distance": {
+          "type": "number",
+          "minimum": 0.001
+        },
+        "unit": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "The unit of distance, as the book has it. The two go together."
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Only for a bearing that the book disputes: why this one stands, or falls."
         },
         "locator": {
           "$ref": "common.schema.json#/$defs/text"

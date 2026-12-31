@@ -10,12 +10,13 @@ A book is read once, completely, into rows. Everything after that moves rows, an
 
 **paragraphs → units → registry → sources → sheets**
 
-Four rules carry the weight.
+Five rules carry the weight.
 
 1. **One stage, one artifact, one checker.** A stage is done when its checker passes on the artifact now on disk. Nobody’s report counts.
 2. **Every row knows where it came from.** Paragraph numbers follow a fact from the book to the note a reader opens. The paragraph evidence stays in `$CORPUS`. The public sheet carries the chapter.
 3. **A checker that examined nothing fails.** Each one prints how many things it looked at.
-4. **Write facts once.** A person, place or scene has one record and one id. Sheets select ids. Drawing code holds shapes and positions, never facts.
+4. **Write facts once.** A person, place or scene has one record and one id. Sheets select ids. Drawing code holds shapes, never facts. Where one place lies from another, how far it is, and when a thing happened are facts, also when they look like layout.
+5. **What two sheets both show, they show alike.** A book has one ground and one clock. Every plate says how it is cut from them, and is held against them and against its siblings. A plate that is beautiful, checked and accepted alone can still contradict the one beside it.
 
 ## A companion, not a read-along
 
@@ -70,8 +71,8 @@ Within research there is a second line. Some jobs have exact instructions and a 
 
 ```sh
 make take GROUP=<group> ME=<name> FOR=any       # read, look: for every capable agent, also a small one
-make take GROUP=<group> ME=<name> FOR=careful   # names, joins, riddles, facts, claims
-make take GROUP=<group> ME=<name> FOR=eyes      # choose, draw, judge
+make take GROUP=<group> ME=<name> FOR=careful   # names, joins, riddles, facts, claims, bearings, clock
+make take GROUP=<group> ME=<name> FOR=eyes      # choose, ground, draw, judge
 ```
 
 A new helper starts with `$CORPUS/docs/research-guide.md`. It gives five steps to follow to the letter, ten rules, examples of right and wrong, what each message of the checker means, and when to stop. The first job of every new reader is a trial: a stronger agent holds a sample of it against the page before the second job begins.
@@ -83,9 +84,9 @@ A new helper starts with `$CORPUS/docs/research-guide.md`. It gives five steps t
 | research | 0 · Ingest | `$CORPUS/books/<group>/<work>/` | `verify_ingest.py` | a tool |
 | | 1 · Read | `$CORPUS/units/<group>/<work>/<unit>.json` | `check_units.py` | any |
 | | 2 · Resolve | `$CORPUS/registry/<group>/` | `check_registry.py` | careful |
-| | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py` | careful; questions from outside the book: any |
+| | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py`, `compass.py`, `check-clock.js --facts` | careful; questions from outside the book: any |
 | picture | 4 · Choose | `sources/<group>/fitness.json` and `sheets/*.json` | `check-fitness.js` | eyes |
-| | 5 · Draw | `data/<sheet>/` | `check.js`, `review.js` | eyes |
+| | 5 · Draw | `tools/generators/<group>/ground.json`, then `data/<sheet>/` | `check.js`, `review.js`, `check-ground.js`, `check-clock.js` | eyes |
 | | 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` | eyes |
 | | 7 · Publish | the registers and the library | `make check`, `check_leakage.py` | a tool |
 
@@ -147,6 +148,8 @@ Write the public facts, in plain original prose, with no trace of how anything i
 - Write each note with the cited paragraphs open. Every actor, act, object and place in one clause must come from the same scene. Two scenes make two clauses.
 - `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs, a chapter at a time, to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
 - Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It goes one question at a time. `look.py ask` puts the question, `look.py answer` stores the finding in `research.json` with its citations, and refuses an answer that rests on one page that only repeats others. An honest “not found”, with what was searched, is an answer too. A finding never replaces what the book says. If they differ, say so in the note.
+- **Where places lie.** The readers noted which place lies north of, above or how far from which. `compass.py --write` carries what they agree on into `geography.bearings`, one record for two places. Where the book says both ways, somebody reads the paragraphs and decides. A relation that stays in a sentence, as in `spatial_clues`, holds no plate to anything.
+- **What the clock counts.** Each era says in `clock` whether a step of `t` is a year, a day, an hour, or only the next thing that happens. A milestone that sums up finer scenes names them in `covers` and stands among them, so that one happening is not told at two times. `check-clock.js --facts` looks.
 - Never write twelve or more words in a row from a book in copyright.
 
 ### 4 · Choose
@@ -163,17 +166,19 @@ Decide which pictures the work deserves. [The four-tier form guide](briefs/forms
 - Before you rank, look at what others have drawn, mapped and written about the book, so that these sheets show what nobody has shown, or show it better.
 - Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks. A second does it again from the list that `check-fitness.js --blind` prints, which has letters for ids and no word of the first ranking, and `fitness.json` names both when they admit the same set. Write every idea at the same length, the refused ones too: a list with ten short ideas and five long ones has told its reader everything. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
-- Each admitted sheet gets a view, `sheets/<sheet-id>.json`: its tier, its question, its form, its one idea in a sentence, and the ids it shows.
+- Each admitted sheet gets a view, `sheets/<sheet-id>.json`: its tier, its question, its form, its one idea in a sentence, and the ids it shows. A map, plan or cutaway also gets its `axes`, and a timeline its `axis_title` and `axis_marks`: [one ground](briefs/forms.md#one-ground), [one clock](briefs/forms.md#one-clock).
+- Choose a cutaway with the plan of the same places open. The line of the cut is part of the choice, because it decides what can stand beside what.
 - Ask now for what each picture needs and no source says, so that research can answer while the first sheets are drawn.
 
 ### 5 · Draw
 
-Write the drawing code in Mythograph’s unified archival museum-print visual system (`engine/styles/*.json`). It reads the sources, holds only shapes and positions, and gives the same bytes every time. Whoever draws does no research: a missing fact is asked for, and the place stays open until the answer comes. Looking at real architectural, historical, or cartographic references to see how a structure or landform works is drawing.
+Write the drawing code in Mythograph’s unified archival museum-print visual system (`engine/styles/*.json`). It reads the sources, holds only shapes, and gives the same bytes every time. Whoever draws does no research: a missing fact is asked for, and the place stays open until the answer comes. Looking at real architectural, historical, or cartographic references to see how a structure or landform works is drawing.
 
+- **Lay the ground first.** Where two plates share places, `ground.json` says once where each lies, and every plate takes its positions from there with `tools/kit/ground.js`. It is a job of its own, before the first of them is drawn. When it moves, all of them are checked again.
 - Start from the shared builders in [the drawing kit](kit.md) and the shared stock styles in [docs/styles.md](styles.md). Hand placement is for clear archival composition, not for bespoke per-book over-theming or repairing what the kit should do. If the kit cannot do it, improve the kit.
 - Work from large to small. Before any detail, the hierarchy, axes, masses, and print legibility must read clearly at framed-print distance (A3/A2/A1/24×36).
 - A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, journeys follow the roads that are drawn, zero speculative items or hypotheses appear on the sheet, and base plates (`land`, `city`, `stars`, and clean architectural `elevation` cutaways) stay strictly reference-only at rest with dynamic `geography.overlays[]` and `books[].routes`.
-- `compass.py` holds a map against every “north of”, “next to” and “inside” that the readers noted, and lists the places the story visits and no map shows. A map that contradicts the book is moved, or its note says why it stands.
+- `check-ground.js --sheet` holds a map, plan or cutaway against the bearings and distances of the book, the ground and its siblings, and `check-clock.js --sheet` a timeline against its clock. Both must be clean. `compass.py --sheet` shows every note of the readers behind them with its paragraph, and `--missing` lists the places the story visits and no map shows.
 - `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them across every stock style and in side-by-side timeline + map pairing.
 
 ### 6 · Judge
@@ -181,6 +186,7 @@ Write the drawing code in Mythograph’s unified archival museum-print visual sy
 Someone who did not draw the sheet looks at the pictures against the museum-print standard and says what is wrong.
 
 - The judge sees the pictures across all stock styles, the sheet’s question, and the unified museum-print standard ([docs/briefs/README.md](briefs/README.md#what-good-looks-like)). Not the code, not the author’s reasons, not earlier verdicts.
+- They look at the sheet beside each sibling that shows the same places, and say of each whether the two agree. `check-verdicts.js --blank` lists them, and refuses an accept while one is unanswered or contradicts, or while `check-ground.js` or `check-clock.js` finds a fault.
 - They answer the inspection questions in [the craft guide](briefs/README.md#6-look-and-write-down-what-is-wrong) and score composition, craft, legibility and insight out of 10. The bar is a museum-grade archival plate that a publisher would print and a reader would frame (A3/A2/A1/24×36) — never bespoke storybook over-theming.
 - **Accept** needs every score at 7 or more, an average of 7.5, and no fault that misleads. Otherwise the verdict names the stage to return to: draw, choose, source or read.
 - The verdict is stored with a hash of the sheet’s data, so it lapses when the sheet changes. If only words changed, only the words are read again. Each round has a new judge.

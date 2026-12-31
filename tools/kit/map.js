@@ -51,7 +51,7 @@ function globe([cx, cy], r, { lon: lon0 = 0, lat: lat0 = 0 } = {}) {
     at: (lon, lat) => { const [x, y, z] = turn(lon, lat), k = z > 0 ? r : r / (Math.hypot(x, y) || 1); return [round(cx + k * x), round(cy - k * y)]; } };
 }
 // For geography.scale, or for bar(). Pick a round distance near a quarter of the box.
-const scale = (p, distance, units = "mi") => ({ label: distance + " " + { mi: "miles", km: "km", nmi: "nautical miles" }[units], units, width: round(distance * p.unit(units)) });
+const scale = (p, distance, units = "mi") => ({ label: distance + " " + ({ mi: "miles", km: "km", nmi: "nautical miles" }[units] || units), units, width: round(distance * p.unit(units)) });
 
 // ---- cutting ----
 // A closed outline cut to [left, top, right, bottom].

@@ -49,7 +49,8 @@ Every book follows [docs/algorithm.md](docs/algorithm.md) and the unified museum
 11. **Look at it:** Render the plate in every style, each quarter enlarged, and the reader (including side-by-side timeline + map pairing) on a desk and a phone with `tools/shots.py`, and inspect every picture against the museum-print standard in [the craft guide](docs/briefs/README.md#what-good-looks-like). `review.js` finds faults it knows about; a clean mechanical run never excuses poor legibility or craft.
 12. **Facts apart from drawing:** Every group in `sources/registry.json` keeps its facts in `sources/<group>/`, joined by id, and its drawing code reads them through `tools/kit/source.js`. A fact missing from a drawing is asked for and added to the sources by research, never to the code. New and rebuilt sheets set `"standard": 3` in `map.json`, which turns on the strict drawing rules and the full review.
 13. **A companion, not a read-along:** Sheets tell the whole story. Spend no work on spoilers: no checks, no veiled notes, no captions held back. Put it into the picture, and into [the best sources there are](docs/algorithm.md#a-companion-not-a-read-along).
-14. **Whoever makes a thing does not judge it.** Notes are judged against their paragraphs with `claims.py`. Plates are judged by someone who has not seen the code, and the verdict is kept in `verdicts/`.
+14. **One ground, one clock:** All plates of a book show the same places in the same directions and the same happenings at the same times. A view says how its plate is cut (`axes`) or what its ruler measures (`axis_title`), positions come from `tools/generators/<group>/ground.json`, dates and ticks from the sources, and `check-ground.js` and `check-clock.js` hold each sheet to it ([forms.md](docs/briefs/forms.md#one-ground)).
+15. **Whoever makes a thing does not judge it.** Notes are judged against their paragraphs with `claims.py`. Plates are judged by someone who has not seen the code, and the verdict is kept in `verdicts/`.
 
 ## Primary-Text Sourcing & Anti-Leakage Policy
 
@@ -67,6 +68,8 @@ Run from the repository root (`spincyc/mythograph/`):
 # Sheet validation, layout review, and visual preview
 node tools/check.js --id <id>
 node tools/review.js <id> --all
+node tools/check-ground.js --sheet <id>                    # a map, plan or cutaway against the book, the ground and its siblings
+node tools/check-clock.js --sheet <id>                     # a timeline against its clock
 python3 tools/shots.py <id> --reader                       # needs only Chromium
 python3 tools/shots.py <id> --only plate --crop 0,0,700,480
 python3 tools/preview.py <id> --reader --select journey=<name> --check-back   # needs Playwright
@@ -76,6 +79,8 @@ python3 tools/preview.py <id> --reader --select journey=<name> --check-back   # 
 make status
 node tools/check.js
 node tools/check-sources.js
+node tools/check-ground.js                                  # older plates are listed in tools/review/known.json, and only leave it
+node tools/check-clock.js
 node tools/lint-canon.js
 node tools/guide.js --check
 make depth-audit

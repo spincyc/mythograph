@@ -55,6 +55,27 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ## Next steps, in order
 
+### First: the Solar Cycle on one ground and one clock
+
+On 30 December 2026 a cold review found that `solar-whorl` (cutaway) and `solar-viron` (plan) contradict each other: the plan has Lake Limna south of the town and the villa north, as the book does, and the cutaway strings all of them out to the east. Both stood accepted. Nothing in the rules asked for more, so the rules were changed and no sheet was. The next iteration tries the new rules, with an agent that has not seen this one:
+
+| Order | Job | What it does |
+| --- | --- | --- |
+| 1 | `bearings/solar-cycle` | carries the readers’ directions into `geography.bearings` and decides the ones the book gives both ways |
+| 1 | `clock/solar-cycle` | says what each era counts, and brings each happening to one time |
+| 2 | `ground/solar-cycle` | gives each spatial view its `axes`, and lays `tools/generators/solar-cycle/ground.json` from the plans |
+| 3 | `draw/solar-cycle/solar-whorl` first, then what else falls out | cut along a line that the plan allows |
+| 4 | `judge/solar-cycle/…` | beside its siblings |
+
+Start in `$CORPUS` with `make run GROUP=solar-cycle`, which settles what only waits for a check, and then `make take GROUP=solar-cycle ME=<name> FOR=careful KIND=bearings`, the same with `KIND=clock`, and with `FOR=eyes` `KIND=ground`, `KIND=draw` and `KIND=judge`. Without `KIND` you are given the open second readings first, which this does not wait for. If a rule is unclear or a gate fires where the sheet is right, mend the rule or the gate, and write here what happened. Then the other books follow: `check-ground.js` and `check-clock.js` list what is open in each, and `tools/review/known.json` holds the plates that were there before the rules.
+
+Known and not mended, from the same review:
+
+- `urth`: the scale bar and two distances that the text gives do not agree. `coldfire`: a reviewer found distances that contradict one another, and nobody has checked that yet.
+- `malazan`: many places stand on the maps as certain although no record says where they lie: `check-ground.js --group malazan`.
+- City plans: no tool sees a journey that crosses a river or a wall. A passage by magic is a dotted line right across the land, also through what lies between.
+- Tales told of an earlier time stand on the timelines without a mark.
+
 Detailed private execution checklist (including `$CORPUS` claim counts, Storage Plan `#7` retrofit, and weak-agent DAG guardrails) lives in `$CORPUS/docs/handoff.md`.
 
 ### Settled policy decisions (30 December 2026)

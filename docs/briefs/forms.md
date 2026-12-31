@@ -52,9 +52,22 @@ Design every Tier 1 timeline so it reads cleanly both as a framed print and unde
 
 Every timeline event MUST carry canonical `place_ids[]` (propagated automatically from its `scene_id` in `sources/<group>/scenes.json` via `tools/kit/source.js`). In Mythograph’s side-by-side reader view, hovering or selecting any timeline event highlights its location(s) on the paired Tier 2 map(s) while keeping pan and zoom completely independent on both panes.
 
+### One clock
+
+<a id="one-clock"></a>
+
+A ruler is a promise that equal lengths are equal times. Few books keep it: most have a stretch with dates, a stretch told in days, and a stretch where only the order is known.
+
+- **Say what is measured.** Each era in `chronology.json` has a `clock`: `years`, `days`, `hours`, or `order`. The view gives `axis_title`, the same in plain words, and the generator passes it on as `geography.axis.measures`, which prints it in the key at rest: “Days of the journey”, or “In order, not to scale”.
+- **No length without a measure.** Where the clock is `order`, no gap and no bar says how long anything took. Give the span its `duration` in words, and call the bars in the key what they are, with `key_labels.span`.
+- **A tick is a fact.** Every mark on the ruler stands in `axis_marks` of the view with `refs`. A year typed into a generator is a year nobody checked. Do not turn a chapter number or the order of volumes into years.
+- **One happening, one time.** A milestone at rest stands among the scenes it `covers`.
+
+`node tools/check-clock.js --sheet <sheet>` holds the plate to this.
+
 **Build with:** [`timelineSheet`](../kit.md#sheetstimelinejs) (`standard: 3`, `tier: "timeline"`).
 
-**Goes wrong as:** axis-less painted timelines (`picture` mode); resting `1×` label pile-ups instead of 3-tier semantic zoom; events missing `place_ids[]`; dates running against axis order; links slicing across event labels; speculative alternate-theory timelines.
+**Goes wrong as:** axis-less painted timelines (`picture` mode); resting `1×` label pile-ups instead of 3-tier semantic zoom; events missing `place_ids[]`; dates running against axis order; a ruler that looks like years and counts chapters; a bar for ten years shorter than a bar for one summer; links slicing across event labels; speculative alternate-theory timelines.
 
 ---
 
@@ -65,6 +78,31 @@ Every Tier 2 plate uses Mythograph’s shared archival museum-print styles (**Pa
 > **Strictly reference-only base plates + dynamic `geography.overlays[]` + dynamic solo character routes & `character_groups`.**
 
 At rest, a Tier 2 plate renders **only the reference geography or architecture**. Never bake character paths, custody tracks, story-moment vignettes/cartoon figures, `warning`/event callouts, or route `owners` (`K.belongs`) onto a base map.
+
+### One ground
+
+<a id="one-ground"></a>
+
+All the maps, plans and cutaways of a book are pictures of one ground. A reader opens them side by side, so a town that lies north on one and beside the lake on the other makes both worthless.
+
+**Every view says what its plate means,** in `axes`:
+
+| Plate | `across` (left to right) | `down` |
+| --- | --- | --- |
+| Map or plan, north at the top | `E` | `S` |
+| Section from west to east, seen from the south | `E` | `depth` |
+| The same section seen from the north | `W` | `depth` |
+| No direction at all, as on a chart of the stars | `none`, with `why` | `none` |
+
+`none` is for plates that have no direction, not for those that got it wrong: it is refused when more than a third of the places also stand on a plan. A section also names in `says` the caption that tells the reader at rest which way it is cut and which way one looks. Places in a frame of their own go into `insets` with their own `across` and `down`.
+
+**The ground is laid once,** in `tools/generators/<group>/ground.json`: for each world, `at` gives every shared place its `[east, north]`, and `basis` says what the book fixes and what is estimated. Start it from a plan that stands (`check-ground.js --group G --draft PLAN`), hold it against the book (`--ground`), and draw from it: `onPlan` and `onSection` in [`tools/kit/ground.js`](../kit.md#groundjs) turn it into points of the plate. A generator that types its own places will drift.
+
+**The plan leads.** On a plan both directions can be checked, on a section only one. Where they disagree, the section is drawn again. If the plan is wrong, the ground is mended and both are.
+
+**Lengths too.** The one scale bar is `geography.scale`, never two strokes and a number, because then `check-ground.js` can hold it against the distances in `bearings`. If the book’s distances fit no single scale, draw no bar and say so on the plate.
+
+**A guess looks like one.** A place that no record places stands under `estimates`. The note names what is a guess: “unnamed lanes are estimated” is false when most of the named places are.
 
 ### Toggleable world overlays (`geography.overlays[]`)
 
@@ -81,8 +119,8 @@ Lead every volume in `books[].routes` with **one unbroken protagonist route** (`
 **Use it** when geography, terrain, seas, roads, and distances shape the work (`chart: "land"`, `tier: "atlas"`).
 
 - **Compose:** Fit the primary geography cleanly across the 1400 × 960 frame. Keep `flat` and `conic` projections north-up when using `geography.compass`; use `polar: true` for polar projections. For invented lands without compass orientation in the text, omit the compass and scale bar and explain why in `note`. Use `panels` for multi-scale insets; give another world or off-map realm a framed inset rather than standing it in open sea.
-- **Real ground:** Project public-domain Natural Earth vectors via `tools/kit/map.js` (`flat`, `conic`, `polar`, `globe`) and place towns from cited gazetteer `real_geo` coordinates.
-- **Invented ground:** Enforce every textual bearing, distance, and travel-time constraint (`tools/kit/map.js:contradictions` and `compass.py`). Sculpt plausible coasts, deltas, ranges, and rivers with `tools/kit/terrain.js`; mark conjectured positions as `estimates`.
+- **Real ground:** Project public-domain Natural Earth vectors via `tools/kit/map.js` (`flat`, `conic`, `polar`, `globe`) and place towns from cited gazetteer `real_geo` coordinates in the sources, never from numbers in the generator.
+- **Invented ground:** Take every position from the [one ground](#one-ground), which holds the bearings and distances of the book. Turn travel times into distances with one stated pace, and compare them. Sculpt plausible coasts, deltas, ranges, and rivers with `tools/kit/terrain.js`; mark conjectured positions as `estimates`.
 - **Zoom first, split last:** Do not split a world map into regional `land` maps when camera zoom (`<= 4×`, backed by `5600 × 3840` HD relief and 3-tier vector LOD) already shows the theater cleanly. Add a second spatial sheet only for: (1) an urban street plan (`survey: true`, ≥4× scale), (2) an architectural `elevation` cutaway, (3) a distinct geological epoch or sunken landmass, (4) a single settlement holding >40% of a volume’s protagonist stops across ≥12 places, or (5) a tiny precinct exceeding `>6×` parent polygon resolution.
 - **Coastline inheritance:** Any justified sub-regional map must crop and affine-project verified polygons from its parent `land.json` — never smooth a sparse oval into a floating blob coast or draw 4-corner rectangular forest/desert patches.
 
@@ -97,7 +135,7 @@ Lead every volume in `books[].routes` with **one unbroken protagonist route** (`
 **Use it** when streets, gates, bridges, quarters, and walking distances govern the story (`chart: "land"`, `survey: true`, `layout: "urban"`, `tier: "atlas"`).
 
 - Draw the river, walls, gates, and primary arterial streets first; grow invented city blocks cleanly with [`citySheet`](../kit.md#sheetscityjs) and state which elements are text-fixed vs. reconstructed in `note`.
-- Follow the exact same reference-only base plate + dynamic `geography.overlays[]` + solo route / `character_groups` rules as continental maps. Route every journey through gates and across bridges, never through masonry walls.
+- Follow the exact same reference-only base plate + dynamic `geography.overlays[]` + solo route / `character_groups` rules as continental maps. Route every journey through gates and across bridges, never through masonry walls. No tool sees this yet on a plan without a coast: follow each journey by eye.
 - Keep `night: true` only when a city’s lighting is explicitly part of its architectural survey; stay within the shared stock styles.
 
 **Goes wrong as:** identical bent grids; streets ending at rivers without bridges; walls with no gate where a road enters; baked character trails or story captions on the base plan.
@@ -117,11 +155,17 @@ Lead every volume in `books[].routes` with **one unbroken protagonist route** (`
 
 **Use it** for architectural buildings, castles, ships, stations, towers, mines, caverns, or vertically layered structural spaces (`chart: "elevation"`, `tier: "atlas"`).
 
+- **Choose the line first.** A section can show only what lies along one line. Lay a ruler on the plan of the same places and choose the line that passes through the most of what matters, such as from the hills through the town to the harbor. Then `across` is that way, and the places stand on the plate in the order in which the line meets them.
+- **What lies off the line** has three honest places: behind the cut, smaller and higher; in an inset; or not on this plate. It never moves along the line to fill a gap. Two places at right angles to the line stand close together on it, however far apart they are.
+- **When no line will do,** because the places lie all around, a cutaway is the wrong form. Draw the plan, or cut one building.
+- **Spread, never swap.** Give a crowded stretch more room with `even` in `onSection`. It changes distances, which a section need not keep, and never the order.
 - **Unified museum-print cutaway craft:** Render clean, legible architectural cross-sections in Mythograph’s shared **Folio**, **Blueprint**, and **Ink** styles — measured walls, decks, shafts, chambers, foundations, architectural hatches (`brick`, `diagonal`, `cross`, `horizontal`, `wave`), altitude axes or scale rules where the text fixes heights, and optional toggleable `geography.overlays[]` (e.g. airflow, light shafts, magical currents, siege breaches).
 - **Zero resting story captions is valid and preferred:** Like base maps, a clean Tier 2 architectural cutaway does not require baked story captions at rest; dynamic character routes (`books[].routes` routed through doorways and stairs via `passages.json`) and `overlays` carry the narrative movement cleanly.
 - **Retired approaches:** Do **not** build dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), cartoon `cast.js`/`folk.js` character dioramas, copy-pasted stick creatures, lollipop trees, or sawtooth zigzags.
 
-**Build with:** [`cutawaySheet`](../kit.md#sheetscutawayjs), `tools/kit/shapes.js`, and `tools/kit/buildings.js` (keep plate under 320 KiB).
+**Build with:** [`cutawaySheet`](../kit.md#sheetscutawayjs), `tools/kit/ground.js`, `tools/kit/shapes.js`, and `tools/kit/buildings.js` (keep plate under 320 KiB).
+
+**Goes wrong as:** places strung out by story or by looks, so that the section puts the lake on the side where the plan has the town; no word of which way it is cut; a drawn compass on a plate whose places keep no direction.
 
 ### Phases
 

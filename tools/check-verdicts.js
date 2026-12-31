@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, "..");
 const DATA = path.join(ROOT, "data"), DIR = path.join(ROOT, "verdicts");
 const SCORES = ["composition", "craft", "legibility", "insight"];
 const STAGES = ["draw", "choose", "source", "read"];
-const FIELDS = ["round", "picture", "words", "maker", "judge", "scores", "faults", "answered", "captions", "read", "mended", "changed", "pictures", "verdict", "return_to"];
+const FIELDS = ["round", "picture", "words", "maker", "judge", "scores", "faults", "answered", "captions", "siblings", "read", "mended", "changed", "pictures", "verdict", "return_to"];
 const LEAST = 7, MEAN = 7.5;
 const MEND = 0.05; // the share of a plate that may change before it is another picture
 // A fault told in these words is one that misleads.
@@ -104,6 +104,13 @@ function changedSince(sheet, before, after, full) {
   return Math.max(...out);
 }
 
+// The other plates that show places of this one, and what tools/check-ground.js finds wrong. A sheet
+// alone can be beautiful and true and still put a village on the wrong side of the town.
+const ALIKE = {
+  siblings: (sheet, dataDir) => require("./check-ground").siblings(sheet, { dataDir }),
+  held: (sheet, dataDir) => [...require("./check-ground").held(sheet, { dataDir }), ...require("./check-clock").held(sheet, { dataDir })],
+};
+
 const mean = scores => SCORES.reduce((n, k) => n + scores[k], 0) / SCORES.length;
 // The picture passed, and at most its words were sent back.
 const stood = v => Boolean(v?.scores) && (v.verdict === "accept" || ["source", "read"].includes(v.return_to) && passes({ ...v, faults: [] }));
@@ -136,6 +143,10 @@ function shape(v, n) {
   want(faulted, "needs faults, each with what and where, and with misleads true or false: does it tell the reader something that is not so?");
   if (faulted) for (const f of v.faults) want(f.misleads || !UNTRUE.test(f.what), `says ${JSON.stringify(f.what)} and that it does not mislead. Say misleads: true, or say what is only ugly about it`);
   for (const c of v.captions || []) want(typeof c?.true === "boolean", `does not say whether the caption ${JSON.stringify(c?.text)} is true`);
+  for (const s of v.siblings || []) {
+    want(typeof s?.agrees === "boolean", `does not say whether the sheet agrees with ${s?.sheet}. Look at both side by side: does each place lie the same way from its neighbours, and does the same thing have the same name?`);
+    want(s?.agrees !== false || said(s.note) >= 4, `says that it does not agree with ${s?.sheet} and not in note what differs`);
+  }
   want(["accept", "return"].includes(v.verdict), "needs a verdict of accept or return");
   if (v.verdict === "return") {
     want(STAGES.includes(v.return_to), `returns the sheet without saying to which stage: ${STAGES.join(", ")}`);
@@ -144,6 +155,7 @@ function shape(v, n) {
   if (v.verdict === "accept") {
     want(short || !listed || v.faults.length, "accepts the sheet and names no fault. No picture is without one: write down its weakest thing");
     for (const c of v.captions || []) want(c?.true !== false, `accepts the sheet with the untrue caption ${JSON.stringify(c.text)}`);
+    for (const s of v.siblings || []) want(s?.agrees !== false, `accepts the sheet although it does not agree with ${s.sheet}. One of the two is wrong: return this one, or have ${s.sheet} drawn again first`);
     if (short && faulted) want(!v.faults.some(f => f.misleads), "accepts a sheet with a fault that misleads");
   }
   if (scored && faulted && v.verdict === "accept" && !passes(v))
@@ -254,17 +266,18 @@ function check(sheet, { dataDir = DATA, dir = DIR, picture } = {}) {
 
 // words: a short round, for a sheet whose picture stands accepted and whose notes changed.
 // mend: one for an accepted sheet in which a small thing was mended.
-function blank(sheet, { dataDir = DATA, dir = DIR, maker = "", words = false, mend = false } = {}) {
-  const { rounds } = roundsOf(sheet, dir), captions = captionsOf(sheet, dataDir), before = rounds.at(-1);
+function blank(sheet, { dataDir = DATA, dir = DIR, maker = "", words = false, mend = false, alike = ALIKE } = {}) {
+  const { rounds } = roundsOf(sheet, dir), captions = captionsOf(sheet, dataDir), before = rounds.at(-1), siblings = words || mend ? [] : alike.siblings(sheet, dataDir);
   return { sheet, round: rounds.length + 1, picture: pictureOf(sheet, dataDir), words: wordsOf(sheet, dataDir), maker, judge: "",
     ...(words ? { read: "" } : mend ? { mended: "", pack: "", before: "" } : { pack: "", scores: Object.fromEntries(SCORES.map(k => [k, null])) }),
     ...(before?.verdict === "return" && { answered: before.faults.map(f => ({ fault: f.what, now: "" })) }),
     ...(captions.length && { captions: captions.map(c => ({ ...c, true: null })) }),
+    ...(siblings.length && { siblings: siblings.map(s => ({ ...s, agrees: null, note: "" })) }),
     faults: words || mend ? [] : [{ what: "", where: "", misleads: null }], verdict: "", return_to: null };
 }
 
 // Puts a filled round after the others. Nothing is written unless all of them are sound.
-function record({ sheet, pack, before, ...round }, { dataDir = DATA, dir = DIR } = {}) {
+function record({ sheet, pack, before, ...round }, { dataDir = DATA, dir = DIR, alike = ALIKE } = {}) {
   if (!text(sheet)) throw new Error("The round does not say which sheet it is for.");
   const picture = pictureOf(sheet, dataDir), { rounds, problems } = roundsOf(sheet, dir), all = [...rounds, round];
   delete round.pictures;
@@ -278,10 +291,16 @@ function record({ sheet, pack, before, ...round }, { dataDir = DATA, dir = DIR }
   const asked = captionsOf(sheet, dataDir), unread = asked.filter(c => !(round.captions || []).some(o => o?.text === c.text));
   if (unread.length) problems.push(`does not say of each caption whether it is true: ${unread.map(c => JSON.stringify(c.text)).join(", ")}`);
   if (round.captions) round.captions = round.captions.map(c => ({ text: c.text, source: c.source, true: c.true }));
+  if (round.scores) {
+    const beside = alike.siblings(sheet, dataDir).filter(s => !(round.siblings || []).some(o => o?.sheet === s.sheet));
+    if (beside.length) problems.push(`does not say in siblings whether it agrees with ${beside.map(s => `${s.sheet} (${s.places} places on both)`).join(", ")}. --blank lists them`);
+  }
   if (round.words !== wordsOf(sheet, dataDir)) problems.push("the words of the sheet have changed since the round was begun. Read them again");
   if (round.verdict === "accept") {
     // What the review can find, no judge may wave through.
     const must = require("./review").held(require("./data").compile({ spec: path.join(dataDir, sheet, "map.json"), reliefTier: "none" }).worlds[0]).findings.filter(f => f.level === "must");
+    const off = round.scores ? alike.held(sheet, dataDir) : [];
+    if (off.length) problems.push(`it is not yet right against the book and its siblings: ${off.slice(0, 3).map(f => `${f.kind}: ${f.text}`).join("; ")}`);
     if (must.length) problems.push(`the review says that ${count(must.length, "thing")} must be fixed first: ${must.slice(0, 4).map(f => `${f.kind}: ${f.what}`).join("; ")}`);
   }
   if (!problems.length) problems.push(...sealed(sheet, rounds, dir));

@@ -1434,7 +1434,7 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "axis")) {
       const loc = at + ".axis";
-      record(g.axis, loc, ["y", "xLeft", "xRight", "label", "ticks", "secondaryTicks"]);
+      record(g.axis, loc, ["y", "xLeft", "xRight", "label", "measures", "ticks", "secondaryTicks"]);
       const ay = g.axis.y === undefined ? 132 : number(g.axis.y, loc + ".y", 14, HEIGHT - 14);
       const xLeft = g.axis.xLeft === undefined ? 52 : number(g.axis.xLeft, loc + ".xLeft", 10, WIDTH - 20);
       const xRight = g.axis.xRight === undefined ? WIDTH - 32 : number(g.axis.xRight, loc + ".xRight", xLeft + 10, WIDTH - 10);
@@ -1451,6 +1451,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ticks,
         ...(secondaryTicks && secondaryTicks.length ? { secondaryTicks } : {}),
         ...(g.axis.label !== undefined ? { label: string(g.axis.label, loc + ".label") } : {}),
+        ...(g.axis.measures !== undefined ? { measures: string(g.axis.measures, loc + ".measures") } : {}),
       };
     }
     if (Object.hasOwn(g, "eras")) {

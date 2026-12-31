@@ -23,6 +23,7 @@ A file holds the `sheet` and its `rounds`, oldest first. Each round has these fi
 | `scores` | `composition`, `craft`, `legibility` and `insight`, each out of 10 |
 | `faults` | Each has `what`, `where` and `misleads`: true when it tells the reader something that is not so, and false when it does not |
 | `captions` | Only where a plate carries event captions (reference base maps and clean architectural cutaways may carry none). `--blank` prints each beside what its record says. Write `true` or `false` after reading both |
+| `siblings` | Only where other plates show places of this one. `--blank` lists each `sheet` with how many `places` both show. Look at the two side by side and write `agrees`, `true` or `false`, and in `note` what differs |
 | `answered` | Only after a return. What became of each fault of the round before |
 | `verdict` | `accept` or `return` |
 | `return_to` | `draw`, `choose`, `source` or `read`; `null` when accepted |
@@ -32,6 +33,7 @@ A sheet is accepted when every score is 7 or more, their mean is 7.5 or more, an
 - that names no fault, for no picture is without a weakest thing,
 - with a caption that is not true, or a fault that is called false or wrong and is said not to mislead,
 - while `tools/review.js` finds something that must be fixed,
+- that leaves a sibling unanswered or does not agree with it, or while `tools/check-ground.js` or `tools/check-clock.js` finds a fault in the sheet,
 - of a picture that an earlier round returned, unless it went back to `source` or `read` and its words have changed since.
 
 None of this shows that a judge looked well. It shows what was in front of them.

@@ -23,7 +23,7 @@ const record = (round, at) => put(round.read === undefined && round.pack === "" 
 
 // A desk with one real sheet on it, and a sound first round.
 function desk(t, sheet = "treasure-island") {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), "verdicts-")), at = { dataDir: path.join(base, "data"), dir: path.join(base, "verdicts") };
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "verdicts-")), at = { dataDir: path.join(base, "data"), dir: path.join(base, "verdicts"), alike: { siblings: () => [], held: () => [] } };
   t.after(() => fs.rmSync(base, { recursive: true, force: true }));
   fs.cpSync(path.join(root, "data", sheet), path.join(at.dataDir, sheet), { recursive: true });
   const edit = (file, change) => { const f = path.join(at.dataDir, sheet, file), v = read(f); change(v); fs.writeFileSync(f, JSON.stringify(v)); };
@@ -93,6 +93,27 @@ test("a sheet sent back for its words alone needs its new words read, and no new
   other.put({ ...back, scores: { composition: 6, craft: 7, legibility: 8, insight: 7 } });
   other.edit("books/treasure-island.json", b => { b.routes[0].note = "The ship is English."; });
   assert.throws(() => record({ ...short, answered: [{ fault, now: "It says English now, as page nine does." }] }, other.at), /reads only the words/);
+});
+
+test("a sheet is judged beside its siblings, and not accepted against them or the book", t => {
+  const { at, sheet, put } = desk(t);
+  at.alike = { siblings: () => [{ sheet: "stockade", places: 5 }], held: () => [] };
+  const asked = blank(sheet, { ...at, maker: "Hand One" }).siblings;
+  assert.deepEqual(asked, [{ sheet: "stockade", places: 5, agrees: null, note: "" }]);
+  assert.equal(blank(sheet, { ...at, words: true }).siblings, undefined, "a round for words does not look at the picture");
+  assert.throws(() => put(), /does not say in siblings whether it agrees with stockade \(5 places on both\)/);
+  assert.throws(() => put({ siblings: asked }), /does not say whether the sheet agrees with stockade/);
+  const apart = [{ ...asked[0], agrees: false, note: "The spring lies east of the fence here and west of it there." }];
+  assert.throws(() => put({ siblings: [{ ...apart[0], note: "" }] }), /not in note what differs/);
+  assert.throws(() => put({ siblings: apart }), /although it does not agree with stockade/);
+  const good = [{ ...asked[0], agrees: true }];
+  at.alike.held = () => [{ kind: "Against the book", text: "the hill is north of the anchorage" }];
+  assert.throws(() => put({ siblings: good }), /not yet right against the book and its siblings: Against the book/);
+  assert.equal(put({ siblings: apart, verdict: "return", return_to: "draw" }).state, "returned", "a return needs no clean ground");
+  at.alike.held = () => [];
+  const fresh = desk(t);
+  fresh.at.alike = at.alike;
+  assert.equal(fresh.put({ siblings: good }).state, "accepted");
 });
 
 test("trees and timelines too are known by their pictures", t => {

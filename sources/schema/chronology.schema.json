@@ -158,6 +158,15 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "clock": {
+          "enum": [
+            "years",
+            "days",
+            "hours",
+            "order"
+          ],
+          "description": "What a step of t means in this era. order: t only puts things one after another, and the distance between two of them says nothing."
         }
       },
       "additionalProperties": false
@@ -241,6 +250,10 @@
         },
         "allow": {
           "$ref": "common.schema.json#/$defs/allow"
+        },
+        "duration": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "How long it lasts, in the words of the book, or \"not told\". An era whose clock is order needs it, because the length of the bar says nothing there."
         }
       },
       "additionalProperties": false
@@ -253,7 +266,6 @@
         "name",
         "reading_order",
         "story_order",
-        "calendar_date",
         "t",
         "era_id",
         "track_id",
@@ -282,7 +294,8 @@
           "minimum": 1
         },
         "calendar_date": {
-          "$ref": "common.schema.json#/$defs/text"
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "The date as the book gives it. Left out when it gives none; a chapter is no date."
         },
         "t": {
           "type": "number",
@@ -330,6 +343,10 @@
         },
         "allow": {
           "$ref": "common.schema.json#/$defs/allow"
+        },
+        "covers": {
+          "$ref": "common.schema.json#/$defs/ids",
+          "description": "The finer events this one sums up. It stands among them on the clock, not before the first or after the last."
         }
       },
       "additionalProperties": false

@@ -85,17 +85,30 @@ Give a named person one sign that the book gives them, at 24 units or more. A cr
 | Call | Gives |
 | --- | --- |
 | `flat(box, bounds)`, `conic(box, bounds)`, `polar([x, y], r, { edge, up })`, `globe([x, y], r, { lon, lat })` | A projection fitted to a box: plain degrees for a strip of the world, Lambert's cone for a country, a view down on a pole, the world as a ball with one place in the middle. `p.at(lon, lat)` is a point on the sheet. On a globe `p.seen(lon, lat)` says whether the place is on the near side, and `shores()` and `streams()` leave out the far side. |
-| `scale(p, distance)` | `geography.scale` for that projection, with a true width |
+| `scale(p, distance, units)` | `geography.scale` for that projection, with a true width. On an invented land `p` is `{ unit: () => units of the plate in one league }` |
 | `trace(file, bounds, { reach, islands, names })` | Coasts and rivers from a Natural Earth GeoJSON file, cut to the bounds and simplified, in degrees |
 | `shores(p, outlines, { box })`, `streams(p, lines, { box })` | Those outlines and rivers put on the sheet and cut to a box, for `land.coast` and `land.rivers` |
 | `path(p, stops)` | A soft line through points in degrees, for roads, rails and sea lanes |
 | `panel(x0, y0, x1, y1)` | The box of one panel of a sheet split by `geography.panels` |
 | `range(points, { rows })`, `wood(outline, clearings)`, `town(at, { cols, rows, skip, civic })` | Short ridges along a line, a forest with clearings, a town of street blocks for `land.blocks` |
 | `pins(p, places, { nudge, most })` | `at`, the point of every place with `real_geo`, and `moved`, a list of those you nudged and by how far. A nudge over 14 units is refused |
-| `contradictions(relations, at, { names, notes })` | What the drawing gets wrong. A relation is `{ from_id, to_id, bearing, distance, unit }`. A bearing is `NE` or `north-east`, in any letter case, and may be 60 degrees out. Distances in one unit are compared with each other. An id that is neither in `at` nor in `names` is a fault. `notes` collects what could not be tested |
+| `contradictions(relations, at, { names, notes })` | What the drawing gets wrong while it is being built. `landSheet` gives it `geography.bearings`. The finished plate is held by `tools/check-ground.js`, whatever built it. A relation is `{ from_id, to_id, bearing, distance, unit }`. A bearing is `NE` or `north-east`, in any letter case, and may be 60 degrees out. Distances in one unit are compared with each other. An id that is neither in `at` nor in `names` is a fault. `notes` collects what could not be tested |
 | `rose(x, y, r, { kind })`, `bar(x, y, width)`, `plaque(x, y, w, h, { kind })` | A compass (`star`, `wind`, `needle`), a scale bar, and a title piece (`plate`, `scroll`, `stone`) |
 | `seaMark(kind, x, y, { scale, flip })` | One of `serpent`, `whale`, `galleon`, `longship`, `dhow`, `kraken`, `gulls`, `whirl`. Two are plenty for a sheet, and sibling maps should not share them |
 | `swords(x, y, r)`, `flag(x, y)`, `volcano(x, y)` | Marks for a battle, a camp and a burning mountain |
+
+### ground.js
+
+Where the places of a book lie from one another, once for all its plates. [One ground](briefs/forms.md#one-ground) says why.
+
+| Call | Gives |
+| --- | --- |
+| `loadGround(group)` | The grounds of `tools/generators/<group>/ground.json` by theater: `{ unit, basis, at: { place_id: [east, north] } }`, or null |
+| `onPlan(at, { axes, box, ids })` | `{ place_id: [x, y] }` for a map or plan, one scale both ways |
+| `onSection(at, { across, x: [left, right], ids, even })` | `{ place_id: { x, behind } }` for a cutaway, in the order in which the line meets the places. `behind` is how far a place lies beyond the cut, or before it when negative. `even`, from 0 to 1, gives a crowded stretch more room and never changes the order |
+| `kindOf(axes)`, `against(axes, from, to, way, reach)` | What a plate can say of a direction, and whether it says it right |
+
+A place that the ground lacks throws. Add it to the ground, so that every sheet has it there.
 
 ### terrain.js
 

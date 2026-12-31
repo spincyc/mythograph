@@ -69,7 +69,7 @@ All literary facts live in `sources/<group>/` (see [docs/sources.md](../sources.
 - `fitness.json` and `sheets/<sheet-id>.json` (the sheet’s tier, question, form, idea, and scoped record IDs)
 - The drawing commission in `.scratch/choose/<group>/<sheet>.md` (when working inside the Stage 4–6 workflow)
 
-Drawing code reads facts exclusively by ID through `tools/kit/source.js` and holds zero literary facts of its own.
+Drawing code reads facts exclusively by ID through `tools/kit/source.js` and holds zero literary facts of its own. Where a place lies and when a thing happened are such facts: open the siblings of your sheet and take both from the [one ground](forms.md#one-ground) and the [one clock](forms.md#one-clock) of the book.
 
 ### 2. Gather the evidence
 
@@ -105,7 +105,7 @@ python3 tools/shots.py <id> --only plate --crop 0,0,700,480
 node tools/review.js <id> --all
 ```
 
-Render the sheet in **all stock styles** (Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, monochrome Ink), inspect each quarter enlarged, and inspect the reader on desktop and phone (including side-by-side timeline ↔ map sync and active route/overlay toggles). Answer these eight questions in writing every round:
+Render the sheet in **all stock styles** (Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, monochrome Ink), inspect each quarter enlarged, and inspect the reader on desktop and phone (including side-by-side timeline ↔ map sync and active route/overlay toggles). Answer these ten questions in writing every round:
 
 1. **Five-second structure:** What structure, axis, or spatial layout reads first at framed-print distance (A3/A2/A1/24×36)?
 2. **Museum-print coherence:** Does the plate belong unmistakably to Mythograph’s shared archival visual language across all stock styles (including monochrome Ink), with zero storybook chiaroscuro, cartoon dioramas, or bespoke aesthetic drift?
@@ -115,6 +115,8 @@ Render the sheet in **all stock styles** (Parchment/Chronicle/Folio/Pedigree, Re
 6. **Canonical completeness and truth:** What would a careful reader of the book say is missing, inaccurate, or speculative? Are textual doubts kept out of the visual plate?
 7. **Tier compliance & layering:** On Tier 1 timelines, are 2D axes explicit, zoom tiers clean, and 100% of events place-linked (`place_ids[]`)? On Tier 2 maps/cutaways, is the resting base plate strictly reference-only with toggleable `geography.overlays[]` and unbroken solo routes + `character_groups`?
 8. **Reader & side-by-side behavior:** Do selections, overlays, volume filters, and side-by-side timeline ↔ map highlights work cleanly on both desktop and phone?
+9. **Beside its siblings:** Put the plate next to every other one that shows the same places. Name three places on both: do they lie the same way from one another? Can a reader tell from the plate alone which way it looks?
+10. **Measured:** Take two lengths on the plate, two distances of the scale bar or two gaps on the ruler. Does the book agree, or does the plate say that it is not to scale? Are the places where the story stops most often named at rest?
 
 `review.js` checks collisions, type size (`≥11` at rest), road/river geometry, base-map cleanliness, speculative-content bans, and wording. Clear every `MUST FIX` finding before judging.
 
@@ -130,6 +132,8 @@ Fix structural issues first, then typography, then fine linework:
 | Protagonist split into chapter chunks or unrelated travellers bundled | Give the protagonist one unbroken route (`routes[0]`) per volume, solo routes for major companions/antagonists, and `character_groups` for parties/factions. |
 | Flat or oval coast / rectangular biomes | Project verified parent geometry (`tools/kit/map.js` or `tools/kit/terrain.js`); never smooth an oval or draw 4-corner forest boxes. |
 | Cutaway drifting into dark painted scenery or cartoon figures | Return to clean architectural cross-section geometry in the shared Folio / Blueprint / Ink styles with crisp hatches, measured levels, and zero resting story captions. |
+| A cutaway that puts places on another side than the plan | Choose its line on the plan, set `axes`, and place everything with `onSection` from `ground.json`. What does not lie along the line goes behind, into an inset, or off the plate. |
+| Places in the wrong direction or at the wrong distance | Mend `ground.json`, not the one plate, and draw every sheet that uses it again. |
 | Crossed lines on a genealogy or relations chart | Reorder columns/bands so linked characters sit side by side before adding bends; keep core cross-band ties visible at `1×` zoom. |
 | Speculative claims or hypothesis toggles appearing on a plate | Remove them from the sheet and view scope; keep doubts/riddles strictly archival in `sources/<group>/structures.json`. |
 
@@ -153,6 +157,8 @@ node tools/check.js --id <id>
 node tools/review.js <id> --all
 node tools/check-sources.js --group <group>
 node tools/check-fitness.js --group <group>
+node tools/check-ground.js --sheet <id>        # a map, plan or cutaway: against the book, the ground and its siblings
+node tools/check-clock.js --sheet <id>         # a timeline: against its clock
 python3 tools/shots.py <id> --reader --select "journey=<name>"
 ```
 
@@ -162,5 +168,6 @@ python3 tools/shots.py <id> --reader --select "journey=<name>"
 - [ ] All stock styles (including monochrome Ink) read cleanly at framed-print and desktop/phone sizes.
 - [ ] Tier 1 timelines use explicit 2D multi-axis projections, 3-tier semantic zoom, and 100% `place_ids[]` linkage.
 - [ ] Tier 2 maps and cutaways keep reference-only resting plates with dynamic `geography.overlays[]`, unbroken solo routes, and `character_groups`.
-- [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, and `check-fitness.js` pass.
+- [ ] It agrees with every sibling that shows the same places or times, and says at rest which way it is cut or what its ruler measures.
+- [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, `check-fitness.js`, `check-ground.js --sheet` and `check-clock.js --sheet` pass.
 - [ ] An independent judge who did not draw the sheet has recorded an `accept` verdict verified by `node tools/check-verdicts.js <id>` ([verdicts/README.md](../../verdicts/README.md)).

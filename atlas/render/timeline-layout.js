@@ -7619,6 +7619,8 @@ const AtlasTimelineLayout = ((base) => {
 
   function keyEntries(geo, { events, links, spans, clusters }) {
     const names = geo.keyLabels || {}, out = [];
+    // What a step along the ruler means, or that it means nothing. Without it a reader measures.
+    if (geo.axis?.measures) out.push({ id: "ruler", kinds: ["ruler"], label: geo.axis.measures, wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y + 2}H${round(x + 24)}M${round(x)} ${y + 2}V${y - 4}M${round(x + 8)} ${y + 2}V${y - 1}M${round(x + 16)} ${y + 2}V${y - 1}M${round(x + 24)} ${y + 2}V${y - 4}`, stroke: "axis", width: 0.9 }] });
     const mark = (kind) => ({ id: "event:" + kind, kinds: ["event:" + kind], label: names[kind] || EVENT_NAMES[kind], wide: 13, draw: (x, y) => inked(markSign(kind, x + 6.5, y, 4.6), eventInk(kind)) });
     const line = (kind) => {
       const look = LINK_LOOK[kind];
