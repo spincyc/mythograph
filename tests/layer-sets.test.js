@@ -50,7 +50,7 @@ function reader(...sheets) {
   mr.ensureWorldLoaded = async () => {};
   mr.showToast = mr.applyDynamicParams = mr.resetDynamicView = () => {};
   mr.renderPrimaryOverlayBar();
-  return { mr, $, location };
+  return { mr, $, location, context };
 }
 
 test("sets replace all layers together and edits keep the remaining layers in the address", () => {
@@ -178,4 +178,18 @@ test("an addressed set on a table opens at the phone reading scale", async () =>
   mr.openOnPhone = () => opened++;
   await mr.openReading("#timeline?set=approach");
   assert.equal(opened, 1);
+});
+
+test("a change of timeline projection keeps phone text at its opening scale", () => {
+  for (const [standard, width] of [[4, 390], [3, 390], [4, 1280]]) {
+    const w = sheet("timeline", standard);
+    w.geography.events = [];
+    const { mr, context } = reader(w);
+    context.innerWidth = width;
+    let frame;
+    mr.openOnPhone = () => { frame = "crop"; };
+    mr.fit = () => { frame = "world"; };
+    mr.updateDynamicView({ projection: "theaters" }, { silentUI: true, skipUrlSync: true, refit: true });
+    assert.equal(frame, standard === 4 && width === 390 ? "crop" : "world");
+  }
 });

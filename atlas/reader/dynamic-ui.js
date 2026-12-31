@@ -1184,7 +1184,12 @@
 
     if (opts.refit) {
       MR.frame = world;
-      MR.fit?.(world, true);
+      // An alternate account has the same small type as the opening
+      // chronicle. Keep a phone on its reading crop when changing axes.
+      if (ch === "timeline" && MR.data.geography.standard === 4 && "projection" in patch &&
+          typeof window !== "undefined" && window.innerWidth <= 720 && MR.openOnPhone)
+        MR.openOnPhone();
+      else MR.fit?.(world, true);
     } else if (keyChanged || opts.force) {
       (MR.render || MR.schedule)?.(true);
     } else if ("playhead" in patch) {
