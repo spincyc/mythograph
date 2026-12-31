@@ -788,10 +788,11 @@
         </button>`);
       }
     } else if (ch === "genealogy") {
+      const open = MR.data.geography.standard === 4;
       // Houses / Panels selector
       if (ctrl.panels?.length) {
         parts.push(`<div class="dyn-group">
-          <div class="dyn-group-head"><h3>Houses &amp; Panels</h3></div>
+          <div class="dyn-group-head"><h3>${open ? "Groups" : "Houses &amp; Panels"}</h3></div>
           <div class="dyn-chips">
             <button type="button" class="dyn-chip" data-dyn-panel="" aria-pressed="${dv.mode === "atlas"}">Full Atlas</button>
             ${ctrl.panels
@@ -808,20 +809,20 @@
       // Lineage Cone controls
       const focusNode = dv.focusId ? (MR.data.geography.nodes || []).find((n) => n.id === dv.focusId) : null;
       parts.push(`<div class="dyn-group">
-        <div class="dyn-group-head"><h3>Lineage Cone</h3></div>
+        <div class="dyn-group-head"><h3>${open ? "Connections" : "Lineage Cone"}</h3></div>
         ${
           focusNode
             ? `<div class="dyn-focus-row">
                 <span>Focus · ${esc(focusNode.name)}</span>
-                <button type="button" class="dyn-focus-clear" data-dyn-clear="cone" aria-label="Exit lineage cone" title="Exit lineage cone"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+                <button type="button" class="dyn-focus-clear" data-dyn-clear="cone" aria-label="Exit ${open ? "connections" : "lineage cone"}" title="Exit ${open ? "connections" : "lineage cone"}"><svg aria-hidden="true"><use href="#cross"/></svg></button>
               </div>`
-            : `<div class="dyn-hint">Click any figure on the plate or in People &amp; entities to isolate its lineage cone.</div>`
+            : `<div class="dyn-hint">Click any figure on the plate or in People &amp; entities to isolate its ${open ? "connections" : "lineage cone"}.</div>`
         }
         <div class="dyn-seg" role="group" aria-label="Cone direction">
           ${[
-            ["ancestors", "Ancestors"],
+            ["ancestors", open ? "Incoming" : "Ancestors"],
             ["both", "Both"],
-            ["descendants", "Descendants"],
+            ["descendants", open ? "Outgoing" : "Descendants"],
           ]
             .map(
               ([id, lbl]) =>
@@ -831,7 +832,7 @@
         </div>
         <div class="dyn-seg" role="group" aria-label="Cone depth">
           ${[1, 2, 3, 4]
-            .map((d) => `<button type="button" data-dyn-depth="${d}" aria-pressed="${(dv.depth || 2) === d}">±${d} gen</button>`)
+            .map((d) => `<button type="button" data-dyn-depth="${d}" aria-pressed="${(dv.depth || 2) === d}">${open ? d + (d === 1 ? " step" : " steps") : "±" + d + " gen"}</button>`)
             .join("")}
         </div>
       </div>`);
@@ -1745,7 +1746,7 @@
         parts.push(`Panel · ${p?.label || dv.panelId}`);
       } else if (dv.mode === "cone" && dv.focusId) {
         const n = (MR.data.geography.nodes || []).find((x) => x.id === dv.focusId);
-        parts.push(`Lineage Cone · ${n?.name || dv.focusId} (±${dv.depth || 2})`);
+        parts.push(`${MR.data.geography.standard === 4 ? "Connections" : "Lineage Cone"} · ${n?.name || dv.focusId} (±${dv.depth || 2})`);
       } else if (dv.mode === "era" && dv.eraIndex != null) {
         const er = ctrl?.eras?.[dv.eraIndex];
         if (er) parts.push(`Era · ${er.label}`);

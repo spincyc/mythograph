@@ -261,7 +261,8 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   const plain = {
     standard: layout.standard ?? 3, houses, keyLabels, unions, edges: links.map((l) => ({ ...l, minZoom: l.rests ? 1 : 16 })), nodes: people,
   };
-  const key = genealogy.plateKey(genealogy.activeLegendItems({ ink: true }, plain), houses);
+  const open = layout.standard === 4;
+  const key = genealogy.plateKey(genealogy.activeLegendItems({ ink: true }, plain), open ? [] : houses);
   const title = layout.title || (form === "fan" ? [36 + Math.max(genealogy.plateWidth(layout.name || sheet.name, 25), genealogy.plateWidth(String(sheet.subtitle || "").toUpperCase(), 11.5, { ls: 1.7 }) + 130) / 2, 48] : [700, 40]);
   const heading = Math.max(genealogy.plateWidth(layout.name || sheet.name, 25), genealogy.plateWidth(String(sheet.subtitle || "").toUpperCase(), 11.5, { ls: 1.7 }) + 130);
   const compose = form === "fan" ? fan : arrange;
@@ -292,11 +293,12 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   }));
   const routed = new Map(laid.edges.map((l) => [l.id, l]));
   const edges = links.map((l) => clean({
-    id: layout.standard === 4 ? l.id : undefined,
+    ...(open && { id: l.id, locator: l.locator, refs: src.refs(list(l.refs)) }),
     from: l.from, to: l.to, kind: l.kind, certainty: l.certainty, label: l.label, layer: ["structural", "overlay"].includes(l.layer) ? l.layer : undefined,
-    via: layout.via?.[l.id] || routed.get(l.id)?.via, minZoom: l.rests ? undefined : 16, note: l.note,
+    via: layout.via?.[l.id] || routed.get(l.id)?.via, minZoom: l.rests ? undefined : open ? 6 : 16, note: l.note,
   }));
   const outUnions = laid.unions.map((u) => clean({
+    ...(open && { locator: u.locator, refs: src.refs(list(u.refs)) }),
     id: u.id, partners: u.partners, children: u.children, kind: u.kind, certainty: u.certainty, label: u.label, dates: u.dates, note: u.note,
     at: u.at, bridge: u.bridge, legs: u.legs, drops: u.drops,
   }));
@@ -304,7 +306,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   const lenses = list(sheet.edge_lenses), presets = list(sheet.presets).map((p) => preset(p, { bands: laid.bands, eras, byId, lens })).filter(Boolean);
   const geography = clean({
     chart: "genealogy", brief: layout.brief, subtitle: sheet.subtitle, form: laid.form, cartouche: title, note: sheet.note, houses, bands: laid.bands, nodes, unions: outUnions, edges,
-    ...(layout.standard === 4 && relationshipLayers(sheet.plate, layout.pens)),
+    ...(open && relationshipLayers(sheet.plate, layout.pens)),
     keyLabels, vignettes: emblems(layout.emblems, group, sheet, src),
     dynamic: clean({ eras, lenses: lenses.length ? lenses : undefined, presets }),
   });
