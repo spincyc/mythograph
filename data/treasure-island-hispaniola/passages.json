@@ -39,7 +39,10 @@
     "to": "Hispaniola’s Gigs",
     "directed": true,
     "mode": "sea",
-    "via": [[309.24,394.67], [346.59,328.18], [384.52,332.78], [463.4,339.83], [573.6,346.46]]
+    "via": [
+      [309.24,394.67], [346.59,328.18], [384.52,332.78], [463.4,339.83], [573.6,346.46], [678,348.86],
+      [782.4,348.54], [886.8,345.06], [944.8,341.16], [969.16,295.34], [994.42,293.58], [1009.5,399.33]
+    ]
   },
   {
     "from": "Hispaniola’s Gigs",
@@ -242,9 +245,18 @@
     "mode": "land",
     "via": [[780.78,348.56], [678,348.86]]
   },
-  { "from": "Hispaniola Deck", "to": "Hispaniola’s Gigs", "directed": true, "mode": "sea", "via": [[609.79,347.73]] },
   {
-    "from": "Hispaniola’s Gigs",
+    "from": "Hispaniola Deck",
+    "to": "The other gig",
+    "directed": true,
+    "mode": "sea",
+    "via": [
+      [678,348.86], [782.4,348.54], [886.8,345.06], [944.8,341.16], [969.16,295.34], [994.42,293.58],
+      [1009.5,399.33], [1041.87,404.2]
+    ]
+  },
+  {
+    "from": "The other gig",
     "to": "Silver’s gig alongside",
     "directed": true,
     "break": "Ashore and back in a gig, Ch. XIII–XXII"
@@ -407,6 +419,27 @@
     "directed": true,
     "mode": "sea",
     "via": [[175.14,366.27], [122.13,367.31]]
+  },
+  {
+    "from": "Hispaniola Deck",
+    "to": "Hispaniola’s Gigs",
+    "directed": true,
+    "mode": "sea",
+    "via": [
+      [678,348.86], [782.4,348.54], [886.8,345.06], [944.8,341.16], [969.16,295.34], [994.42,293.58],
+      [1009.5,399.33]
+    ]
+  },
+  {
+    "from": "The Apple Barrel",
+    "to": "Weather bow",
+    "directed": true,
+    "mode": "land",
+    "names": ["Jim Hawkins"],
+    "via": [
+      [689.6,339.89], [712.8,341.43], [720.92,350.34], [710.48,358.95], [564.32,356.17], [546.92,348.38],
+      [543.44,330.69], [558.52,320.52], [689.6,323.88], [794,324.34], [863.6,331.23]
+    ]
   },
   {
     "from": "Powder Space Under the Cabin",

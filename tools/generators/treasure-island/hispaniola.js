@@ -65,7 +65,7 @@ const SOLO_ROUTES = [
       { pid: "hispaniola-deck", lblKey: "v-jim-2-lbl", noteKey: "v-jim-2-note", refs: ["ti-u0010"] },
       { pid: "hispaniola-galley", lblKey: "v-jim-3-lbl", noteKey: "v-jim-3-note", refs: ["ti-u0011"] },
       { pid: "apple-barrel", lblKey: "v-jim-4-lbl", noteKey: "v-jim-4-note", refs: ["ti-u0011", "ti-u0012"] },
-      { visit: "u0013-weather-bow", pid: "weather" },
+      { visit: "u0013-weather-bow", pid: "weather", noteKey: "v-weather-note" },
       { pid: "hispaniola-cabin", lblKey: "v-jim-5-lbl", noteKey: "v-jim-5-note", refs: ["ti-u0013", "ti-u0014"] },
       { pid: "hispaniolas-gigs", lblKey: "v-jim-6-lbl", noteKey: "v-jim-6-note", refs: ["ti-u0014"] },
       { pid: "ben-gunns-handmade-boat", lblKey: "v-jim-7-lbl", noteKey: "v-jim-7-note", refs: ["ti-u0024"] },
@@ -110,7 +110,7 @@ const SOLO_ROUTES = [
       { pid: "apple-barrel", lblKey: "v-silver-3-lbl", noteKey: "v-silver-3-note", refs: ["ti-u0011", "ti-u0012"] },
       { pid: "weather", lblKey: "v-silver-4-lbl", noteKey: "v-silver-4-note", refs: ["ti-u0013"] },
       { visit: "u0014-hispaniola" },
-      { pid: "hispaniolas-gigs", lblKey: "v-silver-5-lbl", noteKey: "v-silver-5-note", refs: ["ti-u0014"] },
+      { pid: "other-gig", lblKey: "v-silver-5-lbl", noteKey: "v-silver-5-note", refs: ["ti-u0014"] },
       station("silver-gig", "gig", "ti-u0023"),
     ],
   },
@@ -288,6 +288,7 @@ function connections(plate) {
     starboard: [deck, top(main.chains[2])],
     colours: [aft, p(-3.44, 21.1)],
     foremast: [deck, top(plate.masts[1].station)],
+    "other-gig": [gigs, p(fittings.hawser[0] + 4, structure.water)],
     "silver-gig": [gigs, p(-6.48, structure.water)],
     weather: [deck, top(66.41)],
     foredeck: [forecastle, top(63.17)],
@@ -323,19 +324,30 @@ function connections(plate) {
   const fromLadder = [lower(c), lower(42.25), lower(30), lower(21.7), lower(14)];
   const track = new Map();
   const connect = (x, y, ...via) => track.set(x + "/" + y, via);
+  // The fore-sail hides Jim on his way aft. Separate the return stroke
+  // from the rush forward. The distance of his double is not given.
+  const run = (x, rise) => p(x, sheer(x) + rise);
+  const double = [run(46, 2.25), run(48, 2.12), run(48.7, 1.35), run(47.8, 0.61),
+    run(35.2, 0.6), run(33.7, 1.2), run(33.4, 2.71), run(34.7, 3.65),
+    run(46, 3.63), run(55, 3.54), run(61, 2.76)];
+  // Assume the boats lie off the bow. Project the climb over the rail
+  // and down the outside of the stem, clear of the open hold.
+  const overSide = [top(45), top(54), top(63), top(68), p(70.1, rail(70.1) + 0.41),
+    p(plate.L + 0.91, rail(plate.L) + 0.41), p(plate.L + 2.21, structure.water + 0.42)];
   connect(cabin, deck, ...up, ...work);
   connect(deck, galley, top(42.07), ...descend);
   connect(galley, barrel, ...forward, top(48.23));
   connect(barrel, "weather", top(53), top(60));
   connect("weather", cabin, top(54), top(42), top(28), ...down);
-  connect(cabin, gigs, ...up, ...work, top(36));
+  connect(cabin, gigs, ...up, ...work, top(36), ...overSide);
   connect("weather", deck, top(53.86), top(45));
-  connect(deck, gigs, top(39.12));
+  connect(deck, gigs, ...overSide);
+  connect(deck, "other-gig", ...overSide, p(plate.L + 5, structure.water));
   connect(gigs, coracle, "brk-jim-ashore");
   connect(coracle, astern, ...along);
   connect(astern, swell, "brk-drift");
   connect(swell, jib, ...board);
-  connect(gigs, "silver-gig", "brk-silver");
+  connect("other-gig", "silver-gig", "brk-silver");
   connect(jib, "foredeck", ...spar);
   connect("foredeck", mast, top(52.5), top(39), top(32));
   connect(mast, cabin, top(19.45), ...down);
@@ -399,10 +411,10 @@ function connections(plate) {
     const via = track.get(from + "/" + to);
     if (!via?.length) throw Error("Missing passage " + from + " to " + to);
     if (typeof via[0] === "string") return { break: via[0] };
-    const embarking = [boat, gigs, coracle, swell].some(id => from === id || to === id);
+    const embarking = [boat, gigs, "other-gig", coracle, swell].some(id => from === id || to === id);
     return { mode: embarking ? "sea" : "land", via };
   };
-  return { extra, passage, along, board, spar, ascent, cargo, top, lower };
+  return { extra, passage, double, along, board, spar, ascent, cargo, top, lower };
 }
 
 function layers(sheet, plate, paths) {
@@ -424,8 +436,7 @@ function layers(sheet, plate, paths) {
   };
   // Keep the overlay endpoints clear of the two locker names. Preserve
   // the hatch stations and the walks to the rooms' actual visit points.
-  const foreStore = p(spaces.ladderFore[0], spaces.forwardSole - 1.19);
-  const aftStore = p((structure.beamStations[2] + structure.beamStations[3]) / 2, sole(8.65) - 1.34);
+  const foreStore = at(hold), aftStore = at(powder);
   const refit = {
     ...header("smollett-security-refit"), kind: "zone",
     polygons: [
@@ -552,15 +563,19 @@ function generate(outBaseDir) {
     routes.push(route);
     solo.set(itinerary_id, route);
   }
+  // The ordinary passage from the barrel to the weather bow is Silver’s.
+  passages.push({ from: place(barrel), to: place("weather"), directed: true, mode: "land",
+    names: [solo.get("treasure-island/jim-hawkins").name], via: paths.double });
   for (const tour of sheetTours(group, SHEET_ID)) {
     const ids = [];
     const visits = tour.stops.map(st => {
       const {pid, lbl} = TOUR_STOP_SPEC[st.id];
       ids.push(pid);
       const ev = group.byId.events.get(st.event_id), refs = st.refs || ev.refs;
+      const scene = group.byId.scenes.get(ev.scene_id);
       return {
         id: st.id, place: place(pid), label: say(lbl),
-        locator: st.locator || ev?.locator || locator(refs),
+        locator: st.locator || scene?.locator || ev.locator || locator(refs),
         note: curly(st.note || ev.note), refs: src.refs(refs),
       };
     });

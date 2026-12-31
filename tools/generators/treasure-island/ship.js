@@ -311,10 +311,11 @@ function accommodation(d) {
     const [foot, head] = ladder, u = soleAt(foot), v = deck(head), [x, y, , rise] = house;
     const roof = deck((x + y) / 2) + rise;
     if (house === spaces.companion) {
-      // The far rail, chainplates and lower deadeyes are behind the
-      // after house. Leave a reveal around its projecting roof.
-      d.rows.push({ d: polyPath([[x - 0.54, roof + 1.17], [x + 1.6, roof + 1.17],
-        [x + 1.6, roof + 0.52], [y + 0.66, roof + 0.52],
+      // Leave a reveal at the rail ends, but run the chains down to the
+      // roof. The hidden portions are projected over the house below.
+      const reveal = d.masts[0].chains[0] - rig.deadeye;
+      d.rows.push({ d: polyPath([[x - 0.54, roof + 1.17], [reveal, roof + 1.17],
+        [reveal, roof], [y + 0.66, roof],
         [y + 0.66, deck(y + 0.66) + 0.09], ...range(y + 0.66, x - 0.54, 14, t => [t, deck(t) + 0.09])]
         .map(p => d.point(...p)), true), fill: "paper", role: "beyond" });
     }
@@ -353,6 +354,13 @@ function accommodation(d) {
         const j = t ? y : x;
         line([[j, roof - 0.52], hung[t * (hung.length - 1)]], 0.48, close);
       }
+      for (const j of d.masts[0].chains.filter(j => between(j, house))) {
+        const toe = hull.beamStations.findLast(t => t <= j), z = deck(toe);
+        const bolt = z - hull.plank - hull.beamDepth / 2;
+        d.hidden([[j, roof - 0.26], [toe, z]], { sw: 0.55 });
+        line([[toe, z], [toe, bolt]], 0.88);
+        beyond(circle(toe, bolt, 0.111), { sw: 0.59 });
+      }
     }
   }
   const [bird, breadth, heightCage] = spaces.cage, baseZ = deck(bird) - heightCage - 1.52;
@@ -390,16 +398,25 @@ function rigging(d) {
       line([[f - 0.09, heel], [f + 0.09, heel]], 0.67, fine);
     }
     const dead = rig.deadeye / 2;
-    const chainHead = x => rail(x) - 0.49 + (between(x, spaces.companion) ? 0.93 : 0);
+    const [left, right, , rise] = spaces.companion;
+    const roof = deck((left + right) / 2) + rise;
+    // Keep the upper eyes on their shrouds. At the house the two lower
+    // eyes sit just above the roof in projection, on shorter lanyards.
+    const upperEye = x => rail(x) + 1.27 + (between(x, spaces.companion) ? 0.93 : 0);
     const shroud = (x, z) => {
-      const foot = chainHead(x) + 1.76;
+      const foot = upperEye(x);
       return lerp([x, foot], [at(head), head], (z - foot) / (head - foot))[0];
     };
     for (const x of chains) {
-      const z = chainHead(x);
-      line([[x - 0.12, deck(x) - 0.23], [x, z]], 0.88);
-      beyond(circle(x - 0.12, deck(x) - 0.24, 0.105), { sw: 0.61 });
-      for (const dz of [0, 1.76]) {
+      const behind = between(x, spaces.companion);
+      const z = behind ? roof + dead + 0.17 : rail(x) - 0.49;
+      const span = upperEye(x) - z;
+      if (behind) line([[x, roof], [x, z]], 0.88);
+      else {
+        line([[x - 0.12, deck(x) - 0.23], [x, z]], 0.88);
+        beyond(circle(x - 0.12, deck(x) - 0.24, 0.105), { sw: 0.61 });
+      }
+      for (const dz of [0, span]) {
         beyond(circle(x, z + dz, dead, 20), { sw: 0.83 });
         seam(circle(x, z + dz, dead * 0.79, 18), { ...close, closed: true });
         for (const [i, a] of [-1, 0, 1].entries()) {
@@ -407,11 +424,14 @@ function rigging(d) {
           beyond(circle(x + a * 0.156, v, 0.057, 7), { sw: 0.19, fill: "ink", ...fine });
         }
       }
-      for (const i of [-1, 0, 1]) line([[x + i * 0.16, z + 0.17], [x + i * 0.16, z + 1.59]], 0.36);
-      line([[x, z + 1.76 + dead], [shroud(x, low), low]], 0.75);
+      for (const i of [-1, 0, 1]) {
+        const offset = !i ? -0.16 : 0.102;
+        line([[x + i * 0.156, z + offset], [x + i * 0.156, upperEye(x) - offset]], 0.36);
+      }
+      line([[x, upperEye(x) + dead], [shroud(x, low), low]], 0.75);
       line([[shroud(x, high), aloft(high)], [at(head), aloft(head)]], 0.75);
     }
-    for (let z = Math.max(...chains.map(chainHead)) + 3.04; z <= head; z += rig.ratline) {
+    for (let z = Math.max(...chains.map(upperEye)) + 1.28; z <= head; z += rig.ratline) {
       if (between(z, rig.gap)) continue;
       const here = z > high ? aloft(z) : z;
       line(chains.flatMap((x, i) => {
@@ -749,20 +769,21 @@ function locations(d) {
   const [heel, z] = hull.rudder.at(-1);
   const [hawser] = lerp(fittings.hawse, fittings.hawser,
     (fittings.hawse[1] - hull.water) / (fittings.hawse[1] - fittings.hawser[1]));
+  const cover = (hull.beamStations[2] + hull.beamStations[3]) / 2;
   return {
     "hispaniola": point(34, 4.8),
-    "space-under-the-cabin": point(8.73, 7.51),
+    "space-under-the-cabin": point(cover, sole(cover) - 1.2),
     "hispaniola-cabin": point(6.3, sole(6.3) + 1.02),
     "six-stern-berths": point(18.78, sole(18.78) + 2.63),
     "hispaniola-sparred-gallery": point(33.6, 10.07),
     "hispaniola-galley": point(46.07, 7.93),
     "hispaniola-forecastle": point(61.74, 10.18),
-    "fore-hold": point(53.59, 5.34),
+    "fore-hold": point(spaces.ladderFore[0], spaces.forwardSole - 1.19),
     "companion": point(16.37, deck(16.37) + 2.17),
     "hispaniola-deck": point(fittings.gun.station, deck(fittings.gun.station) + 1.16),
     "apple-barrel": point(barrel, deck(barrel) + h / 2),
     "jolly-boat": point(-4.37, hull.water),
-    "hispaniolas-gigs": point(41.67, deck(41.67) + 1.12),
+    "hispaniolas-gigs": point(hawser + 2.9, hull.water),
     "ben-gunns-handmade-boat": plan(hawser, -4.6),
     "hispaniola-bowsprit": point(...lerp(rig.jibBoom[0], rig.jibBoom[1], 0.36)),
     "hispaniola-fore-companion": point(53.36, deck(53.36) + 0.81),
@@ -843,7 +864,7 @@ function lettering(d, sectionLine, title) {
 
   name("after-cabin", point(6.04, 13.16), 12.4, { maxZoom: arm });
 
-  name("powder-space", point(8.5, 7.27), 12.1);
+  name("powder-space", point(8.5, 6.87), 12.1);
   name("main-hold", point(34.6, 4.97), 13.1, { ls: 1.89 });
 
   name("galley", point(44.88, 9.89), 11.8);
