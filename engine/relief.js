@@ -62,6 +62,8 @@ function normalizeTarget(target, options = {}) {
   let climate = options.climate;
   let survey = options.survey;
   if (target.land && typeof target.land === "object") {
+    // All editions of a measured plate carry the same vector terrain.
+    if (target.geography?.standard === 4 && target.geography.engraving) return null;
     if (target.styles && !Object.values(target.styles).some((style) => style.usesRelief)) {
       return null;
     }

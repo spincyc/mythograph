@@ -45,3 +45,11 @@ test("both names of one stop can open it, without a duplicate label over the pla
   assert.ok(layout.settlements[1].label.lb[1] > 50);
   assert.equal(labels(c, compiled), "");
 });
+
+test("a measured base needs no additional terrain raster, even for the relief edition", () => {
+  const { getReliefAsset } = require("../engine/relief");
+  const land = { coast: [[[0, 0], [0, 20], [10, 10]]] };
+  const geography = { standard: 4, engraving: [path] };
+  const styles = { relief: { usesRelief: true } };
+  assert.equal(getReliefAsset({ land, geography, styles }, { python: "missing" }), null);
+});
