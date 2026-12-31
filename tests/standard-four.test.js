@@ -25,6 +25,9 @@ test("a fourth-standard ruler takes its unit and its cited ticks from the book",
   const geography = structuredClone(require("../data/treasure-island-timeline/geography.json"));
   const read = () => geometry({ ...require(file), geography, standard: 4 }, file).geography;
   for (const era of geography.eras) era.clock = "order";
+  geography.axis.measures = "Story order · no time scale";
+  delete geography.scale;
+  geography.events.forEach((event, i) => { event.name = String(i + 1); });
   for (const tick of geography.axis.ticks) tick.refs = [0];
   assert.equal(read().eras[0].clock, "order");
   assert.deepEqual(read().axis.ticks[0].refs, [0]);
@@ -48,4 +51,15 @@ test("sets address existing, distinct layers of this sheet only", () => {
   assert.throws(read, /unknown layer/);
   set.layer_ids[2] = b.id;
   assert.throws(read, /duplicate/);
+});
+
+test("principal names have room to lead an open table, without resizing older cards", () => {
+  const { geometry } = require("../engine/geography");
+  const file = path.resolve(__dirname, "../data/treasure-island-company/map.json");
+  const geography = structuredClone(require("../data/treasure-island-company/geography.json"));
+  const read = () => geometry({ ...require(file), geography, standard: 4 }, file).geography;
+  geography.nodes[0].size = 32;
+  assert.equal(read().nodes[0].size, 32);
+  geography.nodes[0].size = 33;
+  assert.throws(read, /size/);
 });

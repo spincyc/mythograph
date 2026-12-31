@@ -823,7 +823,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
         ...(item.era !== undefined ? { era: string(item.era, loc + ".era") } : {}),
         ...(item.solid !== undefined ? { solid: boolean(item.solid, loc + ".solid") } : {}),
-        ...(item.size !== undefined ? { size: number(item.size, loc + ".size", 11, 18) } : {}),
+        ...(item.size !== undefined ? { size: number(item.size, loc + ".size", 11, spec.standard === 4 ? 32 : 18) } : {}),
         ...(item.capsule !== undefined ? { capsule: string(item.capsule, loc + ".capsule") } : {}),
         ...(item.major ? { major: boolean(item.major, loc + ".major") } : {}),
         ...(minZoom !== 1 ? { minZoom } : {}),
