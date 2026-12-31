@@ -26,20 +26,23 @@ const BOOK_FILE = "books/treasure-island.json";
 
 // The printed crosses can be registered. The reported E.S.E. and by E.
 // does not strike Skeleton Island when laid off from the estimated pine.
-function layers(sheet, { base, project, positions }, marshes) {
+function layers(sheet, { base, project, positions, rows }, marshes) {
+  const { clearRuns } = require("./island");
+  const labels = rows.filter(r => r.text);
   const pine = positions["foot-of-the-big-pine"];
   // XXXI–XXXII. Transfer the readings to chart north with no assumed
   // magnetic correction. The shoulder is distinct from the summit.
   const tree = positions["third-tall-tree"];
   function sight(from, points, length, dash) {
     const a = points * Math.PI / 16;
-    return { points: [from, [from[0] + length * Math.sin(a), from[1] - length * Math.cos(a)]], dash, width: 1.3 };
+    const to = [from[0] + length * Math.sin(a), from[1] - length * Math.cos(a)];
+    return clearRuns(from, to, labels).map(points => ({ points, dash, width: 1.3 }));
   }
   const marks = {
     "flints-bearings": {
       kind: "annotation", color: "#9c2824",
       markers: base.crosses.map((p) => ({ at: project(p), r: 5.2, kind: "cross" })),
-      lines: [sight(pine, 9, 107, [2, 2]), sight(tree, 1, 136, [6, 2]), sight(tree, 9, 159, [6, 2])],
+      lines: [...sight(pine, 9, 107, [2, 2]), ...sight(tree, 1, 136, [6, 2]), ...sight(tree, 9, 159, [6, 2])],
     },
     "currents-tides": {
       kind: "current",

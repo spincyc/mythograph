@@ -390,26 +390,32 @@ function cliffs({ stroke }) {
 }
 
 // Break each clearing line round the type of this particular impression.
+function clearRuns(a, b, names) {
+  const blocked = names.map(({ x, y, rotate = 0, text, size, ls = 0 }) => {
+    const co = Math.cos(angle(rotate)), si = Math.sin(angle(rotate));
+    const w = text.length * (0.3 * size + ls / 2) + 1;
+    return ([u, v]) => Math.abs((u - x) * co + (v - y) * si) < w &&
+      Math.abs((v - y) * co - (u - x) * si + size * 0.3) < 0.62 * size;
+  });
+  const parts = [];
+  let start;
+  const n = Math.ceil(dist(a, b));
+  for (let i = 0; i <= n; i++) {
+    const p = between(a, b, i / n);
+    if (i === n || blocked.some((hit) => hit(p))) {
+      if (start && dist(start, p) > 3) parts.push([start, p]);
+      start = null;
+    } else if (!start) start = p;
+  }
+  return parts;
+}
+
 function drawCuts({ stroke }, labels) {
   for (const lod of [rest, { ...arm, maxZoom: 6 }, glass]) {
     const z = lod.minZoom || 1;
     const names = labels.filter((p) => p.text && (!p.minZoom || z >= p.minZoom) && (!p.maxZoom || z < p.maxZoom));
     for (const { a, b } of cuts) {
-      const blocked = names.map(({ x, y, rotate = 0, text, size, ls = 0 }) => {
-        const co = Math.cos(angle(rotate)), si = Math.sin(angle(rotate));
-        const w = text.length * (0.3 * size + ls / 2) + 1;
-        return ([u, v]) => Math.abs((u - x) * co + (v - y) * si) < w &&
-          Math.abs((v - y) * co - (u - x) * si + size * 0.3) < 0.62 * size;
-      });
-      let d = "", start;
-      const n = Math.ceil(dist(a, b));
-      for (let i = 0; i <= n; i++) {
-        const p = between(a, b, i / n);
-        if (i === n || blocked.some((hit) => hit(p))) {
-          if (start && dist(start, p) > 3) d += path([start, p]);
-          start = null;
-        } else if (!start) start = p;
-      }
+      const d = clearRuns(a, b, names).map(run => path(run)).join("");
       stroke(d, "rust", 0.59, "plan", { dash: [8, 2, 1, 2], opacity: 0.86, ...lod });
     }
   }
@@ -486,4 +492,4 @@ function island() {
   return { rows, coast, rivers, positions, project, scale, terrain, base };
 }
 
-module.exports = { island };
+module.exports = { island, clearRuns };
