@@ -125,6 +125,73 @@ test("the six accounts of the three shared moments keep their own words on their
   }
 });
 
+test("the comparison key breaks the ruling and the officers hear of Jim’s absence at A", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  const plate = timeline.prepare({ ...geo, standard: 4 });
+  const keyTop = plate.tracks.at(-1).yTop, frame = plate.eras.at(-1).xLeft;
+  for (const zoomRatio of [1, 1.6, 2.8]) {
+    const shown = timeline.engravedItems(style, plate, null, { zoomRatio });
+    for (const label of ["A · ASHORE", "B · THE LONG NINE", "C · THE STOCKADE"])
+      assert.ok(shown.some(it => it.text === label && it.y > keyTop), label);
+    const rules = shown.filter(it => it.layer === "grid" && !it.dash);
+    for (const era of plate.eras.slice(0, -1))
+      assert.ok(rules.some(it => it.d.startsWith("M" + era.xLeft + " ") && it.d.endsWith("V" + keyTop)), era.label);
+    assert.ok(rules.some(it => it.d.startsWith("M" + frame + " ") && it.d.endsWith("V" + plate.eras.at(-1).yBottom)));
+  }
+  const first = plate.eventById.get("ti-learning-jim-went-ashore-scouting-th");
+  const heading = plate.engraving.filter(it => it.text && !it.italic && it.of?.[1] === first && it.minZoom === 2.8);
+  assert.match(heading.map(it => it.text).join(" "), /Learning Jim went ashore/);
+});
+
+test("projected turns and chapter openings stay beside their own strokes and inside their part", () => {
+  const geo = require("../data/treasure-island-timeline/geography.json");
+  for (const projection of ["theaters", "characters"]) {
+    const plate = timeline.prepare({ ...geo, standard: 4 }, { projection });
+    const middle = timeline.engravedItems(style, plate, null, { zoomRatio: 2.5 });
+    const titles = new Set();
+    for (const e of plate.events.slice().sort((a, b) => a.t - b.t)) {
+      const chapter = [e.track, e.era, e.locator].join("/");
+      if (!titles.has(chapter)) {
+        const words = middle.filter(it => it.text && it.of?.[1] === e).map(it => it.text).join(" ");
+        assert.ok(words.includes(e.locator), chapter);
+        titles.add(chapter);
+      }
+      if (e.shortName) assert.ok(e._labelBox, e.shortName);
+      const era = plate.eras.find(a => a.id === e.era);
+      for (const box of [e._labelBox, e._chapterBox].filter(Boolean)) {
+        assert.ok(box[0] >= era.xLeft && box[2] <= era.xRight, chapter);
+        assert.ok(box[0] <= e.at[0] + 8 && box[2] >= e.at[0] - 8, chapter);
+      }
+      assert.ok(e._sceneBox, e.name);
+    }
+    for (const field of ["_labelBox", "_chapterBox", "_sceneBox"]) {
+      const labels = plate.events.filter(e => e[field]);
+      for (let i = 0; i < labels.length; i++) {
+        const a = labels[i][field];
+        for (const other of labels.slice(i + 1)) {
+          const b = other[field];
+          assert.ok(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1],
+            `${projection} ${field} · ${labels[i].name} / ${other.name}`);
+        }
+      }
+    }
+    const route = timeline.engravedItems(style, plate, null, { zoomRatio: 2.5, activeOverlays: ["hawkins"] })
+      .filter(it => it.layer === "tracks" && it.overlay);
+    assert.equal(route.length, 1);
+    assert.match(route[0].d, /M.+M/, "leave gaps in the trace for the chapter names");
+    if (projection === "theaters") {
+      for (const jim of plate.events.filter(e => geo.keyLabels[e.id])) {
+        const officer = plate.events.find(e => e !== jim && e.t === jim.t);
+        assert.equal(jim.at[0], officer.at[0]);
+        for (const field of ["_labelBox", "_chapterBox", "_sceneBox"]) {
+          assert.ok(jim[field][3] < jim.at[1], jim.name);
+          assert.ok(officer[field][1] > officer.at[1], officer.name);
+        }
+      }
+    }
+  }
+});
+
 test("the schooner follows local waters and the coracle leaves the bow after the hawser is cut", () => {
   const geo = require("../data/treasure-island-timeline/geography.json");
   const { events } = timeline.prepare({ ...geo, standard: 4 }, { projection: "theaters" });

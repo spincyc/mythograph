@@ -8892,7 +8892,7 @@ const AtlasTimelineLayout = ((base) => {
 
   // The vertical divisions pass through the plate, stopping for the words
   // actually in print at this depth. No halos or white rectangles.
-  function chronicleGrid(ink, columns, axis, bottom, pairs) {
+  function chronicleGrid(ink, columns, axis, bottom, pairs, keyTop) {
     const type = ink.items.filter((it) => it.text && (it.layer === "events" || it.layer === "tracks")).map((it) => {
       const width = typeW(it.text, it.size, it);
       const offset = it.anchor === "start" ? 0 : it.anchor === "end" ? width : width / 2;
@@ -8909,7 +8909,9 @@ const AtlasTimelineLayout = ((base) => {
       const gaps = type.filter(({ box: b }) => x >= b[0] - 2 && x <= b[2] + 2);
       for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
         let y = pair ? pair.first.at[1] : edge ? 80 : axis.y, d = "";
-        const end = pair ? pair.second.at[1] : bottom;
+        // At the foot, the key compares witnesses rather than periods.
+        // Only the writing frame to its right is still on the ruler.
+        const end = pair ? pair.second.at[1] : x < columns.at(-1).x0 ? keyTop : bottom;
         for (const { box, it } of gaps) {
           if (minZoom < it.minZoom || minZoom >= it.maxZoom || box[3] < y - 2 || box[1] > end) continue;
           if (box[1] > y + 2) d += `M${x} ${y}V${round(box[1] - 2)}`;
@@ -8920,6 +8922,7 @@ const AtlasTimelineLayout = ((base) => {
         else if (d) ink.line("grid", d, edge ? "pen" : "grid", edge ? 0.65 : 0.4, { op: edge ? 0.72 : 1, minZoom, maxZoom });
       }
     }
+    return type;
   }
 
   // A pair of matching rules. A crowded caption takes a second line below
@@ -9011,7 +9014,7 @@ const AtlasTimelineLayout = ((base) => {
 
   // Push overlapping names apart in their original order, using only the free
   // paper between the two ends. The tick they refer to never moves.
-  function registerPositions(row, left, right) {
+  function registerPositions(row, left, right, shift = Infinity) {
     let cursor = left;
     for (const item of row) {
       item.center = Math.max(item.position, cursor + item.width / 2);
@@ -9020,7 +9023,8 @@ const AtlasTimelineLayout = ((base) => {
     cursor = right;
     for (let i = row.length - 1; i >= 0; i--) {
       const item = row[i];
-      item.center = Math.min(item.center, cursor - item.width / 2);
+      item.center = Math.min(item.center, cursor - item.width / 2, item.position + shift);
+      if (item.center < item.position - shift) return false;
       cursor = item.center - item.width / 2;
     }
     return cursor >= left;
@@ -9052,6 +9056,89 @@ const AtlasTimelineLayout = ((base) => {
     }
   }
 
+  // In a place or a life the narrators can alternate with every stroke.
+  // Open each chapter once in this part of the band. Set its name by the
+  // stroke, turning the type where the intervals are too short to read across.
+  function projectedNames(ink, track, col, events, names, sides) {
+    if (!events.length) return;
+    const middle = round((track.yTop + track.yBottom) / 2);
+    const half = (track.yBottom - track.yTop) / 2;
+    const inset = sides.size ? 23 : 15;
+    const room = half - inset - 2;
+    const seen = new Set();
+    const chapters = events.filter(e => {
+      const first = e.locator && !seen.has(e.locator);
+      seen.add(e.locator);
+      return first || e.shortName;
+    });
+    for (const chapter of [false, true]) {
+      const list = chapter ? chapters : events.filter(e => e.shortName);
+      const depth = chapter ? { minZoom: 1.6, maxZoom: 2.8 } : { maxZoom: 1.6 };
+      const sizes = chapter ? [9, 8.5, 8, 7.5] : [13, 12, 11];
+      for (const side of [-1, 1]) {
+        const row = list.filter((e, i) => (sides.get(e._sourceTrack) || (i % 2 ? 1 : -1)) === side);
+        if (!row.length) continue;
+        // Try the full subjects before the chapter numbers alone. The
+        // numerical references keep the edition's printed variants.
+        const fit = (size, vertical, subjects, limit) => {
+          const pitch = size * 1.15, width = vertical ? room : limit;
+          const run = row.map(e => {
+            const locator = chapter ? e.locator : null;
+            const heading = names[locator];
+            const subject = subjects || !locator
+              ? e.shortName || (events.some(other => other.shortName === heading) ? null : heading) : null;
+            const lines = vertical
+              ? setLines([locator, subject].filter(Boolean).join(" · "), width, size).map(text => ({ text }))
+              : [
+                ...(locator ? setLines(locator, width, size, { italic: true }).map(text => ({ text, italic: true })) : []),
+                ...(subject ? setLines(subject, width, size).map(text => ({ text })) : []),
+              ];
+            const w = Math.max(...lines.map(l => typeW(l.text, size, l))), h = pitch * lines.length;
+            return { e, lines, w, h, position: e.at[0], width: vertical ? h + 2 : w + 5 };
+          });
+          if (run.some(item => item.w > width || (!vertical && item.h > room))) return;
+          if (!registerPositions(run, col.x0 + 1, col.x1 - 1, vertical ? 8 : Infinity)) return;
+          for (const item of run) {
+            const { center, position, w } = item;
+            item.end = vertical ? center : clamp(position, center - w / 2 + 2, center + w / 2 - 2);
+            if (Math.abs(item.end - position) > 8) return;
+          }
+          return { run, pitch, size, vertical };
+        };
+        let plan;
+        for (const subjects of chapter ? [true, false] : [true]) {
+          for (const size of sizes) {
+            if (room >= 60 && (chapter || sides.size)) plan = fit(size, true, subjects);
+            if (plan) break;
+            for (const limit of [180, 92, 62, 42]) {
+              plan = fit(size, false, subjects, limit);
+              if (plan) break;
+            }
+            if (plan) break;
+          }
+          if (plan) break;
+        }
+        if (!plan) continue;
+        const { run, pitch, size, vertical } = plan;
+        for (const { e, lines, w, h, position, center, end } of run) {
+          const y = middle + side * inset, of = ["event", e];
+          const top = side < 0 ? y - h : y;
+          const stem = [[position, e.at[1] + side * 7], [end, y - side * 2]];
+          ink.line("events", polyPath(stem, false), "pen", 0.45, { ...depth, of });
+          lines.forEach(({ text, italic }, i) => {
+            const offset = (i + 0.5) * pitch + size * 0.3;
+            if (vertical) ink.text("events", text, center - h / 2 + offset, y, size,
+              { ...depth, of, italic, angle: -90, anchor: side < 0 ? "start" : "end" });
+            else ink.text("events", text, center, top + offset, size, { ...depth, of, italic });
+          });
+          const box = vertical ? wordsBox(center - h / 2, side < 0 ? y - w : y, h, w) : wordsBox(center - w / 2, top, w, h);
+          if (chapter) e._chapterBox = box;
+          else { e._labelBox = box; e._stem = stem; }
+        }
+      }
+    }
+  }
+
   // A shared vertical must read as the same instant through both bands.
   // Reserve its type first and fit each intervening run independently.
   function scenePositions(row, left, right, shared) {
@@ -9069,9 +9156,10 @@ const AtlasTimelineLayout = ((base) => {
 
   // Set each title above its own stroke and the chapter, places and company
   // below. A long company can take a second line independently of the title.
-  function sceneRegister(ink, track, col, events, shared, ticks) {
+  function sceneRegister(ink, track, col, events, shared, ticks, facing = 0) {
     if (!events.length) return;
-    const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 16;
+    const y = (track.yBottom + track.yTop) / 2;
+    const insetY = facing ? 22 : 14, room = y - track.yTop - insetY - 2;
     const inset = events.some((e) => shared.has(e)) ? 0.6 : 2;
     const previous = ticks.findLast((t) => t.major && t.x < events[0].at[0]);
     for (const fields of [["locator", "sceneLabel"], ["sceneLabel"], ["locator"], []]) {
@@ -9081,10 +9169,13 @@ const AtlasTimelineLayout = ((base) => {
           const title = setLines(e.name, room, size);
           const note = fields.map((k) => e[k]).filter(Boolean).join(" · ");
           const detail = note ? setLines(note, room, size, { italic: true }) : [];
-          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.35 };
+          const lines = facing ? title.length + detail.length : Math.max(title.length, detail.length);
+          return { e, title, detail, position: e.at[0], width: lines * pitch + 0.35 };
         });
         if (row.some(({ title, detail }) => widest(title, size) > room || widest(detail, size, { italic: true }) > room)) continue;
-        if (!scenePositions(row, col.x0 + inset, col.x1 - inset, shared)) continue;
+        if (facing) {
+          if (!registerPositions(row, col.x0 + 1, col.x1 - 1, 5.5)) continue;
+        } else if (!scenePositions(row, col.x0 + inset, col.x1 - inset, shared)) continue;
         // Keep the first title clear of the preceding date line if possible.
         if (size > 3.5 && previous && row[0].center - row[0].width / 2 <= previous.x + 1) continue;
         // Prefer short leaders to a fan that crosses several other strokes.
@@ -9092,14 +9183,18 @@ const AtlasTimelineLayout = ((base) => {
         for (const { e, center, title, detail, position, width } of row) {
           const of = ["event", e];
           for (const [lines, italic] of [[title, false], [detail, true]]) {
-            const side = italic ? 1 : -1;
-            if (lines.length && Math.abs(position - center) > 1)
-              ink.line("events", polyPath([[position, y + side * 7], [center, y + side * 12]], false), "pen", 0.35, { minZoom: 2.8, of });
-            lines.forEach((s, i) => ink.text("events", s, center + size * 0.3 + (i - (lines.length - 1) / 2) * pitch, y + side * 14,
-              size, { angle: -90, anchor: italic ? "end" : "start", of, minZoom: 2.8, italic }));
+            const side = facing || (italic ? 1 : -1);
+            if ((!facing || !italic) && lines.length && Math.abs(position - center) > 1)
+              ink.line("events", polyPath([[position, e.at[1] + side * 7], [center, y + side * (insetY - 2)]], false), "pen", 0.35, { minZoom: 2.8, of });
+            const shift = facing ? (italic ? title.length : -detail.length) / 2 : 0;
+            lines.forEach((s, i) => ink.text("events", s, center + size * 0.3 + (shift + i - (lines.length - 1) / 2) * pitch, y + side * insetY,
+              size, { angle: -90, anchor: side > 0 ? "end" : "start", of, minZoom: 2.8, italic }));
           }
           const h = widest(title, size), foot = widest(detail, size, { italic: true });
-          e._sceneBox = wordsBox(center - width / 2, y - 14 - h, width, h + 28 + foot);
+          const extent = Math.max(h, foot);
+          e._sceneBox = facing
+            ? wordsBox(center - width / 2, facing < 0 ? y - insetY - extent : y + insetY, width, extent)
+            : wordsBox(center - width / 2, y - 14 - h, width, h + 28 + foot);
         }
         return;
       }
@@ -9128,34 +9223,80 @@ const AtlasTimelineLayout = ((base) => {
     const frame = tracks.at(-1);
     if (!register) return;
     const middle = (frame.yTop + frame.yBottom) / 2;
+    const last = columns.at(-2), center = (last.x0 + last.x1) / 2;
+    const step = (last.x0 - PAGE.left) / (pairs.length + 1);
     const panel = (index, label, upper, lower) => {
-      const col = columns[index], cx = (col.x0 + col.x1) / 2;
-      ink.text("tracks", label.toUpperCase(), cx, middle - 15, 13, { tracking: 1 });
-      ink.line("tracks", `M${col.x0 + 15} ${middle - 9}H${col.x1 - 15}`, "pen", 0.45);
+      const x = PAGE.left + step * index, cx = x + step / 2;
+      ink.text("tracks", label.toUpperCase(), cx, middle - 15, 14, { tracking: 1, ink: index ? "#904927" : "pen" });
+      ink.line("tracks", `M${round(x + 15)} ${middle - 9}H${round(x + step - 15)}`, "pen", 0.45);
       for (const [i, s] of [upper, lower].entries()) {
-        const size = typeW(s, 13) > col.x1 - col.x0 - 12 ? 11.5 : 13;
+        const size = typeW(s, 14) > step - 12 ? 12 : 14;
         ink.text("tracks", s, cx, middle + 7 + 17 * i, size, { italic: index === 0 });
       }
     };
     const label = (e) => [e.locator, e.shortName || e.name].filter(Boolean).join(" · ");
     panel(0, names.meeting, names.upper, names.lower);
     pairs.forEach(({ first, second, title }, i) => panel(i + 1, title, label(first), label(second)));
-    const last = columns.at(-2), center = (last.x0 + last.x1) / 2;
     ink.text("tracks", frame.label.toUpperCase(), center, middle - 3, 13, { tracking: 0.5 });
     ink.text("tracks", rows.at(-1)[0].date, center, middle + 15, 13, { italic: true });
     ink.line("tracks", `M${last.x1} ${middle}H${frame.xRight}`, "pen", 0.45);
   }
 
+  // A diagonal across a new set of lanes needs the same breaks for words
+  // as the vertical rules. Cut the stroke, leaving the paper untouched.
+  function accountPath(points, boxes) {
+    let path = "", drawing = false;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const at = t => a.map((v, k) => v + t * (b[k] - v));
+      const cuts = [];
+      for (const box of boxes) {
+        let lo = 0, hi = 1;
+        for (const k of [0, 1]) {
+          const d = b[k] - a[k], min = box[k] - 2 - a[k], max = box[k + 2] + 2 - a[k];
+          if (d === 0) {
+            if (min > 0 || max < 0) hi = 0;
+          } else {
+            lo = Math.max(lo, (d > 0 ? min : max) / d);
+            hi = Math.min(hi, (d > 0 ? max : min) / d);
+          }
+          if (lo >= hi) break;
+        }
+        if (lo < hi) cuts.push([lo, hi]);
+      }
+      let start = 0;
+      const drawTo = t => {
+        if (!drawing) path += "M" + at(start).map(round).join(" ");
+        path += "L" + at(t).map(round).join(" ");
+        drawing = t === 1;
+      };
+      for (const [lo, hi] of cuts.sort((c, d) => c[0] - d[0])) {
+        if (start < lo) drawTo(lo);
+        drawing = false;
+        start = Math.max(start, hi);
+      }
+      if (start < 1) drawTo(1);
+    }
+    return path;
+  }
+
   // A layer follows the original track even after the reader changes the
   // ordinate. Its sample in the key and its stroke use the same dash.
-  function accountTraces(ink, overlays, events) {
+  function accountTraces(ink, overlays, events, type) {
     let left = 600;
     for (const [i, overlay] of overlays.entries()) {
       const selected = events.filter((e) => overlay.track_ids.includes(e._sourceTrack)).sort((a, b) => a.t - b.t);
       if (!selected.length) continue;
       const pen = i % 2 ? "#954029" : "#24586e", dash = overlay.dash || (i % 2 ? [5, 2.5] : undefined);
-      const stroke = (layer, d) => ink.line(layer, d, pen, 2.2, { dash, overlay });
-      if (selected.length > 1) stroke("tracks", polyPath(selected.map((e) => e.at), false));
+      const stroke = (layer, d, depth) => ink.line(layer, d, pen, type ? 1.45 : 2.2, { dash, overlay, ...depth });
+      const points = selected.map(e => e.at);
+      if (points.length > 1 && type) {
+        for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
+          const boxes = type.filter(({ it }) => !(minZoom < it.minZoom || minZoom >= it.maxZoom)).map(t => t.box);
+          const d = accountPath(points, boxes);
+          if (d) stroke("tracks", d, { minZoom, maxZoom });
+        }
+      } else if (points.length > 1) stroke("tracks", polyPath(points, false));
       for (const { at: [x, y] } of selected) ink.line("events", `M${x} ${y - 6}v12`, pen, 1.8, { overlay });
       stroke("frame", `M${left} 916h32`);
       ink.text("frame", overlay.label, left + 40, 920, 13, { overlay, anchor: "start", ink: pen });
@@ -9176,7 +9317,9 @@ const AtlasTimelineLayout = ((base) => {
     if (!tracks.length) tracks.push({ id: "__all__", label: "" });
     const eventById = new Map(events.map((e) => [e.id, e]));
     const rowOf = (ev) => tracks.find((t) => t.id === ev.track) || tracks[0];
-    const rows = tracks.map((track) => events.filter((e) => rowOf(e) === track).sort((a, b) => a.t - b.t));
+    const trackOrder = (e) => geo.tracks?.findIndex(t => t.id === e._sourceTrack) ?? 0;
+    const rows = tracks.map((track) => events.filter((e) => rowOf(e) === track)
+      .sort((a, b) => a.t - b.t || trackOrder(a) - trackOrder(b)));
     const weights = rows.map((r, i) => tracks[i].weight || Math.max(3, Math.sqrt(r.length)));
     const sum = weights.reduce((s, n) => s + n, 0);
     const names = geo.keyLabels || {};
@@ -9269,14 +9412,23 @@ const AtlasTimelineLayout = ((base) => {
         }
         for (const col of columns) {
           const inCell = row.filter((e) => col.items.includes(e));
-          if (!remap) chronicleNames(ink, tr, col, inCell);
-          sceneRegister(ink, tr, col, inCell, shared, axis.ticks);
+          const middle = round((tr.yBottom + tr.yTop) / 2);
+          const sides = new Map(inCell.filter(e => e.at[1] !== middle)
+            .map(e => [e._sourceTrack, Math.sign(e.at[1] - middle)]));
+          if (remap) projectedNames(ink, tr, col, inCell, names, sides);
+          else chronicleNames(ink, tr, col, inCell);
+          // On a common lane give each witness one side of the line. The
+          // names, places and hit targets stay on that side at close range.
+          if (sides.size === 2 && inCell.every(e => sides.has(e._sourceTrack))) {
+            for (const side of [-1, 1])
+              sceneRegister(ink, tr, col, inCell.filter(e => sides.get(e._sourceTrack) === side), shared, axis.ticks, side);
+          } else sceneRegister(ink, tr, col, inCell, shared, axis.ticks);
         }
-        chapterRegister(ink, tr, row, remap ? {} : names);
+        if (!remap) chapterRegister(ink, tr, row, names);
       });
     }
     if (pairs.length) compareAccounts(ink, rows, tracks, columns, names, pairs, register);
-    chronicleGrid(ink, columns, axis, bottom, pairs);
+    const type = chronicleGrid(ink, columns, axis, bottom, pairs, register ? tracks.at(-1).yTop : bottom);
     for (const e of events) {
       const [x, y] = e.at, length = e.major ? 14 : 8;
       ink.line("events", `M${x} ${y - length / 2}v${length}`, "pen", e.major ? 1.4 : 0.7, { of: ["event", e] });
@@ -9291,7 +9443,7 @@ const AtlasTimelineLayout = ((base) => {
     const rule = reading ? names.readingRule : projection === "characters" ? names.characterRule : remap ? names.theaterRule : pairs.length ? names.ruler : undefined;
     if (rule) ink.text("frame", rule, 1365, 920, 14, { anchor: "end", italic: true });
     if (reading) ink.text("axis", names.reading || "Reading order", xLeft - 10, 124, 14, { anchor: "end", italic: true });
-    accountTraces(ink, geo.overlays || [], events);
+    accountTraces(ink, geo.overlays || [], events, reading || remap ? type : null);
     // A causal connection is read by selecting its scene. Drawing every
     // connection through the bands would obscure the alignment of accounts.
     const links = (geo.links || []).map((l, i) => {
