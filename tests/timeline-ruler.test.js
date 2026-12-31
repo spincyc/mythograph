@@ -74,6 +74,12 @@ test("a single ruler sets eras, gaps, cited ticks, every stroke and the playhead
     assert.equal(events[1].at[0], events[2].at[0]);
     assert.equal(events[1].at[0], axis.ticks[0].x);
     assert.notEqual(events[1].at[1], events[2].at[1]);
+    for (const selected of [events[1], events[2]]) {
+      const sample = timeline.samplePlayhead(geom, { eventId: selected.id });
+      assert.equal(sample.y, selected.at[1]);
+      assert.equal(sample.activeEvents[0].id, selected.id);
+      assert.deepEqual(sample.activeEvents.map((e) => e.id).sort(), ["b", "c"]);
+    }
   }
 });
 

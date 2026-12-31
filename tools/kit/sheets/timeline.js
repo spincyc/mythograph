@@ -193,6 +193,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
 
   const usedTheaters = new Set();
   const usedActors = new Set();
+  const sceneNames = sheet.wording?.scene_names || {};
   const builtEvents = events.map((e) => {
     const lod = lodOf(e.id);
     const minZoom = !lodCap || lod === 0 ? undefined : lod === 1 ? 1.6 : 2.8;
@@ -203,8 +204,8 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
     const sc = e.scene_id ? group.byId.scenes?.get(e.scene_id) : null;
     const placeIds = list(e.place_ids).length ? list(e.place_ids) : [...new Set([...(sc?.place_id ? [sc.place_id] : []), ...(e.place_id ? [e.place_id] : []), ...list(sc?.place_ids)])];
     const scene = ruled && [
-      ...placeIds.map((p) => group.byId.places?.get(p)?.name),
-      ...presentAt(e).map((p) => group.byId.entities?.get(p)?.name),
+      ...placeIds.map((p) => sceneNames[p] || group.byId.places?.get(p)?.name),
+      ...presentAt(e).map((p) => sceneNames[p] || group.byId.entities?.get(p)?.name),
     ].filter(Boolean).join(" · ");
     return clean({
       id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
@@ -212,6 +213,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
       minZoom,
       theater,
       place_ids: placeIds.length ? placeIds : undefined,
+      shortName: ruled ? sheet.wording?.event_short_names?.[e.id] : undefined,
       sceneLabel: scene || undefined,
       books: booksOf(e), actors: evActors, readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
       locator: (ruled && sheet.wording?.captions?.[`loc-${e.locator}`]) || e.locator, note: e.note, refs: src.refs(list(e.refs)),
@@ -252,7 +254,10 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
     eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, clock: ruled ? e.clock : undefined, kind: eraKind[e.kind] || e.kind, ...art?.eras[e.id] })),
     scale: list(layout.breaks).length && !art ? { segments: eras.map((e) => clean({ id: e.id, t0: e.t0, t1: e.t1, breakAfter: layout.breaks.includes(e.id) || undefined })) } : undefined,
     axis: (list(sheet.axis_marks).length || sheet.axis_title) && !braid && !art ? { label: sheet.axis_title, measures: ch.eras.some((e) => e.clock) ? sheet.axis_title : undefined, ticks } : undefined,
-    [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({ id: t.id, label: named(t, t.label), sublabel: t.sublabel, kind: trackKind[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length] })),
+    [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({
+      id: t.id, label: named(t, t.label), sublabel: t.sublabel, weight: ruled ? layout.weights?.[t.id] : undefined,
+      kind: trackKind[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length],
+    })),
     overlays: ruled ? list(sheet.plate?.layers).map(({ id, label, note, track_ids }) => clean({ id, label, note, track_ids, kind: "annotation", defaultOn: false })) : undefined,
     sets: ruled ? sheet.plate?.sets : undefined,
     ribbons: braid?.ribbons, sessions: braid?.sessions,

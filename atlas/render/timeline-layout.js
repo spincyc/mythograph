@@ -4722,10 +4722,16 @@ const AtlasTimelineLayout = ((base) => {
       (geom.clockMeta?.phases || []).find((p) => x >= p.x0 && x <= p.x1) ||
       null;
 
-    const snapPx = 16;
+    // On a true ruler, closely spaced scenes still happen separately. A
+    // shared instant lights both witnesses, with the chosen speaker first.
+    const snapPx = geom.ruled ? 0.05 : 16;
     const activeEvents = events
       .filter((e) => Math.abs(e.at[0] - x) <= snapPx || (e._xRange && x >= Math.min(e._xRange[0], e._xRange[1]) && x <= Math.max(e._xRange[0], e._xRange[1])))
       .sort((a, b) => Math.abs(a.at[0] - x) - Math.abs(b.at[0] - x));
+    if (geom.ruled && ph.eventId && activeEvents.length > 1) {
+      const focus = activeEvents.findIndex((e) => e.id === ph.eventId);
+      if (focus > 0) activeEvents.unshift(...activeEvents.splice(focus, 1));
+    }
     const nearestEv =
       activeEvents[0] ||
       [...events].sort((a, b) => Math.abs(a.at[0] - x) - Math.abs(b.at[0] - x))[0] ||
@@ -8797,7 +8803,7 @@ const AtlasTimelineLayout = ((base) => {
       const tracks = defs.map((d, i) => ({ id: d.id, label: d.label, kind: "world", tint: d.color || PAL[i % PAL.length] }));
       const valid = new Set(tracks.map((t) => t.id));
       const unknown = geo.standard === 4 && geo.events.some((e) => !valid.has(e.theater));
-      if (unknown) tracks.push({ id: "unlocated", label: "No location" });
+      if (unknown) tracks.push({ id: "unlocated", label: geo.keyLabels?.unlocated || "No location" });
       const events = (geo.events || []).map((e) => ({ ...e, track: valid.has(e.theater) ? e.theater : unknown ? "unlocated" : tracks[0].id }));
       return { ...geo, tracks, events, spans: [] };
     }
@@ -8886,7 +8892,7 @@ const AtlasTimelineLayout = ((base) => {
 
   // The vertical divisions pass through the plate, stopping for the words
   // actually in print at this depth. No halos or white rectangles.
-  function chronicleGrid(ink, columns, axis, bottom) {
+  function chronicleGrid(ink, columns, axis, bottom, pairs) {
     const type = ink.items.filter((it) => it.text && (it.layer === "events" || it.layer === "tracks")).map((it) => {
       const width = typeW(it.text, it.size, it);
       const offset = it.anchor === "start" ? 0 : it.anchor === "end" ? width : width / 2;
@@ -8897,18 +8903,21 @@ const AtlasTimelineLayout = ((base) => {
     }).sort((a, b) => a.box[1] - b.box[1]);
     const grid = new Set(axis.ticks.filter((t) => t.major).map((t) => t.x));
     const borders = new Set([...columns.map((c) => c.x0), axis.xRight]);
-    for (const x of new Set([...grid, ...borders])) {
+    for (const x of new Set([...grid, ...borders, ...pairs.map((p) => p.x)])) {
+      const pair = pairs.find((p) => p.x === x);
       const edge = borders.has(x);
       const gaps = type.filter(({ box: b }) => x >= b[0] - 2 && x <= b[2] + 2);
       for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
-        let y = edge ? 80 : axis.y, d = "";
+        let y = pair ? pair.first.at[1] : edge ? 80 : axis.y, d = "";
+        const end = pair ? pair.second.at[1] : bottom;
         for (const { box, it } of gaps) {
-          if (minZoom < it.minZoom || minZoom >= it.maxZoom) continue;
+          if (minZoom < it.minZoom || minZoom >= it.maxZoom || box[3] < y - 2 || box[1] > end) continue;
           if (box[1] > y + 2) d += `M${x} ${y}V${round(box[1] - 2)}`;
           y = Math.max(y, round(box[3] + 2));
         }
-        if (y < bottom) d += `M${x} ${y}V${bottom}`;
-        if (d) ink.line("grid", d, edge ? "pen" : "grid", edge ? 0.65 : 0.4, { op: edge ? 0.72 : 1, minZoom, maxZoom });
+        if (y < end) d += `M${x} ${y}V${end}`;
+        if (d && pair) ink.line("grid", d, "#904927", 1.1, { minZoom, maxZoom, dash: [3, 1.8] });
+        else if (d) ink.line("grid", d, edge ? "pen" : "grid", edge ? 0.65 : 0.4, { op: edge ? 0.72 : 1, minZoom, maxZoom });
       }
     }
   }
@@ -8996,59 +9005,110 @@ const AtlasTimelineLayout = ((base) => {
     return cursor >= left;
   }
 
-  // At arm's length the headings of chapters line up with their first
-  // scenes. In a passage told twice each account has a line of its own.
-  function chapterRegister(ink, track, events) {
-    const words = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator)
-      .map((e) => ({ text: e.locator, width: typeW(e.locator, 7.2, { italic: true }) + 4, position: e.at[0] }));
-    if (!registerPositions(words, track.xLeft + 2, track.xRight - 2)) return;
+  // Give each new chapter a short subject. A meeting cited in two chapters
+  // can remain in the current one here and keep both citations under glass.
+  function chapterRegister(ink, track, events, names) {
+    const headings = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator &&
+      (!names[e.locator] || names[e.locator] !== names[events[i - 1]?.locator]));
     const depth = { minZoom: 1.6, maxZoom: 2.8 };
-    for (const { position, center, text } of words) {
-      ink.line("tracks", `M${position} ${track.yTop}L${round(center)} ${round(track.yTop + 5)}`, "pen", 0.45, depth);
-      ink.text("tracks", text, center, track.yTop + 12, 7.2, { ...depth, italic: true });
+    for (const size of [8.6, 8, 7.4]) {
+      const words = headings.map((e) => {
+        const subject = names[e.locator], width = Math.max(typeW(e.locator, size, { italic: true }), subject ? typeW(subject, size) : 0);
+        return { e, subject, width: width + 6, position: e.at[0] };
+      });
+      if (!registerPositions(words, track.xLeft + 2, track.xRight - 2)) continue;
+      for (const { e, position, center, subject } of words) {
+        const y = track.yTop, fit = track.yBottom - y > 110;
+        if (events.length === 1 && !fit && e._labelBox) {
+          ink.text("tracks", e.locator, center, track.yBottom - 8, size, { ...depth, italic: true });
+          continue;
+        }
+        ink.line("tracks", `M${position} ${y}L${round(center)} ${round(y + 5)}`, "pen", 0.45, depth);
+        ink.text("tracks", e.locator, center, y + 13, size, { ...depth, italic: true });
+        if (fit && subject) ink.text("tracks", subject, center, y + 23, size, depth);
+      }
+      return;
     }
   }
 
-  // Turn the small type along the tick like the register at the foot of an
-  // engraved chart. Keep full scene names ahead of dates and further particulars.
+  // Set each title above its own stroke and the chapter, places and company
+  // below. A long company can take a second line independently of the title.
   function sceneRegister(ink, track, col, events) {
     if (!events.length) return;
-    const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 19;
-    for (const fields of [["locator", "date", "sceneLabel"], ["locator", "date"], ["locator"], []]) {
-      for (const size of [5.6, 4.8, 4]) {
-        const pitch = size * 1.18;
+    const y = (track.yBottom + track.yTop) / 2, room = y - track.yTop - 16;
+    for (const fields of [["locator", "sceneLabel"], ["sceneLabel"], ["locator"], []]) {
+      for (const size of [6, 5.6, 5.2, 4.9, 4.6, 4.4, 4.2, 4, 3.9]) {
+        const pitch = size * 1.15;
         const row = events.map((e) => {
           const title = setLines(e.name, room, size);
           const note = fields.map((k) => e[k]).filter(Boolean).join(" · ");
           const detail = note ? setLines(note, room, size, { italic: true }) : [];
-          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.8 };
+          return { e, title, detail, position: e.at[0], width: Math.max(title.length, detail.length) * pitch + 0.55 };
         });
+        if (row.some(({ title, detail }) => widest(title, size) > room || widest(detail, size, { italic: true }) > room)) continue;
         if (!registerPositions(row, col.x0 + 2, col.x1 - 2)) continue;
         for (const { e, center, title, detail, position, width } of row) {
-          const of = ["event", e], top = y - 15;
+          const of = ["event", e];
           for (const [lines, italic] of [[title, false], [detail, true]]) {
             const side = italic ? 1 : -1;
             if (lines.length && Math.abs(position - center) > 1)
-              ink.line("events", polyPath([[position, y + side * 7], [center, y + side * 13]], false), "pen", 0.35, { minZoom: 2.8, of });
-            lines.forEach((s, i) => ink.text("events", s, center + size * 0.3 + (i - (lines.length - 1) / 2) * pitch, y + side * 15,
+              ink.line("events", polyPath([[position, y + side * 7], [center, y + side * 12]], false), "pen", 0.35, { minZoom: 2.8, of });
+            lines.forEach((s, i) => ink.text("events", s, center + size * 0.3 + (i - (lines.length - 1) / 2) * pitch, y + side * 14,
               size, { angle: -90, anchor: italic ? "end" : "start", of, minZoom: 2.8, italic }));
           }
-          const h = widest(title, size);
-          e._sceneBox = wordsBox(center - width / 2, top - h, width, h);
+          const h = widest(title, size), foot = widest(detail, size, { italic: true });
+          e._sceneBox = wordsBox(center - width / 2, y - 14 - h, width, h + 28 + foot);
         }
         return;
       }
     }
   }
 
+  // A pair of witnesses may describe a single instant. Their strokes touch
+  // the same vertical. If the last band holds only a later writing frame,
+  // the spare paper before it can carry the two accounts in parallel.
+  function parallelAccounts(rows, names) {
+    if (!names.meeting) return [];
+    return rows[0].filter((e) => names[e.id]).map((first) => {
+      const second = rows[1]?.find((other) => other.t === first.t);
+      return second && { first, second, title: names[first.id], get x() { return first.at[0]; } };
+    }).filter(Boolean);
+  }
+
+  function compareAccounts(ink, rows, tracks, columns, names, pairs, register) {
+    for (const { x, title } of pairs) {
+      ink.text("tracks", title.split(" · ")[0], x - 4, tracks[0].yBottom - 7, 14,
+        { anchor: "end", italic: true, ink: "#904927", maxZoom: 2.8 });
+    }
+    const frame = tracks.at(-1);
+    if (!register) return;
+    const middle = (frame.yTop + frame.yBottom) / 2;
+    const panel = (index, label, upper, lower) => {
+      const col = columns[index], cx = (col.x0 + col.x1) / 2;
+      ink.text("tracks", label.toUpperCase(), cx, middle - 15, 13, { tracking: 1 });
+      ink.line("tracks", `M${col.x0 + 15} ${middle - 9}H${col.x1 - 15}`, "pen", 0.45);
+      for (const [i, s] of [upper, lower].entries()) {
+        const size = typeW(s, 13) > col.x1 - col.x0 - 12 ? 11.5 : 13;
+        ink.text("tracks", s, cx, middle + 7 + 17 * i, size, { italic: index === 0 });
+      }
+    };
+    const label = (e) => [e.locator, e.shortName || e.name].filter(Boolean).join(" · ");
+    panel(0, names.meeting, names.upper, names.lower);
+    pairs.forEach(({ first, second, title }, i) => panel(i + 1, title, label(first), label(second)));
+    const last = columns.at(-2), center = (last.x0 + last.x1) / 2;
+    ink.text("tracks", frame.label.toUpperCase(), center, middle - 3, 13, { tracking: 0.5 });
+    ink.text("tracks", rows.at(-1)[0].date, center, middle + 15, 13, { italic: true });
+    ink.line("tracks", `M${last.x1} ${middle}H${frame.xRight}`, "pen", 0.45);
+  }
+
   // A layer follows the original track even after the reader changes the
   // ordinate. Its sample in the key and its stroke use the same dash.
   function accountTraces(ink, overlays, events) {
-    let left = 850;
+    let left = 600;
     for (const [i, overlay] of overlays.entries()) {
       const selected = events.filter((e) => overlay.track_ids.includes(e._sourceTrack)).sort((a, b) => a.t - b.t);
       if (!selected.length) continue;
-      const pen = i % 2 ? "accent" : "jump", dash = overlay.dash || (i % 2 ? [5, 2.5] : undefined);
+      const pen = i % 2 ? "#954029" : "#24586e", dash = overlay.dash || (i % 2 ? [5, 2.5] : undefined);
       const stroke = (layer, d) => ink.line(layer, d, pen, 2.2, { dash, overlay });
       if (selected.length > 1) stroke("tracks", polyPath(selected.map((e) => e.at), false));
       for (const { at: [x, y] } of selected) ink.line("events", `M${x} ${y - 6}v12`, pen, 1.8, { overlay });
@@ -9074,6 +9134,10 @@ const AtlasTimelineLayout = ((base) => {
     const rows = tracks.map((track) => events.filter((e) => rowOf(e) === track).sort((a, b) => a.t - b.t));
     const weights = rows.map((r, i) => tracks[i].weight || Math.max(3, Math.sqrt(r.length)));
     const sum = weights.reduce((s, n) => s + n, 0);
+    const names = geo.keyLabels || {};
+    const pairs = reading || remap ? [] : parallelAccounts(rows, names);
+    const register = pairs.length && tracks.at(-1).kind === "thread" && rows.at(-1).length === 1 &&
+      rows.at(-1)[0].era === columns.at(-1).id && pairs.length + 3 === columns.length;
     const order = events.map((e) => e.readingOrder ?? e._origIdx);
     const first = Math.min(...order), last = Math.max(...order);
     let cursor = top;
@@ -9083,11 +9147,18 @@ const AtlasTimelineLayout = ((base) => {
       Object.assign(tr, { _idx: i, xLeft, xRight, yTop, yBottom: cursor });
       if (reading) return;
       const line = round((tr.yTop + tr.yBottom) / 2);
-      if (i % 2) ink.fill("tracks", `M${xLeft} ${yTop}H${xRight}V${cursor}H${xLeft}Z`, "trim", { op: 0.08 });
+      if (i % 2) ink.fill("tracks", `M${xLeft} ${yTop}H${xRight}V${cursor}H${xLeft}Z`, "trim", { op: 0.06 });
       if (i) ink.line("tracks", `M${PAGE.left} ${yTop}H${xRight}`, "pen", 0.65);
+      if (register && tr === tracks.at(-1)) return;
       ink.line("tracks", `M${xLeft} ${line}H${xRight}`, "pen", 0.45);
       const words = setLines(tr.label.toUpperCase(), xLeft - PAGE.left - 14, 14, { tracking: 0.8 });
       words.forEach((s, k) => ink.text("tracks", s, xLeft - 12, line + 5 + (k - (words.length - 1) / 2) * 16, 14, { anchor: "end", tracking: 0.8 }));
+      if (tr.sublabel) {
+        const below = line + words.length * 8 + 12;
+        const small = setLines(tr.sublabel, xLeft - PAGE.left - 14, 12, { italic: true });
+        if (below + small.length * 13 < tr.yBottom)
+          small.forEach((s, k) => ink.text("tracks", s, xLeft - 12, below + k * 13, 12, { anchor: "end", italic: true }));
+      }
     });
     for (const e of events) {
       const col = columnOf(columns, e), tr = rowOf(e);
@@ -9112,7 +9183,33 @@ const AtlasTimelineLayout = ((base) => {
           ink.line("tracks", `M${xLeft} ${position}L${xLeft - 7} ${round(center)}`, "pen", 0.5);
         }
       }
-      ink.line("tracks", polyPath(byReading.map((e) => e.at), false), "trim", 0.9);
+      const course = byReading.map((e) => e.at);
+      ink.line("tracks", polyPath(course, false), "trim", 0.9);
+      // Keep the two sides of each turn clear of the line, including the
+      // journey back to the opening after the writing frame.
+      for (const [minZoom, maxZoom, size] of [[1, 1.6, 12], [1.6, 2.8, 8.6], [2.8, undefined, 5.1]]) {
+        const used = [top, top];
+        for (const e of byReading) {
+          const text = minZoom === 2.8 ? e.name : e.shortName;
+          if (!text) continue;
+          const [x, y] = e.at, w = typeW(text, size), right = x < (xLeft + xRight) / 2;
+          for (const side of right ? [1, 0] : [0, 1]) {
+            const left = side ? x + 21 : x - 21 - w;
+            if (y < used[side] + size * 1.2 || left < xLeft + 2 || left + w > xRight - 2) continue;
+            const box = wordsBox(left - 2, y - size * 0.6, w + 4, size * 1.2);
+            if (lineHitsBox(course, box)) continue;
+            if (byReading.some((other) => Math.abs(other.at[1] - y) <= size * 0.6 + (other.major ? 7 : 4) && other.at[0] >= left - 3 && other.at[0] <= left + w + 3)) continue;
+            if (minZoom === 2.8) e._sceneBox = box;
+            else if (minZoom === 1.6) e._chapterBox = box;
+            else e._labelBox = box;
+            const of = ["event", e], dx = side ? 1 : -1;
+            ink.line("events", `M${x + dx * 4} ${y}h${dx * 14}`, "pen", 0.45, { minZoom, maxZoom, of });
+            ink.text("events", text, left, y + size * 0.3, size, { minZoom, maxZoom, anchor: "start", of });
+            used[side] = y;
+            break;
+          }
+        }
+      }
     } else {
       rows.forEach((row, i) => {
         const tr = tracks[i];
@@ -9129,22 +9226,25 @@ const AtlasTimelineLayout = ((base) => {
           if (!remap) chronicleNames(ink, tr, col, inCell);
           sceneRegister(ink, tr, col, inCell);
         }
-        chapterRegister(ink, tr, row);
+        chapterRegister(ink, tr, row, remap ? {} : names);
       });
     }
-    chronicleGrid(ink, columns, axis, bottom);
+    if (pairs.length) compareAccounts(ink, rows, tracks, columns, names, pairs, register);
+    chronicleGrid(ink, columns, axis, bottom, pairs);
     for (const e of events) {
       const [x, y] = e.at, length = e.major ? 14 : 8;
       ink.line("events", `M${x} ${y - length / 2}v${length}`, "pen", e.major ? 1.4 : 0.7, { of: ["event", e] });
     }
     const kinds = [...new Set(events.map((e) => "event:" + (e.kind || "milestone")))];
-    const key = [{ id: "ruler", kinds: ["ruler"], label: axis.measures }, { id: "event", kinds, label: "Event" }];
+    const key = [{ id: "ruler", kinds: ["ruler"], label: axis.measures }, { id: "event", kinds, label: names.event || "Event" }];
     ink.text("axis", axis.measures, 36, 921, 16, { anchor: "start" });
     ink.line("frame", "M360 912v8", "pen", 0.7);
     ink.text("frame", key[1].label, 370, 920, 13, { anchor: "start" });
     ink.line("frame", "M455 909v14", "pen", 1.4);
-    ink.text("frame", "Turning point", 465, 920, 13, { anchor: "start" });
-    if (reading) ink.text("axis", "Reading order", xLeft - 10, 124, 14, { anchor: "end", italic: true });
+    ink.text("frame", names.major || "Turning point", 465, 920, 13, { anchor: "start" });
+    const rule = reading ? names.readingRule : projection === "characters" ? names.characterRule : remap ? names.theaterRule : pairs.length ? names.ruler : undefined;
+    if (rule) ink.text("frame", rule, 1365, 920, 14, { anchor: "end", italic: true });
+    if (reading) ink.text("axis", names.reading || "Reading order", xLeft - 10, 124, 14, { anchor: "end", italic: true });
     accountTraces(ink, geo.overlays || [], events);
     // A causal connection is read by selecting its scene. Drawing every
     // connection through the bands would obscure the alignment of accounts.

@@ -2965,8 +2965,9 @@
     if (geom.ruled) {
       let labeledTotal = 0;
       for (const ev of geom.events) {
-        ev._liveLabelBox = zoom >= 2.8 ? ev._sceneBox || [...ev.at, ...ev.at] : null;
-        if (zoom >= 2.8 ? ev._sceneBox : ev._labelBox) labeledTotal++;
+        const label = zoom >= 2.8 ? ev._sceneBox : zoom >= 1.6 && ev._chapterBox ? ev._chapterBox : ev._labelBox;
+        ev._liveLabelBox = label || [...ev.at, ...ev.at];
+        if (label) labeledTotal++;
       }
       return { visibleTotal: geom.events.length, labeledTotal, allTotal: geom.events.length, zoomRatio: zoom };
     }
