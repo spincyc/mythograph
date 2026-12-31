@@ -92,6 +92,8 @@ The base is what is there before anybody arrives. Everything that happens lies i
 
 Open the named set by its address. Turn a member off and reopen the address the reader gives back. Then try the other pane. Inspect the marks in ink, both at rest and at the scale of the print. A second layer can hide a sounding or turn a hidden edge into the apparent course of a traveller.
 
+Follow the line with a finger, including its first and last yards. Two true stops can still give a false journey. If the traveller leaves the drawing and comes back, keep both visits on one route and break the stroke between them. Do the same in the tour and in any layer tracing the action. Measure a voyage round the coast along the bends of the line. If the chart and the distance in the book differ, give both figures and say where the course is uncertain.
+
 ---
 
 ## Tier 1
@@ -205,6 +207,8 @@ The paper behind the drawing is plain. The sky is empty paper, and the sea is a 
 | 1 | The mass in its true proportion, the cut, the levels and the main rooms |
 | 2 to 3 | How it is built: frames, beams, courses of stone, treads, doors, the furniture the book names, all to scale |
 | 6 and more | Joints, ironwork, ropes and blocks, tools, the numbers of every measure |
+
+**Register the views on paper.** Print a few of the same station numbers on the plan and on the body sections. Put a ruler across them on the proof. A mark that first appears at 6× will be missing from A1. Check the ends of a journey in each view, especially where a traveller moves out of the plane of the cut.
 
 **Real things.** Before the first line, find how such a thing was really built: the draught of a ship of that tonnage and year, the survey of a house of that kind. Its sizes go into the sources through `look.py ask`, with where they come from. Then every object is drawn from its measures. A chair is as high as a chair, and a door lets a person through.
 
