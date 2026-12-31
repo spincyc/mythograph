@@ -23,7 +23,7 @@ function reader(...sheets) {
   const nodes = {};
   const element = () => ({
     children: [], hidden: false, dataset: {}, style: { setProperty() {}, removeProperty() {} },
-    classList: { add() {}, remove() {}, contains: () => false },
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
     append(...children) { this.children.push(...children); },
     replaceChildren() { this.children = []; }, setAttribute(k, v) { this[k] = v; },
     querySelector: () => null, addEventListener() {},
@@ -35,11 +35,11 @@ function reader(...sheets) {
   const context = vm.createContext({
     Cartography: { world: [0, 0, 1400, 960] }, AtlasCanvas: {}, Journeys: {}, AtlasLabels: {},
     document: { getElementById: $, querySelector: $, createElement: element, createTextNode: String },
-    innerWidth: 1400, location, history: { pushState: write, replaceState: write },
+    innerWidth: 1400, navigator: {}, location, history: { pushState: write, replaceState: write },
     URLSearchParams, fetch: () => new Promise(() => {}), requestAnimationFrame: () => 1, cancelAnimationFrame() {},
   });
   context.window = context;
-  for (const file of ["state", "journeys-ui", "dynamic-ui", "split", "main"]) {
+  for (const file of ["state", "compositor", "journeys-ui", "dynamic-ui", "split", "main"]) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, "../atlas/reader", file + ".js"), "utf8"), context);
   }
   const mr = context._MR;
@@ -120,4 +120,52 @@ test("older sheets keep their individual overlay controls and links", () => {
   assert.ok(!$("overlayBar").children.some(b => b.dataset.setId));
   $("overlayBar").children.find(b => b.dataset.overlayId === "ebb").onclick();
   assert.equal(mr.formatShareHash(), "#land/ov:ebb");
+});
+
+test("the cache, the sharp drawing and label picking all cross a depth together", () => {
+  // Widths where multiplying and dividing by the fitted scale loses a fraction.
+  for (const [chart, width, depth] of [["timeline", 223, 1.6], ["timeline", 255, 2.8], ["land", 298, 2.4], ["elevation", 240, 6]]) {
+    const w = sheet(chart), { mr } = reader(w);
+    const fitted = width / 1400;
+    w.layout = { interactiveLabelBase: 0.36 };
+    Object.assign(mr, { style: "ink", fitted, scale: fitted * (depth - 0.001), viewW: 390, viewH: 800 });
+    const below = mr.computePlateKey(null);
+    mr.scale = fitted * depth;
+    assert.notEqual(mr.computePlateKey(null), below);
+    const draws = [], labels = [];
+    mr.map.prepareWorld = () => ({});
+    mr.trips.lit = () => [];
+    mr.renderer.renderBasePlate = (canvas, data, style, relief, opts) => draws.push(opts.zoomRatio);
+    mr.labelsMod.layout = (c, places, box, scale, opts) => { labels.push(opts.zoomRatio); };
+    const ctx = new Proxy({}, { get: () => () => {} });
+    mr.dom.overlayCanvas.getContext = mr.dom.baseCanvas.getContext = () => ctx;
+    mr.commitFrame();
+    mr.renderSharpBase();
+    assert.deepEqual(draws, [depth, depth]);
+    assert.deepEqual(labels, [depth]);
+    if (chart === "timeline") assert.equal(mr.hitOpts().zoomRatio, depth);
+  }
+});
+
+test("an intermediate detail can also disappear at its own depth", () => {
+  const w = sheet("land"), { mr } = reader(w);
+  w.geography.engraving = [{ minZoom: 2.1, maxZoom: 2.3 }];
+  const pane = { data: w, scale: 2.19, fitted: 1 };
+  assert.equal(mr.plateDepth(pane), 2.1);
+  pane.scale = 2.3;
+  assert.equal(mr.plateDepth(pane), 2.3);
+});
+
+test("a narrow crop preserves the camera's depth for both art and lettering", () => {
+  const { sheet: exportSheet } = require("../atlas/journeys");
+  const w = sheet("land"), depths = [];
+  w.layout = { printLabelBase: 0.24 };
+  const p = {
+    c: {}, geom: {},
+    terrainAt(box, zoom) { depths.push(zoom); return ""; },
+    labelsLayout(box, scale, opts) { depths.push(opts.zoomRatio); },
+    labelsAt: () => "",
+  };
+  exportSheet(w, p, [12, 12, 140, 240], "Detail", [], 480, [], { preserveCrop: true, zoomRatio: 2.4 });
+  assert.deepEqual(depths, [2.4, 2.4]);
 });

@@ -421,13 +421,18 @@
     scheduleSplit(true);
   }
 
-  function getSplitPlateCanvas(reliefBmp) {
+  function splitZoom() {
+    return MR.viewZoom?.(SP) ?? Math.max(1, SP.scale / Math.max(1e-4, SP.fitted));
+  }
+
+  function getSplitPlateCanvas(reliefBmp, depth) {
     if (!SP.data || !SP.style) return null;
     const ovMask = overlayMaskFor(SP.data);
     const dispMask = MR.displayBaseMask ? MR.displayBaseMask() : "";
     const relTier = reliefBmp ? (SP.activeRelief.isHd ? 2 : 1) : 0;
     const plateW = clamp(Math.ceil((SP.viewW * SP.dpr * 1.25) / 256) * 256, 2048, 3584);
-    const key = `${SP.data.id}|${SP.style}|${relTier}|${plateW}|${ovMask}|${dispMask}`;
+    let key = `${SP.data.id}|${SP.style}|${relTier}|${plateW}|${ovMask}|${dispMask}`;
+    if (SP.data.geography?.standard === 4) key += `|${depth}|${MR.displayOpts.settlements}|${MR.displayOpts.titles}`;
     SP.plateKey = key;
     if (SP.plateCache.has(key)) return SP.plateCache.get(key);
     while (SP.plateCache.size >= 2) {
@@ -442,7 +447,7 @@
       MR.renderPlateToCanvas(cv, SP.data, SP.style, reliefBmp, {
         width: plateW,
         height: plateH,
-        zoomRatio: 1,
+        zoomRatio: depth,
         activeOverlays: activeOverlaysFor(SP.data),
         displayOpts: MR.displayOpts,
       });
@@ -452,7 +457,7 @@
       renderer.renderBasePlate(cv, SP.data, SP.style, reliefBmp, {
         width: plateW,
         height: plateH,
-        zoomRatio: 1,
+        zoomRatio: depth,
         activeOverlays: activeOverlaysFor(SP.data),
         displayOpts: MR.displayOpts,
       });
@@ -592,7 +597,7 @@
     const c = SP.data.styles[SP.style];
     const hoverFn = renderer.renderHoverLayer || renderer.drawHoverLayer;
     if (typeof hoverFn !== "function") return;
-    const zoomRatio = Math.max(1, SP.scale / Math.max(1e-4, SP.fitted));
+    const zoomRatio = splitZoom();
     const vx0 = clamp(-SP.x / SP.scale, 0, world[2]);
     const vy0 = clamp(-SP.y / SP.scale, 0, world[3]);
     const vx1 = clamp((SP.viewW - SP.x) / SP.scale, 0, world[2]);
@@ -650,12 +655,14 @@
     const reliefBmp = wantsRelief && SP.activeRelief.worldId === SP.data.id ? SP.activeRelief.bitmap : null;
     if (wantsRelief && !reliefBmp) ensureSplitRelief(SP.data);
 
-    const zoomRatio = Math.max(1, SP.scale / Math.max(1e-4, SP.fitted));
+    const zoomRatio = splitZoom();
     if (wantsRelief && zoomRatio >= 2.4 && SP.data._reliefHdUrl && !SP.activeRelief.isHd) {
       ensureSplitRelief(SP.data, { hd: true });
     }
 
-    const plateCv = getSplitPlateCanvas(reliefBmp);
+    const measured = SP.data.geography?.standard === 4;
+    const depth = measured ? MR.plateDepth(SP) : 1;
+    const plateCv = getSplitPlateCanvas(reliefBmp, depth);
     const bc = el("splitBaseCanvas");
     const oc = el("splitOverlayCanvas");
     if (!plateCv || !bc || !oc) return;
@@ -672,7 +679,7 @@
     bctx.strokeRect(SP.x - 0.5, SP.y - 0.5, width + 1, height + 1);
     bctx.restore();
 
-    const zoomTier = quantizeZoom(zoomRatio);
+    const zoomTier = measured ? depth : quantizeZoom(zoomRatio);
     const minFactor = SP.data.layout?.minFactor ?? 0.12;
     const minLabelScale = SP.data.layout?.minLabelScale ?? 0.18;
     const factor = clamp(Math.round(16 / Math.max(1e-4, SP.scale)) / 16, minFactor, 1.45);
@@ -687,6 +694,7 @@
       SP.lastLabelLayout = SP.data.places
         ? labelsMod.layout(c, SP.data.places, world, labelScale, {
             zoomRatio: zoomTier,
+            ...(measured ? { displayOpts: MR.displayOpts } : {}),
             showSettlements: true,
             showTitles: true,
             showDetails: true,
@@ -722,7 +730,9 @@
     }
     if (SP.data.geography?.chart === "timeline" && typeof renderer.drawTimelineLOD === "function") {
       const lodViewBox = [viewBox[0], viewBox[1], Math.max(1, viewBox[2] - viewBox[0]), Math.max(1, viewBox[3] - viewBox[1])];
-      renderer.drawTimelineLOD(octx, c, SP.data, geom, lodViewBox, { zoomRatio, displayOpts: MR.displayOpts });
+      renderer.drawTimelineLOD(octx, c, SP.data, geom, lodViewBox, {
+        zoomRatio, displayOpts: MR.displayOpts, activeOverlays: activeOverlaysFor(SP.data),
+      });
     }
     octx.restore();
 
@@ -745,7 +755,7 @@
       SP.settleTimer = setTimeout(() => {
         SP.settleTimer = 0;
         if (!SP.active || !SP.data || SP.pointers.size || SP.anim) return;
-        const z = Math.max(1, SP.scale / Math.max(1e-4, SP.fitted));
+        const z = splitZoom();
         const boxX = -SP.x / SP.scale;
         const boxY = -SP.y / SP.scale;
         const boxW = SP.viewW / SP.scale;
@@ -1202,7 +1212,7 @@
 
   function splitHitAt(wx, wy) {
     if (!SP.data) return null;
-    const zoomRatio = Math.max(1, SP.scale / Math.max(1e-4, SP.fitted));
+    const zoomRatio = splitZoom();
     const chart = SP.data.geography?.chart || "land";
     const geom = chart === "timeline" || chart === "genealogy" || chart === "diagram" ? { ...getSplitGeom(), _chart: chart } : null;
     return renderer.hitTest(wx, wy, SP.scale, SP.lastLabelLayout, null, {

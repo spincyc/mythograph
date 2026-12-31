@@ -222,6 +222,11 @@
         world,
         view: crop(),
       }[mode];
+      // A narrow or partly off-sheet crop can hide most of the width without
+      // changing the depth. Capture the camera before waiting for relief.
+      const viewZoom = mode !== "view" ? 1 : MR.data.geography?.standard === 4
+        ? MR.viewZoom()
+        : Math.max(1, Math.min(world[2] / Math.max(1, box[2]), world[3] / Math.max(1, box[3])));
       const subject = mode === "region" ? MR.activeRegion : mode === "view" ? "Detail" : "";
       const title =
         [dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""), subject, partial ? "Stop " + (MR.current + 1) : "",
@@ -266,7 +271,6 @@
           exportData.geography?.standard >= 3 && selected.length
             ? trips.lit(selected, MR.activeRoute, partial ? MR.current : -1)
             : [];
-        const viewZoom = mode === "view" ? Math.max(1, Math.min(world[2] / Math.max(1, box[2]), world[3] / Math.max(1, box[3]))) : 1;
         const plateOpts = {
           displayOpts,
           ...(exportOverlays ? { activeOverlays: exportOverlays } : {}),
@@ -297,7 +301,7 @@
           return runTiledPng(exportData, style, tiledOptions);
         };
         const svg = () => trips.sheet(exportData, map.plate(exportData, style, plateOpts),
-          box, title, selected, targetSize, selectedKeys, { displayOpts, preserveCrop: mode === "view", chosen });
+          box, title, selected, targetSize, selectedKeys, { displayOpts, preserveCrop: mode === "view", chosen, zoomRatio: plateOpts.zoomRatio });
         if (format === "svg") href = urlFor(svg());
         else if (preferTiled) {
           try {

@@ -2,6 +2,39 @@
 ((MR) => {
   const { map, labelsMod, trips, renderer, esc, world, panelCells, $, clamp } = MR;
 
+  // Multiplying the fitted scale by 2.4 and dividing again can yield
+  // 2.3999999999999995. The two panes, picking and export must agree at a cut.
+  function viewZoom(camera = MR) {
+    const z = Math.max(1, camera.scale / Math.max(1e-4, camera.fitted));
+    return camera.data?.geography?.standard === 4 ? Number(z.toPrecision(14)) : z;
+  }
+
+  // During motion cache a plate for each change of detail. Once the camera
+  // settles we still draw at its exact scale, in the visible rectangle only.
+  const depths = new WeakMap();
+  function plateDepth(camera = MR) {
+    const g = camera.data?.geography;
+    if (g?.standard !== 4) return 1;
+    if (!depths.has(g)) {
+      const steps = new Set(g.chart === "timeline" ? [1, 1.6, 2.8] : [1, 2.4, 6]);
+      function add(rows) {
+        for (const row of rows || []) {
+          if (row.minZoom) steps.add(row.minZoom);
+          if (row.maxZoom) steps.add(row.maxZoom);
+        }
+      }
+      for (const rows of [g.engraving, g.nodes, g.edges, g.events, g.links, g.spans, g.annotations]) add(rows);
+      for (const ov of g.overlays || []) {
+        add(ov.lines);
+        add(ov.polygons);
+        add(ov.markers);
+      }
+      depths.set(g, [...steps].sort((a, b) => b - a));
+    }
+    const zoom = viewZoom(camera);
+    return depths.get(g).find(step => step <= zoom);
+  }
+
   function quantizeZoom(z) {
     let tier = MR.ZOOM_TIERS[0];
     for (let i = 1; i < MR.ZOOM_TIERS.length; i++) {
@@ -359,10 +392,13 @@
       chart === "timeline" && MR.displayOpts.focusActiveBooks !== false && MR.selectedBooks?.length
         ? MR.selectedBooks.map((b) => b.title).join(",")
         : "";
-    const diagLblMask =
-      chart === "diagram" ? (MR.displayOpts.settlements ? 2 : 0) | (MR.displayOpts.titles ? 1 : 0) : "";
+    const measured = MR.data.geography?.standard === 4;
+    const labelMask =
+      measured || chart === "diagram" ? (MR.displayOpts.settlements ? 2 : 0) | (MR.displayOpts.titles ? 1 : 0) : "";
     const ovMask = MR.overlayMaskFor?.(MR.data) || "";
-    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask, dynKey, ovMask].join("|");
+    const key = [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, labelMask, dynKey, ovMask];
+    if (measured) key.push(plateDepth());
+    return key.join("|");
   }
 
   function getBasePlateCanvas() {
@@ -401,7 +437,7 @@
     renderPlateToCanvas(cv, MR.data, MR.style, reliefBmp, {
       width: plateW,
       height: plateH,
-      zoomRatio: 1,
+      zoomRatio: plateDepth(),
       displayOpts: MR.displayOpts,
       activeBooks: activeTimelineBookSet(),
       dynamicView: dynView,
@@ -453,7 +489,7 @@
 
   function needsSharpBase() {
     if (!MR.data || !MR.style) return false;
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio = viewZoom();
     if (zoomRatio > 1.05) return true;
     const hit = MR.plateCache.get(MR.plateKey);
     const displayPhysW = world[2] * MR.scale * MR.dprBase;
@@ -464,7 +500,7 @@
     if (!MR.data || !MR.style || !MR.data._reliefHdUrl) return;
     const c = MR.data.styles[MR.style];
     if (!c?.usesRelief || !MR.displayOpts.terrain) return;
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio = viewZoom();
     if (zoomRatio >= 2.4 && (!MR.activeRelief.isHd || MR.activeRelief.worldId !== MR.data.id)) {
       ensureReliefBitmap(MR.data, { hd: true });
     }
@@ -514,6 +550,7 @@
 
   // Mobile-anchored LOD zoom shared consistently across drawTimelineLOD, hitOpts, drawHover, and renderSharpBase.
   function timelineLodZoom() {
+    if (MR.data?.geography?.standard === 4) return viewZoom();
     const lodBase = MR.viewW < 640 ? Math.max(MR.fitted, (MR.viewH - 24) / world[3]) : MR.fitted;
     return Math.max(1, MR.scale / Math.max(1e-4, lodBase));
   }
@@ -524,7 +561,7 @@
     const zoomRatio =
       MR.data.geography?.chart === "timeline"
         ? timelineLodZoom()
-        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+        : viewZoom();
     if (!MR.rendered.valid || MR.rendered.x !== MR.x || MR.rendered.y !== MR.y || MR.rendered.scale !== MR.scale) {
       commitFrame(false);
     }
@@ -608,7 +645,7 @@
     const zoomRatio =
       MR.data.geography?.chart === "timeline"
         ? timelineLodZoom()
-        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+        : viewZoom();
     const hvx0 = clamp(-MR.x / MR.scale, 0, world[2]);
     const hvy0 = clamp(-MR.y / MR.scale, 0, world[3]);
     let effRightCss = MR.viewW;
@@ -714,7 +751,7 @@
     if (!plateCv) return;
     const { baseCanvas, overlayCanvas, cameraLayer } = MR.dom;
     baseCanvas.dataset.plateWidth = String(plateCv.width);
-    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const zoomRatio = viewZoom();
     const width = world[2] * MR.scale,
       height = world[3] * MR.scale;
 
@@ -747,7 +784,8 @@
     const c = MR.data.styles[MR.style];
     const minFactor = MR.data.layout.minFactor ?? 0.12;
     const minLabelScale = MR.data.layout.minLabelScale ?? 0.18;
-    const zoomTier = quantizeZoom(zoomRatio);
+    const measured = MR.data.geography?.standard === 4;
+    const zoomTier = measured ? plateDepth() : quantizeZoom(zoomRatio);
     const tierScale = Math.max(1e-4, MR.fitted * zoomTier);
     const effScale = MR.pointers.size || MR.anim || MR.wheelActive ? tierScale : MR.scale;
     const factor = clamp(Math.round(16 / effScale) / 16, minFactor, 1.45);
@@ -796,6 +834,7 @@
       MR.lastLabelLayout = anyLabels
         ? labelsMod.layout(c, MR.data.places, world, labelScale, {
             zoomRatio: zoomTier,
+            ...(measured ? { displayOpts: MR.displayOpts } : {}),
             showSettlements: MR.displayOpts.settlements,
             showTitles: MR.displayOpts.titles,
             showDetails: MR.displayOpts.zoomLandmarks,
@@ -822,6 +861,7 @@
       MR.current,
       MR.activeRoute,
       MR.syncAll ? 1 : 0,
+      ...(measured ? [zoomTier] : []),
     ].join("|");
     if (shown.length && MR.lastJourneyKey !== jKey) {
       const activeVisIdx = shown.findIndex((r) => r._origIdx === MR.activeRoute);
@@ -898,6 +938,7 @@
       const focusIds = [MR.hoveredHit?.event?.id, MR.selectedDiagHit?.event?.id].filter(Boolean);
       const stats = renderer.drawTimelineLOD(octx, c, MR.data, tlGeom, lodBox, {
         zoomRatio: lodZoom,
+        activeOverlays: MR.activeOverlaysFor?.(MR.data),
         activeBooks: activeTimelineBookSet(),
         displayOpts: MR.displayOpts,
         focusEventIds: focusIds.length ? new Set(focusIds) : null,
@@ -1330,7 +1371,7 @@
     const zoomRatio =
       MR.data?.geography?.chart === "timeline"
         ? timelineLodZoom()
-        : Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+        : viewZoom();
     const dynamicView = MR.isDynamicChart() ? MR.dynamicView : null;
     return geom ? { ...MR.displayOpts, geom, zoomRatio, dynamicView } : MR.displayOpts;
   }
@@ -1538,6 +1579,8 @@
   MR.computePlateKey = computePlateKey;
   MR.getCurrentGeom = getCurrentGeom;
   MR.timelineLodZoom = timelineLodZoom;
+  MR.viewZoom = viewZoom;
+  MR.plateDepth = plateDepth;
   MR.hitOpts = hitOpts;
   MR.visibleRoutes = visibleRoutes;
   MR.cancelDeferredRender = cancelDeferredRender;
@@ -1556,16 +1599,18 @@
     const v = MR.viewH / 2;
     const cx = (u - MR.x) / MR.scale;
     const cy = (v - MR.y) / MR.scale;
-    const z = MR.scale / MR.fitted;
+    const fitted = MR.fitted, z = MR.scale / fitted;
+    const measured = MR.data.geography?.standard === 4;
     const fitTgt = targetFor(MR.openFrame || MR.frame, null);
     const fitCx = (u - fitTgt.x) / fitTgt.scale;
     const fitCy = (v - fitTgt.y) / fitTgt.scale;
     const fitZ = fitTgt.scale / MR.fitted;
-    if (Math.abs(z - fitZ) < 0.08 && Math.hypot(cx - fitCx, cy - fitCy) < 24) return null;
+    if (measured) MR.fitted = fitted;
+    if (Math.abs(z - fitZ) < (measured ? 1e-10 : 0.08) && Math.hypot(cx - fitCx, cy - fitCy) < 24) return null;
     return {
       x: Math.round(clamp(cx, 0, world[2])),
       y: Math.round(clamp(cy, 0, world[3])),
-      z: Math.round(clamp(z, 0.6, 44) * 10) / 10,
+      z: measured ? Number(clamp(z, 0.6, 44).toFixed(10)) : Math.round(clamp(z, 0.6, 44) * 10) / 10,
     };
   }
 

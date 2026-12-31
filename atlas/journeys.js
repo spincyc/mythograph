@@ -1428,7 +1428,8 @@ const Journeys = ((map, labelsMod) => {
     const unit = Math.min(1.12, Math.max(0.078, Math.max(box[2], box[3]) / 1100));
     const scale = Math.min(1, data.layout.printLabelBase + Math.max(box[2], box[3] * 1.45) / 1250);
     const full = whole && !activeRoutes.length;
-    const zoomRatio = full ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
+    const zoomRatio = data.geography?.standard === 4 && opts.zoomRatio
+      ? opts.zoomRatio : full ? 1 : Math.max(1, world[2] / Math.max(1, box[2]));
     const survey = !!data.geography?.survey;
     const showDetails =
       opts.showDetails ??

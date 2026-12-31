@@ -1123,7 +1123,8 @@
       Math.abs(box[1] - world[1]) < 1 &&
       Math.abs(box[2] - world[2]) < 1 &&
       Math.abs(box[3] - world[3]) < 1;
-    const zoomRatio = Math.max(1, world[2] / bw);
+    const zoomRatio = data.geography?.standard === 4 && opts.zoomRatio
+      ? opts.zoomRatio : Math.max(1, world[2] / bw);
     const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
     const dynView = opts?.dynamicView || null;
     const prepOpts = dynView
@@ -1215,6 +1216,7 @@
       if (chart === "timeline" && zoomRatio > 1.05 && typeof AC.drawTimelineLOD === "function") {
         AC.drawTimelineLOD(ctx, c, data, geom, box, {
           zoomRatio,
+          activeOverlays: opts.activeOverlays,
           activeBooks: opts.activeBooks || null,
           displayOpts: disp,
           focusEventIds: opts.focusEventIds || null,
