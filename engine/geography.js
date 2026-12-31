@@ -1730,7 +1730,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "readingSegment",
         "actors",
         "axisLabel",
-        ...(spec.standard === 4 ? ["sceneLabel"] : []),
+        ...(spec.standard === 4 ? ["sceneLabel", "mobilePlace"] : []),
         "narrativeRole",
         "properT",
         "worldT",
@@ -1797,6 +1797,16 @@ function geometry(spec, file, origin = file, options = {}) {
               loc + ".loopGroups",
             )
           : undefined;
+      const placeIds = item.place_ids === undefined ? undefined :
+        unique(list(item.place_ids, loc + ".place_ids", 1).map((v, j) => string(v, loc + ".place_ids[" + j + "]")), loc + ".place_ids");
+      let mobilePlace;
+      if (item.mobilePlace !== undefined) {
+        const key = loc + ".mobilePlace";
+        const m = record(item.mobilePlace, key, ["id", "label", "at"]);
+        expect(placeIds?.includes(m.id), key + ".id", "moving place must belong to this event");
+        expect(m.at !== m.id && placeIds.includes(m.at), key + ".at", "position must be another place in this event");
+        mobilePlace = { id: m.id, label: string(m.label, key + ".label"), at: m.at };
+      }
       return {
         id,
         name: string(item.name, loc + ".name"),
@@ -1843,7 +1853,8 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.room !== undefined ? { room: string(item.room, loc + ".room") } : {}),
         ...(item.theater !== undefined ? { theater: string(item.theater, loc + ".theater") } : {}),
         ...(item.lod !== undefined ? { lod: number(item.lod, loc + ".lod", 0, 4) } : {}),
-        ...(item.place_ids !== undefined ? { place_ids: unique(list(item.place_ids, loc + ".place_ids", 1).map((v, j) => string(v, loc + ".place_ids[" + j + "]")), loc + ".place_ids") } : {}),
+        ...(placeIds ? { place_ids: placeIds } : {}),
+        ...(mobilePlace ? { mobilePlace } : {}),
         ...(item.present_ids !== undefined ? { present_ids: unique(list(item.present_ids, loc + ".present_ids", 1).map((v, j) => string(v, loc + ".present_ids[" + j + "]")), loc + ".present_ids") } : {}),
         // Who is told about here without being there: entity id to role. actors holds those on stage.
         ...(item.roles !== undefined ? { roles: Object.fromEntries(Object.entries(item.roles).map(([who, role]) => [who, string(role, loc + ".roles." + who)])) } : {}),

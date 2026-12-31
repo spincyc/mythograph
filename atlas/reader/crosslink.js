@@ -4,6 +4,14 @@
 
   const SPATIAL_CHARTS = new Set(["land", "stars", "elevation"]);
 
+  // A moving place keeps its own history. For both directions of a map
+  // link, use its position in the event before resolving any parent marks.
+  function spatialPlaceIds(event) {
+    const ids = event.place_ids || [], mobile = event.mobilePlace;
+    if (!mobile) return ids;
+    return [...new Set(ids.map(id => id === mobile.id ? mobile.at : id))];
+  }
+
   function placeCoordOf(sheet, name) {
     const p = sheet?.places;
     if (!p || !name) return null;
@@ -86,7 +94,7 @@
     for (const w of sheets) {
       if (w.geography?.chart !== "timeline") continue;
       for (const ev of w.geography.events || []) {
-        for (const pid of ev.place_ids || []) allPlaceIds.add(pid);
+        for (const pid of spatialPlaceIds(ev)) allPlaceIds.add(pid);
       }
     }
     for (const pid of allPlaceIds) {
@@ -117,7 +125,7 @@
         s.add(evId);
       };
       for (const ev of w.geography.events || []) {
-        for (const pid of ev.place_ids || []) {
+        for (const pid of spatialPlaceIds(ev)) {
           let cur = pid;
           for (let d = 0; d < 8 && cur; d++) {
             add(cur, ev.id);
@@ -159,7 +167,7 @@
     const otherBySheet = new Map();
 
     for (const ev of events) {
-      const pids = ev.place_ids || [];
+      const pids = spatialPlaceIds(ev);
       let matchedHere = false;
       for (let i = 0; i < pids.length; i++) {
         const pid = pids[i];
@@ -317,7 +325,7 @@
     if (!eventIds.size && placeName.length >= 4) {
       const needle = fold(placeName);
       for (const ev of timelineSheet.geography.events || []) {
-        if (fold(ev.name || "").includes(needle)) eventIds.add(ev.id);
+        if (!ev.mobilePlace && fold(ev.name || "").includes(needle)) eventIds.add(ev.id);
       }
     }
     return { eventIds, label: placeName };
@@ -331,7 +339,7 @@
     if (isTl) {
       // Score spatial companions by place overlap with this timeline, preferring land maps over cutaways/cities
       const idx = getCrossIndex();
-      const evPlaceIds = new Set((primarySheet.geography.events || []).flatMap((e) => e.place_ids || []));
+      const evPlaceIds = new Set((primarySheet.geography.events || []).flatMap(spatialPlaceIds));
       let best = null;
       let bestScore = -1;
       for (const w of list) {
@@ -361,6 +369,7 @@
   }
 
   MR.buildShelfCrossIndex = buildShelfCrossIndex;
+  MR.spatialPlaceIds = spatialPlaceIds;
   MR.resolveEventOnSheet = resolveEventOnSheet;
   MR.bestCompanionMapForEvent = bestCompanionMapForEvent;
   MR.resolvePlaceOnTimeline = resolvePlaceOnTimeline;

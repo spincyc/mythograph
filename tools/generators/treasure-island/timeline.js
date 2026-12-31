@@ -43,6 +43,7 @@ function orderCast(g) {
 }
 
 function locateVoyage(g, places) {
+  const coracle = places.get("ben-gunns-handmade-boat");
   const vessel = (id) => {
     let place = places.get(id);
     for (let depth = 0; place && depth < 8; depth++, place = places.get(place.within_id))
@@ -55,10 +56,10 @@ function locateVoyage(g, places) {
     const water = e.place_ids.find((id) => !vessel(id));
     if (water) e.theater = places.get(water).theater_id;
 
-    // On the section the coracle's general mark is at the hawser. After
-    // Jim drifts away it is still in the account, but no longer at the bow.
-    if (places.get(water)?.kind === "sea")
-      e.place_ids = e.place_ids.filter((id) => id !== "ben-gunns-handmade-boat");
+    // The section shows the coracle at the hawser. Once adrift, keep
+    // the boat in the scene and locate it by this stretch of water.
+    if (places.get(water)?.kind === "sea" && e.place_ids.includes(coracle.id))
+      e.mobilePlace = { id: coracle.id, label: coracle.name, at: water };
 
     // Lead the reader to the working part of the ship before the hull.
     if (e.place_ids[0] === "hispaniola") {

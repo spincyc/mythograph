@@ -2632,9 +2632,10 @@
   function mapPlacesFor(ev, maps) {
     const out = [];
     const placeParents = MR.data?.geography?.placeParents || null;
+    const placeIds = ev.mobilePlace ? MR.spatialPlaceIds(ev) : ev.place_ids;
     for (const w of maps) {
       const names = MR.drawnPlaces?.(w.places || {}) || [];
-      if (ev.place_ids) {
+      if (placeIds) {
         const ids = w.places?.ids || {};
         const byPlaceId = new Map();
         for (const [n, pid] of Object.entries(ids)) {
@@ -2650,8 +2651,8 @@
           if (cid && pid && cid !== pid && !withinById.has(cid)) withinById.set(cid, pid);
         }
         const found = new Map();
-        for (let idx = 0; idx < ev.place_ids.length; idx++) {
-          let cur = ev.place_ids[idx];
+        for (let idx = 0; idx < placeIds.length; idx++) {
+          let cur = placeIds[idx];
           for (let depth = 0; depth < 8 && cur; depth++) {
             const all = byPlaceId.get(cur) || [];
             const drawn = all.find((n) => names.includes(n));
@@ -2660,14 +2661,15 @@
               const direct = depth === 0 && Boolean(drawn);
               const rank = idx + (direct ? 0 : 0.25 + depth * 0.05 + (drawn ? 0 : 0.1));
               if (direct || !found.has(name) || rank < found.get(name).rank) {
-                found.set(name, { near: !direct, rank });
+                const label = placeIds[idx] === ev.mobilePlace?.at ? ev.mobilePlace.label + " · " + name : name;
+                found.set(name, { near: !direct, rank, label });
               }
               break;
             }
             cur = (placeParents && placeParents[cur]) || withinById.get(cur) || null;
           }
         }
-        for (const [name, info] of found) out.push({ world: w, name, near: info.near, rank: info.rank });
+        for (const [name, info] of found) out.push({ world: w, name, ...info });
         continue;
       }
       const hits = names.filter((n) => MR.eventNames(ev, n));
@@ -2693,7 +2695,7 @@
       const ev = ctx.event;
       const companions = MR.companionsFor(MR.data);
       const out = mapPlacesFor(ev, companions.filter((w) => !MR.isDynamicChart(w)))
-        .map((p) => row(p.world, "map-place", { place: MR.slug(p.name) }, p.name, (p.near ? "nearest mark · " : "") + MR.shortMapLabel(p.world)));
+        .map((p) => row(p.world, "map-place", { place: MR.slug(p.name) }, p.label || p.name, (p.near ? "nearest mark · " : "") + MR.shortMapLabel(p.world)));
       const tree = companions.find((w) => w.geography?.nodes);
       if (!tree) return out;
       const byId = new Map(timelineActorsFor(MR.data).map((a) => [fold(a.id), a]));
