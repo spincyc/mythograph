@@ -270,9 +270,12 @@ test("the schooner follows local waters and the coracle leaves the bow after the
     assert.equal(e.track, "treasure-island", e.name);
   assert.ok(at(651).place_ids.includes("ben-gunns-handmade-boat"));
   assert.ok(at(658).place_ids.includes("coracle-at-stern-window"));
-  for (const t of [666, 673, 681, 689]) {
+  assert.equal(at(651).mobilePlace, undefined);
+  for (const [t, water] of [[666, "fairway"], [673, "west-coast-sea"], [681, "west-coast-sea"], [689, "reach-beyond-the-cape"]]) {
     const e = at(t);
-    assert.ok(!e.place_ids.includes("ben-gunns-handmade-boat"));
+    assert.ok(e.place_ids.includes("ben-gunns-handmade-boat"));
+    assert.equal(e.mobilePlace.id, "ben-gunns-handmade-boat");
+    assert.equal(e.mobilePlace.at, water);
   }
   assert.ok(at(666).place_ids.includes("fairway"));
   for (const t of [673, 681]) assert.ok(at(t).place_ids.includes("west-coast-sea"));
