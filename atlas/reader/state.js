@@ -610,7 +610,10 @@ var _MR = (() => {
     ds: "dissolve",
     ft: "fit",
     ov: "overlays",
+    set: "set",
     with: "with",
+    withSet: "withSet",
+    withOv: "withOverlays",
   };
   const KEY_TO_SHORT_PARAM = Object.fromEntries(
     Object.entries(SHORT_PARAM_TO_KEY).map(([short, key]) => [key, short]),
@@ -838,15 +841,21 @@ var _MR = (() => {
       }
     }
 
-    // Non-default active map overlays
-    const ovParam = MR.serializeOverlayParam(w);
-    if (ovParam) {
-      segs.push("ov:" + ovParam.split(",").map(encodeURIComponent).join(","));
+    function addLayers(sheet, companion = false) {
+      const set = MR.activeLayerSet(sheet);
+      if (set) segs.push((companion ? "withSet:" : "set:") + encodeURIComponent(set.id));
+      else {
+        const ids = MR.serializeOverlayParam(sheet);
+        if (ids) segs.push((companion ? "withOv:" : "ov:") + ids.split(",").map(encodeURIComponent).join(","));
+      }
     }
+    addLayers(w);
 
     // Side-by-side companion sheet
     if (MR.splitActive && MR.splitSheetId) {
       segs.push("with:" + encodeURIComponent(MR.splitSheetId));
+      const companion = MR.getSplitState?.().data;
+      if (companion?.geography?.standard === 4) addLayers(companion, true);
     }
 
     // Camera framing when zoomed or panned away from default fit
@@ -857,6 +866,23 @@ var _MR = (() => {
   };
 
   // ── Dynamic map overlay state & URL hash persistence ──
+
+  MR.layerSetsFor = sheet => sheet?.geography?.standard === 4 ? sheet.geography.sets || [] : [];
+
+  // Keep the name on the selection, outside the layer ids sent to the painters.
+  // Replacing or forgetting the selection also forgets its name.
+  const layerSets = new WeakMap();
+  MR.activeLayerSet = (sheet = MR.data) => layerSets.get(MR.activeOverlaysBySheet.get(sheet?.id));
+
+  MR.applyLayerSet = function applyLayerSet(sheet, set) {
+    const state = MR.activeOverlaysFor(sheet);
+    for (const layer of sheet.geography.overlays) state[layer.id] = !!set?.layer_ids.includes(layer.id);
+    if (set) layerSets.set(state, set);
+    else layerSets.delete(state);
+    return state;
+  };
+
+  MR.forgetLayerSet = state => layerSets.delete(state);
 
   MR.activeOverlaysFor = function activeOverlaysFor(sheet) {
     const list = sheet?.geography?.overlays;
@@ -887,11 +913,15 @@ var _MR = (() => {
     return activeIds.length ? activeIds.join(",") : "none";
   };
 
-  MR.hydrateOverlaysFromParam = function hydrateOverlaysFromParam(sheet, raw) {
+  MR.hydrateOverlaysFromParam = function hydrateOverlaysFromParam(sheet, raw, set, reset = false) {
     const list = sheet?.geography?.overlays;
     if (!Array.isArray(list) || !list.length) return null;
+    if (set) return MR.applyLayerSet(sheet, set);
     const val = String(raw ?? "").trim();
-    if (!val) return null;
+    if (!val) {
+      if (reset) MR.activeOverlaysBySheet.delete(sheet.id);
+      return null;
+    }
     const state = {};
     if (val === "none") {
       for (const ov of list) state[ov.id] = false;
@@ -1153,6 +1183,22 @@ var _MR = (() => {
   MR.updateUrlHash = function updateUrlHash(worldId, { replace = false, params = null, force = false, state = null } = {}) {
     if (MR._syncingHash || typeof location === "undefined") return;
     const nextId = worldId ? String(worldId) : "";
+    // Journeys, places and dynamic controls can each replace the address.
+    // Read the layers of both panes at the same time as that change.
+    if (nextId === MR.data?.id) {
+      const companion = MR.splitActive && MR.getSplitState?.().data;
+      if (MR.data.geography?.standard === 4) {
+        const set = MR.activeLayerSet();
+        params = { ...params, set: set?.id, overlays: set ? null : MR.serializeOverlayParam() };
+        delete params.ov;
+      }
+      if (companion?.geography?.standard === 4 && companion.id !== nextId && companion.title === MR.data.title) {
+        const set = MR.activeLayerSet(companion);
+        params = { ...params, with: companion.id, withSet: set?.id, withOverlays: set ? null : MR.serializeOverlayParam(companion) };
+      } else if (params?.withSet || params?.withOverlays) {
+        params = { ...params, withSet: null, withOverlays: null };
+      }
+    }
     const nextHash = MR.formatHashRoute(nextId, params);
     const cur = MR.parseHashRoute();
     const curHash = MR.formatHashRoute(cur.worldId, cur.params);

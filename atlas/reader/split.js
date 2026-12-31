@@ -43,7 +43,8 @@
     if (!noteBarEl) return;
     const list = sheet?.geography?.overlays || [];
     const withNotes = list.filter((ov) => ov.note);
-    if (!withNotes.length) {
+    const set = MR.activeLayerSet?.(sheet);
+    if (!withNotes.length && !set?.note) {
       noteBarEl.hidden = true;
       noteBarEl.replaceChildren();
       if (toggleBtn) toggleBtn.hidden = true;
@@ -55,6 +56,7 @@
       overlayNotesUi.set(noteBarEl, ui);
     }
     const activeWithNotes = withNotes.filter((ov) => state[ov.id] !== false);
+    if (set?.note) activeWithNotes.unshift(set);
     const shouldShow = ui.forceOpen || (activeWithNotes.length > 0 && !ui.dismissed);
     const shownItems = activeWithNotes.length ? activeWithNotes : withNotes;
     const wasHidden = noteBarEl.hidden;
@@ -117,15 +119,18 @@
       return;
     }
     const state = activeOverlaysFor(sheet);
+    const sets = MR.layerSetsFor?.(sheet) || [];
     barEl.hidden = false;
     barEl.replaceChildren();
-    const lbl = document.createElement("span");
-    lbl.className = "overlay-bar-title";
-    lbl.textContent = "Overlays";
-    barEl.append(lbl);
+    function heading(text) {
+      const lbl = document.createElement("span");
+      lbl.className = "overlay-bar-title";
+      lbl.textContent = text;
+      barEl.append(lbl);
+    }
 
     let noteToggleBtn = null;
-    const hasNotes = list.some((ov) => Boolean(ov.note));
+    const hasNotes = list.some(ov => ov.note) || sets.some(set => set.note);
     if (hasNotes && noteBarEl) {
       noteToggleBtn = document.createElement("button");
       noteToggleBtn.type = "button";
@@ -137,12 +142,46 @@
       noteToggleBtn.textContent = "ⓘ Notes";
     }
 
+    const buttons = [];
+    function refresh() {
+      const selected = MR.activeLayerSet?.(sheet);
+      for (const btn of buttons) {
+        const { setId, overlayId } = btn.dataset;
+        btn.setAttribute("aria-pressed", String(setId ? setId === selected?.id : state[overlayId] !== false));
+      }
+    }
+
+    function changed(showNotes) {
+      refresh();
+      if (noteBarEl) {
+        if (showNotes) overlayNotesUi.delete(noteBarEl);
+        renderOverlayNotes(noteBarEl, noteToggleBtn, sheet, state, onLayoutChange);
+      }
+      onToggle?.();
+    }
+
+    if (sets.length) heading("Sets");
+    for (const set of sets) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "overlay-pill";
+      btn.dataset.setId = set.id;
+      btn.textContent = set.label;
+      btn.title = set.note || list.filter(ov => set.layer_ids.includes(ov.id)).map(ov => ov.label).join(" · ");
+      btn.onclick = () => {
+        const on = MR.activeLayerSet(sheet)?.id !== set.id;
+        MR.applyLayerSet(sheet, on ? set : null);
+        changed(on);
+      };
+      buttons.push(btn);
+      barEl.append(btn);
+    }
+
+    heading(sets.length ? "Layers" : "Overlays");
     for (const ov of list) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "overlay-pill";
-      const on = state[ov.id] !== false;
-      btn.setAttribute("aria-pressed", String(on));
       btn.dataset.overlayId = ov.id;
       if (ov.note) btn.title = ov.note;
       const swatch = document.createElement("span");
@@ -150,25 +189,14 @@
       if (ov.color) swatch.style.background = ov.color;
       btn.append(swatch, document.createTextNode(ov.label));
       btn.onclick = () => {
-        const nextOn = !(state[ov.id] !== false);
-        state[ov.id] = nextOn;
-        btn.setAttribute("aria-pressed", String(nextOn));
-        if (noteBarEl) {
-          let ui = overlayNotesUi.get(noteBarEl);
-          if (!ui || ui.sheetId !== sheet.id) {
-            ui = { sheetId: sheet.id, dismissed: false, forceOpen: false };
-            overlayNotesUi.set(noteBarEl, ui);
-          }
-          if (nextOn && ov.note) {
-            ui.dismissed = false;
-            ui.forceOpen = false;
-          }
-          renderOverlayNotes(noteBarEl, noteToggleBtn, sheet, state, onLayoutChange);
-        }
-        onToggle?.();
+        state[ov.id] = state[ov.id] === false;
+        MR.forgetLayerSet?.(state);
+        changed(state[ov.id] && ov.note);
       };
+      buttons.push(btn);
       barEl.append(btn);
     }
+    refresh();
 
     if (noteToggleBtn && noteBarEl) {
       noteToggleBtn.onclick = () => {
@@ -898,6 +926,7 @@
       SP.data,
       () => {
         clearSplitPlateCache();
+        if (SP.data.geography?.standard === 4) syncSplitHash({ replace: true });
         scheduleSplit(true);
       },
       () => {

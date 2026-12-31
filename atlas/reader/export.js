@@ -171,6 +171,7 @@
       const dynSummary = isDyn ? MR.getDynamicSummary?.() || "" : "";
       $("description").textContent = [
         map.stylesFor(MR.data)[MR.style],
+        MR.activeLayerSet?.()?.label,
         dynSummary || (!isDyn ? MR.mergedCatalog?.title : ""),
         ...visRoutes.map((r) => r.name),
       ]
@@ -203,6 +204,8 @@
       // playback and the active relief bitmap can all change during the wait.
       const style = MR.style;
       const displayOpts = { ...MR.displayOpts };
+      const active = MR.activeOverlaysFor?.(MR.data);
+      const exportOverlays = active && { ...active };
       const selected = useOverlay ? MR.visibleRoutes(!partial).map(r => ({ ...r, stops: [...r.stops] })) : [];
       const selectedKeys = trips.keys(selected);
       const exportDynamicView = isDyn && MR.dynamicView ? structuredClone(MR.dynamicView) : null;
@@ -228,6 +231,7 @@
       const filename = [
         MR.atlasData.title,
         MR.data.name,
+        MR.activeLayerSet?.()?.id,
         dynSummary,
         !isDyn ? title : subject,
         ...selected.map((r) => r.name),
@@ -262,7 +266,6 @@
           exportData.geography?.standard >= 3 && selected.length
             ? trips.lit(selected, MR.activeRoute, partial ? MR.current : -1)
             : [];
-        const exportOverlays = MR.activeOverlaysFor?.(exportData) ? { ...MR.activeOverlaysFor(exportData) } : null;
         const viewZoom = mode === "view" ? Math.max(1, Math.min(world[2] / Math.max(1, box[2]), world[3] / Math.max(1, box[3]))) : 1;
         const plateOpts = {
           displayOpts,

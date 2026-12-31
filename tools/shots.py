@@ -17,7 +17,7 @@ file with its size, and every problem.
 A crop and a quarter enlarge the plate as it is at rest. --close draws it again as it is
 at that zoom, with everything that appears only there, and X,Y in the middle.
 
-A selection is node=ID, event=ID, item=ID, visit=ID, place=ID, journey=NAME
+A selection is node=ID, event=ID, item=ID, visit=ID, place=ID, set=ID, journey=NAME
 or another key of the reader's address. A tour opens at its first stop, journey=NAME#4
 at its fourth, and journey=NAME#4-9 makes six pictures. A name opens the first matching
 tour. For a later volume use its full visit ID, as in visit=ns5-sev/blue-chalcedony-obelisk.
@@ -122,6 +122,7 @@ READY = """(async () => {
 PICKS = """(() => {
   const w = _MR.data, g = w.geography, routes = w.books.flatMap(b => b.routes), out = [];
   const add = (key, id, name) => id && out.push([key + '=' + id, name || id]);
+  for (const set of g.sets || []) add('set', set.id, set.label);
   for (const n of g.nodes || []) add('node', n.id, n.name);
   for (const e of g.events || []) add('event', e.id, e.name);
   if (g.chart === 'diagram') for (const [id, h] of _MR.diagramHits(w)) add('item', id, h.label || h.name);

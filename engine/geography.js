@@ -196,7 +196,11 @@ function geometry(spec, file, origin = file, options = {}) {
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
             : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "overlays", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march", "phases"];
-  if (spec.standard === 4 && (chart === "land" || elevation)) allowed.push("engraving");
+  if (spec.standard === 4) {
+    if (chart === "land" || elevation) allowed.push("engraving");
+    if (timeline || genealogy) allowed.push("overlays");
+    if (allowed.includes("overlays")) allowed.push("sets");
+  }
   record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", "uniform", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -241,10 +245,17 @@ function geometry(spec, file, origin = file, options = {}) {
   if (Object.hasOwn(g, "overlays")) {
     const overlayKinds = ["current", "barrier", "fault", "front", "zone", "route", "annotation"];
     const overlayIds = new Set();
+    // A layer on a ruler or a table moves with its subjects when they are rearranged.
+    const targets = timeline ? "track_ids" : genealogy ? "edge_ids" : undefined;
+    const ids = targets && new Set((timeline ? g.tracks : g.edges)?.map((r) => r.id));
     const parseDash = (arr, loc) => list(arr, loc, 1).map((d, j) => number(d, loc + "[" + j + "]", 0.2, 80));
     geography.overlays = list(g.overlays, at + ".overlays", 1).map((ov, i) => {
       const loc = at + ".overlays[" + i + "]";
-      record(ov, loc, ["id", "label", "note", "defaultOn", "kind", "color", "dash", "lines", "polygons", "markers"]);
+      record(ov, loc, ["id", "label", "note", "defaultOn", "kind", "color", "dash", ...(targets ? [targets] : ["lines", "polygons", "markers"])]);
+      const members = targets && unique(list(ov[targets], loc + "." + targets, 1).map((ref) => {
+        expect(ids.has(string(ref, loc)), loc, "unknown " + targets + " member " + ref);
+        return ref;
+      }), loc);
       const id = string(ov.id, loc + ".id");
       expect(/^[a-z0-9][a-z0-9_-]*$/i.test(id), loc + ".id", "invalid overlay id " + id);
       expect(!overlayIds.has(id), loc + ".id", "duplicate overlay id " + id);
@@ -302,6 +313,7 @@ function geometry(spec, file, origin = file, options = {}) {
         kind,
         ...(ov.color !== undefined ? { color: color(ov.color, loc + ".color") } : {}),
         ...(ov.dash !== undefined ? { dash: parseDash(ov.dash, loc + ".dash") } : {}),
+        ...(members ? { [targets]: members } : {}),
         ...(lines?.length ? { lines } : {}),
         ...(polygons?.length ? { polygons } : {}),
         ...(markers?.length ? { markers } : {}),
@@ -310,11 +322,27 @@ function geometry(spec, file, origin = file, options = {}) {
     for (let i = 0; i < geography.overlays.length; i++) {
       const ov = geography.overlays[i];
       expect(
-        Boolean(ov.lines?.length || ov.polygons?.length || ov.markers?.length),
+        Boolean(ov.lines?.length || ov.polygons?.length || ov.markers?.length || ov[targets]?.length),
         at + ".overlays[" + i + "]",
         "overlay must define at least one line, polygon, or marker",
       );
     }
+  }
+  if (Object.hasOwn(g, "sets")) {
+    const layers = new Set(geography.overlays?.map((item) => item.id));
+    geography.sets = list(g.sets, at + ".sets", 1).map((item, i) => {
+      const loc = at + ".sets[" + i + "]";
+      record(item, loc, ["id", "label", "note", "layer_ids"]);
+      const id = string(item.id, loc + ".id");
+      expect(/^[a-z][a-z0-9-]*$/.test(id), loc, "invalid set id " + id);
+      const layer_ids = unique(list(item.layer_ids, loc + ".layer_ids", 1).map((ref) => {
+        expect(layers.has(ref), loc, "unknown layer " + ref);
+        return ref;
+      }), loc);
+      return { id, label: string(item.label, loc + ".label"), layer_ids,
+        ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}) };
+    });
+    unique(geography.sets.map((s) => s.id), at + ".sets");
   }
   if (Object.hasOwn(g, "lanes")) {
     geography.lanes = list(g.lanes, at + ".lanes").map((item, i) => {
@@ -871,7 +899,7 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "edges")) {
       geography.edges = list(g.edges, at + ".edges").map((item, i) => {
         const loc = at + ".edges[" + i + "]";
-        record(item, loc, ["from", "to", "kind", "label", "via", "certainty", "curve", "minZoom", "pinLabel", "layer", "crossRow", "dotted", "note", ...CLAIM]);
+        record(item, loc, ["from", "to", "kind", "label", "via", "certainty", "curve", "minZoom", "pinLabel", "layer", "crossRow", "dotted", "note", ...CLAIM, ...(spec.standard === 4 ? ["id"] : [])]);
         const from = string(item.from, loc + ".from");
         const to = string(item.to, loc + ".to");
         expect(nodeIds.has(from), loc + ".from", "unknown node " + from);
@@ -882,6 +910,7 @@ function geometry(spec, file, origin = file, options = {}) {
         expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
         const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
         return {
+          ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
           from,
           to,
           kind,
@@ -2953,6 +2982,9 @@ function geometry(spec, file, origin = file, options = {}) {
       ...(names ? { names } : {}),
     };
   });
+  if (genealogy && spec.standard === 4 && geography.edges) {
+    unique(geography.edges.map((e) => e.id).filter(Boolean), at + ".edges");
+  }
   // Keep the points for selection and journeys. Reserve their hand-set type only once.
   if (geography.engraving) {
     const ids = new Set(Object.values(places.ids || {}));

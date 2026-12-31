@@ -442,6 +442,10 @@
     if (!current()) return false;
     const g = target.geography;
     const visit = params.visit && MR.findVisit(target, params.visit);
+    const companion = params.with && shelf.find(w => w.id === params.with && w.id !== target.id);
+    const layerSet = params.set && MR.layerSetsFor(target).find(s => s.id === params.set);
+    const otherSet = params.withSet && MR.layerSetsFor(companion).find(s => s.id === params.withSet);
+    if ((params.set && !layerSet) || (params.withSet && !otherSet)) return unavailable();
     const selectors = ["event", "node", "item", "visit"].filter(key => params[key]);
     if (selectors.length > 1 || (params.visit && !visit) ||
         (params.preset && !MR.resolvePreset(MR.describeDynamicControls(target), params.preset)) ||
@@ -477,16 +481,15 @@
     const opened = MR.commitReading(() => {
       const same = !MR.dom.main.hidden && MR.data?.id === worldId;
       const rawOv = params.overlays ?? params.ov;
-      if (rawOv !== undefined) {
-        MR.hydrateOverlaysFromParam?.(target, rawOv);
-      } else if (fromHash && target.geography?.overlays?.length) {
-        MR.activeOverlaysBySheet?.delete(target.id);
+      MR.hydrateOverlaysFromParam?.(target, rawOv, layerSet, fromHash);
+      if (companion?.geography?.standard === 4) {
+        MR.hydrateOverlaysFromParam?.(companion, params.withOverlays, otherSet, fromHash);
       }
       if (!same && !MR.dom.main.hidden && MR.shelfItems.some(w => w.id === worldId)) {
         MR.selectCompanion(target);
       } else if (!same) {
         MR.displayShelf(target, null, { preserveReturnStack });
-      } else if (target.geography?.overlays?.length && (rawOv !== undefined || fromHash)) {
+      } else if (target.geography?.overlays?.length && (layerSet || rawOv !== undefined || fromHash)) {
         MR.renderPrimaryOverlayBar?.();
         MR.clearPlateCache?.();
         MR.sharpBox = null;

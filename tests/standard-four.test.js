@@ -34,3 +34,18 @@ test("a fourth-standard ruler takes its unit and its cited ticks from the book",
   geography.axis.ticks[0].refs = [geography.sources.length];
   assert.throws(read, /source index/);
 });
+
+test("sets address existing, distinct layers of this sheet only", () => {
+  const { geometry } = require("../engine/geography");
+  const file = path.resolve(__dirname, "../data/treasure-island/map.json");
+  const geography = structuredClone(require("../data/treasure-island/geography.json"));
+  const read = () => geometry({ ...require(file), geography, standard: 4 }, file).geography;
+  const [a, b] = geography.overlays;
+  const set = { id: "both", label: "Both", layer_ids: [b.id, a.id] };
+  geography.sets = [set];
+  assert.deepEqual(read().sets, [set]);
+  set.layer_ids.push("another-plate");
+  assert.throws(read, /unknown layer/);
+  set.layer_ids[2] = b.id;
+  assert.throws(read, /duplicate/);
+});
