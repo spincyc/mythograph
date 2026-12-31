@@ -1520,6 +1520,25 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     // Tick label zero-overlap
     for (const ax of [g.axis, ...(g.secondaryAxes || [])].filter(Boolean)) {
       const vis = (ax.ticks || []).filter((t) => t._showLabel !== false).sort((a, b) => a.x - b.x);
+      if (g.ruled) {
+        // A caption may drop to another row. Check the printed type on
+        // every row against every other caption, including non-neighbours.
+        const { typeWidth } = require("../tools/type");
+        const labels = g.engraving.filter(it => it.layer === "axis" && it.text && it.text !== ax.measures);
+        assert.deepEqual(labels.map(it => it.text), vis.map(t => t.label), `${d}: ruler captions`);
+        const boxes = labels.map(it => {
+          const half = typeWidth(it.text, it.size, it.italic) / 2;
+          const left = it.x - half, right = it.x + half;
+          assert.ok(left >= 16 && right <= 1384 && it.y - it.size > ax.y && it.y + it.size * 0.3 < 900,
+            `${d}: ruler caption outside frame: ${it.text}`);
+          return { left, right, top: it.y - it.size, bottom: it.y + it.size * 0.3, text: it.text };
+        });
+        for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+          assert.ok(a.right < b.left || b.right < a.left || a.bottom < b.top || b.bottom < a.top,
+            `${d}: ruler tick overlap between ${a.text} and ${b.text}`);
+        }
+        continue;
+      }
       for (let i = 1; i < vis.length; i++) {
         const w0 = AtlasTimelineLayout.measureText(vis[i - 1].label, vis[i - 1].major ? 9.6 : 8.2, { bold: true });
         const w1 = AtlasTimelineLayout.measureText(vis[i].label, vis[i].major ? 9.6 : 8.2, { bold: true });
