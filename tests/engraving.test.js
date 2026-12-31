@@ -53,3 +53,15 @@ test("a measured base needs no additional terrain raster, even for the relief ed
   const styles = { relief: { usesRelief: true } };
   assert.equal(getReliefAsset({ land, geography, styles }, { python: "missing" }), null);
 });
+
+test("visiting the paling and going on to the house preserves both measured stops", () => {
+  const { compile } = require("../tools/data");
+  const { compute } = require("../atlas/journeys");
+  const [w] = compile({ ids: ["treasure-island-stockade"] }).worlds;
+  const house = "The Block House", stockade = w.places.within[house];
+  assert.ok(stockade);
+  const route = { name: "Crossing", stops: [stockade, house] };
+  const way = compute(w, [route], w.styles.ink, 1);
+  assert.equal(way.presenceRings.length, 0);
+  assert.deepEqual(way.legs.map(l => [l.from, l.to]), [[stockade, house]]);
+});

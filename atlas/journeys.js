@@ -410,6 +410,10 @@ const Journeys = ((map, labelsMod) => {
 
   // Landmark-within-landmark containment check (explicit places.within + automatic forest/region containment).
   function isContainedIn(data, child, area) {
+    // In a measured section both stops have projected positions. Arriving
+    // at a palisade and entering the house inside it are distinct legs.
+    const g = data.geography;
+    if (g?.standard === 4 && g.chart === "elevation" && g.engraving) return false;
     if (!child || !area || child === area) return false;
     const within = data.places?.within;
     if (within) {
