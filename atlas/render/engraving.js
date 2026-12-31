@@ -41,7 +41,13 @@ const AtlasEngraving = ((scene) => {
   }
 
   function canvas(ac, ctx, c, geo, view, opts, overlays) {
-    ac.drawDiagramScene(ctx, c, build(c, geo.engraving, opts), opts.displayOpts || opts.display);
+    const plate = build(c, geo.engraving, opts);
+    // SVG collapses ASCII white space in a text node. Canvas measures each
+    // space, which displaces a centred caption by half the extra advance.
+    for (const cmd of plate.cmds) {
+      if (cmd.op === "text") cmd.text = cmd.text.replace(/[ \t\r\n]+/g, " ").replace(/^ | $/g, "");
+    }
+    ac.drawDiagramScene(ctx, c, plate, opts.displayOpts || opts.display);
     if (geo.overlays?.length) overlays.drawCanvas(ctx, c, geo.overlays, { ...opts, view, ac });
   }
   return { build, svg, canvas, palette, visible };

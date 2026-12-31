@@ -20,6 +20,16 @@ test("the reader and the press use one drawing and the same depth intervals", ()
   }
 });
 
+test("the reader centres an engraved caption on the same spaces as SVG", () => {
+  const text = "  A–A′   THE SLOPE\u00a0TO THE SHORE  ";
+  const geo = { engraving: [{ ...label, text, ls: 3.8 }] };
+  let caption;
+  press.canvas({ drawDiagramScene: (_, c, plate) => { caption = plate.cmds.find(v => v.op === "text"); } }, {}, c, geo, [], {});
+  assert.equal(caption.text, "A–A′ THE SLOPE\u00a0TO THE SHORE");
+  assert.equal(caption.ls, 3.8);
+  assert.equal(geo.engraving[0].text, text);
+});
+
 test("a drawing cannot introduce JavaScript, a local palette or an empty interval", () => {
   for (const row of [{ d: 'M2 0" onload="alert()' }, { stroke: "#faf" }, { sw: 0 }, { minZoom: 3, maxZoom: 2 }])
     assert.throws(() => engraving([{ ...path, ...row }], "test"));
