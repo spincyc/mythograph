@@ -1370,7 +1370,16 @@ test("Genealogy and timeline geometry across collections and companions", () => 
   const genDirs = dirs("genealogy");
   for (const d of genDirs) {
     const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
-    const geom = AtlasGenealogy.prepare(geo);
+    // Open tables put faction names on underlined headings. Their bounds
+    // set those headings, while the names of members span the whole page.
+    const open = registered.find(m => m.id === d).standard === 4;
+    const geom = AtlasGenealogy.prepare(open ? { ...geo, standard: 4 } : geo);
+    if (open) {
+      for (const b of geom.bands) {
+        const t = b._title;
+        assert.ok(t.clear && t.x >= b.left + 1 && t.x + t.w <= b.right - 1, `${d}: heading overflows ${b.id}`);
+      }
+    }
     const rects = geom.nodes.map((n) => ({ id: n.id, ...n._rect }));
     for (let i = 0; i < rects.length; i++) {
       const a = rects[i];
@@ -1379,7 +1388,15 @@ test("Genealogy and timeline geometry across collections and companions", () => 
       const host = (geo.bands || []).find(
         (b) => a.cx >= b.left - 1 && a.cx <= b.right + 1 && a.cy >= b.top - 1 && a.cy <= b.bottom + 1,
       );
-      if (host) {
+      if (open) {
+        const member = geom.nodeById.get(a.id);
+        assert.ok(geom.bands.some(b => b.id === member.faction), `${d}/${a.id}: missing faction heading`);
+        assert.ok(a.x >= 16 && a.x + a.w <= 1384 && a.y >= 16 && a.y + a.h <= 944, `${d}/${a.id}: name outside frame`);
+        for (const { _title: t } of geom.bands) {
+          assert.ok(a.x + a.w < t.x || a.x > t.x + t.w || a.y > t.y + 9 || a.y + a.h < t.y - t.size,
+            `${d}/${a.id}: name crosses ${t.words}`);
+        }
+      } else if (host) {
         assert.ok(a.x >= host.left + 1 && a.x + a.w <= host.right - 1, `${d}/${a.id}: card overflows panel ${host.id}`);
       }
       for (let j = i + 1; j < rects.length; j++) {
@@ -1406,7 +1423,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     }
     if (d !== "dark-genealogy") {
       const byId = Object.fromEntries(geo.nodes.map((n) => [n.id, n]));
-      const panelOf = (n) =>
+      const panelOf = (n) => open ? n.faction :
         (geo.bands || []).find((b) => n.at[0] >= b.left - 1 && n.at[0] <= b.right + 1 && n.at[1] >= b.top - 1 && n.at[1] <= b.bottom + 1)?.id || "none";
       for (const u of geo.unions || []) {
         const pPan = new Set(u.partners.map((p) => panelOf(byId[p])));
