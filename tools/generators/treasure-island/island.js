@@ -175,6 +175,10 @@ function section({ stroke, fill, text, word }, model) {
 function key({ stroke, fill, text, word }) {
   const x = 1159;
   const line = (id, y, sz, style) => text(word(id), x, y, sz, { role: "key", ...style });
+  line("inlet-head", 403, 15, { italic: true });
+  line("inlet-chart", 428, 12.5);
+  line("inlet-told", 446, 12.5);
+  line("inlet-banks", 464, 12.5);
   text(word("chart-key").toUpperCase(), x, 544, 17, { role: "key", ls: 4 });
   line("depth-head", 586, 15, { italic: true });
   line("depth-line", 611, 12.5);
@@ -246,7 +250,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   }
   summit("foremast-hill", -114, -4, 15, -7, 0.8);
   summit("spy-glass-hill", -126, 7, 17, 0, 1.1);
-  summit("mizzenmast-hill", -186, -2, 15, -5, 0.6);
+  summit("mizzenmast-hill", -211, -2, 15, -5, 0.6);
   summit("two-peaked-hill", 156, -6, 13.4, 0);
   name("north-inlet", 70, -122, 20, -49, true, 1, 1.4);
   const leaders = [
@@ -255,7 +259,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
     ["rum-cove", [928, 355]],
     ["cape-of-the-woods", [463, 580], [438, 573]],
     ["haulbowline-head", [555, 741]],
-    ["skeleton-island", [833, 672], [879, 710]],
+    ["skeleton-island", [816, 705], [872, 721]],
     ["east-coast", [909, 513]],
     ["island-marshes", [785, 531]],
   ];
@@ -276,8 +280,6 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("island-marshes", 19, -57, 12, -83, false, 1, 2);
 
   name("final-sand-spit", 19, 13, 6.1, 0, false, 2.4, 0, true);
-  name("flag-sighting", -17, -10, 6.2, 0, false, 2.4, 0, true);
-  name("coracle-on-swell", -39, -6, 7.3, -5, true, 2.4, 0, true);
   name("west-coast-sea", -56, 31, 12, -7, true, 1, 1.7);
   name("north-inlet-narrows", 20, -7, 6.7, -52, true, 2.4);
   name("sand-hill", -22, -3, 7.1, 0, false, 2.4);
@@ -456,6 +458,7 @@ function island() {
   // The boarding is somewhere off the coast beyond the cape (XXIV).
   positions["final-sand-spit"] = [768.6, 262.3];
   positions["flag-sighting"] = [798, 566];
+  positions["reach-beyond-the-cape"] = [479, 535];
   positions["coracle-on-swell"] = [459, 551];
   const scale = { width: 3 * mile, units: "mi", label: view.scale_label };
   const rows = [], labels = [], reserve = [];

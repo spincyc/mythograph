@@ -99,6 +99,11 @@ function crossings(places, routes, say, positions) {
   sail(anchorage, "fairway", [742, 612]);
   sail(anchorage, sea, [737, 613], [727, 619], ...ebb);
   sail("fairway", sea, ...ebb);
+  // The tour covers the chase in one step. Jim’s itinerary also has
+  // his first sight of the schooner, before she bears down on him.
+  const reach = "reach-beyond-the-cape";
+  sail(sea, reach, ...west, [484, 554]);
+  sail(reach, boarding, ...chase.slice(1));
   sail(sea, boarding, ...west, [484, 554], ...chase);
   // Hands is aboard the schooner. His track reaches the same swell
   // without giving him a stop in the coracle.
@@ -396,7 +401,7 @@ function buildSpec() {
       if (slug === "dr-livesey" && visit.locator === "XXX" && !/^From\b/i.test(visit.label || "")) return "ben-gunns-cave";
       return null;
     }
-    if (pid === "ben-gunns-handmade-boat") return visit.locator === "XXIV" ? "coracle-on-swell" : "fairway";
+    if (pid === "ben-gunns-handmade-boat") return visit.locator === "XXIV" ? null : "fairway";
     if (pid === "sandy-spit" && visit.locator === "XXII") return null;
     if (pid === "block-house" || pid === "trees") return "stockade";
     if (pid === "strip-of-wood") return "proper-landing-place";

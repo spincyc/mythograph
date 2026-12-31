@@ -50,8 +50,6 @@
     "North-East Island Woods": { "at": [819.99, 394.71], "kind": "illustrated", "minZoom": 2.4 },
     "The Black Crag": { "at": [683.71, 165.58], "kind": "illustrated", "minZoom": 2.4 },
     "The Ridge of the Spit": { "at": [858.87, 638.07], "kind": "illustrated", "minZoom": 6 },
-    "First sight of the flag": { "at": [798, 566], "kind": "illustrated", "minZoom": 2.4 },
-    "Coracle on the swell": { "at": [459, 551], "kind": "illustrated", "minZoom": 2.4 },
     "The maroons’ sand spit": { "at": [768.6, 262.3], "kind": "illustrated", "minZoom": 2.4 }
   },
   "estimates": {
@@ -63,7 +61,10 @@
     "Treasure Island": [686.28, 396.45],
     "Trees Outside the Stockade": [798.19, 580.82],
     "The Two Swampy Rivers": [733.82, 576.31],
-    "Wood Under the Union Jack": [797.71, 578.99]
+    "Wood Under the Union Jack": [797.71, 578.99],
+    "First sight of the flag": [798, 566],
+    "The Reach Beyond the Cape": [479, 535],
+    "Coracle on the swell": [459, 551]
   },
   "details": {},
   "titles": {},
@@ -172,8 +173,6 @@
     "North-East Island Woods": "north-east-island-woods",
     "The Black Crag": "black-crag",
     "The Ridge of the Spit": "spit-lookout",
-    "First sight of the flag": "flag-sighting",
-    "Coracle on the swell": "coracle-on-swell",
     "The maroons’ sand spit": "final-sand-spit",
     "Ben Gunn’s Coracle": "ben-gunns-handmade-boat",
     "Mutineers’ Swamp Camp": "camp-among-the-swamps",
@@ -183,7 +182,10 @@
     "Treasure Island": "treasure-island-isle",
     "Trees Outside the Stockade": "trees",
     "The Two Swampy Rivers": "two-swamps",
-    "Wood Under the Union Jack": "wood-under-the-union-jack"
+    "Wood Under the Union Jack": "wood-under-the-union-jack",
+    "First sight of the flag": "flag-sighting",
+    "The Reach Beyond the Cape": "reach-beyond-the-cape",
+    "Coracle on the swell": "coracle-on-swell"
   },
   "about": {
     "Beach Near the Stockade": {
@@ -400,7 +402,7 @@
       "note": "Dense girdle of tall firs and sea-side live-oaks pressing close around the stockade clearing, from which mutineers snipe at the garrison and launch their northern charge.",
       "locator": "XIX; XXI; XXII; XXVIII; XXX",
       "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0031" },
-      "holds": ["First sight of the flag", "Trees Outside the Stockade", "Wood Under the Union Jack"]
+      "holds": ["Trees Outside the Stockade", "Wood Under the Union Jack", "First sight of the flag"]
     },
     "The Third Tall Tree": {
       "note": "Giant nearly 200-foot pine with cottage-thick red trunk visible far at sea east and west, shading an underwood thicket containing the rifled old excavation.",
@@ -448,16 +450,6 @@
       "note": "Jim climbs through bushes from the surf to the crest. From here he can see Silver alongside the Hispaniola, more than a mile away.",
       "locator": "XXII",
       "told": { "from": "treasure-island/u0023" }
-    },
-    "First sight of the flag": {
-      "note": "Jim and Gunn see the Union Jack less than a quarter of a mile ahead. A ball lands in the sand within a hundred yards of them and they part.",
-      "locator": "XV; XIX",
-      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0020" }
-    },
-    "Coracle on the swell": {
-      "note": "At the crest of a swell Jim sees the bowsprit overhead. He leaps for the jib-boom just before the schooner strikes the coracle.",
-      "locator": "XXIV; XXV",
-      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
     },
     "The maroons’ sand spit": {
       "note": "Leaving North Inlet, the schooner passes close to the southern point. Three men kneel on a spit of sand and plead to be taken aboard.",
@@ -542,7 +534,6 @@
         "North-East Island Woods",
         "The Black Crag",
         "The Ridge of the Spit",
-        "First sight of the flag",
         "The maroons’ sand spit",
         "Mutineers’ Swamp Camp",
         "Flint’s Treasure Excavation",
@@ -550,7 +541,8 @@
         "The Strip of Wood",
         "Trees Outside the Stockade",
         "The Two Swampy Rivers",
-        "Wood Under the Union Jack"
+        "Wood Under the Union Jack",
+        "First sight of the flag"
       ]
     },
     "Trees Outside the Stockade": {
@@ -567,6 +559,21 @@
       "note": "Woodland less than a quarter-mile ahead of Jim above which the Union Jack rises after cannon and musket volleys.",
       "locator": "XV",
       "told": { "from": "treasure-island/u0016" }
+    },
+    "First sight of the flag": {
+      "note": "Jim and Gunn see the Union Jack less than a quarter of a mile ahead. A ball lands in the sand within a hundred yards of them and they part.",
+      "locator": "XV; XIX",
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0020" }
+    },
+    "The Reach Beyond the Cape": {
+      "note": "The current carries Jim past the Cape of the Woods. In the next reach he sees the schooner under sail less than half a mile ahead. The point represents a stretch of sea. The positions of the two boats here are estimates.",
+      "locator": "XXIV; XXV",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
+    },
+    "Coracle on the swell": {
+      "note": "At the crest of a swell Jim sees the bowsprit overhead. He leaps for the jib-boom just before the schooner strikes the coracle.",
+      "locator": "XXIV; XXV",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
     }
   }
 }

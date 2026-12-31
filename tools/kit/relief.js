@@ -384,7 +384,7 @@ function hachures(model, levels, rise, hidden, figures, seed) {
 
   function extend(x, y, slope, sign) {
     // Longer strokes join the shoulders to the steep coastal faces.
-    const reach = random(2, 7) * (1 + 1.25 * ease((slope[2] - 0.12) / 0.32));
+    const reach = random(3, 8) * (1 + 1.8 * ease((slope[2] - 0.12) / 0.32));
     const trail = [];
     for (let i = 0; i < reach; ++i) {
       const [dx, dy, steep] = slope;
