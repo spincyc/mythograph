@@ -15,7 +15,7 @@
         "ti-u0002"
       ],
       "order": 1,
-      "story_order": 135
+      "story_order": 137
     },
     {
       "id": "scn-ti-the-scarred-seaman-lodges-at",
@@ -1053,7 +1053,7 @@
         "ti-u0015"
       ],
       "order": 50,
-      "story_order": 50
+      "story_order": 51
     },
     {
       "id": "scn-ti-silver-whistles-comrades-and-the",
@@ -1073,7 +1073,7 @@
         "ti-u0015"
       ],
       "order": 51,
-      "story_order": 53
+      "story_order": 54
     },
     {
       "id": "scn-ti-a-wild-stooped-figure-intercepts",
@@ -1092,7 +1092,7 @@
         "ti-u0016"
       ],
       "order": 52,
-      "story_order": 55
+      "story_order": 56
     },
     {
       "id": "scn-ti-ben-gunn-tells-flints-past",
@@ -1111,15 +1111,15 @@
         "ti-u0016"
       ],
       "order": 53,
-      "story_order": 57
+      "story_order": 58
     },
     {
       "id": "scn-ti-cannon-and-musketry-erupt-jim",
       "work_id": "treasure-island",
       "unit": "u0016",
-      "title": "Cannon and musketry erupt; Jim spots the Union Jack",
+      "title": "Jim and Gunn hear the cannon",
       "place_ids": [
-        "flag-sighting",
+        "two-peaked-hill",
         "cemetery"
       ],
       "entity_ids": [
@@ -1131,31 +1131,72 @@
         "ti-u0016"
       ],
       "order": 54,
-      "story_order": 59,
-      "place_id": "flag-sighting"
+      "story_order": 60,
+      "place_id": "two-peaked-hill"
     },
     {
-      "id": "scn-ti-learning-jim-went-ashore-scouting",
+      "id": "scn-ti-jim-sees-the-colours",
+      "work_id": "treasure-island",
+      "unit": "u0016",
+      "title": "Jim sees the Union Jack",
+      "place_ids": [
+        "flag-sighting"
+      ],
+      "entity_ids": [
+        "jim-hawkins",
+        "ben-gunn"
+      ],
+      "locator": "XV",
+      "refs": [
+        "ti-u0016"
+      ],
+      "order": 55,
+      "story_order": 64
+    },
+    {
+      "id": "scn-ti-hunter-reports-to-the-cabin",
       "work_id": "treasure-island",
       "unit": "u0017",
-      "title": "Learning Jim went ashore; scouting the spring-fed stockade",
+      "title": "Learning Jim went ashore",
       "place_ids": [
-        "stockade"
+        "hispaniola-cabin",
+        "capt-kidds-anchorage"
       ],
       "entity_ids": [
         "dr-livesey",
         "captain-smollett",
         "squire-trelawney",
-        "john-hunter",
-        "two-boat-guards",
-        "six-forecastle-mutineers"
+        "john-hunter"
       ],
       "locator": "XVI",
       "refs": [
         "ti-u0017"
       ],
-      "order": 55,
-      "story_order": 48
+      "order": 56,
+      "story_order": 48,
+      "place_id": "hispaniola-cabin"
+    },
+    {
+      "id": "scn-ti-learning-jim-went-ashore-scouting",
+      "work_id": "treasure-island",
+      "unit": "u0017",
+      "title": "Livesey finds the spring",
+      "place_ids": [
+        "stockade",
+        "proper-landing-place"
+      ],
+      "entity_ids": [
+        "dr-livesey",
+        "john-hunter",
+        "two-boat-guards"
+      ],
+      "locator": "XVI",
+      "refs": [
+        "ti-u0017"
+      ],
+      "order": 57,
+      "story_order": 50,
+      "place_id": "stockade"
     },
     {
       "id": "scn-ti-holding-hands-at-bay-while",
@@ -1182,8 +1223,8 @@
       "refs": [
         "ti-u0017"
       ],
-      "order": 56,
-      "story_order": 51,
+      "order": 58,
+      "story_order": 52,
       "place_id": "hispaniola"
     },
     {
@@ -1207,8 +1248,8 @@
       "refs": [
         "ti-u0017"
       ],
-      "order": 57,
-      "story_order": 52,
+      "order": 59,
+      "story_order": 53,
       "place_id": "hispaniola"
     },
     {
@@ -1231,8 +1272,8 @@
       "refs": [
         "ti-u0018"
       ],
-      "order": 58,
-      "story_order": 54,
+      "order": 60,
+      "story_order": 55,
       "place_id": "jolly-boat"
     },
     {
@@ -1261,8 +1302,8 @@
         "ti-u0018"
       ],
       "place_id": "jolly-boat",
-      "order": 59,
-      "story_order": 56
+      "order": 61,
+      "story_order": 57
     },
     {
       "id": "scn-ti-cannon-shot-swamps-the-stern",
@@ -1284,8 +1325,8 @@
       "refs": [
         "ti-u0018"
       ],
-      "order": 60,
-      "story_order": 58
+      "order": 62,
+      "story_order": 59
     },
     {
       "id": "scn-ti-dash-through-the-wood-and",
@@ -1306,8 +1347,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 61,
-      "story_order": 60
+      "order": 63,
+      "story_order": 61
     },
     {
       "id": "scn-ti-volley-at-the-palisade-and",
@@ -1332,8 +1373,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 62,
-      "story_order": 61
+      "order": 64,
+      "story_order": 62
     },
     {
       "id": "scn-ti-tom-redruth-dies-and-colours",
@@ -1356,8 +1397,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 63,
-      "story_order": 62
+      "order": 65,
+      "story_order": 63
     },
     {
       "id": "scn-ti-livesey-and-smollett-reckon-consort",
@@ -1379,8 +1420,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 64,
-      "story_order": 64
+      "order": 66,
+      "story_order": 65
     },
     {
       "id": "scn-ti-evening-cannonade-against-the-flag",
@@ -1402,8 +1443,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 65,
-      "story_order": 65
+      "order": 67,
+      "story_order": 67
     },
     {
       "id": "scn-ti-gray-and-hunter-witness-pirates",
@@ -1423,8 +1464,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 66,
-      "story_order": 66
+      "order": 68,
+      "story_order": 68
     },
     {
       "id": "scn-ti-captain-smollett-writes-the-ships",
@@ -1446,8 +1487,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 67,
-      "story_order": 68
+      "order": 69,
+      "story_order": 70
     },
     {
       "id": "scn-ti-jim-hawkins-climbs-safe-into",
@@ -1470,8 +1511,8 @@
       "refs": [
         "ti-u0019"
       ],
-      "order": 68,
-      "story_order": 69
+      "order": 70,
+      "story_order": 71
     },
     {
       "id": "scn-ti-ben-gunn-sets-parley-terms",
@@ -1489,8 +1530,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 69,
-      "story_order": 63,
+      "order": 71,
+      "story_order": 66,
       "place_id": "flag-sighting"
     },
     {
@@ -1509,8 +1550,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 70,
-      "story_order": 67
+      "order": 72,
+      "story_order": 69
     },
     {
       "id": "scn-ti-jim-enters-the-stockade-and",
@@ -1533,8 +1574,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 71,
-      "story_order": 70
+      "order": 73,
+      "story_order": 72
     },
     {
       "id": "scn-ti-smollett-sets-watches-and-doctor",
@@ -1557,8 +1598,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 72,
-      "story_order": 71
+      "order": 74,
+      "story_order": 73
     },
     {
       "id": "scn-ti-redruths-burial-and-the-chiefs",
@@ -1581,8 +1622,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 73,
-      "story_order": 72
+      "order": 75,
+      "story_order": 74
     },
     {
       "id": "scn-ti-morning-cry-of-silvers-flag",
@@ -1605,8 +1646,8 @@
       "refs": [
         "ti-u0020"
       ],
-      "order": 74,
-      "story_order": 73
+      "order": 76,
+      "story_order": 75
     },
     {
       "id": "scn-ti-silver-approaches-under-truce-and",
@@ -1627,8 +1668,8 @@
       "refs": [
         "ti-u0021"
       ],
-      "order": 75,
-      "story_order": 74
+      "order": 77,
+      "story_order": 76
     },
     {
       "id": "scn-ti-silver-struggles-up-knoll-and",
@@ -1649,8 +1690,8 @@
       "refs": [
         "ti-u0021"
       ],
-      "order": 76,
-      "story_order": 75
+      "order": 78,
+      "story_order": 77
     },
     {
       "id": "scn-ti-silver-demands-the-chart-and",
@@ -1671,8 +1712,8 @@
       "refs": [
         "ti-u0021"
       ],
-      "order": 77,
-      "story_order": 76
+      "order": 79,
+      "story_order": 78
     },
     {
       "id": "scn-ti-smollett-refuses-and-furious-silver",
@@ -1693,8 +1734,8 @@
       "refs": [
         "ti-u0021"
       ],
-      "order": 78,
-      "story_order": 77
+      "order": 80,
+      "story_order": 79
     },
     {
       "id": "scn-ti-smollett-reprimands-garrison-and-sets",
@@ -1717,8 +1758,8 @@
       "refs": [
         "ti-u0022"
       ],
-      "order": 79,
-      "story_order": 78
+      "order": 81,
+      "story_order": 80
     },
     {
       "id": "scn-ti-opening-volley-reveals-threat-from",
@@ -1742,8 +1783,8 @@
       "refs": [
         "ti-u0022"
       ],
-      "order": 80,
-      "story_order": 79
+      "order": 82,
+      "story_order": 81
     },
     {
       "id": "scn-ti-pirates-storm-the-palisade-and",
@@ -1769,8 +1810,8 @@
       "refs": [
         "ti-u0022"
       ],
-      "order": 81,
-      "story_order": 80
+      "order": 83,
+      "story_order": 82
     },
     {
       "id": "scn-ti-cutlass-sortie-kills-three-and",
@@ -1794,8 +1835,8 @@
       "refs": [
         "ti-u0022"
       ],
-      "order": 82,
-      "story_order": 81
+      "order": 84,
+      "story_order": 83
     },
     {
       "id": "scn-ti-aftermath-joyce-dead-hunter-stunned",
@@ -1817,8 +1858,8 @@
       "refs": [
         "ti-u0022"
       ],
-      "order": 83,
-      "story_order": 82
+      "order": 85,
+      "story_order": 84
     },
     {
       "id": "scn-ti-doctor-tends-wounded-and-departs",
@@ -1841,8 +1882,8 @@
       "refs": [
         "ti-u0023"
       ],
-      "order": 84,
-      "story_order": 83
+      "order": 86,
+      "story_order": 85
     },
     {
       "id": "scn-ti-narrator-arms-himself-and-slips",
@@ -1862,8 +1903,8 @@
       "refs": [
         "ti-u0023"
       ],
-      "order": 85,
-      "story_order": 84
+      "order": 87,
+      "story_order": 86
     },
     {
       "id": "scn-ti-march-down-surf-pounded-east",
@@ -1880,8 +1921,8 @@
       "refs": [
         "ti-u0023"
       ],
-      "order": 86,
-      "story_order": 85
+      "order": 88,
+      "story_order": 87
     },
     {
       "id": "scn-ti-narrator-spies-silver-captain-flint",
@@ -1903,8 +1944,8 @@
       "refs": [
         "ti-u0023"
       ],
-      "order": 87,
-      "story_order": 86,
+      "order": 89,
+      "story_order": 88,
       "place_id": "sandy-spit"
     },
     {
@@ -1922,8 +1963,8 @@
       "refs": [
         "ti-u0023"
       ],
-      "order": 88,
-      "story_order": 87
+      "order": 90,
+      "story_order": 89
     },
     {
       "id": "scn-ti-drifting-in-the-coracle-and",
@@ -1941,8 +1982,8 @@
       "refs": [
         "ti-u0024"
       ],
-      "order": 89,
-      "story_order": 88,
+      "order": 91,
+      "story_order": 90,
       "place_id": "ben-gunns-handmade-boat"
     },
     {
@@ -1964,8 +2005,8 @@
       "refs": [
         "ti-u0024"
       ],
-      "order": 90,
-      "story_order": 89,
+      "order": 92,
+      "story_order": 91,
       "place_id": "ben-gunns-handmade-boat"
     },
     {
@@ -1988,15 +2029,15 @@
       "refs": [
         "ti-u0024"
       ],
-      "order": 91,
-      "story_order": 90,
+      "order": 93,
+      "story_order": 92,
       "place_id": "fairway"
     },
     {
       "id": "scn-ti-watchmen-wake-too-late-narrator",
       "work_id": "treasure-island",
       "unit": "u0024",
-      "title": "Watchmen Wake Too Late; Narrator Sleeps at Sea",
+      "title": "Jim sleeps in the coracle",
       "place_ids": [
         "fairway",
         "ben-gunns-handmade-boat"
@@ -2010,15 +2051,15 @@
       "refs": [
         "ti-u0024"
       ],
-      "order": 92,
-      "story_order": 91,
+      "order": 94,
+      "story_order": 93,
       "place_id": "fairway"
     },
     {
       "id": "scn-ti-waking-off-haulbowline-head-amid",
       "work_id": "treasure-island",
       "unit": "u0025",
-      "title": "Waking Off Haulbowline Head Amid Breakers and Sea Lions",
+      "title": "The coracle off Haulbowline Head among the breakers",
       "place_ids": [
         "west-coast-sea",
         "haulbowline-head",
@@ -2031,8 +2072,8 @@
       "refs": [
         "ti-u0025"
       ],
-      "order": 93,
-      "story_order": 92,
+      "order": 95,
+      "story_order": 94,
       "place_id": "west-coast-sea"
     },
     {
@@ -2052,15 +2093,15 @@
       "refs": [
         "ti-u0025"
       ],
-      "order": 94,
-      "story_order": 93,
+      "order": 96,
+      "story_order": 95,
       "place_id": "west-coast-sea"
     },
     {
       "id": "scn-ti-sighting-and-chasing-the-unsteered",
       "work_id": "treasure-island",
       "unit": "u0025",
-      "title": "Sighting and Chasing the Unsteered Hispaniola",
+      "title": "Sighting and chasing the unsteered schooner in the coracle",
       "place_ids": [
         "reach-beyond-the-cape",
         "hispaniola",
@@ -2073,8 +2114,8 @@
       "refs": [
         "ti-u0025"
       ],
-      "order": 95,
-      "story_order": 94,
+      "order": 97,
+      "story_order": 96,
       "place_id": "reach-beyond-the-cape"
     },
     {
@@ -2094,8 +2135,8 @@
       "refs": [
         "ti-u0025"
       ],
-      "order": 96,
-      "story_order": 95,
+      "order": 98,
+      "story_order": 97,
       "place_id": "coracle-on-swell"
     },
     {
@@ -2117,8 +2158,8 @@
       "refs": [
         "ti-u0026"
       ],
-      "order": 97,
-      "story_order": 96,
+      "order": 99,
+      "story_order": 98,
       "place_id": "hispaniola"
     },
     {
@@ -2137,8 +2178,8 @@
       "refs": [
         "ti-u0026"
       ],
-      "order": 98,
-      "story_order": 97,
+      "order": 100,
+      "story_order": 99,
       "place_id": "hispaniola-cabin"
     },
     {
@@ -2159,8 +2200,8 @@
       "refs": [
         "ti-u0026"
       ],
-      "order": 99,
-      "story_order": 98,
+      "order": 101,
+      "story_order": 100,
       "place_id": "hispaniola"
     },
     {
@@ -2181,8 +2222,8 @@
       "refs": [
         "ti-u0026"
       ],
-      "order": 100,
-      "story_order": 99,
+      "order": 102,
+      "story_order": 101,
       "place_id": "hispaniola"
     },
     {
@@ -2202,8 +2243,8 @@
       "refs": [
         "ti-u0027"
       ],
-      "order": 101,
-      "story_order": 100,
+      "order": 103,
+      "story_order": 102,
       "place_id": "hispaniola"
     },
     {
@@ -2224,8 +2265,8 @@
       "refs": [
         "ti-u0027"
       ],
-      "order": 102,
-      "story_order": 101,
+      "order": 104,
+      "story_order": 103,
       "place_id": "hispaniola"
     },
     {
@@ -2246,8 +2287,8 @@
       "refs": [
         "ti-u0027"
       ],
-      "order": 103,
-      "story_order": 102,
+      "order": 105,
+      "story_order": 104,
       "place_id": "hispaniola"
     },
     {
@@ -2269,8 +2310,8 @@
       "refs": [
         "ti-u0027"
       ],
-      "order": 104,
-      "story_order": 103,
+      "order": 106,
+      "story_order": 105,
       "place_id": "hispaniola"
     },
     {
@@ -2291,8 +2332,8 @@
       "refs": [
         "ti-u0027"
       ],
-      "order": 105,
-      "story_order": 104,
+      "order": 107,
+      "story_order": 106,
       "place_id": "hispaniola"
     },
     {
@@ -2312,8 +2353,8 @@
       "refs": [
         "ti-u0028"
       ],
-      "order": 106,
-      "story_order": 105,
+      "order": 108,
+      "story_order": 107,
       "place_id": "hispaniola"
     },
     {
@@ -2333,8 +2374,8 @@
       "refs": [
         "ti-u0028"
       ],
-      "order": 107,
-      "story_order": 106,
+      "order": 109,
+      "story_order": 108,
       "place_id": "hispaniola"
     },
     {
@@ -2352,8 +2393,8 @@
       "refs": [
         "ti-u0028"
       ],
-      "order": 108,
-      "story_order": 107
+      "order": 110,
+      "story_order": 109
     },
     {
       "id": "scn-ti-sneaking-into-stockade-and-captured",
@@ -2373,8 +2414,8 @@
       "refs": [
         "ti-u0028"
       ],
-      "order": 109,
-      "story_order": 108
+      "order": 111,
+      "story_order": 110
     },
     {
       "id": "scn-ti-torchlight-reveals-six-pirates-holding",
@@ -2397,8 +2438,8 @@
       "refs": [
         "ti-u0029"
       ],
-      "order": 110,
-      "story_order": 109
+      "order": 112,
+      "story_order": 111
     },
     {
       "id": "scn-ti-silver-recounts-truce-bargain-jim",
@@ -2421,8 +2462,8 @@
       "refs": [
         "ti-u0029"
       ],
-      "order": 111,
-      "story_order": 110
+      "order": 113,
+      "story_order": 112
     },
     {
       "id": "scn-ti-silver-checks-morgans-knife-and",
@@ -2445,8 +2486,8 @@
       "refs": [
         "ti-u0029"
       ],
-      "order": 112,
-      "story_order": 111
+      "order": 114,
+      "story_order": 113
     },
     {
       "id": "scn-ti-silver-strikes-secret-survival-pact",
@@ -2465,8 +2506,8 @@
       "refs": [
         "ti-u0029"
       ],
-      "order": 113,
-      "story_order": 112
+      "order": 115,
+      "story_order": 114
     },
     {
       "id": "scn-ti-conspirators-borrow-torch-and-cut",
@@ -2488,8 +2529,8 @@
       "refs": [
         "ti-u0030"
       ],
-      "order": 114,
-      "story_order": 113
+      "order": 116,
+      "story_order": 115
     },
     {
       "id": "scn-ti-deposition-black-spot-delivered-silver",
@@ -2511,8 +2552,8 @@
       "refs": [
         "ti-u0030"
       ],
-      "order": 115,
-      "story_order": 114
+      "order": 117,
+      "story_order": 116
     },
     {
       "id": "scn-ti-flints-chart-wins-silver-re",
@@ -2534,8 +2575,8 @@
       "refs": [
         "ti-u0030"
       ],
-      "order": 116,
-      "story_order": 115
+      "order": 118,
+      "story_order": 117
     },
     {
       "id": "scn-ti-merry-posted-sentinel-while-jim",
@@ -2557,8 +2598,8 @@
       "refs": [
         "ti-u0030"
       ],
-      "order": 117,
-      "story_order": 116
+      "order": 119,
+      "story_order": 118
     },
     {
       "id": "scn-ti-dr-livesey-arrives-at-dawn",
@@ -2581,8 +2622,8 @@
       "refs": [
         "ti-u0031"
       ],
-      "order": 118,
-      "story_order": 117
+      "order": 120,
+      "story_order": 119
     },
     {
       "id": "scn-ti-silver-takes-jims-parole-and",
@@ -2605,8 +2646,8 @@
       "refs": [
         "ti-u0031"
       ],
-      "order": 119,
-      "story_order": 118
+      "order": 121,
+      "story_order": 120
     },
     {
       "id": "scn-ti-parole-talk-jim-refuses-escape",
@@ -2629,8 +2670,8 @@
       "refs": [
         "ti-u0031"
       ],
-      "order": 120,
-      "story_order": 119
+      "order": 122,
+      "story_order": 121
     },
     {
       "id": "scn-ti-livesey-warns-silver-of-squalls",
@@ -2649,8 +2690,8 @@
       "refs": [
         "ti-u0031"
       ],
-      "order": 121,
-      "story_order": 120
+      "order": 123,
+      "story_order": 122
     },
     {
       "id": "scn-ti-wasteful-breakfast-and-silvers-double",
@@ -2672,8 +2713,8 @@
       "refs": [
         "ti-u0032"
       ],
-      "order": 122,
-      "story_order": 121
+      "order": 124,
+      "story_order": 123
     },
     {
       "id": "scn-ti-rowing-across-anchorage-and-reading",
@@ -2695,8 +2736,8 @@
       "refs": [
         "ti-u0032"
       ],
-      "order": 123,
-      "story_order": 122
+      "order": 125,
+      "story_order": 124
     },
     {
       "id": "scn-ti-fragrant-climb-uphill-and-discovery",
@@ -2718,8 +2759,8 @@
       "refs": [
         "ti-u0032"
       ],
-      "order": 124,
-      "story_order": 123
+      "order": 126,
+      "story_order": 125
     },
     {
       "id": "scn-ti-rest-at-plateau-brow-and",
@@ -2740,8 +2781,8 @@
       "refs": [
         "ti-u0033"
       ],
-      "order": 125,
-      "story_order": 124
+      "order": 127,
+      "story_order": 126
     },
     {
       "id": "scn-ti-silver-names-ben-gunn-and",
@@ -2762,8 +2803,8 @@
       "refs": [
         "ti-u0033"
       ],
-      "order": 126,
-      "story_order": 125
+      "order": 128,
+      "story_order": 127
     },
     {
       "id": "scn-ti-gold-fever-to-the-third",
@@ -2784,8 +2825,8 @@
       "refs": [
         "ti-u0033"
       ],
-      "order": 127,
-      "story_order": 126
+      "order": 129,
+      "story_order": 128
     },
     {
       "id": "scn-ti-mutiny-at-the-empty-pit",
@@ -2809,8 +2850,8 @@
       "refs": [
         "ti-u0034"
       ],
-      "order": 128,
-      "story_order": 127
+      "order": 130,
+      "story_order": 129
     },
     {
       "id": "scn-ti-heading-off-the-boats-and",
@@ -2831,8 +2872,8 @@
       "refs": [
         "ti-u0034"
       ],
-      "order": 129,
-      "story_order": 128
+      "order": 131,
+      "story_order": 130
     },
     {
       "id": "scn-ti-rowing-to-north-inlet-securing",
@@ -2840,7 +2881,8 @@
       "unit": "u0034",
       "title": "Rowing to North Inlet, Securing Ship, and Rum Cove",
       "place_ids": [
-        "north-inlet"
+        "north-inlet",
+        "rum-cove"
       ],
       "entity_ids": [
         "jim-hawkins",
@@ -2854,8 +2896,9 @@
       "refs": [
         "ti-u0034"
       ],
-      "order": 130,
-      "story_order": 129
+      "order": 132,
+      "story_order": 131,
+      "place_id": "north-inlet"
     },
     {
       "id": "scn-ti-reunion-in-ben-gunns-cave",
@@ -2877,8 +2920,8 @@
       "refs": [
         "ti-u0034"
       ],
-      "order": 131,
-      "story_order": 130
+      "order": 133,
+      "story_order": 132
     },
     {
       "id": "scn-ti-loading-gold-and-third-night",
@@ -2901,8 +2944,8 @@
       "refs": [
         "ti-u0035"
       ],
-      "order": 132,
-      "story_order": 131
+      "order": 134,
+      "story_order": 133
     },
     {
       "id": "scn-ti-weighing-anchor-past-pleading-marooned",
@@ -2927,8 +2970,8 @@
       "refs": [
         "ti-u0035"
       ],
-      "order": 133,
-      "story_order": 132,
+      "order": 135,
+      "story_order": 134,
       "place_id": "hispaniola"
     },
     {
@@ -2953,8 +2996,8 @@
       "refs": [
         "ti-u0035"
       ],
-      "order": 134,
-      "story_order": 133
+      "order": 136,
+      "story_order": 135
     },
     {
       "id": "scn-ti-return-to-bristol-and-after",
@@ -2976,8 +3019,8 @@
       "refs": [
         "ti-u0035"
       ],
-      "order": 135,
-      "story_order": 134
+      "order": 137,
+      "story_order": 136
     }
   ]
 }
