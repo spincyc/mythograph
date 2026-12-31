@@ -65,6 +65,19 @@ The new ground uses local distances. On Urth the half league below the Vincula a
 
 The reader finds at least one map mark for all 58 overview events. Of the 1,721 events, 1,686 have place IDs, 785 match a named marker directly, and 710 more match through a containing place. Of the 191 located events left without a map target, 54 are aboard Horn’s sloop, the *Wavelily* or the *Samru*. A vessel needs the position of that leg of its voyage. A permanent mark would mislead. Thirty-five other events have no matching canonical place, including editorial notes and descriptions of places that the speaker never visits.
 
+#### Why eight came back, and where to start
+
+The maps now agree with one another. What was still wrong is mostly where people go on them: of the seventeen faults that mislead, ten are a stop on the wrong mark or a leg that leaves the wrong way, and two a milestone that points to the wrong place. The plates were not to blame. The sources folded several places into one stop, and said “north” in a sentence that no check read. `check-journeys.js` now reads both ([the rules](sources.md#stops-legs-and-milestones)). So start in the sources, not at the plates:
+
+1. `check-journeys.js --group solar-cycle --facts`: 42 ways told only in words. On eight of them a plate seems to go the other way, among them Gaon to its front line, New Viron to the floating plain, Stone Town to Thrax and Orchid’s house to the Orilla. Then 24 milestones that leave the map dark.
+2. The same without `--facts`: 89 marks where somebody who carries the volume acts and the journey goes by, such as the fortress in *Shadow* 28 to 31. Each becomes a stop, or is written into `passes`.
+3. Endroad: `godlings-bridge` lies a league away and is filed inside `endroad`, so the reader shows the arrival at the bridge. Look for other places filed inside what they are only near.
+4. Then lay the ground again where a new bearing moves it, draw the seven spatial sheets and the timeline, walk each main journey with `--walk`, and have all eight judged by new judges.
+
+`$CORPUS/tools/dag.py` runs the ground and the clock check for a job and not yet this one: add it to the jobs `source`, `draw` and `judge`. Until then run it by hand. An accept is refused without it.
+
+Until the last of the eight is accepted, the gate fails for the whole site. Its last good edition is of 30 December. `make check` stops at the verdicts, before the tests, so run `make test` by itself as well: a heading that had changed on the timeline and not in `data/comparisons.json`, and a stale depth audit, stayed unseen this way.
+
 #### The independent readings
 
 All eight new rounds returned their plates, five to drawing and three to sources. The genealogy did not change. The seven spatial sheets passed 9,104 comparisons. All 1,721 events passed the clock check. Neither check can tell that an arrow went through the wrong gate or that two visits were given a single pin. Each judge saw the three styles, enlarged quarters, the paired reader and selected routes or events on desktop and phone. Static captures leave hover and some filters unverified. The complete findings are in the last round of each linked verdict. Start from these returns in the next iteration. Leave the earlier edition on the site.
@@ -99,7 +112,8 @@ Desktop zoom reached 58, 303 and 1,721 events at 1×, 1.6× and 2.8×. At phone 
 
 - `coldfire`: a reviewer found distances that contradict one another, and nobody has checked that yet.
 - `malazan`: many places stand on the maps as certain although no record says where they lie: `check-ground.js --group malazan`.
-- City plans: no tool sees a journey that crosses a river or a wall. A passage by magic is a dotted line right across the land, also through what lies between.
+- `wizard-knight`, `coldfire`, `dracula`, `war-worlds`, `pirate-freedom`: accepted before their journeys were checked. `check-journeys.js` lists what each still has open. The road from Kingsdoom to the Mountain of Fire is told as south and drawn north.
+- City plans: no tool sees a journey that crosses a river or a wall. Walk it: `check-journeys.js --walk SHEET`. A passage by magic is a dotted line right across the land, also through what lies between.
 - Tales told of an earlier time stand on the timelines without a mark.
 
 Detailed private execution checklist (including `$CORPUS` claim counts, Storage Plan `#7` retrofit, and weak-agent DAG guardrails) lives in `$CORPUS/docs/handoff.md`.
@@ -117,13 +131,14 @@ Detailed private execution checklist (including `$CORPUS` claim counts, Storage 
 
 ## Environment notes
 
-- `tests/review.test.js` (`preview.py` browser screenshot tests, 2 tests) requires the Python `playwright` package, which is not installed in the sandbox environment. All live browser QA in this environment runs directly against headless `/usr/bin/chromium` via CDP (`tools/world.ChromiumCDP`).
+- The browser part of `make verify` and two tests of `tests/review.test.js` need the Python packages of `requirements.txt`. Where they are missing the tests skip themselves and `make verify` stops. Put them into an environment of their own and name it: `python3 -m venv .scratch/py && .scratch/py/bin/pip install -r requirements.txt`, then `make verify PYTHON=.scratch/py/bin/python`. From 30 December every run on GitHub failed in this part, on a test that pressed a key while the filter of the library had the cursor, and nobody saw it. All live browser QA in this environment runs directly against headless `/usr/bin/chromium` via CDP (`tools/world.ChromiumCDP`).
 
 ## What we learned, and it is easy to forget
 
+- **A map can be right and still send people the wrong way.** Places, stops and legs are three things. Check all three.
 - **Look at the picture before you believe the numbers.** `review.js` said “0 to fix” of every sheet that a judge returned.
 - **Base maps and architectural cutaways stay strictly reference-only at rest.** Draw only coastlines, relief, water, roads, walls, streets, architectural structure, and reference names on Tier 2 plates; layer world phenomena via toggleable `geography.overlays[]` and character paths via `books[].routes` / `character_groups`.
-- **Timelines come first and link 100% to places.** Every Tier 1 timeline uses explicit 2D multi-axis projections with 3-tier semantic zoom and `place_ids[]` on every event so side-by-side reader view syncs with Tier 2 maps.
+- **Timelines come first in a new set and link every located event to its place.** Every Tier 1 timeline uses explicit 2D multi-axis projections with 3-tier semantic zoom and `place_ids[]` so side-by-side reader view syncs with Tier 2 maps.
 - **No speculative visuals.** Keep `epistemic_threads`, `hypotheses`, and `riddles` archival in `sources/<group>/structures.json`; never admit them onto visual sheets.
 - **Keep `sources/registry.json` metadata complete (`subject`, `title`, `author`).** `tools/site-books.js` keys `data/site.json` `limited` notices by `registry.groups[group].title`.
 - **Sort `present_ids` alphabetically in generated sheet JSON.** Unsorted kebab-case ID arrays can accidentally match glossary or dramatis-personae word runs in `check_leakage.py`.

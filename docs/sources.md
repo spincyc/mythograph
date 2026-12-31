@@ -54,6 +54,18 @@ Nothing here may hold a coordinate, a colour, a path or a size, also not in `ext
 
 A heading or legend that is printed on a map and is no name of a place stands in `wording.captions` of its sheet, such as `title-far-shore`. `wording.volumes` says which volume first tells each caption, and `wording.tells` which record it speaks of, so that a click opens the stop, the place or the note: `{ "one-night": "wk-k-disiri-manhood" }`.
 
+### Stops, legs and milestones
+
+A plate can have every place right and still send somebody through the wrong gate. The pins, the arrows and the light on the map beside a timeline come from the records alone, so these must say it:
+
+- **One stop, one place.** Where a plate marks two places, a visit to both is two visits, however short the chapter. A visit that covers a fortress, a cell and a scaffold shows only the first.
+- **The stop is where they stand.** What is only seen from there, told of or dreamed is no stop. Someone who crosses a river or a wall stops at the bridge, the ferry or the gate, not at the river or the wall. If they swim, the stop is the bank they reach.
+- **A way that the book names is a bearing.** “Six weeks coasting north” in a connection holds no plate to anything. Write it in `geography.bearings` too.
+- **`within_id` is what encloses a place,** never what it is near or on the way to. The reader takes a stop in the house and one in its room for the same place, and the checks do not compare the two.
+- **A milestone names the places of what it covers.** Its scene has them all in `place_ids`, the main one in `place_id`.
+
+`check-journeys.js --group G --facts` finds loose ways and dark milestones, and `--sheet` the stops that a plate lacks. It cannot see a stop on the wrong mark: walk the journey with `--walk SHEET`. Where a traveller acts and a stop would be false, as in a dream, a memory or the room where the tale is written down, the journey says so: `"passes": [{ "place_id": "the-nab", "why": "Edgar lies ill at the Grange and only hears of it" }]`. At most one for every four stops, or three.
+
 ### Exceptions
 
 Books break rules. A man may be his own ancestor, and an owner may lose a ring that turns up with a stranger. The record then gives the reason in `allow`:
@@ -71,6 +83,9 @@ Books break rules. A man may be his own ancestor, and an owner may lose a ring t
 | `parents` | a union or tie | a second set of birth parents, or a child who is his own ancestor |
 | `told` | most records | [a place of its own](#where-a-thing-is-told), where the citations give the wrong one |
 | `order` | an event or a visit | a step back in time: a clock that runs back, or a visit whose scene happens before the last one |
+| `covers` | a milestone | a time outside that of the events it sums up |
+| `where` | a milestone | a place of what it covers that its scene leaves out |
+| `course` | a connection | a way in its words that is no bearing of the two places |
 | `cites` | most records | more than six cited chapters of which the locator names fewer than half |
 
 A reason has at least four words and fits one case. The checker refuses an `allow` that nothing needs, and one reason given to more than three records. The names and figures of the record do not count, so a pasted sentence stays one reason with another name in it. Exceptions are rare: under one rule at most five, or one in ten of the records that could have it. For `join` six in ten may, and for `cites` three in twenty. If you need more, the facts are wrong. The checker prints how many there are.
@@ -151,11 +166,12 @@ shared: name ids
 
 itineraries.json: version itineraries
 itinerary: id work_id traveler_ids lead_id? group_id? group_label? certainty? name aliases? role
-    major? time? note? refs? visits
+    major? time? note? refs? passes? visits
     # id: The volume, a slash, and a key.
     # lead_id: Whose journey it is when two travel.
     # group_id: Faction, company, or character-group entity id for per-character-group maps.
     # group_label: Plain name of the traveling group or faction when grouping routes across characters.
+    # passes: Marked places where a traveller acts and the journey has no stop, each with its reason: a dream, a memory, the room where the tale is written down.
 visit: id seq work_id? place_id theater_id? scene_id? label locator note refs links? break?
     certainty? witness? allow?
     # work_id: Only where another volume tells this visit.
@@ -336,7 +352,7 @@ The reader once had a control, “I have read up to…”, that hid later volume
 
 It warns when an event falls outside the life of someone who is there, since that may be a ghost. It prints how many things it looked at. If it looked at none, it fails.
 
-It cannot know whether a note is true. `claims.py` does that, below. Whether the plates agree with the book and with one another is asked by `tools/check-ground.js` and `tools/check-clock.js`.
+It cannot know whether a note is true. `claims.py` does that, below. Whether the plates agree with the book and with one another is asked by `tools/check-ground.js`, `tools/check-clock.js` and `tools/check-journeys.js`.
 
 ## Where the facts come from
 

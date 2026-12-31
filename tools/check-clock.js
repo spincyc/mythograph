@@ -16,6 +16,7 @@ const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { readStage } = require("../engine/spec");
 const { SOURCES_DIR, loadRegistry, loadSourceGroup } = require("./kit/source");
+const { isTimeline } = require("./kit/journeys");
 const known = require("./review/known");
 
 const DATA = path.resolve(__dirname, "../data");
@@ -24,8 +25,7 @@ const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 const some = (list, n = 4) => list.slice(0, n).join("; ") + (list.length > n ? "; …" : "");
 const total = (list) => list.reduce((n, f) => n + f.n, 0);
 // Standalone locators are not dates. A date may still cite the part in parentheses.
-const CHAPTER = /^\s*(?:(?:\S+\s+)?(?:Ch(?:apters?|s)?\.?|Bk\.?|Vol\.?)\s*(?:\d|[IVXLC]+\b)|Appendix\s*$)/i;
-const isTimeline = (view) => view.tier === "timeline" || /timeline/.test(view.recommended_form || "");
+const CHAPTER = /^\s*(?:(?:\S+\s+)?(?:[Cc]h(?:apters?|s)?\.?|[Bb]k\.?|[Vv]ol\.?)\s*(?:\d|[IVXLC]+\b)|[Aa]ppendix\s*$)/;
 
 /** The clock itself: [{ kind, n, text }] */
 function clockFaults(g) {

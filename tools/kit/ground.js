@@ -83,6 +83,16 @@ function nested(places, a, b) {
   return inside(a, b) || inside(b, a);
 }
 
+// "Sails north", "due west", "southwards". Not "from the north", where a wind comes from, not "north of
+// the wall", which says where a thing lies, not "the west bank" or "a north wind", and no names: "West Indies".
+const POINT = "(?:north|south)(?:-?(?:north|south))?(?:-?(?:east|west))?|(?:east|west)(?:-(?:north|south)-?(?:east|west))?";
+const COURSE = new RegExp(`(?<![\\p{L}-])(?<!\\bfrom )(?<!(?<!\\b(?:to|towards?) )\\bthe )(${POINT})(?:wards?)?(?![\\p{L}-])(?! (?:of|winds?|gales?|breezes?|storms?|sides?|banks?|coasts?|shores?|bays?|ends?|edges?|walls?|gates?|wings?|roads?|doors?|towers?|poles?|windows?|slopes?|face)\\b)`, "gu");
+
+/** The ways that a sentence says somebody goes, as keys of WAY: "coasting north, then southwest" gives N and SW. */
+function coursesIn(text) {
+  return [...new Set([...String(text || "").matchAll(COURSE)].map(([, said]) => /(north|south)-?(east|west)$/.exec(said)?.slice(1) || [said.split("-").at(-1)]).map((parts) => parts.map((w) => w[0].toUpperCase()).join("")))];
+}
+
 const fileOf = (group, root = path.join(__dirname, "..", "generators")) => path.join(root, group, "ground.json");
 
 /** The grounds of a group by theater, or null when nobody has laid one yet. */
@@ -126,4 +136,4 @@ function onSection(at, { across, x: [left, end], ids, even = 0 }) {
   }));
 }
 
-module.exports = { WAY, LIMIT, against, angle, axesFaults, fileOf, kindOf, loadGround, nested, onPlan, onSection, reachOf, step };
+module.exports = { WAY, LIMIT, against, angle, axesFaults, coursesIn, fileOf, kindOf, loadGround, nested, onPlan, onSection, reachOf, step };

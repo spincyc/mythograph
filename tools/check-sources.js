@@ -22,6 +22,7 @@ const { loadSchemas, outline } = require("./kit/schema");
 const { EVENT_SIGN } = require("./kit/timeline");
 const { sources: validateSources } = require("../engine/geography");
 const { WAY, angle, nested } = require("./kit/ground");
+const J = require("./kit/journeys");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const MIN_COVERAGE = 0.95;
@@ -56,9 +57,11 @@ function makeExceptions(report) {
     return [first, ...rest.filter((w) => !/^\p{Lu}/u.test(w))].flatMap((w) => flat(w).match(/[\p{L}\d]+/gu) || []).filter((w) => !/\d/.test(w) && !own.has(w)).join(" ");
   };
   return {
+    /** The rule bites here. What it finds is told by another checker, and a reason for it is in place. */
+    need(record, rule) { needed.set(record, (needed.get(record) || new Set()).add(rule)); },
     /** Fail, unless the record gives a reason under this rule. */
     fail(record, rule, problem) {
-      needed.set(record, (needed.get(record) || new Set()).add(rule));
+      this.need(record, rule);
       if (!record.allow?.[rule]) report.fail(`${problem}; mend it, or say why in allow.${rule}`);
     },
     close(g) {
@@ -229,6 +232,28 @@ function checkBearings(g, report) {
     }
     pairs.set(key, [...(pairs.get(key) || []), { b, back }]);
   }
+}
+
+// ---- who goes where ---------------------------------------------------------------
+
+/** The written exceptions to tools/check-clock.js and tools/check-journeys.js, which hold the plates. */
+function checkJourneys(g, report, except) {
+  for (const e of g.chronology.events) if (e.covers || e.major) except.need(e, "covers");
+  for (const { c } of J.looseCourses(g)) except.need(c, "course");
+  for (const { e } of J.lostMilestones(g)) except.need(e, "where");
+  const acts = J.stage(g), said = new Map();
+  for (const it of g.itineraries.itineraries) {
+    if (!it.passes) continue;
+    const label = `itineraries ${it.id}`, room = Math.max(3, Math.floor(it.visits.length / 4)), where = J.scenesOf(g, it, acts).map((e) => J.mainPlace(g, e));
+    if (it.passes.length > room) report.fail(`${label}: passes by ${it.passes.length} places, and a journey of ${it.visits.length} stops may pass by ${room}; make them stops`);
+    for (const { place_id, why } of it.passes) {
+      if (it.visits.some((v) => v.place_id === place_id)) report.fail(`${label}: passes by ${place_id}, where it has a stop; take one of them out`);
+      else if (!where.some((id) => J.around(g.byId.places, id).includes(place_id))) report.fail(`${label}: passes by ${place_id}, where nobody of this journey acts; take it out`);
+      if (wordsIn(why) < REASON_WORDS) report.fail(`${label}: passes by ${place_id} because ${JSON.stringify(why)}, which is no reason`);
+      said.set(flat(why), [...(said.get(flat(why)) || []), it.id]);
+    }
+  }
+  for (const [why, ids] of said) if (ids.length > REASON_USES) report.fail(`${ids.length} journeys pass by a place for the one reason ${JSON.stringify(why.slice(0, 80))}; each needs its own`);
 }
 
 // ---- people, places and things ---------------------------------------------------
@@ -998,6 +1023,7 @@ function validateSeparatedGroup(group, entry, opts) {
   const sound = !errors.length;
   if (sound) {
     checkBearings(g, report);
+    checkJourneys(g, report, except);
     checkFamily(g, except);
     checkStage(g, docs, report, except);
     checkCustody(g, except);

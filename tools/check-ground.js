@@ -19,6 +19,7 @@ const { parseArgs } = require("node:util");
 const { readStage } = require("../engine/spec");
 const { SOURCES_DIR, loadRegistry, loadSourceGroup } = require("./kit/source");
 const G = require("./kit/ground");
+const { around, isTimeline } = require("./kit/journeys");
 
 const known = require("./review/known");
 
@@ -289,11 +290,16 @@ function held(sheet, options = {}) {
   return check(group, options).sheets[sheet] || [];
 }
 
-/** The other plates of the group that show places of this one, with how many. */
+/** The other plates of the group that show places of this one, with how many. A timeline stands beside every map that its events light up. */
 function siblings(sheet, options = {}) {
   let group;
   try { group = groupOf(sheet, options); } catch { return []; }
   const source = loadSourceGroup(group, { sourcesDir: options.sourcesDir }), drawn = (id) => fs.existsSync(path.join(options.dataDir || DATA, id, "map.json")) && readStage(path.join(options.dataDir || DATA, id)) !== "off";
+  if (source.sheets[sheet] && isTimeline(source.sheets[sheet])) {
+    const where = new Set(source.chronology.events.flatMap((e) => source.byId.scenes.get(e.scene_id)?.place_ids || e.place_ids || []));
+    return Object.values(source.sheets).filter((v) => spatial(v) && drawn(v.sheet_id)).map((v) => plate(source, v, options.dataDir || DATA)).filter(Boolean)
+      .map((p) => ({ sheet: p.id, places: new Set([...where].map((id) => around(source.byId.places, id).find((x) => p.at[x])).filter(Boolean)).size })).filter((s) => s.places);
+  }
   return [...sharing(source)].flatMap(([two, ids]) => { const [a, b] = two.split(" "), o = a === sheet ? b : b === sheet ? a : null; return o && drawn(o) ? [{ sheet: o, places: ids.length }] : []; });
 }
 
@@ -329,4 +335,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
-module.exports = { check, draft, held, sharing, siblings, tally };
+module.exports = { check, draft, groupOf, held, plate, sharing, siblings, spatial, tally };

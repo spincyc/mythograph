@@ -108,7 +108,7 @@ function changedSince(sheet, before, after, full) {
 // alone can be beautiful and true and still put a village on the wrong side of the town.
 const ALIKE = {
   siblings: (sheet, dataDir) => require("./check-ground").siblings(sheet, { dataDir }),
-  held: (sheet, dataDir) => [...require("./check-ground").held(sheet, { dataDir }), ...require("./check-clock").held(sheet, { dataDir })],
+  held: (sheet, dataDir) => ["./check-ground", "./check-clock", "./check-journeys"].flatMap((tool) => require(tool).held(sheet, { dataDir })),
 };
 
 const mean = scores => SCORES.reduce((n, k) => n + scores[k], 0) / SCORES.length;

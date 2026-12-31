@@ -82,6 +82,27 @@
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
         },
+        "passes": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Marked places where a traveller acts and the journey has no stop, each with its reason: a dream, a memory, the room where the tale is written down.",
+          "items": {
+            "type": "object",
+            "required": [
+              "place_id",
+              "why"
+            ],
+            "properties": {
+              "place_id": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "why": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "visits": {
           "type": "array",
           "items": {

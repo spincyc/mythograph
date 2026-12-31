@@ -1,4 +1,4 @@
-// One ground and one clock: tools/kit/ground.js, tools/check-ground.js, tools/check-clock.js.
+// One ground and one clock: tools/kit/ground.js, tools/check-ground.js, tools/check-clock.js, tools/check-journeys.js.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -8,6 +8,8 @@ const { spawnSync } = require("node:child_process");
 const G = require("../tools/kit/ground");
 const { check, draft, siblings } = require("../tools/check-ground");
 const clock = require("../tools/check-clock");
+const journeys = require("../tools/check-journeys");
+const { checkSources } = require("../tools/check-sources");
 const known = require("../tools/review/known");
 
 const root = path.resolve(__dirname, "..");
@@ -71,6 +73,7 @@ test("two plates of one ground that disagree are found, and the plan leads", (t)
   d.view(moors, (v) => { v.axes = { across: "none", down: "depth", says: "line", why: "It is only a picture of the heights" }; });
   assert.ok(kinds(run().sheets[moors]).includes("Direction denied"));
   assert.deepEqual(siblings(map, d.at).map((s) => s.sheet), [moors]);
+  assert.ok(siblings("wuthering-heights-timeline", d.at).some((s) => s.sheet === map && s.places > 3), "a timeline is judged beside the maps that its events light up");
 
   // From one ground both come out right.
   d.view(moors, (v) => { v.axes = CUT; v.wording = { ...v.wording, captions: { ...v.wording?.captions, line: "Cut from west to east, looking north" } }; });
@@ -155,11 +158,61 @@ test("the clock says what it measures, and no ruler holds a date of its own", (t
     c.events[4].calendar_date = "Childhood in Bristol";
     c.events[5].calendar_date = "Appendix";
     c.events[6].calendar_date = "Three years later (Appendix)";
+    c.events[7].calendar_date = "A chill morning";
   });
   assert.ok(kinds(run().clock).includes("Chapter for a date"));
   assert.equal(run().clock.find((f) => f.kind === "Chapter for a date").n, 2);
   d.source("chronology", (c) => { c.spans = [{ id: "span-test", label: "A year", t0: c.events[0].t, t1: c.events[9].t, kind: "era", locator: "Ch. 1", refs: [ref], track_id: c.tracks[0].id, work_ids: ["treasure-island"] }]; });
   assert.ok(kinds(run().clock).includes("Span without a duration"));
+});
+
+test("a way is read from the words of the book, and a wind or a name is none", () => {
+  const ways = { "Six weeks coasting north then straight out to sea": "N", "Overnight gale southwest plus calm drift": "SW", "almost due west": "W", "rides to the north": "N", "a brisk north-northeast run": "NE", "southwards, then east": "S,E",
+    "a north wind": "", "from the north": "", "north of the Wall": "", "the west bank": "", "bound for the West Indies": "", "over West Hill": "", "northern bay": "" };
+  for (const [words, way] of Object.entries(ways)) assert.equal(G.coursesIn(words).join(","), way, words);
+});
+
+test("a journey stops where its traveller acts, or says why it goes by", (t) => {
+  const group = "wuthering-heights", id = `${group}/edgar-linton`, d = desk(t, group), map = "wuthering-heights-map", stops = () => (journeys.held(map, d.at)[0]?.list || []).filter((l) => l.startsWith(id));
+  const wrong = () => checkSources({ group, sourcesDir: d.at.sourcesDir, facts: true }).errors.filter((e) => /passes by/.test(e));
+  const passes = (list) => d.source("itineraries", (i) => { i.itineraries.find((x) => x.id === id).passes = list; });
+  assert.match(stops()[0], /the-nab \(Terrified Linton/);
+  assert.equal(journeys.held("wuthering-heights-timeline", d.at).length, 0, "a timeline has no journeys");
+  passes([{ place_id: "the-nab", why: "Edgar lies ill at the Grange and only hears of it" }]);
+  assert.deepEqual(stops(), []);
+  assert.deepEqual(wrong(), []);
+  passes([{ place_id: "the-nab", why: "not needed" }]); assert.match(wrong()[0], /is no reason/);
+  passes([{ place_id: "sand-pillar-guidepost", why: "The child stands there and nobody of this journey" }]); assert.match(wrong()[0], /where nobody of this journey acts/);
+  let at;
+  d.source("itineraries", (i) => { const it = i.itineraries.find((x) => x.id === id); at = it.visits[0].place_id; it.passes = [{ place_id: at, why: "It is a stop of this very journey" }]; });
+  assert.match(wrong()[0], /where it has a stop/);
+});
+
+test("a way that only words tell is found, and so is a milestone that leaves the map dark", (t) => {
+  const group = "wuthering-heights", d = desk(t, group), run = () => journeys.check(group, d.at), of = (kind) => run().facts.find((f) => f.kind === kind), ref = Object.keys(read(path.join(d.at.sourcesDir, group, "citations.json")).sources)[0];
+  assert.deepEqual(run().facts, []);
+  d.source("geography", (g) => { g.connections.find((c) => c.id === "conn-wh-crags").duration_or_distance = "A mile and a half due north"; });
+  assert.match(of("Course in words only").list[0], /wuthering-heights to penistone-crags/);
+  d.source("geography", (g) => { g.bearings = [{ id: "brg-crags", from_id: "penistone-crags", to_id: "wuthering-heights", bearing: "S", locator: "Ch. 11", refs: [ref] }]; });
+  assert.equal(of("Course in words only"), undefined, "a bearing of the two holds the plates from now on");
+  d.source("geography", (g) => { delete g.bearings; g.connections.find((c) => c.id === "conn-wh-crags").allow = { course: "The letter means the wind and not the road" }; });
+  assert.equal(of("Course in words only"), undefined);
+  assert.ok(!checkSources({ group, sourcesDir: d.at.sourcesDir, facts: true }).errors.some((e) => /excuses nothing/.test(e)), "the reason is known to be needed");
+  let sum;
+  d.source("chronology", (c) => { const far = c.events.find((e) => e.name.startsWith("Terrified Linton")); sum = c.events.find((e) => e.id !== far.id && e.scene_id !== far.scene_id && e.place_ids?.every((p) => p !== "the-nab") !== false); sum.covers = [far.id]; });
+  assert.match(of("Milestone elsewhere").list[0], /the-nab/);
+  assert.ok(journeys.held("wuthering-heights-timeline", d.at).some((f) => f.kind === "Milestone elsewhere"), "its timeline is held to it");
+  for (const s of ["wuthering-heights-map", "wuthering-heights-moors", "wuthering-heights-house"]) fs.rmSync(path.join(d.at.dataDir, s), { recursive: true });
+  d.source("geography", (g) => { delete g.connections.find((c) => c.id === "conn-wh-crags").allow; });
+  assert.deepEqual(kinds(run().facts), ["Course in words only", "Milestone elsewhere"], "a book is held to it before its plates are drawn");
+});
+
+test("a journey is read off the plate leg by leg, beside the words of the book", () => {
+  const out = journeys.walk("wuthering-heights-map", { of: "wuthering-heights/heathcliff" });
+  assert.match(out, /^\nwuthering-heights\/heathcliff · /);
+  assert.match(out, /\n {4}2 {2}\S/);
+  assert.throws(() => journeys.walk("wuthering-heights-timeline"), /no map, plan or cutaway/);
+  assert.throws(() => journeys.walk("wuthering-heights-map", { of: "nobody" }), /is no main journey/);
 });
 
 test("an older sheet may be behind, a new one may not, and nobody joins the list", (t) => {

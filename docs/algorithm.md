@@ -84,11 +84,11 @@ A new helper starts with `$CORPUS/docs/research-guide.md`. It gives five steps t
 | research | 0 · Ingest | `$CORPUS/books/<group>/<work>/` | `verify_ingest.py` | a tool |
 | | 1 · Read | `$CORPUS/units/<group>/<work>/<unit>.json` | `check_units.py` | any |
 | | 2 · Resolve | `$CORPUS/registry/<group>/` | `check_registry.py` | careful |
-| | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py`, `compass.py`, `check-clock.js --facts` | careful; questions from outside the book: any |
+| | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py`, `compass.py`, `check-clock.js --facts`, `check-journeys.js --facts` | careful; questions from outside the book: any |
 | picture | 4 · Choose | `sources/<group>/fitness.json` and `sheets/*.json` | `check-fitness.js` | eyes |
-| | 5 · Draw | `tools/generators/<group>/ground.json`, then `data/<sheet>/` | `check.js`, `review.js`, `check-ground.js`, `check-clock.js` | eyes |
+| | 5 · Draw | `tools/generators/<group>/ground.json`, then `data/<sheet>/` | `check.js`, `review.js`, `check-ground.js`, `check-clock.js`, `check-journeys.js` | eyes |
 | | 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` | eyes |
-| | 7 · Publish | the registers and the library | `make check`, `check_leakage.py` | a tool |
+| | 7 · Publish | the registers and the library | `make verify`, `check_leakage.py` | a tool |
 
 ### One job at a time
 
@@ -150,6 +150,7 @@ Write the public facts, in plain original prose, with no trace of how anything i
 - Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It goes one question at a time. `look.py ask` puts the question, `look.py answer` stores the finding in `research.json` with its citations, and refuses an answer that rests on one page that only repeats others. An honest “not found”, with what was searched, is an answer too. A finding never replaces what the book says. If they differ, say so in the note.
 - **Where places lie.** The readers noted which place lies north of, above or how far from which. `compass.py --write --by NAME` carries what they agree on into `geography.bearings`, one record for two places. Where the book says both ways, somebody reads the paragraphs and decides. A relation that stays in a sentence, as in `spatial_clues`, holds no plate to anything.
 - **What the clock counts.** Each era says in `clock` whether a step of `t` is a year, a day, an hour, or only the next thing that happens. A milestone that sums up finer scenes names them in `covers` and stands among them, so that one happening is not told at two times. `check-clock.js --facts` looks.
+- **Who goes where.** Each main journey stops wherever its traveller acts, and at the right gate: see [stops, legs and milestones](sources.md#stops-legs-and-milestones). `check-journeys.js --group G --facts` must be clean before anything is drawn. A wrong stop is mended here, never on the plate.
 - Never write twelve or more words in a row from a book in copyright.
 
 ### 4 · Choose
@@ -180,7 +181,7 @@ Write the drawing code in Mythograph’s unified archival museum-print visual sy
 - Start from the shared builders in [the drawing kit](kit.md) and the shared stock styles in [docs/styles.md](styles.md). Hand placement is for clear archival composition, not for bespoke per-book over-theming or repairing what the kit should do. If the kit cannot do it, improve the kit.
 - Work from large to small. Before any detail, the hierarchy, axes, masses, and print legibility must read clearly at framed-print distance (A3/A2/A1/24×36).
 - A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, journeys follow the roads that are drawn, zero speculative items or hypotheses appear on the sheet, and base plates (`land`, `city`, `stars`, and clean architectural `elevation` cutaways) stay strictly reference-only at rest with dynamic `geography.overlays[]` and `books[].routes`.
-- `check-ground.js --sheet` holds a map, plan or cutaway against the bearings and distances of the book, the ground and its siblings, and `check-clock.js --sheet` a timeline against its clock. Both must be clean. `compass.py --sheet` shows every note of the readers behind them with its paragraph, and `--missing` lists the places the story visits and no map shows.
+- `check-ground.js --sheet` holds a map, plan or cutaway against the bearings and distances of the book, the ground and its siblings, `check-clock.js --sheet` a timeline against its clock, and `check-journeys.js --sheet` the stops of its main journeys against the scenes. All must be clean. `compass.py --sheet` shows every note of the readers behind them with its paragraph, and `--missing` lists the places the story visits and no map shows.
 - `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them across every stock style and in side-by-side timeline + map pairing.
 
 ### 6 · Judge
@@ -188,7 +189,8 @@ Write the drawing code in Mythograph’s unified archival museum-print visual sy
 Someone who did not draw the sheet looks at the pictures against the museum-print standard and says what is wrong.
 
 - The judge sees the pictures across all stock styles, the sheet’s question, and the unified museum-print standard ([docs/briefs/README.md](briefs/README.md#what-good-looks-like)). Not the code, not the author’s reasons, not earlier verdicts.
-- They look at the sheet beside each sibling that shows the same places, and say of each whether the two agree. `check-verdicts.js --blank` lists them, and refuses an accept while one is unanswered or contradicts, or while `check-ground.js` or `check-clock.js` finds a fault.
+- They look at the sheet beside each sibling that shows the same places, and say of each whether the two agree. `check-verdicts.js --blank` lists them, and refuses an accept while one is unanswered or contradicts, or while `check-ground.js`, `check-clock.js` or `check-journeys.js` finds a fault.
+- They walk every main journey with the book open, stop by stop: `check-journeys.js --walk SHEET` prints each leg as the plate has it beside the words of the book. No tool sees which gate, which bank or which side of a wall. In the last review of a whole book, ten of the seventeen faults that misled were of this kind.
 - They answer the inspection questions in [the craft guide](briefs/README.md#6-look-and-write-down-what-is-wrong) and score composition, craft, legibility and insight out of 10. The bar is a museum-grade archival plate that a publisher would print and a reader would frame (A3/A2/A1/24×36) — never bespoke storybook over-theming.
 - **Accept** needs every score at 7 or more, an average of 7.5, and no fault that misleads. Otherwise the verdict names the stage to return to: draw, choose, source or read.
 - The verdict is stored with a hash of the sheet’s data, so it lapses when the sheet changes. If only words changed, only the words are read again. Each round has a new judge.
@@ -200,7 +202,9 @@ Register the sheets, reconcile the old tests, and run everything.
 - For a rebuilt sheet, keep its address and every id that is still right. Keep any test that checks a fact about the book. Correct a test that checks a count.
 - Put the book on the site: add its group to [data/site.json](../data/site.json). The public site shows only the books listed there, and `check-verdicts.js` fails while a listed book has a sheet that is not accepted. A book that was read whole needs no mark. If one is listed although part of its text could not be had, say so in `limited`, in one sentence. Its card then carries the tag “Limited sources” with that reason.
 - Everything else stays in `data/`, is checked like the rest, and is built with `BOOKS=all`.
-- `make check` passes here. `check_leakage.py` passes in `$CORPUS` over every public file, not only the changed ones.
+- `make verify` passes here. It is the gate of the site, `make check` is only its first part, and tests of the browser skip themselves where Playwright is missing. After a push, look at the result of the run on GitHub: when it fails, no book is published, and nobody is told.
+- A returned sheet of a listed book stops the site for every book. Push the redrawn set when its last sheet is accepted, not before.
+- `check_leakage.py` passes in `$CORPUS` over every public file, not only the changed ones.
 - Write down what this work taught. If a checker missed a fault, fix the checker. If a reader had no field for a fact, fix the schema. A lesson that stays in prose will be forgotten.
 
 ## Who does the work

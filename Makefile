@@ -122,6 +122,7 @@ check-register: $(WORLDS)
 	$(NODE) tools/check-fitness.js
 	$(NODE) tools/check-ground.js
 	$(NODE) tools/check-clock.js
+	$(NODE) tools/check-journeys.js
 	$(NODE) tools/check-verdicts.js
 	$(NODE) tools/depth.js --check
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine

@@ -114,7 +114,7 @@ Inspect the reader on desktop and phone, including the paired timeline and map, 
 2. **Museum-print coherence:** Does the plate belong unmistakably to Mythograph’s shared archival visual language across all stock styles (including monochrome Ink), with zero storybook chiaroscuro, cartoon dioramas, or bespoke aesthetic drift?
 3. **Space and balance:** Where is there unmotivated empty canvas, and where is typography or geometry crowded?
 4. **Typographic legibility:** Do any labels touch, sit over a line, shrink below legible print/laptop size, or become ambiguous about which mark they name?
-5. **Traceability:** Can you follow every route, link, overlay, or progression cleanly from start to finish without visual tangles?
+5. **Traceability:** Can you follow every route, link, overlay, or progression cleanly from start to finish without visual tangles? Walk each main journey with `node tools/check-journeys.js --walk <id>` and the book: is every stop on the right mark, on the right side of the river and the wall, and does every leg leave the right way?
 6. **Canonical completeness and truth:** What would a careful reader of the book say is missing, inaccurate, or speculative? Are textual doubts kept out of the visual plate?
 7. **Tier compliance & layering:** On Tier 1 timelines, are 2D axes explicit, zoom tiers clean, and 100% of located events place-linked (`place_ids[]`)? On Tier 2 maps/cutaways, is the resting base plate strictly reference-only with toggleable `geography.overlays[]` and unbroken solo routes + `character_groups`?
 8. **Reader & side-by-side behavior:** Do selections, overlays, volume filters, and side-by-side timeline ↔ map highlights work cleanly on both desktop and phone?
@@ -136,6 +136,8 @@ Fix structural issues first, then typography, then fine linework:
 | Flat or oval coast / rectangular biomes | Project verified parent geometry (`tools/kit/map.js` or `tools/kit/terrain.js`); never smooth an oval or draw 4-corner forest boxes. |
 | Cutaway drifting into dark painted scenery or cartoon figures | Return to clean architectural cross-section geometry in the shared Folio / Blueprint / Ink styles with crisp hatches, measured levels, and zero resting story captions. |
 | A cutaway that puts places on another side than the plan | Choose its line on the plan, set `axes`, and place everything with `onSection` from `ground.json`. What does not lie along the line goes behind, into an inset, or off the plate. |
+| A stop on the wrong mark, or a leg that leaves the wrong way | Mend the visit, the bearing or `within_id` in the [sources](../sources.md#stops-legs-and-milestones), then draw again. Never move the pin alone. |
+| An overlay that covers what the book leaves clear | It is a claim like any other: give its edge a place that the book names, or leave the edge open. |
 | Places in the wrong direction or at the wrong distance | Mend `ground.json`, not the one plate, and draw every sheet that uses it again. |
 | Crossed lines on a genealogy or relations chart | Reorder columns/bands so linked characters sit side by side before adding bends; keep core cross-band ties visible at `1×` zoom. |
 | Speculative claims or hypothesis toggles appearing on a plate | Remove them from the sheet and view scope; keep doubts/riddles strictly archival in `sources/<group>/structures.json`. |
@@ -162,6 +164,7 @@ node tools/check-sources.js --group <group>
 node tools/check-fitness.js --group <group>
 node tools/check-ground.js --sheet <id>        # a map, plan or cutaway: against the book, the ground and its siblings
 node tools/check-clock.js --sheet <id>         # a timeline: against its clock
+node tools/check-journeys.js --sheet <id>      # the stops of its main journeys, or the places of its milestones
 python3 tools/shots.py <id> --reader --select "journey=<name>"
 ```
 
@@ -172,5 +175,5 @@ python3 tools/shots.py <id> --reader --select "journey=<name>"
 - [ ] Tier 1 timelines use explicit 2D multi-axis projections, 3-tier semantic zoom, and `place_ids[]` linkage for every located event.
 - [ ] Tier 2 maps and cutaways keep reference-only resting plates with dynamic `geography.overlays[]`, unbroken solo routes, and `character_groups`.
 - [ ] It agrees with every sibling that shows the same places or times, and says at rest which way it is cut or what its ruler measures.
-- [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, `check-fitness.js`, `check-ground.js --sheet` and `check-clock.js --sheet` pass.
+- [ ] `check.js`, `review.js` (0 `MUST FIX`), `check-sources.js`, `check-fitness.js`, `check-ground.js --sheet`, `check-clock.js --sheet` and `check-journeys.js --sheet` pass.
 - [ ] An independent judge who did not draw the sheet has recorded an `accept` verdict verified by `node tools/check-verdicts.js <id>` ([verdicts/README.md](../../verdicts/README.md)).
