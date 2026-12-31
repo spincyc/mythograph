@@ -11,6 +11,7 @@ const journeys = require("../../atlas/journeys");
 const { misprints } = require("../kit/board");
 const { misdrawn } = require("../kit/sheets/cutaway");
 const { factsOf } = require("./facts");
+const { museum } = require("./museum");
 const { bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared, strokes } = require("./geometry");
 const { keyFaults, sameDate, shortened } = require("./joins");
 const { FLOOR: LINEAGE_FLOOR, isPedigreeForm, lineage } = require("./lineage");
@@ -1018,7 +1019,7 @@ function strict(ctx) {
   const laid = g.chart === "diagram" && g.archetype === "board" && Array.isArray(g.spec) ? board.layout(board.resolveBoardMarks(g.spec, g, null).marks, { ...world, ...board.about(g, world) }) : null;
   const full = { ...ctx, g, laid, facts: factsOf(world), texts: drawn.filter(words) };
   full.links = linksOf(full);
-  for (const rule of [typeRules, lineRules, keyRules, keyWordRule, placeRules, dateRule, sourceRule, frameRules, landRules, groundRule, storyRule, canonOnlyRule, captionRule, treeRules, diagramRules, sceneRules, noteRule, builderRules, wordRules]) rule(full);
+  for (const rule of [museum, typeRules, lineRules, keyRules, keyWordRule, placeRules, dateRule, sourceRule, frameRules, landRules, groundRule, storyRule, canonOnlyRule, captionRule, treeRules, diagramRules, sceneRules, noteRule, builderRules, wordRules]) rule(full);
 }
 
 module.exports = { strict, strikes, sharedRun, REST, FAR };
