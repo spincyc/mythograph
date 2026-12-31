@@ -15,8 +15,8 @@
   "recommended_form": "relations",
   "tier": "relations",
   "canon_only": true,
-  "idea": "An archival faction and progression chart tracing Captain Flint’s old Walrus veterans, Squire Trelawney’s estate retainers, and the Hispaniola’s Bristol recruits through oaths, Abraham Gray’s and Ben Gunn’s defections, battle deaths, maroonings, and Silver’s escape.",
-  "note": "The company is arranged by party. Jim links the people at the inn with the officers and the men who served with Flint. Lines distinguish command and service from kinship, violence and rescue.",
+  "idea": "Jim’s parole and Silver’s bargain meet at the centre of the company. The officers, the hands and the survivors of Flint’s crew enter by their ties to the two of them.",
+  "note": "Jim links the inn to the ship. Silver links Flint’s crew to the new recruits. A name can stand beside an opponent. Follow the lines for the part each played.",
   "sources": [
     "ti-u0002",
     "ti-u0003",
@@ -239,14 +239,14 @@
   "presets": [
     {
       "id": "preset-full-company",
-      "label": "All three bands & final fates",
-      "note": "Displays the full Hispaniola company, Walrus veterans, and West Country households with primary command, service, oath, defection, and killing ties visible at resting zoom.",
+      "label": "The whole company",
+      "note": "Jim links the inn to the ship. Silver links Flint’s crew to the new recruits. A name can stand beside an opponent. Follow the lines for the part each played.",
       "default": true
     },
     {
       "id": "preset-walrus-veterans",
-      "label": "Captain Flint’s Walrus veterans",
-      "note": "Highlights the old buccaneers who sailed under Flint—Silver, Billy Bones, Pew, Black Dog, Israel Hands, Ben Gunn, Job Anderson, Tom Morgan, George Merry, and Allardyce.",
+      "label": "Flint’s Walrus veterans and mutineers",
+      "note": "The men who served with Flint include Silver, Bones and Hands. Merry and the forecastle men join the rising aboard the Hispaniola.",
       "entity_ids": [
         "captain-flint",
         "long-john-silver",
@@ -265,7 +265,7 @@
     {
       "id": "preset-faithful-party",
       "label": "Squire’s faithful party",
-      "note": "Isolates the officers, estate retainers, and island allies who hold the Stockade and recover Flint’s gold—Trelawney, Livesey, Smollett, Jim, Redruth, Hunter, Joyce, Abraham Gray, and Ben Gunn.",
+      "note": "Focuses on Squire Trelawney, Dr. Livesey, Captain Smollett, Jim Hawkins, three estate retainers, carpenter’s mate Abraham Gray, Ben Gunn, and honest Tom.",
       "entity_ids": [
         "squire-trelawney",
         "dr-livesey",
@@ -282,7 +282,7 @@
     {
       "id": "preset-turncoats-crossover",
       "label": "Defections, oaths & survival pacts",
-      "note": "Focuses on the crossover ties that decide the voyage: Abraham Gray breaking from the forecastle, Ben Gunn aiding the loyalists yet letting Silver slip away, young Dick swearing to Silver, and Jim’s survival pact.",
+      "note": "Follow two steps from Silver to the people who work, bargain or fight with him.",
       "entity_ids": [
         "jim-hawkins",
         "long-john-silver",
@@ -299,7 +299,7 @@
   "books": [
     {
       "work_id": "treasure-island",
-      "limits": "All twenty-six crew members of the Hispaniola are counted in Chapter XII’s cabin council (seven loyal against nineteen mutineers), though Stevenson names only the chief sailors individually. Unnamed casualties and the three marooned survivors are represented through the text’s canonical group records."
+      "limits": "Smollett counts seven people he can trust among the twenty-six aboard. His estimate of seven against nineteen leaves two honest men, Tom and Alan, outside the seven."
     }
   ],
   "tours": [
@@ -308,37 +308,71 @@
       "work_id": "treasure-island",
       "name": "Old Flint’s Walrus veterans",
       "major": true,
-      "note": "Traces how Captain Flint’s old shipmates infiltrate Trelawney’s Bristol recruitment and tear each other apart over the hoard.",
+      "note": "From Bones’s sea-chest to the empty pit, Flint’s old shipmates are still fighting for his money.",
       "stops": [
         {
           "id": "cmp-walrus/flint",
           "entity_id": "captain-flint",
-          "note": "Dead at Savannah before the voyage begins, Captain Flint still governs the cast: he murdered all six landing hands ashore—Allardyce among them—and passed the chart to Billy Bones."
+          "note": "Gunn saw Flint return alone after taking six men ashore to bury the treasure. Silver identifies the skeleton as Allardyce. Bones says the dying Flint gave him the secret at Savannah.",
+          "locator": "III; XI; XV; XXXI",
+          "refs": [
+            "ti-u0004",
+            "ti-u0012",
+            "ti-u0016",
+            "ti-u0032"
+          ]
         },
         {
           "id": "cmp-walrus/bones",
           "entity_id": "billy-bones",
-          "note": "Flint’s first mate hides out at the Admiral Benbow in mortal dread of a one-legged man until Pew’s Black Spot brings on his fatal stroke."
+          "note": "Bones pays Jim to watch for a one-legged sailor. He tells Jim he was Flint’s first mate. Soon after Pew delivers the black spot, Bones dies of a stroke.",
+          "locator": "I; III",
+          "refs": [
+            "ti-u0002",
+            "ti-u0004"
+          ]
         },
         {
           "id": "cmp-walrus/pew-blackdog",
           "entity_id": "pew",
-          "note": "Blinded in the same broadside that cost Silver his leg, Pew leads the raid on the Benbow before his panicked gang leave him trampled beneath revenue horses."
+          "note": "Pew leads the raid on the Benbow. His men leave him in the road, where a revenue officer’s horse runs him down. Jim cannot tell whether they fled in fear or left Pew to pay for his blows.",
+          "locator": "V",
+          "refs": [
+            "ti-u0006"
+          ]
         },
         {
           "id": "cmp-walrus/silver",
           "entity_id": "long-john-silver",
-          "note": "Flint’s former quartermaster poses as an amiable Bristol tavern-keeper to recruit old comrades, survives a Black Spot coup, and slips away in Spanish America with a sack of guineas."
+          "note": "Trelawney hires the Bristol innkeeper as cook and takes his advice on the crew. Once at sea Jim learns that Silver was Flint’s quartermaster. Silver survives an attempt to depose him and escapes in Spanish America with a sack of coins.",
+          "locator": "VII; VIII; XI; XXIX; XXXIV",
+          "refs": [
+            "ti-u0008",
+            "ti-u0009",
+            "ti-u0012",
+            "ti-u0030",
+            "ti-u0035"
+          ]
         },
         {
           "id": "cmp-walrus/hands",
           "entity_id": "israel-hands",
-          "note": "Flint’s veteran gunner serves as coxswain aboard the Hispaniola, kills O’Brien in drunken fury, and dies beneath Jim’s pistols while climbing the mizzen shrouds."
+          "note": "Hands climbs a little over a third of the way up the mizzen shrouds. From there he throws his knife at Jim in the cross-trees. Jim’s two pistols go off and Hands falls into the water.",
+          "locator": "XXVI; XXVII",
+          "refs": [
+            "ti-u0027",
+            "ti-u0028"
+          ]
         },
         {
           "id": "cmp-walrus/merry-morgan",
           "entity_id": "george-merry",
-          "note": "Mutineer ringleader George Merry and old Walrus veteran Tom Morgan challenge Silver’s truce with a Bible-leaf Black Spot; Silver shoots Merry down at the empty pit while Morgan is left marooned."
+          "note": "Merry lays the charges against Silver. Morgan urges Silver to answer. The chart saves Silver’s command, but at the empty pit Merry tries again. He falls in the volley and Silver shoots him twice.",
+          "locator": "XXIX; XXXIII",
+          "refs": [
+            "ti-u0030",
+            "ti-u0034"
+          ]
         }
       ]
     },
@@ -346,37 +380,73 @@
       "id": "cmp-defections-fates",
       "work_id": "treasure-island",
       "name": "Loyalists, defections & after-lives",
-      "note": "Follows Trelawney’s estate party, honest Bristol sailors, and the decisive defections that carry the expedition home.",
+      "note": "Who stood by Smollett, who changed sides and who came home?",
       "stops": [
         {
           "id": "cmp-loyal/trelawney-retainers",
           "entity_id": "squire-trelawney",
-          "note": "Squire Trelawney’s indiscretion in Bristol exposes the quest, yet his three loyal estate retainers—Tom Redruth, Richard Joyce, and John Hunter—all give their lives defending the Stockade."
+          "note": "Redruth is shot outside the stockade as the party reaches it. Hunter and Joyce fire from the block house. In the later assault Joyce is killed and Hunter receives the injuries that kill him that night.",
+          "locator": "XVIII; XXI; XXII",
+          "refs": [
+            "ti-u0019",
+            "ti-u0022",
+            "ti-u0023"
+          ]
         },
         {
           "id": "cmp-loyal/smollett",
           "entity_id": "captain-smollett",
-          "note": "Mistrusting the crew from Bristol onward, Captain Smollett hardens the schooner’s stern, commands the Stockade until doubly wounded, and retires from the sea on his share."
+          "note": "Smollett learns from his own men that they are bound for treasure. He orders powder and arms moved aft. At the stockade he takes two bullets, one in the shoulder and one in the calf. He survives and retires from the sea.",
+          "locator": "IX; XXI; XXII; XXXIV",
+          "refs": [
+            "ti-u0010",
+            "ti-u0022",
+            "ti-u0023",
+            "ti-u0035"
+          ]
         },
         {
           "id": "cmp-loyal/gray",
           "entity_id": "abraham-gray",
-          "note": "Honest carpenter’s mate Abraham Gray defies five forecastle mutineers to join Smollett, slays Job Anderson in the sortie, and later rises to mate and part-owner of a ship."
+          "note": "Gray answers Smollett’s call and breaks away from the other five men in the forecastle. He cuts down Job Anderson at the block house. Back home, he studies his trade and becomes mate and part owner of a ship.",
+          "locator": "XVI; XXI; XXXIV",
+          "refs": [
+            "ti-u0017",
+            "ti-u0022",
+            "ti-u0035"
+          ]
         },
         {
           "id": "cmp-loyal/gunn",
           "entity_id": "ben-gunn",
-          "note": "Marooned three years after failing to find Flint’s gold with a passing crew, Ben Gunn empties the pit alone, allies with Dr. Livesey, lets Silver slip off, and settles as a lodge-keeper."
+          "note": "After twelve days of fruitless searching, Gunn’s shipmates leave him on the island. He spends three years there, finds the gold and carries it to his cave. He later helps Silver escape and becomes a lodge-keeper.",
+          "locator": "XV; XXXIII; XXXIV",
+          "refs": [
+            "ti-u0016",
+            "ti-u0034",
+            "ti-u0035"
+          ]
         },
         {
           "id": "cmp-loyal/dick",
           "entity_id": "dick-johnson",
-          "note": "Young Bristol recruit seduced by Silver beside the apple barrel; racked by fever and dread after his Bible is cut for the Black Spot, he is one of three mutineers left marooned."
+          "note": "Dick shakes hands with Silver beside the apple barrel. His Bible supplies the paper for the black spot. He carries the damaged book on the treasure hunt as his fever rises.",
+          "locator": "XI; XXIX; XXXII",
+          "refs": [
+            "ti-u0012",
+            "ti-u0030",
+            "ti-u0033"
+          ]
         },
         {
           "id": "cmp-loyal/jim",
           "entity_id": "jim-hawkins",
-          "note": "Cabin-boy and narrator whose unplanned initiatives—the apple barrel, meeting Ben Gunn, and recapturing the Hispaniola—save the officers, leaving him haunted only by Silver’s parrot in dreams."
+          "note": "Jim keeps his word to Silver and returns to Bristol. Two sounds follow him into his worst dreams, the boom of the surf and the cry of Silver’s parrot.",
+          "locator": "XXX; XXXIV",
+          "refs": [
+            "ti-u0031",
+            "ti-u0035"
+          ]
         }
       ]
     }
@@ -393,8 +463,8 @@
     },
     "captions": {
       "subtitle": "Faithful party, Walrus veterans, oaths & fates",
-      "book-limits": "All twenty-six crew members of the Hispaniola are counted in Chapter XII’s cabin council (seven loyal against nineteen mutineers), though Stevenson names only the chief sailors individually. Unnamed casualties and the three marooned survivors are represented through the text’s group records.",
-      "plate-note": "The company is arranged by party. Jim links the people at the inn with the officers and the men who served with Flint. Lines distinguish command and service from kinship, violence and rescue.",
+      "book-limits": "Smollett counts seven people he can trust among the twenty-six aboard. His estimate of seven against nineteen leaves two honest men, Tom and Alan, outside the seven.",
+      "plate-note": "Jim links the inn to the ship. Silver links Flint’s crew to the new recruits. A name can stand beside an opponent. Follow the lines for the part each played.",
       "house:house-england-and-sea": "Bristol, civilians & Crown",
       "house:house-loyalists": "Squire’s faithful party",
       "house:house-buccaneers": "Flint’s Walrus & mutineers",
@@ -416,32 +486,32 @@
       "era-date:era-captain-silver": "Ch. XXVIII–XXXIV · Pit & Return",
       "era-note:era-old-buccaneer": "Billy Bones hides Flint’s chart at the Admiral Benbow until Black Dog, blind Pew, and Supervisor Dance’s revenue riders shatter the inn’s quiet.",
       "era-note:era-sea-cook": "Squire Trelawney outfits the Hispaniola through Mr. Blandly, hires Silver’s veterans, and sails south before Jim hears the mutiny from the apple barrel.",
-      "era-note:era-shore-stockade": "Mutiny breaks open ashore: Abraham Gray rallies to Captain Smollett, Ben Gunn joins the loyalists, and Redruth, Joyce, Hunter, and Anderson fall.",
-      "era-note:era-sea-adventure": "Jim cuts the Hispaniola adrift, sails into North Inlet after Israel Hands kills O’Brien, shoots Hands from the mast, and walks into Silver’s camp.",
-      "era-note:era-captain-silver": "Silver holds Jim under parole, defeats George Merry’s Black Spot coup, helps recover Flint’s gold from Ben Gunn’s cave, and slips away in Spanish America.",
+      "era-note:era-shore-stockade": "Gray leaves the forecastle for Smollett’s boat. Gunn offers Jim his help. Redruth falls outside the stockade. The attack costs Joyce, Hunter and Anderson their lives.",
+      "era-note:era-sea-adventure": "Jim cuts the Hispaniola adrift and steers for North Inlet with Hands. Hands falls from the shrouds. Jim returns to find Silver and his men in the block house.",
+      "era-note:era-captain-silver": "Silver produces the chart and keeps command. Jim keeps his word to Silver. The treasure is in Gunn’s cave, and Silver escapes in Spanish America with a sack of coins.",
       "preset:preset-full-company": "The whole company",
       "preset:preset-walrus-veterans": "Flint’s Walrus veterans and mutineers",
       "preset:preset-faithful-party": "Squire’s faithful party and retainers",
-      "preset:preset-turncoats-crossover": "Silver’s oaths and crossover web",
-      "preset-note:preset-full-company": "The company is arranged by party. Jim links the people at the inn with the officers and the men who served with Flint. Lines distinguish command and service from kinship, violence and rescue.",
-      "preset-note:preset-walrus-veterans": "Focuses on Captain Flint’s old Walrus veterans and the mutinous forecastle hands from Billy Bones and blind Pew to Silver, Hands, Anderson, Morgan, Allardyce, and Merry.",
+      "preset:preset-turncoats-crossover": "Silver’s dealings and oaths",
+      "preset-note:preset-full-company": "Jim links the inn to the ship. Silver links Flint’s crew to the new recruits. A name can stand beside an opponent. Follow the lines for the part each played.",
+      "preset-note:preset-walrus-veterans": "The men who served with Flint include Silver, Bones and Hands. Merry and the forecastle men join the rising aboard the Hispaniola.",
       "preset-note:preset-faithful-party": "Focuses on Squire Trelawney, Dr. Livesey, Captain Smollett, Jim Hawkins, three estate retainers, carpenter’s mate Abraham Gray, Ben Gunn, and honest Tom.",
-      "preset-note:preset-turncoats-crossover": "Traces two steps of oaths, killings, rescues, commands, dealings, and enmities radiating from Long John Silver across Jim Hawkins, Ben Gunn, Dick Johnson, Smollett, Flint, and the crew.",
+      "preset-note:preset-turncoats-crossover": "Follow two steps from Silver to the people who work, bargain or fight with him.",
       "ann-flint-dead-title": "Flint’s landing & three maroons",
-      "ann-flint-dead-text": "Flint killed six hands ashore, Allardyce among them. Bandaged John fell at the pit. The survivors sailed with the gold, leaving Morgan, Dick Johnson and one unnamed man on the island.",
-      "ann-muster-title": "Muster & unnamed losses",
-      "ann-muster-text": "Smollett counted seven against nineteen. Alan died in the marsh. Hunter and Joyce held the block house. A boarder shot at the loophole died under Livesey’s knife.",
-      "visit-label:cmp-walrus/flint": "Flint’s buried hoard and dead crew",
+      "ann-flint-dead-text": "Flint killed six hands ashore, Allardyce among them. At the empty pit Merry and bandaged John fell. The Hispaniola sailed with the gold, leaving three men behind.",
+      "ann-muster-title": "Smollett’s reckoning",
+      "ann-muster-text": "Smollett reckoned seven against nineteen. Tom and Alan were loyal too. Hunter and Joyce held the block house. A pirate shot at a loophole died in surgery.",
+      "visit-label:cmp-walrus/flint": "Flint returns alone",
       "visit-label:cmp-walrus/bones": "Billy Bones hides at the Benbow",
       "visit-label:cmp-walrus/pew-blackdog": "Blind Pew leads the Benbow raid",
-      "visit-label:cmp-walrus/silver": "Silver recruits old Walrus hands",
-      "visit-label:cmp-walrus/hands": "Israel Hands fights atop the shrouds",
-      "visit-label:cmp-walrus/merry-morgan": "George Merry’s Black Spot fails",
-      "visit-label:cmp-loyal/trelawney-retainers": "Trelawney’s retainers hold the stockade",
-      "visit-label:cmp-loyal/smollett": "Smollett hardens the stern and fort",
+      "visit-label:cmp-walrus/silver": "Silver helps choose the crew",
+      "visit-label:cmp-walrus/hands": "Hands throws his knife from the shrouds",
+      "visit-label:cmp-walrus/merry-morgan": "George Merry’s challenge fails",
+      "visit-label:cmp-loyal/trelawney-retainers": "Trelawney’s three retainers",
+      "visit-label:cmp-loyal/smollett": "Smollett moves the arms aft",
       "visit-label:cmp-loyal/gray": "Abraham Gray breaks from the forecastle",
       "visit-label:cmp-loyal/gunn": "Ben Gunn empties Flint’s pit alone",
-      "visit-label:cmp-loyal/dick": "Young Dick swears beside the barrel",
+      "visit-label:cmp-loyal/dick": "Dick takes Silver’s hand",
       "visit-label:cmp-loyal/jim": "Jim’s parole and return to Bristol"
     },
     "epithets": {
@@ -453,39 +523,48 @@
       "john-hunter": "Retainer · dies of wound",
       "richard-joyce": "Valet · shot at loophole",
       "abraham-gray": "Carpenter’s mate · defects",
-      "ben-gunn": "Ex-Walrus maroon · allies",
+      "ben-gunn": "Maroon · helps Jim",
       "tom": "Honest hand · slain",
       "alan": "Honest hand · slain in marsh",
-      "mr-arrow": "First mate · lost overboard",
-      "mr-blandly": "Bristol backer · consort",
+      "mr-arrow": "Mate · lost overboard",
+      "mr-blandly": "Bristol backer",
       "mrs-hawkins": "Innkeeper · stays",
       "mr-hawkins": "Innkeeper · dies",
       "supervisor-dance": "Revenue officer · breaks raid",
       "king-george": "British sovereign",
       "long-john-silver": "Cook · escapes with gold",
-      "silvers-wife": "Spy-glass keeper · flees",
+      "silvers-wife": "Keeps the Spy-glass",
       "captain-flint": "Walrus captain · dead",
-      "captain-flint-parrot": "Green parrot · perhaps lives",
+      "captain-flint-parrot": "Green parrot · Cap’n Flint",
       "billy-bones": "First mate · fatal stroke",
       "pew": "Blind raider · trampled",
       "black-dog": "Raider · flees Spy-glass",
-      "israel-hands": "Coxswain · shot from mast",
+      "israel-hands": "Coxswain · shot and drowned",
       "job-anderson": "Bosun · slain by Gray",
       "george-merry": "Ringleader · shot at pit",
-      "tom-morgan": "Old Walrus hand · marooned",
-      "dick-johnson": "Recruit · fever, marooned",
+      "tom-morgan": "Old Walrus hand",
+      "dick-johnson": "Young recruit · fever",
       "obrien": "Mutineer · slain by Hands",
       "john-head-wounded": "Bandaged pirate · shot at pit",
       "allardyce": "Walrus hand · compass bones",
       "mutineer-shot-on-deck": "Swivel crew · shot aboard",
-      "faithful-party": "Stockade garrison · win gold",
-      "mutineers": "19 rebels · 3 marooned",
+      "faithful-party": "Smollett’s company ashore",
+      "mutineers": "Three marooned",
       "flints-crew": "Old Walrus buccaneers",
-      "hispaniola-crew": "26 hands · 7 vs 19",
+      "hispaniola-crew": "Seven trusted out of 26",
       "pews-buccaneers": "Benbow raiders · scatter",
-      "six-forecastle-mutineers": "Five left · slash Gray",
+      "six-forecastle-mutineers": "Five after Gray leaves",
       "ben-gunns-messmates": "Passing crew · maroon Gunn",
       "revenue-officers": "Mounted squad · scatter raid"
+    },
+    "roles": {
+      "mutineers": "Silver leads the rising. Smollett first reckons seven against nineteen, but Jim learns that Tom and Alan are honest hands.",
+      "hispaniola-crew": "At the cabin council, Smollett can count on only seven of the twenty-six aboard. Jim is one of the seven.",
+      "six-forecastle-mutineers": "Livesey counts six men in the forecastle. Gray breaks away at Smollett’s call with a knife cut on his cheek.",
+      "squire-trelawney": "Trelawney finances the voyage and hires Silver in Bristol. Smollett hears of the treasure from his crew. Trelawney denies giving away the island’s position. At the stockade he takes the north wall with Gray.",
+      "dick-johnson": "The youngest hand shakes on a bargain with Silver beside the apple barrel. The pirates cut the black spot from Dick’s Bible. On the march to the pit he clutches the book and grows feverish.",
+      "tom-morgan": "At the Spy-glass, Morgan drinks with Black Dog. Later he threatens Jim and Silver calls him off. He remembers lending Allardyce his knife and finds a two-guinea piece in the empty pit.",
+      "silvers-wife": "Silver leaves his wife in charge of the Spy-glass. He later tells Dick that she has sold the lease and set off to meet him. Jim can only guess whether the two meet again."
     }
   },
   "plate": {

@@ -41,33 +41,33 @@ const HOUSE_SPECS = [
 // the company they keep, even when a tie takes them across the page.
 const BAND_SPECS = [
   { id: "grp-loyalists", left: 46, right: 475, top: 78, bottom: 555, kind: "house" },
-  { id: "grp-england-sea", left: 870, right: 1355, top: 78, bottom: 415, kind: "realm" },
-  { id: "grp-buccaneers", left: 968, right: 1380, top: 590, bottom: 888, kind: "house" },
+  { id: "grp-england-sea", left: 488, right: 939, top: 78, bottom: 415, kind: "realm" },
+  { id: "grp-buccaneers", left: 958, right: 1380, top: 78, bottom: 790, kind: "house" },
 ];
 
 const NODE_LAYOUT = {
   "jim-hawkins": { at: [675, 375], band: 0, size: 29, major: true },
   "dr-livesey": { at: [440, 284], band: 0, size: 19, major: true },
-  "squire-trelawney": { at: [244, 241], band: 0, size: 21, major: true },
+  "squire-trelawney": { at: [258, 148], band: 0, size: 21, major: true },
   "captain-smollett": { at: [256, 390], band: 0, size: 20, major: true },
-  "tom-redruth": { at: [93, 329], band: 0, size: 15 },
-  "john-hunter": { at: [69, 212], band: 0, size: 15 },
-  "richard-joyce": { at: [101, 423], band: 0, size: 15 },
+  "tom-redruth": { at: [77, 327], band: 0, size: 15 },
+  "john-hunter": { at: [84, 142], band: 0, size: 15 },
+  "richard-joyce": { at: [125, 421], band: 0, size: 15 },
   "abraham-gray": { at: [312, 483], band: 0, size: 18, major: true },
   "ben-gunn": { at: [864, 393], band: 0, size: 19, major: true },
   "tom": { at: [510, 483], band: 0, size: 16 },
-  "mr-arrow": { at: [398, 149], band: 1, size: 15 },
-  "mr-blandly": { at: [241, 145], band: 1, size: 15 },
-  "mrs-hawkins": { at: [751, 143], band: 1, size: 16 },
-  "mr-hawkins": { at: [599, 143], band: 1, size: 16 },
-  "supervisor-dance": { at: [1108, 130], band: 1, size: 16 },
-  "king-george": { at: [955, 129], band: 1, size: 16 },
+  "mr-arrow": { at: [445, 199], band: 1, size: 15 },
+  "mr-blandly": { at: [434, 140], band: 1, size: 15 },
+  "mrs-hawkins": { at: [751, 220], band: 1, size: 16 },
+  "mr-hawkins": { at: [599, 220], band: 1, size: 16 },
+  "supervisor-dance": { at: [704, 130], band: 1, size: 16 },
+  "king-george": { at: [548, 130], band: 1, size: 16 },
   "long-john-silver": { at: [675, 609], band: 2, size: 30, major: true },
   "silvers-wife": { at: [675, 778], band: 2, size: 16 },
   "captain-flint": { at: [1014, 481], band: 2, size: 23, major: true },
   "captain-flint-parrot": { at: [839, 780], band: 2, size: 15 },
   "billy-bones": { at: [986, 285], band: 2, size: 19, major: true },
-  "pew": { at: [1161, 235], band: 2, size: 16 },
+  "pew": { at: [1157, 143], band: 2, size: 16 },
   "black-dog": { at: [1131, 364], band: 2, size: 16 },
   "israel-hands": { at: [884, 656], band: 2, size: 19, major: true },
   "job-anderson": { at: [187, 614], band: 2, size: 17, major: true },
@@ -76,15 +76,15 @@ const NODE_LAYOUT = {
   "dick-johnson": { at: [438, 766], band: 2, size: 15 },
   "obrien": { at: [1068, 704], band: 2, size: 16 },
   "allardyce": { at: [1153, 529], band: 2, size: 16 },
-  "mutineer-shot-on-deck": { at: [97, 144], band: 2, size: 15 },
+  "mutineer-shot-on-deck": { at: [94, 211], band: 2, size: 15 },
   "faithful-party": { at: [456, 390], band: 0, size: 17, major: true },
   "mutineers": { at: [129, 709], band: 2, size: 17, major: true },
-  "flints-crew": { at: [933, 198], band: 2, size: 15 },
+  "flints-crew": { at: [977, 187], band: 2, size: 15 },
   "hispaniola-crew": { at: [145, 492], band: 1, size: 15 },
-  "pews-buccaneers": { at: [1304, 236], band: 2, size: 15 },
+  "pews-buccaneers": { at: [1303, 144], band: 2, size: 15 },
   "six-forecastle-mutineers": { at: [347, 544], band: 2, size: 15 },
-  "ben-gunns-messmates": { at: [766, 214], band: 1, size: 15 },
-  "revenue-officers": { at: [1278, 135], band: 1, size: 15 },
+  "ben-gunns-messmates": { at: [899, 233], band: 1, size: 15 },
+  "revenue-officers": { at: [866, 130], band: 1, size: 15 },
 };
 
 const UNION_SPECS = [
@@ -92,7 +92,7 @@ const UNION_SPECS = [
     id: "mrs-hawkins-mr-hawkins",
     partners: ["mr-hawkins", "mrs-hawkins"],
     children: ["jim-hawkins"],
-    at: [675, 143],
+    at: [675, 220],
     drops: [[[675, 264]]],
   },
   {
@@ -112,11 +112,11 @@ const EDGE_SPECS = [
   { id: "rel-dr-livesey-mr-hawkins-dealing" },
   { id: "rel-ben-gunns-messmates-ben-gunn-betrayal" },
   { id: "rel-captain-smollett-hispaniola-crew-command" },
-  { id: "rel-tom-redruth-squire-trelawney-service" },
+  { id: "rel-tom-redruth-squire-trelawney-service", via: [[216, 222]] },
   { id: "rel-john-hunter-squire-trelawney-service" },
-  { id: "rel-richard-joyce-squire-trelawney-service" },
+  { id: "rel-richard-joyce-squire-trelawney-service", via: [[232, 232]] },
   { id: "rel-captain-smollett-squire-trelawney-service" },
-  { id: "rel-dr-livesey-squire-trelawney-bond" },
+  { id: "rel-dr-livesey-squire-trelawney-bond", via: [[318, 202]] },
   { id: "rel-dr-livesey-faithful-party-bond" },
   { id: "rel-captain-smollett-faithful-party-command" },
   { id: "rel-captain-smollett-abraham-gray-command" },
@@ -154,7 +154,7 @@ const EDGE_SPECS = [
   { id: "rel-captain-smollett-squire-trelawney-command", minZoom: 2.4 },
   { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[549, 622], [497, 645], [113, 645], [113, 524]] },
   { id: "rel-long-john-silver-captain-smollett-service", minZoom: 2.4, via: [[535, 580], [362, 434], [298, 422]] },
-  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [292, 283]] },
+  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [282, 276]] },
   { id: "rel-long-john-silver-jim-hawkins-dealing", minZoom: 2.4 },
   { id: "rel-dr-livesey-long-john-silver-dealing", minZoom: 2.4, via: [[460, 302], [568, 307], [615, 523]] },
   { id: "rel-jim-hawkins-israel-hands-killing", minZoom: 2.4, via: [[720, 430], [855, 593]] },
@@ -166,7 +166,7 @@ const EDGE_SPECS = [
   { id: "rel-pew-pews-buccaneers-command", minZoom: 2.4 },
   { id: "rel-dr-livesey-billy-bones-rescue", minZoom: 2.4 },
   { id: "rel-revenue-officers-pew-killing" },
-  { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [310, 280]] },
+  { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [301, 270]] },
   { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[97, 665], [69, 471]] },
   { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[65, 657], [37, 560], [37, 374], [78, 367]] },
 ];
@@ -191,8 +191,8 @@ const NODE_KIND_MAP = {
   person: "person",
   creature: "animal",
   animal: "animal",
-  group: "lineage",
-  faction: "lineage",
+  group: "group",
+  faction: "group",
 };
 
 const TEXT_KEYS = new Set([
@@ -285,7 +285,7 @@ function generate(outDir) {
       eraOrders,
       generation: lay.band,
       locator: curly(e.locator),
-      note: curly(e.role_summary),
+      note: curly(W.roles?.[e.id] || e.role_summary),
       refs: st.refs(e.refs),
       at: lay.at,
     };
@@ -335,7 +335,7 @@ function generate(outDir) {
 
   const annotations = [
     {
-      at: [1010, 760],
+      at: [1010, 766],
       width: 340,
       kind: "note",
       title: cap("ann-flint-dead-title"),
@@ -406,13 +406,7 @@ function generate(outDir) {
         pts: s.pts,
       })),
     ),
-    ...geom.edges.map((e) => ({
-        key: genealogy.figureOf(e).trunk,
-        edge: e,
-        own: [e.from, e.to],
-        name: e.id,
-        pts: e.pts,
-      })),
+    ...geom.edges.map((e) => ({ key: e.id, edge: e, own: [e.from, e.to], name: e.id, pts: e.pts })),
   ];
   const boxes = [
     ...geom.nodes.map((n) => ({ id: n.id, name: n.name, x: n._rect.x, y: n._rect.y, w: n._rect.w, h: n._rect.h })),
@@ -428,7 +422,7 @@ function generate(outDir) {
   }
   for (const zoom of [1, 2.4, 6]) {
     const shown = lines.filter(line => (line.edge?.minZoom ?? 1) <= zoom);
-    const audit = auditLinks(shown, boxes, (a, b) => !!(a.edge && b.edge && genealogy.oneFigure(a.edge, b.edge)));
+    const audit = auditLinks(shown, boxes);
     for (const s of audit.overlaps) errors.push(`overlap ${s}`);
     for (const s of audit.pierced) errors.push(`pierced ${s}`);
     if (zoom === 1) for (const s of audit.crossings) errors.push(`crossing ${s}`);
