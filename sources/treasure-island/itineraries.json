@@ -2769,16 +2769,40 @@
           "seq": 2
         },
         {
+          "id": "israel-hands/u0012-apple-barrel",
+          "place_id": "apple-barrel",
+          "label": "Beside the apple barrel",
+          "note": "Hands sits down with Silver and Dick beside the barrel and presses Silver to say when they will strike.",
+          "scene_id": "scn-ti-silver-and-hands-plan-the",
+          "refs": [
+            "ti-u0012"
+          ],
+          "locator": "XI",
+          "seq": 3
+        },
+        {
+          "id": "israel-hands/u0017-fore-companion",
+          "place_id": "hispaniola-fore-companion",
+          "label": "Down the fore companion",
+          "note": "Hands and the other five men go below together and turn back at the sight of Redruth.",
+          "scene_id": "scn-ti-holding-hands-at-bay-while",
+          "refs": [
+            "ti-u0017"
+          ],
+          "locator": "XVI",
+          "seq": 4
+        },
+        {
           "id": "israel-hands/u0018-jolly-boat",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-deck",
           "scene_id": "scn-ti-hands-unjackets-the-long-nine",
-          "label": "The Hispaniola",
+          "label": "At the muzzle of the long nine",
           "locator": "XVII",
-          "note": "Israel Hands aboard The Hispaniola: unjackets the long nine cannon with four other rogues and plumps down a round-shot on deck.",
+          "note": "Hands stoops at the gun as Trelawney fires. The shot passes over him and hits another man.",
           "refs": [
             "ti-u0018"
           ],
-          "seq": 3
+          "seq": 5
         },
         {
           "id": "israel-hands/u0023-sandy-spit",
@@ -2790,19 +2814,19 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 4
+          "seq": 6
         },
         {
           "id": "israel-hands/u0024-ben-gunns-handmade-boat",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-cabin",
           "scene_id": "scn-ti-overhearing-cabin-quarrel-and-severing",
-          "label": "The Hispaniola",
+          "label": "The quarrel below",
           "locator": "XXIII",
-          "note": "Israel Hands aboard The Hispaniola: drunkenly quarrels with O'Brien in the cabin while Jim severs the hawser.",
+          "note": "Jim recognises the voice of Hands quarrelling in the cabin while the anchor rope still holds by two strands.",
           "refs": [
             "ti-u0024"
           ],
-          "seq": 5
+          "seq": 7
         },
         {
           "id": "israel-hands/u0024-fairway",
@@ -2813,19 +2837,19 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 6
+          "seq": 8
         },
         {
           "id": "israel-hands/u0024-ben-gunns-handmade-boat-2",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-cabin",
           "scene_id": "scn-ti-peeking-into-cabin-fight-as",
-          "label": "The Hispaniola",
+          "label": "At the stern window",
           "locator": "XXIII",
-          "note": "Israel Hands aboard The Hispaniola: wrestles O'Brien in the cabin as the adrift schooner sweeps southward past the camp-fire.",
+          "note": "Jim looks through the window and sees Hands and the other watchman at each other’s throats.",
           "refs": [
             "ti-u0024"
           ],
-          "seq": 7
+          "seq": 9
         },
         {
           "id": "israel-hands/u0024-open-sea",
@@ -2836,19 +2860,19 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 8
+          "seq": 10
         },
         {
           "id": "israel-hands/u0026-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-after-deck",
           "scene_id": "scn-ti-hawkins-boards-deck-and-finds",
-          "label": "the Hispaniola",
+          "label": "The lee after-deck",
           "locator": "XXV",
-          "note": "Israel Hands at The Hispaniola: Hawkins Boards Deck and Finds O'Brien Dead, Hands Hurt.",
+          "note": "Jim sees Hands slumped against the bulwarks on the lee after-deck beside the man in the red cap.",
           "refs": [
             "ti-u0026"
           ],
-          "seq": 9
+          "seq": 11
         },
         {
           "id": "israel-hands/u0027-north-inlet",
@@ -2859,19 +2883,19 @@
           "refs": [
             "ti-u0027"
           ],
-          "seq": 10
+          "seq": 12
         },
         {
           "id": "israel-hands/u0027-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-main-mast",
           "scene_id": "scn-ti-hands-charges-with-dirk-grounding",
-          "label": "the Hispaniola",
+          "label": "The feint at the mainmast",
           "locator": "XXVI",
-          "note": "Israel Hands at The Hispaniola: Hands Charges With Dirk; Grounding Sends Jim Aloft.",
+          "note": "Hands closes on Jim and feints as the boy braces himself against the mainmast.",
           "refs": [
             "ti-u0027"
           ],
-          "seq": 11
+          "seq": 13
         },
         {
           "id": "israel-hands/u0027-north-inlet-2",
@@ -2882,7 +2906,7 @@
           "refs": [
             "ti-u0027"
           ],
-          "seq": 12
+          "seq": 14
         }
       ],
       "group_id": "mutineers",
@@ -2893,7 +2917,23 @@
         "ti-u0023",
         "ti-u0024",
         "ti-u0026",
-        "ti-u0027"
+        "ti-u0027",
+        "ti-u0012",
+        "ti-u0017"
+      ],
+      "passes": [
+        {
+          "place_id": "hispaniola-galley",
+          "why": "Hands praises Silver to Jim. Jim places his own visits in the galley but gives no setting for the coxswain’s remarks."
+        },
+        {
+          "place_id": "jolly-boat",
+          "why": "Hands works the gun on the schooner while Trelawney fires at him from the jolly-boat."
+        },
+        {
+          "place_id": "ben-gunns-handmade-boat",
+          "why": "Jim looks in from the coracle. Hands wrestles with his shipmate inside the cabin."
+        }
       ]
     },
     {
@@ -3417,15 +3457,27 @@
         },
         {
           "id": "jim-hawkins/u0010-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-cabin",
           "scene_id": "scn-ti-captain-smollett-confronts-trelawney-and",
-          "label": "the cabin",
+          "label": "In the cabin at Bristol",
           "locator": "IX",
-          "note": "Jim Hawkins at The Hispaniola: Captain Smollett confronts Trelawney and Livesey in cabin.",
+          "note": "Jim hears Smollett tell the squire that he distrusts the crew and dislikes the voyage.",
           "refs": [
             "ti-u0010"
           ],
           "seq": 45
+        },
+        {
+          "id": "jim-hawkins/u0010-deck",
+          "place_id": "hispaniola-deck",
+          "label": "Beside the long nine",
+          "note": "Jim studies the brass gun amidships until Smollett sends him to work for the cook.",
+          "scene_id": "scn-ti-shifting-powder-aft-as-silver",
+          "refs": [
+            "ti-u0010"
+          ],
+          "locator": "IX",
+          "seq": 46
         },
         {
           "id": "jim-hawkins/u0011-hispaniola",
@@ -3437,7 +3489,19 @@
           "refs": [
             "ti-u0011"
           ],
-          "seq": 46
+          "seq": 47
+        },
+        {
+          "id": "jim-hawkins/u0011-galley",
+          "place_id": "hispaniola-galley",
+          "label": "In the galley",
+          "note": "Silver welcomes Jim to the galley, where Captain Flint cries out from her cage.",
+          "scene_id": "scn-ti-life-aboard-with-silver-capn",
+          "refs": [
+            "ti-u0011"
+          ],
+          "locator": "X",
+          "seq": 48
         },
         {
           "id": "jim-hawkins/u0011-treasure-island-isle",
@@ -3448,7 +3512,43 @@
           "refs": [
             "ti-u0011"
           ],
-          "seq": 47
+          "seq": 49
+        },
+        {
+          "id": "jim-hawkins/u0011-apple-barrel",
+          "place_id": "apple-barrel",
+          "label": "Inside the apple barrel",
+          "note": "Jim climbs into the nearly empty barrel after sunset. He stays hidden when he recognises Silver’s voice.",
+          "scene_id": "scn-ti-hawkins-enters-the-apple-barrel",
+          "refs": [
+            "ti-u0011"
+          ],
+          "locator": "X",
+          "seq": 50
+        },
+        {
+          "id": "jim-hawkins/u0013-weather-bow",
+          "place_id": "hispaniola-deck",
+          "label": "To the weather bow",
+          "note": "Jim slips out of the barrel, ducks behind the foresail and joins Hunter and Livesey on deck.",
+          "scene_id": "scn-ti-landfall-sighted-silver-identifies-the",
+          "refs": [
+            "ti-u0013"
+          ],
+          "locator": "XII",
+          "seq": 51
+        },
+        {
+          "id": "jim-hawkins/u0013-cabin",
+          "place_id": "hispaniola-cabin",
+          "label": "The warning in the cabin",
+          "note": "Jim tells the captain, the doctor and the squire what he heard Silver say.",
+          "scene_id": "scn-ti-cabin-council-of-war-counts",
+          "refs": [
+            "ti-u0013"
+          ],
+          "locator": "XII",
+          "seq": 52
         },
         {
           "id": "jim-hawkins/u0014-capt-kidds-anchorage",
@@ -3460,7 +3560,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 48
+          "seq": 53
         },
         {
           "id": "jim-hawkins/u0014-treasure-island-isle",
@@ -3472,7 +3572,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 49
+          "seq": 54
         },
         {
           "id": "jim-hawkins/u0014-capt-kidds-anchorage-2",
@@ -3484,19 +3584,19 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 50
+          "seq": 55
         },
         {
           "id": "jim-hawkins/u0014-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-cabin",
           "scene_id": "scn-ti-cabin-council-grants-shore-leave",
-          "label": "the cabin",
+          "label": "Shore leave",
           "locator": "XIII",
-          "note": "Jim Hawkins at The Hispaniola: Cabin council grants shore leave to defuse mutiny.",
+          "note": "Jim hears Smollett propose an afternoon ashore to give Silver time to quiet the crew.",
           "refs": [
             "ti-u0014"
           ],
-          "seq": 51
+          "seq": 56
         },
         {
           "id": "jim-hawkins/u0014-shore-side-thicket",
@@ -3508,7 +3608,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 52
+          "seq": 57
         },
         {
           "id": "jim-hawkins/u0014-hispaniola-2",
@@ -3519,7 +3619,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 53
+          "seq": 58
         },
         {
           "id": "jim-hawkins/u0014-shore-side-thicket-2",
@@ -3531,7 +3631,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 54
+          "seq": 59
         },
         {
           "id": "jim-hawkins/u0014-treasure-island-isle-2",
@@ -3543,7 +3643,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 55
+          "seq": 60
         },
         {
           "id": "jim-hawkins/u0015-marshy-tract",
@@ -3554,7 +3654,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 56
+          "seq": 61
         },
         {
           "id": "jim-hawkins/u0015-live-oak-thicket-2",
@@ -3566,7 +3666,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 57
+          "seq": 62
         },
         {
           "id": "jim-hawkins/u0015-live-oak-thicket",
@@ -3578,7 +3678,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 58
+          "seq": 63
         },
         {
           "id": "jim-hawkins/u0015-two-peaked-hill",
@@ -3590,7 +3690,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 59
+          "seq": 64
         },
         {
           "id": "jim-hawkins/u0015-live-oak-thicket-3",
@@ -3601,7 +3701,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 60
+          "seq": 65
         },
         {
           "id": "jim-hawkins/u0015-two-peaked-hill-2",
@@ -3613,7 +3713,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 61
+          "seq": 66
         },
         {
           "id": "jim-hawkins/u0016-cemetery",
@@ -3625,7 +3725,7 @@
           "refs": [
             "ti-u0016"
           ],
-          "seq": 62
+          "seq": 67
         },
         {
           "id": "jim-hawkins/u0016-two-peaked-hill",
@@ -3636,7 +3736,7 @@
           "refs": [
             "ti-u0016"
           ],
-          "seq": 63
+          "seq": 68
         },
         {
           "id": "jim-hawkins/u0016-cemetery-2",
@@ -3648,7 +3748,7 @@
           "refs": [
             "ti-u0016"
           ],
-          "seq": 64
+          "seq": 69
         },
         {
           "id": "jim-hawkins/u0020-stockade-woods",
@@ -3659,7 +3759,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 65,
+          "seq": 70,
           "scene_id": "scn-ti-ben-gunn-sets-parley-terms"
         },
         {
@@ -3671,7 +3771,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 66
+          "seq": 71
         },
         {
           "id": "jim-hawkins/u0020-sandy-spit-2",
@@ -3682,7 +3782,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 67
+          "seq": 72
         },
         {
           "id": "jim-hawkins/u0020-stockade",
@@ -3693,7 +3793,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 68
+          "seq": 73
         },
         {
           "id": "jim-hawkins/u0019-stockade",
@@ -3705,7 +3805,7 @@
           "refs": [
             "ti-u0019"
           ],
-          "seq": 69
+          "seq": 74
         },
         {
           "id": "jim-hawkins/u0020-block-house",
@@ -3717,7 +3817,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 70
+          "seq": 75
         },
         {
           "id": "jim-hawkins/u0020-block-house-2",
@@ -3729,7 +3829,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 71
+          "seq": 76
         },
         {
           "id": "jim-hawkins/u0020-stockade-2",
@@ -3741,7 +3841,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 72
+          "seq": 77
         },
         {
           "id": "jim-hawkins/u0020-block-house-3",
@@ -3753,7 +3853,7 @@
           "refs": [
             "ti-u0020"
           ],
-          "seq": 73
+          "seq": 78
         },
         {
           "id": "jim-hawkins/u0021-stockade",
@@ -3765,7 +3865,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 74
+          "seq": 79
         },
         {
           "id": "jim-hawkins/u0021-block-house",
@@ -3777,7 +3877,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 75
+          "seq": 80
         },
         {
           "id": "jim-hawkins/u0021-stockade-2",
@@ -3789,7 +3889,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 76
+          "seq": 81
         },
         {
           "id": "jim-hawkins/u0022-block-house",
@@ -3801,7 +3901,7 @@
           "refs": [
             "ti-u0022"
           ],
-          "seq": 77
+          "seq": 82
         },
         {
           "id": "jim-hawkins/u0022-block-house-2",
@@ -3813,7 +3913,7 @@
           "refs": [
             "ti-u0022"
           ],
-          "seq": 78
+          "seq": 83
         },
         {
           "id": "jim-hawkins/u0022-stockade-2",
@@ -3825,7 +3925,7 @@
           "refs": [
             "ti-u0022"
           ],
-          "seq": 79
+          "seq": 84
         },
         {
           "id": "jim-hawkins/u0022-stockade",
@@ -3837,7 +3937,7 @@
           "refs": [
             "ti-u0022"
           ],
-          "seq": 80
+          "seq": 85
         },
         {
           "id": "jim-hawkins/u0022-block-house-3",
@@ -3849,7 +3949,7 @@
           "refs": [
             "ti-u0022"
           ],
-          "seq": 81
+          "seq": 86
         },
         {
           "id": "jim-hawkins/u0023-stockade",
@@ -3861,7 +3961,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 82
+          "seq": 87
         },
         {
           "id": "jim-hawkins/u0023-east-coast",
@@ -3872,18 +3972,19 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 83
+          "seq": 88
         },
         {
           "id": "jim-hawkins/u0023-sandy-spit",
-          "place_id": "sandy-spit",
-          "label": "To the sandy spit",
+          "place_id": "spit-lookout",
+          "label": "From the ridge of the spit",
           "locator": "XXII",
-          "note": "Jim Hawkins at The Sandy Spit: Walks south along the surf and creeps through thick bushes up to the ridge of the spit.",
+          "note": "Jim watches Silver in the stern of a gig alongside the schooner, over a mile away.",
           "refs": [
             "ti-u0023"
           ],
-          "seq": 84
+          "seq": 89,
+          "scene_id": "scn-ti-narrator-spies-silver-captain-flint"
         },
         {
           "id": "jim-hawkins/u0023-sandy-spit-2",
@@ -3894,7 +3995,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 85
+          "seq": 90
         },
         {
           "id": "jim-hawkins/u0023-hollow-beneath-the-white-rock-2",
@@ -3906,7 +4007,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 86
+          "seq": 91
         },
         {
           "id": "jim-hawkins/u0023-hollow-beneath-the-white-rock",
@@ -3918,7 +4019,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 87
+          "seq": 92
         },
         {
           "id": "jim-hawkins/u0023-capt-kidds-anchorage",
@@ -3929,7 +4030,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 88
+          "seq": 93
         },
         {
           "id": "jim-hawkins/u0024-ben-gunns-handmade-boat",
@@ -3941,7 +4042,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 89
+          "seq": 94
         },
         {
           "id": "jim-hawkins/u0024-fairway",
@@ -3952,7 +4053,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 90
+          "seq": 95
         },
         {
           "id": "jim-hawkins/u0024-hispaniola",
@@ -3963,7 +4064,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 91
+          "seq": 96
         },
         {
           "id": "jim-hawkins/u0024-ben-gunns-handmade-boat-2",
@@ -3975,7 +4076,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 92
+          "seq": 97
         },
         {
           "id": "jim-hawkins/u0024-fairway-2",
@@ -3986,7 +4087,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 93
+          "seq": 98
         },
         {
           "id": "jim-hawkins/u0024-ben-gunns-handmade-boat-3",
@@ -3998,7 +4099,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 94
+          "seq": 99
         },
         {
           "id": "jim-hawkins/u0024-open-sea",
@@ -4009,7 +4110,7 @@
           "refs": [
             "ti-u0024"
           ],
-          "seq": 95
+          "seq": 100
         },
         {
           "id": "jim-hawkins/u0025-west-coast-sea",
@@ -4020,7 +4121,7 @@
           "refs": [
             "ti-u0025"
           ],
-          "seq": 96
+          "seq": 101
         },
         {
           "id": "jim-hawkins/u0025-ben-gunns-handmade-boat",
@@ -4032,18 +4133,139 @@
           "refs": [
             "ti-u0025"
           ],
-          "seq": 97
+          "seq": 102
         },
         {
           "id": "jim-hawkins/u0025-hispaniola",
-          "place_id": "hispaniola",
-          "label": "To the Hispaniola by boat",
+          "place_id": "hispaniola-bowsprit",
+          "label": "A leap to the jib-boom",
           "locator": "XXIV",
-          "note": "Jim Hawkins at The Hispaniola: Paddles upright after the unsteered schooner until leaping from the sinking coracle onto her jib-boom.",
+          "note": "Jim catches the jib-boom just before the schooner strikes his coracle.",
           "refs": [
             "ti-u0025"
           ],
-          "seq": 98
+          "seq": 103,
+          "scene_id": "scn-ti-schooner-charges-down-coracle-as"
+        },
+        {
+          "id": "jim-hawkins/u0026-forecastle",
+          "place_id": "hispaniola-forecastle",
+          "label": "At the forecastle",
+          "note": "Jim crawls back along the bowsprit and lands head first on deck on the lee side of the forecastle.",
+          "scene_id": "scn-ti-hawkins-boards-deck-and-finds",
+          "refs": [
+            "ti-u0026"
+          ],
+          "locator": "XXV",
+          "seq": 104
+        },
+        {
+          "id": "jim-hawkins/u0026-main-mast",
+          "place_id": "hispaniola-main-mast",
+          "label": "At the mainmast",
+          "note": "Jim walks aft to the mainmast and calls to Hands, who asks for brandy.",
+          "scene_id": "scn-ti-hawkins-boards-deck-and-finds",
+          "refs": [
+            "ti-u0026"
+          ],
+          "locator": "XXV",
+          "seq": 105
+        },
+        {
+          "id": "jim-hawkins/u0026-cabin",
+          "place_id": "hispaniola-cabin",
+          "label": "The ransacked cabin",
+          "note": "Jim ducks past the boom and goes below. Mud covers the cabin floor and empty bottles roll in the corners.",
+          "scene_id": "scn-ti-foraging-in-the-ransacked-cabin",
+          "refs": [
+            "ti-u0026"
+          ],
+          "locator": "XXV",
+          "seq": 106
+        },
+        {
+          "id": "jim-hawkins/u0026-deck",
+          "place_id": "hispaniola-deck",
+          "label": "Back on deck",
+          "note": "Jim takes command and throws the black flag overboard.",
+          "scene_id": "scn-ti-hawkins-claims-ship-strikes-jolly",
+          "refs": [
+            "ti-u0026"
+          ],
+          "locator": "XXV",
+          "seq": 107
+        },
+        {
+          "id": "jim-hawkins/u0027-companion",
+          "place_id": "companion",
+          "label": "Down the companion",
+          "note": "Jim makes a show of going below for wine, then takes off his shoes.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 108
+        },
+        {
+          "id": "jim-hawkins/u0027-gallery",
+          "place_id": "hispaniola-sparred-gallery",
+          "label": "Through the gallery",
+          "note": "Jim runs quietly along the sparred gallery towards the forecastle ladder.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 109
+        },
+        {
+          "id": "jim-hawkins/u0027-forecastle",
+          "place_id": "hispaniola-forecastle",
+          "label": "Up the forecastle ladder",
+          "note": "Jim climbs the ladder to look out forward.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 110
+        },
+        {
+          "id": "jim-hawkins/u0027-fore-companion",
+          "place_id": "hispaniola-fore-companion",
+          "label": "A view from the fore companion",
+          "note": "Jim peers out and sees Hands take a bloody dirk from a coil of rope and hide it in his jacket.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 111
+        },
+        {
+          "id": "jim-hawkins/u0027-cabin",
+          "place_id": "hispaniola-cabin",
+          "label": "Back to the cabin",
+          "note": "Jim puts his shoes on again and takes a bottle of wine.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 112
+        },
+        {
+          "id": "jim-hawkins/u0027-deck",
+          "place_id": "hispaniola-deck",
+          "label": "Wine for Hands",
+          "note": "Jim returns to the deck carrying the wine.",
+          "scene_id": "scn-ti-jim-spies-hands-hiding-a",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 113
         },
         {
           "id": "jim-hawkins/u0027-north-inlet",
@@ -4054,19 +4276,55 @@
           "refs": [
             "ti-u0027"
           ],
-          "seq": 99
+          "seq": 114
         },
         {
           "id": "jim-hawkins/u0027-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-main-mast",
           "scene_id": "scn-ti-hands-charges-with-dirk-grounding",
-          "label": "the Hispaniola",
+          "label": "At bay by the mainmast",
           "locator": "XXVI",
-          "note": "Jim Hawkins at The Hispaniola: Hands Charges With Dirk; Grounding Sends Jim Aloft.",
+          "note": "Jim’s wet pistol misfires. He plants his hands against the mainmast and dodges the coxswain.",
           "refs": [
             "ti-u0027"
           ],
-          "seq": 100
+          "seq": 115
+        },
+        {
+          "id": "jim-hawkins/u0027-cross-trees",
+          "place_id": "hispaniola-mizzen-cross-trees",
+          "label": "Up to the mizzen cross-trees",
+          "note": "When the schooner heels, Jim gets up first and climbs the mizzen shrouds to the cross-trees.",
+          "scene_id": "scn-ti-hands-charges-with-dirk-grounding",
+          "refs": [
+            "ti-u0027"
+          ],
+          "locator": "XXVI",
+          "seq": 116
+        },
+        {
+          "id": "jim-hawkins/u0028-descent",
+          "place_id": "hispaniola-deck",
+          "label": "Down the starboard shrouds",
+          "note": "Jim tears his clothes free of the knife and climbs back to the deck on the starboard side.",
+          "scene_id": "scn-ti-hands-sinks-dead-narrator-frees",
+          "refs": [
+            "ti-u0028"
+          ],
+          "locator": "XXVII",
+          "seq": 117
+        },
+        {
+          "id": "jim-hawkins/u0028-hispaniola",
+          "place_id": "hispaniola-deck",
+          "scene_id": "scn-ti-securing-sails-and-wading-ashore",
+          "label": "The last sails",
+          "locator": "XXVII",
+          "note": "Jim lowers the jibs and cuts the halyards of the mainsail as the tide runs out.",
+          "refs": [
+            "ti-u0028"
+          ],
+          "seq": 118
         },
         {
           "id": "jim-hawkins/u0028-north-inlet",
@@ -4077,19 +4335,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 101
-        },
-        {
-          "id": "jim-hawkins/u0028-hispaniola",
-          "place_id": "hispaniola",
-          "scene_id": "scn-ti-securing-sails-and-wading-ashore",
-          "label": "the Hispaniola",
-          "locator": "XXVII",
-          "note": "Jim Hawkins at The Hispaniola: Securing Sails and Wading Ashore at Sunset.",
-          "refs": [
-            "ti-u0028"
-          ],
-          "seq": 102
+          "seq": 119
         },
         {
           "id": "jim-hawkins/u0028-north-inlet-2",
@@ -4100,7 +4346,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 103
+          "seq": 120
         },
         {
           "id": "jim-hawkins/u0028-north-east-island-woods",
@@ -4112,7 +4358,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 104
+          "seq": 121
         },
         {
           "id": "jim-hawkins/u0028-stockade",
@@ -4123,7 +4369,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 105
+          "seq": 122
         },
         {
           "id": "jim-hawkins/u0028-stockade-2",
@@ -4135,7 +4381,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 106
+          "seq": 123
         },
         {
           "id": "jim-hawkins/u0028-block-house-2",
@@ -4147,7 +4393,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 107
+          "seq": 124
         },
         {
           "id": "jim-hawkins/u0028-block-house",
@@ -4159,7 +4405,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 108
+          "seq": 125
         },
         {
           "id": "jim-hawkins/u0031-stockade",
@@ -4171,7 +4417,7 @@
           "refs": [
             "ti-u0031"
           ],
-          "seq": 109
+          "seq": 126
         },
         {
           "id": "jim-hawkins/u0032-stockade",
@@ -4182,7 +4428,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 110
+          "seq": 127
         },
         {
           "id": "jim-hawkins/u0032-capt-kidds-anchorage",
@@ -4194,7 +4440,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 111
+          "seq": 128
         },
         {
           "id": "jim-hawkins/u0032-second-river-mouth",
@@ -4206,7 +4452,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 112
+          "seq": 129
         },
         {
           "id": "jim-hawkins/u0032-foot-of-the-big-pine",
@@ -4217,7 +4463,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 113
+          "seq": 130
         },
         {
           "id": "jim-hawkins/u0033-spy-glass-plateau",
@@ -4229,7 +4475,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 114
+          "seq": 131
         },
         {
           "id": "jim-hawkins/u0033-spy-glass-plateau-2",
@@ -4241,7 +4487,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 115
+          "seq": 132
         },
         {
           "id": "jim-hawkins/u0033-third-tall-tree-2",
@@ -4253,7 +4499,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 116
+          "seq": 133
         },
         {
           "id": "jim-hawkins/u0033-third-tall-tree",
@@ -4265,7 +4511,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 117
+          "seq": 134
         },
         {
           "id": "jim-hawkins/u0034-excavation",
@@ -4277,7 +4523,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 118
+          "seq": 135
         },
         {
           "id": "jim-hawkins/u0034-excavation-2",
@@ -4289,7 +4535,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 119
+          "seq": 136
         },
         {
           "id": "jim-hawkins/u0034-spy-glass-plateau",
@@ -4301,7 +4547,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 120
+          "seq": 137
         },
         {
           "id": "jim-hawkins/u0034-beach-with-the-gigs",
@@ -4312,7 +4558,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 121
+          "seq": 138
         },
         {
           "id": "jim-hawkins/u0034-north-inlet",
@@ -4323,7 +4569,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 122
+          "seq": 139
         },
         {
           "id": "jim-hawkins/u0034-rum-cove",
@@ -4334,7 +4580,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 123
+          "seq": 140
         },
         {
           "id": "jim-hawkins/u0034-rum-cove-2",
@@ -4345,7 +4591,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 124
+          "seq": 141
         },
         {
           "id": "jim-hawkins/u0034-ben-gunns-cave-2",
@@ -4357,7 +4603,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 125
+          "seq": 142
         },
         {
           "id": "jim-hawkins/u0034-ben-gunns-cave",
@@ -4369,7 +4615,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 126
+          "seq": 143
         },
         {
           "id": "jim-hawkins/u0035-hispaniola",
@@ -4381,7 +4627,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 127
+          "seq": 144
         },
         {
           "id": "jim-hawkins/u0035-spanish-america",
@@ -4393,7 +4639,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 128
+          "seq": 145
         },
         {
           "id": "jim-hawkins/u0035-hispaniola-2",
@@ -4404,7 +4650,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 129
+          "seq": 146
         },
         {
           "id": "jim-hawkins/u0035-english-man-of-war",
@@ -4415,7 +4661,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 130
+          "seq": 147
         },
         {
           "id": "jim-hawkins/u0035-bristol",
@@ -4427,7 +4673,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 131
+          "seq": 148
         }
       ],
       "group_id": "faithful-party",
@@ -4459,7 +4705,9 @@
         "ti-u0032",
         "ti-u0033",
         "ti-u0034",
-        "ti-u0035"
+        "ti-u0035",
+        "ti-u0013",
+        "ti-u0026"
       ]
     },
     {
@@ -5023,11 +5271,11 @@
         },
         {
           "id": "long-john-silver/u0010-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-deck",
           "scene_id": "scn-ti-shifting-powder-aft-as-silver",
-          "label": "the deck",
+          "label": "Powder on the move",
           "locator": "IX",
-          "note": "Long John Silver at The Hispaniola: Shifting powder aft as Silver arrives and Smollett snaps.",
+          "note": "Silver questions the change of stowage on deck. Smollett sends him below to see to supper.",
           "refs": [
             "ti-u0010"
           ],
@@ -5035,11 +5283,11 @@
         },
         {
           "id": "long-john-silver/u0011-hispaniola",
-          "place_id": "hispaniola",
+          "place_id": "hispaniola-galley",
           "scene_id": "scn-ti-life-aboard-with-silver-capn",
-          "label": "the galley",
+          "label": "Silver’s galley",
           "locator": "X",
-          "note": "Long John Silver at The Hispaniola: Life aboard with Silver, Cap'n Flint, and tense officers.",
+          "note": "Silver braces his crutch against a bulkhead to cook and welcomes Jim into his galley.",
           "refs": [
             "ti-u0011"
           ],
@@ -5057,6 +5305,30 @@
           "seq": 7
         },
         {
+          "id": "long-john-silver/u0011-apple-barrel",
+          "place_id": "apple-barrel",
+          "label": "Against the apple barrel",
+          "note": "Silver sits down on deck and leans against the barrel where Jim lies hidden.",
+          "scene_id": "scn-ti-hawkins-enters-the-apple-barrel",
+          "refs": [
+            "ti-u0011"
+          ],
+          "locator": "X",
+          "seq": 8
+        },
+        {
+          "id": "long-john-silver/u0013-chart",
+          "place_id": "hispaniola-deck",
+          "label": "The chart on deck",
+          "note": "Silver recognises the anchorage on Smollett’s copy of the chart, which lacks the red crosses.",
+          "scene_id": "scn-ti-landfall-sighted-silver-identifies-the",
+          "refs": [
+            "ti-u0013"
+          ],
+          "locator": "XII",
+          "seq": 9
+        },
+        {
           "id": "long-john-silver/u0014-capt-kidds-anchorage",
           "place_id": "capt-kidds-anchorage",
           "scene_id": "scn-ti-warping-the-becalmed-hispaniola-into",
@@ -5066,7 +5338,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 8
+          "seq": 10
         },
         {
           "id": "long-john-silver/u0014-treasure-island-isle",
@@ -5078,7 +5350,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 9
+          "seq": 11
         },
         {
           "id": "long-john-silver/u0014-capt-kidds-anchorage-2",
@@ -5090,19 +5362,18 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 10
+          "seq": 12
         },
         {
           "id": "long-john-silver/u0014-hispaniola",
-          "place_id": "hispaniola",
-          "scene_id": "scn-ti-cabin-council-grants-shore-leave",
-          "label": "the cabin",
+          "place_id": "hispaniola-deck",
+          "label": "Organising the shore party",
           "locator": "XIII",
-          "note": "Long John Silver at The Hispaniola: Cabin council grants shore leave to defuse mutiny.",
+          "note": "Silver goes from group to group on deck and arranges the shore party once Smollett withdraws.",
           "refs": [
             "ti-u0014"
           ],
-          "seq": 11
+          "seq": 13
         },
         {
           "id": "long-john-silver/u0014-shore-side-thicket",
@@ -5114,7 +5385,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 12
+          "seq": 14
         },
         {
           "id": "long-john-silver/u0014-hispaniola-2",
@@ -5125,7 +5396,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 13
+          "seq": 15
         },
         {
           "id": "long-john-silver/u0014-shore-side-thicket-2",
@@ -5137,7 +5408,7 @@
           "refs": [
             "ti-u0014"
           ],
-          "seq": 14
+          "seq": 16
         },
         {
           "id": "long-john-silver/u0015-live-oak-thicket",
@@ -5149,7 +5420,7 @@
           "refs": [
             "ti-u0015"
           ],
-          "seq": 15
+          "seq": 17
         },
         {
           "id": "long-john-silver/u0019-stockade-tidal-shore",
@@ -5161,7 +5432,7 @@
           "refs": [
             "ti-u0019"
           ],
-          "seq": 16
+          "seq": 18
         },
         {
           "id": "long-john-silver/u0021-trees",
@@ -5172,7 +5443,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 17
+          "seq": 19
         },
         {
           "id": "long-john-silver/u0021-stockade-2",
@@ -5184,7 +5455,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 18
+          "seq": 20
         },
         {
           "id": "long-john-silver/u0021-stockade",
@@ -5196,7 +5467,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 19
+          "seq": 21
         },
         {
           "id": "long-john-silver/u0021-stockade-3",
@@ -5208,7 +5479,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 20
+          "seq": 22
         },
         {
           "id": "long-john-silver/u0021-block-house-2",
@@ -5220,7 +5491,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 21
+          "seq": 23
         },
         {
           "id": "long-john-silver/u0021-block-house",
@@ -5232,7 +5503,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 22
+          "seq": 24
         },
         {
           "id": "long-john-silver/u0021-block-house-3",
@@ -5244,7 +5515,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 23
+          "seq": 25
         },
         {
           "id": "long-john-silver/u0021-stockade-4",
@@ -5256,7 +5527,7 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 24
+          "seq": 26
         },
         {
           "id": "long-john-silver/u0021-trees-2",
@@ -5267,18 +5538,18 @@
           "refs": [
             "ti-u0021"
           ],
-          "seq": 25
+          "seq": 27
         },
         {
           "id": "long-john-silver/u0023-hispaniola",
-          "place_id": "hispaniola",
-          "label": "From the Hispaniola",
+          "place_id": "gig",
+          "label": "Alongside the schooner",
           "locator": "XXII",
-          "note": "Long John Silver at The Hispaniola: Narrator Spies Silver, Captain Flint, and Ship Watch.",
+          "note": "Silver sits in the stern of a gig beside the Hispaniola. Jim recognises him from the spit.",
           "refs": [
             "ti-u0023"
           ],
-          "seq": 26
+          "seq": 28
         },
         {
           "id": "long-john-silver/u0023-island-marshes",
@@ -5289,7 +5560,7 @@
           "refs": [
             "ti-u0023"
           ],
-          "seq": 27
+          "seq": 29
         },
         {
           "id": "long-john-silver/u0028-block-house",
@@ -5301,7 +5572,7 @@
           "refs": [
             "ti-u0028"
           ],
-          "seq": 28
+          "seq": 30
         },
         {
           "id": "long-john-silver/u0031-stockade",
@@ -5313,7 +5584,7 @@
           "refs": [
             "ti-u0031"
           ],
-          "seq": 29
+          "seq": 31
         },
         {
           "id": "long-john-silver/u0032-stockade",
@@ -5324,7 +5595,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 30
+          "seq": 32
         },
         {
           "id": "long-john-silver/u0032-capt-kidds-anchorage",
@@ -5336,7 +5607,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 31
+          "seq": 33
         },
         {
           "id": "long-john-silver/u0032-second-river-mouth",
@@ -5348,7 +5619,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 32
+          "seq": 34
         },
         {
           "id": "long-john-silver/u0032-foot-of-the-big-pine",
@@ -5359,7 +5630,7 @@
           "refs": [
             "ti-u0032"
           ],
-          "seq": 33
+          "seq": 35
         },
         {
           "id": "long-john-silver/u0033-spy-glass-plateau",
@@ -5371,7 +5642,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 34
+          "seq": 36
         },
         {
           "id": "long-john-silver/u0033-spy-glass-plateau-2",
@@ -5383,7 +5654,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 35
+          "seq": 37
         },
         {
           "id": "long-john-silver/u0033-third-tall-tree-2",
@@ -5395,7 +5666,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 36
+          "seq": 38
         },
         {
           "id": "long-john-silver/u0033-third-tall-tree",
@@ -5407,7 +5678,7 @@
           "refs": [
             "ti-u0033"
           ],
-          "seq": 37
+          "seq": 39
         },
         {
           "id": "long-john-silver/u0034-excavation",
@@ -5419,7 +5690,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 38
+          "seq": 40
         },
         {
           "id": "long-john-silver/u0034-excavation-2",
@@ -5431,7 +5702,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 39
+          "seq": 41
         },
         {
           "id": "long-john-silver/u0034-spy-glass-plateau",
@@ -5443,7 +5714,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 40
+          "seq": 42
         },
         {
           "id": "long-john-silver/u0034-beach-with-the-gigs",
@@ -5454,7 +5725,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 41
+          "seq": 43
         },
         {
           "id": "long-john-silver/u0034-north-inlet",
@@ -5465,7 +5736,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 42
+          "seq": 44
         },
         {
           "id": "long-john-silver/u0034-rum-cove",
@@ -5476,7 +5747,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 43
+          "seq": 45
         },
         {
           "id": "long-john-silver/u0034-rum-cove-2",
@@ -5487,7 +5758,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 44
+          "seq": 46
         },
         {
           "id": "long-john-silver/u0034-ben-gunns-cave-2",
@@ -5499,7 +5770,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 45
+          "seq": 47
         },
         {
           "id": "long-john-silver/u0034-ben-gunns-cave",
@@ -5511,7 +5782,7 @@
           "refs": [
             "ti-u0034"
           ],
-          "seq": 46
+          "seq": 48
         },
         {
           "id": "long-john-silver/u0035-hispaniola",
@@ -5523,7 +5794,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 47
+          "seq": 49
         },
         {
           "id": "long-john-silver/u0035-north-inlet",
@@ -5534,7 +5805,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 48
+          "seq": 50
         },
         {
           "id": "long-john-silver/u0035-spanish-america",
@@ -5545,7 +5816,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 49
+          "seq": 51
         },
         {
           "id": "long-john-silver/u0035-hispaniola-2",
@@ -5556,7 +5827,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 50
+          "seq": 52
         },
         {
           "id": "long-john-silver/u0035-spanish-america-2",
@@ -5568,7 +5839,7 @@
           "refs": [
             "ti-u0035"
           ],
-          "seq": 51
+          "seq": 53
         }
       ],
       "group_id": "mutineers",
@@ -5587,7 +5858,18 @@
         "ti-u0032",
         "ti-u0033",
         "ti-u0034",
-        "ti-u0035"
+        "ti-u0035",
+        "ti-u0013"
+      ],
+      "passes": [
+        {
+          "place_id": "hispaniola-cabin",
+          "why": "Smollett discusses Silver in the cabin. Silver is with the men on deck and arranges the shore party."
+        },
+        {
+          "place_id": "sandy-spit",
+          "why": "Jim watches from the spit. Silver sits in a gig alongside the schooner over a mile away."
+        }
       ]
     },
     {

@@ -135,7 +135,8 @@
         "ti-u0011",
         "ti-u0024"
       ],
-      "locator": "I; II; III; IV; V; VII; VIII; X; XXIII"
+      "locator": "I; II; III; IV; V; VII; VIII; X; XXIII",
+      "within_id": "black-hill-cove"
     },
     {
       "id": "admiral-benbow-bar",
@@ -188,7 +189,7 @@
       "aliases": [
         "The apple barrel"
       ],
-      "within_id": "hispaniola",
+      "within_id": "hispaniola-deck",
       "refs": [
         "ti-u0011",
         "ti-u0012"
@@ -247,13 +248,14 @@
       "theater_id": "treasure-island",
       "kind": "coast",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Shore below the plateau where the two gigs lie until Livesey smashes one with a pick-axe.",
       "within_id": "treasure-island-isle",
       "refs": [
         "ti-u0034"
       ],
-      "locator": "XXXIII"
+      "locator": "XXXIII",
+      "spatial_clues": "The surviving gig makes a run of eight or nine miles round the southeast corner to North Inlet. From abreast of the twin peaks there are three miles left by sea."
     },
     {
       "id": "black-hill-cove-beach",
@@ -297,10 +299,12 @@
       "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
       "refs": [
         "ti-u0016",
+        "ti-u0023",
         "ti-u0024",
         "ti-u0025"
       ],
-      "locator": "XV; XXIII; XXIV"
+      "locator": "XV; XXII; XXIII; XXIV",
+      "material_and_architectural_description": "Ben stretches goatskin, hair inwards, over a lopsided wooden frame. The coracle has a single low thwart, a footrest of sorts in the bow and a double paddle. Jim can carry it on his shoulder."
     },
     {
       "id": "ben-gunns-later-ship",
@@ -368,6 +372,7 @@
       ],
       "within_id": "stockade",
       "refs": [
+        "ti-u0017",
         "ti-u0019",
         "ti-u0020",
         "ti-u0021",
@@ -378,7 +383,9 @@
         "ti-u0030",
         "ti-u0031"
       ],
-      "locator": "XVIII; XIX; XX; XXI; XXII; XXVII; XXVIII; XXIX; XXX"
+      "locator": "XVI; XVIII; XIX; XX; XXI; XXII; XXVII; XXVIII; XXIX; XXX",
+      "material_and_architectural_description": "Unsquared pine trunks form the roof, walls and floor. In places the floor stands a foot to a foot and a half above the sand. A bottomless iron ship’s kettle set in the sand catches the spring under the porch. A stone slab and iron basket form the corner hearth. A square hole in the roof lets little smoke escape.",
+      "spatial_clues": "Livesey reckons the house could hold forty at a pinch. The long north wall has five loopholes, the south two and a porch at the door. Jim gives two for the short ends, east and west. Each of four woodpiles, one midway along each wall, holds ammunition and four loaded muskets. The seven defenders have twenty muskets in all and keep cutlasses in the middle."
     },
     {
       "id": "bog",
@@ -423,7 +430,7 @@
       "theater_id": "west-country-england",
       "kind": "harbour",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Dockside stretch crowded with vessels of every size, rig, nation, and painted figurehead, fragrant with tar and salt. Crowded waterfront bustling with people, carts, bales, and vessels loading, unloading, or preparing to sail.",
       "within_id": "bristol",
       "refs": [
@@ -514,7 +521,8 @@
         "ti-u0033",
         "ti-u0034"
       ],
-      "locator": "XII; XIII; XIV; XV; XVI; XVII; XIX; XXII; XXIV; XXV; XXVII; XXVIII; XXXI; XXXII; XXXIII"
+      "locator": "XII; XIII; XIV; XV; XVI; XVII; XIX; XXII; XXIV; XXV; XXVII; XXVIII; XXXI; XXXII; XXXIII",
+      "spatial_clues": "The charted berth lies over clean sand, about a third of a mile from either shore. Livesey sees the discarded weapons on the bottom in 2½ fathoms. The ebb runs west across the basin, then turns south through the straits."
     },
     {
       "id": "captains-bedroom",
@@ -525,7 +533,7 @@
       "visited_in_text": true,
       "note": "Upstairs front bedroom at the Admiral Benbow where Billy Bones guards his sea-chest, confides Flint's secret to Jim while bedridden, and where Jim and his mother unlock the chest before fleeing the raiders.",
       "major": true,
-      "within_id": "admiral-benbow",
+      "within_id": "upstairs",
       "refs": [
         "ti-u0002",
         "ti-u0003",
@@ -626,16 +634,18 @@
       "theater_id": "atlantic-and-spanish-main",
       "kind": "room",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Enlarged low deckhouse on deck with room to sling two hammocks for Captain Smollett and Mr. Arrow.",
       "aliases": [
         "The companion"
       ],
       "within_id": "hispaniola",
       "refs": [
-        "ti-u0010"
+        "ti-u0010",
+        "ti-u0026",
+        "ti-u0027"
       ],
-      "locator": "IX"
+      "locator": "IX; XXV; XXVI"
     },
     {
       "id": "corso-castle",
@@ -705,7 +715,7 @@
       "theater_id": "treasure-island",
       "kind": "river",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Most easterly river draining toward Captain Kidd's anchorage, shallow enough to wade mid-calf near the hill spurs.",
       "within_id": "treasure-island-isle",
       "refs": [
@@ -812,7 +822,7 @@
       "theater_id": "treasure-island",
       "kind": "sea",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Anchorage channel where a brisk, bubbling ebb current carries the coracle straight down onto the Hispaniola's hawser.",
       "aliases": [
         "The fairway"
@@ -850,7 +860,8 @@
       "refs": [
         "ti-u0032"
       ],
-      "locator": "XXXI"
+      "locator": "XXXI",
+      "spatial_clues": "Allardyce lies straight under the pine, arms extended past his head. The compass line along the bones runs E.S.E. and by E. to the tooth-like summit of Skeleton Island."
     },
     {
       "id": "fore-hold",
@@ -889,16 +900,17 @@
       "theater_id": "atlantic-and-spanish-main",
       "kind": "boat",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Ship's boat held steady with oars against the current close offshore while armed mutineers wade out to load salvaged stores.",
       "aliases": [
         "The gig"
       ],
       "within_id": "hispaniola",
       "refs": [
-        "ti-u0019"
+        "ti-u0019",
+        "ti-u0023"
       ],
-      "locator": "XVIII"
+      "locator": "XVIII; XXII"
     },
     {
       "id": "goa",
@@ -1018,7 +1030,8 @@
         "ti-u0034",
         "ti-u0035"
       ],
-      "locator": "VII; VIII; IX; X; XI; XII; XIII; XIV; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXIII; XXIV; XXV; XXVI; XXVII; XXVIII; XXIX; XXX; XXXI; XXXII; XXXIII; XXXIV"
+      "locator": "VII; VIII; IX; X; XI; XII; XIII; XIV; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXIII; XXIV; XXV; XXVI; XXVII; XXVIII; XXIX; XXX; XXXI; XXXII; XXXIII; XXXIV",
+      "material_and_architectural_description": "From the apple barrel Jim sees moonlight on the mizzen-top and foresail. When he sights the schooner from the coracle, she carries a mainsail and two jibs of white canvas. Brass glints on the tiller."
     },
     {
       "id": "hispaniola-cabin",
@@ -1039,9 +1052,12 @@
         "ti-u0013",
         "ti-u0014",
         "ti-u0017",
+        "ti-u0025",
         "ti-u0026"
       ],
-      "locator": "IX; XI; XII; XIII; XVI; XXV"
+      "locator": "IX; XI; XII; XIII; XVI; XXIV; XXV",
+      "material_and_architectural_description": "White bulkheads edged in gilt surround the cabin. Through its open stern window Jim sees a lamp still burning above the table in daylight. The floor is muddy, the locks broken and the cellar empty of barrels.",
+      "spatial_clues": "The companion stairs lead down from the after part of the deck. At the stern, Joyce and Livesey can climb through a port straight into the jolly-boat."
     },
     {
       "id": "hispaniola-deck",
@@ -1058,9 +1074,13 @@
       "refs": [
         "ti-u0010",
         "ti-u0011",
-        "ti-u0013"
+        "ti-u0013",
+        "ti-u0017",
+        "ti-u0026",
+        "ti-u0027"
       ],
-      "locator": "IX; X; XII"
+      "locator": "IX; X; XII; XVI; XXV; XXVI",
+      "material_and_architectural_description": "Pitch fills the seams between the planks. One or two lines help Silver across the widest stretches. A water cask stands forward and Jim stows his food behind the rudder head. When the schooner grounds she heels 45 degrees to port and water pools along the bulwark."
     },
     {
       "id": "hispaniola-forecastle",
@@ -1068,7 +1088,7 @@
       "theater_id": "atlantic-and-spanish-main",
       "kind": "room",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Forward sailors' quarters separated from the stern garrison by the sparred port passage. Forward crew area shaded by a sail where six mutineers huddle and later scuffle with Abraham Gray.",
       "aliases": [
         "The forecastle"
@@ -1076,9 +1096,10 @@
       "within_id": "hispaniola",
       "refs": [
         "ti-u0010",
-        "ti-u0017"
+        "ti-u0017",
+        "ti-u0027"
       ],
-      "locator": "IX; XVI"
+      "locator": "IX; XVI; XXVI"
     },
     {
       "id": "hispaniola-sparred-gallery",
@@ -1086,17 +1107,20 @@
       "theater_id": "atlantic-and-spanish-main",
       "kind": "room",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Passage linking cabin and forecastle defended by old Redruth behind a mattress barricade. Recalled earlier defensive position where Tom Redruth lay behind his mattress.",
       "aliases": [
         "The sparred gallery"
       ],
       "within_id": "hispaniola",
       "refs": [
+        "ti-u0010",
         "ti-u0017",
-        "ti-u0019"
+        "ti-u0019",
+        "ti-u0027"
       ],
-      "locator": "XVI; XVIII"
+      "locator": "IX; XVI; XVIII; XXVI",
+      "spatial_clues": "The passage runs along the port side. Jim slips along it from the after companion to the ladder in the forecastle without crossing the open deck."
     },
     {
       "id": "hispaniola-galley",
@@ -1122,7 +1146,7 @@
       "theater_id": "atlantic-and-spanish-main",
       "kind": "boat",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Ship's boats used to warp the schooner into harbour and then race thirteen crewmen to the beach, with Jim crouched in the lighter lead boat's fore-sheets. Two pirate shore boats moored near the river mouth, concealed from the loyalists' landing by a coastal bend. Two shore boats into one of which pirates tumble before the ebb delays them while the rest cut round overland.",
       "aliases": [
         "The gigs"
@@ -1131,9 +1155,11 @@
       "refs": [
         "ti-u0014",
         "ti-u0017",
-        "ti-u0018"
+        "ti-u0018",
+        "ti-u0032"
       ],
-      "locator": "XIII; XVI; XVII"
+      "locator": "XIII; XVI; XVII; XXXI",
+      "material_and_architectural_description": "The two gigs take the shore party in separate crews. By the day of the treasure hunt one has a broken thwart. Mud and water lie in both."
     },
     {
       "id": "hollow-beneath-the-white-rock",
@@ -1372,7 +1398,7 @@
       "theater_id": "treasure-island",
       "kind": "marsh",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Swampy belt dense with willows, bulrushes, and outlandish swamp trees crossed first by the narrator.",
       "aliases": [
         "The marshy tract"
@@ -1405,7 +1431,7 @@
       "theater_id": "treasure-island",
       "kind": "sea",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Channel passing close to the southern sand spit where the three marooned pirates kneel begging and shoot at Silver.",
       "within_id": "north-inlet",
       "refs": [
@@ -1448,7 +1474,8 @@
         "ti-u0034",
         "ti-u0035"
       ],
-      "locator": "XXV; XXVI; XXVII; XXX; XXXIII; XXXIV"
+      "locator": "XXV; XXVI; XXVII; XXX; XXXIII; XXXIV",
+      "spatial_clues": "The narrow, shallow entrance runs east and west. The inlet extends farther and is narrower than the southern harbour. When the flood floats the Hispaniola free, the crew anchors her just inside the mouth in 1½ fathoms."
     },
     {
       "id": "old-anchor-inn",
@@ -1474,7 +1501,7 @@
       "theater_id": "treasure-island",
       "kind": "plain",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Undulating mile-long stretch of sand dotted with pines, unknown flowering plants, rock-ledge rattlesnakes, and twisted pale-leaved evergreen oaks.",
       "within_id": "treasure-island-isle",
       "refs": [
@@ -1641,7 +1668,7 @@
       "theater_id": "treasure-island",
       "kind": "bay",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Nearest landing beach to Ben Gunn's cave, linked by a gentle upward slope. Nearly a mile from the cave and three miles by boat from the Hispaniola, used as staging pile for gold bars and coin sacks.",
       "aliases": [
         "Rum Cove"
@@ -1681,7 +1708,7 @@
       "aliases": [
         "The sandy spit"
       ],
-      "within_id": "capt-kidds-anchorage",
+      "within_id": "treasure-island-isle",
       "refs": [
         "ti-u0020",
         "ti-u0023",
@@ -1710,7 +1737,7 @@
       "theater_id": "treasure-island",
       "kind": "river",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Landing point where the second river flows down a woody cleft of the Spy-glass through miry, matted ground.",
       "aliases": [
         "The second river mouth"
@@ -1792,7 +1819,8 @@
       "refs": [
         "ti-u0010"
       ],
-      "locator": "IX"
+      "locator": "IX",
+      "spatial_clues": "The berths lie beside the cabin. Jim and Redruth take two when Smollett and Arrow move on deck."
     },
     {
       "id": "skeleton-island",
@@ -1820,7 +1848,7 @@
       "theater_id": "treasure-island",
       "kind": "sea",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Narrow southern entrance channel into Captain Kidd's Anchorage scoured deeper than charted by a strong ebb current, through which Silver pilots the Hispaniola and the ebb later sweeps the cut-loose schooner.",
       "major": true,
       "aliases": [
@@ -1833,7 +1861,8 @@
         "ti-u0024",
         "ti-u0034"
       ],
-      "locator": "XIII; XVII; XXIII; XXXIII"
+      "locator": "XIII; XVII; XXIII; XXXIII",
+      "spatial_clues": "Becalmed about half a mile southeast of the low east coast, the Hispaniola has to be hauled three or four miles round the corner and through the narrow channel. Soundings exceed those on the chart. Silver credits the ebb."
     },
     {
       "id": "space-under-the-cabin",
@@ -1901,7 +1930,8 @@
         "ti-u0032",
         "ti-u0033"
       ],
-      "locator": "VI; VII; XII; XIII; XIV; XXII; XXIV; XXVII; XXXI; XXXII"
+      "locator": "VI; VII; XII; XIII; XIV; XXII; XXIV; XXVII; XXXI; XXXII",
+      "material_and_architectural_description": "The Spy-glass stands 300 to 400 feet higher than the other hills. The rock rises almost vertically on most sides and ends in a flat top. On the southwest the cliffs descend nearly to the sea."
     },
     {
       "id": "spy-glass-plateau",
@@ -1914,7 +1944,7 @@
       "aliases": [
         "The plateau"
       ],
-      "within_id": "spy-glass-hill",
+      "within_id": "treasure-island-isle",
       "refs": [
         "ti-u0032",
         "ti-u0033",
@@ -1934,7 +1964,7 @@
       "aliases": [
         "Long John's public-house"
       ],
-      "within_id": "bristol",
+      "within_id": "bristol-quays",
       "refs": [
         "ti-u0008",
         "ti-u0009",
@@ -1968,7 +1998,8 @@
         "ti-u0032",
         "ti-u0034"
       ],
-      "locator": "XIII; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXVII; XXIX; XXX; XXXI; XXXIII"
+      "locator": "XIII; XVI; XVII; XVIII; XIX; XX; XXI; XXII; XXVII; XXIX; XXX; XXXI; XXXIII",
+      "spatial_clues": "Livesey reaches the palisade less than 100 yards from his landing beyond the bend. The fence has no gate. Its timbers leave attackers exposed to fire from the house. Only the little stream from the spring keeps a strip of moss, ferns and low bushes green among the stumps."
     },
     {
       "id": "stockade-woods",
@@ -2036,9 +2067,11 @@
       ],
       "within_id": "spy-glass-plateau",
       "refs": [
+        "ti-u0032",
         "ti-u0033"
       ],
-      "locator": "XXXII"
+      "locator": "XXXI; XXXII",
+      "spatial_clues": "The party walks nearly northwest down the gentle tilt of the plateau. Only the third tall tree fits the bearings. Flint’s instructions give the shoulder of the Spy-glass a point north of N.N.E. and Skeleton Island E.S.E. and by E. The next entry gives ten feet without a direction."
     },
     {
       "id": "three-masted-wreck",
@@ -2061,7 +2094,7 @@
       "theater_id": "treasure-island",
       "kind": "island",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Unlocated tropical island roughly nine miles long by five across, shaped like a rising dragon with three hills, two fine harbours, malarial swamps, and Flint's buried hoard, its exact bearings withheld because silver and arms remain there.",
       "major": true,
       "aliases": [
@@ -2085,7 +2118,8 @@
         "ti-u0027",
         "ti-u0035"
       ],
-      "locator": "I; VI; IX; X; XI; XII; XIII; XV; XVIII; XIX; XX; XXII; XXIV; XXV; XXVI; XXXIV"
+      "locator": "I; VI; IX; X; XI; XII; XIII; XV; XVIII; XIX; XX; XXII; XXIV; XXV; XXVI; XXXIV",
+      "material_and_architectural_description": "Grey woodland gives way to yellow breaks of sand in the lowlands. Pines stand clear of the canopy, singly and in groups. On the way north the hills give way to low sand with dwarf pines, then a rocky hill at the tip."
     },
     {
       "id": "trees",
@@ -2153,7 +2187,8 @@
         "ti-u0028",
         "ti-u0034"
       ],
-      "locator": "XIV; XV; XXVII; XXXIII"
+      "locator": "XIV; XV; XXVII; XXXIII",
+      "material_and_architectural_description": "At the foot of the two crags the live-oaks stand farther apart. Scattered pines among them reach 50 feet, some nearly 70. The easternmost stream flowing into Captain Kidd’s Anchorage runs down from this hill."
     },
     {
       "id": "two-swamps",
@@ -2178,7 +2213,7 @@
       "theater_id": "west-country-england",
       "kind": "room",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Upper floor containing Jim's father's sickroom and the captain's bedroom.",
       "aliases": [
         "Upstairs"
@@ -2228,7 +2263,7 @@
       "theater_id": "treasure-island",
       "kind": "sea",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Waters a quarter-mile off Haulbowline Head with a long unbroken swell, steady gentle south breeze, and strong coastal current.",
       "refs": [
         "ti-u0025"
@@ -2256,12 +2291,12 @@
       "theater_id": "treasure-island",
       "kind": "landmark",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Island landmark beneath which Ben Gunn conceals his handmade boat. High, isolated, peculiarly white rock rising out of low bushes further down the eastern spit. Rough-sided rock rising above scrub roughly an eighth of a mile south of the ridge, standing right over a tiny turf hollow.",
       "aliases": [
         "The white rock"
       ],
-      "within_id": "treasure-island-isle",
+      "within_id": "sandy-spit",
       "refs": [
         "ti-u0016",
         "ti-u0020",
@@ -2296,8 +2331,591 @@
         "ti-u0028"
       ],
       "locator": "XXVII"
+    },
+    {
+      "id": "spit-lookout",
+      "name": "The Ridge of the Spit",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Jim climbs through bushes from the surf to the crest. From here he can see Silver alongside the Hispaniola, more than a mile away.",
+      "within_id": "sandy-spit",
+      "refs": [
+        "ti-u0023"
+      ],
+      "locator": "XXII"
+    },
+    {
+      "id": "black-crag",
+      "name": "The Black Crag",
+      "theater_id": "treasure-island",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "The face on this crag marks the point from which Flint measures south to the silver bars.",
+      "within_id": "treasure-island-isle",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "hispaniola-bowsprit",
+      "name": "The Bowsprit",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Jim catches the jib-boom from the coracle. As the flying jib fills and falls slack he clings to the bowsprit, then crawls along it to the deck by the forecastle.",
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0025",
+        "ti-u0026"
+      ],
+      "locator": "XXIV; XXV"
+    },
+    {
+      "id": "hispaniola-fore-companion",
+      "name": "The Fore Companion",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "The forecastle ladder brings Jim up at the fore companion. From there he watches Hands take a dirk from a coil of rope by the port scuppers.",
+      "within_id": "hispaniola-deck",
+      "refs": [
+        "ti-u0027"
+      ],
+      "locator": "XXVI"
+    },
+    {
+      "id": "hispaniola-main-mast",
+      "name": "The Main-mast",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Jim walks aft to the mainmast to speak to Hands. He later tries to fire just forward of the mast. When his pistol fails he puts his hands against the mast to dodge Hands.",
+      "within_id": "hispaniola-deck",
+      "refs": [
+        "ti-u0026",
+        "ti-u0027"
+      ],
+      "locator": "XXV; XXVI"
+    },
+    {
+      "id": "hispaniola-mizzen-cross-trees",
+      "name": "The Mizzen Cross-trees",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "Jim climbs the mizzen shrouds to the cross-trees. The ship heels so far to port that he hangs over the bay. He comes down on the starboard side.",
+      "within_id": "hispaniola",
+      "refs": [
+        "ti-u0027",
+        "ti-u0028"
+      ],
+      "locator": "XXVI; XXVII"
+    },
+    {
+      "id": "hispaniola-after-deck",
+      "name": "The After-deck",
+      "theater_id": "atlantic-and-spanish-main",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "note": "From the forecastle Jim sees only part of the after-deck until the main boom swings in. It reveals both watchmen on the lee side, Hands against the bulwarks.",
+      "within_id": "hispaniola-deck",
+      "refs": [
+        "ti-u0026"
+      ],
+      "locator": "XXV"
     }
   ],
   "connections": [],
-  "regions": []
+  "regions": [],
+  "bearings": [
+    {
+      "id": "brg-admiral-benbow-parlour-captains-bedroom-level",
+      "from_id": "admiral-benbow-parlour",
+      "to_id": "captains-bedroom",
+      "level": "above",
+      "refs": [
+        "ti-u0002",
+        "ti-u0003",
+        "ti-u0006"
+      ],
+      "locator": "I; II; V"
+    },
+    {
+      "id": "brg-admiral-benbow-parlour-upstairs-level",
+      "from_id": "admiral-benbow-parlour",
+      "to_id": "upstairs",
+      "level": "above",
+      "refs": [
+        "ti-u0003"
+      ],
+      "locator": "II"
+    },
+    {
+      "id": "brg-rum-cove-ben-gunns-cave-level",
+      "from_id": "rum-cove",
+      "to_id": "ben-gunns-cave",
+      "level": "above",
+      "distance": 1,
+      "unit": "mile",
+      "certainty": "inferred",
+      "note": "The walk from the cave down to the beach at Rum Cove is just short of a mile.",
+      "refs": [
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXXIII; XXXIV"
+    },
+    {
+      "id": "brg-white-rock-ben-gunns-handmade-boat-level",
+      "from_id": "white-rock",
+      "to_id": "ben-gunns-handmade-boat",
+      "level": "below",
+      "refs": [
+        "ti-u0016",
+        "ti-u0023"
+      ],
+      "locator": "XV; XXII"
+    },
+    {
+      "id": "brg-knoll-block-house-level",
+      "from_id": "knoll",
+      "to_id": "block-house",
+      "level": "above",
+      "refs": [
+        "ti-u0017",
+        "ti-u0021"
+      ],
+      "locator": "XVI; XX"
+    },
+    {
+      "id": "brg-yellow-sand-bay-cape-of-the-woods",
+      "from_id": "yellow-sand-bay",
+      "to_id": "cape-of-the-woods",
+      "bearing": "N",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-north-inlet",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "north-inlet",
+      "bearing": "N",
+      "refs": [
+        "ti-u0013",
+        "ti-u0026",
+        "ti-u0027"
+      ],
+      "locator": "XII; XXV; XXVI"
+    },
+    {
+      "id": "brg-spy-glass-hill-capt-kidds-anchorage",
+      "from_id": "spy-glass-hill",
+      "to_id": "capt-kidds-anchorage",
+      "bearing": "S",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0013"
+      ],
+      "locator": "XII"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-stockade-level",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "stockade",
+      "level": "above",
+      "refs": [
+        "ti-u0017",
+        "ti-u0019",
+        "ti-u0021"
+      ],
+      "locator": "XVI; XVIII; XX"
+    },
+    {
+      "id": "brg-coast-road-captains-bedroom-level",
+      "from_id": "coast-road",
+      "to_id": "captains-bedroom",
+      "level": "above",
+      "refs": [
+        "ti-u0006"
+      ],
+      "locator": "V"
+    },
+    {
+      "id": "brg-coast-road-hillside-towards-the-hamlet-level",
+      "from_id": "coast-road",
+      "to_id": "hillside-towards-the-hamlet",
+      "level": "above",
+      "refs": [
+        "ti-u0006"
+      ],
+      "locator": "V"
+    },
+    {
+      "id": "brg-six-stern-berths-companion-level",
+      "from_id": "six-stern-berths",
+      "to_id": "companion",
+      "level": "above",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "brg-fairway-skeleton-island-straits",
+      "from_id": "fairway",
+      "to_id": "skeleton-island-straits",
+      "bearing": "S",
+      "refs": [
+        "ti-u0018",
+        "ti-u0024"
+      ],
+      "locator": "XVII; XXIII"
+    },
+    {
+      "id": "brg-skeleton-island-foot-of-the-big-pine",
+      "from_id": "skeleton-island",
+      "to_id": "foot-of-the-big-pine",
+      "bearing": "W",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "brg-spy-glass-hill-foremast-hill",
+      "from_id": "spy-glass-hill",
+      "to_id": "foremast-hill",
+      "bearing": "N",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0013"
+      ],
+      "locator": "XII"
+    },
+    {
+      "id": "brg-haulbowline-head-yellow-sand-bay",
+      "from_id": "haulbowline-head",
+      "to_id": "yellow-sand-bay",
+      "bearing": "N",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "brg-hispaniola-cabin-hispaniola-deck-level",
+      "from_id": "hispaniola-cabin",
+      "to_id": "hispaniola-deck",
+      "level": "above",
+      "refs": [
+        "ti-u0013",
+        "ti-u0026"
+      ],
+      "locator": "XII; XXV"
+    },
+    {
+      "id": "brg-hispaniola-cabin-space-under-the-cabin-level",
+      "from_id": "hispaniola-cabin",
+      "to_id": "space-under-the-cabin",
+      "level": "below",
+      "refs": [
+        "ti-u0010"
+      ],
+      "locator": "IX"
+    },
+    {
+      "id": "brg-spy-glass-plateau-mizzenmast-hill",
+      "from_id": "spy-glass-plateau",
+      "to_id": "mizzenmast-hill",
+      "bearing": "S",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "brg-north-inlet-two-peaked-hill",
+      "from_id": "north-inlet",
+      "to_id": "two-peaked-hill",
+      "bearing": "E",
+      "distance": 3,
+      "unit": "miles",
+      "certainty": "inferred",
+      "note": "The sea route runs from abreast of the two peaks to the schooner just inside North Inlet.",
+      "refs": [
+        "ti-u0028",
+        "ti-u0034"
+      ],
+      "locator": "XXVII; XXXIII"
+    },
+    {
+      "id": "brg-spy-glass-hill-skeleton-island",
+      "from_id": "spy-glass-hill",
+      "to_id": "skeleton-island",
+      "bearing": "SE",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0007",
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "VI; XXXI; XXXII"
+    },
+    {
+      "id": "brg-spy-glass-hill-west-coast-sea-level",
+      "from_id": "spy-glass-hill",
+      "to_id": "west-coast-sea",
+      "level": "below",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "brg-spy-glass-plateau-spy-glass-hill",
+      "from_id": "spy-glass-plateau",
+      "to_id": "spy-glass-hill",
+      "bearing": "N",
+      "level": "above",
+      "refs": [
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "XXXI; XXXII"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-sandy-spit",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "sandy-spit",
+      "bearing": "E",
+      "refs": [
+        "ti-u0020",
+        "ti-u0023"
+      ],
+      "locator": "XIX; XXII"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-spy-glass-plateau",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "spy-glass-plateau",
+      "level": "above",
+      "refs": [
+        "ti-u0032",
+        "ti-u0033"
+      ],
+      "locator": "XXXI; XXXII"
+    },
+    {
+      "id": "brg-spy-glass-plateau-skeleton-island",
+      "from_id": "spy-glass-plateau",
+      "to_id": "skeleton-island",
+      "level": "below",
+      "refs": [
+        "ti-u0033"
+      ],
+      "locator": "XXXII"
+    },
+    {
+      "id": "brg-proper-landing-place-stockade",
+      "from_id": "proper-landing-place",
+      "to_id": "stockade",
+      "bearing": "N",
+      "level": "above",
+      "certainty": "inferred",
+      "note": "Livesey first walks less than 100 yards inland to the fence. Later the defenders approach the middle of its south side.",
+      "refs": [
+        "ti-u0017",
+        "ti-u0019"
+      ],
+      "locator": "XVI; XVIII"
+    },
+    {
+      "id": "brg-river-mouth-proper-landing-place",
+      "from_id": "river-mouth",
+      "to_id": "proper-landing-place",
+      "bearing": "E",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0017",
+        "ti-u0018"
+      ],
+      "locator": "XVI; XVII"
+    },
+    {
+      "id": "brg-stockade-strip-of-wood",
+      "from_id": "stockade",
+      "to_id": "strip-of-wood",
+      "bearing": "S",
+      "refs": [
+        "ti-u0019"
+      ],
+      "locator": "XVIII"
+    },
+    {
+      "id": "brg-stockade-east-coast",
+      "from_id": "stockade",
+      "to_id": "east-coast",
+      "bearing": "E",
+      "refs": [
+        "ti-u0023"
+      ],
+      "locator": "XXII"
+    },
+    {
+      "id": "brg-north-inlet-narrows-three-masted-wreck",
+      "from_id": "north-inlet-narrows",
+      "to_id": "three-masted-wreck",
+      "bearing": "S",
+      "refs": [
+        "ti-u0027"
+      ],
+      "locator": "XXVI"
+    },
+    {
+      "id": "brg-hispaniola-deck-hispaniola-mizzen-cross-trees",
+      "from_id": "hispaniola-deck",
+      "to_id": "hispaniola-mizzen-cross-trees",
+      "level": "above",
+      "refs": [
+        "ti-u0027",
+        "ti-u0028"
+      ],
+      "locator": "XXVI; XXVII"
+    },
+    {
+      "id": "brg-hispaniola-deck-hispaniola-sparred-gallery",
+      "from_id": "hispaniola-deck",
+      "to_id": "hispaniola-sparred-gallery",
+      "level": "below",
+      "refs": [
+        "ti-u0027"
+      ],
+      "locator": "XXVI"
+    },
+    {
+      "id": "brg-hispaniola-cabin-companion",
+      "from_id": "hispaniola-cabin",
+      "to_id": "companion",
+      "level": "above",
+      "refs": [
+        "ti-u0010",
+        "ti-u0026"
+      ],
+      "locator": "IX; XXV"
+    },
+    {
+      "id": "brg-hispaniola-forecastle-hispaniola-fore-companion",
+      "from_id": "hispaniola-forecastle",
+      "to_id": "hispaniola-fore-companion",
+      "level": "above",
+      "refs": [
+        "ti-u0027"
+      ],
+      "locator": "XXVI"
+    },
+    {
+      "id": "brg-black-crag-north-cache",
+      "from_id": "black-crag",
+      "to_id": "north-cache",
+      "bearing": "S",
+      "distance": 10,
+      "unit": "fathoms",
+      "refs": [
+        "ti-u0007"
+      ],
+      "locator": "VI"
+    },
+    {
+      "id": "brg-spit-lookout-white-rock",
+      "from_id": "spit-lookout",
+      "to_id": "white-rock",
+      "distance": 0.125,
+      "unit": "mile",
+      "note": "Jim puts the walk south along the ridge at roughly an eighth of a mile.",
+      "certainty": "inferred",
+      "bearing": "S",
+      "refs": [
+        "ti-u0023"
+      ],
+      "locator": "XXII"
+    },
+    {
+      "id": "brg-stockade-island-marshes",
+      "from_id": "stockade",
+      "to_id": "island-marshes",
+      "distance": 0.5,
+      "unit": "mile",
+      "note": "Jim reckons about half a mile between the defenders and the pirates singing at their marsh camp.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0020"
+      ],
+      "locator": "XIX"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-skeleton-island",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "skeleton-island",
+      "distance": 0.3333333333333333,
+      "unit": "mile",
+      "note": "The distance is from the charted berth to the shore of Skeleton Island. Jim estimates a third of a mile in either direction.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
+    },
+    {
+      "id": "brg-west-coast-sea-haulbowline-head",
+      "from_id": "west-coast-sea",
+      "to_id": "haulbowline-head",
+      "distance": 0.25,
+      "unit": "mile",
+      "note": "When Jim wakes in the coracle, he is barely a quarter of a mile offshore by Haulbowline Head.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0025"
+      ],
+      "locator": "XXIV"
+    },
+    {
+      "id": "brg-second-river-mouth-foot-of-the-big-pine",
+      "from_id": "second-river-mouth",
+      "to_id": "foot-of-the-big-pine",
+      "distance": 0.5,
+      "unit": "mile",
+      "note": "The hunters have climbed about half a mile from the second river when the man on their left finds the skeleton.",
+      "certainty": "inferred",
+      "level": "above",
+      "refs": [
+        "ti-u0032"
+      ],
+      "locator": "XXXI"
+    },
+    {
+      "id": "brg-rum-cove-north-inlet",
+      "from_id": "rum-cove",
+      "to_id": "north-inlet",
+      "distance": 3,
+      "unit": "miles",
+      "note": "The boat carries the gold three miles from the beach to the schooner at the mouth of North Inlet. This is the distance by water.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0034",
+        "ti-u0035"
+      ],
+      "locator": "XXXIII; XXXIV"
+    }
+  ]
 }
