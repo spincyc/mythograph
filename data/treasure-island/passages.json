@@ -6,14 +6,9 @@
     "from": "The Live-Oak Thicket",
     "to": "The Two-Peaked Hill",
     "mode": "land",
-    "via": [[765,473], [772,430], [811,383], [840,346]]
+    "via": [[765,473], [772,430], [786,405]]
   },
-  {
-    "from": "The Two-Peaked Hill",
-    "to": "The Island Cemetery",
-    "mode": "land",
-    "via": [[840,346], [811,383], [793,430]]
-  },
+  { "from": "The Two-Peaked Hill", "to": "The Island Cemetery", "mode": "land", "via": [[805,407], [793,430]] },
   {
     "from": "The Island Cemetery",
     "to": "The Sandy Spit",
@@ -61,7 +56,7 @@
     "from": "North Inlet",
     "to": "North-East Island Woods",
     "mode": "land",
-    "via": [[729,314], [754,340], [795,363]]
+    "via": [[729,314], [745,339], [757,376], [776,390], [803,392]]
   },
   {
     "from": "North-East Island Woods",
@@ -84,18 +79,18 @@
   { "from": "Spy-glass Plateau", "to": "Beach With the Gigs", "mode": "land", "via": [[676,553], [703,575]] },
   {
     "from": "Beach With the Gigs",
-    "to": "North Inlet",
+    "to": "North Inlet Narrows",
     "mode": "sea",
     "via": [
-      [715,615], [706,645], [710,680], [715,716], [763,771], [827,756], [884,699], [902,568], [946,410], [945,314],
-      [927,238], [833,199], [785,223], [760,251], [736,276]
+      [711,605], [702,640], [710,694], [725,717], [769,753], [814,749], [841,722], [866,698], [877,653], [888,579],
+      [904,504], [908,436], [929,377], [925,316], [916,287], [871,277], [809,256], [771,251]
     ]
   },
   {
-    "from": "North Inlet",
+    "from": "North Inlet Narrows",
     "to": "Rum Cove",
     "mode": "sea",
-    "via": [[736,276], [760,251], [785,223], [833,199], [927,238], [945,314], [927,342], [894,349]]
+    "via": [[771,251], [809,256], [871,277], [916,287], [925,316], [919,325], [902,338], [886,347]]
   },
   { "from": "Rum Cove", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[844,349]] },
   {
@@ -106,7 +101,15 @@
   },
   { "from": "The Live-Oak Thicket", "to": "Stockade Tidal Shore", "mode": "land", "via": [[769,547], [789,569]] },
   { "from": "Stockade Tidal Shore", "to": "The Stockade", "mode": "land", "via": [[798,582]] },
-  { "from": "The Stockade", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[782,561]] },
+  { "from": "The Stockade", "to": "Trees Outside the Stockade", "mode": "land", "via": [[798,580.63]] },
+  {
+    "from": "Trees Outside the Stockade",
+    "to": "Captain Kidd’s Anchorage",
+    "break": "After the parley Silver vanishes among the trees. Jim next sees him beside the schooner."
+  },
+  { "from": "Captain Kidd’s Anchorage", "to": "The River Mouth", "mode": "sea", "via": [[745,597]] },
+  { "from": "The River Mouth", "to": "Mutineers’ Swamp Camp", "mode": "land", "via": [[753,567]] },
+  { "from": "Mutineers’ Swamp Camp", "to": "The Stockade", "mode": "land", "via": [[782,561]] },
   {
     "from": "Captain Kidd’s Anchorage",
     "to": "The Proper Landing-Place",
@@ -123,9 +126,8 @@
   },
   {
     "from": "The Island Cemetery",
-    "to": "Flint’s Treasure Excavation",
-    "mode": "land",
-    "via": [[754,463], [721,501], [686,507]]
+    "to": "Ben Gunn’s Cave",
+    "break": "When the guns sound, Gunn and Jim pass the graves. The next route shown begins days later at Gunn’s cave."
   },
   {
     "from": "The Anchorage Fairway",

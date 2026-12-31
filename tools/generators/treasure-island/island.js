@@ -94,6 +94,10 @@ function margins({ stroke, fill, text, word, view }) {
   bar(346, mile, 3, 8, "measure-english", 1);
   bar(393, 1000 * k / base.footMetres, 5, 10, "measure-metric", 1000);
   text(word("measure-frame"), cx, 446, 11.5, { role: "scale", fill: "faint" });
+  text(word("scale-run"), cx, 482, 15, { role: "scale", italic: true });
+  for (const [i, label] of ["scale-gig", "scale-cove", "scale-text", "scale-ref"].entries()) {
+    text(word(label), cx, 506 + 18 * i, i === 3 ? 11.5 : 12, { role: "scale", italic: i === 3 });
+  }
 }
 
 function compass({ stroke, fill, text, word }) {
@@ -455,6 +459,13 @@ function island() {
   });
   const tool = pen(rows);
   letter(pen(labels));
+  // The chart locates the eastern summit. XIV and XV put the stop in
+  // open woods at its foot, just beyond the ford described in XXVII.
+  const two = "two-peaked-hill";
+  positions[two] = [797, 389];
+  pen(labels).stroke(path([positions[two], [863, 386], [931, 309]]), "faint", 0.38, "leader", rest);
+  pen(labels).text(tool.word("foot"), 814, 398, 6.8, { place: two, role: "place", ...arm });
+  pen(labels).fill(dot(...positions[two], 0.7), "ink", "place", arm);
   for (const { x, y, size, text, rotate, ls, maxZoom } of labels) {
     if (!text || maxZoom === 2.4) continue;
     const rot = angle(rotate || 0), w = text.length * (size * 0.26 + (ls || 0) / 2);
