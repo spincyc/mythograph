@@ -275,6 +275,9 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("east-coast", 45, -95, 12, -80, true, 1, 3.2);
   name("island-marshes", 19, -57, 12, -83, false, 1, 2);
 
+  name("final-sand-spit", 19, 13, 6.1, 0, false, 2.4, 0, true);
+  name("flag-sighting", -17, -10, 6.2, 0, false, 2.4, 0, true);
+  name("coracle-on-swell", -39, -6, 7.3, -5, true, 2.4, 0, true);
   name("west-coast-sea", -56, 31, 12, -7, true, 1, 1.7);
   name("north-inlet-narrows", 20, -7, 6.7, -52, true, 2.4);
   name("sand-hill", -22, -3, 7.1, 0, false, 2.4);
@@ -301,7 +304,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("stockade-woods", 20, 0, 3.2, 0, false, 6);
   name("stockade-tidal-shore", -15, 11, 2.9, 0, false, 6, 0, true);
   name("knoll", -4, -5, 3, 0, false, 6);
-  name("block-house", 6, -15, 3, 0, false, 6, 0, true);
+  name("block-house", 10, -15, 3, 0, false, 6, 0, true);
   name("shore-woods", -22, -1, 2.8, -13, false, 6);
   name("shore-side-thicket", 5, -8, 3, -60, false, 6);
   name("beach-with-the-gigs", 0, 7, 3.1, -21, false, 6);
@@ -449,6 +452,11 @@ function relativeMoves(d) {
 function island() {
   const src = loadSourceGroup(group), view = src.sheets[group];
   const positions = stations(view), coast = base.coast.map((r) => r.map(project));
+  // The flag appears below a quarter mile ahead (XV, XIX).
+  // The boarding is somewhere off the coast beyond the cape (XXIV).
+  positions["final-sand-spit"] = [768.6, 262.3];
+  positions["flag-sighting"] = [798, 566];
+  positions["coracle-on-swell"] = [459, 551];
   const scale = { width: 3 * mile, units: "mi", label: view.scale_label };
   const rows = [], labels = [], reserve = [];
   const pen = (target) => ({

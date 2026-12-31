@@ -371,7 +371,7 @@ function hachures(model, levels, rise, hidden, figures, seed) {
       while (gap < l) {
         const [u, v] = lerp(a, b, gap / l);
         const [dx, dy, steep] = grade(u, v);
-        const tone = limit(steep * (1.6 + 0.8 * (dx + dy)));
+        const tone = limit(steep * (1.87 + 0.62 * (dx + dy)));
         gap += random(0.76, 1.26) * (1.86 - 0.86 * Math.sqrt(tone));
         if (steep < 0.047) continue;
         const shift = random(-0.5, 0.5) * Math.min(9, 50 / (rise * steep));
@@ -383,7 +383,8 @@ function hachures(model, levels, rise, hidden, figures, seed) {
   }
 
   function extend(x, y, slope, sign) {
-    const reach = random(2, 7);
+    // Longer strokes join the shoulders to the steep coastal faces.
+    const reach = random(2, 7) * (1 + 1.25 * ease((slope[2] - 0.12) / 0.32));
     const trail = [];
     for (let i = 0; i < reach; ++i) {
       const [dx, dy, steep] = slope;
@@ -410,7 +411,7 @@ function hachures(model, levels, rise, hidden, figures, seed) {
     }
     ink(mark.at(-1));
     const [dx, dy, steep] = slope;
-    const tone = limit(steep * (1.52 + 0.98 * (dx + dy)));
+    const tone = limit(steep * (1.51 + 0.86 * (dx + dy)));
     const pen = Math.floor(tone * 8) + (mark.some(([x, y]) => under(figures, x, y)) ? 10 : 0);
     if (!pens.has(pen)) pens.set(pen, []);
     pens.get(pen).push(path(mark, 0.21));
@@ -521,8 +522,25 @@ function engrave(base, model, project, reserve) {
   const lift = (x, y) => under(reserve, x, y) || (nearest && nearest(x, y, 1).d < 0.85);
   rows.push(...hachures(terrain, levels, rise, lift, boxes.slice(reserve.length), seed));
   for (const { lines, index } of levels) {
-    add({ role: index ? "index" : "contour", stroke: "ochre", sw: index ? 0.42 : 0.21, opacity: index ? 0.79 : 0.53,
-      minZoom: 2.4, d: broken(lines, hidden, 0.2) });
+    // Closely spaced contours form a grid with the fall lines if both
+    // carry full ink. Fade the transverse hairlines as the grade rises.
+    // Share the join between successive runs to preserve each contour.
+    const runs = [[], [], [], []];
+    const z = terrain.sample;
+    for (const line of lines) {
+      let prev = -1;
+      for (let i = 0; i < line.length; i++) {
+        const [x, y] = line[i];
+        const slope = Math.hypot(z(x - 3, y) - z(x + 3, y), z(x, y - 3) - z(x, y + 3)) / (6 * rise);
+        const tone = Math.round(3 * ease((slope - 0.05) / 0.25));
+        if (tone !== prev) runs[tone].push(i ? [line[i - 1]] : []);
+        runs[tone].at(-1).push(line[i]);
+        prev = tone;
+      }
+    }
+    runs.forEach((run, i) => add({ role: index ? "index" : "contour", stroke: "ochre",
+      sw: index ? 0.36 : 0.18, opacity: (index ? [0.73, 0.52, 0.35, 0.27] : [0.49, 0.35, 0.23, 0.15])[i],
+      minZoom: 2.4, d: broken(run, hidden, 0.17) }));
   }
 
   if (nearest) {

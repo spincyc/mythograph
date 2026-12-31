@@ -11,11 +11,22 @@
   { "from": "The Two-Peaked Hill", "to": "The Island Cemetery", "mode": "land", "via": [[805,407], [793,430]] },
   {
     "from": "The Island Cemetery",
+    "to": "First sight of the flag",
+    "mode": "land",
+    "via": [[805,482], [799,518], [796,547]]
+  },
+  {
+    "from": "First sight of the flag",
     "to": "The Sandy Spit",
     "mode": "land",
-    "via": [[823,481], [835,530], [855,576], [857,614]]
+    "via": [[819,541], [840,547], [855,576], [857,614]]
   },
-  { "from": "The Sandy Spit", "to": "The Stockade", "mode": "land", "via": [[857,612], [850,580], [827,563]] },
+  {
+    "from": "The Sandy Spit",
+    "to": "The Stockade",
+    "mode": "land",
+    "via": [[854,614], [846,599], [828,588], [812,583], [802,582], [798.5,581.9], [798,581.75]]
+  },
   { "from": "The Stockade", "to": "Treasure Island East Coast", "mode": "land", "via": [[827,563], [844,560]] },
   {
     "from": "Treasure Island East Coast",
@@ -39,17 +50,17 @@
   },
   {
     "from": "The West Coast Sea",
-    "to": "Cape of the Woods",
+    "to": "Coracle on the swell",
     "mode": "sea",
-    "via": [[548,687], [524,618], [495,593]]
+    "via": [[548,687], [509,640], [487,608], [481,594], [488,577], [484,554], [479,535], [475,515], [466,512], [453,527]]
   },
   {
-    "from": "Cape of the Woods",
+    "from": "Coracle on the swell",
     "to": "North Inlet",
     "mode": "sea",
     "via": [
-      [487,574], [465,530], [476,417], [514,307], [567,205], [579,119], [632,64], [709,59], [780,90], [815,160],
-      [794,212], [768,242], [757,258], [735,278]
+      [436,530], [450,482], [477,450], [508,404], [518,330], [508,241], [511,160], [509,109], [541,78], [613,51],
+      [708,49], [789,68], [845,144], [838,191], [820,221], [790,229], [769,245], [760,261], [752,275], [734,285]
     ]
   },
   {
@@ -93,15 +104,18 @@
     "via": [[771,251], [809,256], [871,277], [916,287], [925,316], [919,325], [902,338], [886,347]]
   },
   { "from": "Rum Cove", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[844,349]] },
+  { "from": "The Shore-Side Thicket", "to": "The Little Green Dell", "mode": "land", "via": [[729,568], [737,546]] },
   {
-    "from": "The Shore-Side Thicket",
-    "to": "The Live-Oak Thicket",
-    "mode": "land",
-    "via": [[731,565], [738,546], [739,535]]
+    "from": "The Little Green Dell",
+    "to": "Stockade Tidal Shore",
+    "break": "Silver leaves the dell. By the evening he is in a gig off the stockade. His way there is unknown."
   },
-  { "from": "The Live-Oak Thicket", "to": "Stockade Tidal Shore", "mode": "land", "via": [[769,547], [789,569]] },
-  { "from": "Stockade Tidal Shore", "to": "The Stockade", "mode": "land", "via": [[798,582]] },
-  { "from": "The Stockade", "to": "Trees Outside the Stockade", "mode": "land", "via": [[798,580.63]] },
+  {
+    "from": "Stockade Tidal Shore",
+    "to": "Trees Outside the Stockade",
+    "break": "Silver commands the gig as the tide falls. Next morning he appears at the fence with a flag of truce."
+  },
+  { "from": "Trees Outside the Stockade", "to": "The Stockade", "mode": "land", "via": [[798,580.63]] },
   {
     "from": "Trees Outside the Stockade",
     "to": "Captain Kidd’s Anchorage",
@@ -117,6 +131,12 @@
     "via": [[776,603], [793,595]]
   },
   { "from": "The Proper Landing-Place", "to": "The Stockade", "mode": "land", "via": [[798,582]] },
+  { "from": "The Stockade", "to": "The Two-Peaked Hill", "mode": "land", "via": [[801,542], [808,486], [803,425]] },
+  {
+    "from": "The Two-Peaked Hill",
+    "to": "Mutineers’ Swamp Camp",
+    "break": "The doctor meets Gunn after the attack. Next morning he sees the schooner has gone and goes to bargain with Silver."
+  },
   { "from": "The Stockade", "to": "Ben Gunn’s Cave", "mode": "land", "via": [[811,545], [808,483], [820,415]] },
   {
     "from": "Ben Gunn’s Cave",
@@ -124,33 +144,34 @@
     "mode": "land",
     "via": [[765,403], [734,470], [686,507]]
   },
+  { "from": "The Stockade", "to": "Stockade Tidal Shore", "mode": "land", "via": [[798,582]] },
   {
-    "from": "The Island Cemetery",
+    "from": "First sight of the flag",
     "to": "Ben Gunn’s Cave",
-    "break": "When the guns sound, Gunn and Jim pass the graves. The next route shown begins days later at Gunn’s cave."
+    "break": "A round-shot scatters Jim and Gunn after they see the flag. The next track begins days later at Gunn’s cave."
   },
   {
     "from": "The Anchorage Fairway",
     "to": "North Inlet",
     "mode": "sea",
     "via": [
-      [715,625], [705,644], [708,680], [707,711], [686,759], [632,772], [596,762], [572,737], [548,687], [524,618],
-      [481,574], [465,530], [476,417], [514,307], [567,205], [579,119], [632,64], [709,59], [780,90], [815,160],
-      [794,212], [768,242], [757,258], [735,278]
+      [715,625], [705,644], [708,680], [707,711], [686,759], [632,772], [596,762], [570,732], [530,672], [497,621],
+      [474,561], [463,527], [452,518], [449,534], [459,551], [436,530], [450,482], [477,450], [508,404], [518,330],
+      [508,241], [511,160], [509,109], [541,78], [613,51], [708,49], [789,68], [845,144], [838,191], [820,221],
+      [790,229], [769,245], [760,261], [752,275], [734,285]
     ]
   },
   {
     "from": "Flint’s Treasure Excavation",
-    "to": "Mizzenmast Hill",
-    "mode": "land",
-    "via": [[629,564], [640,601], [642,633]]
+    "to": "The maroons’ sand spit",
+    "break": "The three men run towards Mizzenmast Hill. Their route to the sand spit at North Inlet is unknown."
   },
   { "from": "Foot of the Big Pine", "to": "The Third Tall Tree", "mode": "land", "via": [[684,553], [658,548]] },
   {
     "from": "The Stockade",
     "to": "Hollow Beneath the White Rock",
     "mode": "land",
-    "via": [[827,563], [850,580], [857,614], [859,638]]
+    "via": [[827,563], [844,560], [877,567], [862,594], [859,626], [859,638]]
   },
   {
     "from": "Captain Kidd’s Anchorage",

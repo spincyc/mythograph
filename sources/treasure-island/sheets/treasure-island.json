@@ -15,7 +15,7 @@
   "tier": "atlas",
   "canon_only": true,
   "idea": "A reference-only hydrographic chart of Treasure Island and Skeleton Island depicting Spy-glass Hill, Foremast Hill, Mizzenmast Hill, North Inlet, Captain Kidd’s Anchorage, and White Rock, with toggleable overlays for Flint’s bearings, currents, and solo character routes.",
-  "note": "Stevenson gives the island about nine miles by five. The three-mile scale on his chart gives 9.3 miles from north to south and 5.6 across the widest parallel. The landing and the stockade are closer together than their signs suggest. The story puts Spy-glass 300 to 400 feet above the other hills. Its estimated altitude follows Bordeaux Mountain on St John. Inland sites, relief, tributaries and cover are reconstructions. The meeting at the foot of the two peaks and the later berth in the narrows are estimated. The gig’s courses measure longer on Stevenson’s chart than Jim reports. The printed soundings have no stated unit or datum.",
+  "note": "Stevenson gives the island about nine miles by five. The three-mile scale on his chart gives 9.3 miles from north to south and 5.6 across the widest parallel. The landing and the stockade are closer together than their signs suggest. The story puts Spy-glass 300 to 400 feet above the other hills. Its estimated altitude follows Bordeaux Mountain on St John. Inland sites, relief, tributaries and cover are reconstructions. The meetings at the foot of the two peaks, the halt in sight of the flag and the boarding off Cape of the Woods are estimates. The later berth lies near the narrows. The gig’s courses measure longer on Stevenson’s chart than Jim reports. The printed soundings have no stated unit or datum.",
   "scale_label": "3 miles",
   "sources": [
     "ti-u0007",
@@ -110,7 +110,10 @@
       "wood-under-the-union-jack",
       "north-east-island-woods",
       "black-crag",
-      "spit-lookout"
+      "spit-lookout",
+      "flag-sighting",
+      "coracle-on-swell",
+      "final-sand-spit"
     ],
     "settlement_place_ids": [
       "stockade",
@@ -156,7 +159,10 @@
       "wood-under-the-union-jack",
       "trees",
       "strip-of-wood",
-      "fairway"
+      "fairway",
+      "flag-sighting",
+      "coracle-on-swell",
+      "final-sand-spit"
     ],
     "title_place_ids": [
       "treasure-island-isle",
@@ -274,7 +280,7 @@
         "treasure-island/obrien",
         "treasure-island/john-head-wounded"
       ],
-      "note": "Long John Silver and the mutinous crew moving between Captain Kidd’s Anchorage, the fever swamp camp, the Stockade, the Spy-glass plateau, and the final marooning beach."
+      "note": "The gigs, the camp, the stockade and the hunt. Three survivors flee across the plateau towards Mizzenmast Hill. Their trail is lost until they kneel near the narrows as the ship leaves."
     }
   ],
   "books": [
@@ -285,13 +291,13 @@
       "unit": "book",
       "series": "Treasure Island",
       "file": "books/treasure-island.json",
-      "limits": "The chart withholds latitude and longitude. Stops, tracks and the west-coast current are reconstructed. The two peaks are marked at their summits. Jim and Gunn meet in the woods at their foot. The beach where Jim grounds the schooner and her later berth near the narrows are both approximate.",
+      "limits": "The chart withholds latitude and longitude. Tracks between known places are estimates. Gaps separate sightings without a known route. The flag comes into view within a quarter mile. The plotted halt a fifth of a mile north of the stockade is conjectural. The boarding on a swell beyond the cape, Jim’s beach in North Inlet and the later anchorage near the narrows are also estimates.",
       "routes": [
         {
           "itinerary_id": "treasure-island/jim-hawkins",
           "major": true,
-          "time": "Island Days 1 to 8",
-          "note": "Jim Hawkins’s unbroken island circuit: sneaking ashore from Captain Kidd’s Anchorage, meeting Ben Gunn by Two-Peaked Hill, defending the Stockade, launching the coracle from White Rock round the west coast into North Inlet, walking into capture, marching up Spy-glass Plateau, and embarking with Flint’s gold.",
+          "time": "From anchoring to departure",
+          "note": "Jim slips ashore, meets Gunn and reaches the stockade. A coracle takes him out to sea. He boards the schooner, beaches her in North Inlet and walks into captivity. The treasure hunt brings him back to the ship.",
           "refs": [
             "ti-u0014",
             "ti-u0016",
@@ -304,7 +310,7 @@
         {
           "itinerary_id": "treasure-island/long-john-silver",
           "major": true,
-          "time": "Island Days 1 to 8",
+          "time": "From anchoring to departure",
           "note": "Silver’s movements from Captain Kidd’s Anchorage through the murder of Tom, the swamp camp, truce parley, occupied Stockade, Spy-glass treasure march, Ben Gunn’s Cave, and North Inlet embarkation.",
           "refs": [
             "ti-u0015",
@@ -317,7 +323,7 @@
         {
           "itinerary_id": "treasure-island/dr-livesey",
           "major": true,
-          "time": "Island Days 1 to 8",
+          "time": "From anchoring to departure",
           "note": "Dr. Livesey scouting Flint’s Stockade, wading from the swamped jolly-boat, marching north to parley with Ben Gunn, visiting the sick pirates at dawn, and springing the plateau ambush.",
           "refs": [
             "ti-u0017",
@@ -363,31 +369,31 @@
           "id": "ti-crosses/anchorage",
           "event_id": "ti-rowing-across-anchorage-and-reading",
           "heading": "Rowing west across the anchorage",
-          "note": "Rowing west across Captain Kidd’s Anchorage from the Stockade beach, Silver reads the back of Flint’s chart aloud to line up Spy-glass Shoulder with Skeleton Island."
+          "note": "Crossing the anchorage in two gigs, the hunters debate Flint’s directions. The red cross is too large to fix the site. The note names a tall tree and gives bearings to the shoulder of Spy-glass and to Skeleton Island."
         },
         {
           "id": "ti-crosses/landing",
           "event_id": "ti-rowing-across-anchorage-and-reading",
           "heading": "A landing at the second river",
-          "note": "Silver lets the men argue over which tall pine to follow until the gigs reach the river mouth. They start uphill on foot."
+          "note": "By halfway everyone but Silver has a favourite tree. Silver tells them to wait. They land at the second river and bear left up the slope."
         },
         {
           "id": "ti-crosses/pointer",
           "event_id": "ti-fragrant-climb-uphill-and-discovery",
-          "heading": "Allardyce’s skeleton compass pointer",
-          "note": "Climbing toward the plateau, the pirates stumble upon Allardyce’s bleached skeleton laid out like a human compass pointer sighting east-southeast and by east."
+          "heading": "The skeleton points the way",
+          "note": "Near a big pine the hunters find a skeleton, probably Allardyce’s. The bones point towards Skeleton Island. Silver calls for a compass reading along them."
         },
         {
           "id": "ti-crosses/empty-pit",
           "event_id": "ti-gold-fever-to-the-third-giant-pine-a",
           "heading": "The empty pit under the third pine",
-          "note": "Rushing ahead to the third giant pine beneath Spy-glass Shoulder, the diggers find a broad excavated pit with snapped pick-shaft, Walrus boards, and a single two-guinea piece."
+          "note": "At the third tall tree the hunters find an old excavation. Grass has grown in the bottom. Among the broken packing cases Jim reads the name Walrus branded on a board."
         },
         {
           "id": "ti-crosses/ambush",
           "event_id": "ti-mutiny-at-the-empty-pit-broken-by-lo",
           "heading": "Loyalist ambush at the empty pit",
-          "note": "From the surrounding thicket, Dr. Livesey, Abraham Gray, and Ben Gunn open fire to rescue Jim and Silver before the angry mutineers strike."
+          "note": "Morgan finds a two-guinea piece. As Merry raises his arm to lead a charge, Livesey, Gray and Gunn fire from the nutmeg trees. Silver shoots Merry as he struggles in the pit."
         },
         {
           "id": "ti-crosses/plateau",
@@ -425,7 +431,7 @@
       "id": "ti-coracle-run",
       "work_id": "treasure-island",
       "name": "Jim’s coracle drift & North Inlet",
-      "note": "Follows Jim Hawkins’s night launch from White Rock to sever the Hispaniola’s hawser, drift past Haulbowline Head and Cape of the Woods, and beach the schooner inside North Inlet.",
+      "note": "Jim launches the coracle near White Rock, cuts the schooner loose and drifts into the open sea. He boards her off the west coast and beaches her in North Inlet.",
       "stops": [
         {
           "id": "ti-coracle/slip-out",
@@ -437,31 +443,31 @@
           "id": "ti-coracle/white-rock",
           "event_id": "ti-finding-ben-gunns-coracle-and-launch",
           "heading": "Launching Ben Gunn’s coracle at night",
-          "note": "In a tiny turf hollow beneath the isolated White Rock, Jim uncovers Ben Gunn’s lop-sided goat-skin coracle and carries it into the dark surf."
+          "note": "In the hollow below White Rock Jim finds Gunn’s lopsided coracle. After dark he carries it across the wet sand and launches it on the ebb inside the anchorage."
         },
         {
           "id": "ti-coracle/hawser",
           "event_id": "ti-overhearing-cabin-quarrel-and-severi",
           "heading": "Cutting the Hispaniola’s anchor hawser",
-          "note": "Drifting beneath the Hispaniola’s bowsprit in Captain Kidd’s Anchorage, Jim saws through the taut anchor cable strand by strand while Hands and O’Brien quarrel astern."
+          "note": "Jim waits for a puff to slacken the hawser. He cuts all but two strands, then waits for another puff to sever the rest. The ebb sweeps both craft towards the straits."
         },
         {
           "id": "ti-coracle/haulbowline",
           "event_id": "ti-waking-off-haulbowline-head-amid-bre",
           "heading": "Drifting past Haulbowline Head at dawn",
-          "note": "Waking at dawn among roaring breakers and sea-lions off Haulbowline Head, Jim fights the coastal current past the yellow sands toward Cape of the Woods."
+          "note": "Jim wakes less than a quarter mile off Haulbowline Head. Breakers keep him from landing. The current takes him north past the yellow sand as he paddles towards Cape of the Woods."
         },
         {
           "id": "ti-coracle/board-ship",
           "event_id": "ti-schooner-charges-down-coracle-as-nar",
           "heading": "Leaping aboard off Cape of the Woods",
-          "note": "Intercepting the unsteered Hispaniola off the western cape, Jim leaps onto the jib-boom as the schooner runs his coracle under."
+          "note": "Jim misses the cape and sights the unsteered schooner. Now the current carries both craft south. From the crest of a swell Jim catches the jib-boom just before the hull strikes the coracle. The boarding position is estimated."
         },
         {
           "id": "ti-coracle/north-inlet",
           "event_id": "ti-tobacco-grim-philosophy-and-piloting",
           "heading": "Beaching the Hispaniola in North Inlet",
-          "note": "With wounded Israel Hands calling helm orders, Jim threads the narrow mouth of North Inlet past the three-masted wreck and runs the schooner softly onto flat beaching sand."
+          "note": "With Hands giving orders, Jim works the schooner through the narrows. They see a wreck ahead at the southern end of the inlet. Jim turns for the wooded shore and the bow strikes sand."
         }
       ]
     }
@@ -471,7 +477,7 @@
       "ov-flint-bearings-label": "Flint’s three crosses & compass bearing",
       "ov-flint-bearings-note": "One cross identifies the main hoard. The two unlabelled crosses in the north and the compass bearing from Allardyce’s skeleton allow only approximate fixes.",
       "ov-currents-tides-label": "Anchorages, tides & west-coast current",
-      "ov-currents-tides-note": "Westward ebb through Skeleton Island Straits, Stockade tidal flats, and west-coast current (conflicting text directions noted).",
+      "ov-currents-tides-note": "The ebb runs west, then south through the straits. The flood enters North Inlet. On the west coast the arrows show successive drifts in Chapter XXIV. Jim first moves north past the cape. During the chase both craft drift south.",
       "ov-swamp-belt-label": "Low fever swamps & pirate camp",
       "ov-swamp-belt-note": "Malarial reedy fens and eastern watercourses between Captain Kidd’s Anchorage and the Spy-glass woods.",
       "scale-estimated": "Positions are estimated",
@@ -492,63 +498,58 @@
       "ov-west-current-label": "West-coast current",
       "ov-swamp-label": "Fever swamps",
       "route-smollett-note": "Captain Smollett holds the Hispaniola until the final jolly-boat evacuation, raises British colours at the Stockade, refuses Silver’s parley, takes two gunshot wounds in the assault, and retires to Ben Gunn’s Cave before embarking from Rum Cove.",
-      "route-trelawney-note": "Squire Trelawney rows ashore from the Hispaniola, wades through the swamped jolly-boat surf, holds the Stockade log-house loopholes as marksman, and helps load the gold from Ben Gunn’s Cave.",
+      "route-trelawney-note": "Squire Trelawney fires at the gun crew from the jolly-boat and wades ashore when she sinks. He defends the stockade and later keeps watch over the wounded captain at Gunn’s cave.",
       "route-gray-note": "Abraham Gray breaks from the mutineers to join the loyalists, scouts the tidal stores, kills Job Anderson in the Stockade fight, and springs the empty-pit ambush.",
-      "route-gunn-note": "Marooned three years earlier, Ben Gunn digs up Flint’s hoard alone, meets Jim by Two-Peaked Hill, lends his coracle, and guides the loyalists from the empty pit to his cave.",
-      "route-hands-note": "Israel Hands remains aboard the Hispaniola at Captain Kidd’s Anchorage, quarrels with O’Brien in the fairway, pilots the cut-loose schooner into North Inlet, and falls from the shrouds.",
+      "route-gunn-note": "Gunn meets Jim below the two peaks and runs with him past the graves. They stop in sight of the flag and scatter at a cannon shot. Days later Gunn helps spring the ambush and rows with Gray to ferry the treasure.",
+      "route-hands-note": "Hands quarrels with O’Brien as the schooner drifts out to sea. Jim boards her off the west coast and finds Hands wounded. Hands pilots her into North Inlet and falls from the rigging when Jim shoots him.",
       "route-merry-note": "George Merry leads the black-spot council inside the Stockade, rows west across Captain Kidd’s Anchorage for the Spy-glass treasure march, and is shot dead by Silver at the empty pit.",
-      "route-morgan-note": "Tom Morgan joins Silver’s garrison inside the Stockade, climbs to the rifled pit beneath the third tall pine, and flees across the plateau toward Mizzenmast Hill before being marooned.",
-      "time-days-1-8": "Island Days 1 to 8",
-      "time-days-1-6": "Island Days 1 to 6",
-      "time-days-3-6": "Island Days 3 to 6",
-      "time-days-5-6": "Island Days 5 to 6",
-      "time-three-years": "Marooned three years; Island Days 1 to 8",
+      "route-morgan-note": "Tom Morgan finds a two-guinea piece at the pit. He and two others flee towards Mizzenmast Hill. Their trail is lost until the three men are seen kneeling on a spit at the narrows.",
+      "time-three-years": "After three years marooned",
       "break-truce-move": "Under Dr. Livesey’s truce, the wounded captain and loyalists withdraw overland from the Stockade to Ben Gunn’s Cave.",
-      "v-jim-fairway": "The ebb carries Jim’s coracle to the schooner. He waits for a puff of wind to slacken the hawser, cuts all but two strands and severs them when the rope slackens again.",
-      "v-jim-haulbowline": "Waking at dawn among roaring breakers and sea-lions off Haulbowline Head, Jim steadies the spinning coracle against the western swell.",
-      "v-jim-cape": "Mastering the goat-skin coracle past Cape of the Woods, Jim intercepts the unsteered Hispaniola and leaps onto her jib-boom as his craft sinks.",
+      "v-jim-fairway": "Jim cuts the last two strands when the wind takes the strain off the rope. As both craft drift down the fairway he looks in the stern window and sees the two men grappling.",
+      "v-jim-haulbowline": "Jim wakes off Haulbowline Head. Breakers and sea lions discourage him from landing. The current takes him north past the yellow sands while he paddles towards Cape of the Woods.",
+      "v-jim-cape": "Jim misses the cape and sees the schooner in the next reach. Both craft now drift south. Jim leaps from a swell and catches the jib-boom just before the schooner strikes the coracle. The position is estimated.",
       "v-jim-two-peaked-night": "Jim makes for the lower spurs, wades across the eastern stream while it is still small and comes near the spot where he met Ben Gunn.",
-      "v-jim-anchorage-31": "Tied by a rope to Silver’s waist, Jim sits in the muddy gigs rowing west across Captain Kidd’s Anchorage while the sea-cook reads Flint’s bearings aloud.",
+      "v-jim-anchorage-31": "Jim and the hunters divide between two muddy gigs. As they row across the anchorage they debate which of the tall trees Flint meant.",
       "v-jim-plateau-32": "Resting at the brow of Spy-glass Plateau, Jim hears Ben Gunn’s ghostly imitation of Flint’s dying words echo down through the tall pines.",
-      "v-jim-excavation": "At the rifled pit beneath the third giant pine, Jim watches the mutineers turn on Silver before Livesey, Gray, and Ben Gunn open fire from the thicket.",
-      "v-jim-plateau-33": "Hurrying across Spy-glass Plateau ahead of the scattered pirates, Jim hears Dr. Livesey explain how Ben Gunn moved the treasure months earlier.",
-      "v-jim-rum-cove-34": "After days spent packing minted coins into bread-bags inside Ben Gunn’s Cave, Jim walks down to Rum Cove to embark on the final morning.",
+      "v-jim-excavation": "Silver hands Jim a pistol. They edge north to keep the pit between them and the other five. As Merry raises his arm, three shots come from the thicket.",
+      "v-jim-plateau-33": "Jim and the rescuers hurry to cut off the fugitives from the boats. At the brow they see the three men still running towards Mizzenmast Hill.",
+      "v-jim-rum-cove-34": "While the others carry gold down to the beach, Jim packs coins into bread-bags in the cave. Rum Cove is the likely place for him to embark.",
       "v-jim-embark": "Once the gold bars and bagged coin are ferried out from Rum Cove, Jim sails aboard the Hispaniola as she weighs anchor out of North Inlet.",
       "v-sil-anchorage-13": "Piloting the becalmed schooner by memory, Silver guides the tow-boats up the ebb-scoured fairway into Captain Kidd’s Anchorage.",
-      "v-sil-second-river-13": "Silver leads thirteen crewmen ashore in the two gigs, unaware that Jim Hawkins has slipped out of the bows into the shore-side thicket.",
-      "v-sil-tidal-shore": "At low tide along the Stockade shore, Silver and his party raid the half-sunken pork and powder stores washed off the swamped jolly-boat.",
+      "v-sil-second-river-13": "Thirteen men including Silver take the gigs ashore. Silver calls out to Jim, who swings into the trees from the first boat while Silver is still a hundred yards behind.",
+      "v-sil-tidal-shore": "Silver commands from the stern of a gig while men wade out with stores from the sunken jolly-boat.",
       "v-sil-stockade-20": "Climbing the palisade under a flag of truce, Silver struggles up the sandy knoll to the log-house door and demands Flint’s chart from Captain Smollett.",
       "v-sil-swamp-camp": "The pirates camp on the shore among the marshes. The exact site and the path in from the water are uncertain.",
-      "v-sil-stockade-27": "Holding the Stockade after Livesey’s truce, Silver wakes to Captain Flint’s alarm, claims Jim as his hostage, and faces down the black-spot council.",
-      "v-sil-anchorage-31": "Seated in the leading gig pulling west across Captain Kidd’s Anchorage, Silver recites Flint’s reverse-side directions to his restless crew.",
-      "v-sil-second-river-31": "Landing at the second river mouth, Silver steadies the pirates as they heave out of the miry ground toward the western woods.",
-      "v-sil-big-pine": "Beside Allardyce’s compass-pointed skeleton, Silver talks down the mutineers’ dread and keeps the party climbing toward Spy-glass Plateau.",
+      "v-sil-stockade-27": "The pirates occupy the stockade after the bargain with Livesey. The parrot’s cries betray Jim. Silver keeps him as a hostage and faces down the black-spot council.",
+      "v-sil-anchorage-31": "The hunters divide between two gigs and debate Flint’s directions. Silver tells them to wait until they reach the trees and orders an easy pace at the oars.",
+      "v-sil-second-river-31": "At the mouth of the second river the party turns left and struggles uphill through the mire. Jim has to help Silver on the loose gravel.",
+      "v-sil-big-pine": "The bones at the foot of the pine lie unnaturally straight. Silver asks for a compass reading along them. He thinks the dead man was Allardyce.",
       "v-sil-plateau-32": "When eerie singing rings across Spy-glass Plateau, Silver recognizes Ben Gunn’s voice and rallies the terrified pirates onward.",
       "v-sil-third-pine": "Spurred by gold fever, Silver hobbles hard on his crutch past the first two tall trees toward the giant pine above the excavation.",
-      "v-sil-excavation": "Staring into the rifled pit, Silver slips Jim a pistol, stands his ground against the charging mutineers, and shoots George Merry dead as the ambush breaks.",
+      "v-sil-excavation": "Silver hands Jim a pistol and moves north to put the pit between them and the other five. Three shots from the thicket break the mutiny. Silver fires both barrels into Merry.",
       "v-sil-plateau-33": "Silver is thirty yards behind at the brow of the slope. The others stop on the open plateau and he catches up.",
       "v-sil-gigs": "At the beach the doctor destroys one gig with the pickaxe. Silver, exhausted, takes an oar in the other.",
       "v-sil-north-inlet-33": "Already weary at the oar, Silver joins in the cheers for the squire as they pass the two peaks. They find the schooner afloat near the entrance to North Inlet.",
-      "v-sil-rum-cove": "Pulling back down the east shore, Silver lands with the loyalists in the sheltered crescent of Rum Cove below Ben Gunn’s Cave.",
-      "v-sil-cave": "Entering Ben Gunn’s airy cavern beside Flint’s stacked gold bars, Silver meets Squire Trelawney’s rebuke with quiet composure.",
-      "v-sil-rum-cove-34": "Allowed his liberty while the gold is ferried out, Silver walks freely down to Rum Cove with the party to join the final boatload.",
+      "v-sil-rum-cove": "The party rows back to Rum Cove, the nearest beach to the cave. Gray takes the gig back to the ship and the others start uphill.",
+      "v-sil-cave": "Above the beach the squire rebukes Silver. At supper Silver sits back from the fire, ready to fetch whatever anyone wants.",
+      "v-sil-rum-cove-34": "Silver moves freely while Gray and Gunn ferry the treasure. His last crossing is shown from Rum Cove, the beach used for loading.",
       "v-sil-embark": "Allowed his entire liberty despite the officers’ coldness, Silver sails out of North Inlet aboard the Hispaniola toward Spanish America.",
-      "v-liv-anchorage-13": "From the Hispaniola’s deck in Captain Kidd’s Anchorage, Dr. Livesey senses mutiny ripening and plots an escape ashore with Trelawney and Smollett.",
+      "v-liv-anchorage-13": "The doctor smells rotting leaves in the still air and predicts fever. In the cabin he and the other officers discuss how to manage the disaffected crew.",
       "v-liv-stockade-16": "Pulling ashore unseen behind a coastal bend, Dr. Livesey scouts Flint’s spring-fed palisade and ferries powder, rations, and medicines inside.",
       "v-liv-anchorage-16": "Sculling back to the Hispaniola, Dr. Livesey joins Trelawney, Smollett, Redruth, and Abraham Gray in the overloaded jolly-boat.",
-      "v-liv-landing": "Rowing east against the fierce ebb before turning for shore, Dr. Livesey wades through three feet of surf after cannon-shot swamps the boat’s stern.",
+      "v-liv-landing": "Livesey steers east against the ebb while Smollett and Redruth row. As the gun fires, they back water and the stern sinks. All five wade ashore through three feet of water.",
       "v-liv-stockade-18": "Inside the log-house, Dr. Livesey tends dying Tom Redruth, stands watch through Silver’s parley, and fights in the cutlass sortie that clears the palisade.",
-      "v-liv-cave-22": "Crossing the northern palisade after noon with Flint’s chart in his pocket, Dr. Livesey finds Ben Gunn at his cave and learns the treasure is already safe.",
-      "v-liv-stockade-30": "Walking south at dawn under truce through marsh mist, Dr. Livesey treats the fevered mutineers inside the Stockade and speaks with Jim on parole.",
+      "v-liv-stockade-30": "Livesey returns to the stockade at dawn to treat the pirates. Silver allows him to speak with Jim through the fence.",
       "v-liv-cave-30": "Learning Jim will be marched to the empty pit, Dr. Livesey hurries back to Ben Gunn’s Cave to rally Gray and Ben Gunn for an ambush.",
       "v-liv-excavation": "Concealed among the nutmeg-trees beside the rifled pit, Dr. Livesey opens fire with Gray and Ben Gunn to save Jim and Silver from the mutineers.",
       "v-liv-plateau-33": "The doctor sees the three survivors running towards Mizzenmast Hill. On the descent he explains that Gunn had the treasure safe in his cave two months before the schooner arrived.",
       "v-liv-gigs": "Dr. Livesey smashes one gig with the pickaxe he sent Gray back to fetch. The party puts off in the other.",
       "v-liv-north-inlet-33": "After rounding the south-east spit the party finds the schooner afloat just inside North Inlet. They anchor her in a fathom and a half.",
-      "v-liv-rum-cove": "Landing at Rum Cove below the two-pointed hill, Dr. Livesey leads the party up the gentle slope toward the hidden cavern.",
+      "v-liv-rum-cove": "The party lands at Rum Cove. A gentle slope leads up to Gunn’s cave, where the squire meets them.",
       "v-liv-cave-33": "Dr. Livesey brings Jim and Silver to the cave where the squire and wounded captain have been guarding the gold.",
       "v-liv-rum-cove-34": "The gold travels nearly a mile overland to the beach. Gray and Gunn carry it on to the ship by boat.",
-      "v-liv-embark": "Leaving powder, salt, and medicines for the three marooned pirates, Dr. Livesey weighs anchor with the Hispaniola out of North Inlet.",
+      "v-liv-embark": "Livesey has tobacco added to the stores left for the three men. As the ship clears the narrows he calls across to the sand spit to tell them where to look.",
       "chart-head": "Chart of",
       "chart-after": "After the original by",
       "chart-imprint": "Cassell edition of 1885",
@@ -639,19 +640,52 @@
       "scale-text": "Jim gives eight or nine miles and three respectively.",
       "scale-ref": "Chapters XXXIII and XXXIV",
       "foot": "Foot of the hill",
-      "break-gunn": "When the guns sound, Gunn and Jim pass the graves. The next route shown begins days later at Gunn’s cave.",
+      "break-gunn": "A round-shot scatters Jim and Gunn after they see the flag. The next track begins days later at Gunn’s cave.",
       "break-silver": "After the parley Silver vanishes among the trees. Jim next sees him beside the schooner.",
       "v-jim-meeting-heading": "At the foot of the two peaks",
       "v-jim-meeting": "Fleeing at the sound of Silver’s whistle, Jim reaches open woods of tall oaks and scattered pines. He meets Ben Gunn here, below the two crags.",
-      "v-jim-beach": "Jim beaches the schooner on the sand deep inside North Inlet. After his fight with Hands he slips down the hawser into waist-deep water.",
+      "v-jim-beach": "With Hands piloting, Jim sees a three-masted wreck ahead and turns for the sand. After his fight with Hands he slides down the cut hawser and wades ashore.",
       "v-jim-beach-heading": "On the sand in North Inlet",
       "v-jim-capture": "In the moonlight Jim finds the palisade and climbs over. Captain Flint’s cries betray him to the men in the block house.",
       "v-jim-berth": "A rising tide has floated the schooner off Jim’s beach. They find her just inside the entrance and let go another anchor in a fathom and a half.",
       "v-berth": "Just inside North Inlet",
       "v-sil-trees": "With his companion’s help, Silver gets back over the fence and disappears among the trees.",
-      "v-sil-camp-heading": "Among the marshes",
+      "v-sil-camp-heading": "The shore camp",
       "v-sil-gig": "From the ridge of the spit Jim recognises Silver in the stern of a gig alongside the Hispaniola.",
-      "v-sil-river": "As the light fails, the boat pulls for shore. The landing shown here is estimated from the earlier descriptions of the gigs and campfire by the stream."
+      "v-sil-river": "As the light fails, the boat pulls for shore. The landing shown here is estimated from the earlier descriptions of the gigs and campfire by the stream.",
+      "label-flag-sighting": "Halt",
+      "label-coracle-on-swell": "Boarding",
+      "label-final-sand-spit": "Sand spit",
+      "break-stores": "Silver leaves the dell. By the evening he is in a gig off the stockade. His way there is unknown.",
+      "break-truce": "Silver commands the gig as the tide falls. Next morning he appears at the fence with a flag of truce.",
+      "break-flight": "The three men run towards Mizzenmast Hill. Their route to the sand spit at North Inlet is unknown.",
+      "v-jim-marsh": "Jim runs through willows and bulrushes into open sandy country. Beyond it he sees the hill with two rocky peaks.",
+      "v-jim-dell": "Jim crawls under the live-oaks. Through a gap he can see Silver talking to Tom in the little green dell by the marsh.",
+      "v-jim-flag-heading": "The flag comes into sight",
+      "v-jim-flag": "The Union Jack rises above the trees less than a quarter mile ahead. Gunn catches Jim by the arm and they stop. The position shown, a fifth of a mile north of the stockade, is estimated.",
+      "v-jim-spit": "A round-shot scatters the two friends. After a long detour east, Jim watches the anchorage from the sandy spit. He spots White Rock farther down.",
+      "v-jim-return": "Jim skirts the woods until he reaches the strip of trees between the beach and the stockade. He climbs over the fence and tells his friends about Gunn.",
+      "v-jim-launch": "After dark Jim carries the coracle across the wet sand. The ebb takes him to the schooner at anchor, where he waits for the hawser to slacken.",
+      "v-jim-cape-heading": "A leap from the swell",
+      "v-jim-river": "They land at the mouth of the second river, which comes down a wooded cleft in Spy-glass. Turning left they begin the climb through the mire.",
+      "v-jim-bones": "Tethered to Silver, Jim helps him over the loose gravel. At a shout they hurry to a big pine. Under a creeper lie a sailor’s bones, arms stretched out towards Skeleton Island.",
+      "v-jim-third-pine": "The hunters pass two tall pines. As they draw close to the third, Silver pulls Jim after him so fast that he stumbles.",
+      "v-jim-gigs": "On the descent Jim learns how Gunn found the treasure and carried it to his cave. The doctor breaks up one gig and they put out to sea in the other.",
+      "v-jim-cove": "After securing the schooner they pull back to Rum Cove, the nearest beach to Gunn’s cave. Gray takes the boat back to guard the ship alone.",
+      "v-jim-cave": "The squire greets Jim above the beach. Inside the cave the captain lies by a fire and in the far corner Jim sees stacks of gold bars and heaps of coins.",
+      "v-sil-dell": "Jim watches from the live-oaks as Silver tries to win Tom over in the dell. A scream rises across the marsh. Tom refuses to join the mutineers and Silver kills him.",
+      "v-sil-approach": "Early next morning Silver and a companion stand outside the fence in the mist. His companion waves a white cloth.",
+      "v-liv-parley": "Livesey crosses the north fence to find Gunn. Their meeting is placed where Gunn told Jim to send the doctor. That afternoon the doctor learns the treasure is safe.",
+      "time-island": "From anchoring to departure",
+      "time-hands": "Island days 1 to 3",
+      "time-merry": "Island days 3 and 4",
+      "time-morgan": "From Jim’s capture to departure",
+      "v-jim-east": "After the assault Jim slips over the fence unseen. He heads east for the open coast and follows the pounding surf south to the spit.",
+      "v-jim-hollow": "White Rock is about a furlong farther down the spit. Jim crawls through the scrub and finds Gunn’s coracle in a tiny hollow below it.",
+      "break-livesey": "The doctor meets Gunn after the attack. Next morning he sees the schooner has gone and goes to bargain with Silver.",
+      "v-liv-bargain": "Silver tells Jim how Livesey came under a flag of truce with news that the ship was gone. The camp is the likely place of their bargain.",
+      "v-liv-retreat": "Silver gets the chart, the stores and the stockade. In exchange Livesey and his party can withdraw safely to the hill with the two peaks.",
+      "v-liv-shelter": "The cave gives the party a dry refuge above the marshes, salted goat meat and a place to guard the treasure."
     }
   },
   "axes": {
@@ -709,7 +743,7 @@
       {
         "id": "currents-tides",
         "label": "Tidal passages",
-        "note": "The ebb turns south through the straits. The flood enters North Inlet. Jim’s northward drift off the west coast is shown here. Accounts of that current differ.",
+        "note": "The ebb runs west, then south through the straits. The flood enters North Inlet. On the west coast the arrows show successive drifts in Chapter XXIV. Jim first moves north past the cape. During the chase both craft drift south.",
         "place_ids": [
           "skeleton-island-straits",
           "west-coast-sea",

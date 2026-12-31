@@ -49,7 +49,10 @@
     "The White Rock": { "at": [859.73, 646.78], "kind": "illustrated", "minZoom": 1 },
     "North-East Island Woods": { "at": [819.99, 394.71], "kind": "illustrated", "minZoom": 2.4 },
     "The Black Crag": { "at": [683.71, 165.58], "kind": "illustrated", "minZoom": 2.4 },
-    "The Ridge of the Spit": { "at": [858.87, 638.07], "kind": "illustrated", "minZoom": 6 }
+    "The Ridge of the Spit": { "at": [858.87, 638.07], "kind": "illustrated", "minZoom": 6 },
+    "First sight of the flag": { "at": [798, 566], "kind": "illustrated", "minZoom": 2.4 },
+    "Coracle on the swell": { "at": [459, 551], "kind": "illustrated", "minZoom": 2.4 },
+    "The maroons’ sand spit": { "at": [768.6, 262.3], "kind": "illustrated", "minZoom": 2.4 }
   },
   "estimates": {
     "Ben Gunn’s Coracle": [859.85, 647.18],
@@ -113,7 +116,9 @@
     "Wood Under the Union Jack": "The Stockade Woods",
     "North-East Island Woods": "Treasure Island",
     "The Black Crag": "Treasure Island",
-    "The Ridge of the Spit": "The Sandy Spit"
+    "The Ridge of the Spit": "The Sandy Spit",
+    "First sight of the flag": "The Stockade Woods",
+    "The maroons’ sand spit": "Treasure Island"
   },
   "regions": {},
   "ids": {
@@ -167,6 +172,9 @@
     "North-East Island Woods": "north-east-island-woods",
     "The Black Crag": "black-crag",
     "The Ridge of the Spit": "spit-lookout",
+    "First sight of the flag": "flag-sighting",
+    "Coracle on the swell": "coracle-on-swell",
+    "The maroons’ sand spit": "final-sand-spit",
     "Ben Gunn’s Coracle": "ben-gunns-handmade-boat",
     "Mutineers’ Swamp Camp": "camp-among-the-swamps",
     "Flint’s Treasure Excavation": "excavation",
@@ -392,7 +400,7 @@
       "note": "Dense girdle of tall firs and sea-side live-oaks pressing close around the stockade clearing, from which mutineers snipe at the garrison and launch their northern charge.",
       "locator": "XIX; XXI; XXII; XXVIII; XXX",
       "told": { "from": "treasure-island/u0020", "through": "treasure-island/u0031" },
-      "holds": ["Trees Outside the Stockade", "Wood Under the Union Jack"]
+      "holds": ["First sight of the flag", "Trees Outside the Stockade", "Wood Under the Union Jack"]
     },
     "The Third Tall Tree": {
       "note": "Giant nearly 200-foot pine with cottage-thick red trunk visible far at sea east and west, shading an underwood thicket containing the rifled old excavation.",
@@ -441,10 +449,26 @@
       "locator": "XXII",
       "told": { "from": "treasure-island/u0023" }
     },
+    "First sight of the flag": {
+      "note": "Jim and Gunn see the Union Jack less than a quarter of a mile ahead. A ball lands in the sand within a hundred yards of them and they part.",
+      "locator": "XV; XIX",
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0020" }
+    },
+    "Coracle on the swell": {
+      "note": "At the crest of a swell Jim sees the bowsprit overhead. He leaps for the jib-boom just before the schooner strikes the coracle.",
+      "locator": "XXIV; XXV",
+      "told": { "from": "treasure-island/u0025", "through": "treasure-island/u0026" }
+    },
+    "The maroons’ sand spit": {
+      "note": "Leaving North Inlet, the schooner passes close to the southern point. Three men kneel on a spit of sand and plead to be taken aboard.",
+      "locator": "XXXIV",
+      "told": { "from": "treasure-island/u0035" }
+    },
     "Ben Gunn’s Coracle": {
       "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
       "locator": "XV; XXII; XXIII; XXIV",
-      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0025" }
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0025" },
+      "holds": ["Coracle on the swell"]
     },
     "Mutineers’ Swamp Camp": {
       "note": "Mutineers’ inland camp across the island from North Inlet.",
@@ -518,6 +542,8 @@
         "North-East Island Woods",
         "The Black Crag",
         "The Ridge of the Spit",
+        "First sight of the flag",
+        "The maroons’ sand spit",
         "Mutineers’ Swamp Camp",
         "Flint’s Treasure Excavation",
         "The North Silver Cache",

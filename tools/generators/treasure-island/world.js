@@ -51,6 +51,7 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
         { points: [[839, 625], [807, 625], [782, 626], [767, 623]], smooth: true },
         { points: [[743, 611], [726, 609], [710, 615], [701, 639], [703, 671], [707, 704], [697, 734]], smooth: true },
         { points: [[555, 706], [539, 674], [511, 636], [490, 598], [478, 565]], smooth: true },
+        { points: [[444, 487], [446, 514], [452, 535], [454, 542]], smooth: true },
         { points: [[812, 207], [789, 225], [767, 245], [756, 255], [745, 259], [730, 270], [707, 292]], smooth: true },
       ],
     },
@@ -65,7 +66,7 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
 
 // Waypoints are chart units. These are plausible courses between recorded
 // fixes, shared by every voyage through a given channel in either direction.
-function crossings(places, routes, say) {
+function crossings(places, routes, say, positions) {
   const track = new Map();
   const key = (a, b) => a + "/" + b;
   function register(a, b, mode, via) {
@@ -75,12 +76,17 @@ function crossings(places, routes, say) {
   const sail = (a, b, ...points) => register(a, b, "sea", points);
   const walk = (a, b, ...points) => register(a, b, "land", points);
   const anchorage = "capt-kidds-anchorage", inlet = "north-inlet", cave = "ben-gunns-cave";
-  const hollow = "hollow-beneath-the-white-rock", cape = "cape-of-the-woods";
+  const hollow = "hollow-beneath-the-white-rock", boarding = "coracle-on-swell";
   const plateau = "spy-glass-plateau", sea = "west-coast-sea";
   const ebb = [[715, 625], [705, 644], [708, 680], [707, 711], [686, 759], [632, 772], [596, 762]];
-  const west = [[548, 687], [524, 618]];
-  const north = [[465, 530], [476, 417], [514, 307], [567, 205], [579, 119], [632, 64],
-    [709, 59], [780, 90], [815, 160], [794, 212], [768, 242], [757, 258], [735, 278]];
+  // XXIV. Jim misses the pines at close quarters. On the next reach
+  // both vessels set south. The unsteered schooner repeatedly falls
+  // into the wind. The curves represent the drift, not individual tacks.
+  const west = [[548, 687], [509, 640], [487, 608], [481, 594], [488, 577]];
+  const chase = [[479, 535], [475, 515], [466, 512], [453, 527]];
+  const north = [[436, 530], [450, 482], [477, 450], [508, 404], [518, 330], [508, 241], [511, 160],
+    [509, 109], [541, 78], [613, 51], [708, 49], [789, 68], [845, 144], [838, 191], [820, 221],
+    [790, 229], [769, 245], [760, 261], [752, 275], [734, 285]];
   const mouth = "north-inlet-narrows";
   const east = [[925, 316], [916, 287], [871, 277], [809, 256], [771, 251]];
   const ferry = [[776, 603], [793, 595]];
@@ -93,9 +99,12 @@ function crossings(places, routes, say) {
   sail(anchorage, "fairway", [742, 612]);
   sail(anchorage, sea, [737, 613], [727, 619], ...ebb);
   sail("fairway", sea, ...ebb);
-  sail(sea, cape, ...west, [495, 593]);
-  sail(cape, inlet, [487, 574], ...north);
-  sail("fairway", inlet, ...ebb, [572, 737], ...west, [481, 574], ...north);
+  sail(sea, boarding, ...west, [484, 554], ...chase);
+  // Hands is aboard the schooner. His track reaches the same swell
+  // without giving him a stop in the coracle.
+  sail("fairway", inlet, ...ebb, [570, 732], [530, 672], [497, 621], [474, 561],
+    [463, 527], [452, 518], [449, 534], positions[boarding], ...north);
+  sail(boarding, inlet, ...north);
   // XXXIII. The schooner floats off her first beach. The gig takes
   // the western strait, clears the foul ground and rounds the east coast.
   sail("beach-with-the-gigs", mouth, [711, 605], [702, 640], [710, 694], [725, 717], [769, 753],
@@ -107,16 +116,22 @@ function crossings(places, routes, say) {
 
   walk("live-oak-thicket", "two-peaked-hill", [765, 473], [772, 430], [786, 405]);
   walk("two-peaked-hill", "cemetery", [805, 407], [793, 430]);
-  walk("cemetery", "sandy-spit", [823, 481], [835, 530], [855, 576], [857, 614]);
-  walk("sandy-spit", "stockade", [857, 612], [850, 580], [827, 563]);
+  walk("cemetery", "flag-sighting", [805, 482], [799, 518], [796, 547]);
+  walk("flag-sighting", "sandy-spit", [819, 541], [840, 547], [855, 576], [857, 614]);
+  // XIX. Work back along the inside of the spit, then through
+  // the trees between the landing and the southern palisade.
+  walk("sandy-spit", "stockade", [854, 614], [846, 599], [828, 588], [812, 583],
+    [802, 582], [798.5, 581.9], [798, 581.75]);
   walk("stockade", "east-coast", [827, 563], [844, 560]);
   walk("east-coast", "spit-lookout", [862, 594], [859, 626]);
-  walk("stockade", hollow, [827, 563], [850, 580], [857, 614], [859, 638]);
+  walk("stockade", hollow, [827, 563], [844, 560], [877, 567], [862, 594], [859, 626], [859, 638]);
   // XXVII. Round the spur and ford the stream just below its head,
   // returning close to the meeting place on the east bank.
   walk(inlet, "north-east-island-woods", [729, 314], [745, 339], [757, 376], [776, 390], [803, 392]);
   walk("north-east-island-woods", "stockade", [780, 435], [791, 485], [809, 523], [802, 560]);
-  walk("live-oak-thicket", "stockade-tidal-shore", [769, 547], [789, 569]);
+  walk("shore-side-thicket", "little-green-dell", [729, 568], [737, 546]);
+  track.set(key("little-green-dell", "stockade-tidal-shore"), { break: say("break-stores") });
+  track.set(key("stockade-tidal-shore", "trees"), { break: say("break-truce") });
   walk("second-river-mouth", "camp-among-the-swamps", [745, 564]);
   walk("second-river-mouth", "foot-of-the-big-pine", [715, 573]);
   walk("foot-of-the-big-pine", plateau, [684, 553]);
@@ -124,13 +139,14 @@ function crossings(places, routes, say) {
   walk("rum-cove", cave, [844, 349]);
   walk(cave, "stockade", [820, 415], [808, 483], [811, 545]);
   walk(cave, "excavation", [765, 403], [734, 470], [686, 507]);
-  walk("excavation", "mizzenmast-hill", [629, 564], [640, 601], [642, 633]);
-  track.set(key("cemetery", cave), { break: say("break-gunn") });
+  track.set(key("excavation", "final-sand-spit"), { break: say("break-flight") });
+  track.set(key("two-peaked-hill", "camp-among-the-swamps"), { break: say("break-livesey") });
+  track.set(key("flag-sighting", cave), { break: say("break-gunn") });
   track.set(key("trees", anchorage), { break: say("break-silver") });
 
   walk("shore-side-thicket", "marshy-tract", [726, 574]);
   walk("marshy-tract", "live-oak-thicket", [738, 546], [739, 535]);
-  walk("shore-side-thicket", "live-oak-thicket", [731, 565], [738, 546], [739, 535]);
+  walk("stockade", "two-peaked-hill", [801, 542], [808, 486], [803, 425]);
   walk("spit-lookout", hollow, [859, 644]);
   walk(plateau, "third-tall-tree", [649, 546]);
   walk("excavation", plateau, [649, 546]);
@@ -184,13 +200,13 @@ function curlyTree(v) {
 }
 
 const SOLO_FALLBACK_NOTE = {
-  "captain-smollett": ["route-smollett-note", "time-days-1-8"],
-  "squire-trelawney": ["route-trelawney-note", "time-days-1-8"],
-  "abraham-gray": ["route-gray-note", "time-days-1-8"],
+  "captain-smollett": ["route-smollett-note", "time-island"],
+  "squire-trelawney": ["route-trelawney-note", "time-island"],
+  "abraham-gray": ["route-gray-note", "time-island"],
   "ben-gunn": ["route-gunn-note", "time-three-years"],
-  "israel-hands": ["route-hands-note", "time-days-1-6"],
-  "george-merry": ["route-merry-note", "time-days-5-6"],
-  "tom-morgan": ["route-morgan-note", "time-days-5-6"],
+  "israel-hands": ["route-hands-note", "time-hands"],
+  "george-merry": ["route-merry-note", "time-merry"],
+  "tom-morgan": ["route-morgan-note", "time-morgan"],
 };
 
 // Bespoke rich visits on the three major protagonists (+ both reading tours); companions carry full stops & route summaries.
@@ -203,25 +219,40 @@ const WITH_VISITS = new Set([
 // Plain-English, perspective-distinct sourced captions from wording.captions replacing any raw Title-Case or duplicated visit note.
 const VISIT_NOTE_KEY = {
   "jim-hawkins": {
+    "XIV:marshy-tract": "v-jim-marsh",
+    "XIV:live-oak-thicket": "v-jim-dell",
     "XIV:two-peaked-hill": "v-jim-meeting",
+    "XV; XIX:flag-sighting": "v-jim-flag",
+    "XIX:sandy-spit": "v-jim-spit",
+    "XIX:stockade": "v-jim-return",
+    "XXII:east-coast": "v-jim-east",
+    "XXII:hollow-beneath-the-white-rock": "v-jim-hollow",
+    "XXII:capt-kidds-anchorage": "v-jim-launch",
     "XXVII:stockade": "v-jim-capture",
     "XXXIII:north-inlet-narrows": "v-jim-berth",
     "XXIII:fairway": "v-jim-fairway",
     "XXIV:west-coast-sea": "v-jim-haulbowline",
-    "XXIV:cape-of-the-woods": "v-jim-cape",
+    "XXIV:coracle-on-swell": "v-jim-cape",
     "XXVI:north-inlet": "v-jim-beach",
     "XXVII:north-inlet": "v-jim-beach",
     "XXVII:north-east-island-woods": "v-jim-two-peaked-night",
     "XXXI:capt-kidds-anchorage": "v-jim-anchorage-31",
+    "XXXI:second-river-mouth": "v-jim-river",
+    "XXXI:foot-of-the-big-pine": "v-jim-bones",
     "XXXII:spy-glass-plateau": "v-jim-plateau-32",
+    "XXXII:third-tall-tree": "v-jim-third-pine",
     "XXXIII:excavation": "v-jim-excavation",
     "XXXIII:spy-glass-plateau": "v-jim-plateau-33",
+    "XXXIII:beach-with-the-gigs": "v-jim-gigs",
+    "XXXIII:rum-cove": "v-jim-cove",
+    "XXXIII:ben-gunns-cave": "v-jim-cave",
     "XXXIV:rum-cove": "v-jim-rum-cove-34",
     "XXXIV:north-inlet-narrows": "v-jim-embark",
   },
   "long-john-silver": {
     "XIII:capt-kidds-anchorage": "v-sil-anchorage-13",
     "XIII:shore-side-thicket": "v-sil-second-river-13",
+    "XIV:little-green-dell": "v-sil-dell",
     "XVIII:stockade-tidal-shore": "v-sil-tidal-shore",
     "XX:stockade": "v-sil-stockade-20",
     "XX:trees": "v-sil-trees",
@@ -251,8 +282,10 @@ const VISIT_NOTE_KEY = {
     "XVII:proper-landing-place": "v-liv-landing",
     "XVIII:stockade": "v-liv-stockade-18",
     "XXI:stockade": "v-liv-stockade-18",
-    "XXII:ben-gunns-cave": "v-liv-cave-22",
-    "XXVIII:stockade": "v-liv-stockade-30",
+    "XXII:two-peaked-hill": "v-liv-parley",
+    "XXVIII:camp-among-the-swamps": "v-liv-bargain",
+    "XXVIII:stockade": "v-liv-retreat",
+    "XXVIII:ben-gunns-cave": "v-liv-shelter",
     "XXX:stockade": "v-liv-stockade-30",
     "XXX:ben-gunns-cave": "v-liv-cave-30",
     "XXXIII:excavation": "v-liv-excavation",
@@ -321,6 +354,9 @@ function buildSpec() {
   const chart = island();
   const nameOf = (id) => curly(groupData.byId.places.get(id).name);
   const places = engravedPlaces(groupData, sheet, chart, nameOf);
+  // Here the handmade boat marks the place Jim finds it ashore.
+  // Do not place the later sea encounter inside the hollow.
+  delete places.within[nameOf("coracle-on-swell")];
   const nameById = new Map(Object.keys(chart.positions).map((id) => [id, nameOf(id)]));
   const land = {
     coast: chart.coast, rivers: chart.rivers, marshes: chart.base.marshes.map((ring) => ring.map(chart.project)),
@@ -340,23 +376,27 @@ function buildSpec() {
   function projectStopId(visit, slug) {
     const pid = visit.place_id;
     if (pid === "treasure-island-isle") return null;
+    // The three men run south across the plateau. The chart’s station
+    // at the brow is east of the pit, where the rescuers stop instead.
+    if (slug === "tom-morgan" && pid === "spy-glass-plateau" && visit.locator === "XXXIII") return null;
     // In Ch. XVI Captain Smollett stays continuously aboard Hispaniola until the fifth jolly-boat evacuation (Ch. XVII).
     if (slug === "captain-smollett" && visit.locator === "XVI" && pid === "stockade") return null;
     if (pid === "north-inlet" && ["XXXIII", "XXXIV"].includes(visit.locator)) return "north-inlet-narrows";
     if (pid === "trees" && /^To /i.test(visit.label)) return "trees";
+    if (pid === "live-oak-thicket" && slug === "long-john-silver") return "little-green-dell";
     if (pid === "hispaniola") {
       // Ch. XXXIV weighing anchor out of North Inlet past the marooned mutineers.
       if (visit.locator === "XXXIV" && !/^From\b/i.test(visit.label || "")) return "north-inlet-narrows";
       return null;
     }
     if (pid === "stockade-woods") {
-      // Dr. Livesey marches north to Ben Gunn's Cave in Ch. XXII and returns there after Ch. XXX truce (skip "From the woods" entry).
-      if (slug === "dr-livesey" && (visit.locator === "XXII" || (visit.locator === "XXX" && !/^From\b/i.test(visit.label || "")))) {
-        return "ben-gunns-cave";
-      }
+      // The first interview is by appointment where Jim found Gunn
+      // (XIX). Only the later flight to the cave is explicit (XXXIII).
+      if (slug === "dr-livesey" && visit.locator === "XXII") return "two-peaked-hill";
+      if (slug === "dr-livesey" && visit.locator === "XXX" && !/^From\b/i.test(visit.label || "")) return "ben-gunns-cave";
       return null;
     }
-    if (pid === "ben-gunns-handmade-boat") return visit.locator === "XXIV" ? "cape-of-the-woods" : "fairway";
+    if (pid === "ben-gunns-handmade-boat") return visit.locator === "XXIV" ? "coracle-on-swell" : "fairway";
     if (pid === "sandy-spit" && visit.locator === "XXII") return null;
     if (pid === "block-house" || pid === "trees") return "stockade";
     if (pid === "strip-of-wood") return "proper-landing-place";
@@ -421,7 +461,7 @@ function buildSpec() {
       }
       // XXXIII. All three rescuers set out from the cave.
       if (pid === "excavation" && ((slug === "abraham-gray" && prev?.pid === "stockade") ||
-          (slug === "ben-gunn" && prev?.pid === "cemetery"))) {
+          (slug === "ben-gunn" && prev?.pid === "flag-sighting"))) {
         rawProjected.push(station("ben-gunns-cave", v));
       }
       rawProjected.push({ pid, place: nameById.get(pid), v });
@@ -437,6 +477,23 @@ function buildSpec() {
       collapsed.push(item);
     }
 
+    if (slug === "jim-hawkins") {
+      const arrival = collapsed.find((s) => s.pid === "stockade");
+      arrival.v = fullJourney.visits.find((v) => v.place_id === "stockade" && v.locator === "XIX");
+    }
+    if (slug === "long-john-silver") {
+      const start = fullJourney.visits.find((v) => v.place_id === "trees" && v.locator === "XX");
+      collapsed.splice(collapsed.findIndex((s) => s.pid === "stockade"), 0, station("trees", start));
+    }
+    if (slug === "dr-livesey") {
+      // XXVIII reports the truce retrospectively. XXXIII distinguishes
+      // the ensuing move to the cave from the later dawn call on Jim.
+      const truce = fullJourney.visits.find((v) => v.locator === "XXVIII");
+      const dawn = fullJourney.visits.find((v) => v.locator === "XXX" && v.place_id === "block-house");
+      const morning = collapsed.findIndex((s) => s.pid === "two-peaked-hill") + 1;
+      collapsed.splice(morning, 1, station("camp-among-the-swamps", truce), station("stockade", truce),
+        station("ben-gunns-cave", truce), station("stockade", dawn));
+    }
     // Gray alone takes the gig back to stand guard overnight.
     if (slug === "abraham-gray") {
       const watch = fullJourney.visits.find((v) => v.place_id === "hispaniola" && v.locator === "XXXIII");
@@ -466,14 +523,16 @@ function buildSpec() {
 
     const fb = SOLO_FALLBACK_NOTE[slug];
     const routeNote = curly(rt.note || (fb ? say(fb[0]) : ""));
-    const routeTime = curly(rt.time || (fb ? say(fb[1]) : say("time-days-1-8")));
+    const routeTime = curly(rt.time || (fb ? say(fb[1]) : say("time-island")));
 
     let visits;
     if (WITH_VISITS.has(slug)) {
       const noteMap = VISIT_NOTE_KEY[slug] || {};
       visits = collapsed.map((c, idx) => {
         const key = `${c.v.locator}:${c.pid}`;
-        const noteText = noteMap[key] ? curly(say(noteMap[key])) : safeNote(c.v.note, 44);
+        const atTruce = key === "XX:trees" && collapsed[idx - 1].pid === "stockade-tidal-shore";
+        const noteKey = atTruce ? "v-sil-approach" : noteMap[key];
+        const noteText = noteKey ? curly(say(noteKey)) : safeNote(c.v.note, 44);
         // Use plotted place name when raw label refers to a vessel/sub-feature (e.g. Ben Gunn's handmade boat at Cape of the Woods, Hispaniola at North Inlet, Block House/trees at Stockade).
         const usePlaceLabel =
           c.v.place_id === "ben-gunns-handmade-boat" ||
@@ -484,11 +543,21 @@ function buildSpec() {
           (c.pid === "rum-cove" && c.v.locator === "XXXIV");
         const heading = c.pid === "camp-among-the-swamps" ? say("v-sil-camp-heading")
           : c.pid === "two-peaked-hill" ? say("v-jim-meeting-heading")
+          : c.pid === "flag-sighting" ? say("v-jim-flag-heading")
+          : c.pid === "coracle-on-swell" ? say("v-jim-cape-heading")
+          : c.pid === "little-green-dell" ? say("label-little-green-dell")
           : c.pid === "north-inlet" ? say("v-jim-beach-heading")
           : c.pid === "north-inlet-narrows" ? say("v-berth")
           : sentenceCaseCaption(usePlaceLabel ? c.place : c.v.label, c.place);
         const sources = c.v.refs || rt.refs || [];
-        const refs = c.pid === "two-peaked-hill" ? [...sources, "ti-u0016"]
+        const refs = key === "XXII:two-peaked-hill" ? [...sources, "ti-u0020", "ti-u0034"]
+          : c.pid === "two-peaked-hill" || c.pid === "flag-sighting" ? [...sources, "ti-u0016"]
+          : c.pid === "coracle-on-swell" ? [...sources, "ti-u0026"]
+          : key === "XXVII:north-inlet" ? [...sources, "ti-u0027"]
+          : c.v.locator === "XXVIII" ? [...sources, "ti-u0034"]
+          : key === "XXX:stockade" && slug === "long-john-silver" ? [...sources, "ti-u0028", "ti-u0029", "ti-u0030"]
+          : key === "XXI:stockade" ? [...sources, "ti-u0019", "ti-u0021"]
+          : key === "XXII:river-mouth" ? [...sources, "ti-u0020"]
           : c.pid === "north-inlet-narrows" || key === "XXX:ben-gunns-cave" ? [...sources, "ti-u0034"]
           : sources;
         return {
@@ -504,7 +573,8 @@ function buildSpec() {
 
     const routeRefs = visits
       ? [...new Set(visits.flatMap((v) => v.refs))]
-      : bookSrc.refs([...new Set(collapsed.flatMap((c) => c.v.refs || rt.refs || []))]);
+      : bookSrc.refs([...new Set([...collapsed.flatMap((c) => c.v.refs || rt.refs || []),
+        ...(slug === "israel-hands" ? ["ti-u0025", "ti-u0026"] : [])])]);
 
     const built = {
       name: curly(rt.name),
@@ -536,7 +606,7 @@ function buildSpec() {
     "ti-coracle/white-rock": "hollow-beneath-the-white-rock",
     "ti-coracle/hawser": "capt-kidds-anchorage",
     "ti-coracle/haulbowline": "west-coast-sea",
-    "ti-coracle/board-ship": "cape-of-the-woods",
+    "ti-coracle/board-ship": "coracle-on-swell",
     "ti-coracle/north-inlet": "north-inlet",
   };
   const tours = sheetTours(groupData, SHEET_ID);
@@ -586,7 +656,7 @@ function buildSpec() {
       "spy-glass-plateau",
       "third-tall-tree",
       "excavation",
-      "mizzenmast-hill",
+      "final-sand-spit",
     ],
   };
 
@@ -611,7 +681,7 @@ function buildSpec() {
     book.routes.push({
       name: curly(cg.label),
       ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
-      time: say("time-days-1-8"),
+      time: say("time-island"),
       note: curly(cg.note),
       stops: groupStops.length ? groupStops : lead.stops,
       refs: [...new Set(matched.flatMap((m) => m.refs))],
@@ -619,7 +689,7 @@ function buildSpec() {
     });
   }
 
-  const passages = crossings(places, book.routes, say);
+  const passages = crossings(places, book.routes, say, chart.positions);
   return {
     id: sheet.sheet_id,
     name: curly(sheet.name),
