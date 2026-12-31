@@ -120,4 +120,12 @@ function posterTiles(format, paper = "A3", overlap = 12) {
   };
 }
 
-module.exports = { printLayout, posterTiles, checkTypeSize };
+// The smallest name at rest is 11 units. At zoom z that name may be
+// redrawn at 11 / z. Choose a whole level of the planned drawing, keeping
+// the entire scene on the sheet. The glass is for the reader.
+function printDepth(page, depth) {
+  const ceiling = checkTypeSize(page, 11, 6).sizePt / 6;
+  return Math.max(1, ...depth.map(row => row.from).filter(z => z <= ceiling));
+}
+
+module.exports = { printLayout, posterTiles, checkTypeSize, printDepth };
