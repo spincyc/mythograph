@@ -418,7 +418,7 @@ test("a picture that would mislead is refused", () => {
   assert.throws(broken((g) => { g.events[0].label.lines = ["They part"]; }), /label/);
   assert.throws(broken((g) => { g.spans = [{ label: "The long walk", track: "road", t0: 2, t1: 9 }]; }), /have no spans/);
   assert.throws(broken((g) => { delete g.structures; }), /stand on a painting/);
-  assert.throws(broken((_, sheet) => { delete sheet.map.standard; }), /needs "standard": 3/);
+  assert.throws(broken((_, sheet) => { delete sheet.map.standard; }), /a painted timeline needs standard 3 or 4$/);
   fs.rmSync(dir, { recursive: true });
 });
 
