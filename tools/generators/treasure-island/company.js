@@ -1,7 +1,5 @@
-// Pure visual standard-3 Tier 3 character-relations renderer for `treasure-island-company`.
-// Reads 100% of entities, unions, relationships, locators, wording, tours, and primary
-// citations strictly from `sources/treasure-island/` via `tools/kit/source.js`.
-// Zero literary prose lives in code.
+// A register of the company. Bearings follow the parties and their dealings,
+// with a single drop for the Hawkins family. Text and ties come from the sources.
 "use strict";
 
 const fs = require("node:fs");
@@ -14,6 +12,7 @@ const {
   outBase,
   tagSheet,
 } = require("../../kit/source");
+const { relationshipLayers } = require("../../kit/sheets/genealogy");
 const { auditLinks } = require("../../kit/route-links");
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -21,9 +20,7 @@ const DATA = path.join(ROOT, "data");
 const GROUP = "treasure-island";
 const SHEET_ID = "treasure-island-company";
 
-// Unnamed casualties and aggregate summary groups omitted from individual cards to keep
-// the 39-card company board crisp and legible; all seven are accounted for in the two
-// archival margin notes at bottom-left.
+// The two margin accounts carry the muster, the unnamed and the losses.
 const OMIT_SUMMARY_OR_UNNAMED = new Set([
   "alan",
   "john-head-wounded",
@@ -34,186 +31,144 @@ const OMIT_SUMMARY_OR_UNNAMED = new Set([
   "stockade-garrison",
 ]);
 
-// Three archival museum-print houses ordered so index 0 (solid shield device) sits strictly
-// on unfilled parchment cards (Bristol, civilians & Crown), while houses with solid anchor
-// cards receive high-contrast two-tone heraldic divisions (pale and chief).
 const HOUSE_SPECS = [
-  { id: "house-england-and-sea", color: "#8c6828" },
-  { id: "house-loyalists", color: "#245f75" },
-  { id: "house-buccaneers", color: "#8d2c32" },
+  { id: "house-england-and-sea" },
+  { id: "house-loyalists" },
+  { id: "house-buccaneers" },
 ];
 
-// Three balanced archival faction bands across [26..1374] x [68..882] above the 2-row key:
-// - Top-Left:  Squire's faithful party & retainers (11 cards)
-// - Top-Right: Bristol hands, civilians & the Crown (9 cards)
-// - Bottom:    Flint's Walrus veterans & mutineers (19 cards + 2 margin annotations)
+// Three headings locate the main groups. A person's membership follows
+// the company they keep, even when a tie takes them across the page.
 const BAND_SPECS = [
-  { id: "grp-loyalists", left: 26, right: 956, top: 68, bottom: 438, kind: "house", tint: "#245f75" },
-  { id: "grp-england-sea", left: 968, right: 1374, top: 68, bottom: 438, kind: "realm", tint: "#8c6828" },
-  { id: "grp-buccaneers", left: 26, right: 1374, top: 446, bottom: 882, kind: "house", tint: "#8d2c32" },
+  { id: "grp-loyalists", left: 46, right: 475, top: 78, bottom: 555, kind: "house" },
+  { id: "grp-england-sea", left: 870, right: 1355, top: 78, bottom: 415, kind: "realm" },
+  { id: "grp-buccaneers", left: 968, right: 1380, top: 590, bottom: 888, kind: "house" },
 ];
 
-// Layout geometry and elevated print-distance typography for all 39 connected entities.
-// Eight anchor figures carry solid archival frames (size 14.5–15.5).
 const NODE_LAYOUT = {
-  // ── Band 0: Squire's faithful party & retainers [26..956, 68..454] ─────────
-  // Row 0a (y = 128): Smollett, estate retainers & Squire Trelawney facing Bristol
-  "captain-smollett": { at: [122, 128], band: 0, solid: true, major: true, size: 15 },
-  "tom-redruth":      { at: [332, 128], band: 0, size: 13 },
-  "john-hunter":      { at: [492, 128], band: 0, size: 13 },
-  "richard-joyce":    { at: [650, 128], band: 0, size: 13 },
-  "squire-trelawney": { at: [850, 128], band: 0, solid: true, major: true, size: 15 },
-
-  // Row 0b (y = 262): Gray, Faithful party & Dr. Livesey
-  "abraham-gray":     { at: [248, 262], band: 0, solid: true, major: true, size: 14.5 },
-  "faithful-party":   { at: [456, 262], band: 0, major: true, size: 13.5 },
-  "dr-livesey":       { at: [878, 262], band: 0, solid: true, major: true, size: 15 },
-
-  // Row 0c (y = 396, Loyalist–Mutineer Crossover Seam): Tom, Jim Hawkins, Ben Gunn
-  tom:                { at: [506, 396], band: 0, size: 13 },
-  "jim-hawkins":      { at: [666, 396], band: 0, solid: true, major: true, size: 15 },
-  "ben-gunn":         { at: [854, 396], band: 0, solid: true, major: true, size: 14.5 },
-
-  // ── Band 1: Bristol hands, civilians & the Crown [968..1374, 68..438] ──────
-  // Row 1a (y = 124): Mr. Blandly (facing Squire) & Hispaniola's crew (top-right)
-  "mr-blandly":       { at: [1052, 124], band: 1, size: 13 },
-  "hispaniola-crew":  { at: [1274, 124], band: 1, major: true, size: 13.5 },
-  // Row 1b (y = 190): Mr. Arrow & King George (y=158 open corridor for Squire -> Mutineer!)
-  "mr-arrow":         { at: [1054, 190], band: 1, size: 13 },
-  "king-george":      { at: [1268, 190], band: 1, size: 13 },
-  // Row 1c (y = 250): Revenue officers <- Supervisor Dance
-  "revenue-officers": { at: [1054, 250], band: 1, size: 13 },
-  "supervisor-dance": { at: [1258, 250], band: 1, size: 13 },
-
-  // Row 1d (y = 324): Mr. & Mrs. Hawkins (2-line cards keeping x=1246 clear for Livesey -> Bones)
-  "mr-hawkins":       { at: [1034, 324], band: 1, size: 13 },
-  "mrs-hawkins":      { at: [1170, 324], band: 1, size: 13 },
-
-  // Row 1e (y = 396): Ben Gunn's messmates directly beside Ben Gunn
-  "ben-gunns-messmates": { at: [1066, 396], band: 1, size: 13 },
-
-  // ── Band 2: Flint's Walrus veterans & mutineers [26..1374, 446..882] ───────
-  // Row 2a (y = 548, Seam Row directly beneath Loyalist counterparts):
-  "job-anderson":             { at: [116, 548], band: 2, size: 13.5 },
-  "six-forecastle-mutineers": { at: [286, 548], band: 2, size: 13 },
-  "george-merry":             { at: [454, 548], band: 2, major: true, size: 13.5 },
-  "long-john-silver":         { at: [646, 548], band: 2, solid: true, major: true, size: 15.5 },
-  "captain-flint":            { at: [918, 548], band: 2, solid: true, major: true, size: 15 },
-  "billy-bones":              { at: [1116, 548], band: 2, major: true, size: 14 },
-  "mutineer-shot-on-deck":    { at: [1284, 548], band: 2, size: 13 },
-
-  // Row 2b (y = 678, Mutineers, Silver's household, Hands, Allardyce, Benbow raiders):
-  mutineers:                  { at: [112, 678], band: 2, major: true, size: 13.5 },
-  "dick-johnson":             { at: [292, 678], band: 2, size: 13 },
-  "silvers-wife":             { at: [462, 678], band: 2, size: 13 },
-  "captain-flint-parrot":     { at: [622, 678], band: 2, size: 13 },
-  "israel-hands":             { at: [778, 678], band: 2, major: true, size: 14 },
-  allardyce:                  { at: [950, 678], band: 2, size: 13 },
-  "black-dog":                { at: [1110, 678], band: 2, size: 13 },
-  "flints-crew":              { at: [1282, 678], band: 2, size: 13 },
-
-  // Row 2c (y = 808, O'Brien, Tom Morgan, Pew & Pew's buccaneers + archival margin notes):
-  obrien:                     { at: [778, 808], band: 2, size: 13 },
-  "tom-morgan":               { at: [950, 808], band: 2, major: true, size: 13.5 },
-  pew:                        { at: [1110, 808], band: 2, size: 13.5 },
-  "pews-buccaneers":          { at: [1282, 808], band: 2, size: 13 },
+  "jim-hawkins": { at: [675, 375], band: 0, size: 29, major: true },
+  "dr-livesey": { at: [440, 284], band: 0, size: 19, major: true },
+  "squire-trelawney": { at: [244, 241], band: 0, size: 21, major: true },
+  "captain-smollett": { at: [256, 390], band: 0, size: 20, major: true },
+  "tom-redruth": { at: [93, 329], band: 0, size: 15 },
+  "john-hunter": { at: [69, 212], band: 0, size: 15 },
+  "richard-joyce": { at: [101, 423], band: 0, size: 15 },
+  "abraham-gray": { at: [312, 483], band: 0, size: 18, major: true },
+  "ben-gunn": { at: [864, 393], band: 0, size: 19, major: true },
+  "tom": { at: [510, 483], band: 0, size: 16 },
+  "mr-arrow": { at: [398, 149], band: 1, size: 15 },
+  "mr-blandly": { at: [241, 145], band: 1, size: 15 },
+  "mrs-hawkins": { at: [751, 143], band: 1, size: 16 },
+  "mr-hawkins": { at: [599, 143], band: 1, size: 16 },
+  "supervisor-dance": { at: [1108, 130], band: 1, size: 16 },
+  "king-george": { at: [955, 129], band: 1, size: 16 },
+  "long-john-silver": { at: [675, 609], band: 2, size: 30, major: true },
+  "silvers-wife": { at: [675, 778], band: 2, size: 16 },
+  "captain-flint": { at: [1014, 481], band: 2, size: 23, major: true },
+  "captain-flint-parrot": { at: [839, 780], band: 2, size: 15 },
+  "billy-bones": { at: [986, 285], band: 2, size: 19, major: true },
+  "pew": { at: [1161, 235], band: 2, size: 16 },
+  "black-dog": { at: [1131, 364], band: 2, size: 16 },
+  "israel-hands": { at: [884, 656], band: 2, size: 19, major: true },
+  "job-anderson": { at: [187, 614], band: 2, size: 17, major: true },
+  "george-merry": { at: [421, 596], band: 2, size: 17, major: true },
+  "tom-morgan": { at: [1287, 468], band: 2, size: 16 },
+  "dick-johnson": { at: [438, 766], band: 2, size: 15 },
+  "obrien": { at: [1068, 704], band: 2, size: 16 },
+  "allardyce": { at: [1153, 529], band: 2, size: 16 },
+  "mutineer-shot-on-deck": { at: [97, 144], band: 2, size: 15 },
+  "faithful-party": { at: [456, 390], band: 0, size: 17, major: true },
+  "mutineers": { at: [129, 709], band: 2, size: 17, major: true },
+  "flints-crew": { at: [933, 198], band: 2, size: 15 },
+  "hispaniola-crew": { at: [145, 492], band: 1, size: 15 },
+  "pews-buccaneers": { at: [1304, 236], band: 2, size: 15 },
+  "six-forecastle-mutineers": { at: [347, 544], band: 2, size: 15 },
+  "ben-gunns-messmates": { at: [766, 214], band: 1, size: 15 },
+  "revenue-officers": { at: [1278, 135], band: 1, size: 15 },
 };
 
-// Two canonical marriages from sources/treasure-island/entities.json.
 const UNION_SPECS = [
   {
     id: "mrs-hawkins-mr-hawkins",
     partners: ["mr-hawkins", "mrs-hawkins"],
     children: ["jim-hawkins"],
-    at: [1102, 324],
-    drops: [[[1102, 360], [678, 360]]],
+    at: [675, 143],
+    drops: [[[675, 264]]],
   },
   {
     id: "long-john-silver-silvers-wife",
     partners: ["long-john-silver", "silvers-wife"],
-    at: [614, 640],
-    legs: [[[614, 574], [614, 640]], [[462, 658], [462, 640], [614, 640]]],
+    at: [675, 717],
+    legs: [[[675, 667]], [[675, 747]]],
   },
 ];
 
-// Primary resting relationships (100% planar, 0 crossings!) + explicitly routed focus ties (minZoom: 16).
-// Note: Squire Trelawney -> Captain Smollett "enmity" is intentionally omitted (their brief Ch. IX
-// friction resolves in Ch. XII into loyal alliance) and Tom's pre-renunciation "bond" with Silver
-// is superseded by canonical Silver -> Tom "killing".
+// Show the double dealings and changes of command with the offices.
 const EDGE_SPECS = [
-  // Band 1: Crown & Revenue triad
   { id: "rel-supervisor-dance-king-george-service" },
   { id: "rel-supervisor-dance-revenue-officers-command" },
-
-  // Band 0 <-> Band 1: Bristol backers, Hawkins household, Messmates, Hispaniola's crew
   { id: "rel-mr-blandly-squire-trelawney-bond" },
-  { id: "rel-mr-arrow-squire-trelawney-bond", via: [[958, 190], [898, 190]] },
-  { id: "rel-dr-livesey-mr-hawkins-dealing", via: [[906, 324]] },
+  { id: "rel-mr-arrow-squire-trelawney-bond" },
+  { id: "rel-dr-livesey-mr-hawkins-dealing" },
   { id: "rel-ben-gunns-messmates-ben-gunn-betrayal" },
-  { id: "rel-captain-smollett-hispaniola-crew-command", via: [[122, 95], [1274, 95]] },
-
-  // Band 0: Squire's faithful party internals
-  { id: "rel-tom-redruth-squire-trelawney-service", via: [[332, 174], [820, 174]] },
-  { id: "rel-john-hunter-squire-trelawney-service", via: [[492, 174], [820, 174]] },
+  { id: "rel-captain-smollett-hispaniola-crew-command" },
+  { id: "rel-tom-redruth-squire-trelawney-service" },
+  { id: "rel-john-hunter-squire-trelawney-service" },
   { id: "rel-richard-joyce-squire-trelawney-service" },
-  { id: "rel-captain-smollett-squire-trelawney-service", via: [[164, 190], [834, 190]] },
+  { id: "rel-captain-smollett-squire-trelawney-service" },
   { id: "rel-dr-livesey-squire-trelawney-bond" },
   { id: "rel-dr-livesey-faithful-party-bond" },
-  { id: "rel-captain-smollett-faithful-party-command", via: [[148, 204], [456, 204]] },
-  { id: "rel-captain-smollett-abraham-gray-command", via: [[132, 262], [132, 262]] },
+  { id: "rel-captain-smollett-faithful-party-command" },
+  { id: "rel-captain-smollett-abraham-gray-command" },
   { id: "rel-abraham-gray-faithful-party-bond" },
-  { id: "rel-jim-hawkins-faithful-party-bond", via: [[624, 324], [472, 324]] },
+  { id: "rel-jim-hawkins-faithful-party-bond" },
   { id: "rel-ben-gunn-jim-hawkins-dealing" },
-
-  // Band 0 <-> Band 2: Loyalist–Mutineer seam (all signs clear of Band 2 rule y = 455!)
-  { id: "rel-job-anderson-captain-smollett-enmity", via: [[94, 340], [94, 152]] },
-  { id: "rel-abraham-gray-job-anderson-killing", via: [[204, 504], [140, 504]] },
-  { id: "rel-six-forecastle-mutineers-abraham-gray-enmity", via: [[282, 404], [282, 286]] },
-  { id: "rel-faithful-party-george-merry-enmity", via: [[422, 404], [422, 286]] },
-  { id: "rel-long-john-silver-tom-killing", via: [[594, 508], [506, 508]] },
-  { id: "rel-jim-hawkins-long-john-silver-oath", via: [[646, 508]] },
-  { id: "rel-ben-gunn-long-john-silver-rescue", via: [[824, 508], [696, 508]] },
-  { id: "rel-ben-gunn-captain-flint-service", via: [[876, 508], [918, 508]] },
-  { id: "rel-dr-livesey-billy-bones-enmity", via: [[1246, 280], [1246, 502], [1116, 502]] },
-  { id: "rel-squire-trelawney-mutineer-shot-on-deck-2", via: [[912, 158], [1358, 158], [1358, 548]] },
-
-  // Band 2: Flint's Walrus veterans & mutineers internals
+  { id: "rel-job-anderson-captain-smollett-enmity" },
+  { id: "rel-abraham-gray-job-anderson-killing" },
+  { id: "rel-six-forecastle-mutineers-abraham-gray-enmity" },
+  { id: "rel-faithful-party-george-merry-enmity" },
+  { id: "rel-long-john-silver-tom-killing" },
+  { id: "rel-jim-hawkins-long-john-silver-oath" },
+  { id: "rel-ben-gunn-long-john-silver-rescue" },
+  { id: "rel-ben-gunn-captain-flint-service" },
+  { id: "rel-dr-livesey-billy-bones-enmity", minZoom: 2.4 },
+  { id: "rel-squire-trelawney-mutineer-shot-on-deck-2" },
   { id: "rel-job-anderson-mutineers-command" },
-  { id: "rel-long-john-silver-mutineers-command", via: [[576, 610], [206, 610], [206, 678]] },
+  { id: "rel-long-john-silver-mutineers-command", via: [[464, 672]] },
   { id: "rel-long-john-silver-george-merry-killing" },
-  { id: "rel-dick-johnson-long-john-silver-sworn", via: [[292, 624], [596, 624]] },
+  { id: "rel-dick-johnson-long-john-silver-sworn" },
   { id: "rel-long-john-silver-captain-flint-service" },
-  { id: "rel-long-john-silver-captain-flint-parrot", via: [[650, 624], [622, 624]] },
-  { id: "rel-long-john-silver-israel-hands-command", via: [[692, 614], [778, 614]] },
-  { id: "rel-israel-hands-captain-flint-service", via: [[818, 614], [892, 614]] },
+  { id: "rel-long-john-silver-captain-flint-parrot" },
+  { id: "rel-long-john-silver-israel-hands-command" },
+  { id: "rel-israel-hands-captain-flint-service" },
   { id: "rel-israel-hands-obrien-killing" },
-  { id: "rel-captain-flint-allardyce-killing", via: [[950, 614]] },
+  { id: "rel-captain-flint-allardyce-killing" },
   { id: "rel-allardyce-tom-morgan-dealing" },
-  { id: "rel-black-dog-tom-morgan-dealing", via: [[1064, 744], [992, 744]] },
+  { id: "rel-black-dog-tom-morgan-dealing" },
   { id: "rel-billy-bones-captain-flint-service" },
-  { id: "rel-billy-bones-flints-crew-enmity", via: [[1162, 614], [1282, 614]] },
-  { id: "rel-black-dog-billy-bones-enmity", via: [[1104, 614]] },
-  { id: "rel-pew-billy-bones-enmity", via: [[1142, 746], [1192, 746], [1192, 634], [1134, 634]] },
-  { id: "rel-black-dog-pew-bond", via: [[1110, 744]] },
+  { id: "rel-billy-bones-flints-crew-enmity" },
+  { id: "rel-black-dog-billy-bones-enmity" },
+  { id: "rel-pew-billy-bones-enmity" },
+  { id: "rel-black-dog-pew-bond" },
   { id: "rel-pews-buccaneers-pew-betrayal" },
-
-  // Secondary/crossover canonical ties revealed on click/focus — EVERY edge explicitly routed
-  // along orthogonal corridors (y >= 84, zero title crossings, zero card piercings).
-  { id: "rel-captain-smollett-squire-trelawney-command", minZoom: 16, via: [[180, 182], [810, 182]] },
-  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 16, via: [[706, 486], [1348, 486], [1348, 124]] },
-  { id: "rel-long-john-silver-captain-smollett-service", minZoom: 16, via: [[576, 486], [62, 486], [62, 152]] },
-  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 16, via: [[704, 492], [962, 492], [962, 140]] },
-  { id: "rel-long-john-silver-jim-hawkins-dealing", minZoom: 16, via: [[630, 490]] },
-  { id: "rel-dr-livesey-long-john-silver-dealing", minZoom: 16, via: [[818, 330], [758, 330], [758, 492], [682, 492]] },
-  { id: "rel-jim-hawkins-israel-hands-killing", minZoom: 16, via: [[716, 434], [746, 434], [746, 624], [766, 624]] },
-  { id: "rel-jim-hawkins-israel-hands-dealing", minZoom: 16, via: [[728, 426], [760, 426], [760, 604], [782, 604]] },
-  { id: "rel-george-merry-long-john-silver-enmity", minZoom: 16, via: [[484, 588], [588, 588]] },
-  { id: "rel-long-john-silver-dick-johnson-command", minZoom: 16, via: [[602, 632], [316, 632]] },
-  { id: "rel-israel-hands-long-john-silver-friend", minZoom: 16, via: [[762, 630], [678, 630]] },
-  { id: "rel-obrien-israel-hands-bond", minZoom: 16, via: [[800, 744]] },
-  { id: "rel-pew-pews-buccaneers-command", minZoom: 16, via: [[1150, 846], [1230, 846]] },
-  { id: "rel-dr-livesey-billy-bones-rescue", minZoom: 16, via: [[918, 286], [1238, 286], [1238, 510], [1126, 510]] },
-  { id: "rel-revenue-officers-pew-killing", minZoom: 16, via: [[1110, 282], [1226, 282], [1226, 488], [1192, 488], [1192, 754], [1132, 754]] },
+  { id: "rel-captain-smollett-squire-trelawney-command", minZoom: 2.4 },
+  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[549, 622], [497, 645], [113, 645], [113, 524]] },
+  { id: "rel-long-john-silver-captain-smollett-service", minZoom: 2.4, via: [[535, 580], [362, 434], [298, 422]] },
+  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [292, 283]] },
+  { id: "rel-long-john-silver-jim-hawkins-dealing", minZoom: 2.4 },
+  { id: "rel-dr-livesey-long-john-silver-dealing", minZoom: 2.4, via: [[460, 302], [568, 307], [615, 523]] },
+  { id: "rel-jim-hawkins-israel-hands-killing", minZoom: 2.4, via: [[720, 430], [855, 593]] },
+  { id: "rel-jim-hawkins-israel-hands-dealing", minZoom: 2.4, via: [[741, 428], [883, 582]] },
+  { id: "rel-george-merry-long-john-silver-enmity", minZoom: 2.4 },
+  { id: "rel-long-john-silver-dick-johnson-command", minZoom: 2.4 },
+  { id: "rel-israel-hands-long-john-silver-friend", minZoom: 2.4 },
+  { id: "rel-obrien-israel-hands-bond", minZoom: 2.4 },
+  { id: "rel-pew-pews-buccaneers-command", minZoom: 2.4 },
+  { id: "rel-dr-livesey-billy-bones-rescue", minZoom: 2.4 },
+  { id: "rel-revenue-officers-pew-killing" },
+  { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [310, 280]] },
+  { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[97, 665], [69, 471]] },
+  { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[65, 657], [37, 560], [37, 374], [78, 367]] },
 ];
 
 // Five narrative stages from sources/treasure-island/chronology.json mapped by chapter refs.
@@ -277,19 +232,6 @@ function computeEraOrders(refs) {
   return out.length ? out : [0];
 }
 
-function segHitsBox([ax, ay], [bx, by], r, pad = 1) {
-  const x0 = r.x - pad, y0 = r.y - pad, x1 = r.x + r.w + pad, y1 = r.y + r.h + pad;
-  if (Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(ay, by) < y0 || Math.min(ay, by) > y1) return false;
-  if (Math.abs(ax - bx) < 0.01) return ax >= x0 && ax <= x1 && Math.max(Math.min(ay, by), y0) <= Math.min(Math.max(ay, by), y1);
-  if (Math.abs(ay - by) < 0.01) return ay >= y0 && ay <= y1 && Math.max(Math.min(ax, bx), x0) <= Math.min(Math.max(ax, bx), x1);
-  // Sample along diagonal if any
-  for (let i = 0; i <= 20; i++) {
-    const t = i / 20, x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
-    if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return true;
-  }
-  return false;
-}
-
 function generate(outDir) {
   const group = loadSourceGroup(GROUP);
   const loaded = loadSheetSource(group, SHEET_ID);
@@ -298,7 +240,6 @@ function generate(outDir) {
   const st = loaded.buildSourceIndex([]);
   const dir = resolveSheetDir(SHEET_ID, outDir);
   const genealogy = require(path.join(ROOT, "atlas/render/genealogy.js"));
-  const { plateCard } = genealogy;
 
   const need = (bucket, key) => {
     const val = W[bucket] && W[bucket][key];
@@ -314,7 +255,6 @@ function generate(outDir) {
   const houses = HOUSE_SPECS.map((h) => ({
     id: h.id,
     name: cap(`house:${h.id}`),
-    color: h.color,
     note: cap(`house-note:${h.id}`),
   }));
 
@@ -332,14 +272,14 @@ function generate(outDir) {
     const displayName = (W.names && W.names[id]) || curly(e.name);
     const kind = NODE_KIND_MAP[e.kind] || "person";
     const eraOrders = computeEraOrders(e.refs);
-    const base = {
+    return {
       id: e.id,
       name: displayName,
       epithet: need("epithets", e.id),
       kind,
       house: e.house_id,
-      major: Boolean(lay.major ?? e.major),
-      ...(lay.solid ? { solid: true } : {}),
+      major: Boolean(lay.major),
+      faction: bands[lay.band].id,
       size: lay.size,
       ...(e.aliases && e.aliases.length ? { aliases: e.aliases.map(curly) } : {}),
       eraOrders,
@@ -349,30 +289,8 @@ function generate(outDir) {
       refs: st.refs(e.refs),
       at: lay.at,
     };
-    const r = plateCard({ ...base, broad: !lay.compact });
-    return { ...base, w: r.w, h: r.h };
   });
   const nodeById = new Map(rawNodes.map((n) => [n.id, n]));
-
-  const errors = [];
-  for (const n of rawNodes) {
-    const r = plateCard(n);
-    const b = bands[n.generation];
-    if (r.x < b.left + 4 || r.x + r.w > b.right - 4 || r.y < b.top + 20 || r.y + r.h > b.bottom - 2) {
-      errors.push(`overflow ${n.id} [${round(r.x)}..${round(r.x + r.w)}, ${round(r.y)}..${round(r.y + r.h)}] vs ${b.id} [${b.left}..${b.right}, ${b.top}..${b.bottom}]`);
-    }
-  }
-  for (let i = 0; i < rawNodes.length; i++) {
-    const a = plateCard(rawNodes[i]);
-    for (let j = i + 1; j < rawNodes.length; j++) {
-      const b = plateCard(rawNodes[j]);
-      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox > -8 && oy > -8) {
-        errors.push(`overlap ${rawNodes[i].id} & ${rawNodes[j].id} (${round(ox)}x${round(oy)})`);
-      }
-    }
-  }
 
   const unions = UNION_SPECS.map((spec) => {
     const u = unionById.get(spec.id);
@@ -400,6 +318,7 @@ function generate(outDir) {
       throw new Error(`${SHEET_ID}: missing endpoint ${spec.id}`);
     }
     return {
+      id: r.id,
       from: r.from_id,
       to: r.to_id,
       kind: r.kind,
@@ -416,15 +335,15 @@ function generate(outDir) {
 
   const annotations = [
     {
-      at: [42, 766],
-      width: 314,
+      at: [1010, 760],
+      width: 340,
       kind: "note",
       title: cap("ann-flint-dead-title"),
       text: cap("ann-flint-dead-text"),
     },
     {
-      at: [374, 766],
-      width: 326,
+      at: [42, 766],
+      width: 314,
       kind: "note",
       title: cap("ann-muster-title"),
       text: cap("ann-muster-text"),
@@ -448,7 +367,7 @@ function generate(outDir) {
   const geography = {
     chart: "genealogy",
     subtitle: cap("subtitle"),
-    cartouche: [700, 34],
+    cartouche: [700, 40],
     note: cap("plate-note"),
     sources: st.list.map(curly),
     ...(sheet.key_labels ? { keyLabels: sheet.key_labels } : {}),
@@ -458,6 +377,10 @@ function generate(outDir) {
     nodes: rawNodes,
     unions,
     edges,
+    ...relationshipLayers(sheet.plate, {
+      service: { kind: "route", dash: [12, 3] },
+      losses: { kind: "front", dash: [2, 3] },
+    }),
     annotations,
     dynamic: {
       eras: dynEras,
@@ -466,9 +389,11 @@ function generate(outDir) {
     },
   };
 
-  // Exact standard-3 geometry, planarity, rule-clearance, focus-corridor, and typography audit.
-  const geom = genealogy.prepare({ ...geography, standard: 3 });
-  const key = genealogy.plateKey(genealogy.activeLegendItems({ ink: true }, { ...geography, standard: 3 }), houses);
+  // Check the same lettering and bearings the two painters use.
+  const errors = [];
+  const plate = { ...geography, standard: 4 };
+  const geom = genealogy.prepare(plate);
+  const key = genealogy.plateKey(genealogy.activeLegendItems({ ink: true }, plate), [], 14.5);
   for (const b of bands) {
     if (b.bottom > key.top - 8) errors.push(`key ${b.id} (${b.bottom} > ${key.top - 8})`);
   }
@@ -481,13 +406,11 @@ function generate(outDir) {
         pts: s.pts,
       })),
     ),
-    ...geom.edges
-      .filter((e) => (e.minZoom ?? 1) <= 1)
-      .map((e) => ({
+    ...geom.edges.map((e) => ({
         key: genealogy.figureOf(e).trunk,
         edge: e,
         own: [e.from, e.to],
-        name: `${e.from}->${e.to}`,
+        name: e.id,
         pts: e.pts,
       })),
   ];
@@ -495,10 +418,25 @@ function generate(outDir) {
     ...geom.nodes.map((n) => ({ id: n.id, name: n.name, x: n._rect.x, y: n._rect.y, w: n._rect.w, h: n._rect.h })),
     ...geom.annotations.map((a) => ({ id: a.title, name: a.title, x: a.at[0], y: a.at[1], w: a.width, h: a.h })),
   ];
-  const audit = auditLinks(lines, boxes, (a, b) => !!(a.edge && b.edge && genealogy.oneFigure(a.edge, b.edge)));
-  for (const s of audit.overlaps) errors.push(`ovl ${s}`);
-  for (const s of audit.pierced) errors.push(`prc ${s}`);
-  for (const s of audit.crossings) errors.push(`x ${s}`);
+  for (const [i, a] of boxes.entries()) {
+    if (a.x < 20 || a.x + a.w > 1380 || a.y < 98 || a.y + a.h > key.top - 8) errors.push(`margin ${a.name}`);
+    for (const b of boxes.slice(i + 1)) {
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > -8 && oy > -8) errors.push(`overlap ${a.name} & ${b.name} (${round(ox)}x${round(oy)})`);
+    }
+  }
+  for (const zoom of [1, 2.4, 6]) {
+    const shown = lines.filter(line => (line.edge?.minZoom ?? 1) <= zoom);
+    const audit = auditLinks(shown, boxes, (a, b) => !!(a.edge && b.edge && genealogy.oneFigure(a.edge, b.edge)));
+    for (const s of audit.overlaps) errors.push(`overlap ${s}`);
+    for (const s of audit.pierced) errors.push(`pierced ${s}`);
+    if (zoom === 1) for (const s of audit.crossings) errors.push(`crossing ${s}`);
+  }
+  const accounts = genealogy.placeEvidence(geom);
+  for (const tie of [...geom.edges, ...geom.unions]) {
+    if (!accounts.has(tie)) errors.push(`no room for ${tie.id}`);
+  }
   for (const b of geom.bands) if (!b._title.clear) errors.push(`title ${b.id}`);
   for (const e of genealogy.unsigned(geom)) errors.push(`unsig ${e.from}->${e.to}`);
   for (const e of geom.edges) {
@@ -509,21 +447,8 @@ function generate(outDir) {
       }
     }
   }
-  // Audit every minZoom > 1 focus edge: explicit orthogonal via, clear of title cartouche, zero card piercings!
-  for (const e of geom.edges) {
-    if ((e.minZoom ?? 1) <= 1) continue;
-    if (!e.via || !e.via.length) errors.push(`focus-no-via ${e.from}->${e.to}`);
-    for (let i = 1; i < e.pts.length; i++) {
-      const a = e.pts[i - 1], b = e.pts[i];
-      if (Math.abs(a[0] - b[0]) > 0.5 && Math.abs(a[1] - b[1]) > 0.5) {
-        errors.push(`focus-diag ${e.from}->${e.to} (${a[0]},${a[1]})->(${b[0]},${b[1]})`);
-      }
-      if (Math.min(a[1], b[1]) < 80) errors.push(`focus-title ${e.from}->${e.to} y=${Math.min(a[1], b[1])}`);
-      for (const box of boxes) {
-        if (box.id === e.from || box.id === e.to) continue;
-        if (segHitsBox(a, b, box, 1)) errors.push(`focus-prc ${e.from}->${e.to} hits ${box.id}`);
-      }
-    }
+  for (const line of lines) {
+    if (line.pts.some(([, y]) => y < 98)) errors.push(`title ${line.name}`);
   }
   for (const a of geom.annotations) {
     if (a.lines.length > 1 && a.lines.at(-1).trim().split(/\s+/).length < 2) {
@@ -565,10 +490,8 @@ function generate(outDir) {
   }
   islands.sort((a, b) => b.length - a.length);
 
-  if (process.env.TI_COMPANY_DIAG) {
-    console.log(`DIAG key.top=${key.top} rows=${key.rows.length} errors=${errors.length} islands=${islands.map((c) => c.length).join("+")}`);
-    for (const s of errors) console.log("  ERR:", s);
-  } else if (errors.length) {
+  if (islands.length !== 1) errors.push("disconnected company");
+  if (errors.length) {
     throw new Error(`${SHEET_ID}: ${errors.join("; ")}`);
   }
 
@@ -583,10 +506,6 @@ function generate(outDir) {
   // Build the two canonical guided reading tours from sources/treasure-island/sheets/treasure-island-company.json.
   const vol = group.byId.volumes.get("treasure-island");
   const bSt = loaded.buildSourceIndex([]);
-  const TOUR_TINTS = {
-    "cmp-walrus-shadow": "#8d2c32",
-    "cmp-defections-fates": "#245f75",
-  };
   const routes = (sheet.tours || []).map((tour) => {
     const visits = tour.stops.map((stop) => {
       const node = nodeById.get(stop.entity_id);
@@ -606,7 +525,6 @@ function generate(outDir) {
     return {
       name: curly(tour.name),
       ...(tour.major ? { major: true } : {}),
-      tint: TOUR_TINTS[tour.id] || "#245f75",
       note: curly(tour.note),
       refs: routeRefs,
       stops: visits.map((v) => v.place),
@@ -623,7 +541,7 @@ function generate(outDir) {
 
   const mapDoc = {
     version: 1,
-    standard: 3,
+    standard: 4,
     tier: sheet.tier || "relations",
     id: sheet.sheet_id,
     name: curly(sheet.name),
