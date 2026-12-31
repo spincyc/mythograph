@@ -4655,7 +4655,7 @@ const AtlasGenealogy = ((base, scene) => {
 
     const capsules = buildCapsules(nodes);
     const geom = {
-      standard: 3, keyLabels: geo.keyLabels, form: geo.form, cartouche: geo.cartouche || null, houses, houseById, bands: (geo.bands || []).map((b) => ({ ...b })), capsules, nodes, nodeById, unions, edges,
+      standard: geo.standard, keyLabels: geo.keyLabels, form: geo.form, cartouche: geo.cartouche || null, houses, houseById, bands: (geo.bands || []).map((b) => ({ ...b })), capsules, nodes, nodeById, unions, edges,
       hasOverlays: edges.some((e) => e._overlay) || capsules.length > 0, diagramStops: new Set(nodes.map((n) => n.name)),
       adjById: rebuildAdjacency(nodes, unions, edges, capsules),
       annotations: (geo.annotations || []).map((a) => ({ ...a, ...plateNote(a) })),
@@ -4778,7 +4778,21 @@ const AtlasGenealogy = ((base, scene) => {
       drawSign(art, u._sign, u.at, u._sign === "false-belief" ? plateInk(c, "false-belief") : col);
     } else if (u.childNodes.length) art.path(`M${u.at[0]} ${round(u.at[1] - 4)}l4 4l-4 4l-4-4Z`, { fill: col, stroke: c.paper, sw: 0.8 });
   }
-  function drawEdgeLines(art, c, group, boost = 0) {
+  // A relationship stays on the base. A selected layer traces it with a
+  // second pen along the very same bends, even in a rearranged panel.
+  function edgePens(c, geo, opts) {
+    if (geo.standard !== 4 || !geo.overlays?.length) return null;
+    const layers = typeof module !== "undefined" ? require("./overlays") : AtlasOverlays;
+    const pens = new Map();
+    for (const overlay of layers.filterOverlays(geo.overlays, opts)) {
+      const { stroke, width, dash } = layers.resolveStyle(c, overlay);
+      const pen = { stroke, sw: round(width + 0.8), dash };
+      for (const id of overlay.edge_ids) pens.set(id, pen);
+    }
+    return pens;
+  }
+
+  function drawEdgeLines(art, c, group, boost = 0, pens) {
     for (const e of group) art.path(e.d, { stroke: c.paper, sw: 5 + boost, join: "round" });
     for (const e of group) {
       const kind = e._kind, col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), kindDash = kind === "betrayal" ? [7, 2.5, 1.8, 2.5] : kind === "enmity" ? [3.2, 2.8] : null, dash = PLATE_DASH[e.certainty] || kindDash;
@@ -4786,6 +4800,8 @@ const AtlasGenealogy = ((base, scene) => {
         art.path(e.d, { stroke: col, sw: 3 + boost, dash });
         art.path(e.d, { stroke: c.paper, sw: 1.3 });
       } else art.path(e.d, { stroke: col, sw: 1.25 + boost, dash });
+      const pen = pens?.get(e.id);
+      if (pen) art.path(e.d, pen);
       // Down the page is the way descent runs; only other directions need an arrow.
       const falls = near(e.angle, Math.PI / 2, 0.1) && VERTICAL_EDGE_KINDS.has(e.kind);
       if (EDGE_META[e.kind]?.arrow && !falls) art.arrow(...e.end, e.angle, { len: 7.5, halfW: 2.9, fill: col });
@@ -4866,7 +4882,8 @@ const AtlasGenealogy = ((base, scene) => {
     const shown = !layer("edges", "networks") ? [] : geom.edges.filter((e) => !e._hidden && (e.minZoom ?? 1) <= zoom && (overlays || !e._overlay));
     const unions = layer("unions", "networks") ? geom.unions.filter((u) => !u._hidden) : [];
     const groups = [...Map.groupBy(shown, trunkOf).values()].sort((a, b) => (a[0]._sign ? 0 : 1) - (b[0]._sign ? 0 : 1));
-    for (const g of groups) art.withAlpha(Math.max(...g.map((e) => e._opacity ?? 1)), () => drawEdgeLines(art, c, g));
+    const pens = edgePens(c, geo, opts);
+    for (const g of groups) art.withAlpha(Math.max(...g.map((e) => e._opacity ?? 1)), () => drawEdgeLines(art, c, g, 0, pens));
     for (const u of unions) art.withAlpha(u._opacity ?? 1, () => drawUnionLines(art, c, u));
     const showLabels = disp?.edgeLabels === true;
     const caption = (text, [x, y], col) => art.text(text, x, y - 11, { size: PLATE.floor, italic: true, fill: col, halo: c.paper, haloW: 3.2, layer: "hud" });
@@ -5396,6 +5413,7 @@ const AtlasGenealogy = ((base, scene) => {
 
     if (showEdges && geom.edges.length) {
       let edgeSvg = "";
+      const pens = edgePens(c, geo, opts);
       // Draw structural edges first, then overlays on top with subtle crossing halos
       const ordered = [...geom.edges].sort((a, b) => (a._overlay ? 1 : 0) - (b._overlay ? 1 : 0));
       for (const e of ordered) {
@@ -5420,6 +5438,8 @@ const AtlasGenealogy = ((base, scene) => {
         } else {
           itemSvg += path(e.d, `fill="none" stroke="${col}" stroke-width="${round(meta.width + widthBump)}" opacity="${op}"${dashAttr}`);
         }
+        const pen = pens?.get(e.id);
+        if (pen) itemSvg += path(e.d, `fill="none" stroke="${pen.stroke}" stroke-width="${pen.sw}"${pen.dash ? ` stroke-dasharray="${pen.dash.join(" ")}"` : ""}`);
         if (meta.arrow) {
           itemSvg += arrowSVG(e.end, e.angle, col, e.kind === "bootstrap" || e.kind === "time-loop" ? 5.8 : 4.8);
         }
@@ -5795,6 +5815,7 @@ const AtlasGenealogy = ((base, scene) => {
     FORM_KIND_META,
     UNION_GLYPH,
     isOverlayEdge,
+    edgePens,
     edgeColor,
     unionColor,
     cardRect,

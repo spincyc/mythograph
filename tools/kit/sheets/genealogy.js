@@ -48,6 +48,16 @@ const formKind = (kind) => (FORMS.includes(kind) ? kind : FORM[kind] || "alias")
 const list = (v) => (Array.isArray(v) ? v : []);
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
 
+// Keep layer membership tied to source ids. A change of routing, era or
+// composition then needs no second list of points for the same relationships.
+function relationshipLayers(plate, pens = {}) {
+  const overlays = list(plate?.layers).map(({ id, label, note, relationship_ids }, i) => {
+    const { kind = "annotation", dash = [10, 3, 2 + 2 * i, 3], color } = pens[id] || {};
+    return clean({ id, label, note, kind, dash, color, defaultOn: false, edge_ids: relationship_ids });
+  });
+  return clean({ overlays, sets: plate?.sets });
+}
+
 // The facts one tree draws, with the ids the renderer uses.
 function facts(group, sheet) {
   const E = group.entities, kinds = sheet.node_kinds || {}, words = sheet.wording || {}, works = group.manifest.volumes;
@@ -282,6 +292,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   }));
   const routed = new Map(laid.edges.map((l) => [l.id, l]));
   const edges = links.map((l) => clean({
+    id: layout.standard === 4 ? l.id : undefined,
     from: l.from, to: l.to, kind: l.kind, certainty: l.certainty, label: l.label, layer: ["structural", "overlay"].includes(l.layer) ? l.layer : undefined,
     via: layout.via?.[l.id] || routed.get(l.id)?.via, minZoom: l.rests ? undefined : 16, note: l.note,
   }));
@@ -293,6 +304,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   const lenses = list(sheet.edge_lenses), presets = list(sheet.presets).map((p) => preset(p, { bands: laid.bands, eras, byId, lens })).filter(Boolean);
   const geography = clean({
     chart: "genealogy", brief: layout.brief, subtitle: sheet.subtitle, form: laid.form, cartouche: title, note: sheet.note, houses, bands: laid.bands, nodes, unions: outUnions, edges,
+    ...(layout.standard === 4 && relationshipLayers(sheet.plate, layout.pens)),
     keyLabels, vignettes: emblems(layout.emblems, group, sheet, src),
     dynamic: clean({ eras, lenses: lenses.length ? lenses : undefined, presets }),
   });
@@ -423,4 +435,4 @@ function writeGenealogy(dir, built, options) {
   }, options);
 }
 
-module.exports = { genealogySheet, writeGenealogy, volumesOf, falseBlood, outOfTime, WEAK, KINDS };
+module.exports = { genealogySheet, writeGenealogy, relationshipLayers, volumesOf, falseBlood, outOfTime, WEAK, KINDS };

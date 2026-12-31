@@ -648,7 +648,7 @@
     ctx.restore();
   }
 
-  function drawEdge(ctx, c, e, hasLS, { showLabel = false, boost = 0 } = {}) {
+  function drawEdge(ctx, c, e, hasLS, { showLabel = false, boost = 0, pen } = {}) {
     if (e._hidden && !boost) return;
     const meta = genealogyMod.EDGE_META[e.kind] || genealogyMod.EDGE_META.parent;
     const col = genealogyMod.edgeColor(c, e.kind);
@@ -689,6 +689,13 @@
       ctx.lineWidth = meta.width + widthBump + boost * 0.8;
       ctx.globalAlpha = op;
       ctx.setLineDash(dashArr || []);
+      strokePathOrPts(ctx, e.d, e.pts);
+    }
+    if (pen) {
+      ctx.strokeStyle = pen.stroke;
+      ctx.lineWidth = pen.sw;
+      ctx.globalAlpha = eScale;
+      ctx.setLineDash(pen.dash || []);
       strokePathOrPts(ctx, e.d, e.pts);
     }
     ctx.setLineDash([]);
@@ -905,11 +912,12 @@
 
     // 4. Typed Genealogy Edges (structural first, overlays on top)
     if (showEdges && geom.edges.length) {
+      const pens = genealogyMod.edgePens(c, data.geography, opts);
       const ordered = [...geom.edges].sort((a, b) => (a._overlay ? 1 : 0) - (b._overlay ? 1 : 0));
       for (const e of ordered) {
         if ((e.minZoom ?? 1) > zoomRatio) continue;
         if (e._overlay && !showOverlays) continue;
-        drawEdge(ctx, c, e, hasLS, { showLabel: showEdgeLabels, boost: 0 });
+        drawEdge(ctx, c, e, hasLS, { showLabel: showEdgeLabels, pen: pens?.get(e.id) });
       }
     }
 
