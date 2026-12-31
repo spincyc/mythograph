@@ -259,7 +259,7 @@
         const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
 
         const chosen =
-          exportData.geography?.standard === 3 && selected.length
+          exportData.geography?.standard >= 3 && selected.length
             ? trips.lit(selected, MR.activeRoute, partial ? MR.current : -1)
             : [];
         const exportOverlays = MR.activeOverlaysFor?.(exportData) ? { ...MR.activeOverlaysFor(exportData) } : null;

@@ -263,7 +263,7 @@ function compileMap(input, at, owner, engine, options = {}) {
   const former = input.former === undefined ? undefined : list(input.former, at + ".former").map((title, i) => string(title, at + ".former[" + i + "]"));
   // A sheet drawn to a numbered standard opts in to stricter drawing and review.
   // Renderers read it as geography.standard.
-  expect(input.standard === undefined || input.standard === 3, at + ".standard", "the only numbered standard is 3");
+  expect(input.standard === undefined || [3, 4].includes(input.standard), at + ".standard", "expected drawing standard 3 or 4");
   const preview = box(input.preview ?? [0, 0, WORLD_W, WORLD_H], at + ".preview");
   const shape = geometry(input, owner, at, {
     allLevels: options.allLevels,

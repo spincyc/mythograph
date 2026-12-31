@@ -163,7 +163,7 @@ function reviewType(world, plate, drawn, cards, add) {
   if (small.length) add("look", "Small type", `${count(small.length, "line")} under 6.8 units: ${list(small.map(t => `${quote(t.text)} at ${where(t.box)} (${t.size.toFixed(1)})`), 4)}`,
     "Say less, and set it larger. Nothing under 7 units can be read on a laptop.");
   // A window of 1360 by 900 with its side panel open shows a unit as 0.69 px.
-  const faint = g.standard === 3 ? texts.filter(t => !glyph(t) && t.size >= 6.8 && t.size < 14.5) : [];
+  const faint = g.standard >= 3 ? texts.filter(t => !glyph(t) && t.size >= 6.8 && t.size < 14.5) : [];
   if (faint.length) add("look", "Type under 10 px on a laptop", `${count(faint.length, "line")} of ${texts.filter(t => !glyph(t)).length} under 14.5 units: ${list(faint.sort((a, b) => a.size - b.size).map(t => `${quote(t.text)} at ${where(t.box)} (${t.size.toFixed(1)})`), 4)}`,
     "Set what carries the picture at 15 units or more, and let the rest appear closer in.");
 
@@ -533,7 +533,7 @@ function reviewSpace(world, drawn, add) {
   // A bare corner of sea is fine. Four bare cells are a sheet worth a look, except on
   // reference-only standard-3 land maps and open-paper architectural elevations where
   // open sea or sky stays undecorated.
-  const std3Open = world.geography.standard === 3 &&
+  const std3Open = world.geography.standard >= 3 &&
     (chart === "land" || (chart === "elevation" && (world.geography.horizon ?? 0) >= 900));
   if (empty >= (focal ? COLS * ROWS - 4 : warpTail || std3Open ? Math.ceil(COLS * ROWS * 0.25) : 4)) {
     let best = [0];
@@ -553,7 +553,7 @@ function reviewSpace(world, drawn, add) {
   const busy = names.filter(Boolean).sort((a, b) => a - b), usual = busy[busy.length >> 1] || 0;
   // At standard 3 every name is measured against its neighbors, and somebody has to accept the picture. A row of
   // portraits with their names is no fault there, so it is said and does not stop the sheet.
-  const crowd = world.geography.standard === 3 ? "Many names together" : "Crowded corner";
+  const crowd = world.geography.standard >= 3 ? "Many names together" : "Crowded corner";
   names.forEach((n, i) => {
     if (MAPS.has(chart) && n >= 10 && n > usual * 3)
       add("look", crowd, `${n} names share the cell at ${spot(((i % COLS) + 0.5) * W / COLS, (Math.floor(i / COLS) + 0.5) * H / ROWS)}, where ${usual} is usual`,
@@ -961,7 +961,7 @@ const known = baseline.read();
 
 // Everything the review has to say of one sheet. findings is what must be fixed or looked
 // at now. known counts the faults that an older sheet is allowed to keep.
-function inspect(source, { full = source.geography.standard === 3 || !Object.hasOwn(known, source.id) } = {}) {
+function inspect(source, { full = source.geography.standard >= 3 || !Object.hasOwn(known, source.id) } = {}) {
   const world = { ...source, assets: { grain: "", font: "" } };
   const findings = [], id = world.id;
   const into = to => (level, kind, what, fix, n) => to.push({ sheet: id, level, kind, what, fix, ...(n > 1 ? { n } : {}) });
@@ -989,7 +989,7 @@ function inspect(source, { full = source.geography.standard === 3 || !Object.has
   strict({ world, plate, drawn, cards, lines, said: wording(world), add: into(extra), quote, spot, where, list });
   if (full) {
     // The painters draw a sheet in the older way unless it says that it is new.
-    if (world.geography.standard !== 3 && !Object.hasOwn(known, id)) into(extra)("must", "Standard not stated", "the sheet is new and its map.json does not say \"standard\": 3",
+    if ((world.geography.standard ?? 0) < 3 && !Object.hasOwn(known, id)) into(extra)("must", "Standard not stated", "the sheet is new and its map.json does not say \"standard\": 3",
       "Write \"standard\": 3 in map.json and look at the sheet again: it is then drawn by the new rules.");
     return { findings: findings.filter(f => !REPLACED.has(f.kind)).concat(extra), known: {} };
   }
@@ -1034,12 +1034,12 @@ async function overview({ lower, json }) {
     console.log(`\n${level === "must" ? "MUST FIX" : "LOOK AT"} at standard 3${" ".repeat(9)}sheets  faults`);
     for (const [kind, ns] of [...kinds].sort((a, b) => b[1].length - a[1].length)) console.log("  " + kind.padEnd(30) + String(ns.length).padStart(5) + String(ns.reduce((a, b) => a + b)).padStart(8));
   }
-  const before = baseline.read(), old = rows.filter(r => r.standard !== 3 && before[r.id]), rose = old.filter(r => baseline.worse(r.must, before[r.id]).length);
+  const before = baseline.read(), old = rows.filter(r => (r.standard ?? 0) < 3 && before[r.id]), rose = old.filter(r => baseline.worse(r.must, before[r.id]).length);
   console.log(`\nFaults of each of the ${old.length} older sheets, the worst first`);
   for (const r of old.filter(r => sum(r.must)).sort((a, b) => sum(b.must) - sum(a.must))) console.log(`  ${r.id.padEnd(40)}${String(sum(r.must)).padStart(5)}  ${byNumber(r.must).join(", ")}`);
   console.log(`\n${count(rows.length, "sheet")}, ${rows.filter(r => !sum(r.must)).length} with nothing that must be fixed.`);
   for (const r of rose) console.log(`  ${r.id} is worse: ${baseline.worse(r.must, before[r.id]).map(w => `${w.kind} ${w.before} to ${w.n}`).join(", ")}`);
-  const fresh = rows.filter(r => !before[r.id] && r.standard !== 3);
+  const fresh = rows.filter(r => !before[r.id] && (r.standard ?? 0) < 3);
   for (const r of fresh) console.log(`  ${r.id} is new and does not say "standard": 3`);
   if (lower) baseline.write(baseline.settle(before, Object.fromEntries(old.map(r => [r.id, r.must]))));
   if (rose.length || fresh.length) process.exitCode = 1;
@@ -1047,7 +1047,7 @@ async function overview({ lower, json }) {
 
 // A sheet held to the rules it has to keep: all of them, or for an older one its own counts.
 function held(world, strict = false) {
-  const full = strict || world.geography.standard === 3 || !Object.hasOwn(known, world.id);
+  const full = strict || world.geography.standard >= 3 || !Object.hasOwn(known, world.id);
   return inspect(world, { full });
 }
 

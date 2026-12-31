@@ -686,7 +686,7 @@ function plateLimit(world) {
   const illustrated = chart === "land" && (structures?.length || lines?.length);
   if (isPainted(world.geography)) return plateBudget.elevation * 1024;
   // An engraved city plan draws every block, about twice the outlines of a map.
-  if (illustrated && standard === 3 && survey) return plateBudget.diagram * 1024;
+  if (illustrated && standard >= 3 && survey) return plateBudget.diagram * 1024;
   return (illustrated ? 128 : plateBudget[chart]) * 1024;
 }
 

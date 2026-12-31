@@ -96,7 +96,7 @@ const AtlasElevation = ((base, elevObjs) => {
 
   function prepare(geo) {
     // A plate drawn to standard 3 keeps the light and dark of its tints in every style.
-    const plate = geo.standard === 3;
+    const plate = geo.standard >= 3;
     const structures = (geo.structures || []).map((s) => ({
       ...s,
       ...(plate && !ENGRAVED.has(s.kind) ? { kind: (s.kind || "masonry") + "3" } : {}),

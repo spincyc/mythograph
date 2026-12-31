@@ -784,7 +784,7 @@
     if (!genealogyMod || !geom) return;
     const disp = opts.displayOpts || null;
     // A standard 3 plate is one display list, so the reader paints the list the page prints.
-    if (geom.standard === 3) {
+    if (geom.standard >= 3) {
       AC.drawDiagramScene(ctx, c, genealogyMod.buildPlate(c, data.geography, geom, opts), disp);
       if (c.layers.texture && (!disp || disp.terrain !== false)) blitPlateTexture(ctx, view || [0, 0, world[2], world[3]], c.fade, 0.32, 0.72, 0.16);
       const frame = opts.skipOrnaments ? null : genealogyMod.drawPlateFrame(c, data, { ...opts, geom });
@@ -1124,7 +1124,7 @@
     const geom = hit?.geom;
     if (!geom) return;
     const disp = opts.displayOpts || null;
-    if (geom.standard === 3 && hit.kind !== "gerastop" && hit.kind !== "gportal") {
+    if (geom.standard >= 3 && hit.kind !== "gerastop" && hit.kind !== "gportal") {
       AC.drawDiagramScene(ctx, c, genealogyMod.buildPlateFocus(c, hit, unit, opts), disp);
       return;
     }

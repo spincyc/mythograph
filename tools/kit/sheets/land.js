@@ -1,4 +1,4 @@
-// Builds a whole land sheet from its sources, drawn to standard 3.
+// Builds a whole land sheet from its sources, drawn to standard 3 or 4.
 //
 //   const { landSheet, writeLand } = require("../../kit/sheets/land");
 //   const built = landSheet("coldfire", "coldfire", {
@@ -494,7 +494,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
     else if (tier === "settlement") settlements[p.name] = clean({ at: spot[p.id], offset: [o.kind === "illustrated" ? 28 : 9, 4], major: p.major || undefined, minZoom: o.minZoom, kind: o.kind || (SETTLEMENT.has(p.kind) ? p.kind : "landmark") });
   }
   const { geometry } = require("../../../engine/geography"), style = require("../../../engine/styles").loadStyles().land.parchment;
-  const geom = terrain.prepare({ land: { ...land, roads: roads.map((r) => ({ ...r })), blocks: [] }, geography: { standard: 3, symbolScale: layout.symbolScale } }, { maxLod: 0 });
+  const geom = terrain.prepare({ land: { ...land, roads: roads.map((r) => ({ ...r })), blocks: [] }, geography: { standard: layout.standard ?? 3, symbolScale: layout.symbolScale } }, { maxLod: 0 });
   const there = (pts) => [...pts, ...pts.slice(1, -1).reverse()], ink = geom.roadGeoms._ground;
   ink.marks = base.buildEdgeIndex(marks.map(there), 32);
   const rest = Object.values(settlements).filter((s) => !(s.minZoom > 1)), markers = rest.map(({ at: [x, y], major }) => [x - (major ? 7 : 5), y - (major ? 13 : 5), x + (major ? 7 : 5), y + 5]);
@@ -545,7 +545,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   // The towns take what is left. The solver runs once here, with all it needs to avoid, and its choice is kept.
   ink.marks = base.buildEdgeIndex(marks.map(there), 32);
   const geography = clean({ chart: "land", allEstimated: sheet.all_estimated || undefined, climate: layout.climate || "north", symbolScale: layout.symbolScale, forestDensity: layout.forestDensity, boundaries: layout.boundaries, night: layout.night, polar: layout.polar, march: march ? true : undefined, note: [sheet.note, ...list(layout.notes)].filter(Boolean).join(" "), sources: src.list });
-  const spec = { standard: 3, geography, land: { ...land, roads }, places: { settlements, estimates, details, titles: Object.fromEntries(Object.entries(titles).map(([k, t]) => [k, clean(t)])), regions: regionBoxes(geo, layout, byId, spot, away) } };
+  const spec = { standard: layout.standard ?? 3, geography, land: { ...land, roads }, places: { settlements, estimates, details, titles: Object.fromEntries(Object.entries(titles).map(([k, t]) => [k, clean(t)])), regions: regionBoxes(geo, layout, byId, spot, away) } };
   ink.blocks = solidBoxes.map(([x, y, w, h]) => [x, y, x + w, y + h]);
   const laid = labels.layout(style, { ...geometry(spec, id).places }, undefined, 1, { roads: geom.roadGeoms, peaks: geom.peaks, trees: geom.trees, far: true, passes: 8 });
   for (const s of laid.settlements) {
@@ -559,7 +559,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   const shore = laid.settlements.filter((s) => s.label && labels.inkUnder({ shore: ink.shore }, s.label.lb) > 20).map((s) => s.name);
   const bends = land.rivers.map((r) => { const flat = dist(r[0], r.at(-1)); return flat > 60 ? r.slice(1).reduce((s, p, i) => s + dist(r[i], p), 0) / flat : 0; }).filter(Boolean).sort((a, b) => a - b);
 
-  const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, lead: sheet.lead || undefined, layout: "dense", preview: layout.preview, geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
+  const map = clean({ version: 1, standard: layout.standard ?? 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, lead: sheet.lead || undefined, layout: "dense", preview: layout.preview, geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
   const built = { map, geography, land: Object.fromEntries(Object.entries(spec.land).filter(([, v]) => v.length)), places: Object.fromEntries(Object.entries(spec.places).filter(([, v]) => v && Object.keys(v).length)), passages, books };
   tagSheet(group_, sheet.sheet_id, { geography, places: built.places, books: Object.values(books) });
   vouch(built.places, behind);

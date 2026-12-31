@@ -356,7 +356,7 @@ var _MR = (() => {
   };
 
   MR.hasFamilyTours = function hasFamilyTours(w = MR.data) {
-    return Boolean((w?.companion || w?.geography?.standard === 3) && w.geography?.chart === "genealogy" && w.books?.some(b => b.routes.length));
+    return Boolean((w?.companion || w?.geography?.standard >= 3) && w.geography?.chart === "genealogy" && w.books?.some(b => b.routes.length));
   };
 
   MR.hasBoardTours = function hasBoardTours(w = MR.data) {

@@ -1,4 +1,4 @@
-// Builds a whole timeline sheet from its sources, drawn to standard 3.
+// Builds a whole timeline sheet from its sources, drawn to standard 3 or 4.
 //
 //   const { timelineSheet, writeTimeline } = require("../../kit/sheets/timeline");
 //   const built = timelineSheet("solar-cycle", "solar-cycle-timeline", {
@@ -278,7 +278,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   Object.assign(geography, art?.drawing);
 
   // Read the plate back as it will be drawn.
-  const geom = timeline.prepare({ ...geography, standard: 3 });
+  const geom = timeline.prepare({ ...geography, standard: layout.standard ?? 3 });
   const wrong = misplaced(geom);
   if (wrong.length) throw new Error(`${id}: the plate would mislead\n  ${wrong.join("\n  ")}`);
 
@@ -290,7 +290,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   return {
     id,
     map: clean({
-      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, tier: sheet.tier, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
+      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, tier: sheet.tier, former: sheet.former, standard: layout.standard ?? 3, layout: "dense", preview: [14, 14, 1372, 932],
       companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books),
     }),
     geography, places: clean({ regions, titles: art?.titles }), books,

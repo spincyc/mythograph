@@ -964,7 +964,7 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const { failed } = result;
     failed.push(...integrity(w, m, required));
     failed.push(...craftChecks(w));
-    if (w.geography.standard === 3) failed.push(...unlocated(w));
+    if (w.geography.standard >= 3) failed.push(...unlocated(w));
     const redundant = redundantRegionalLandCheck(w, byGroup[group]);
     if (redundant) failed.push(redundant);
     if (gaps.has(sheet)) failed.push("reading access: " + gaps.get(sheet));

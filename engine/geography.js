@@ -105,7 +105,7 @@ function paintedTimeline(geography, g, at, standard) {
   const painted = PAINTED.filter((key) => Object.hasOwn(g, key)), placed = geography.events.filter((e) => e.label);
   const words = [...(geography.eras || []), ...(geography.links || [])].some((r) => r.at || r.painted);
   if (!painted.length && !placed.length && !geography.path && !words) return expect(!Object.hasOwn(g, "horizon"), at + ".horizon", "a horizon belongs to a painted timeline");
-  expect(standard === 3, at, 'a painted timeline needs "standard": 3 in its map');
+  expect(standard >= 3, at, 'a painted timeline needs standard 3 or 4');
   expect(["chronicle", "cycle", "braid"].includes(geography.archetype ?? "chronicle"), at + ".archetype", "a painting goes with the chronicle, the cycle and the braid");
   expect(!painted.length || !g.cartouche, at + ".cartouche", "a painted timeline sets its title in places.titles");
   expect(!placed.length || painted.length, at, "events with places of their own stand on a painting; give it structures");
@@ -2798,7 +2798,7 @@ function geometry(spec, file, origin = file, options = {}) {
         if (town) expect(!hasStop(name), loc, "ambiguous stop");
         if (typeof v === "string" || (Array.isArray(v) && v.length === 2)) v = { at: v };
         if (!Array.isArray(v)) {
-          record(v, loc, town ? ["at", "offset", "major", "minZoom", "kind"] : ["at", "angle", "size", "kind", ...(spec.standard === 3 ? ["along", "wrap", "align", "of"] : [])]);
+          record(v, loc, town ? ["at", "offset", "major", "minZoom", "kind"] : ["at", "angle", "size", "kind", ...(spec.standard >= 3 ? ["along", "wrap", "align", "of"] : [])]);
           const xy = vertex(v.at, loc + ".at");
           if (town) {
             const offset = list(v.offset ?? [9, 4], loc + ".offset", 2, 2);

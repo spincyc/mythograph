@@ -350,9 +350,9 @@
         return true;
       })
       // Keep the principal legs in the order of the story.
-      .sort((a, b) => (MR.data?.geography?.standard === 3 && guided(b) - guided(a)) || (a.major || b.major ? Number(!!b.major) - Number(!!a.major) :
+      .sort((a, b) => (MR.data?.geography?.standard >= 3 && guided(b) - guided(a)) || (a.major || b.major ? Number(!!b.major) - Number(!!a.major) :
         a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-    const parted = MR.data?.geography?.standard === 3 && filtered.some(guided) && !filtered.every(guided);
+    const parted = MR.data?.geography?.standard >= 3 && filtered.some(guided) && !filtered.every(guided);
 
     $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
     const ch = MR.data?.geography?.chart || "land";
@@ -903,7 +903,7 @@
     if (told) return !!(location.hash = MR.formatHashRoute(MR.data.id, { visit: about.stop }));
     if (about.place && about.place !== name) return openPlace(about.place, { move, focus });
     // The name on a painting stands beside what it names, so the view and the card go by the name.
-    const painted = MR.data.geography?.standard === 3, title = p.titles?.[name];
+    const painted = MR.data.geography?.standard >= 3, title = p.titles?.[name];
     const pt = (painted ? [p.titles, p.settlements, p.estimates, p.details] : [p.settlements, p.estimates, p.details, p.titles]).find((group) => group && Object.hasOwn(group, name))?.[name].slice(0, 2);
     if (!pt) return false;
     if (window.innerWidth <= 720) setDrawerCollapsed(true);
@@ -1010,7 +1010,7 @@
   // opened or folded the panel, it stays that way from sheet to sheet.
   function settlePanel(world) {
     if (window.innerWidth <= 720) setDrawerCollapsed(true);
-    else if (MR.panelOpen === undefined) setDrawerCollapsed(world.geography?.standard === 3);
+    else if (MR.panelOpen === undefined) setDrawerCollapsed(world.geography?.standard >= 3);
   }
 
   function setDrawerFull(full) {
@@ -1282,7 +1282,7 @@
       // A phone rarely has room for a card beside an event or person, and on a painted
       // sheet the card would cover the scene that it tells of.
       // Measure the card first so the camera also leaves the controls free.
-      if ((mobile || MR.data.geography.standard === 3) && !item) fitBox = focus;
+      if ((mobile || MR.data.geography.standard >= 3) && !item) fitBox = focus;
       else MR.fit(focus, false);
     }
     // Whoever steps through a tour with the keyboard stays on the arrow.
@@ -1452,7 +1452,7 @@
       title = ev.name;
       pt = ev.at;
       // A painted scene shows its kind and its track. Only a doubt, and a volume that the passage does not name, are news.
-      const painted = MR.data.geography?.standard === 3, books = (ev.books || []).filter((b) => !painted || !MR.fold(ev.locator || "").includes(MR.fold(b))).join(", ");
+      const painted = MR.data.geography?.standard >= 3, books = (ev.books || []).filter((b) => !painted || !MR.fold(ev.locator || "").includes(MR.fold(b))).join(", ");
       const doubt = ev.certainty && ev.certainty !== "canonical" ? ev.certainty : "", labels = new Map();
       for (const [text, look] of [...(painted ? [] : [[ev.kind, ev.kind]]), [doubt, doubt], ...(painted ? [] : [[ev._trackObj?.label], [MR.eventEraLabel(ev)]]), [books]]) if (text && !labels.has(text)) labels.set(text, look || "");
       const badges = [...labels].map(([text, look]) => `<span class="diag-badge${look ? ` ${esc(look)}` : ""}">${esc(text)}</span>`);
@@ -1629,7 +1629,7 @@
     // the whole selectable area clear, including the date and stem.
     const eventBox = hit.event?._hitBox;
     // On a painted sheet a scene stands over the dot, and people round it.
-    const scene = MR.data.geography.standard === 3 ? (hit.event ? 78 : hit.node ? 46 : 0) * MR.scale + 12 : 0;
+    const scene = MR.data.geography.standard >= 3 ? (hit.event ? 78 : hit.node ? 46 : 0) * MR.scale + 12 : 0;
     const right = Math.max(eventBox ? MR.x + eventBox[2] * MR.scale + 12 : sx + offset, sx + scene);
     const left = Math.min(eventBox ? MR.x + eventBox[0] * MR.scale - 12 : sx - offset, sx - scene) - cw;
     const beside = right <= maxLeft || left >= minLeft;

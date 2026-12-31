@@ -70,7 +70,7 @@ function linksOf({ plate, drawn, laid, lines, quote }) {
       // The painter says which ties it draws as one figure. Foster and adoptive are one kind there,
       // and a tie that is only inferred is another figure than a sure one. Older sheets were
       // measured without that, and are measured so still.
-      ...geom.edges.filter(e => shows(e) && e.pts?.length > 1).map(e => link({ kind: e.kind, ...genealogy.figureOf(geom.standard === 3 ? e : { ...e, certainty: undefined }), mid: e.mid, label: e.label,
+      ...geom.edges.filter(e => shows(e) && e.pts?.length > 1).map(e => link({ kind: e.kind, ...genealogy.figureOf(geom.standard >= 3 ? e : { ...e, certainty: undefined }), mid: e.mid, label: e.label,
         name: `the line from ${name(e.from)} to ${name(e.to)}`, parts: [e.pts] })),
     ].filter(l => l.parts.length);
   }
@@ -143,7 +143,7 @@ function sharedRun(a, b) {
 function signsOf({ g, plate, drawn }) {
   const { geom } = plate;
   if (!geom.nodes && !geom.events) return [];
-  if (g.standard === 3) {
+  if (g.standard >= 3) {
     const placed = (geom.nodes ? [...geom.unions.filter(u => shows(u) && u._sign).map(u => u.at), ...geom.edges.filter(e => shows(e) && e._sign).map(e => e.mid)] : []).filter(Boolean);
     return [...new Map(placed.map(p => [p.join(), { point: p, r: 8.5, at: -1 }])).values()];
   }
@@ -228,7 +228,7 @@ function keyRules({ world, g, plate, drawn, laid, links, add, list, quote }) {
   const count = (rows, of) => { const n = new Map(); for (const r of rows) n.set(of(r), (n.get(of(r)) || 0) + 1); return n; };
   const missing = [];
   // At standard 3 a tie that the book shows to be false has one sign, whatever its kind.
-  const BELIEVED = "false-belief", kindOf = r => (g.standard === 3 && geom.nodes && r.certainty === BELIEVED ? BELIEVED : r.kind || "milestone"), untrue = kind => (kind === BELIEVED ? { certainty: BELIEVED } : {});
+  const BELIEVED = "false-belief", kindOf = r => (g.standard >= 3 && geom.nodes && r.certainty === BELIEVED ? BELIEVED : r.kind || "milestone"), untrue = kind => (kind === BELIEVED ? { certainty: BELIEVED } : {});
   let items = [];
   if (geom.nodes || geom.events) {
     const legend = geom.nodes
@@ -311,7 +311,7 @@ function placeRules(ctx) {
     if (restingEvents.length && bare > restingEvents.length / 4 && !geom.clusters?.length) add("look", "Marks without names", `${bare} of ${restingEvents.length} resting events are drawn with no name at rest`, "Draw fewer, or gather a run of small events under one numbered mark.");
     // Semantic-zoom LOD detail events (_lodDetail) progressively reveal chapter/scene resolution as the reader zooms in.
     const later = restingEvents.filter(e => (e._effMinZoom ?? e.minZoom ?? 1) > 1).length;
-    if (g.standard === 3 && restingEvents.length && later > restingEvents.length / 5) add("must", "Events hidden at rest", `${later} of ${restingEvents.length} resting events are not on the plate until someone zooms in`, "Let them rest on the plate, or tag progressive detail events cleanly with lod/minZoom.", later);
+    if (g.standard >= 3 && restingEvents.length && later > restingEvents.length / 5) add("must", "Events hidden at rest", `${later} of ${restingEvents.length} resting events are not on the plate until someone zooms in`, "Let them rest on the plate, or tag progressive detail events cleanly with lod/minZoom.", later);
     const mute = (geom.axis?.ticks || []).filter(t => t.major && t.label && t._showLabel === false);
     if (mute.length) add("must", "Tick without its label", list(mute.map(t => `${quote(t.label)} at ${spot(t.x, geom.axis.y)}`)), "Shorten the labels, or drop the tick.", mute.length);
     gridRule(ctx);
@@ -376,7 +376,7 @@ function dateRule({ g, plate: { geom }, drawn, add, list, quote }) {
 // a shorter one, in words of the source. A date may not.
 function sourceRule({ g, facts, add, list, quote }) {
   if (!facts || !g.events && !g.nodes) return;
-  const wrong = [], three = g.standard === 3, says = (here, there) => here === there || shortened(here, there);
+  const wrong = [], three = g.standard >= 3, says = (here, there) => here === there || shortened(here, there);
   const compare = (rows, kind, fields) => { for (const row of rows || []) {
     const fact = facts.byId[kind]?.get(row.id);
     for (const [here, there] of fact ? Object.entries(fields) : []) if (row[here] && fact[there] && !(/date/.test(here) ? sameDate(row[here], fact[there]) : says(row[here], fact[there]))) wrong.push(`${row.id} has the ${here} ${quote(row[here])}, and its source ${quote(fact[there])}`);
@@ -950,7 +950,7 @@ function canonOnlyRule({ world, g, facts, add, list, quote }) {
   const sheet = world.sheet || facts?.sheets?.[world.id];
   // Enforce zero speculative items/hypotheses unconditionally on standard-3 sheets
   // (and any explicitly canon_only sheet); legacy non-standard-3 sheets keep baseline.json intact.
-  if (g.standard !== 3 && !sheet?.canon_only) return;
+  if ((g.standard ?? 0) < 3 && !sheet?.canon_only) return;
   const bad = [];
   if (world.tier === "speculative") bad.push(`tier is "speculative"`);
   if (typeof world.kind === "string" && /^riddles?$/i.test(world.kind.trim())) {

@@ -457,7 +457,7 @@ const AtlasBoard = ((S, registry, late) => {
   function painter(scene, c, standard) {
     const T = palette(c), made = new Set();
     // T.ink says that the paper is ink, so at standard 3 the tint of that name goes round it.
-    const inked = name => (standard === 3 && name === "ink" ? null : T[name]) || T.hue(name).line;
+    const inked = name => (standard >= 3 && name === "ink" ? null : T[name]) || T.hue(name).line;
     function ruling(name, fine) {
       const id = "board_" + name + (fine ? "_fine" : "");
       if (!made.has(id)) scene.pattern(id, { spacing: fine ? 3.4 : 7, width: fine ? 0.9 : 0.6, op: fine ? 0.95 : 0.34, color: "#161616", ...rulings[name], ...(fine ? { r: 0.8 } : {}) });
@@ -570,7 +570,7 @@ const AtlasBoard = ((S, registry, late) => {
         }
       });
       if (m.fill === "paper") scene.path(m.d, { fill: p.T.panel, layer: "nodes" });
-      else if (m.fill && p.standard === 3) scene.path(m.d, { fill: engraved(p.T, m.fill, m.line === "none" ? m.weight ?? 0 : 0), layer: "nodes" });
+      else if (m.fill && p.standard >= 3) scene.path(m.d, { fill: engraved(p.T, m.fill, m.line === "none" ? m.weight ?? 0 : 0), layer: "nodes" });
       else if (m.fill) p.area(st => scene.path(m.d, st), m.fill, { card: true, layer: "nodes" });
       if (m.line !== "none") p.stroke(null, { tint: m.tint, line: m.line, weight: m.weight ?? 1.3, d: m.d }, "nodes");
     },

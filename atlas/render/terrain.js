@@ -604,7 +604,7 @@ const AtlasTerrain = ((base) => {
 
     const survey = !!geo.survey;
     // The kit has shaped the ground of a standard 3 sheet, and its routes, names and relief agree with it.
-    const fine = geo.standard === 3 && !survey, exact = survey || fine;
+    const fine = geo.standard >= 3 && !survey, exact = survey || fine;
     const coastTagged = hasCoast
       ? land.coast.map((p) => {
           const raw = exact ? p : organicPoints(p, coastRand, 0.28, true, 2.7, "coast");

@@ -126,7 +126,7 @@ function research(collections) {
   // A sheet that was drawn again from its sources may have dropped the file that an old decision changed.
   const redrawn = file => {
     const map = file.split("/").slice(0, 2).join("/") + "/map.json";
-    return fs.existsSync(path.join(root, map)) && json(map).standard === 3;
+    return fs.existsSync(path.join(root, map)) && json(map).standard >= 3;
   };
   for (const file of changes) check(fs.existsSync(path.join(root, file)) || redrawn(file), "Missing atlas edit " + file);
 
@@ -225,7 +225,7 @@ function localRows(worlds, collections, groups) {
       }
     }
     if (kind === "timeline") {
-      if (geography.standard === 3 && group.selections.length !== books.length) {
+      if (geography.standard >= 3 && group.selections.length !== books.length) {
         const manifestFile = path.join(root, "sources", collection.id, "manifest.json");
         const unavailable = new Set(
           fs.existsSync(manifestFile)
@@ -257,10 +257,10 @@ function localRows(worlds, collections, groups) {
         selection: mapped?.id, routes: book.routes.map(routeRecord),
       };
       if (kind === "timeline") {
-        const selection = geography.standard === 3
+        const selection = geography.standard >= 3
           ? (selectionByTitle.get(book.title) || group.selections[index])
           : group.selections[index];
-        check(selection && (selection.path === file || geography.standard === 3) && selection.title === book.title, "Timeline selection mismatch " + file);
+        check(selection && (selection.path === file || geography.standard >= 3) && selection.title === book.title, "Timeline selection mismatch " + file);
         row.checks = selection.checks;
         for (const name of new Set(book.routes.flatMap(route => route.stops))) {
           const event = events.get(name);

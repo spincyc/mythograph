@@ -158,7 +158,7 @@
 
     // 1. Ocean
     if (geom.hasCoast) {
-      if (geo.standard === 3) blitPlateWash(ctx, 0.47, 0.45, 0.76, [[0, c.oceanCenter], [1, c.oceanEdge]]);
+      if (geo.standard >= 3) blitPlateWash(ctx, 0.47, 0.45, 0.76, [[0, c.oceanCenter], [1, c.oceanEdge]]);
       else {
         const og = ctx.createRadialGradient(1400 * 0.47, 960 * 0.45, 0, 1400 * 0.47, 960 * 0.45, 1400 * 0.76);
         og.addColorStop(0, c.oceanCenter);
@@ -362,7 +362,7 @@
         ctx.drawImage(reliefImg, 0, 0, 1400, 960);
         ctx.imageSmoothingEnabled = prevSmooth;
         ctx.imageSmoothingQuality = prevQual;
-      } else if (geo.standard === 3 && (c.base === "tint" || (c.usesRelief && !showTerrain))) {
+      } else if (geo.standard >= 3 && (c.base === "tint" || (c.usesRelief && !showTerrain))) {
         blitPlateWash(ctx, 0.5, 0.5, 0.5, [[0, c.landCenter || c.paper], [0.78, c.landMiddle || c.paper], [1, c.landEdge || c.paper]]);
       } else if (c.base === "tint" || (c.usesRelief && !showTerrain)) {
         const lg = ctx.createRadialGradient(700, 480, 0, 700, 480, 750);
@@ -1090,7 +1090,7 @@
     }
 
     if (layers.texture && showTerrain) {
-      if (geo.standard === 3) blitPlateTexture(ctx, activeView, c.fade, 0.78, 0.68, 0.26);
+      if (geo.standard >= 3) blitPlateTexture(ctx, activeView, c.fade, 0.78, 0.68, 0.26);
       else blitTextureLayer(ctx, activeView, c.fade || "#6a4726", 0.78, 0.24);
     }
 

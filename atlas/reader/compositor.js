@@ -762,9 +762,9 @@
     const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes(Boolean(c.genealogy)) : [];
     // On a painted plate with route-owned art or stop-owned captions, compute the active stop/journey owners.
-    const chosen = MR.data.geography?.standard === 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
+    const chosen = MR.data.geography?.standard >= 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
     // The stop where a reader is has a ring round it, and the names give it room.
-    const here = MR.data.geography?.standard === 3 && MR.current >= 0 && shown.find((r) => r._origIdx === MR.activeRoute)?.stops[MR.current];
+    const here = MR.data.geography?.standard >= 3 && MR.current >= 0 && shown.find((r) => r._origIdx === MR.activeRoute)?.stops[MR.current];
     const anyLabels = MR.displayOpts.settlements || MR.displayOpts.titles || MR.displayOpts.zoomLandmarks;
     const lblKey = [
       MR.data.id,
@@ -838,7 +838,7 @@
       });
       MR.lastJourneyKey = jKey;
       // On a painted map the plate steps back, so whoever follows a journey sees faintly where it still goes.
-      const on = shown[activeVisIdx], cut = MR.data.geography?.standard === 3 && on && on.stops.length < on.fullStops.length;
+      const on = shown[activeVisIdx], cut = MR.data.geography?.standard >= 3 && on && on.stops.length < on.fullStops.length;
       MR.aheadLayout = cut ? trips.compute(MR.data, [{ ...on, stops: on.fullStops }], c, factor, { allNames: trips.keys(MR.routes), box: world, labelScale, buildSvgPaths: false }) : null;
     } else if (!shown.length) {
       MR.lastJourneyLayout = MR.aheadLayout = null;
@@ -1101,7 +1101,7 @@
     MR.updateViewMetrics();
     const g = MR.data.geography;
     // The type of an older tree or timeline is smaller than the type of a map. A painting is seen from top to bottom.
-    const h = world[3] / (g.standard !== 3 && (g.nodes || g.events) ? 1.55 : 1);
+    const h = world[3] / ((g.standard ?? 0) < 3 && (g.nodes || g.events) ? 1.55 : 1);
     const w = Math.min(world[2], h * MR.viewW / Math.max(1, MR.viewH - ($("drawerToggle").offsetHeight || 48)));
     // A timeline starts at its first event. Other sheets open on their
     // principal figures or on the middle of what is charted.
@@ -1112,7 +1112,7 @@
       .map((m) => m.at).filter((at) => Number.isFinite(at?.[0])).sort((a, b) => a[0] - b[0]);
     // A painted sheet opens on its name, which is the largest title on it.
     // The picture usually lies toward the middle of the sheet, so the name is moved to the outer side of the screen.
-    const [words, name] = (g.standard === 3 && Object.entries(MR.data.places.titles || {}).sort(([, a], [, b]) => b[3] - a[3])[0]) || [];
+    const [words, name] = (g.standard >= 3 && Object.entries(MR.data.places.titles || {}).sort(([, a], [, b]) => b[3] - a[3])[0]) || [];
     if (name) {
       const half = Math.min(w / 2 - 12, Math.min(words.length, name[6] || 99) * name[3] * 0.36) + 12, off = name[0] - world[2] / 2;
       const x = Math.abs(off) < half ? name[0] - w / 2 : off < 0 ? name[0] - half : name[0] + half - w;
@@ -1139,7 +1139,7 @@
 
   // On a painted sheet a stop is a scene and not a dot: show enough of it to know where one is.
   function roomyBox(box, [x, y]) {
-    if (MR.data.geography?.standard !== 3) return box;
+    if ((MR.data.geography?.standard ?? 0) < 3) return box;
     const wide = window.innerWidth <= 720 ? MR.viewW / 1.15 : 560, w = Math.max(box[2], wide), h = Math.max(box[3], (w * 2) / 3);
     if (w === box[2] && h === box[3]) return box;
     const lean = (p, from, long, side) => (long > side * 0.8 ? from + (long - side) / 2 : clamp(from + (long - side) / 2, p - side * 0.7, p - side * 0.3));

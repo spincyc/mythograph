@@ -2216,8 +2216,8 @@ const AtlasTimelineLayout = ((base) => {
     if (ak === "warp:narrative") base = ["curve-2d", "story", "reading"];
     else if (ak === "warp:dilation") base = ["dual", "clock-a", "clock-b", "reading"];
     else if (ak === "clock") base = ["clock-strip", "clock-dial", "unrolled", "reading"];
-    else if (ak === "cycle") base = geo.standard === 3 ? ["calendar-worlds", "causal-loop", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["calendar-worlds", "causal-loop", "reading"];
-    else base = geo.standard === 3 ? ["story", "calendar-worlds", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["story", "reading"];
+    else if (ak === "cycle") base = geo.standard >= 3 ? ["calendar-worlds", "causal-loop", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["calendar-worlds", "causal-loop", "reading"];
+    else base = geo.standard >= 3 ? ["story", "calendar-worlds", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["story", "reading"];
     const extra = Array.isArray(geo.dynamic?.projections) ? geo.dynamic.projections : [];
     return [...new Set([...base, ...extra])];
   }
@@ -7269,7 +7269,7 @@ const AtlasTimelineLayout = ((base) => {
   // ═══════════════════════════════════════════════════════════════════════════
   // ── STANDARD 3: THE ENGRAVED CHART ──
   // ═══════════════════════════════════════════════════════════════════════════
-  // A sheet with geography.standard === 3 is laid out here instead of above.
+  // A sheet with geography.standard >= 3 is laid out here instead of above.
   // Each era is a column, each track a band that exists only where it has
   // something to say, and each event has its own line with its words beside its
   // mark. A word can therefore never drift into another era, and a link can
@@ -9606,7 +9606,7 @@ const AtlasTimelineLayout = ((base) => {
 
   // ── Master `prepare(geo, dynamicView, context)` Entry Point (All 5 Archetypes + 100% Default Parity) ──
   function prepare(geo, dynamicView = null, context = null) {
-    const engraved = geo.standard === 3 ? prepareEngraved(geo, dynamicView, context) : null;
+    const engraved = geo.standard >= 3 ? prepareEngraved(geo, dynamicView, context) : null;
     if (engraved) return engraved;
     const archetype = geo.archetype || "chronicle";
     const isV2 = Boolean(geo.scale || geo.clock || geo.warp || geo.archetype);

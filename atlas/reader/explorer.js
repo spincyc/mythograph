@@ -315,7 +315,7 @@
       if (rosterLabel) rosterLabel.textContent = "Threads";
       if (rosterFilter) rosterFilter.placeholder = "Filter threads…";
       rosterEl?.setAttribute("aria-label", "Threads");
-    } else if (ch === "elevation" && MR.data?.geography?.standard === 3) {
+    } else if (ch === "elevation" && MR.data?.geography?.standard >= 3) {
       if (warning) warning.textContent = "Choose a tour, and the picture shows what belongs to it.";
       if (activeHeading) activeHeading.textContent = "Chosen";
       if (rosterLabel) rosterLabel.textContent = "Tours";
@@ -416,7 +416,7 @@
     MR.renderPlaces?.();
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
-    $("stage").classList.toggle("painted", MR.data.geography.standard === 3);
+    $("stage").classList.toggle("painted", MR.data.geography.standard >= 3);
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
     $("stage").classList.toggle("genealogy", MR.data.geography.chart === "genealogy");
     $("stage").classList.toggle("timeline", MR.data.geography.chart === "timeline");

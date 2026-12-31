@@ -249,7 +249,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   // The key's height is known only once the kinds are, and the kinds are known now.
   const heroes = new Set(layout.heroes || []);
   const plain = {
-    standard: 3, houses, keyLabels, unions, edges: links.map((l) => ({ ...l, minZoom: l.rests ? 1 : 16 })), nodes: people,
+    standard: layout.standard ?? 3, houses, keyLabels, unions, edges: links.map((l) => ({ ...l, minZoom: l.rests ? 1 : 16 })), nodes: people,
   };
   const key = genealogy.plateKey(genealogy.activeLegendItems({ ink: true }, plain), houses);
   const title = layout.title || (form === "fan" ? [36 + Math.max(genealogy.plateWidth(layout.name || sheet.name, 25), genealogy.plateWidth(String(sheet.subtitle || "").toUpperCase(), 11.5, { ls: 1.7 }) + 130) / 2, 48] : [700, 40]);
@@ -298,7 +298,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   });
 
   // Read the plate back as it will be drawn, and refuse one that tells a false tie.
-  const geom = genealogy.prepare({ ...geography, standard: 3 });
+  const geom = genealogy.prepare({ ...geography, standard: layout.standard ?? 3 });
   const name = (n) => byId.get(n)?.name || n;
   const lines = [
     ...geom.unions.flatMap((u) => [...u.partnerSegs, ...u.childSegs].map((s) => ({ key: u._key, own: [...u.partners, ...list(u.children)], name: `the line of ${u.partners.map(name).join(" and ")}`, pts: s.pts }))),
@@ -343,7 +343,7 @@ function genealogySheet(groupOrId, sheetOrId, layout = {}) {
   return {
     id,
     map: clean({
-      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
+      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: layout.standard ?? 3, layout: "dense", preview: [14, 14, 1372, 932],
       companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books),
     }),
     geography, places: { regions: { ...regions(laid.bands), ...layout.regions } }, books,

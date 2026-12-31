@@ -321,7 +321,7 @@ function needed(dataDir = DATA) {
   const old = baseline.read(), out = { now: [], drafts: [] }, site = new Set(dataDir === DATA ? siteBooks().sheets : []);
   for (const id of fs.readdirSync(dataDir)) {
     const file = path.join(dataDir, id, "map.json");
-    if (!fs.existsSync(file) || !site.has(id) && Object.hasOwn(old, id) && readJSON(file).standard !== 3) continue;
+    if (!fs.existsSync(file) || !site.has(id) && Object.hasOwn(old, id) && (readJSON(file).standard ?? 0) < 3) continue;
     const stage = readStage(path.join(dataDir, id));
     if (["live", "beta"].includes(stage)) out.now.push(id);
     else if (stage !== "off") out.drafts.push(id);

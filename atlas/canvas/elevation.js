@@ -475,7 +475,7 @@
 
     // 9. Paper grain texture (Folio)
     if (layers.texture && showTerrain) {
-      if (geo.standard === 3) blitPlateTexture(ctx, activeView, c.fade, 0.68, 0.7, 0.22);
+      if (geo.standard >= 3) blitPlateTexture(ctx, activeView, c.fade, 0.68, 0.7, 0.22);
       else blitTextureLayer(ctx, activeView, c.fade || "#6b4a29", 0.68, 0.22);
     }
 

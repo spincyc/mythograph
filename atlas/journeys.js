@@ -293,7 +293,7 @@ const Journeys = ((map, labelsMod) => {
     const framing = local && Math.max(w, h) < local.below ? local : data.layout;
     const pad = Math.max(framing.padding, Math.max(w, h) * 0.095);
     // On a painted sheet a tour may stay in one place. The scene is there, and not the dot alone.
-    const least = data.geography.standard === 3 ? 560 : 0;
+    const least = data.geography.standard >= 3 ? 560 : 0;
     const width = Math.min(world[2], Math.max(framing.minWidth, least, w + pad * 2, (h + pad * 2) * 1.1));
     const height = Math.min(world[3], Math.max(framing.minHeight, h + pad * 2, width * 0.58));
     return [

@@ -72,7 +72,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
   // A painted timeline carries a scene, prepared and drawn as a cutaway prepares and draws it.
   const PAINTED = ["structures", "lines", "clouds", "vessels", "objects"], scenes = new WeakMap();
   function sceneOf(geo) {
-    if (geo.standard !== 3 || !PAINTED.some((key) => geo[key]?.length)) return null;
+    if ((geo.standard ?? 0) < 3 || !PAINTED.some((key) => geo[key]?.length)) return null;
     // The axis of a timeline is not the ruler of a cutaway.
     if (!scenes.has(geo)) scenes.set(geo, elevation.prepare({ ...geo, axis: null }));
     return scenes.get(geo);
@@ -1706,7 +1706,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
     if (c.elevation) return elevation.ornament(c, data, opts);
-    const engraved = data.geography?.standard === 3 && (!opts.geom || opts.geom.engraving);
+    const engraved = data.geography?.standard >= 3 && (!opts.geom || opts.geom.engraving);
     let out = "";
     if (c.layers.frame) {
       out +=

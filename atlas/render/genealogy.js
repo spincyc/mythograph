@@ -1928,7 +1928,7 @@ const AtlasGenealogy = ((base, scene) => {
 
   // ── Canonical Full-Plate Pipeline (100% Byte-Identical Backwards Compatibility!) ──
   function prepareCanonicalAtlas(geo) {
-    if (geo.standard === 3) return preparePlate(geo);
+    if (geo.standard >= 3) return preparePlate(geo);
     const houses = geo.houses || [];
     const houseById = new Map(houses.map((h) => [h.id, h]));
     const bands = geo.bands || [];
@@ -4160,7 +4160,7 @@ const AtlasGenealogy = ((base, scene) => {
             r.displayName = f.name;
             r.sub = `${n.name} · ${f.kind}`;
           }
-          if (geo.standard !== 3) fitCardTypography(r, n, 7.6, 7.2);
+          if ((geo.standard ?? 0) < 3) fitCardTypography(r, n, 7.6, 7.2);
           n._activeForm = {
             name: f.name,
             kind: f.kind || "name",
@@ -4201,7 +4201,7 @@ const AtlasGenealogy = ((base, scene) => {
       }
       const visChildren = (u.childNodes || []).filter((cn) => !cn._hidden);
       if (eraMode === "progressive" && u.childNodes?.length) {
-        if (geo.standard === 3) {
+        if (geo.standard >= 3) {
           u.childSegs = u.childSegs.filter((s) => !s.node._hidden);
           u.childDropD = u.childSegs.map((s) => lineD(s.pts)).join("");
         } else if (!visChildren.length) {
@@ -4251,13 +4251,13 @@ const AtlasGenealogy = ((base, scene) => {
 
     // Build Top-Right Horizontal Era Axis Rail (verified empty header strip on all 18 plates!)
     const cartoucheRight = geo.cartouche ? geo.cartouche[0] + 260 : 516;
-    const railLeft = geo.standard === 3 ? 60 : Math.max(544, round(cartoucheRight + 20));
-    const railRight = geo.standard === 3 ? 1340 : 1372;
+    const railLeft = geo.standard >= 3 ? 60 : Math.max(544, round(cartoucheRight + 20));
+    const railRight = geo.standard >= 3 ? 1340 : 1372;
     const railCy = geo.cartouche ? geo.cartouche[1] : 36;
     const railW = round(railRight - railLeft);
     const railH = 36;
     // The engraved plate keeps its title in the middle, so the rail takes the key's place.
-    const railY = geo.standard === 3 ? 902 : round(railCy - railH / 2);
+    const railY = geo.standard >= 3 ? 902 : round(railCy - railH / 2);
 
     const telemetryText = formSwapCount > 0 ? `${activeCount} active · ${formSwapCount} forms` : `${activeCount} active`;
     const telemetryW = round(Math.max(82, estWidth(telemetryText, 7.6, 1.02) + 14));
@@ -5277,7 +5277,7 @@ const AtlasGenealogy = ((base, scene) => {
     const showAnns = c.layers.annotations && (!disp || disp.titles !== false);
 
     let defs = "";
-    if (geom.standard === 3) {
+    if (geom.standard >= 3) {
       const grain = c.layers.texture && (!disp || disp.terrain !== false) && data?.assets?.grain ? paperGrain(c, data) : "";
       return scene.toSVG(buildPlate(c, geo, geom, opts), c, null, opts) + grain;
     }
@@ -5573,7 +5573,7 @@ const AtlasGenealogy = ((base, scene) => {
 
   function activeLegendItems(c, geo, opts = {}) {
     if (!geo) return [];
-    if (geo.standard === 3) return plateLegend(c, geo, opts);
+    if (geo.standard >= 3) return plateLegend(c, geo, opts);
     const disp = opts.displayOpts || null;
     const forceOnto = geo._dynamic?.edgeLens === "ontological";
     const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
@@ -5642,7 +5642,7 @@ const AtlasGenealogy = ((base, scene) => {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
     const geom = opts.geom || null;
-    if (data.geography?.standard === 3 && (!geom || geom.standard === 3)) return scene.toSVG(drawPlateFrame(c, data, opts), c, null, opts);
+    if (data.geography?.standard >= 3 && (!geom || geom.standard >= 3)) return scene.toSVG(drawPlateFrame(c, data, opts), c, null, opts);
     const dyn = geom && geom._dynamic && !geom._dynamic.isCanonical ? geom._dynamic : null;
     let out = "";
     if (c.layers.frame) {
