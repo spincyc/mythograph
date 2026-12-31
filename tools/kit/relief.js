@@ -108,8 +108,13 @@ function uplands({ peaks = [], marshes = [], verticalPerUnit, seed = 1 }, shore,
       // then lose their form across the apron at the foot of the hill.
       const spread = 2.4 / (radius + 0.4);
       const rib = grain(a * spread + m.x / unit, b * spread + m.y / unit);
+      // Finer cuts in the upper slopes leave ribs between the hollows.
+      // They vanish at both the foot and the surveyed summit.
+      const spread2 = 7 / (radius + 0.28);
+      const hollows = grain(a * spread2 + m.y / unit, b * spread2 + m.x / unit);
+      const cut = 0.043 * hollows * ease((radius - m.flat) * 4) * ease((1 - radius) * 3);
       const r = radius - (m.lean[0] * a + m.lean[1] * b) * limit(radius)
-        + limit(radius * 2) * (0.16 * rib + 0.072 * folds);
+        + limit(radius * 2) * (0.16 * rib + 0.072 * folds) + cut;
       const t = limit((r - m.flat) / (1.24 - m.flat));
       const flank = (1 - t) ** 2 * (1 + (m.flat ? 0.28 : 0.92) * t);
       // Where a ridge meets the sea, compress its last slope into a cliff.
@@ -340,19 +345,17 @@ function numberIndex(line, z, boxes, rivers, sample) {
     x: round(x - 2 * Math.sin(angle)), y: round(y + 2 * Math.cos(angle)), minZoom: 2.4 };
 }
 
-// Integrate the steepest descent down one rank. Ink and spacing follow the
-// grade, with reserve for white on facets facing the north-western light.
-function hachures(model, ranks, rise, hidden, figures, seed) {
+// Trace both ways along the fall line. Stagger the ends across contours
+// and start on the steep ground, so ranks of strokes cannot form terraces.
+function hachures(model, levels, rise, hidden, figures, seed) {
   const { sample } = model, random = dice(seed), pens = new Map();
-  // Test adjacent strokes at quarter-unit resolution. Stop the pen before
-  // converging lines blacken a hollow or turn back up its other side.
   const wet = new Set();
   const spot = (x, y) => Math.round(x * 4) + 16384 * Math.round(y * 4);
   const dry = (x, y) => !wet.has(spot(x, y));
   function ink([x, y]) {
     const c = spot(x, y);
-    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
-      if (i * i + j * j <= 5) wet.add(c + i + 16384 * j);
+    for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
+      if (i * i + j * j <= 9) wet.add(c + i + 16384 * j);
     }
   }
   function grade(x, y) {
@@ -360,43 +363,60 @@ function hachures(model, ranks, rise, hidden, figures, seed) {
     const s = Math.hypot(a, b);
     return [a / (s || 1), b / (s || 1), s / (2 * rise)];
   }
-  for (const { lines, level, drop } of ranks) for (const line of lines) {
+  const starts = [];
+  for (const { lines } of levels) for (const line of lines) {
     let gap = random(0.2, 1.7);
-    for (let i = 1; i < line.length; i++) {
+    for (let i = 1; i < line.length; ++i) {
       const a = line[i - 1], b = line[i], l = dist(a, b);
       while (gap < l) {
-        let [x, y] = lerp(a, b, gap / l);
-        let [dx, dy, steep] = grade(x, y);
-        const tone = limit(steep * (1.5 + 0.76 * (dx + dy)));
-        gap += random(0.91, 1.09) * (1.85 - 0.86 * Math.sqrt(tone));
-        if (steep < 0.04 || !dry(x, y) || hidden(x, y)) continue;
-        const mark = [[x, y]], end = level - drop * random(0.83, 0.97);
-        for (let j = 0; j < 13; j++) {
-          const stride = Math.min(1.2, 0.87 * (sample(x, y) - end) / (rise * steep));
-          if (stride < 0.35 || steep < 0.023) break;
-          x += stride * dx;
-          y += stride * dy;
-          if (!dry(x, y) || hidden(x, y) || sample(x, y) <= 0) break;
-          mark.push([x, y]);
-          const next = grade(x, y);
-          if (next[0] * dx + next[1] * dy < 0.78) break;
-          [dx, dy, steep] = next;
-        }
-        if (mark.length < 2) continue;
-        for (let k = 1; k < mark.length; k++) {
-          ink(mark[k - 1]);
-          ink(lerp(mark[k - 1], mark[k], 0.5));
-        }
-        ink(mark.at(-1));
-        const pen = Math.floor(tone * 8) + (mark.some(([x, y]) => under(figures, x, y)) ? 10 : 0);
-        if (!pens.has(pen)) pens.set(pen, []);
-        pens.get(pen).push(path(mark, 0.22));
+        const [u, v] = lerp(a, b, gap / l);
+        const [dx, dy, steep] = grade(u, v);
+        const tone = limit(steep * (1.6 + 0.8 * (dx + dy)));
+        gap += random(0.76, 1.26) * (1.86 - 0.86 * Math.sqrt(tone));
+        if (steep < 0.047) continue;
+        const shift = random(-0.5, 0.5) * Math.min(9, 50 / (rise * steep));
+        const x = u + shift * dx, y = v + shift * dy;
+        if (sample(x, y) > 0 && !hidden(x, y)) starts.push({ x, y, weight: random(0.2, 1) * steep });
       }
       gap -= l;
     }
   }
+
+  function extend(x, y, slope, sign) {
+    const reach = random(2, 7);
+    const trail = [];
+    for (let i = 0; i < reach; ++i) {
+      const [dx, dy, steep] = slope;
+      if (steep < 0.031) break;
+      const u = x + sign * dx, v = y + sign * dy;
+      if (!dry(u, v) || !dry((u + x) / 2, (v + y) / 2) || hidden(u, v) || sample(u, v) <= 0) break;
+      slope = grade(u, v);
+      if (slope[0] * dx + slope[1] * dy < 0.8) break;
+      trail.push([u, v]);
+      x = u;
+      y = v;
+    }
+    return trail;
+  }
+
+  for (const { x, y } of starts.sort((a, b) => b.weight - a.weight)) {
+    if (!dry(x, y)) continue;
+    const slope = grade(x, y);
+    const mark = [...extend(x, y, slope, -1).reverse(), [x, y], ...extend(x, y, slope, 1)];
+    if (mark.length < 3) continue;
+    for (let i = 1; i < mark.length; i++) {
+      ink(mark[i - 1]);
+      ink(lerp(mark[i - 1], mark[i], 0.5));
+    }
+    ink(mark.at(-1));
+    const [dx, dy, steep] = slope;
+    const tone = limit(steep * (1.52 + 0.98 * (dx + dy)));
+    const pen = Math.floor(tone * 8) + (mark.some(([x, y]) => under(figures, x, y)) ? 10 : 0);
+    if (!pens.has(pen)) pens.set(pen, []);
+    pens.get(pen).push(path(mark, 0.21));
+  }
   return Array.from(pens, ([pen, marks]) => ({ role: "relief", stroke: "ink",
-    sw: 0.19 + (pen % 10) * 0.06, opacity: 0.53 + (pen % 10) * 0.056, d: marks.join(""),
+    sw: 0.18 + (pen % 10) * 0.055, opacity: 0.49 + (pen % 10) * 0.06, d: marks.join(""),
     ...(pen >= 10 ? { maxZoom: 2.4 } : {}) }));
 }
 
@@ -461,7 +481,7 @@ function engrave(base, model, project, reserve) {
   const max = Math.max(0, ...peaks.map((p) => p.height));
   for (let n = 1; n * interval < max; n++) {
     const level = n * interval, lines = terrain.contours(level);
-    levels.push({ level, index: !(n % 5), lines, drop: n === 1 ? interval : interval * 2 });
+    levels.push({ index: !(n % 5), lines });
     if (n % 5 === 0) for (const line of lines) {
       const label = numberIndex(line, level, boxes, nearest, terrain.sample);
       if (label) labels.push(label);
@@ -498,9 +518,8 @@ function engrave(base, model, project, reserve) {
     add({ role: "cover", stroke: "wood", sw: 0.23, opacity: 0.56, minZoom: 2.4, d: broken(stands, hidden, 0.14) });
   }
 
-  const ranks = levels.filter((_, i) => i % 2 === 0);
   const lift = (x, y) => under(reserve, x, y) || (nearest && nearest(x, y, 1).d < 0.85);
-  rows.push(...hachures(terrain, ranks, rise, lift, boxes.slice(reserve.length), seed));
+  rows.push(...hachures(terrain, levels, rise, lift, boxes.slice(reserve.length), seed));
   for (const { lines, index } of levels) {
     add({ role: index ? "index" : "contour", stroke: "ochre", sw: index ? 0.42 : 0.21, opacity: index ? 0.79 : 0.53,
       minZoom: 2.4, d: broken(lines, hidden, 0.2) });
