@@ -1133,8 +1133,9 @@ function geometry(spec, file, origin = file, options = {}) {
       };
     };
     const parseTick = (t, tLoc) => {
-      record(t, tLoc, ["x", "t", "y", "segment", "prologue", "label", "sublabel", "major", "break"]);
+      record(t, tLoc, ["x", "t", "y", "segment", "prologue", "label", "sublabel", "major", "break", ...(spec.standard === 4 ? ["refs"] : [])]);
       return {
+        ...(spec.standard === 4 ? { refs: referenceIndices(t, tLoc, geography.sources, true) } : {}),
         ...(t.x !== undefined ? { x: number(t.x, tLoc + ".x", 0, WIDTH) } : {}),
         ...(t.t !== undefined ? { t: number(t.t, tLoc + ".t", -1e12, 1e12) } : {}),
         ...(t.y !== undefined ? { y: number(t.y, tLoc + ".y", 0, HEIGHT) } : {}),
@@ -1462,7 +1463,8 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "eras")) {
       geography.eras = list(g.eras, at + ".eras").map((item, i) => {
         const loc = at + ".eras[" + i + "]";
-        record(item, loc, ["id", "label", "shortLabel", "dates", "xLeft", "xRight", "t0", "t1", "segment", "yTop", "yBottom", "tint", "kind", "at", "angle", "size"]);
+        record(item, loc, ["id", "label", "shortLabel", "dates", "xLeft", "xRight", "t0", "t1", "segment", "yTop", "yBottom", "tint", "kind", "at", "angle", "size", ...(spec.standard === 4 ? ["clock"] : [])]);
+        if (spec.standard === 4) expect(["order", "hours", "days", "years"].includes(item.clock), loc + ".clock", "an era needs a unit of time or order");
         const hasT = item.t0 !== undefined && item.t1 !== undefined;
         const xLeft = item.xLeft !== undefined ? number(item.xLeft, loc + ".xLeft", 0, WIDTH - 1) : undefined;
         const xRight = item.xRight !== undefined ? number(item.xRight, loc + ".xRight", (xLeft ?? 0) + 1, WIDTH) : undefined;
@@ -1476,6 +1478,7 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(item.id !== undefined ? { id: string(item.id, loc + ".id") } : {}),
           label: string(item.label, loc + ".label"),
           ...(item.shortLabel !== undefined ? { shortLabel: string(item.shortLabel, loc + ".shortLabel") } : {}),
+          ...(item.clock ? { clock: item.clock } : {}),
           ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
           ...(xLeft !== undefined ? { xLeft } : {}),
           ...(xRight !== undefined ? { xRight } : {}),

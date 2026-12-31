@@ -18,3 +18,19 @@ test("a fourth-standard sheet opts in explicitly and the painter receives its st
   assert.equal(read(4), 4);
   for (const other of [5, "4", 2]) assert.throws(() => read(other), /standard 3 or 4/);
 });
+
+test("a fourth-standard ruler takes its unit and its cited ticks from the book", () => {
+  const { geometry } = require("../engine/geography");
+  const file = path.resolve(__dirname, "../data/treasure-island-timeline/map.json");
+  const geography = structuredClone(require("../data/treasure-island-timeline/geography.json"));
+  const read = () => geometry({ ...require(file), geography, standard: 4 }, file).geography;
+  for (const era of geography.eras) era.clock = "order";
+  for (const tick of geography.axis.ticks) tick.refs = [0];
+  assert.equal(read().eras[0].clock, "order");
+  assert.deepEqual(read().axis.ticks[0].refs, [0]);
+  geography.eras[0].clock = "chapters";
+  assert.throws(read, /unit of time/);
+  geography.eras[0].clock = "order";
+  geography.axis.ticks[0].refs = [geography.sources.length];
+  assert.throws(read, /source index/);
+});
