@@ -38,12 +38,13 @@ const HOUSE_SPECS = [
   { id: "house-buccaneers" },
 ];
 
-// Three headings locate the main groups. A person's membership follows
-// the company they keep, even when a tie takes them across the page.
+// The officers and the Bristol hands have their own bounds. The rising
+// brings the lower company together under a second heading for that party.
 const BAND_SPECS = [
-  { id: "grp-loyalists", left: 46, right: 475, top: 78, bottom: 555, kind: "house" },
-  { id: "grp-england-sea", left: 488, right: 939, top: 78, bottom: 415, kind: "realm" },
-  { id: "grp-buccaneers", left: 958, right: 1380, top: 78, bottom: 790, kind: "house" },
+  { id: "grp-loyalists", left: 38, right: 362, top: 78, bottom: 440, kind: "house" },
+  { id: "grp-england-sea", left: 377, right: 945, top: 78, bottom: 253, kind: "realm" },
+  { id: "grp-buccaneers", left: 957, right: 1370, top: 78, bottom: 745, kind: "house" },
+  { id: "grp-mutineers", faction: "grp-buccaneers", left: 38, right: 945, top: 526, bottom: 745, kind: "house" },
 ];
 
 const NODE_LAYOUT = {
@@ -51,40 +52,40 @@ const NODE_LAYOUT = {
   "dr-livesey": { at: [440, 284], band: 0, size: 19, major: true },
   "squire-trelawney": { at: [258, 148], band: 0, size: 21, major: true },
   "captain-smollett": { at: [256, 390], band: 0, size: 20, major: true },
-  "tom-redruth": { at: [77, 327], band: 0, size: 15 },
-  "john-hunter": { at: [84, 142], band: 0, size: 15 },
+  "tom-redruth": { at: [95, 327], band: 0, size: 15 },
+  "john-hunter": { at: [96, 142], band: 0, size: 15 },
   "richard-joyce": { at: [125, 421], band: 0, size: 15 },
   "abraham-gray": { at: [312, 483], band: 0, size: 18, major: true },
   "ben-gunn": { at: [864, 393], band: 0, size: 19, major: true },
   "tom": { at: [510, 483], band: 0, size: 16 },
   "mr-arrow": { at: [445, 199], band: 1, size: 15 },
   "mr-blandly": { at: [434, 140], band: 1, size: 15 },
-  "mrs-hawkins": { at: [751, 220], band: 1, size: 16 },
-  "mr-hawkins": { at: [599, 220], band: 1, size: 16 },
+  "mrs-hawkins": { at: [732, 220], band: 1, size: 16 },
+  "mr-hawkins": { at: [616, 220], band: 1, size: 16 },
   "supervisor-dance": { at: [704, 130], band: 1, size: 16 },
   "king-george": { at: [548, 130], band: 1, size: 16 },
   "long-john-silver": { at: [675, 609], band: 2, size: 30, major: true },
   "silvers-wife": { at: [675, 778], band: 2, size: 16 },
-  "captain-flint": { at: [1014, 481], band: 2, size: 23, major: true },
+  "captain-flint": { at: [1050, 481], band: 2, size: 23, major: true },
   "captain-flint-parrot": { at: [839, 780], band: 2, size: 15 },
-  "billy-bones": { at: [986, 285], band: 2, size: 19, major: true },
+  "billy-bones": { at: [1055, 285], band: 2, size: 19, major: true },
   "pew": { at: [1157, 143], band: 2, size: 16 },
   "black-dog": { at: [1131, 364], band: 2, size: 16 },
   "israel-hands": { at: [884, 656], band: 2, size: 19, major: true },
   "job-anderson": { at: [207, 650], band: 2, size: 17, major: true },
   "george-merry": { at: [421, 624], band: 2, size: 17, major: true },
   "tom-morgan": { at: [1287, 468], band: 2, size: 16 },
-  "dick-johnson": { at: [438, 766], band: 2, size: 15 },
+  "dick-johnson": { at: [455, 716], band: 2, size: 15 },
   "obrien": { at: [1068, 704], band: 2, size: 16 },
-  "allardyce": { at: [1153, 529], band: 2, size: 16 },
-  "mutineer-shot-on-deck": { at: [94, 211], band: 2, size: 15 },
+  "allardyce": { at: [1182, 529], band: 2, size: 16 },
+  "mutineer-shot-on-deck": { at: [148, 716], band: 2, size: 15 },
   "faithful-party": { at: [450, 390], band: 0, size: 20, major: true },
-  "mutineers": { at: [125, 569], band: 2, size: 23, major: true },
-  "flints-crew": { at: [977, 187], band: 2, size: 15 },
+  "mutineers": { at: [125, 580], band: 2, size: 23, major: true },
+  "flints-crew": { at: [1030, 183], band: 2, size: 15 },
   "hispaniola-crew": { at: [145, 483], band: 1, size: 15 },
   "pews-buccaneers": { at: [1303, 144], band: 2, size: 15 },
-  "six-forecastle-mutineers": { at: [345, 569], band: 2, size: 16 },
-  "ben-gunns-messmates": { at: [899, 233], band: 1, size: 15 },
+  "six-forecastle-mutineers": { at: [345, 580], band: 2, size: 16 },
+  "ben-gunns-messmates": { at: [864, 225], band: 1, size: 15 },
   "revenue-officers": { at: [866, 130], band: 1, size: 15 },
 };
 
@@ -133,9 +134,9 @@ const EDGE_SPECS = [
   { id: "rel-ben-gunn-long-john-silver-rescue" },
   { id: "rel-ben-gunn-captain-flint-service" },
   { id: "rel-dr-livesey-billy-bones-enmity", minZoom: 2.4 },
-  { id: "rel-squire-trelawney-mutineer-shot-on-deck-2" },
+  { id: "rel-squire-trelawney-mutineer-shot-on-deck-2", via: [[148, 180], [30, 233], [30, 716]] },
   { id: "rel-job-anderson-mutineers-command" },
-  { id: "rel-long-john-silver-mutineers-command", via: [[464, 675], [179, 714], [88, 659]] },
+  { id: "rel-long-john-silver-mutineers-command", via: [[464, 675], [165, 684], [114, 650]] },
   { id: "rel-long-john-silver-george-merry-killing" },
   { id: "rel-dick-johnson-long-john-silver-sworn" },
   { id: "rel-long-john-silver-captain-flint-service" },
@@ -153,9 +154,9 @@ const EDGE_SPECS = [
   { id: "rel-black-dog-pew-bond" },
   { id: "rel-pews-buccaneers-pew-betrayal" },
   { id: "rel-captain-smollett-squire-trelawney-command", minZoom: 2.4 },
-  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[521, 590], [398, 530], [155, 530]] },
+  { id: "rel-long-john-silver-hispaniola-crew-command", minZoom: 2.4, via: [[521, 590], [368, 516], [154, 516]] },
   { id: "rel-long-john-silver-captain-smollett-service", minZoom: 2.4, via: [[535, 580], [362, 434], [298, 422]] },
-  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [282, 276]] },
+  { id: "rel-long-john-silver-squire-trelawney-enmity", minZoom: 2.4, via: [[580, 554], [532, 333], [335, 325], [301, 276]] },
   { id: "rel-long-john-silver-jim-hawkins-dealing", minZoom: 2.4 },
   { id: "rel-dr-livesey-long-john-silver-dealing", minZoom: 2.4, via: [[460, 302], [568, 307], [615, 523]] },
   { id: "rel-jim-hawkins-israel-hands-killing", minZoom: 2.4, via: [[720, 430], [855, 593]] },
@@ -167,9 +168,9 @@ const EDGE_SPECS = [
   { id: "rel-pew-pews-buccaneers-command", minZoom: 2.4 },
   { id: "rel-dr-livesey-billy-bones-rescue", minZoom: 2.4 },
   { id: "rel-revenue-officers-pew-killing" },
-  { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [301, 270]] },
-  { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[96, 538], [69, 502], [68, 457]] },
-  { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[37, 536], [37, 374], [78, 367]] },
+  { id: "rel-long-john-silver-squire-trelawney-service", minZoom: 2.4, via: [[595, 542], [550, 318], [338, 311], [314, 270]] },
+  { id: "rel-mutineers-richard-joyce-killing", minZoom: 2.4, via: [[70, 546], [69, 502], [68, 457]] },
+  { id: "rel-mutineers-tom-redruth-killing", minZoom: 2.4, via: [[56, 546], [56, 374], [95, 367]] },
 ];
 
 // Five narrative stages from sources/treasure-island/chronology.json mapped by chapter refs.
@@ -261,6 +262,7 @@ function generate(outDir) {
 
   const bands = BAND_SPECS.map((b) => ({
     ...b,
+    bounded: true,
     label: cap(`band:${b.id}`),
   }));
 
@@ -436,9 +438,9 @@ function generate(outDir) {
   for (const e of genealogy.unsigned(geom)) errors.push(`unsig ${e.from}->${e.to}`);
   for (const e of geom.edges) {
     if ((e.minZoom ?? 1) > 1 || !e._sign) continue;
-    for (const b of geom.bands) {
-      if (e.mid[0] >= b.left && e.mid[0] <= b.right && Math.abs(e.mid[1] - (b.top + 9)) < 16) {
-        errors.push(`rule ${e.from}->${e.to} ${b.id} at (${e.mid[0]},${e.mid[1]})`);
+    for (const { _title: t } of geom.bands) {
+      if (e.mid[0] >= t.x - 9 && e.mid[0] <= t.x + t.w + 9 && Math.abs(e.mid[1] - t.y) < 16) {
+        errors.push(`rule ${e.from}->${e.to} ${t.words} at (${e.mid[0]},${e.mid[1]})`);
       }
     }
   }

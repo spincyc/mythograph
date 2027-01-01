@@ -1654,7 +1654,8 @@ const AtlasGenealogy = ((base, scene) => {
 
   function describeControls(geo) {
     const meta = resolveDynamicMeta(geo), open = geo?.standard === 4;
-    const bands = geo?.bands || [];
+    // Several printed headings can belong to the same panel.
+    const bands = (geo?.bands || []).filter(b => !b.faction);
     const modes = [
       { id: "atlas", label: "Full Plate" },
       { id: "panel", label: "Panel" },
@@ -1789,6 +1790,7 @@ const AtlasGenealogy = ((base, scene) => {
     const nodes = geo?.nodes || [];
 
     let panelId = typeof src.panelId === "string" && src.panelId ? src.panelId : null;
+    if (panelId && geo?.standard === 4) panelId = bands.find(b => b.id === panelId)?.faction || panelId;
     if (mode === "panel") {
       if (!panelId || (bands.length && !bands.some((b) => b.id === panelId))) {
         panelId = bands[0]?.id || null;
@@ -4645,11 +4647,16 @@ const AtlasGenealogy = ((base, scene) => {
         });
       // Loosely spaced capitals look best; closer ones are better than a struck title.
       for (const [ls, air] of [[1.9, 36], [1.2, 33], [0.6, 30]]) {
-        const w = plateWidth(words, size, { ls }), from = b.left + 30, to = b.right - 30 - w;
-        let x = from;
-        while (x <= to && !struck.every(([a, z]) => z < x - air || a > x + w + air)) x += 6;
+        const w = plateWidth(words, size, { ls }), pad = b.bounded ? 10 : 30;
+        const from = b.left + pad, to = b.right - pad - w, gap = b.bounded ? 6 : air;
+        let x = b.bounded && !struck.length ? (from + to) / 2 : from;
+        while (x <= to && !struck.every(([a, z]) => z < x - gap || a > x + w + gap)) x += 6;
         b._title = { x: round(x <= to ? x : from), y: round(y), w: round(w), size, ls, words, clear: x <= to };
         if (b._title.clear) break;
+      }
+      if (b.bounded) {
+        b._brackets = [[b.left, 1], [b.right, -1]].map(([x, dir]) =>
+          [[x + dir * 8, y + 8], [x, y + 8], [x, b.bottom], [x + dir * 8, b.bottom]]);
       }
     }
   }
@@ -4723,8 +4730,9 @@ const AtlasGenealogy = ((base, scene) => {
       annotations: (geo.annotations || []).map((a) => ({ ...a, ...plateNote(a, open ? MARGIN : NOTE) })),
       _dynamic: null, axisRuler: null, eraRail: null, portals: [], activeEras: null, roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
     };
-    placeSigns(geom, lines);
     placeBandTitles(geom, lines);
+    for (const b of geom.bands) for (const side of b._brackets || []) trace(b, side);
+    placeSigns(geom, lines);
     return geom;
   }
 
@@ -4934,12 +4942,14 @@ const AtlasGenealogy = ((base, scene) => {
     return t > 0 && t < 1 && f > 0 && f < 1 ? [x + t * dx, y + t * dy] : null;
   }
 
+  const bracketLines = geom => geom.bands.flatMap(b => (b._brackets || []).flatMap(runsOf));
+
   // Favour positions beside the sign, then try farther along the same
   // bearing. Leave room for the short pointer as well as the account.
   function placeEvidence(geom) {
     const ties = [...geom.edges, ...geom.unions];
     const runs = t => t.pts ? runsOf(t.pts) : [...t.partnerSegs, ...t.childSegs].flatMap(s => runsOf(s.pts));
-    const spans = ties.flatMap(runs);
+    const spans = [...ties.flatMap(runs), ...bracketLines(geom)];
     const lengths = new Map(ties.map(t => [t, runs(t).reduce((l, [[x, y], [u, v]]) => l + Math.hypot(x - u, y - v), 0)]));
     // Longer bearings have more room to spare.
     ties.sort((a, b) => lengths.get(a) - lengths.get(b));
@@ -5003,7 +5013,7 @@ const AtlasGenealogy = ((base, scene) => {
     const scale = zoom >= EVIDENCE_ZOOM ? 0.48 : zoom >= OFFICE_ZOOM ? 0.75 : 1;
     // At a true crossing, interrupt the lower stroke alone. Never lose
     // the junction where a child descends from the marriage line.
-    const earlier = [];
+    const earlier = bracketLines(geom);
     const bridge = (pts, radius) => {
       const spans = runsOf(pts);
       for (const s of spans) for (const lower of earlier) {
@@ -5111,6 +5121,7 @@ const AtlasGenealogy = ((base, scene) => {
         const { x, y, w, size, ls, words } = b._title;
         art.text(words, x, y + size * 0.3, { size, ls, anchor: "start", weight: 700, fill: c.pen, layer: "hud" });
         art.path(`M${x} ${y + 8}h${w}`, { stroke: c.pen, sw: 0.4 });
+        for (const side of b._brackets || []) art.path(lineD(side), { stroke: c.pen, sw: 0.4, opacity: 0.72 });
         continue;
       }
       // The colour of its house, no stronger than a wash of tea.
