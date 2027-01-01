@@ -1196,6 +1196,10 @@
         "set_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "The set that is printed over the base. Without it the base hangs alone."
+        },
+        "engraved_key": {
+          "type": "boolean",
+          "description": "The plate explains its marks at every print size. Reserve the margin for the selected layers."
         }
       },
       "additionalProperties": false

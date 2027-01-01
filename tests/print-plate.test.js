@@ -87,7 +87,10 @@ test("an engraved title appears only once, at the depths where it is lettered", 
 });
 
 function islandSheet(name) {
-  const id = name ? "treasure-island-" + name : "treasure-island";
+  return printedSheet(name ? "treasure-island-" + name : "treasure-island");
+}
+
+function printedSheet(id) {
   const [world] = compile({ spec: path.join(__dirname, "..", "data", id, "map.json") }).worlds;
   return [world, loadSheetSource(world.companion, id)];
 }
@@ -121,9 +124,9 @@ test("the shore sample follows the coastline at the printed depth, even with man
   assert.ok(Shore >= 1.8 * Level);
 });
 
-for (const name of ["timeline", "company"]) {
-  test(`the ${name} has its own key, and only a selected set needs explaining in the margin`, () => {
-    const [world, plan] = islandSheet(name);
+for (const id of ["treasure-island-timeline", "treasure-island-company", "pirate-freedom", "pirate-freedom-castillo-blanco"]) {
+  test(`${id} carries its own key, and only a selected set needs explaining in the margin`, () => {
+    const [world, plan] = printedSheet(id);
     const [set] = world.geography.sets;
     for (const selected of [undefined, set.id]) {
       const { html } = compose(world, plan, { set: selected });

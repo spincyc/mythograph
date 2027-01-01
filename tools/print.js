@@ -101,33 +101,42 @@ function samplePen(rows) {
   return pens.find(pen => (remaining -= pen.area) <= 0).row;
 }
 
-function key(geo, sheet, c, zoom, set) {
+function keyEntry(label, svg) {
+  return svg
+    ? `<div class="pen"><svg viewBox="0 0 40 10">${svg}</svg>${esc(label)}</div>`
+    : `<b>${esc(label)}</b>`;
+}
+
+function baseKey(geo, sheet, c, zoom) {
+  if (sheet.plate.print.engraved_key) return [];
   const marks = [], pens = palette(c);
   const roles = {
     cut: "In section", beyond: "Beyond the cut", hidden: "Hidden", assumed: "Assumed",
     level: "Level", shore: "Shore", contour: "Contour", index: "Index contour",
   };
-  const entry = (label, svg) => svg
-    ? `<div class="pen"><svg viewBox="0 0 40 10">${svg}</svg>${esc(label)}</div>`
-    : `<b>${esc(label)}</b>`;
   const byRole = Object.groupBy((geo.engraving || []).filter(r =>
     r.d && r.stroke && r.sw > 0 && r.opacity !== 0 && visible(r, zoom) && Object.hasOwn(roles, r.role)), r => r.role);
   for (const [role, label] of Object.entries(roles)) {
     if (!byRole[role]) continue;
     const row = samplePen(byRole[role]);
     const pattern = row.dash ? ` stroke-dasharray="${row.dash.join(" ")}"` : "";
-    marks.push(entry(label, `<path d="M1 5H39" stroke="${pens[row.stroke]}" stroke-width="${row.sw}"
+    marks.push(keyEntry(label, `<path d="M1 5H39" stroke="${pens[row.stroke]}" stroke-width="${row.sw}"
       opacity="${row.opacity ?? 1}"${pattern}/>`));
   }
   const words = sheet.wording?.captions?.["print-key"];
   if (words) marks.push(`<p>${esc(words)}</p>`);
   if (marks.length) marks.unshift("<h2>Key</h2>");
+  return marks;
+}
+
+function key(geo, sheet, c, zoom, set) {
+  const marks = baseKey(geo, sheet, c, zoom);
   if (set) {
     marks.push(`<h2>${esc(set.label)}</h2>`);
     for (const id of set.layer_ids) {
       const layer = geo.overlays.find(ov => ov.id === id);
       if (!layer) throw Error("Set names missing layer " + id);
-      marks.push(entry(layer.label, layerSample(c, layer, zoom)));
+      marks.push(keyEntry(layer.label, layerSample(c, layer, zoom)));
       const note = layer.note || sheet.plate.layers?.find(ov => ov.id === id)?.note;
       if (note) marks.push(`<p>${esc(note)}</p>`);
     }

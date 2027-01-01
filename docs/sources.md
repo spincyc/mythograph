@@ -314,9 +314,10 @@ layer: id label note? itinerary_ids? event_ids? event_link_ids? track_ids? place
 layer_set: id label layer_ids note?
 depth: from shows
     # from: The zoom at which it appears; the first is 1.
-print: format set_id?
+print: format set_id? engraved_key?
     # format: The paper the plate is composed for. It has to hold on the others too.
     # set_id: The set that is printed over the base. Without it the base hangs alone.
+    # engraved_key: The plate explains its marks at every print size. Reserve the margin for the selected layers.
 ```
 <!-- /records -->
 
