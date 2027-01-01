@@ -404,7 +404,9 @@ function main() {
   if (results.some(r => r.state !== "accepted")) process.exitCode = 1;
 }
 
+// The edition reader calls these checks during a --published run.
+module.exports = { blank, captionsOf, check, needed, passes, pictureOf, record, rejects, wordsOf };
+
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
-module.exports = { blank, captionsOf, check, needed, passes, pictureOf, record, rejects, wordsOf };
