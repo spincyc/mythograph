@@ -16,6 +16,10 @@ function rooms(d) {
     line([[x - ww / 2, z + wh / 2], [x + ww / 2, z + wh / 2]], 0.46);
     shape(box(x - ww / 2 - h.lining, z - h.lining, ww + 2 * h.lining, h.lining), 0.3, close);
   }
+  // The tops are level. Each foot is cut to the fall of the deck beneath it.
+  const standing = (x, width, top, floor = sole) => [
+    [x, floor(x)], [x + width, floor(x + width)], [x + width, top], [x, top],
+  ];
   for (const [x] of r.bunks) {
     const z = sole(x);
     for (const climb of [r.bunk[2], r.bunk[2] + r.bunk[1]]) {
@@ -23,23 +27,22 @@ function rooms(d) {
       shape(box(x, z + climb + h.plank, r.bunk[0], h.plank), 0.32, close);
     }
     for (const u of [x, x + r.bunk[0] - h.lining])
-      shape(box(u, z, h.lining, r.bunk[1] + r.bunk[2] + h.plank), 0.45);
+      shape(standing(u, h.lining, z + r.bunk[1] + r.bunk[2] + h.plank), 0.45);
   }
-  const [tx,, length,, height] = r.table;
-  const tz = sole(tx);
-  body(box(tx, tz + height, length, h.lining), { sw: 0.58 }, "plank");
-  for (const x of [tx, tx + length - h.lining]) shape(box(x, tz, h.lining, height), 0.48);
+  // A–A′ looks across the keel from starboard. The table, chairs and
+  // cabin chests are all on the removed side and appear only in plan.
   for (const [x, side] of [[a,-1], [b,1]]) {
     const z = sole(x);
     body(box(x, z, -side * wall, r.quarterRise - h.deck), { sw: 1 });
-    shape(box(x, z, side * shallow, high), 0.63);
+    shape(standing(x, side * shallow, z + high), 0.63);
     shape(box(x, z + high - h.lining, side * shallow, h.lining), 0.35, close);
     const pin = z + high * 0.72;
     shape(box(x, pin, side * shallow / 2, h.pin), 0.43, close);
     if (side < 0) {
       d.pen([[x - shallow / 2, pin + r.pegTravel], [x, pin + r.pegTravel]], "hidden", { ...fine, dash: [0.6,0.5] });
-      tag("peg", point(x - 0.42, pin + 0.14), 2.65, { ...fine, anchor: "end" });
-      line([[x - 0.39, pin + 0.11], [x - shallow / 2, pin + h.pin]], 0.27, fine);
+      const label = z + high + h.plank;
+      tag("peg", point(x - 0.52, label), 2.85, { ...fine, anchor: "end" });
+      line([[x - 0.49, label], [x - shallow / 2, pin + h.pin]], 0.27, fine);
     }
   }
   d.dimension([a + wall, sole(a)], [b - wall, sole(b)], -13, measure(b - a - 2 * wall), { ...close, size: 5.9 });
@@ -65,9 +68,10 @@ function rooms(d) {
     line([[x, axle], [x + h.plank, axle + s * rad]], 0.35, fine);
   }
   shape(box(x - h.frame, axle - h.plank, h.frame * 2, h.plank * 2), 0.61, { fill: "pale" });
-  shape(box(rig.signals, quarter(rig.signals), r.chest[0], r.chest[2]), 0.7);
+  const top = quarter(rig.signals) + r.chest[2];
+  shape(standing(rig.signals, r.chest[0], top, quarter), 0.7);
   for (const u of [0.15,0.85])
-    shape(box(rig.signals + u * r.chest[0], quarter(rig.signals), h.pin, r.chest[2]), 0.31, close);
+    shape(standing(rig.signals + u * r.chest[0], h.pin, top, quarter), 0.31, close);
 
   // The spatial relation of these rooms to the main deck is known. Their
   // projections on the far side of the hold are assumptions throughout.
@@ -102,7 +106,6 @@ function rooms(d) {
     shape([...sample(0,1,14,t => [x0 + r.berth * t, sag(t)]), [x1 - 0.33, 2.52 + rise], [x0 + 0.42, 2.52 + rise]], 0.41, close);
     for (const u of [x0, x1]) line([[u, sag(0)], [u, deck(u) - h.deck]], 0.37, close);
   }
-  tag("table", point(tx + length / 2, tz + height + 0.16), 2.8, fine);
   tag("chest", point(rig.signals + r.chest[0] / 2, quarter(rig.signals) + 0.14), 2.69, fine);
   tag("rolls", point(locker[0] + 2.1, shelf + 0.23), 3.08, fine);
   tag("rudder", point(-0.87, 1), 6, { ...close, anchor: "end" });
@@ -195,13 +198,26 @@ function planView(d) {
     shape(box(x + h.lining,y + h.lining,w - 2 * h.lining,l - 2 * h.lining), 0.44, mid);
     shape(box(x + 0.08,y + 0.1,0.34,l - 0.2), 0.36, mid);
   }
+  const [tx, ty, widthTable, lengthTable] = r.table;
+  const [chestWidth, chestDepth] = r.chest;
   shape(box(...r.table), 0.75, opts);
-  for (const x of [r.table[0] - r.chest[1], r.table[0] + r.table[2]])
-    shape(box(x,r.table[1] + h.frame,r.chest[1],r.chest[1]), 0.51, mid);
-  for (const x of [b + shallow,r.cabinEnd - r.chest[0] - wall]) {
-    for (const y of [r.hall + h.plank, r.hall + 2*h.plank + r.chest[1]])
-      shape(box(x,y,r.chest[0],r.chest[1]),0.65,opts);
-  }
+  tag("table", plan(tx + widthTable / 2, ty + lengthTable / 2 - h.lining), 4.8, close);
+  for (const x of [tx - chestDepth, tx + widthTable])
+    shape(box(x, ty + h.frame, chestDepth, chestDepth), 0.51, mid);
+  const chest = (x, y) => {
+    shape(box(x, y, chestWidth, chestDepth), 0.65, opts);
+    for (const t of [0.15, 0.85])
+      shape(box(x + t * chestWidth - h.pin / 2, y, h.pin, chestDepth), 0.32, tiny);
+    shape(box(x + chestWidth / 2 - h.pin, y + chestDepth - h.lining, 2 * h.pin, h.lining), 0.26, tiny);
+  };
+  // Four in the Guzmans’ cabin. Chris gives no count for the back cabin.
+  for (const x of [b + shallow, s - chestWidth - wall])
+    for (const y of [r.hall + h.plank, r.hall + 2 * h.plank + chestDepth]) chest(x, y);
+  const pair = tx + widthTable / 2 + 0.1 - chestWidth - h.lining / 2;
+  const row = ty - h.lining - chestDepth;
+  chest(pair, row);
+  chest(pair + chestWidth + h.lining, row);
+  tag("chests", plan(pair + chestWidth / 2, row + chestDepth / 2 - h.pin), 3.1, fine);
   for (const x of r.windows) {
     const [a,b] = [x-r.window[0]/2, x+r.window[0]/2];
     shape([[a,inside(a)], [b,inside(b)], [b,beam(b)], [a,beam(a)]], 0.61, opts);

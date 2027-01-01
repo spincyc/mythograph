@@ -23,7 +23,7 @@ function lettering(d, sheet) {
   const left = { anchor: "start" }, right = { anchor: "end" }, italic = { italic: true };
   const title = { role: "title", ls: 2.35 };
   text(sheet.name.toUpperCase(), [63,80], 29.5, { ...title, ...left, weight: 600, ls: 3.2 });
-  tag(ship, [64,109], 18, { ...left, ...italic });
+  name(ship, [64,109], 18, { ...left, ...italic });
   tag("date", [64,132], 15, left);
   rule([[64,146],[357,146]],0.55);
   // Key samples use the same pens as the section itself.
@@ -116,7 +116,8 @@ function sweepDetail(d) {
 function stations(d) {
   const { point, plan, quarter: top } = d;
   return {
-    [ship]:point(14.67,2.26), [quarter]:point(3.86,top(3.86)+0.43),
+    // An account that names only the ship has no station inside the hull.
+    [ship]:[182,103], [quarter]:point(3.86,top(3.86)+0.43),
     [back]:plan(1.67,0.3), [space]:plan(mid(r.wall),0.64),
     [cabin]:plan(4.68,0.39), [locker]:point(r.locker[1],r.shelf+0.54),
     [hold]:point(r.timber+0.29,r.holdFloor+0.92), [watch]:point(r.doorPost+r.door/2,r.shelf+1.18),
@@ -178,7 +179,7 @@ function tours(group, sheet, d, place) {
   const hall = r.hall - r.passage / 2, landing = r.cabinEnd + r.passage + 0.12;
   const threshold = r.doorOffset + r.door / 2;
   const throughDoor = [
-    plan(1.68,-0.56), plan(1.68,hall+0.25), plan(1.82,hall),
+    plan(1.89,-0.56), plan(1.89,hall+0.25), plan(2.03,hall),
     plan(r.wall[0],hall), plan(r.cabinEnd,hall), plan(landing-0.13,hall), plan(landing,hall+0.18),
     plan(landing,threshold-0.19), plan(landing-0.13,threshold),
     plan(r.cabinEnd,threshold), plan(r.cabinEnd-0.32,threshold),

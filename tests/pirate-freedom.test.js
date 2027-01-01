@@ -211,6 +211,35 @@ test("Novia is Sabina Guzmán, and Chris only takes her for the maid Estrellita"
   assert.match(facts.byId.entities.get("novias-child").role_summary, /expects/);
 });
 
+test("the back cabin has the larger floor even after allowing for the taper of the stern", () => {
+  const { through, h, r } = require("../tools/generators/pirate-freedom/white-ship-hull");
+  const halfBeam = through(h.offsets, 1);
+  // Integrate the space inside the planking. The narrow passage beside
+  // the Guzmans’ cabin belongs to neither room (chapter 17).
+  function area(from, to, width) {
+    const dx = (to - from) / 100;
+    let sum = 0;
+    for (let i = 0; i < 100; i++) {
+      const inside = halfBeam(from + (i + 0.5) * dx) - h.plank - h.frame - h.lining;
+      sum += width(inside) * dx;
+    }
+    return sum;
+  }
+  const back = area(h.offsets[0][0], r.wall[0], w => w * 2);
+  const front = area(r.wall[1], r.cabinEnd - r.bulkhead, w => w - r.hall);
+  assert.ok(back > front, `back cabin ${back} m², Guzmans’ cabin ${front} m²`);
+});
+
+test("when the room is unknown, the reader points to the ship’s name", () => {
+  const ship = worldOf("pirate-freedom-castillo-blanco");
+  const stop = visitOf(ship.id, "jaime/second");
+  assert.equal(stop.place, facts.byId.places.get("castillo-blanco").name);
+  const name = ship.geography.engraving.find(row => row.text === stop.place);
+  const [x, y] = ship.places.settlements[stop.place];
+  assert.ok(x >= name.x && x < name.x + name.size * name.text.length);
+  assert.ok(Math.abs(y - name.y) < name.size);
+});
+
 test("nobody ever sees the second hiding place on the white ship", () => {
   const ship = worldOf("pirate-freedom-castillo-blanco");
   const first = facts.byId.places.get("castillo-secret-room"), second = facts.byId.places.get("castillo-keel-space");
