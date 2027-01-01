@@ -235,8 +235,9 @@ function letter(place, g, say, mask) {
     ["morant-point", 872, 438, 3.4, 6, "isle", "start"],
     ["windward-passage", 942, 358, 6.3, 2.4, "sea", "end"],
     ["tortuga", 1019, 342, 15.4, 1, "isle", "start"],
-    ["valentins-cave", 1119, 324, 14.9, 1, "hint", "start"],
-    ["hispaniola-buccaneer-coast", 1049, 350, 3.5, 6, "hint", "start"],
+    ["valentins-cave", 1126, 368, 14.9, 1, "hint", "start"],
+    ["valentin-forest", 1047, 319, 6.8, 2.4, "hint", "start"],
+    ["hispaniola-buccaneer-coast", 1054, 345, 3.5, 6, "hint", "start"],
     ["big-cayemite", 954, 395, 3.5, 6, "isle", "end"],
     ["gulf-of-gonave", 958, 382, 3.1, 6, "sea", "end"],
     ["cow-island", 967, 470, 14.6, 1, "isle", "end"],
@@ -246,7 +247,7 @@ function letter(place, g, say, mask) {
     ["vanderhorsts-plantation", 1298, 405, 3.1, 6, "hint", "start"],
     ["curacao", 1156, 615, 14.5, 1, "isle", "start"],
     ["gulf-of-venezuela", 1054, 658, 5.7, 2.4, "sea"],
-    ["pigeon-island-fort", 1053, 679, 3, 6, "hint", "start"],
+    ["pigeon-island-fort", 1058, 674, 3, 6, "hint", "start", true],
     ["maracaibo", 1014, 677, 14.9, 1, "port", "end", true],
     ["gibraltar", 1071, 750, 6.9, 2.4, "port", "start", true],
     ["coruna", 254, 645, 12.4, 1, "port", "end"],
@@ -265,7 +266,9 @@ function letter(place, g, say, mask) {
     "port-royal": [[861, 473], [868, 448, "start"]],
     "rio-hato": [[710, 820], [756, 779, "start"]],
     "panama-city": [[795, 833], [783, 794]],
-    "valentins-cave": [[1103, 330], [1077, 361]],
+    "tortuga": [[986, 330, "end"], [992, 341, "end"]],
+    "valentin-forest": [null, [1045, 330]],
+    "valentins-cave": [[1113, 367], [1080, 358]],
     "pearl-islands": [[677, 602], [662, 615]],
     "mexico-city": [[114, 357], [101, 366]],
     "managua": [[500, 625], [509, 631]],
@@ -384,7 +387,19 @@ function survey(sheet, g, roads) {
   const xy = rings => rings.map(p => p.map(project));
   const coast = xy(BASE.coast), lakes = xy(BASE.lakes), rivers = xy(BASE.rivers);
   const reserve = [[1083, 781, 1356, 918], [1024, 35, 1360, 223]];
-  const surface = relief(BASE, { project, reserve, lettering });
+  // Keep contour figures clear of both roads. Give the engraver the
+  // short stretches of the route so the adjoining hills can still take type.
+  const routes = roads(place);
+  const roadClearance = [];
+  for (const { points } of routes) for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1], [u, v] = points[i];
+    const steps = Math.max(1, Math.ceil(dist(points[i - 1], points[i]) / 3));
+    for (let k = 0; k <= steps; k++) {
+      const a = x + (u - x) * k / steps, b = y + (v - y) * k / steps;
+      roadClearance.push([a - 2, b - 2, a + 2, b + 2]);
+    }
+  }
+  const surface = relief(BASE, { project, reserve, lettering: lettering.concat(roadClearance) });
   lettering.push(...reserve);
   const sea = field([0, 0, 1400, 960], 1.4, (x, y) =>
     x < 3 || x > 1397 || y < 3 || y > 957 ? 0 : surface.depth((x - origin[0]) / scale, (y - origin[1]) / scale) || 0);
@@ -416,7 +431,7 @@ function survey(sheet, g, roads) {
   // The kit chooses the heavier pen on slopes facing away from the light.
   for (const row of surface.rows) {
     if (row.role !== "relief") {
-      rows.push(row);
+      rows.push(row.text && row.role === "index" ? { ...row, onLand: true } : row);
       continue;
     }
     const marks = row.d.split("M").slice(1);
@@ -427,7 +442,6 @@ function survey(sheet, g, roads) {
   }
   path(rows, "water", lines(xy(BASE.reefs), 0.2), "ink", 0.88, { dash: [0.3, 1.52], maxZoom: 6 });
   path(rows, "water", lines(xy(BASE.reefs)), "ink", 0.34, { dash: [0.12, 0.68], minZoom: 6 });
-  const routes = roads(place);
   for (const route of routes) path(rows, "plan", line(route.points), "rust", 0.63, { dash: [2.6, 1.2], minZoom: route.minZoom });
   grid(rows, say, lettering);
   for (const item of [...coast, ...lakes, ...rivers, ...xy(BASE.reefs), ...routes.map(r => r.points)]) mask.plot(item);

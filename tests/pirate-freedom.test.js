@@ -110,6 +110,13 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
   for (const name of ["Valentin’s cave", "Our Lady of Bethlehem"]) assert.ok(pf.places.estimates[name], `${name} is an estimate`);
   assert.equal(pf.places.settlements["Valentin’s cave"], undefined);
 
+  // After a night on the mountain, the meeting with Valentin is inland.
+  const [beachX, beachY] = pf.places.estimates["Where Chris is marooned"];
+  const forest = visitOf(pf.id, "chris/valentin-forest").place;
+  assert.equal(forest, facts.byId.places.get("valentin-forest").name);
+  const [forestX, forestY] = pf.places.estimates[forest];
+  assert.ok(forestX > beachX && forestY > beachY, "Chris walks southeast");
+
   const routes = pf.books[0].routes;
   const chris = routes[0];
   assert.equal(chris.name, "Chris", "the map leads with Chris");
@@ -122,8 +129,12 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
     assert.ok(chris.stops.includes(stop), `Chris comes to ${stop}`);
   }
   // Every journey but the tour of true history has one traveller, and every stop is where the sources put
-  // the visit. A visit in a room or on a ship stands at the town or water of its scene.
-  const around = (id) => { const out = []; for (let p = facts.byId.places.get(id); p; p = facts.byId.places.get(p.within_id)) out.push(p.name); return out; };
+  // the visit. Only a ship can take its position from somewhere else in the scene.
+  function around(id) {
+    const out = [];
+    for (let p = facts.byId.places.get(id); p; p = facts.byId.places.get(p.within_id)) out.push(p);
+    return out;
+  }
   const history = routes.filter((r) => !r.entity_id && !r.members?.length);
   assert.deepEqual(history.map((r) => r.name), ["What really happened here"]);
   assert.deepEqual(routes.filter((r) => r.members?.length).map((r) => r.name), ["Chris & His Shipmates"]);
@@ -142,8 +153,11 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
         assert.ok(pf.passages.some(p => p.to === "Miami" && p.break), "the flight has no invented course");
         return;
       }
-      const here = [fact.place_id, ...(facts.byId.scenes.get(fact.scene_id)?.place_ids || [])].flatMap(around);
-      assert.ok(here.includes(r.stops[i]), `${r.name}: ${v.id} happens at ${r.stops[i]}`);
+      const here = around(fact.place_id);
+      if (here.some(p => p.kind === "ship")) {
+        here.push(...facts.byId.scenes.get(fact.scene_id).place_ids.flatMap(around));
+      }
+      assert.ok(here.some(p => p.name === r.stops[i]), `${r.name}: ${v.id} happens at ${r.stops[i]}`);
     });
   }
 });

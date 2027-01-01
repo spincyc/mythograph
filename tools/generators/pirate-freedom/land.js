@@ -45,7 +45,6 @@ const VIA = {
   "conn-havana-to-veracruz": [[-83.4, 23.6], [-86, 23.35], [-90, 22.55], [-93.4, 20.95], [-95.2, 19.95]],
   "conn-port-royal-to-tortuga": [...OUT, UNDER],
   "conn-tortuga-to-marooning-beach": [[-72.74, 19.96], [-72.55, 19.92]],
-  "conn-marooning-beach-to-valentins-cave": [[-71.8, 19.62]],
   "conn-tortuga-to-hispaniola-buccaneer-coast": [[-72.73, 19.95], [-72.36, 19.94]],
   "conn-tortuga-to-valentin-s-cave": [[-72.73, 19.95], [-72.36, 19.94], [-71.96, 19.73]],
   "conn-parlay-clearing-to-san-domingo": [HEAD, [-71.9, 20.2], [-71.14, 20.06], ...ROUND],
@@ -136,7 +135,7 @@ function layers(sheet, spot, roads, say) {
       [spot["panama-city"], main.at(-79.83, 8.85), spot["rio-hato"], spot["ambush-road"],
         ...part("rio-hato-to-puntarenas"), spot.puntarenas, ...part("puntarenas-to-managua"),
         spot.managua, ...part("managua-to-mexico-city"), ...roads[1].points],
-    ], ["ambush-road", "mexico-city", "veracruz"], [5, 2.2]),
+    ], ["ambush-road", "mexico-city", "veracruz"], [8, 5]),
     "western-cuba": route("#714727", [
       [spot["valentins-cave"], ...part("valentins-cave-to-cow-island"), spot["cow-island"]],
     ], ["valentins-cave", "cow-island"], [5, 3.5]),
@@ -155,8 +154,16 @@ function stopOf(g, stops, visit) {
   // leaving the parish, the flight path and any arrival out of the account.
   if (visit.id === "chris/miami-flight") return g.byId.places.get("miami");
   const up = (id) => { for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) if (stops.has(p.id)) return p; };
+  const at = up(visit.place_id);
+  if (at) return at;
+  // A ship moves with the scene. A missing stop ashore cannot move with it.
   const scene = g.byId.scenes.get(visit.scene_id);
-  return [visit.place_id, scene?.place_id, ...(scene?.place_ids || [])].reduce((found, id) => found || (id && up(id)), undefined);
+  const anchorage = [scene?.place_id, ...(scene?.place_ids || [])].map(up).find(Boolean);
+  if (!anchorage) return;
+  const site = g.byId.places.get(visit.place_id);
+  if (site?.kind !== "ship" && g.byId.places.get(site?.within_id)?.kind !== "ship")
+    throw Error(`${ID}: unmapped land visit ${visit.id} at ${visit.place_id} would move to ${anchorage.id}`);
+  return anchorage;
 }
 
 function buildLandMap(outBase) {

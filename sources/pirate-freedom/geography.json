@@ -2993,14 +2993,15 @@
       "theater_id": "caribbean-main",
       "estimated": true,
       "visited_in_text": true,
-      "spatial_clues": "From the mountains down to the beach.",
-      "material_and_architectural_description": "Thick with gnats, flies and mosquitoes, and full of wild pigs.",
+      "spatial_clues": "The forest reaches from the mountains to the shore. Chris heads southeast from the beach. He thinks it was on the second or third day that he came out onto a patch of prairie and saw Valentin.",
+      "material_and_architectural_description": "Thick with gnats, flies and mosquitoes. Wild pigs and cattle roam here.",
       "note": "Valentin teaches Chris to live and hunt here. The buccaneers fight the Spanish through the trees and are pushed out onto the beach.",
       "locator": "Ch. 8, pp. 82, 86–87; Ch. 9, p. 95",
       "refs": [
         "pf-ch08",
         "pf-ch09"
-      ]
+      ],
+      "within_id": "hispaniola"
     },
     {
       "id": "canal-du-sud",
@@ -4468,12 +4469,24 @@
       "directed": true
     },
     {
-      "id": "conn-marooning-beach-to-valentins-cave",
+      "id": "conn-marooning-beach-to-valentin-forest",
       "from_id": "marooning-beach",
+      "to_id": "valentin-forest",
+      "mode": "land",
+      "directed": true,
+      "note": "Chris walks inland alone. He spends a night on a bare mountain and meets Valentin at the edge of the forest.",
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 81–83"
+    },
+    {
+      "id": "conn-valentin-forest-to-valentins-cave",
+      "from_id": "valentin-forest",
       "to_id": "valentins-cave",
       "mode": "land",
       "directed": true,
-      "note": "Chris walks inland alone, over a bare mountain and through the forest, until he meets Valentin. The cave is their larder.",
+      "note": "Valentin takes Chris to a cave where they can store their smoked meat.",
       "refs": [
         "pf-ch08"
       ],
