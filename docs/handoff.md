@@ -40,6 +40,24 @@ The best visual companions to these books that anybody has made: every fact read
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`.
 
+## How the published editions fare under the current checks
+
+On 1 January 2027 the nine earlier editions held accepted verdicts on all 62 standard 3 sheets. Each has work left under the current rules. The site can still build because [the list of known faults](../tools/review/known.json) allows existing problems while blocking new ones.
+
+The table counts individual findings from `check-ground.js`, `check-clock.js` and `check-journeys.js` with `--group`, before that allowance. A place can count on several plates. The last two rows use the editions selected by [the site](../data/site.json). The newer drawings are covered below.
+
+| Edition | Sheets | Geography | Time | Missing stops | Courses given only in words | What to check first |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Coldfire | 9 | 6 | 30 | 5 | 4 | Six events run backwards across tracks and 17 marks lack a source. |
+| The Wizard Knight | 7 | 4 | 8 | 0 | 9 | Three plates need axes and two events run backwards. |
+| Pirate Freedom | 4 | 3 | 6 | 1 | 7 | The scale lacks evidence. Define what a step on the timeline means. |
+| The Sorcerer’s House | 4 | 4 | 6 | 0 | 0 | One position lacks evidence and one event runs backwards. |
+| Dracula | 6 | 9 | 14 | 77 | 5 | Reconcile the journeys with the places where the travellers act. |
+| Wuthering Heights | 6 | 5 | 6 | 7 | 0 | Check the scale and the missing stops against the text. |
+| The War of the Worlds | 5 | 6 | 8 | 10 | 5 | Three events run backwards. Check the escape routes. |
+| The Solar Cycle | 9 | 12 | 273 | 94 | 53 | 232 events give a chapter in place of a date. |
+| Malazan | 12 | 107 | 20 | 69 | 0 | 100 placements need evidence or a mark of uncertainty. |
+
 ## Completed in the 30 December 2026 Full Wave
 
 - **Phase 2B Dark-Ground Cutaway Modernization (all 29 remaining cutaways across all 8 prior published books):** Migrated all 9 Phase 2B-1 cutaways (`solar-house-absolute`, `solar-tzadkiel-ship`, and all 7 Coldfire cutaways) and all 20 Phase 2B-2 cutaways across *The Wizard Knight*, *Pirate Freedom*, *The Sorcerer’s House*, *Dracula*, *Wuthering Heights*, and *The War of the Worlds* onto the unified museum-print parchment/engraved elevation style (`horizon: 958` dark-ground backdrops retired), all verified via independent blind visual review.
