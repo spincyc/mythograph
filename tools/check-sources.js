@@ -122,6 +122,7 @@ const POINTS_TO = {
   hide_hypothesis_id: "hypotheses", highlight_hypothesis_id: "hypotheses", default_mode: "hypotheses lenses",
   custody_chain_ids: "custody_chains", thread_ids: "epistemic_threads", epistemic_thread_ids: "epistemic_threads",
   "sheet.plate.sets.layer_ids": "plate_layers",
+  "sheet.plate.print.set_id": "plate_sets",
   "sheet.presets.band_id": "groupings houses",
   "manifest.volumes.work_id": null, "manifest.sheets.sheet_id": "sheets",
   "entities.relationships.from_id": "entities", "entities.relationships.to_id": "entities",
@@ -158,6 +159,7 @@ function checkReferences(g, docs, report) {
           report.counts.references++;
           const resolves = (kind) => {
             if (kind === "groupings") return file.groupings?.some((r) => r.id === id);
+            if (kind === "plate_sets") return file.plate?.sets?.some((r) => r.id === id);
             if (kind === "plate_layers") return file.plate?.layers?.some((r) => r.id === id);
             return targets[kind]?.has(id);
           };
@@ -175,10 +177,18 @@ function checkReferences(g, docs, report) {
   for (const sheet of Object.values(g.sheets)) {
     for (const id of Object.keys(sheet.node_kinds || {})) if (!g.byId.entities.has(id)) report.fail(`sheets/${sheet.sheet_id}: node_kinds names ${id}, which is no entity`);
     const stops = new Set((sheet.tours || []).flatMap((tour) => tour.stops.map((stop) => stop.id)));
+    // Wording can shorten a particular stop on a route used by this sheet.
+    // Visit ids live inside itineraries, outside the top-level record index.
+    const visits = new Set((sheet.books || []).flatMap(book => (book.routes || []).flatMap(route =>
+      (g.byId.itineraries.get(route.itinerary_id)?.visits || []).map(v => v.id))));
     for (const [table, texts] of Object.entries(sheet.wording || {})) {
       // The keys of these are captions. The builders refuse one that does not stand on the sheet.
       if (table === "captions" || table === "volumes") continue;
-      for (const id of table === "tells" ? Object.values(texts) : Object.keys(texts)) if (!known.has(id) && !(table === "tells" && stops.has(id))) report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
+      for (const id of table === "tells" ? Object.values(texts) : Object.keys(texts)) {
+        if (known.has(id) || (table === "tells" && stops.has(id))) continue;
+        if ((table === "labels" || table === "visits") && visits.has(id)) continue;
+        report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
+      }
     }
   }
 }
@@ -708,7 +718,7 @@ const UNSEEN = new Set((
 const NAMED = new Set(["ids", "told", "settlements", "estimates", "details", "titles"]);
 // What a renderer types under these keys is a fact, however short.
 const PRINTED = new Set([
-  "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel", "sceneLabel",
+  "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel", "chapter", "sceneLabel",
   "place", "limits", "time", "series", "description", "summary", "subtitle", "basis", "uncertainty", "travel", "calendar", "detail",
   "kicker", "caption", "heading", "break", "aliases", "author",
 ]);

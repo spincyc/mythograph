@@ -61,17 +61,41 @@ const bearings = (c, make) => c.source("geography", (d) => {
   d.bearings = make({ id: "brg-new", from_id: a.id, to_id: b.id, locator: a.locator, refs: a.refs }, b.id);
 });
 
+const testPlate = (layer, set) => ({
+  references: ["Inlet", "Bay"].map(title => ({ title, url: "https://example.org/" + title, take: "Spacing of soundings." })),
+  base: { shows: ["The harbour"], basis: "Measured from the survey." },
+  layers: [{ id: "here", label: "Landing" }],
+  sets: [{ id: "route", label: "Approach", layer_ids: [layer] }],
+  depth: [{ from: 1, shows: "Coast" }, { from: 2, shows: "Soundings" }, { from: 4, shows: "Tides" }],
+  print: { format: "A1", set_id: set },
+});
+
+test("a visit caption belongs to an itinerary used on this sheet", (t) => {
+  const c = copy(t);
+  const itineraries = read(path.join(HOME, "itineraries.json")).itineraries;
+  let here, away;
+  c.source(`sheets/${FIRST}`, (d) => {
+    const routes = new Set(d.books.flatMap(b => b.routes.map(r => r.itinerary_id)));
+    const visit = included => itineraries.find(it => routes.has(it.id) === included && it.visits.length).visits[0].id;
+    here = visit(true);
+    away = visit(false);
+    d.wording ||= {};
+    for (const key of ["labels", "visits"]) d.wording[key] = { [here]: "Arrival", [away]: "Departure" };
+  });
+  const errors = c.check().errors.join("\n");
+  for (const key of ["labels", "visits"]) {
+    assert.ok(errors.includes(`wording.${key} words ${away}, which is no record`), errors);
+    assert.ok(!errors.includes(`wording.${key} words ${here},`), errors);
+  }
+});
+
 const PLANTED = [
   ["a set pointing outside its plate", (c) => c.source(`sheets/${FIRST}`, (d) => {
-    d.plate = {
-      references: ["Inlet", "Bay"].map(title => ({ title, url: "https://example.org/" + title, take: "Spacing of soundings." })),
-      base: { shows: ["The harbour"], basis: "Measured from the survey." },
-      layers: [{ id: "here", label: "Landing" }],
-      sets: [{ id: "route", label: "Approach", layer_ids: ["elsewhere"] }],
-      depth: [{ from: 1, shows: "Coast" }, { from: 2, shows: "Soundings" }, { from: 4, shows: "Tides" }],
-      print: { format: "A1" },
-    };
+    d.plate = testPlate("elsewhere", "route");
   }), /"elsewhere", which is not in plate_layers/],
+  ["a print pointing outside its plate", (c) => c.source(`sheets/${FIRST}`, (d) => {
+    d.plate = testPlate("here", "missing");
+  }), /"missing", which is not in plate_sets/],
   ["a citation that does not exist", (c) => c.source("entities", (d) => (d.entities[0].refs = ["nope"])), /"nope", which is not in citations/],
   ["a sheet shows an unknown place", (c) => c.source(`sheets/${FIRST}`, (d) => d.scope.place_ids.push("nope")), /"nope", which is not in places/],
   ["a coordinate on a place", (c) => c.source("geography", (d) => (d.places[0].x = 12)), /forbidden visual key "x"/],
