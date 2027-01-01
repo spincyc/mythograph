@@ -33,7 +33,7 @@ The best visual companions to these books that anybody has made: every fact read
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
 | The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
-| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R9 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
+| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R10 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -66,12 +66,7 @@ All 149 changed claims were read independently. Step 3B still has 1,223 earlier 
 
 | | Work | Where | What it needs at the end |
 | --- | --- | --- | --- |
-| E | Shading in the relief edition | `engine/relief.js`, `tools/kit/relief.js`, both painters, `tools/print.js` | The mark does not cover this edition, so a judge looks at it again |
 | F | Lettering over the relief, and a larger island | `tools/generators/treasure-island/island.js`, `tools/kit/relief.js` | `--mend` for the lettering, a full round for the size |
-
-##### E · Shading in the relief edition
-
-`engine/relief.js` returns nothing for a measured plate, with the remark that all editions carry the same terrain. So the relief edition of the map is the hachures in other colours. [The rule](briefs/README.md#how-it-is-drawn) is now settled: this edition has continuous shading and no hachures. Compute it from `relief(base).height`, the model that gives the contours and the section. Do not use the heights of `tools/relief.py`, which are invented from ridge lines. Light from the north-west, level ground the lightest, contours and names above it as lines. The export, the reader and the print take the same shading, the print at 300 to the inch. Parchment and ink stay as they are, byte for byte. **Done when** the edition hangs beside the San Diego chart on [the wall](briefs/README.md#the-wall), and the steep side in the shading is the steep side in the section.
 
 ##### F · Lettering over the relief, and a larger island
 
@@ -82,6 +77,7 @@ All 149 changed claims were read independently. Step 3B still has 1,223 earlier 
 
 The ninth round returned the timeline to the sources. The rush at the fence and the glimpse into the cabin each took a small part of an hour. Keep the short intervals, the dashed estimates and the lighter strokes between them visible under both accounts. The judges accepted the revision and three small mends. These points remain.
 
+- **Map, round 10.** The pale summit of Spy-glass leads the eye away from its western slope. The shoal edges are angular. The island fills only seven tenths of the frame. At 6× the name “Shore woods” lies over sand. On A1 the samples for level and shore look alike.
 - **Timeline, round 10.** The sortie leader is faint on A1. Chapters II and III crowd one another.
 
 - **Company, round 6.** Below Gray, Silver’s line of command crosses two lines. The bracket beside Hands is far from the short underline beneath “Silver’s men”.
