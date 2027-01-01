@@ -1525,11 +1525,31 @@ test("Genealogy and timeline geometry across collections and companions", () => 
         // every row against every other caption, including non-neighbours.
         const { typeWidth } = require("../tools/type");
         const labels = g.engraving.filter(it => it.layer === "axis" && it.text && it.text !== ax.measures);
-        assert.deepEqual(labels.map(it => it.text), vis.map(t => t.label), `${d}: ruler captions`);
+        // On a mixed ruler the day names belong under the part headings.
+        // The six-hour graduations repeat at the foot, before the dated captions.
+        const head = [], foot = [];
+        const day = t => ax.runs && /^tick-day\d+$/.test(t.id);
+        for (const run of ax.runs || []) {
+          head.push(geo.keyLabels[run.clock]);
+          for (const tick of vis.filter(t => day(t) && t.x >= run.p0 && t.x <= run.p1)) {
+            head.push(tick.label);
+            for (const hour of [0, 6, 12, 18]) {
+              const time = tick.t - 12 + hour;
+              if (time < run.t0 || time > run.t1) continue;
+              const label = String(hour).padStart(2, "0");
+              head.push(label);
+              foot.push(label);
+            }
+          }
+        }
+        foot.push(...vis.filter(t => !day(t)).map(t => t.label));
+        assert.deepEqual(labels.filter(it => it.y < ax.y).map(it => it.text), head, `${d}: ruler headings`);
+        assert.deepEqual(labels.filter(it => it.y >= ax.y).map(it => it.text), foot, `${d}: ruler captions`);
         const boxes = labels.map(it => {
           const half = typeWidth(it.text, it.size, it.italic) / 2;
           const left = it.x - half, right = it.x + half;
-          assert.ok(left >= 16 && right <= 1384 && it.y - it.size > ax.y && it.y + it.size * 0.3 < 900,
+          const [top, bottom] = it.y < ax.y ? [126, ax.y] : [ax.y, 900];
+          assert.ok(left >= 16 && right <= 1384 && it.y - it.size > top && it.y + it.size * 0.3 < bottom,
             `${d}: ruler caption outside frame: ${it.text}`);
           return { left, right, top: it.y - it.size, bottom: it.y + it.size * 0.3, text: it.text };
         });

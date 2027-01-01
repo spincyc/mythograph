@@ -9055,7 +9055,8 @@ const AtlasTimelineLayout = ((base) => {
       }
       for (const [i, { x, center, width, major, size, label }] of marks.entries()) {
         const end = clamp(x, center - width / 2 + 6, center + width / 2 - 6);
-        const base = bottom + (stacked && i % 2 === 0 ? 20 : 34);
+        // A 12-unit cap and the descenders above need more than 15.6 units.
+        const base = bottom + (stacked ? 20 + 17 * (i % 2) : 34);
         const start = clock === "hours" ? bottom + 20 : bottom + 5;
         const stop = base - 11;
         // Do not run through the name on the nearer row.
