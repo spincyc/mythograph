@@ -1,0 +1,63 @@
+{
+  "id": "castillo-blanco",
+  "unit": "m",
+  "basis": "Reconstruction before Port Royal. Stations run forward from the sternpost, heights up from the underside of the keel, offsets to port from the centreline. All sizes of the Castillo Blanco are estimates.",
+  "hull": {
+    "refs": ["pf-res-mynden-wreck", "pf-res-mynden-ratios"],
+    "basis": "Use the length between posts and depth in hold of Mynden (1679) as a working scale. Depth is from top of keel to the top of the deck beam at the side. Allow about 7 m beam since published breadths disagree. Retain the wreck’s keel section, frame spacing, outer planking and treenails. Estimate the other members, sheer and waterline to suit a low hull with room to row.",
+    "length": 25.6, "beam": 7, "depth": 3.13,
+    "keel": 0.35, "keelWidth": 0.3, "keelson": 0.21,
+    "pitch": 0.3, "frame": 0.2, "plank": 0.08, "lining": 0.05, "pin": 0.035,
+    "beamPitch": 1.2, "beamThickness": 0.2, "deck": 0.075,
+    "water": 2.38, "rail": 0.86, "cap": 0.085, "post": 0.32,
+    "basisOfLines": "Assumed lines. Columns are station, half breadth at the deck, sheer above the lowest beam, lower turn of the frames as a fraction of half breadth at 1.1 m and waterline fraction. The last point is the outer stem. The profile and body sections share the same keel and deck.",
+    "offsets": [
+      [-1, 1.25, 0.74, 0, 0], [0, 1.76, 0.64, 0.08, 0.33],
+      [1.6, 2.25, 0.48, 0.13, 0.53], [3.2, 2.63, 0.35, 0.19, 0.71],
+      [4.8, 2.93, 0.24, 0.28, 0.82], [6.4, 3.14, 0.16, 0.38, 0.88],
+      [8, 3.29, 0.09, 0.47, 0.92], [9.6, 3.4, 0.04, 0.53, 0.947],
+      [11.2, 3.47, 0.01, 0.58, 0.962], [12.8, 3.5, 0, 0.61, 0.968],
+      [14.4, 3.5, 0, 0.62, 0.971], [16, 3.47, 0.02, 0.61, 0.969],
+      [17.6, 3.39, 0.05, 0.57, 0.957], [19.2, 3.24, 0.1, 0.5, 0.936],
+      [20.8, 2.97, 0.18, 0.4, 0.89], [22.4, 2.48, 0.29, 0.24, 0.81],
+      [24, 1.65, 0.45, 0.08, 0.68], [24.8, 1.08, 0.55, 0, 0.51],
+      [25.6, 0.16, 0.67, 0, 0], [25.77, 0, 0.7, 0, 0]
+    ],
+    "bilge": 1.1,
+    "stem": [[22.72, 0], [24.6, 0], [25.73, 1.78], [25.77, 5.2]],
+    "rabbet": [[22.72, 0.35], [24.25, 0.35], [25.4, 1.92], [25.45, 5.2]],
+    "stern": [[0.43, 0], [0.14, 2.5], [-0.18, 3.3], [-1, 3.68]],
+    "rudder": [[0.3, 0.14], [-0.34, 0.17], [-0.55, 1.71], [-0.3, 2.45], [-0.32, 3.35], [-0.06, 3.35]],
+    "stations": [1.6, 4.8, 8, 11.2, 14.4, 17.6, 20.8, 24]
+  },
+  "rooms": {
+    "refs": ["pf-ch15", "pf-ch16", "pf-ch17", "pf-ch18", "pf-ch19", "pf-ch20", "pf-ch22", "pf-ch23"],
+    "basis": "Chapters 15–20 and 22–23. The back cabin lies over the rudder. Allow a few steps down to two doors, one opening into a shoulder-wide hall, and just enough clear height for Novia. Use shallow matching cabinets, a sliding peg on the back cabin side and a half-inch travel from Chapter 18. The bedding can lie athwartships behind the cabinet. All thresholds, clearances and dimensions are assumed, as are the stations of the fore accommodation, galley, guarded door, locker, timber and hatch.",
+    "cabinEnd": 6.42, "floor": 3.14, "cabinRise": 0.24, "quarterRise": 1.96,
+    "wall": [2.27, 3.6], "bulkhead": 0.075,
+    "hall": -1.28, "passage": 0.66, "door": 0.55, "doorOffset": 0.28,
+    "cabinet": [0.08, 0.24, 0.82, 1.43],
+    "pegTravel": 0.0127,
+    "bunks": [[0.4, 0.97], [4.26, 1.45]], "bunk": [1.78, 0.55, 0.32],
+    "table": [0.45, -1.03, 0.61, 0.91, 0.72], "chest": [0.68, 0.36, 0.4],
+    "windows": [0.42, 1.54, 5.46], "window": [0.57, 0.59, 0.73],
+    "hatch": [12.28, 14.45], "halfHatch": 0.81, "ladder": 1.22, "tread": 0.25,
+    "holdFloor": 0.89, "shelf": 1.18, "locker": [4.25, 7.45],
+    "timber": 11.13, "doorPost": 16.59, "store": [15.62, 18.75],
+    "galley": [20.25, 22.65], "forecastle": 22.5, "berth": 1.88
+  },
+  "rig": {
+    "refs": ["pf-res-castillo-rig", "pf-ch15", "pf-ch17"],
+    "basis": "Chapters 15 and 17 give two opposed rakes, long sweeps, a long bowsprit and two square sails below it. The wheel and signal chest stand on the quarterdeck. The angles, mast diameters, stays, spar lengths, wheel, sweeps and oarlock spacing are assumptions. Only the lower masts are shown.",
+    "masts": [
+      {"at": 10.16, "rake": -0.098, "diameter": 0.48},
+      {"at": 19.6, "rake": 0.088, "diameter": 0.43}
+    ],
+    "step": [1.13, 0.22], "mastBreak": 12.35, "shroudPitch": 0.41, "chainPitch": 0.62, "mastTaper": 0.018,
+    "bow": [[23.72, 4.07], [33.75, 7.25]], "bowDiameter": [0.44, 0.2],
+    "yards": [[28.4, 0.19, 7.8], [32.1, 0.16, 6.5]],
+    "wheel": [1.12, 0.76, 0.59], "signals": 4.95,
+    "locks": [7.88, 9.16, 11.35, 12.65, 13.95, 15.25, 16.55, 17.85, 20.56],
+    "sweep": [7.2, 2.2, 0.085, 0.2, 1.18]
+  }
+}

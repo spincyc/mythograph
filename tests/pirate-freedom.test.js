@@ -22,14 +22,14 @@ const tie = (from, to) => facts.entities.relationships.find((r) => r.from_id ===
 
 test("the priest plans to return as Ignacio, but his account ends on the flight to Miami", () => {
   const { geography } = worldOf("pirate-freedom-timeline");
-  assert.equal(geography.archetype, "cycle");
+  assert.equal(geography.archetype, "chronicle");
   for (const loop of geography.cycle.loops) assert.equal(loop.closed, false, `${loop.id} stays open`);
 
   const byId = new Map(geography.events.map((e) => [e.id, e]));
   const inOrder = [...geography.events].sort((a, b) => a.t - b.t);
   assert.deepEqual(inOrder.slice(-2).map((e) => e.id), ["pf-priest-miami", "pf-ignacio-plan"], "nothing is told after the plan");
   assert.match(byId.get("pf-priest-miami").note, /Miami/);
-  assert.match(byId.get("pf-ignacio-plan").note, /^He will/);
+  assert.match(byId.get("pf-ignacio-plan").note, /^Chris plans/);
   for (const id of ["pf-priest-miami", "pf-ignacio-plan"]) assert.match(byId.get(id).locator, /p\. 312/);
 
   // The way back into the past is his plan: whatever leads out of it is an inference.
@@ -48,7 +48,10 @@ test("the timeline shows the events its sources choose, in the order in which Ch
   const { geography } = w;
   assert.deepEqual(new Set(geography.events.map((e) => e.id)), new Set(facts.sheets[w.id].scope.event_ids));
   for (const e of geography.events) {
-    assert.equal(e.locator, facts.byId.events.get(e.id).locator, e.id);
+    const fact = facts.byId.events.get(e.id);
+    assert.equal(e.locator, fact.locator, e.id);
+    const scene = facts.byId.scenes.get(fact.scene_id);
+    if (scene.unit.startsWith("ch")) assert.equal(e.chapter, "Ch. " + Number(scene.unit.slice(2)), e.id);
   }
   const lived = [...geography.events].sort((a, b) => a.t - b.t).map((e) => facts.byId.events.get(e.id).story_order);
   assert.deepEqual(lived, [...lived].sort((a, b) => a - b));
@@ -59,6 +62,24 @@ test("the timeline shows the events its sources choose, in the order in which Ch
 
   const names = new Set(geography.events.map((e) => e.name));
   for (const r of w.books[0].routes) for (const stop of r.stops) assert.ok(names.has(stop), `${r.name}: ${stop}`);
+});
+
+test("the five eras count scenes, and the seizure at sea precedes the ambush", () => {
+  const { events, links, eras } = worldOf("pirate-freedom-timeline").geography;
+  assert.equal(eras.length, 5);
+  assert.deepEqual(events.map(e => e.t).sort((a, b) => a - b), Array.from({ length: 132 }, (_, i) => i + 1));
+  const escape = events.find(e => e.id === "pf-novia-overboard");
+  const ambush = events.find(e => e.id === "pf-rio-hato");
+  assert.ok(escape.t < ambush.t && escape.readingOrder > ambush.readingOrder);
+  const lesage = facts.byId.itineraries.get("pirate-freedom/lesage");
+  assert.deepEqual(lesage.visits.slice(-2).map(v => v.id), ["lesage/ships", "lesage/rio-hato"]);
+  const echo = links.find(l => l.from === "pf-broken-parley" && l.to === "pf-portobello");
+  assert.match(echo.locator, /Ch. 9, .*Ch. 26,/);
+});
+
+test("the chart, chronicle, ship and company reveal new detail at each scale and with each layer", () => {
+  const checkPlateDepth = require("./plate-depth");
+  for (const w of worlds) checkPlateDepth(w, facts.sheets[w.id]);
 });
 
 test("the map follows Chris from the gate to the altar and to the plane, by real ports", () => {
@@ -109,6 +130,13 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
     r.visits.forEach((v, i) => {
       const fact = told.get(v.id);
       assert.ok(fact, `${r.name}: ${v.id} is told`);
+      if (fact.id === "chris/miami-flight") {
+        assert.equal(fact.place_id, "miami-plane");
+        assert.equal(r.stops[i], "Miami");
+        assert.match(v.label, /plane to Miami/);
+        assert.ok(pf.passages.some(p => p.to === "Miami" && p.break), "the flight has no invented course");
+        return;
+      }
       const here = [fact.place_id, ...(facts.byId.scenes.get(fact.scene_id)?.place_ids || [])].flatMap(around);
       assert.ok(here.includes(r.stops[i]), `${r.name}: ${v.id} happens at ${r.stops[i]}`);
     });
@@ -184,7 +212,7 @@ test("nobody ever sees the second hiding place on the white ship", () => {
   assert.equal(first.visited_in_text, true);
   assert.equal(second.visited_in_text, false);
   assert.match(second.note, /never finds it/);
-  assert.match(ship.books[0].limits, /his own reasoning/);
+  assert.match(ship.books[0].limits, /Chris suspects another hiding place\. Bouton suggests the keel\. Chris agrees but never finds it/);
   const kills = routeOf(ship.id, "Something kills aboard");
   assert.equal(kills.stops.at(-1), second.name, "the answer comes when the ship is gone");
   assert.ok(!kills.stops.includes(first.name));
@@ -199,11 +227,11 @@ test("the Pirate Freedom generators take their facts from the sources only", () 
   }
 });
 
-test("all Pirate Freedom sheets are live and hold to standard 3", () => {
+test("all Pirate Freedom sheets are live and hold to standard 4", () => {
   assert.equal(worlds.length, ids.length);
   for (const w of worlds) {
     assert.equal(w.title, "Pirate Freedom");
-    assert.equal(w.geography.standard, 3, w.id);
+    assert.equal(w.geography.standard, 4, w.id);
     assert.equal(fs.readFileSync(path.join(ROOT, "data", w.id, "STAGE"), "utf8").trim(), "live", w.id);
     assert.deepEqual(review(w).filter((f) => f.level === "must"), [], `${w.id} has nothing that must be fixed`);
     for (const r of w.books[0].routes) assert.ok(r.note, `${w.id}: “${r.name}” says what it is about`);

@@ -1,5 +1,5 @@
 [
-  { "from": "Havana", "to": "Our Lady of Bethlehem", "mode": "land", "via": [[676.7,233.5]] },
+  { "from": "Havana", "to": "Our Lady of Bethlehem", "mode": "land", "via": [[673.6,245.9]] },
   {
     "from": "Havana",
     "to": "Veracruz",
@@ -11,109 +11,158 @@
     "from": "Havana",
     "to": "Veracruz",
     "mode": "sea",
-    "via": [[627.1,209.1], [532.3,218.6], [386.5,249], [262.5,309.9], [196.9,347.9]]
+    "via": [[635.2,227.6], [546.6,236.4], [410.2,264.9], [294.3,321.8], [232.9,357.3]]
   },
   {
     "from": "Where Burt takes the Santa Charita",
     "to": "Port Royal",
-    "mode": "sea",
-    "via": [
-      [1101,281.3], [1046,301.1], [1005.9,315.6], [984,324.3], [968.3,338.8], [949,357], [930.8,376], [918,395],
-      [907.1,413.3], [895.1,428.1], [880.1,433]
-    ]
+    "break": "Chris gives no position for the boarding or course to Port Royal."
   },
   {
     "from": "Port Royal",
     "to": "Tortuga",
     "mode": "sea",
     "via": [
-      [879,443.3], [892.9,447.1], [910,444.1], [926,432.3], [937,415.2], [945,398.1], [954.8,383.2], [969.1,367.3],
-      [982.9,352.1], [993.9,343.3], [1003.3,339.9]
+      [870.8,446.6], [883.8,450.1], [899.8,447.3], [914.8,436.3], [925,420.3], [932.5,404.3], [941.7,390.4],
+      [955,375.5], [968,361.2], [978.2,353.1], [991.1,356.6]
     ]
   },
-  { "from": "Buccaneer coast of Hispaniola", "to": "Valentin’s cave", "mode": "land", "via": [[1055.9,363.1]] },
-  { "from": "Tortuga", "to": "Buccaneer coast of Hispaniola", "mode": "sea", "via": [[1029.9,344.1]] },
+  { "from": "Buccaneer coast of Hispaniola", "to": "Valentin’s cave", "mode": "land", "via": [[1025.7,370.3]] },
+  { "from": "Tortuga", "to": "Buccaneer coast of Hispaniola", "mode": "sea", "via": [[999,357.3], [1011.6,357.7]] },
   {
     "from": "Tortuga",
     "to": "Valentin’s cave",
-    "mode": "sea",
     "directed": true,
-    "via": [[1035.4,342.2], [1051.8,355.5]]
+    "via": [[999,357.3], [1011.6,357.7], [1025.2,365.2]]
   },
-  { "from": "Buccaneer coast of Hispaniola", "to": "Parley on Hispaniola", "mode": "land", "via": [[1042,362.7]] },
-  { "from": "Parley on Hispaniola", "to": "Tortuga", "mode": "sea", "via": [[1025.9,348.1]] },
+  { "from": "Buccaneer coast of Hispaniola", "to": "Parley on Hispaniola", "mode": "land", "via": [[1025.2,366]] },
+  {
+    "from": "Parley on Hispaniola",
+    "to": "Tortuga",
+    "mode": "sea",
+    "via": [[1026.6,362.3], [1010.9,356.6], [1000.3,357.3]]
+  },
   {
     "from": "Tortuga",
     "to": "San Domingo",
     "mode": "sea",
     "via": [
-      [1030.3,332.3], [1046.4,338.4], [1074.1,343.7], [1101,336.1], [1145.9,331.2], [1187.1,344.1], [1210.1,374.1],
-      [1206,408.3], [1168.1,427.3]
+      [1012.3,342.8], [1027.3,348.4], [1053.2,353.4], [1078.4,346.3], [1120.3,341.7], [1158.9,353.8],
+      [1180.3,381.9], [1176.6,413.9], [1141.1,431.6]
     ]
   },
   {
     "from": "San Domingo",
     "to": "Fat Virgin Island",
     "mode": "sea",
-    "via": [[1144.8,437.2], [1206.8,442.9], [1276,433.4]]
+    "via": [[1119.3,440.9], [1177.3,446.2], [1242.1,437.3]]
   },
-  { "from": "Vanderhorst’s farm", "to": "Spanish Town (Virgin Gorda)", "mode": "land", "via": [[1325,405.1]] },
+  { "from": "Vanderhorst’s farm", "to": "Spanish Town (Virgin Gorda)", "mode": "land", "via": [[1282.1,410.5]] },
   {
     "from": "Spanish Town (Virgin Gorda)",
     "to": "Waters where the Rosa is taken",
     "mode": "sea",
-    "via": [[1283.3,454.3], [1210.4,477.1]]
+    "via": [[1248.9,456.9], [1180.7,478.2]]
   },
   {
     "from": "Waters where the Rosa is taken",
     "to": "Waters where the Castillo Blanco is taken",
     "mode": "sea",
-    "via": [[1028.1,500]]
+    "via": [[1010.2,499.6]]
   },
   {
     "from": "Waters where the Castillo Blanco is taken",
     "to": "Port Royal",
     "mode": "sea",
-    "via": [[885.9,463.8], [870.6,444.8]]
+    "via": [[877.3,465.8], [863,448]]
   },
-  { "from": "Port Royal", "to": "Morant Point", "mode": "sea", "via": [[878.6,436.5]] },
-  { "from": "Morant Point", "to": "Big Cayemite Island", "mode": "sea", "via": [[922.4,408.7], [949.7,393.5]] },
-  { "from": "Big Cayemite Island", "to": "Tortuga", "mode": "sea", "via": [[995.3,384], [986.2,355.5]] },
-  { "from": "Port Royal", "to": "Long Bay", "mode": "sea", "via": [[884.1,433.4], [895.1,427.7]] },
-  { "from": "Long Bay", "to": "Pearl Islands", "mode": "sea", "via": [[884.1,439.1], [834.9,456.2], [729.2,545.6]] },
+  { "from": "Port Royal", "to": "Morant Point", "mode": "sea", "via": [[870.5,440.2]] },
+  { "from": "Morant Point", "to": "Big Cayemite Island", "mode": "sea", "via": [[911.4,414.2], [936.9,400]] },
+  {
+    "from": "Big Cayemite Island",
+    "to": "Tortuga",
+    "mode": "sea",
+    "via": [[969.3,391.1], [966.3,374.8], [968,358.8], [991.1,356.6]]
+  },
+  { "from": "Port Royal", "to": "Long Bay", "mode": "sea", "via": [[875.6,437.3], [885.8,432]] },
+  {
+    "from": "Long Bay",
+    "to": "Pearl Islands",
+    "mode": "sea",
+    "via": [[882.4,426.7], [882.7,432], [875.6,442.7], [829.5,458.7], [730.7,542.2]]
+  },
   {
     "from": "Pearl Islands",
     "to": "Gulf of Saint Blaise",
     "mode": "sea",
-    "via": [[655.9,676.4], [706.9,707.5], [752.1,718.2], [778,719.7], [791.1,723.5], [798.1,731.5]]
+    "via": [[662.2,664.5], [709.9,693.7], [752.2,703.6], [776.4,705.1], [788.6,708.6], [795.1,716.1]]
   },
   {
     "from": "Portobello",
     "to": "Santa Maria",
     "mode": "land",
-    "via": [[780.9,749], [803.9,752.4], [825.8,761.5], [836,776.4]]
+    "via": [[779.1,732.4], [800.6,735.6], [821,744.2], [830.6,758]]
   },
-  { "from": "Gulf of Saint Blaise", "to": "Portobello", "mode": "land", "via": [[782,737.6]] },
-  { "from": "Maracaibo", "to": "Gulf of Venezuela", "mode": "sea", "names": ["Chris"], "via": [[1051.8,682.5]] },
+  {
+    "from": "Gulf of Saint Blaise",
+    "to": "Portobello",
+    "mode": "land",
+    "via": [[787.4,730.8], [779.8,735.3], [767.8,734.6]]
+  },
+  {
+    "from": "Maracaibo",
+    "to": "Gulf of Venezuela",
+    "mode": "sea",
+    "names": ["Chris", "Chris & His Shipmates"],
+    "via": [[1038.2,688.7], [1038.9,685.9], [1037.2,682.7], [1039.6,678], [1041.3,673.1], [1050.5,664.2]]
+  },
   {
     "from": "Gibraltar",
     "to": "Gulf of Venezuela",
     "mode": "sea",
-    "via": [[1062.8,730], [1057.3,703.4], [1062.8,686.3]]
+    "via": [
+      [1052.8,734.9], [1048.4,730], [1042.3,716.8], [1040.2,696.2], [1038.2,688.7], [1038.9,685.9], [1037.2,682.7],
+      [1039.6,678], [1041.3,673.1], [1050.5,664.2]
+    ]
   },
-  { "from": "Pigeon Island and its fort", "to": "Gibraltar", "mode": "sea", "via": [[1066.4,714.8], [1064.6,737.6]] },
-  { "from": "Curaçao", "to": "Pigeon Island and its fort", "mode": "sea", "via": [[1119.3,629.2], [1077.3,646.3]] },
-  { "from": "Pigeon Island and its fort", "to": "Maracaibo", "mode": "sea", "directed": true, "via": [[1057.9,694]] },
+  {
+    "from": "Pigeon Island and its fort",
+    "to": "Gibraltar",
+    "mode": "sea",
+    "via": [[1037.2,682.7], [1038.9,685.9], [1038.2,688.7], [1040.2,696.2], [1042.3,716.8], [1048.4,730], [1052.8,734.9]]
+  },
+  {
+    "from": "Curaçao",
+    "to": "Pigeon Island and its fort",
+    "mode": "sea",
+    "via": [
+      [1125.1,641.8], [1110.8,633.2], [1095.1,628.3], [1076.4,629.7], [1066.5,638.9], [1050.5,664.2],
+      [1041.3,673.1], [1039.6,678]
+    ]
+  },
+  {
+    "from": "Pigeon Island and its fort",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "directed": true,
+    "via": [[1037.2,682.7], [1038.9,685.9], [1038.2,688.7]]
+  },
   {
     "from": "Maracaibo",
     "to": "Port Royal",
     "mode": "sea",
     "via": [
-      [1062.8,680.6], [1073.7,648.2], [1060.9,614], [999,555.1], [937,507.6], [900.5,475.2], [885.9,463.8],
-      [870.6,444.8]
+      [1038.2,688.7], [1038.9,685.9], [1037.2,682.7], [1039.6,678], [1041.3,673.1], [1050.5,664.2], [1062.7,649.6],
+      [1063.8,634.3], [1056.3,622.6], [1040.9,606.2], [983,551.1], [925,506.7], [890.9,476.4], [877.3,465.8],
+      [863,448]
     ]
   },
-  { "from": "Port Royal", "to": "Pearl Islands", "mode": "sea", "via": [[834.9,456.2], [729.2,545.6]] },
+  {
+    "from": "Port Royal",
+    "to": "Pearl Islands",
+    "mode": "sea",
+    "via": [[859.9,438.8], [829.5,458.7], [730.7,542.2]]
+  },
   {
     "from": "Pacific Approach (Saddle Islands & Callao)",
     "to": "Río Hato",
@@ -124,28 +173,32 @@
     "to": "Puntarenas",
     "mode": "land",
     "directed": true,
-    "names": ["Chris", "Novia"],
-    "via": [[710.9,786.2], [649,774.8], [616.1,750.9], [590.6,735.7]]
+    "names": ["Chris", "Novia", "Chris & His Shipmates"],
+    "via": [[713.6,767.3], [655.7,756.6], [625,734.2], [601.1,720], [594.7,712.5], [588.2,711.8]]
   },
-  { "from": "Puntarenas", "to": "Managua", "mode": "land", "via": [[556,705.3], [535.9,674.8]] },
-  { "from": "Veracruz", "to": "Where Chris’s sloop is lost", "mode": "sea", "via": [[200.5,366.9]] },
   {
-    "from": "Gulf of Gonâve",
-    "to": "Port Royal",
-    "mode": "sea",
-    "via": [[949.7,393.5], [922.4,408.7], [893.2,433.4]]
+    "from": "Puntarenas",
+    "to": "Managua",
+    "mode": "land",
+    "via": [[587.5,711.5], [583.4,706.5], [568.7,691.6], [561.2,672], [554.1,664.5]]
   },
-  { "from": "Gulf of Gonâve", "to": "Tortuga", "mode": "sea", "via": [[993.5,355.5], [995.3,344.1]] },
+  { "from": "Veracruz", "to": "Where Chris’s sloop is lost", "mode": "sea", "via": [[236.4,375.1]] },
+  { "from": "Gulf of Gonâve", "to": "Port Royal", "mode": "sea", "via": [[936.9,400], [911.4,414.2], [884.1,437.3]] },
+  { "from": "Gulf of Gonâve", "to": "Tortuga", "mode": "sea", "via": [[966.3,374.8], [968,358.8], [991.1,356.6]] },
   {
     "from": "Veracruz",
     "to": "Where Burt takes the Santa Charita",
+    "break": "The chart follows the Gulf coast as far as Veracruz. The Atlantic crossing continues on the globe."
+  },
+  {
+    "from": "Curaçao",
+    "to": "Maracaibo",
     "mode": "sea",
     "via": [
-      [233.3,304.2], [368.2,220.5], [532.3,178.7], [663.5,194.7], [747.4,197.7], [838.5,247.1], [947.9,292.8],
-      [1079.2,281.3]
+      [1125.1,641.8], [1110.8,633.2], [1095.1,628.3], [1076.4,629.7], [1066.5,638.9], [1050.5,664.2],
+      [1041.3,673.1], [1039.6,678], [1037.2,682.7], [1038.9,685.9], [1038.2,688.7]
     ]
   },
-  { "from": "Curaçao", "to": "Maracaibo", "mode": "sea", "via": [[1119.3,629.2], [1077.3,646.3], [1060.9,684.4]] },
   {
     "from": "Port Royal",
     "to": "Vanderhorst’s farm",
@@ -154,59 +207,46 @@
     "break": "Nobody tells how she came to the Virgin Islands."
   },
   {
-    "from": "Veracruz",
-    "to": "Coruña",
+    "from": "Tortuga",
+    "to": "Where Chris is marooned",
+    "mode": "sea",
     "directed": true,
-    "break": "The brig keeps company with the galleon Santa Lucía all the way across, slow in light airs and hard pressed in a good wind."
+    "via": [[998.6,357], [1005.1,358.4]]
   },
-  {
-    "from": "Coruña",
-    "to": "Where Burt takes the Santa Charita",
-    "directed": true,
-    "break": "Halfway across, a storm throws the brig about for three days and nights. One man goes overboard, and Chris nearly does."
-  },
-  { "from": "Tortuga", "to": "Where Chris is marooned", "mode": "sea", "directed": true, "via": [[1027.4,347.5]] },
   {
     "from": "Where Chris is marooned",
     "to": "Valentin’s cave",
     "mode": "land",
     "directed": true,
-    "via": [[1050,360.4]]
+    "via": [[1030.7,369.1]]
   },
   {
     "from": "Fat Virgin Island",
     "to": "Vanderhorst’s farm",
     "mode": "land",
     "directed": true,
-    "via": [[1326.2,400.8]]
+    "via": [[1282.7,409.8]]
   },
   {
     "from": "Valentin’s cave",
     "to": "Cow Island",
-    "mode": "sea",
     "directed": true,
-    "via": [
-      [1035.4,349.8], [995.3,332.7], [985.8,337.6], [975.6,346.7], [962.1,360.8], [947.9,372.2], [933,377.5],
-      [911.8,378.3], [880.1,376], [805.7,374.9], [696.4,373.4], [623.4,366.9], [585.2,347.9], [571.3,323.2],
-      [568.7,308], [560.7,301.9], [552.7,308], [551.2,327], [560.7,349.8], [584.1,370.7], [624.9,384.8],
-      [700,389.3], [805.7,390.1], [880.1,390.1], [903.1,390.1], [920.9,392.7], [933,398.8], [942.8,409.1],
-      [953,419.4], [966.9,423.5]
-    ]
+    "break": "Chris plans to look in on western Cuba. He never says whether he saw it before making Cow Island."
   },
-  { "from": "Cow Island", "to": "Calm off Cow Island", "mode": "sea", "directed": true, "via": [[965.6,434.3]] },
+  { "from": "Cow Island", "to": "Calm off Cow Island", "mode": "sea", "directed": true, "via": [[963.2,427.6]] },
   {
     "from": "Calm off Cow Island",
     "to": "Port Royal",
     "mode": "sea",
     "directed": true,
-    "via": [[920.9,459.3], [885.9,463.8], [870.6,444.8]]
+    "via": [[910,461.5], [877.3,465.8], [863,448]]
   },
   {
     "from": "Gulf of Saint Blaise",
     "to": "Saint Blaise Islands",
     "mode": "sea",
     "directed": true,
-    "via": [[797.9,739.3]]
+    "via": [[793.8,729]]
   },
   {
     "from": "Saint Blaise Islands",
@@ -214,9 +254,9 @@
     "mode": "sea",
     "directed": true,
     "via": [
-      [779.1,745.6], [791.9,741], [798.8,729.2], [798.8,714.4], [789.3,697.7], [752.9,667.2], [707.3,621.6],
-      [678.1,566.5], [654.8,517.4], [607,476.4], [561.8,430.4], [534.1,372.6], [534.1,300.4], [510.4,262.3],
-      [441.1,254], [364.6,282.1], [295.3,338.4]
+      [795.1,722.5], [795.8,714], [795.8,700.1], [786.9,684.4], [752.8,656], [710.2,613.3], [683,561.8],
+      [661.1,515.9], [616.5,477.5], [574.2,434.5], [548.3,380.4], [548.3,312.9], [526.1,277.3], [461.4,269.5],
+      [389.8,295.8], [325,348.4]
     ]
   },
   {
@@ -225,8 +265,8 @@
     "mode": "sea",
     "directed": true,
     "via": [
-      [277.1,376.4], [289.8,368.8], [331.8,328.9], [401,283.3], [477.6,271.8], [515.9,296.6], [519.5,361.2],
-      [537.8,423.9], [566.9,467.3]
+      [307.9,384], [319.9,376.9], [359.1,339.6], [423.9,296.9], [495.5,286.2], [531.2,309.3], [534.7,369.8],
+      [551.7,428.4], [579,469]
     ]
   },
   {
@@ -235,8 +275,8 @@
     "mode": "sea",
     "directed": true,
     "via": [
-      [635.1,527.3], [654.1,566.1], [661.7,612.1], [681.8,648.2], [729.2,663.4], [802.1,665.3], [911.5,650.1],
-      [999,617.8], [1051.8,621.6], [1073.7,648.2]
+      [613.4,498.1], [642.7,524.8], [666.6,561.8], [667.6,604.4], [686.4,638.2], [730.7,652.4], [798.9,654.2],
+      [901.1,640], [983,609.8], [1032.4,613.3], [1056.3,622.6], [1063.8,634.3], [1062.7,649.6]
     ]
   },
   {
@@ -250,29 +290,42 @@
     "to": "Saddle Islands",
     "mode": "sea",
     "directed": true,
-    "via": [[179.1,872.3], [164.8,851.5], [154.8,805], [127.2,754.4]]
+    "via": [[186.3,840], [174.4,822.7], [166.1,784], [143.2,742]]
   },
   {
     "from": "Saddle Islands",
     "to": "Pacific Approach (Saddle Islands & Callao)",
     "mode": "sea",
     "directed": true,
-    "via": [[127.1,751.3]]
+    "via": [[143,739.4]]
   },
-  { "from": "Río Hato", "to": "Ambush on the road from Río Hato", "mode": "land", "via": [[724.6,785.1]] },
+  { "from": "Río Hato", "to": "Ambush on the road from Río Hato", "mode": "land", "via": [[743.3,767.4]] },
+  {
+    "from": "Port Royal",
+    "to": "Río Hato",
+    "directed": true,
+    "names": ["Lesage"],
+    "break": "Lesage says he hurried after the fleet. How he reached the Pacific is never told."
+  },
   {
     "from": "Managua",
     "to": "Mexico City",
     "mode": "land",
     "directed": true,
-    "via": [[488.5,602.6], [422.9,576], [350,539.9], [277.1,492.4], [204.2,467.6], [138.5,444.8], [98.4,395.4]]
+    "via": [[505.7,589.5], [444.3,570.7], [376.1,536.9], [307.9,492.4], [239.8,469.3], [178.4,448], [140.9,401.8]]
   },
-  { "from": "Mexico City", "to": "Veracruz", "mode": "land", "directed": true, "via": [[94.8,355.5], [131.2,361.2]] },
+  {
+    "from": "Mexico City",
+    "to": "Veracruz",
+    "mode": "land",
+    "directed": true,
+    "via": [[137.5,364.4], [171.6,369.8]]
+  },
   {
     "from": "Where Chris’s sloop is lost",
     "to": "Miami",
     "directed": true,
-    "names": ["Chris"],
+    "names": ["Chris", "Chris & His Shipmates"],
     "break": "He says that there is no time left to tell of those years."
   },
   {
@@ -288,7 +341,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Novia"],
-    "via": [[1144.8,437.2], [1206.8,442.9], [1276,433.4]]
+    "via": [[1119.3,440.9], [1177.3,446.2], [1242.1,437.3]]
   },
   {
     "from": "Spanish Town (Virgin Gorda)",
@@ -296,7 +349,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Novia"],
-    "via": [[1283.3,454.3], [1210.4,477.1], [1130.2,484.8], [1028.1,500]]
+    "via": [[1248.9,456.9], [1180.7,478.2], [1105.7,485.3], [1010.2,499.6]]
   },
   {
     "from": "Pearl Islands",
@@ -304,15 +357,15 @@
     "mode": "sea",
     "directed": true,
     "names": ["Novia", "Azuka"],
-    "via": [[663.5,688.2], [721.9,718.6], [751,731.9]]
+    "via": [[669.3,675.6], [723.9,704], [751.1,716.4]]
   },
-  { "from": "Santa Maria", "to": "Gulf of Saint Blaise", "mode": "land", "directed": true, "via": [[813,771.8]] },
+  { "from": "Santa Maria", "to": "Gulf of Saint Blaise", "mode": "land", "directed": true, "via": [[809.1,753.8]] },
   {
     "from": "Saint Blaise Islands",
     "to": "Honduras coast",
     "mode": "sea",
     "directed": true,
-    "via": [[743.7,695.8], [678.1,634.9], [645.3,543.7]]
+    "via": [[744.3,682.7], [683,625.8], [665.9,540.4], [648.9,509.2], [619.9,498.8]]
   },
   {
     "from": "Honduras coast",
@@ -320,7 +373,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Novia"],
-    "via": [[663.5,528.5], [707.3,612.1], [802.1,652], [911.5,648.2], [1006.3,614], [1064.6,622.8], [1081,646.3]]
+    "via": [[669.3,526.2], [710.2,604.4], [798.9,641.8], [901.1,638.2], [989.8,606.2], [1044.3,614.4], [1059.7,636.4]]
   },
   {
     "from": "Pigeon Island and its fort",
@@ -335,7 +388,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Capt. Burt"],
-    "via": [[1064.6,340.3], [1112,340.3], [1174,376.4], [1184.9,437.2]]
+    "via": [[1044.3,350.2], [1088.6,350.2], [1146.6,384], [1156.8,440.9]]
   },
   {
     "from": "Waters where the Rosa is taken",
@@ -343,21 +396,24 @@
     "mode": "sea",
     "directed": true,
     "names": ["Capt. Burt"],
-    "via": [[1028.1,498.1], [911.5,494.3], [849.5,503.8], [776.6,539.9], [681.8,598.8]]
+    "via": [[1010.2,497.8], [901.1,494.2], [843.2,503.1], [775,536.9], [686.4,592]]
   },
   {
     "from": "Gulf of Saint Blaise",
     "to": "Honduras coast",
     "mode": "sea",
     "directed": true,
-    "via": [[743.7,695.8], [678.1,634.9], [645.3,543.7]]
+    "via": [[786.9,723.6], [744.3,682.7], [683,625.8], [665.9,540.4], [648.9,509.2], [619.9,498.8]]
   },
   {
     "from": "Honduras coast",
     "to": "Curaçao",
     "mode": "sea",
     "directed": true,
-    "via": [[663.5,528.5], [707.3,612.1], [802.1,652], [911.5,648.2], [1020.8,617.8], [1115.6,621.6]]
+    "via": [
+      [618.2,498.8], [669.3,526.2], [700,604.4], [798.9,641.8], [901.1,638.2], [1003.4,609.8], [1092.1,613.3],
+      [1126.1,620.4], [1130.6,629.3]
+    ]
   },
   {
     "from": "Port Royal",
@@ -372,26 +428,19 @@
     "break": "Burt knows by what road the mules will take the gold from Panama. He leads half of the crews up from Río Hato to lie in wait."
   },
   {
-    "from": "Port Royal",
-    "to": "Ambush on the road from Río Hato",
-    "directed": true,
-    "names": ["Lesage"],
-    "break": "Nobody but Lesage tells how he came here, and he is lying about his errand."
-  },
-  {
     "from": "Waters where the Rosa is taken",
     "to": "Cow Island",
     "mode": "sea",
     "directed": true,
     "names": ["Azuka"],
-    "via": [[1057.3,471.4]]
+    "via": [[1037.5,472.9]]
   },
   {
     "from": "Cow Island",
     "to": "Pearl Islands",
     "mode": "sea",
     "directed": true,
-    "via": [[940.6,460], [864.1,494.3], [776.6,539.9], [681.8,598.8]]
+    "via": [[928.4,462.2], [856.8,494.2], [775,536.9], [686.4,592]]
   },
   {
     "from": "Portobello",
@@ -399,7 +448,7 @@
     "mode": "land",
     "directed": true,
     "names": ["Azuka"],
-    "via": [[780.9,749], [803.9,752.4], [825.8,761.5], [836,776.4]]
+    "via": [[779.1,732.4], [800.6,735.6], [821,744.2], [830.6,758]]
   },
   {
     "from": "Santa Maria",
@@ -421,7 +470,40 @@
     "mode": "sea",
     "directed": true,
     "names": ["Novia"],
-    "via": [[979.9,388.8]]
+    "via": [[991.1,356.6], [969.7,358], [945.8,375.1], [928.8,400.4], [923.6,417.1]]
+  },
+  {
+    "from": "Veracruz",
+    "to": "Windward Passage",
+    "mode": "sea",
+    "directed": true,
+    "names": ["Chris", "Chris & His Shipmates"],
+    "via": [
+      [266.7,317.2], [393.2,238.2], [510.5,270.2], [558.2,302.2], [574.9,348.1], [596,357.3], [631.8,375.1],
+      [700,369.1], [802.3,382.6], [871.8,383.6], [901.5,385.8], [921.3,385.1], [935.2,380.1]
+    ]
+  },
+  {
+    "from": "Coruña",
+    "to": "Atlantic Ocean",
+    "mode": "sea",
+    "names": ["Chris", "Chris & His Shipmates"],
+    "via": [[290.3,625.7], [278.4,630.4], [265.1,639.2]]
+  },
+  {
+    "from": "Atlantic Ocean",
+    "to": "Where Burt takes the Santa Charita",
+    "mode": "sea",
+    "directed": true,
+    "names": ["Chris", "Chris & His Shipmates"],
+    "via": [[230.2,652.4], [212,657]]
+  },
+  {
+    "from": "Windward Passage",
+    "to": "Atlantic Ocean",
+    "directed": true,
+    "names": ["Chris", "Chris & His Shipmates"],
+    "break": "Chris describes the navigation lesson and the crossing without plotting the course between them."
   },
   {
     "from": "Tortuga",
@@ -430,9 +512,9 @@
     "directed": true,
     "names": ["What really happened here"],
     "via": [
-      [1003.3,339.9], [993.9,343.3], [982.9,352.1], [969.1,367.3], [954.8,383.2], [945,398.1], [937,415.2],
-      [926,432.3], [910,444.1], [900.5,463.8], [834.9,456.2], [729.2,545.6], [655.9,676.4], [706.9,707.5],
-      [752.1,718.2], [778,719.7], [791.1,723.5], [798.1,731.5], [782,737.6]
+      [991.1,356.6], [978.2,353.1], [968,361.2], [955,375.5], [941.7,390.4], [932.5,404.3], [925,420.3],
+      [914.8,436.3], [899.8,447.3], [890.9,465.8], [829.5,458.7], [730.7,542.2], [662.2,664.5], [709.9,693.7],
+      [752.2,703.6], [776.4,705.1], [788.6,708.6], [795.1,716.1], [777,720.7], [762,721.8]
     ]
   },
   {
@@ -441,7 +523,7 @@
     "mode": "land",
     "directed": true,
     "names": ["What really happened here"],
-    "via": [[780.9,749], [803.9,752.4], [825.8,761.5], [836,776.4]]
+    "via": [[779.1,732.4], [800.6,735.6], [821,744.2], [830.6,758]]
   },
   {
     "from": "Santa Maria",
@@ -456,6 +538,6 @@
     "mode": "sea",
     "directed": true,
     "names": ["What really happened here"],
-    "via": [[1069.2,679.6]]
+    "via": [[1050.5,664.2], [1041.3,673.1], [1039.6,678]]
   }
 ]

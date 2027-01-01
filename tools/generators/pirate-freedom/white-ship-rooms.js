@@ -1,1190 +1,271 @@
-// Clean museum-print architectural interiors of the Castillo Blanco (standard: 3):
-// quarterdeck balustrade & wheel, stern Back cabin, false-wall first hiding place,
-// Guzmans' cabin with hinged cabinet, main waist & stowed galley sweeps, sail locker,
-// deep main hold with stanchion, companion ladders & doorways, brick-hatched galley
-// hearth, forecastle hammocks, iron-strapped guarded door, and dashed keel-space void.
-// Uses style-native tintless cutaway/interior fills so Folio, Blueprint, and Ink all render
-// with crisp architectural hierarchy and high-contrast typography.
-// Strictly reference-only: ZERO cartoon figures, ZERO K.belongs(), ZERO resting highlights.
+// Accommodation, deck plan and body sections of the Castillo Blanco.
 "use strict";
+const { section } = require("../../kit/section");
+const { circle, ellipse, limb, lerp } = require("../../kit/paths");
+const { paper, sample, box, through, h, r, rig } = require("./white-ship-hull");
 
-const K = require("../../kit/shapes");
-const P = require("../../kit/paths");
-const H = require("./white-ship-hull");
-const { times, group, shape, line, box: rectBox, ring } = K;
-const { facet, pen, strokes, joined } = P;
-const { L, PAL, mix, flat, MAIN, FORE, at } = H;
-
-const WALL = 334,
-  FALSE = 414,
-  FRONT = 542;
-
-const bars = (pairs, w, tint) =>
-  facet(
-    joined(
-      pairs.map(([a, b]) => {
-        const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-        const nx = (-(b[1] - a[1]) / l) * (w / 2);
-        const ny = ((b[0] - a[0]) / l) * (w / 2);
-        return [
-          [a[0] + nx, a[1] + ny],
-          [b[0] + nx, b[1] + ny],
-          [b[0] - nx, b[1] - ny],
-          [a[0] - nx, a[1] - ny],
-        ];
-      }),
-    ),
-    tint,
-    false,
-  );
-
-// ---- Clean architectural furnishings ----
-function lantern(x, y) {
-  return group(
-    strokes(
-      [
-        [
-          [x - 3, y - 13],
-          [x, y - 17],
-        ],
-        [
-          [x + 3, y - 13],
-          [x, y - 17],
-        ],
-      ],
-      0.9,
-    ),
-    shape(rectBox(x - 4, y - 13, 8, 12.5), "metal", PAL.brass, null),
-    shape(rectBox(x - 2.4, y - 10.8, 4.8, 8.2), "glass", "#fff4c6", null),
-  );
-}
-
-function cask(x, y, w, h) {
-  return group(
-    shape(
-      [
-        [x - w * 0.42, y],
-        [x - w * 0.5, y - h / 2],
-        [x - w * 0.42, y - h],
-        [x + w * 0.42, y - h],
-        [x + w * 0.5, y - h / 2],
-        [x + w * 0.42, y],
-      ],
-      "masonry",
-      PAL.oakMid,
-      null,
-    ),
-    bars(
-      [0.22, 0.78].map((t) => [
-        [x - w * 0.46, y - h * t],
-        [x + w * 0.46, y - h * t],
-      ]),
-      1.8,
-      PAL.ironDk,
-    ),
-    strokes(
-      [-0.2, 0.04, 0.24].map((t) => [
-        [x + w * t, y - 2],
-        [x + w * t * 1.12, y - h + 2],
-      ]),
-      0.7,
-    ),
-  );
-}
-
-function chest(x, y, w, h, tint = PAL.oakMid) {
-  return group(
-    shape(rectBox(x, y - h, w, h), "masonry", tint, null),
-    facet(rectBox(x, y - h, w, h * 0.34), PAL.oakLit, false),
-    flat(
-      [
-        [x, y - h * 0.66],
-        [x + w, y - h * 0.66],
-      ],
-      1.0,
-    ),
-    shape(rectBox(x + w / 2 - 1.6, y - h * 0.72, 3.2, 3.8), "metal", PAL.brass, null),
-  );
-}
-
-function chair(x, y, s) {
-  return group(
-    [
-      [0, -42, 1.4, 0],
-      [1, -21, 1.2, 0],
-      [15, -21, 15.4, 0],
-    ].map(([a, b, c, d]) =>
-      flat(
-        [
-          [x + a * s, y + b],
-          [x + c * s, y + d],
-        ],
-        2.2,
-        PAL.oakDk,
-      ),
-    ),
-    shape(
-      [
-        [x - s, y - 23],
-        [x + 17 * s, y - 23],
-        [x + 17 * s, y - 20],
-        [x - s, y - 20],
-      ],
-      "masonry",
-      PAL.oakMid,
-      null,
-    ),
-    flat(
-      [
-        [x - s * 0.5, y - 41],
-        [x + s * 1.2, y - 28],
-      ],
-      3.6,
-      PAL.oakDk,
-    ),
-  );
-}
-
-function bunk(x, y, w, cloth, away = false) {
-  return group(
-    shape(rectBox(x, y - 3.5, w, 5), "masonry", PAL.oakMid, null),
-    shape(
-      [
-        [x + 2, y - 3.5],
-        [x + 3, y - 10],
-        [x + 14, y - 11.4],
-        [x + w - 4, y - 9],
-        [x + w - 1, y - 3.5],
-      ],
-      "masonry",
-      cloth,
-      null,
-    ),
-    facet(
-      [
-        [3, 8],
-        [4, 13.5],
-        [16, 14],
-        [17, 8],
-      ].map(([a, b]) => [away ? x + w - a : x + a, y - b]),
-      PAL.canvas,
-      false,
-    ),
-  );
-}
-
-function goldBag(x, y, w, h) {
-  const p = (u, v) => [x + u * w, y - v * h];
-  return group(
-    shape([p(-0.4, 0), p(-0.48, 0.32), p(-0.32, 0.66), p(-0.12, 0.8), p(0.12, 0.8), p(0.34, 0.64), p(0.48, 0.3), p(0.4, 0)], "masonry", PAL.oakMid, null),
-    shape([p(-0.12, 0.78), p(-0.22, 0.98), p(0, 0.92), p(0.22, 0.98), p(0.12, 0.78)], "masonry", PAL.oakLit, null),
-    flat([p(-0.15, 0.79), p(0.15, 0.79)], 1.6, PAL.brass),
-  );
-}
-
-function bottle(x, y) {
-  return shape(
-    [
-      [x - 2.6, y],
-      [x - 2.6, y - 8.5],
-      [x - 1.1, y - 12],
-      [x - 1.1, y - 16.5],
-      [x + 1.1, y - 16.5],
-      [x + 1.1, y - 12],
-      [x + 2.6, y - 8.5],
-      [x + 2.6, y],
-    ],
-    "glass",
-    "#9ab8a4",
-    null,
-  );
-}
-
-// ---- Quarterdeck balustrade, relocated signal chest (clear of x=374!), steering wheel ----
-function quarterdeck() {
-  const y = L.quarter,
-    top = y - 30,
-    posts = times(15, (i) => 104 + i * 31.4).filter((x) => x < 450 || x > 490),
-    [wx, wy] = [472, y - 24];
-  // Relocated cleanly aft (x=264..298) so x=371 between posts 355 & 387 is unobstructed!
-  const chestAt = 264;
-  const wheel = group(
-    shape(
-      [
-        [wx - 6.5, y],
-        [wx - 3.8, wy],
-        [wx + 3.8, wy],
-        [wx + 6.5, y],
-      ],
-      "masonry",
-      PAL.oakMid,
-      null,
-    ),
-    strokes(
-      times(8, (i) => {
-        const a = (i * Math.PI) / 4 + 0.2;
-        return [
-          [wx - Math.cos(a) * 1, wy - Math.sin(a)],
-          [wx + Math.cos(a) * 23, wy + Math.sin(a) * 23],
-        ];
-      }),
-      2.0,
-    ),
-    pen(ring(wx, wy, 15.8, 15.8, 20).concat([[wx + 15.8, wy]]), 3.0, { tint: PAL.oakDk, press: [1, 1] }),
-    pen(ring(wx, wy, 15.8, 15.8, 20).concat([[wx + 15.8, wy]]), 1.0, { tint: PAL.brass, press: [1, 1] }),
-    shape(ring(wx, wy, 3.8, 3.8, 10), "metal", PAL.brass, null),
-  );
-  return group(
-    posts.map((x) => shape(rectBox(x - 1.3, top, 2.6, 30), "cutaway", null, null)),
-    shape(
-      [
-        [84, top - 4],
-        [450, top - 2],
-        [450, top + 2],
-        [85, top + 1],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    shape(
-      [
-        [490, top - 2],
-        [554, top - 2],
-        [554, top + 2],
-        [490, top + 2],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    shape(
-      [
-        [74, y - 44],
-        [86, y - 44],
-        [96, y],
-        [88, y],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    chest(chestAt, y, 34, 17, PAL.oakMid),
-    wheel,
-  );
-}
-
-// ---- Stern Back cabin, concealed false-wall compartment, and Guzmans' cabin ----
-const beams = (x0, x1, y, h, step = 28) =>
-  times(Math.floor((x1 - x0) / step), (i) => shape(rectBox(x0 + 8 + i * step, y, 12, h), "masonry", PAL.oakMid, null));
-
-function backCabin() {
-  const top = 414,
-    floor = L.sole;
-  const pane = (x) => {
-    const k = 0.28,
-      a = [x, 426],
-      b = [x + 13, 426],
-      c = [x + 13 + 38 * k, 464],
-      d = [x + 38 * k, 464];
-    const m = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-    return group(
-      shape(
-        [
-          [a[0] - 2.2, a[1] - 2.4],
-          [b[0] + 2, b[1] - 2.4],
-          [c[0] + 2.8, c[1] + 2.4],
-          [d[0] - 1.5, d[1] + 2.4],
-        ],
-        "masonry",
-        PAL.oakDk,
-        null,
-      ),
-      shape([a, b, c, d], "glass", PAL.glass, null),
-      bars(
-        [
-          [m(a, d, 0.5), m(b, c, 0.5)],
-          [m(a, b, 0.5), m(d, c, 0.5)],
-        ],
-        1.4,
-        PAL.oakDk,
-      ),
-    );
+function rooms(d) {
+  const { line, shape, body, deck, sole, quarter, close, fine, point, name, tag, measure } = d;
+  const [a,b] = r.wall, wall = r.bulkhead, [, shallow,, high] = r.cabinet;
+  const [ww, wh, sill] = r.window;
+  const outline = pts => d.pen(pts, "assumed", { closed: true });
+  for (const x of r.windows) {
+    const z = sole(x) + sill;
+    shape(box(x - ww / 2, z, ww, wh), 0.8, { fill: "water" });
+    line([[x, z], [x, z + wh]], 0.53);
+    line([[x - ww / 2, z + wh / 2], [x + ww / 2, z + wh / 2]], 0.46);
+    shape(box(x - ww / 2 - h.lining, z - h.lining, ww + 2 * h.lining, h.lining), 0.3, close);
+  }
+  for (const [x] of r.bunks) {
+    const z = sole(x);
+    for (const climb of [r.bunk[2], r.bunk[2] + r.bunk[1]]) {
+      shape(box(x, z + climb, r.bunk[0], h.plank), 0.52);
+      shape(box(x, z + climb + h.plank, r.bunk[0], h.plank), 0.32, close);
+    }
+    for (const u of [x, x + r.bunk[0] - h.lining])
+      shape(box(u, z, h.lining, r.bunk[1] + r.bunk[2] + h.plank), 0.45);
+  }
+  const [tx,, length,, height] = r.table;
+  const tz = sole(tx);
+  body(box(tx, tz + height, length, h.lining), { sw: 0.58 }, "plank");
+  for (const x of [tx, tx + length - h.lining]) shape(box(x, tz, h.lining, height), 0.48);
+  for (const [x, side] of [[a,-1], [b,1]]) {
+    const z = sole(x);
+    body(box(x, z, -side * wall, r.quarterRise - h.deck), { sw: 1 });
+    shape(box(x, z, side * shallow, high), 0.63);
+    shape(box(x, z + high - h.lining, side * shallow, h.lining), 0.35, close);
+    const pin = z + high * 0.72;
+    shape(box(x, pin, side * shallow / 2, h.pin), 0.43, close);
+    if (side < 0) {
+      d.pen([[x - shallow / 2, pin + r.pegTravel], [x, pin + r.pegTravel]], "hidden", { ...fine, dash: [0.6,0.5] });
+      tag("peg", point(x - 0.42, pin + 0.14), 2.65, { ...fine, anchor: "end" });
+      line([[x - 0.39, pin + 0.11], [x - shallow / 2, pin + h.pin]], 0.27, fine);
+    }
+  }
+  d.dimension([a + wall, sole(a)], [b - wall, sole(b)], -13, measure(b - a - 2 * wall), { ...close, size: 5.9 });
+  d.dimension([b + shallow, sole(b)], [b + shallow, quarter(b) - h.deck - h.beamThickness], 7,
+    measure(r.quarterRise - h.deck - h.beamThickness), { ...fine, size: 3 });
+  body(box(r.cabinEnd - wall, sole(r.cabinEnd), wall, r.quarterRise - h.deck), { sw: 1.2 });
+  const ladder = (from, to) => {
+    const n = Math.round((from[1] - to[1]) / r.tread);
+    shape(limb([from,to], h.plank), 0.62);
+    for (const [x, z] of sample(0, 1, n, t => lerp(from,to,t))) {
+      shape(box(x - h.plank, z, h.plank * 2, h.lining), 0.45);
+      shape(circle(x, z + h.lining / 2, h.pin / 2, 8), 0.28, fine);
+    }
   };
-  return group(
-    shape(
-      [
-        [94, 408],
-        [WALL, 408],
-        [WALL, floor],
-        [126, floor],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    strokes(
-      times(9, (i) => [
-        [176 + i * 17, top],
-        [176 + i * 17, floor],
-      ]),
-      0.55,
-      PAL.oakMid,
-    ),
-    shape(
-      [
-        [94, 408],
-        [146, 408],
-        [178, floor],
-        [126, floor],
-      ],
-      "masonry",
-      PAL.oakLit,
-      "horizontal",
-    ),
-    pane(108),
-    pane(130),
-    bunk(256, 474, 58, "#a8baa0", true),
-    bunk(256, 510, 58, "#cbb88a", true),
-    flat(
-      [
-        [255, 444],
-        [255, floor],
-      ],
-      2.6,
-      PAL.oakDk,
-    ),
-    shape(rectBox(WALL - 15, 424, 15, floor - 424), "masonry", PAL.oakMid, null),
-    flat(
-      [
-        [WALL - 7.5, 428],
-        [WALL - 7.5, floor - 4],
-      ],
-      0.9,
-    ),
-    chair(164, floor, -1),
-    chair(260, floor, 1),
-    shape(rectBox(194, 496, 50, 4), "masonry", PAL.oakDk, null),
-    bars(
-      [
-        [
-          [200, 500],
-          [236, floor],
-        ],
-        [
-          [238, 500],
-          [202, floor],
-        ],
-      ],
-      2.4,
-      PAL.oakDk,
-    ),
-    shape(rectBox(215, 487, 3, 9), "masonry", PAL.canvas, null),
-    bottle(232, 496),
-  );
+  ladder([r.cabinEnd, quarter(r.cabinEnd)], [r.cabinEnd + r.ladder, deck(r.cabinEnd + r.ladder)]);
+  ladder([r.hatch[1], deck(r.hatch[1])], [r.hatch[1] - r.ladder, r.holdFloor]);
+  const [x, z, rad] = rig.wheel, axle = quarter(x) + z;
+  // Seen edge-on in the fore-and-aft section.
+  shape(box(x - h.plank, quarter(x), h.plank, z), 0.76);
+  shape(box(x, axle - rad, h.plank, rad * 2), 0.8);
+  for (const s of [-1, 1]) {
+    shape(box(x + h.pin / 2, axle + s * rad, h.pin, s * 0.11), 0.55, close);
+    line([[x, axle], [x + h.plank, axle + s * rad]], 0.35, fine);
+  }
+  shape(box(x - h.frame, axle - h.plank, h.frame * 2, h.plank * 2), 0.61, { fill: "pale" });
+  shape(box(rig.signals, quarter(rig.signals), r.chest[0], r.chest[2]), 0.7);
+  for (const u of [0.15,0.85])
+    shape(box(rig.signals + u * r.chest[0], quarter(rig.signals), h.pin, r.chest[2]), 0.31, close);
+
+  // The spatial relation of these rooms to the main deck is known. Their
+  // projections on the far side of the hold are assumptions throughout.
+  const { shelf, locker, store, galley, doorPost, timber } = r;
+  for (const [a,b] of [locker,store,galley]) {
+    const top = a < r.cabinEnd ? sole(a) : deck(a);
+    outline(box(a, shelf, b - a, top - shelf - h.beamThickness - h.deck));
+  }
+  for (const off of [0,1]) {
+    const z = shelf + off * h.frame;
+    line([[locker[0],z],[locker[1],z]], 0.45, close);
+    for (let i = 0; i < 6 - off; i++) {
+      const u = locker[0] + h.frame * (i + 1) + off * 0.1;
+      shape(ellipse(u,z + 0.086,0.094,0.086), 0.36, close);
+      line(sample(0, 7, 14, t => [u + t * 0.01 * Math.cos(t), z + 0.086 + t * 0.01 * Math.sin(t)]), 0.22, fine);
+    }
+  }
+  d.pen(box(doorPost, shelf, r.door, r.quarterRise - h.deck - h.beamThickness), "assumed", {closed:true,sw:0.72});
+  for (const t of [0.25,0.5,0.75]) {
+    const u = doorPost + r.door*t;
+    line([[u,shelf],[u,shelf+r.quarterRise-h.deck-h.beamThickness]],0.26, fine);
+  }
+
+  for (const z of [shelf + 0.26, shelf + 1.42])
+    shape(box(doorPost, z, r.door * 0.62, h.pin), 0.3, close);
+  shape(box(timber - h.frame / 2, r.holdFloor, h.frame, deck(timber) - r.holdFloor - h.deck), 0.77);
+  shape(box(timber - h.frame, r.holdFloor - h.plank, 2 * h.frame, h.plank), 0.49);
+  line([[locker[1], r.holdFloor],[store[0], r.holdFloor]], 0.66);
+  const x0 = r.forecastle, x1 = x0 + r.berth;
+  for (const rise of [0, 0.43]) {
+    const sag = t => 2.92 + rise - 1.24 * t * (1 - t);
+    shape([...sample(0,1,14,t => [x0 + r.berth * t, sag(t)]), [x1 - 0.33, 2.52 + rise], [x0 + 0.42, 2.52 + rise]], 0.41, close);
+    for (const u of [x0, x1]) line([[u, sag(0)], [u, deck(u) - h.deck]], 0.37, close);
+  }
+  tag("table", point(tx + length / 2, tz + height + 0.16), 2.8, fine);
+  tag("chest", point(rig.signals + r.chest[0] / 2, quarter(rig.signals) + 0.14), 2.69, fine);
+  tag("rolls", point(locker[0] + 2.1, shelf + 0.23), 3.08, fine);
+  tag("rudder", point(-0.87, 1), 6, { ...close, anchor: "end" });
+  tag("wheel", point(x + 0.38, axle + 0.19), 6.1, { ...close, anchor: "start" });
+  name("castillo-sail-locker", point((locker[0] + locker[1]) / 2, 2.02), 15);
+  d.rule([point(6.81,2.11),point(locker[1],r.shelf+0.54)]);
+  name("castillo-hold", point(12.27, 1.48), 15, { ls: 1.2, onLand: true });
+  name("castillo-galley", point((galley[0] + galley[1]) / 2, 2.23), 15, { onLand: true });
+  name("castillo-forecastle", point(23.64, 2.23), 13.9, { onLand: true });
+  name("castillo-guarded-door", point(17.14, 2.99), 13.5, { anchor: "middle", onLand: true });
+  tag("assumed-door", point(17.87, 1.49), 5.9, { ...close, italic: true });
 }
 
-// Style-native architectural void with crisp cross-hatching & dashed framing (reads clearly in Folio, Blueprint & Ink!)
-function firstHidingPlace() {
-  const [x0, x1, y0, y1] = [WALL + 2, FALSE, 414, L.sole];
-  return group(
-    shape(rectBox(x0, y0, x1 - x0, y1 - y0), "interior", null, "cross"),
-    line(
-      [
-        [x0 + 3, y0 + 3],
-        [x1 - 3, y0 + 3],
-        [x1 - 3, y1 - 3],
-        [x0 + 3, y1 - 3],
-        [x0 + 3, y0 + 3],
-      ],
-      1.3,
-      "thread",
-    ),
-    shape(rectBox(WALL - 2, y0, 4.5, y1 - y0), "foundation", PAL.oakDk, null),
-    shape(rectBox(FALSE - 2, y0, 4.5, y1 - y0), "foundation", PAL.oakDk, null),
-    shape(rectBox(x0 + 2, 452, x1 - x0 - 4, 3.5), "masonry", PAL.oakDk, null),
-    bottle(x0 + 14, 452),
-    bottle(x0 + 24, 452),
-    shape(
-      [
-        [x0 + 4, y1],
-        [x0 + 6, y1 - 8],
-        [x0 + 26, y1 - 10],
-        [x0 + 48, y1 - 7],
-        [x0 + 50, y1],
-      ],
-      "masonry",
-      PAL.canvas,
-      null,
-    ),
-    goldBag(x0 + 56, y1, 20, 22),
-    goldBag(x0 + 66, y1, 16, 17),
-  );
-}
-
-function guzmansCabin() {
-  const floor = L.sole,
-    wx = 486,
-    wy = 428;
-  return group(
-    shape(rectBox(FALSE + 2.5, 414, FRONT - FALSE - 2.5, floor - 414), "cutaway", null, null),
-    strokes(
-      times(7, (i) => [
-        [432 + i * 16, 414],
-        [432 + i * 16, floor],
-      ]),
-      0.55,
-      PAL.oakMid,
-    ),
-    shape(rectBox(wx - 3, wy - 3, 34, 30), "masonry", PAL.oakDk, null),
-    shape(rectBox(wx, wy, 28, 24), "glass", PAL.glass, null),
-    bars(
-      [
-        [
-          [wx + 14, wy],
-          [wx + 14, wy + 24],
-        ],
-        [
-          [wx, wy + 12],
-          [wx + 28, wy + 12],
-        ],
-      ],
-      1.4,
-      PAL.oakDk,
-    ),
-    bunk(474, 488, 66, "#ba9ea8", false),
-    bunk(474, 516, 66, "#9eb2be", false),
-    flat(
-      [
-        [473, 466],
-        [473, floor],
-      ],
-      2.6,
-      PAL.oakDk,
-    ),
-    lantern(462, 456),
-    flat(
-      [
-        [462, 414],
-        [462, 439],
-      ],
-      0.9,
-    ),
-    chest(492, floor, 40, 15, PAL.oakMid),
-  );
-}
-
-function cabinetDoor() {
-  const a = [FALSE + 3, 422],
-    b = [FALSE + 35, 413],
-    c = [FALSE + 35, 544],
-    d = [FALSE + 3, L.sole - 1];
-  const y = (t, v) => a[1] + (b[1] - a[1]) * t + v * (d[1] - a[1] + (c[1] - b[1] - (d[1] - a[1])) * t);
-  const p = (t, v) => [a[0] + (b[0] - a[0]) * t, y(t, v)];
-  return group(
-    shape([b, [b[0] + 6, b[1] + 2.5], [c[0] + 6, c[1] - 3], c], "masonry", PAL.oakDk, null),
-    shape([a, b, c, d], "masonry", PAL.oakMid, null),
-    shape([p(0.12, 0.06), p(0.88, 0.06), p(0.88, 0.94), p(0.12, 0.94)], "masonry", PAL.oakLit, null),
-    flat([p(0.15, 0.16), p(0.86, 0.16)], 2.2),
-    shape(ring(...p(0.36, 0.16), 1.8, 1.8, 8), "metal", PAL.brass, null),
-    shape(ring(...p(0.72, 0.16), 1.8, 1.8, 8), "metal", PAL.brass, null),
-  );
-}
-
-function cabins() {
-  const y = L.quarter,
-    floor = L.sole;
-  return group(
-    backCabin(),
-    firstHidingPlace(),
-    guzmansCabin(),
-    cabinetDoor(),
-    shape(rectBox(88, y + 16, FRONT + 8 - 88, 9), "masonry", PAL.oakDk, null),
-    beams(96, FRONT, y + 15, 10),
-    shape(
-      [
-        [86, y],
-        [560, y],
-        [558, y + 18],
-        [91, y + 18],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    shape(
-      [
-        [82, y],
-        [96, y],
-        [131, floor + 2],
-        [118, floor + 2],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    shape(rectBox(FRONT, y + 18, 8, floor - y - 18), "cutaway", null, null),
-    shape(rectBox(120, floor, FRONT + 8 - 120, 4.5), "foundation", PAL.oakMid, null),
-    shape(
-      [
-        [FRONT + 8, 442],
-        [FRONT + 24, 450],
-        [FRONT + 24, floor + 1],
-        [FRONT + 8, floor],
-      ],
-      "masonry",
-      PAL.oakMid,
-      null,
-    ),
-    shape(ring(FRONT + 20, 496, 1.7, 1.7, 8), "metal", PAL.brass, null),
-  );
-}
-
-function companionSteps() {
-  return group(
-    // Quarterdeck companion stair descending to the main deck waist (x=556..592)
-    line(
-      [
-        [556, L.quarter + 10],
-        [588, 504],
-      ],
-      1.4,
-      "stair",
-    ),
-    times(4, (i) =>
-      shape(
-        [
-          [566 + i * 11, 504 + 8.5 * (3 - i)],
-          [612, 504 + 8.5 * (3 - i)],
-          [612, 540],
-          [566 + i * 11, 540],
-        ],
-        "masonry",
-        mix(PAL.oakLit, PAL.oakMid, (3 - i) * 0.25),
-        null,
-      ),
-    ),
-  );
-}
-
-// ---- Below-deck compartments (style-native interior/cutaway fills + drawn stairs/ladders!) ----
-const plankFloor = (x0, x1, y) =>
-  group(
-    shape(rectBox(x0, y, x1 - x0, 6.5), "foundation", PAL.oakMid, null),
-    line(
-      [
-        [x0, y],
-        [x1, y],
-      ],
-      1.3,
-      "deck",
-    ),
-  );
-
-function sailLocker() {
-  const cloth = [PAL.canvas, PAL.canvasShd, "#e6dec8", "#d2c9b4"];
-  const roll = (x, yy, r, i) =>
-    group(
-      shape(ring(x, yy, r, r, 12), "masonry", cloth[i % 4], null),
-      pen(
-        times(10, (k) => {
-          const a = k * 0.95,
-            q = r * 0.82 * (1 - k / 11);
-          return [x + Math.cos(a) * q, yy + Math.sin(a) * q];
-        }),
-        0.9,
-        { tint: PAL.oakDk, press: [1, 1] },
-      ),
-    );
-  const bolt = (x0, x1, yy, r, i) =>
-    group(
-      shape(
-        [
-          [x0, yy - r],
-          [x1, yy - r + 1],
-          [x1 + r * 0.45, yy],
-          [x1, yy + r - 1],
-          [x0, yy + r],
-          [x0 - r * 0.45, yy],
-        ],
-        "masonry",
-        cloth[i % 4],
-        null,
-      ),
-      strokes(
-        times(3, (k) => {
-          const x = x0 + ((x1 - x0) * (k + 0.6)) / 3.2;
-          return [
-            [x, yy - r],
-            [x + 1.8, yy + r],
-          ];
-        }),
-        1.4,
-      ),
-    );
-  const y = L.locker;
-  return group(
-    shape(rectBox(216, 594, 420, y - 594), "cutaway", null, null),
-    shape(rectBox(234, 618, 160, 4), "masonry", PAL.oakMid, null),
-    bolt(260, 374, 610, 7.2, 0),
-    bolt(268, 356, 598, 5.2, 1),
-    roll(268, y - 9.2, 9, 2),
-    roll(288, y - 8.8, 8.6, 3),
-    bolt(316, 382, y - 8.2, 8, 2),
-    shape(rectBox(396, 592, 7, y - 592), "foundation", PAL.oakDk, null),
-    shape(
-      [
-        [403, 597],
-        [424, 592],
-        [424, y + 4],
-        [403, y],
-      ],
-      "masonry",
-      PAL.oakMid,
-      null,
-    ),
-    bars(
-      [
-        [
-          [404, 608],
-          [420, 605],
-        ],
-        [
-          [404, y - 12],
-          [420, y - 11],
-        ],
-      ],
-      2.2,
-      PAL.ironDk,
-    ),
-    lantern(578, y - 4),
-    // Aft-hold companion stair descending from Sail Locker deck (y=644) down to Hold floor (y=694)
-    line(
-      [
-        [640, y + 4],
-        [672, L.hold],
-      ],
-      1.4,
-      "stair",
-    ),
-  );
-}
-
-function hold() {
-  const y = L.hold,
-    m = (t) => at(MAIN, t);
-  const mastTrunk = shape(
-    [
-      [m(590) - 9.5, 590],
-      [m(590) + 9.5, 590],
-      [m(y) + 9.5, y],
-      [m(y) - 9.5, y],
-    ],
-    "masonry",
-    PAL.spar,
-    "horizontal",
-  );
-  const stanchion = group(
-    shape(rectBox(746, 512, 15, y - 512), "foundation", PAL.oakMid, null),
-    facet(rectBox(746, 512, 4, y - 512), PAL.oakDk, false),
-  );
-  // Main-hatch ladder & forward hold ladder up to galley tween-deck
-  const mainLadder = line(
-    [
-      [730, 508],
-      [698, y],
-    ],
-    1.5,
-    "stair",
-  );
-  const foreLadder = line(
-    [
-      [914, y],
-      [914, 578],
-    ],
-    1.4,
-    "stair",
-  );
-  return group(
-    cask(834, y, 24, 32),
-    cask(864, y, 26, 35),
-    cask(892, y, 22, 30),
-    mastTrunk,
-    mainLadder,
-    foreLadder,
-    stanchion,
-  );
-}
-
-function hatchAndWaist() {
-  const y = 504,
-    m = (t) => at(MAIN, t);
-  return group(
-    shape(
-      [
-        [m(522) - 9.5, 522],
-        [m(522) + 9.5, 522],
-        [m(590) + 9.5, 590],
-        [m(590) - 9.5, 590],
-      ],
-      "masonry",
-      PAL.spar,
-      null,
-    ),
-    // Interior waist bulkhead panel (style-native interior with horizontal hatch — no sky hole in Blueprint!)
-    shape(
-      [
-        [700, H.rail(700) + 3],
-        [850, H.rail(850) + 3],
-        [850, y],
-        [700, y],
-      ],
-      "interior",
-      null,
-      "horizontal",
-    ),
-    shape(
-      [
-        [604, y],
-        [740, y],
-        [740, y + 8],
-        [604, y + 8],
-      ],
-      "masonry",
-      PAL.oakLit,
-      null,
-    ),
-    shape(
-      [
-        [822, y],
-        [1132, H.deck(1132)],
-        [1132, H.deck(1132) + 8],
-        [822, y + 8],
-      ],
-      "masonry",
-      PAL.oakLit,
-      null,
-    ),
-    beams(612, 740, y + 8, 12, 32),
-    shape(rectBox(736, y - 10, 6, 18), "cutaway", null, null),
-    shape(rectBox(818, y - 10, 6, 18), "cutaway", null, null),
-  );
-}
-
-function foreRooms() {
-  const y = L.fore,
-    m = (t) => at(FORE, t),
-    stove = 996,
-    wall = 1062;
-  const hammock = (x0, x1, yy, sag) => {
-    const mid = (x0 + x1) / 2;
-    return group(
-      strokes(
-        [
-          [
-            [x0, yy],
-            [x0 + 12, yy + sag * 0.62],
-          ],
-          [
-            [x1, yy],
-            [x1 - 12, yy + sag * 0.62],
-          ],
-        ],
-        1.1,
-      ),
-      shape(
-        [
-          [x0 + 10, yy + sag * 0.56],
-          [mid, yy + sag * 0.96],
-          [x1 - 10, yy + sag * 0.56],
-          [x1 - 16, yy + sag * 0.92],
-          [mid, yy + sag * 1.32],
-          [x0 + 16, yy + sag * 0.92],
-        ],
-        "masonry",
-        PAL.canvas,
-        null,
-      ),
-    );
+function planView(d) {
+  const { beam, aft, end, plan, close, fine, shape, line, name, tag, body, masts } = d;
+  const opts = { plan: true }, mid = { ...opts, ...close }, tiny = { ...opts, ...fine };
+  const edge = (side, inset = 0) => sample(aft, end, 90, x => [x, side * Math.max(0, beam(x) - inset)]);
+  const hull = [...edge(1), ...edge(-1).reverse()];
+  d.pen(hull, "plan", { ...opts, closed: true, sw: 1.86 });
+  for (const side of [-1, 1]) {
+    for (const w of [h.plank, h.plank + h.frame, h.plank + h.frame + h.lining])
+      d.pen(edge(side, w), "plan", { ...opts, sw: w === h.plank ? 0.75 : 0.48 });
+    const frame = (x, w) => [x, side * (beam(x) - w)];
+    for (let x = aft + h.pitch; x < h.length - h.pitch; x += h.pitch) {
+      const y = x + h.frame;
+      shape([frame(x,h.plank),frame(y,h.plank),frame(y,h.plank + h.frame),frame(x,h.plank + h.frame)], 0.43, { ...opts, fill: "pale" });
+      shape(circle(...frame(x + h.frame / 2, h.plank + h.frame / 2), h.pin / 2, 8), 0.28, tiny);
+    }
+    for (const x of rig.locks) shape(box(x - h.plank, side * beam(x), 2 * h.plank, -side * h.cap), 0.68, { ...opts, fill: "ink" });
+  }
+  // The planks butt against the inner face of the ceiling, clear of the hatch.
+  const inside = x => beam(x) - h.plank - h.frame - h.lining;
+  for (let i = -14; i <= 14; i++) {
+    const y = i * h.frame;
+    for (const [a,b] of Math.abs(y) <= r.halfHatch ? [[r.cabinEnd,r.hatch[0]],[r.hatch[1],h.length]] : [[r.cabinEnd,h.length]]) {
+      const run = sample(a,b,96,x=>[x,y]).filter(([x])=>inside(x) >= Math.abs(y));
+      if (run.length > 1) line([run[0],run.at(-1)], 0.28, { ...opts, opacity: 0.32 });
+    }
+  }
+  for (const [i, m] of masts.entries()) {
+    const width = m.diameter - (d.deck(m.at) - d.step - rig.step[1]) * rig.mastTaper;
+    shape(circle(m.at, 0, width / 2 + h.plank, 18), 0.84, opts);
+    body(circle(m.at, 0, width / 2, 18), { ...opts, sw: 1 });
+    const size = d.caption(i ? "foremast-at-deck" : "mainmast-at-deck", d.cm(width));
+    d.dimension([m.at - width / 2,0], [m.at + width / 2,0], -21, size, { ...tiny, size: 2.7 });
+    tag(i ? "foremast" : "mainmast", plan(m.at, 0.95), 6, close);
+  }
+  const [start, stop] = r.hatch, half = r.halfHatch;
+  shape(box(start, -half, stop - start, half * 2), 1.3, opts);
+  shape(box(start + h.plank, h.plank - half, stop - start - h.plank * 2, 2 * (half - h.plank)), 0.8, opts);
+  for (const x of sample(stop - r.ladder, stop - h.plank, 9, x => x))
+    line([[x,-half + h.plank], [x,half - h.plank]], 0.64, opts);
+  d.dimension([start,half],[stop,half], -13, d.measure(stop - start), { ...mid, size: 6.1 });
+  tag("hatch", plan((start + stop) / 2, -1.38), 14.7,{onLand:true});
+  const [a,b] = r.wall, [hinge, shallow, width] = r.cabinet;
+  const partition = (x,y,w,l) => body(box(x,y,w,l), { ...opts, sw: 0.94 }, "plank");
+  const [wall,s] = [r.bulkhead,r.cabinEnd];
+  const bottom = x => -inside(x);
+  for (const [x, side] of [[a,1],[b,-1]]) {
+    partition(x,r.hall,side * wall,hinge - r.hall);
+    partition(x,hinge + width,side * wall,inside(x) - hinge - width);
+    shape(box(x, hinge, -side * shallow, width), 0.86, opts);
+    shape(box(x - side * shallow, hinge, side * h.pin, width), 0.4, mid);
+    shape(circle(x,hinge,h.pin,12), 0.53, mid);
+    const z = hinge + width * 0.77;
+    shape(box(x - side * shallow / 2, z, side * (shallow / 2 + wall), h.pin), 0.32, tiny);
+    if (side > 0) {
+      d.tag("travel",plan(x+0.37,z+0.14),2.78,fine);
+      d.tag("peg-note",plan(x+0.37,z+0.27),2.72,fine);
+      d.tag("pivot",plan(x+0.41,hinge+0.2),2.81,fine);
+      line([[x,hinge],[x+0.21,hinge+0.21]],0.26,tiny);
+    } else d.tag("catch",plan(x-0.36,z+0.14),2.78,fine);
+    line([[x+side * wall,z],[x+0.13*side,z],[x+0.17*side,z+0.12]],0.22,tiny);
+  }
+  partition(a,r.hall,s - a,-wall);
+  partition(a,r.hall-r.passage,s - a,-wall);
+  partition(a,r.hall - r.passage,-wall,bottom(a) - (r.hall - r.passage));
+  partition(s,bottom(s),-wall,r.hall - r.passage - bottom(s));
+  partition(s,r.hall,-wall,r.doorOffset - r.hall);
+  partition(s,r.doorOffset + r.door,-wall,inside(s) - r.doorOffset - r.door);
+  const door = (x,y,w) => {
+    shape(box(x-w,y,w,h.pin), 0.53, opts);
+    d.pen(sample(0,Math.PI/2,12,t=>[x-w*Math.cos(t), y+w*Math.sin(t)]), "hidden", opts);
   };
-  return group(
-    // Style-native cutaway fill in Galley & Forecastle (ensures crisp white text in Blueprint!)
-    shape(rectBox(928, 530, wall - 928, y - 530), "cutaway", null, null),
-    shape(
-      [
-        [wall, 530],
-        [1132, 522],
-        [1146, 525],
-        [1146, 540],
-        [1160, 544],
-        [1160, 560],
-        [1152, 566],
-        [1154, y],
-        [wall, y],
-      ],
-      "interior",
-      null,
-      null,
-    ),
-    shape(
-      [
-        [m(524) - 8.5, 524],
-        [m(524) + 8.5, 524],
-        [m(L.hold) + 8.5, L.hold],
-        [m(L.hold) - 8.5, L.hold],
-      ],
-      "masonry",
-      PAL.spar,
-      null,
-    ),
-    // Brick-hatched galley hearth + iron cauldron
-    shape(rectBox(stove - 4, y - 28, 46, 28), "roof", PAL.terracotta, "brick"),
-    shape(rectBox(stove + 6, y - 19, 26, 13), "masonry", PAL.oakLit, null),
-    shape(
-      [
-        [stove + 9, y - 28],
-        [stove + 6, y - 35],
-        [stove + 10, y - 39],
-        [stove + 28, y - 39],
-        [stove + 32, y - 35],
-        [stove + 29, y - 28],
-      ],
-      "metal",
-      PAL.ironMid,
-      null,
-    ),
-    bars(
-      [
-        [
-          [944, 570],
-          [944, 582],
-        ],
-        [
-          [958, 570],
-          [958, 578],
-        ],
-        [
-          [936, 570],
-          [968, 570],
-        ],
-      ],
-      1.4,
-      PAL.oakDk,
-    ),
-    shape(ring(944, 585, 4.2, 4.2, 10), "metal", PAL.brass, null),
-    shape(ring(958, 581, 3.4, 3.4, 10), "metal", PAL.oakMid, null),
-    cask(974, y, 18, 22),
-    shape(rectBox(wall, 528, 6, y - 528), "foundation", PAL.oakDk, null),
-    hammock(1070, 1146, 550, 20),
-    hammock(1070, 1146, 574, 15),
-    chest(1084, y, 32, 12, PAL.oakMid),
-  );
+  door(s,r.doorOffset,r.door);
+  door(s,r.hall-r.passage,r.passage);
+  for (const [x,y] of r.bunks) {
+    const [w,l] = r.bunk;
+    shape(box(x,y,w,l), 0.73, opts);
+    shape(box(x + h.lining,y + h.lining,w - 2 * h.lining,l - 2 * h.lining), 0.44, mid);
+    shape(box(x + 0.08,y + 0.1,0.34,l - 0.2), 0.36, mid);
+  }
+  shape(box(...r.table), 0.75, opts);
+  for (const x of [r.table[0] - r.chest[1], r.table[0] + r.table[2]])
+    shape(box(x,r.table[1] + h.frame,r.chest[1],r.chest[1]), 0.51, mid);
+  for (const x of [b + shallow,r.cabinEnd - r.chest[0] - wall]) {
+    for (const y of [r.hall + h.plank, r.hall + 2*h.plank + r.chest[1]])
+      shape(box(x,y,r.chest[0],r.chest[1]),0.65,opts);
+  }
+  for (const x of r.windows) {
+    const [a,b] = [x-r.window[0]/2, x+r.window[0]/2];
+    shape([[a,inside(a)], [b,inside(b)], [b,beam(b)], [a,beam(a)]], 0.61, opts);
+    line([[x,inside(x)],[x,beam(x)]], 0.59, opts);
+  }
+  for (const y of [r.hall - r.passage, r.doorOffset]) {
+    const width = y < 0 ? r.passage : r.door;
+    shape(box(s,y,r.passage,width),0.51,opts);
+    for (const x of sample(s, s + r.passage, 3, x=>x)) line([[x,y],[x,y + width]], 0.51, opts);
+  }
+  shape(box(s,1.35,r.ladder, r.passage), 0.63, opts);
+  for (const x of sample(s,s+r.ladder,6,x=>x)) line([[x,1.35],[x,1.35+r.passage]],0.55,opts);
+  tag("hall", plan((s+a)/2,r.hall - r.passage - 0.41), 12.8);
+  d.rule([plan(s-1.4,r.hall-r.passage-0.28),plan(s-1.22,r.hall-r.passage+0.18)]);
+  tag("cabinet", plan(b + shallow/2 + 0.041, hinge + width/2), 5, { ...close, rotate: -90, onLand:true });
+  tag("bunks", plan(1.2, r.bunks[0][1]+0.34), 5.8, close);
+  d.dimension([a, r.hall-r.passage], [a,r.hall], 14, d.caption("passage-width", d.cm(r.passage)), { ...tiny, size: 2.66 });
+  d.cut(-1.71, h.length + 0.69, { size: 13.5 });
+  name("castillo-back-cabin", plan(0.74,0.59), 14.6);
+  name("guzmans-cabin", plan(5.04,1.0), 12.35);
+  // Show a spare sweep in its full length on deck. Both ends are tapered.
+  for (const side of [-1,1]) {
+    const [length,inside,wood,blade,face] = rig.sweep, start = rig.locks[3], y = side * 2.45;
+    const xy = t => [start + t,y];
+    shape(limb([0,inside/3,inside,length-face,length-0.16,length].map(xy), [wood*0.62,wood,wood,blade,blade,blade*0.82]), 0.64, opts);
+    for (const u of [inside-0.08,inside+0.08,length-face])
+      line([[start+u,y-wood],[start+u,y+wood]],0.43, mid);
+    if (side > 0) d.dimension(xy(0), xy(length), -10, d.measure(length), { ...tiny, size: 2.9 });
+  }
+  tag("sweeps", plan(16.27,1.85), 14.9, { italic: true, onLand: true });
+  tag("main-deck",plan(17.41,-1.21),15,{ls:1.9, onLand:true});
+  tag("locks",plan(10.5,2.13),6.25,{...close,onLand:true});
+  for(const x of rig.locks.slice(1,3)) d.rule([plan(x, d.beam(x)-0.06),plan((x+10.5)/2,2.48),plan(10.5,2.42)],0.37,close);
+  tag("pins",plan(10.54,2.79),2.88,{...fine,onLand:true});
+  d.rule([plan(10.54,2.9),plan(10.5,3.27)],0.23,fine);
 }
 
-function guardedDoor() {
-  const y = L.hold,
-    x = 940,
-    t = L.fore + 6,
-    lamp = 1054;
-  return group(
-    shape(
-      [
-        [930, t],
-        [1156, t],
-        [1130, 654],
-        [1080, y],
-        [930, y],
-      ],
-      "interior",
-      null,
-      null,
-    ),
-    shape(rectBox(x - 4, t, 42, y - t), "foundation", PAL.oakMid, null),
-    shape(rectBox(x, t + 4, 34, y - t - 4), "masonry", PAL.oakLit, "horizontal"),
-    bars(
-      [
-        [
-          [x, t + 15],
-          [x + 28, t + 15],
-        ],
-        [
-          [x, y - 17],
-          [x + 28, y - 17],
-        ],
-      ],
-      3.0,
-      PAL.ironDk,
-    ),
-    shape(rectBox(x + 25, 654, 6, 9), "metal", PAL.brass, null),
-    lantern(lamp, 678),
-    shape(rectBox(992, y - 22, 30, 4), "masonry", PAL.oakMid, null),
-    bars(
-      [
-        [
-          [996, y - 18],
-          [993, y],
-        ],
-        [
-          [1018, y - 18],
-          [1021, y],
-        ],
-        [
-          [995, y - 8],
-          [1020, y - 8],
-        ],
-      ],
-      2.2,
-      PAL.oakDk,
-    ),
-  );
+function bodyPlan(d) {
+  const centre = 1213, baseline = 779;
+  const at = (b,z) => [centre + b*paper.scale, baseline - z*paper.scale];
+  const { rule, tag, text, close } = d;
+  const lower = through(h.offsets,3), water = through(h.offsets,4);
+  const half = h.beam/2;
+  for (const z of [0,h.bilge,h.water,h.depth+h.keel]) {
+    rule([at(-half-0.22,z), at(half+0.22,z)],0.42,{role:"plan",stroke:"faint"});
+    if (z > 0) text(d.measure(z), at(half+0.25, z - 0.04),5.7,{...close,anchor:"start"});
+  }
+  rule([at(0,0),at(0,5.25)],0.6,{role:"plan"});
+  for (const z of [-1,1]) {
+    for (let i=1;i<=3;i++) rule([at(z*i,0),at(z*i,4.76)],0.34,{role:"plan",stroke:"faint"});
+    tag(z<0?"aft":"fore", at(z*1.7,5.26),13.5,{italic:true});
+  }
+  for (const [i,x] of h.stations.entries()) {
+    const side = x < h.length / 2 ? -1 : 1, breadth=d.beam(x);
+    const rail=(x < r.cabinEnd ? d.quarter(x) : d.deck(x)) + h.rail;
+    const trace=through([[h.keel, h.keelWidth/2],[h.bilge,Math.max(h.keelWidth/2,lower(x)*breadth)],
+      [h.water,water(x)*breadth],[d.deck(x),breadth],[rail,breadth-h.plank]],1);
+    rule(sample(h.keel,rail,38,z=>at(side*trace(z),z)), i===3 || i===4?1.18:0.76,{role:"plan"});
+    const y = [1.62, 1.76, 2.13, 1.4, 1.4, 2.13, 1.67, 1.55][i];
+    text(String(i+1),at(side*(trace(y)+(i===3 || i===4 ? 0.32:-0.21)),y-0.04), 11.8,{italic:true,role:"plan",onLand:true});
+  }
+  rule([at(-h.keelWidth/2,h.keel),at(-h.keelWidth/2,0),at(h.keelWidth/2,0),at(h.keelWidth/2,h.keel)],1.15,{role:"plan"});
+  section({ ...paper, x: centre, y: baseline, rows: d.rows })
+    .dimension([-half, 0], [half, 0], 21, d.measure(h.beam), { size: 12 });
 }
 
-// Conjectured second hiding place near the keel: style-native architectural void + crisp cross-hatch + dashed outline
-function keelSpace() {
-  const x0 = 494,
-    x1 = 698,
-    y0 = L.hold + 9,
-    y1 = 749;
-  const poly = [
-    [x0 + 8, y0],
-    [x1 - 14, y0],
-    [x1, y0 + 16],
-    [x1 - 5, y1],
-    [x0 + 3, y1 - 3],
-    [x0, y0 + 12],
-  ];
-  const floorTimbers = times(21, (i) => 318 + i * 33)
-    .filter((x) => (x < x0 - 12 || x > x1 + 12) && x <= 972)
-    .map((x) =>
-      shape(
-        [
-          [x - 4, L.hold + 6],
-          [x + 4, L.hold + 6],
-          [x + 5, H.floorOf(x)],
-          [x - 5, H.floorOf(x)],
-        ],
-        "foundation",
-        PAL.oakMid,
-        null,
-      ),
-    );
-  return group(
-    shape([[292, L.hold + 6], [1078, L.hold + 6], ...H.curve(H.floorOf, 292, 984, 14).reverse()], "foundation", null, "horizontal"),
-    floorTimbers,
-    // Style-native cutaway + crisp cross-hatch (NO resting pink tint; overlay lights it when toggled!)
-    shape(poly, "cutaway", null, "cross"),
-    line([...poly, poly[0]], 1.8, "thread"),
-    // Removable keel-access floorboard hatch directly above the forward end of the cavity
-    shape(rectBox(646, L.hold + 1, 24, 5), "masonry", PAL.oakMid, null),
-    line([[646, L.hold + 1], [646, L.hold + 6]], 1.0, "wall"),
-    line([[670, L.hold + 1], [670, L.hold + 6]], 1.0, "wall"),
-  );
-}
-
-function gunsAndSweeps() {
-  const port = (x) => {
-    const y = H.rowAt(2)(x) - 1;
-    return group(
-      shape(rectBox(x - 9, y - 9, 18, 17), "masonry", PAL.oakMid, null),
-      shape(rectBox(x - 6.5, y - 6.5, 13, 12), "interior", null, null),
-      shape(ring(x, y, 4.4, 4.4, 10), "metal", PAL.ironDk, null),
-      shape(
-        [
-          [x - 10, y - 18],
-          [x + 10, y - 18],
-          [x + 9, y - 9.5],
-          [x - 9, y - 9.5],
-        ],
-        "cutaway",
-        null,
-        null,
-      ),
-    );
-  };
-  const lock = (x) => {
-    const y = H.rail(x) + 1;
-    return group(
-      bars(
-        [
-          [
-            [x, y],
-            [x, y - 5],
-          ],
-        ],
-        2.2,
-        PAL.brass,
-      ),
-      pen(
-        [
-          [x - 4.2, y - 10.5],
-          [x - 3.6, y - 6],
-          [x, y - 4],
-          [x + 3.6, y - 6],
-          [x + 4.2, y - 10.5],
-        ],
-        2.0,
-        { tint: PAL.brass, press: [1, 1] },
-      ),
-    );
-  };
-  const oar = ([x0, y0], [x1, y1], tint) => {
-    const l = Math.hypot(x1 - x0, y1 - y0),
-      [u, v] = [(x1 - x0) / l, (y1 - y0) / l],
-      p = (t, d) => [x0 + u * t - v * d, y0 + v * t + u * d];
-    return shape(
-      [
-        p(0, -1.5),
-        p(20, -2),
-        p(l - 64, -1.8),
-        p(l - 52, -4),
-        p(l - 3, -4.4),
-        p(l, -2.8),
-        p(l, 2.8),
-        p(l - 3, 4.4),
-        p(l - 52, 4),
-        p(l - 64, 1.8),
-        p(20, 2),
-        p(0, 1.5),
-      ],
-      "masonry",
-      tint,
-      null,
-    );
-  };
-  const stand = (x) =>
-    group(
-      bars(
-        [
-          [
-            [x, 434],
-            [x, H.rail(x) + 2],
-          ],
-        ],
-        3.6,
-        PAL.oakDk,
-      ),
-      bars(
-        [
-          [
-            [x - 7, 452],
-            [x + 7, 452],
-          ],
-        ],
-        2.8,
-        PAL.oakDk,
-      ),
-    );
-  return group(
-    [880, 1000, 1096].map(port),
-    [712, 752, 792, 832, 872, 1034, 1070, 1106, 1142].map(lock),
-    [738, 858].map(stand),
-    oar([932, 447], [650, 448], PAL.oakMid),
-    oar([652, 440], [934, 439], PAL.oakLit),
-    oar([924, 432.5], [664, 433.5], PAL.spar),
-  );
-}
-
-function anchor() {
-  const x = 1172,
-    y = 448;
-  return group(
-    flat(
-      [
-        [x, y - 22],
-        [x, y + 4],
-      ],
-      1.4,
-    ),
-    bars(
-      [
-        [
-          [x - 8, y - 21],
-          [x + 15, y - 26],
-        ],
-      ],
-      4.0,
-      PAL.oakDk,
-    ),
-    pen(ring(x, y + 5, 4, 4, 10).concat([[x + 4, y + 5]]), 1.6, { tint: PAL.ironDk, press: [1, 1] }),
-    flat(
-      [
-        [x, y + 9],
-        [x, y + 56],
-      ],
-      3.8,
-      PAL.ironDk,
-    ),
-    bars(
-      [
-        [
-          [x - 16, y + 15],
-          [x + 16, y + 15],
-        ],
-      ],
-      4.5,
-      PAL.oakDk,
-    ),
-    pen(
-      [
-        [x - 20, y + 40],
-        [x - 13, y + 52],
-        [x, y + 58],
-        [x + 13, y + 52],
-        [x + 20, y + 40],
-      ],
-      4.0,
-      { tint: PAL.ironDk, press: [0.8, 0.8] },
-    ),
-    shape(
-      [
-        [x - 26, y + 44],
-        [x - 20, y + 34],
-        [x - 13, y + 43],
-      ],
-      "metal",
-      PAL.ironDk,
-      null,
-    ),
-    shape(
-      [
-        [x + 26, y + 44],
-        [x + 20, y + 34],
-        [x + 13, y + 43],
-      ],
-      "metal",
-      PAL.ironDk,
-      null,
-    ),
-  );
-}
-
-// Assemble the complete reference-only naval-architectural cutaway (sOf = 0, NO scale bar!)
-function scene() {
-  const belowDecks = group(
-    sailLocker(),
-    hold(),
-    foreRooms(),
-    guardedDoor(),
-    keelSpace(),
-    plankFloor(222, 638, L.locker),
-    plankFloor(928, 1174, L.fore),
-    plankFloor(292, 1080, L.hold),
-  );
-  const ship = group(
-    H.waterlineEnvelope(),
-    H.rig(),
-    H.hullInterior(),
-    hatchAndWaist(),
-    belowDecks,
-    H.bottom(),
-    H.topsides(),
-    gunsAndSweeps(),
-    anchor(),
-    cabins(),
-    companionSteps(),
-    quarterdeck(),
-  );
-  return group(H.titlePlaque(), K.place(ship, 0, L.down));
-}
-
-module.exports = { scene };
+module.exports = { rooms, planView, bodyPlan };

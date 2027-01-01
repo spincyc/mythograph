@@ -1,739 +1,241 @@
-// Museum-print naval-architectural hull cutaway and standing rig of the Castillo Blanco
-// (standard: 3). Engineered for Mythograph's shared Folio (Parchment), Blueprint (Relief),
-// and monochrome Ink styles: style-native cutaway/interior fills for crisp typography across
-// all three styles, high-contrast pen rigging, organic smooth wave-hatched sea collar, and
-// zero unlabelled scale bars or dark backdrop bands.
-// Strictly reference-only: ZERO K.belongs() story layers.
+// The coordinates of every view are metres. Project a metre into feet only
+// for the dual rule. The rake is the change of station per metre of rise.
 "use strict";
 
-const K = require("../../kit/shapes");
-const P = require("../../kit/paths");
-const { times, dice, group, shape, line, smooth, ring } = K;
-const { facet, soft, pen, strokes, joined, diamond } = P;
-const lerp = (a, b, t) => a + (b - a) * t;
+const { section } = require("../../kit/section");
+const { circle, ellipse, limb, polyPath, lerp } = require("../../kit/paths");
+const { hull: h, rooms: r, rig } = require("./base/castillo-blanco.json");
 
-const mix = (a, b, t) =>
-  "#" +
-  [1, 3, 5]
-    .map((i) =>
-      Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("");
-const curve = (f, x0, x1, n = 22) =>
-  times(n + 1, (i) => {
-    const x = lerp(x0, x1, i / n);
-    return [x, f(x)];
-  });
-const flat = (pts, w, tint) => pen(pts, w, { tint, press: [1, 1], curved: false });
-
-// ---- Deck levels (ship local coordinates; lowered onto the plate by L.down) ----
-const L = { water: 590, quarter: 392, sole: 538, fore: 610, locker: 644, hold: 694, down: 34 };
-const rail = (x) => (x > 760 ? 464 - 46 * ((x - 760) / 472) ** 2 : 464);
-const deck = (x) => rail(x) + 38;
-const low = (x) => (x > 700 ? 586 - 20 * ((x - 700) / 500) ** 2 : 586);
-
-// ---- High-to-mid-luma archival museum pigment palette ----
-const PAL = {
-  oakLit: "#e0c89f",
-  oakMid: "#c8aa7a",
-  oakDk: "#a28256",
-  spar: "#d8be92",
-  sparShd: "#b59668",
-  canvas: "#f5eee0",
-  canvasShd: "#dcd2bc",
-  waterMid: "#8bb4be",
-  ironLit: "#c2ccd4",
-  ironMid: "#96a4b0",
-  ironDk: "#74828f",
-  terracotta: "#c26b4a",
-  brass: "#dfb052",
-  glass: "#d4e8ec",
-};
-
-// ---- Hull ends & bottom rabbet ----
-const COUNTER = smooth(
-  [
-    [126, 538],
-    [138, 560],
-    [158, 578],
-    [192, 590],
-  ],
-  10,
-);
-const POST = [
-  [192, 590],
-  [228, 694],
+const paper = { x: 119, y: 493, planY: 710, scale: 36 };
+const sample = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n));
+const box = (x, y, w, d) => [[x, y], [x + w, y], [x + w, y + d], [x, y + d]];
+const band = (a, b, f, depth, n = 16) => [
+  ...sample(a, b, n, x => [x, f(x)]), ...sample(b, a, n, x => [x, f(x) - depth]),
 ];
-const STEM = smooth(
-  [
-    [1234, 410],
-    [1228, 472],
-    [1217, 532],
-    [1199, 590],
-    [1164, 646],
-    [1110, 696],
-    [1048, 732],
-    [985, 750],
-  ],
-  14,
-);
-const cross = (pts, y) => {
-  for (let i = 1; i < pts.length; i++) {
-    const [a, b] = [pts[i - 1], pts[i]];
-    if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) {
-      return lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1]));
+const cubic = (p, t) => p.length === 1 ? p[0] : cubic(p.slice(1).map((q, i) => lerp(p[i], q, t)), t);
+
+// Shape-preserving cubic interpolation. Flat tangents at the full beam
+// keep the waterlines from swelling between measured stations.
+function through(points, column) {
+  const slope = i => (points[i + 1][column] - points[i][column]) / (points[i + 1][0] - points[i][0]);
+  const last = points.length - 1;
+  const tangent = points.map((p, i) => {
+    if (!i || i === last) return slope(i ? i - 1 : 0);
+    const a = slope(i - 1), b = slope(i);
+    return a * b > 0 ? 2 * a * b / (a + b) : 0;
+  });
+  return x => {
+    const i = Math.max(0, Math.min(last - 1, points.findLastIndex(p => p[0] <= x)));
+    const a = points[i], b = points[i + 1], w = b[0] - a[0], t = Math.max(0, Math.min(1, (x - a[0]) / w));
+    return a[column] + (b[column] - a[column]) * t * t * (3 - 2 * t)
+      + w * t * (1 - t) * ((1 - t) * tangent[i] - t * tangent[i + 1]);
+  };
+}
+
+function loft(sheet, say) {
+  const s = section(paper);
+  const [, arm, glass] = sheet.plate.depth.map(z => z.from);
+  const close = { minZoom: arm }, fine = { minZoom: glass };
+  const aft = h.offsets[0][0], end = h.offsets.at(-1)[0];
+  const beam = through(h.offsets, 1), sheer = through(h.offsets, 2);
+  const deck = x => h.keel + h.depth + h.deck + sheer(x);
+  const sole = x => r.floor + r.cabinRise * (r.cabinEnd - x) / (r.cabinEnd - aft);
+  const quarter = x => sole(x) + r.quarterRise;
+  const rail = x => (x < r.cabinEnd ? quarter(x) : deck(x)) + h.rail;
+  const step = h.keel + h.frame + h.keelson;
+  const masts = rig.masts.map(m => {
+    const at = z => m.at + (z - deck(m.at)) * m.rake;
+    return { ...m, axis: at, heel: at(step + rig.step[1]) };
+  });
+  const text = (text, [x, y], size, opts = {}) => s.rows.push({ role: "key", text, x, y, size, ...opts });
+  const tag = (id, p, size, opts) => text(say(id), p, size, opts);
+  const name = (id, p, size, opts) => tag(id, p, size, { place: id, role: "place", ...opts });
+  const rule = (pts, sw = 0.5, {closed, ...opts} = {}) => s.rows.push({ role: "leader", d: polyPath(pts, closed), sw, stroke: "ink", ...opts });
+  const line = (pts, sw = 0.72, opts = {}) => s.line(pts, "beyond", { sw, ...opts });
+  const shape = (pts, sw, opts) => line(pts, sw, { closed: true, fill: "paper", ...opts });
+  const body = (pts, opts, material = "timber") => s.body(pts, material, { hatchZoom: arm, ...opts });
+  const measure = m => Number(m.toFixed(2)) + " " + say("metre");
+  const cm = m => Number((m * 100).toFixed(1)) + " " + say("cm");
+  // Keep printed dimensions in step with the offsets if a timber changes.
+  const caption = (key, expected) => {
+    const label = say(key);
+    if (label !== expected) throw new Error(sheet.sheet_id + ": " + key + " should read " + expected);
+    return label;
+  };
+  return { ...s, caption, pen: s.line, arm, glass, close, fine, aft, end, beam, deck, sole, quarter, rail, step, masts,
+    text, tag, name, rule, line, shape, body, measure, cm, say };
+}
+
+function sectionHull(d) {
+  const { aft, end, beam, deck, sole, quarter, body, line, shape, close, fine, point, plan, rule, text, measure } = d;
+  const stem = sample(0, 1, 44, t => cubic(h.stem, t));
+  const rabbet = sample(1, 0, 44, t => cubic(h.rabbet, t));
+  const stern = sample(0, 1, 26, t => cubic(h.stern, t));
+  const foot = h.stern[0][0], toe = h.stem[0][0];
+  const bowWater = through(stem.map(([x, z]) => [z, x]), 1)(h.water);
+  const aftWater = through(stern.map(([x, z]) => [z, x]), 1)(h.water);
+  for (const [left, right, run] of [
+    [-2.22, aftWater, stern.filter(p => p[1] < h.water).reverse().concat([[-2.22, 0]])],
+    [bowWater, 34.25, [[34.25, 0], ...stem.filter(p => p[1] < h.water)]],
+  ]) {
+    const surface = [[left, h.water], [right, h.water]];
+    d.rows.push({ d: polyPath(surface.concat(run).map(p => point(...p)), true), fill: "water", role: "water", opacity: 0.51 });
+    line(surface, 0.68, { stroke: "blue" });
+  }
+  // Carry the same station numbers down to the plan, beyond the moulded line.
+  for (const [i, x] of h.stations.entries()) {
+    const u = point(x, 0)[0], high = plan(x, beam(x))[1], low = plan(x, -beam(x))[1];
+    rule([[u, paper.y], [u, 503]], 0.36, { role: "plan" });
+    rule([[u, i === 3 || i === 4 ? 543 : 519], [u, high - 3]], 0.34, { role: "plan", stroke: "faint" });
+    rule([[u, low], [u, low + 8]], 0.42, { role: "plan" });
+    for (const y of [515, low + 21]) text(String(i + 1), [u, y], 11.8, { role: "plan", italic: true });
+  }
+
+  // A scarf in the long keel. The cut faces take their pattern from the kit.
+  body(box(foot, 0, toe - foot, h.keel), {}, "plank");
+  body([...stem, ...rabbet]);
+  body([...stern, ...stern.slice().reverse().map(([x,z]) => [x + h.post, z])]);
+  body(h.rudder, { sw: 1.25 }, "plank");
+  for (const z of [0.57, 1.65, 2.34]) {
+    const x = through(stern.map(([x,z]) => [z,x]), 1)(z);
+    shape(box(x - 0.45, z, 0.58, h.plank), 0.59, { fill: "shade" });
+    for (const u of [-0.38, -0.25, 0.06]) shape(circle(x + u, z + h.plank / 2, h.pin / 2), 0.22, fine);
+  }
+  const joint = h.length / 2;
+  line([[joint - 0.66, 0], [joint - 0.66, 0.08], [joint + 0.66, h.keel - 0.08], [joint + 0.66, h.keel]], 0.73);
+  for (const x of [joint - 0.44, joint, joint + 0.44])
+    shape(box(x, 0.02, h.pin, h.keel - 0.04), 0.28, { ...fine, fill: "ink" });
+
+  // Inside the ship the floors rise into the narrowing ends.
+  const floors = through([[0.72, 2.42], [1.7, 1.62], [3.18, 0.92], [6.25, h.keel + h.frame],
+    [19.75, h.keel + h.frame], [22.67, 0.85], [24.14, 1.64], [25.18, 3.21]], 1);
+  for (let i = 0; i < 7; i++) {
+    const f = i / 7;
+    for (const [a, b] of [[0.72, 6.25], [19.75, 24.34]]) {
+      line(sample(a, b, 18, x => [x, (1 - f) * floors(x) + f * (h.keel + h.frame)]), i ? 0.28 : 0.64, i ? close : {});
     }
   }
-  return y < pts[0][1] ? pts[0][0] : pts.at(-1)[0];
-};
-
-const RABBET = smooth(
-  [
-    [228, 694],
-    [300, 717],
-    [390, 737],
-    [500, 750],
-    [640, 757],
-    [830, 758],
-    [985, 750],
-  ],
-  14,
-);
-const EDGE = curve(low, 192, 1206, 18);
-const POSTS = [[192, 586], ...POST.slice(1)];
-const BOW = [EDGE.at(-1), ...STEM.filter((p) => p[1] > 568)];
-const on = (pts, t) => P.along(pts, t).at;
-const floorOf = (x) => {
-  const cx = Math.max(RABBET[0][0], Math.min(RABBET.at(-1)[0], x));
-  const i = Math.max(1, RABBET.findIndex((p) => p[0] >= cx));
-  const [a, b] = [RABBET[i - 1], RABBET[i]];
-  return lerp(a[1], b[1], (cx - a[0]) / (b[0] - a[0] || 1));
-};
-function skin(s, t) {
-  const [a, b, c, d] = [on(EDGE, s), on(RABBET, s), on(POSTS, t), on(BOW, t)];
-  const end = [EDGE[0], EDGE.at(-1), RABBET[0], RABBET.at(-1)];
-  return [0, 1].map(
-    (k) =>
-      (1 - t) * a[k] +
-      t * b[k] +
-      (1 - s) * c[k] +
-      s * d[k] -
-      ((1 - s) * (1 - t) * end[0][k] +
-        s * (1 - t) * end[1][k] +
-        (1 - s) * t * end[2][k] +
-        s * t * end[3][k]),
-  );
-}
-
-// ---- Engraved notched museum title plaque (upper-left clear sky) ----
-function titlePlaque() {
-  const x = 58,
-    y = 46,
-    w = 372,
-    h = 104,
-    c = 9;
-  const outer = [
-    [x + c, y],
-    [x + w - c, y],
-    [x + w, y + c],
-    [x + w, y + h - c],
-    [x + w - c, y + h],
-    [x + c, y + h],
-    [x, y + h - c],
-    [x, y + c],
-  ];
-  const d = 5;
-  const inner = [
-    [x + c + 2, y + d],
-    [x + w - c - 2, y + d],
-    [x + w - d, y + c + 2],
-    [x + w - d, y + h - c - 2],
-    [x + w - c - 2, y + h - d],
-    [x + c + 2, y + h - d],
-    [x + d, y + h - c - 2],
-    [x + d, y + c + 2],
-  ];
-  const pins = [
-    [x + c, y + c],
-    [x + w - c, y + c],
-    [x + w - c, y + h - c],
-    [x + c, y + h - c],
-  ].map(([px, py]) => diamond(px, py, 2.4, 2.4));
-
-  return group(
-    shape(outer, "cutaway", null, null),
-    pen([...outer, outer[0]], 1.4, { press: [1, 1], curved: false }),
-    pen([...inner, inner[0]], 0.65, { press: [1, 1], curved: false }),
-    facet(joined(pins), PAL.brass, false),
-    pen(
-      [
-        [x + 42, y + 52],
-        [x + w - 42, y + 52],
-      ],
-      0.7,
-      { press: [0.8, 0.8], curved: false },
-    ),
-  );
-}
-
-// ---- Smooth organic wave-hatched sea collar hugging the submerged hull ----
-function waterlineEnvelope() {
-  const bowW = cross(STEM, L.water);
-  const topLeft = times(10, (i) => {
-    const x = lerp(42, 190, i / 9);
-    return [x, L.water + Math.sin(i * 1.1) * 2.0];
-  });
-  const topRight = times(10, (i) => {
-    const x = lerp(bowW, 1358, i / 9);
-    return [x, L.water + Math.sin(i * 1.1 + 0.8) * 2.0];
-  });
-  // Smooth organic underside curving gracefully beneath the hull with zero angular corners
-  const belly = smooth(
-    [
-      [1358, L.water + 1],
-      [1330, 646],
-      [1264, 704],
-      [1146, 756],
-      [970, 788],
-      [700, 798],
-      [410, 788],
-      [212, 754],
-      [98, 696],
-      [42, L.water + 1],
-    ],
-    16,
-  );
-  const seaPoly = [
-    ...topLeft,
-    [192, L.water + 4],
-    [226, 696],
-    ...RABBET.map(([x, y]) => [x, y + 14]),
-    [1044, 744],
-    [1128, 690],
-    [1180, 628],
-    ...topRight,
-    ...belly.slice(1, -1),
-  ];
-  const deepWave = smooth(
-    [
-      [116, 668],
-      [226, 728],
-      [430, 770],
-      [700, 780],
-      [970, 772],
-      [1158, 724],
-      [1272, 658],
-    ],
-    18,
-  );
-  const crestLeft = curve((x) => L.water + Math.sin(x * 0.032) * 1.4, 38, 174, 14);
-  const crestRight = curve((x) => L.water + Math.sin(x * 0.032) * 1.4, bowW + 2, 1362, 14);
-
-  return group(
-    shape(seaPoly, "water", null, "wave"),
-    pen(deepWave, 0.75, { tint: PAL.waterMid, press: [0.6, 0.6] }),
-    line(
-      [
-        [34, L.water],
-        [1366, L.water],
-      ],
-      0.85,
-      "guide",
-    ),
-    pen(crestLeft, 1.35, { press: [0.9, 0.9] }),
-    pen(crestRight, 1.35, { press: [0.9, 0.9] }),
-  );
-}
-
-// ---- Unified style-native architectural cutaway interior cavity & far-side ship frames ----
-// Uses tint: null ("interior" + "cutaway") so Folio shows warm archival cream, Blueprint shows
-// cohesive architectural navy (zero exterior-sky hole in the upper hold!), and Ink stays pure white,
-// guaranteeing maximum typography contrast for every interior room label in all 3 styles.
-const INSIDE = [
-  [126, 538],
-  [604, 538],
-  [604, 474],
-  [1202, 474],
-  ...STEM.filter((p) => p[1] > 484),
-  ...[...RABBET].reverse(),
-  [192, 590],
-  [150, 568],
-];
-function hullInterior() {
-  const ribs = times(17, (i) => {
-    const s = 0.09 + i * 0.05;
-    const k = Math.max(0, (s - 0.62) / 0.38);
-    const foot = times(6, (j) => {
-      const p = skin(s, j / 5);
-      return [p[0] - (j / 5) ** 2 * 24 * k, p[1]];
-    });
-    return [[foot[0][0] + 2, foot[0][0] < 640 ? 592 : 510], ...foot];
-  });
-  return group(
-    shape(INSIDE, "interior", null, null),
-    // Subtle architectural deck-planking horizontal line texture inside the lower hold wall
-    shape(
-      [
-        [194, 512],
-        [1204, 512],
-        ...STEM.filter((p) => p[1] > 518),
-        ...[...RABBET].reverse(),
-      ],
-      "interior",
-      null,
-      "horizontal",
-    ),
-    ribs.map((r) => pen(r, 3.8, { tint: PAL.oakMid, press: [1, 1], curved: false })),
-  );
-}
-
-// ---- White topsides planking (style-native "cutaway" tint: null -> ivory in Folio,
-// crisp blueprint blue in Blueprint so cabin titles pop in white, pure white in Ink!) ----
-const STRAKE = [0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.85, 1];
-const rowAt = (k) => (x) => lerp(rail(x), low(x), STRAKE[k]);
-const TOP = [
-  [
-    [590, 720],
-    [826, 1240],
-  ],
-  [
-    [598, 732],
-    [816, 1240],
-  ],
-  [
-    [586, 718],
-    [830, 1240],
-  ],
-  [
-    [602, 726],
-    [822, 1240],
-  ],
-  [
-    [592, 614],
-    [1142, 1240],
-  ],
-  [
-    [104, 636],
-    [1152, 1240],
-  ],
-  [
-    [104, 646],
-    [1164, 1240],
-  ],
-];
-function topsides() {
-  const rnd = dice(41),
-    planks = [],
-    seams = [],
-    butts = [],
-    ends = [];
-  TOP.forEach((runs, k) =>
-    runs.forEach(([a, b]) => {
-      const [top, bot] = [rowAt(k), rowAt(k + 1)];
-      const edge = (y, x) => Math.min(cross(STEM, y), Math.max(k > 4 ? cross(COUNTER, y) : 0, x));
-      const [ta, tb, ba, bb] = [edge(top(a), a), edge(top(b), b), edge(bot(a), a), edge(bot(b), b)];
-      const n = Math.max(4, Math.round((b - a) / 48));
-      const torn = (x) => (x > 104 && x < 1240 ? rnd(-4, 4) : 0);
-      const [ja, jb] = [torn(a), torn(b)];
-      const hi = curve(top, ta, tb, n);
-      const lo = curve(bot, ba + ja, bb + jb, n);
-      // Style-native cutaway fill (ivory-white #f8f0dc in Folio, deep blueprint #1f4d78 in Blueprint, #fff in Ink)
-      planks.push(shape([...hi, ...[...lo].reverse()], "cutaway", null, null));
-      seams.push(lo);
-      for (let x = Math.max(a, 140) + rnd(70, 140); x < Math.min(b, 1212) - 42; x += rnd(120, 210)) {
-        if (k < 4 || k > 5 || x > 640) butts.push([[x, top(x)], [x, bot(x)]]);
-      }
-      if (b < 1240) {
-        ends.push(
-          facet(
-            [
-              hi.at(-1),
-              lo.at(-1),
-              [lo.at(-1)[0] + 6, lo.at(-1)[1] - 1],
-              [hi.at(-1)[0] + 6, hi.at(-1)[1] + 1.5],
-            ],
-            PAL.oakMid,
-            false,
-          ),
-        );
-      }
-      if (a > 104) {
-        ends.push(
-          facet(
-            [
-              hi[0],
-              lo[0],
-              [lo[0][0] - 6, lo[0][1] - 1],
-              [hi[0][0] - 6, hi[0][1] + 1.5],
-            ],
-            PAL.oakLit,
-            false,
-          ),
-        );
-      }
-    }),
-  );
-  const sheer = curve(rail, 588, 1234, 18);
-  return group(
-    ends,
-    planks,
-    seams.map((l) => flat(l, 0.8)),
-    strokes(butts, 0.65),
-    flat(sheer, 1.8),
-    flat(STEM, 2.0),
-  );
-}
-
-// ---- Underwater planking, oak sternpost, continuous keel & rudder ----
-const CUT = [
-  [0.032, 0.968],
-  [0.058, 0.98],
-  [0.04, 0.96],
-  [0.086, 0.965],
-  [0.072, 0.945],
-  [0.135, 0.95],
-  [0.112, 0.962],
-  [0.185, 0.982],
-];
-function bottom() {
-  const rnd = dice(77),
-    planks = [],
-    seams = [],
-    ends = [],
-    N = CUT.length;
-  CUT.forEach(([aft, fore], i) =>
-    [
-      [0, aft],
-      [fore, 1],
-    ].forEach(([s0, s1], side) => {
-      const t0 = i / N,
-        t1 = (i + 1) / N,
-        jag = rnd(-0.005, 0.005),
-        n = side ? 7 : 4;
-      const hi = times(n + 1, (k) => skin(lerp(s0, s1, k / n), t0));
-      const lo = times(n + 1, (k) => skin(lerp(s0 + (side ? jag : 0), s1 + (side ? 0 : jag), k / n), t1));
-      const tone = mix(PAL.oakLit, PAL.oakMid, Math.min(1, t0 * 0.95 + rnd(0, 0.08)));
-      planks.push(shape([...hi, ...[...lo].reverse()], "masonry", tone, null));
-      seams.push(lo);
-      const [p, q, d] = side ? [hi[0], lo[0], -5.5] : [hi.at(-1), lo.at(-1), 5.5];
-      ends.push(facet([p, q, [q[0] + d, q[1]], [p[0] + d, p[1]]], PAL.oakDk, false));
-    }),
-  );
-  const post = shape(
-    [
-      [180, 586],
-      [194, 590],
-      [231, 696],
-      [216, 708],
-    ],
-    "foundation",
-    PAL.oakMid,
-    "diagonal",
-  );
-  const under = RABBET.map(([x, y], i) => [x, y + 12.5 - 2 * (i / (RABBET.length - 1))]);
-  const keel = shape(
-    [[214, 688], ...RABBET, [1030, 737], [1044, 736], [1016, 752], ...[...under].reverse(), [214, 705]],
-    "foundation",
-    PAL.oakMid,
-    "diagonal",
-  );
-  return group(ends, planks, seams.map((l) => flat(l, 0.75)), post, keel, rudder());
-}
-
-function rudder() {
-  return group(
-    shape(
-      [
-        [166, 590],
-        [178, 592],
-        [215, 704],
-        [212, 713],
-        [176, 715],
-        [160, 648],
-      ],
-      "masonry",
-      PAL.oakMid,
-      "horizontal",
-    ),
-    shape(
-      [
-        [146, 552],
-        [163, 566],
-        [178, 592],
-        [166, 590],
-      ],
-      "cutaway",
-      null,
-      null,
-    ),
-    strokes(
-      [
-        [
-          [161, 624],
-          [189, 621],
-        ],
-        [
-          [165, 662],
-          [202, 657],
-        ],
-        [
-          [173, 698],
-          [213, 692],
-        ],
-      ],
-      2.6,
-    ),
-    flat(
-      [
-        [179, 590],
-        [217, 705],
-      ],
-      1.4,
-    ),
-  );
-}
-
-// ---- Standing rig, raked masts, furled gaff sails & twin spritsail yards ----
-// All standing rigging uses style-native tintless pen ink so it reads crisply on Blueprint navy,
-// Folio parchment, and monochrome Ink alike!
-const GAFF = 0.86;
-const MAIN = [
-  [628, 476],
-  [572, 16],
-];
-const FORE = [
-  [956, 476],
-  [1008, 16],
-];
-const SPRIT = [
-  [1206, 440],
-  [1354, 344],
-];
-const at = ([a, b], y) => lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1]));
-
-function sailOn([x0, y0], [x1, y1], seed) {
-  const rnd = dice(seed),
-    n = 8,
-    bump = (t) => (10 + 12 * t) * Math.min(1, (1 - t) * 9 + 0.42) + rnd(-1.2, 1.2),
-    p = (t, d) => [lerp(x0, x1, t), lerp(y0, y1, t) - d];
-  const top = times(2 * n + 1, (i) => {
-    const t = i / (2 * n);
-    return p(t, i % 2 ? bump(t) + 2.2 : bump(t) - 1.2);
-  });
-  const body = [...top, p(1, 1), p(0, 1)];
-  const ties = times(n - 1, (i) => {
-    const t = (i + 1) / n,
-      [x, y] = p(t, bump(t) - 1);
-    return [
-      [x, y - 1],
-      [x + 1.2, p(t, 0)[1] - 5.5],
-      [x - 0.5, p(t, -5)[1]],
-    ];
-  });
-  return group(
-    soft(body, PAL.canvas, "masonry"),
-    facet([p(0, bump(0) * 0.42), ...times(n, (i) => p((i + 1) / n, bump(i / n) * 0.4)), p(1, 0), p(0, 0)], PAL.canvasShd, false),
-    shape([p(-0.02, -1), p(1, -1), p(1, -6.5), p(-0.02, -5.8)], "masonry", PAL.spar, null),
-    strokes(ties, 1.2),
-    shape([p(-0.03, 16), p(GAFF, 36), p(GAFF, 40.5), p(-0.03, 22)], "masonry", PAL.spar, null),
-    strokes(
-      [0.2, 0.5, 0.74].map((t) => {
-        const d = 16.5 + 20 * (t / GAFF);
-        return [p(t, d + 5.5), p(t + 0.004, bump(t) * 0.5)];
-      }),
-      1.2,
-    ),
-  );
-}
-
-function squareOn([x, y], half, seed) {
-  const rnd = dice(seed),
-    n = 5,
-    [dx, dy] = [0.33, 0.944],
-    p = (t, d) => [x + dx * half * t + dy * d, y + dy * half * t - dx * d],
-    fat = (t) => 3 + 8.5 * Math.sqrt(1 - 0.94 * t * t) + rnd(-0.5, 0.5);
-  const edge = times(2 * n + 1, (i) => {
-    const t = -0.88 + (1.76 * i) / (2 * n);
-    return p(t, fat(t) + (i % 2 ? 2 : -1));
-  });
-  const ties = times(n - 1, (i) => {
-    const t = -0.88 + (1.76 * (i + 1)) / n;
-    return [p(t, fat(t) - 1), p(t, -3.6)];
-  });
-  return group(
-    soft([...edge, p(0.88, 0), p(-0.88, 0)], PAL.canvas, "masonry"),
-    facet([p(-0.86, 4), p(0, 5.6), p(0.86, 4), p(0.88, 0), p(-0.88, 0)], PAL.canvasShd, false),
-    shape([p(-1, 1.2), p(0, 2.3), p(1, 1.2), p(1, -1.2), p(0, -2.6), p(-1, -1.2)], "masonry", PAL.spar, null),
-    strokes(ties, 1.2),
-  );
-}
-
-function mast(pts, w) {
-  const [a, b] = pts;
-  const side = (d, e) => [
-    [a[0] + d * w, a[1]],
-    [b[0] + e * w, b[1]],
-  ];
-  return group(
-    shape([...side(-0.5, -0.34), ...side(0.5, 0.34).reverse()], "masonry", PAL.spar, null),
-    facet([...side(-0.5, -0.34), ...side(-0.1, -0.06).reverse()], PAL.sparShd, false),
-    times(5, (i) => {
-      const y = 412 - i * 82,
-        x = at(pts, y);
-      return flat(
-        [
-          [x - w * 0.52, y + 0.5],
-          [x + w * 0.52, y - 0.5],
-        ],
-        2.0,
-      );
-    }),
-  );
-}
-
-function shrouds(pts, spread) {
-  const y0 = rail(pts[0][0]) - 2,
-    top = [at(pts, 46), 46],
-    feet = spread.map((d) => [pts[0][0] + d, y0]);
-  const rat = [];
-  for (let y = y0 - 18; y > 96; y -= 18) {
-    const xs = feet.map((f) => lerp(f[0], top[0], (y - y0) / (top[1] - y0)));
-    rat.push([
-      [Math.min(...xs), y],
-      [Math.max(...xs), y],
-    ]);
+  const upper = through([[0.5,3.06], [2.7,2.74], [5.5,2.36], [10.6,2.08], [14.5,2.06], [19,2.22], [23,2.65], [25.2,3.49]],1);
+  for (let i=0; i<7; i++) {
+    const t = i/7;
+    for (const [a,b] of [[0.7, 4.14],[22.74,24.94]]) {
+      line(sample(a,b,18, x=>[x,t*upper(x)+(1-t)*floors(x)]), 0.32, {opacity:0.52});
+    }
   }
-  return group(
-    strokes(
-      feet.map((f) => [f, top]),
-      1.15,
-    ),
-    strokes(rat, 0.7),
-    feet.map((f) => shape(ring(f[0], f[1] - 3, 2.5, 2.5, 8), "metal", PAL.ironDk, null)),
-  );
+  for (let x = 0.81; x < 24.53; x += h.pitch) {
+    const z = floors(x), w = h.frame;
+    shape(box(x, z - w, w, w), 0.37, { fill: "pale" });
+    const endZ = (x < r.cabinEnd ? sole(x) : deck(x)) - h.deck - h.beamThickness;
+    if (endZ > z + w) {
+      line([[x, z], [x, endZ]], 0.22, { ...fine, opacity: 0.14 });
+      shape(circle(x + w / 2, z - w / 2, h.pin / 2, 8), 0.2, fine);
+    }
+  }
+  body(band(1.48, 24, x => floors(x) + h.keelson, h.keelson, 52), { sw: 1.05 }, "plank");
+  const deckRun = (a, b, level) => {
+    body(band(a, b, level, h.deck), { sw: 0.87 }, "plank");
+    for (let x = a; x < b - h.beamThickness; x += h.beamPitch) {
+      const z = level(x) - h.deck;
+      body(box(x, z, h.beamThickness, -h.beamThickness), { sw: 0.65 });
+      for(const side of [-1,1]){
+        const u = x + (side>0 ? h.beamThickness : 0);
+        if(u + side*h.frame > a && u + side*h.frame < b)
+          line([[u,z-h.frame*0.67],[u + side*h.frame*0.5,z-h.frame*0.28],[u+side*h.frame,z]],0.41,close);
+      }
+      line([[x + h.pin, z], [x + h.pin, z + h.deck]], 0.23, fine);
+    }
+  };
+  deckRun(-0.05, r.cabinEnd, sole);
+  deckRun(aft, r.cabinEnd, quarter);
+  const [rear, fore] = r.hatch;
+  deckRun(r.cabinEnd, rear, deck);
+  deckRun(fore, end - h.post, deck);
+  for (const x of [rear - h.plank, fore])
+    body(box(x, deck(x), h.plank, h.beamThickness), { sw: 0.84 });
+  d.pen([[rear, deck(rear) + h.beamThickness], [fore, deck(fore) + h.beamThickness]], "hidden");
+  body(band(aft, -0.04, x => 3.68 + (sole(0) - 3.68) * (x - aft) / -aft, h.plank), { sw: 1 }, "plank");
+  body(box(aft, h.stern.at(-1)[1], h.plank, quarter(aft) - h.stern.at(-1)[1]), { sw: 1.24 }, "plank");
+  for (const [a, b, f] of [[aft, r.cabinEnd, quarter], [r.cabinEnd, end, deck]]) {
+    const edge = x => f(x) + h.rail;
+    for (let x = a; x < b - h.cap; x += h.beamPitch / 2) {
+      shape(box(x, f(x), h.cap, h.rail), 0.44);
+    }
+    for (const height of [h.rail * 0.2, h.rail * 0.48, h.rail * 0.79])
+      line(sample(a, b, 32, x => [x, f(x) + height]), 0.4, { ...close, opacity: 0.6 });
+    shape(band(a, b, edge, h.cap, 36), 0.89, { fill: "pale" });
+  }
+  d.tag("water", point(29.66, h.water + 0.26), 13, { italic: true });
+  text(measure(h.water),point(31.24,h.water+0.26),12);
+  d.level(0, 28.57, toe, d.caption("keel-level", d.say("keel") + "  " + measure(0)), { size: 12 });
+  d.dimension([0, 0], [h.length, 0], 49, d.caption("length-between-posts", measure(h.length) + "  ·  " + d.say("posts")), { size: 12.8 });
+  d.tag("joint",point(joint,-0.29),3.1,fine);
+  line([[joint,-0.19],[joint+0.22,0.205]],0.28,fine);
+  d.tag("treenail",point(joint+1.18,-0.28),2.9,fine);
+  line([[joint+1.18,-0.19],[joint+1.3,0.45]],0.27,fine);
 }
 
-function rig() {
-  const [a, b] = SPRIT,
-    tip = [1352, 346];
-  const stays = [
-    [
-      [1002, 48],
-      [1348, 348],
-    ],
-    [
-      [1000, 62],
-      [1296, 382],
-    ],
-    [
-      [996, 86],
-      [1254, 412],
-    ],
-    [
-      [576, 48],
-      [112, 364],
-    ],
-    [
-      [578, 56],
-      [996, 78],
-    ],
-  ];
-  const yards = [
-    [0.44, 46, 9],
-    [0.82, 32, 4],
-  ].map(([t, half, seed]) => {
-    const pt = [lerp(a[0], b[0], t) + 3.2, lerp(a[1], b[1], t) + 7.5];
-    return {
-      at: pt,
-      half,
-      seed,
-      arms: [-1, 1].map((k) => [pt[0] + 0.33 * half * k, pt[1] + 0.944 * half * k]),
-    };
-  });
-  const slings = yards.flatMap(({ arms }, i) =>
-    arms.map((q) => [q, [lerp(a[0], b[0], i ? 0.98 : 0.72), lerp(a[1], b[1], i ? 0.98 : 0.72)]]),
-  );
-  const lifts = [
-    [
-      [592, 162],
-      [124, 266],
-    ],
-    [
-      [990, 162],
-      [676, 288],
-    ],
-    [
-      [594, 192],
-      [340, 270],
-    ],
-    [
-      [987, 192],
-      [804, 286],
-    ],
-  ];
-  return group(
-    strokes(stays, 1.15),
-    strokes(lifts, 0.85),
-    shrouds(MAIN, [-34, -14, 34, 56]),
-    shrouds(FORE, [-44, -22, 26, 50]),
-    mast(MAIN, 18),
-    mast(FORE, 17),
-    shape(
-      [
-        [a[0], a[1] - 8.5],
-        [tip[0], tip[1] - 2.8],
-        [tip[0], tip[1] + 2.2],
-        [a[0] + 4, a[1] + 8.5],
-      ],
-      "masonry",
-      PAL.spar,
-      null,
-    ),
-    facet(
-      [
-        [a[0], a[1] + 1],
-        [tip[0], tip[1]],
-        [tip[0], tip[1] + 2.2],
-        [a[0] + 4, a[1] + 8.5],
-      ],
-      PAL.sparShd,
-      false,
-    ),
-    flat(
-      [
-        [1216, 522],
-        [1348, 350],
-      ],
-      1.2,
-    ),
-    strokes(slings, 0.9),
-    yards.map((q) => squareOn(q.at, q.half, q.seed)),
-    sailOn([598, 290], [116, 266], 3),
-    sailOn([970, 302], [666, 288], 8),
-  );
+function runningGear(d) {
+  const { masts, deck, rail, line, shape, body, step, close, fine } = d;
+  for (const m of masts) {
+    const z0 = step + rig.step[1], z1 = rig.mastBreak, width = z => m.diameter - (z - z0) * rig.mastTaper;
+    const edge = (z, side) => [m.axis(z) + side * width(z) / 2, z];
+    // Run the shrouds to the omitted masthead. Ratlines follow their taper.
+    const span = 1.5 * rig.chainPitch;
+    const shrouds = [];
+    for (let i = 0; i < 4; i++) {
+      const u = m.at - span + i * rig.chainPitch, z = rail(u) - 0.05;
+      const end = lerp([u, z], [m.axis(z1 + 5), z1 + 5], (z1 - z) / (z1 + 5 - z));
+      shrouds.push([[u,z],end]);
+      line([[u, z], end], 0.55);
+      shape(ellipse(u, z + 0.1, 0.075, 0.1), 0.57, { fill: "pale" });
+      for (let j = 0; j < 3; j++)
+        shape(circle(u + (j - 1) * 0.038, z + 0.09 + (j % 2) * 0.055, 0.011), 0.18, fine);
+    }
+    const pitch = rig.shroudPitch / (z1 - rail(m.at));
+    for (let t=pitch; t<1; t+=pitch) {
+      line(shrouds.map(pair=>lerp(...pair,t)),0.29,{opacity:0.73});
+    }
+    body(box(m.heel - rig.step[0] / 2, step, ...rig.step), { sw: 1.04 });
+    const post = [edge(z0, -1), edge(z1, -1), [m.axis(z1), z1 - 0.115], edge(z1, 1), edge(z0, 1)];
+    shape(post, 1.02);
+    body(post, { sw: 1.06 }, "plank");
+    for (const z of [deck(m.at), deck(m.at) + 0.11, z1 - 1.5, z1 - 0.45])
+      shape(box(edge(z, -1)[0] - 0.025, z, width(z) + 0.05, 0.048), 0.55, { fill: "shade" });
+    for (const side of [-1, 1]) {
+      line([[...edge(z0 + 0.16, side)], edge(deck(m.at), side)], 0.41, close);
+      line([edge(z1 - 0.19, side), [m.axis(z1), z1 - 0.31]], 0.58);
+    }
+    d.tag("heel",d.point(m.heel-0.82,step+0.42),3.12,{...fine,anchor:"end"});
+    line([[m.heel-0.75,step+0.45],[m.heel-0.39,step+0.14]],0.28,fine);
+  }
+  d.tag("shrouds",d.point(masts[1].axis(10.62)+1,10.62),6.4,{...close,anchor:"start"});
+  line([[masts[1].axis(10.62)+0.93,10.69],[masts[1].axis(10.62)+0.4,10.69]],0.36,close);
+  const [root, tip] = rig.bow;
+  const at = x => lerp(root, tip, (x - root[0]) / (tip[0] - root[0]));
+  shape(limb(rig.bow, rig.bowDiameter), 1.3, { fill: "pale" });
+  const stay = [masts[1].axis(rig.mastBreak + 6), rig.mastBreak + 6];
+  for (const x of [26.55, 29.9, tip[0]]) {
+    const start = at(x), top = lerp(start, stay, (tip[1] + 0.35 - start[1]) / (stay[1] - start[1]));
+    line([start, top], x === tip[0] ? 0.83 : 0.48);
+    if (x === tip[0]) line([[h.length - 0.16, h.water + 0.7], start], 0.44, close);
+  }
+  for (const [j, [x, diameter]] of rig.yards.entries()) {
+    const [u,z] = at(x), y = z - rig.bowDiameter[0] * 0.79;
+    shape(circle(u, y, diameter / 2, 16), 0.86, { fill: "ochre" });
+    for (const t of [-1, 1]) line([[x + t * diameter, z + 0.21], [u + t * diameter / 2, y]], 0.56);
+    for (let i = -2; i < 3; i++) {
+      const [a,b] = at(x + i * h.pin);
+      line([[a - 0.06, b + 0.19], [a + 0.06, b - 0.19]], 0.28, fine);
+    }
+    const size = d.caption(j ? "outer-yard-diameter" : "inner-yard-diameter", d.cm(diameter));
+    d.text(size,d.point(u-0.58,y-0.12),3.15,{...fine,role:"dimension"});
+    line([[u-0.33,y-0.1],[u-diameter/2,y]],0.26,fine);
+  }
+  for (const x of rig.locks) {
+    const z = rail(x);
+    line([[x - 0.08, z + 0.14], [x - 0.056, z], [x + 0.056, z], [x + 0.08, z + 0.14]], 1.15);
+    shape(box(x - 0.027, z, 0.054, -h.cap), 0.4, close);
+  }
 }
 
-module.exports = {
-  L,
-  PAL,
-  MAIN,
-  FORE,
-  at,
-  mix,
-  flat,
-  curve,
-  rail,
-  deck,
-  low,
-  rowAt,
-  skin,
-  floorOf,
-  titlePlaque,
-  waterlineEnvelope,
-  hullInterior,
-  topsides,
-  bottom,
-  rig,
-};
+module.exports = { paper, loft, sectionHull, runningGear, sample, box, through, h, r, rig };

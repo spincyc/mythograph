@@ -1,0 +1,444 @@
+// The two-minute NOAA grid, Natural Earth coast and gazetteer all start at
+// the north-west station. Keep distances in nautical miles to the last step.
+"use strict";
+const M = require("../../kit/map");
+const G = require("../../kit/ground");
+const { field, relief } = require("../../kit/relief");
+const { typeWidth } = require("../../../atlas/render/labels");
+const { round, dist, times, rad } = require("../../kit/shapes");
+const { sheetWords } = require("../../kit/source");
+
+const BASE = require("./base/caribbean.json");
+const bounds = [BASE.west, BASE.north - (BASE.grid.height - 1) / 30,
+  BASE.west + (BASE.grid.width - 1) / 30, BASE.north];
+const main = M.flat([0, 0, 1400, 960], bounds);
+const origin = main.at(bounds[0], bounds[3]), scale = main.unit("nmi");
+const project = ([e, s]) => [origin[0] + e * scale, origin[1] + s * scale];
+const inset = { x: 212, y: 735, r: 148 };
+const globe = M.globe([inset.x, inset.y], inset.r, { lon: -60, lat: -6 });
+const frame = [31, 31, 1369, 929];
+
+function positions(sheet) {
+  const { at } = G.loadGround(sheet.group)["caribbean-main"];
+  const extent = [(bounds[2] - bounds[0]) * BASE.degrees[0], (bounds[1] - bounds[3]) * BASE.degrees[1]];
+  const onBall = (id) => sheet.axes.insets[0].place_ids.includes(id);
+  const shared = Object.fromEntries(sheet.scope.place_ids.filter(id => !onBall(id)).map(id => [id, at[id]]));
+  // Project in hundredths so a small island and a town can share one strand.
+  const cm = G.onPlan({ ...shared, nw: [0, 0], se: extent }, { axes: sheet.axes,
+    box: [...origin, extent[0] * scale, -extent[1] * scale].map(v => 100 * v) });
+  const place = Object.fromEntries(Object.keys(shared).map(id => [id, cm[id].map(n => n / 100)]));
+  for (const id of sheet.axes.insets[0].place_ids) {
+    const [east, north] = at[id];
+    place[id] = globe.at(BASE.west + east / BASE.degrees[0], BASE.north + north / BASE.degrees[1]);
+  }
+  return { place, onBall };
+}
+
+const line = (points, close = false, tolerance = 0) => {
+  if (points.length < 2) return "";
+  const pts = tolerance ? M.simplify(close ? [...points, points[0]] : points, tolerance) : points;
+  if (close && pts.length < 3) return "";
+  let [x, y] = pts[0].map(round), d = "";
+  for (let i = 1; i < pts.length; i++) {
+    const [a, b] = pts[i].map(round);
+    if (a === x && b === y) continue;
+    d += (d ? " " : "M" + x + " " + y + "l") + round(a - x) + " " + round(b - y);
+    x = a; y = b;
+  }
+  return d && close ? d + "Z" : d;
+};
+const circle = (x, y, r) => {
+  const a = round(x - r), b = round(x + r);
+  return "M" + a + " " + round(y) + "A" + r + " " + r + " 0 1 0 " + b + " " + round(y) + "A" + r + " " + r + " 0 1 0 " + a + " " + round(y) + "Z";
+};
+const rect = (a, b, c, d) => line([[a, b], [c, b], [c, d], [a, d]], true);
+const path = (rows, role, d, stroke, sw, opts = {}) => {
+  if (d) rows.push({ role, d, ...(stroke ? { stroke, sw } : {}), ...opts });
+};
+const text = (rows, role, value, x, y, size, opts = {}) => {
+  rows.push({ role, text: value, x: round(x), y: round(y), size, anchor: "middle", fill: "ink", ...opts });
+};
+const boxOf = ({ text, size, x, y, anchor, ls = 0, rotate = 0 }) => {
+  const w = typeWidth(text, size) + ls * text.length;
+  const h = size * 0.7 + Math.abs(Math.sin(rad(rotate))) * w / 2;
+  const u = x - (anchor === "start" ? 0 : anchor === "end" ? w : w / 2);
+  return [u - 2, y - h - 3, u + w + 2, y + h - size * 0.4 + 2];
+};
+const collides = (boxes, x, y, w, h) => boxes.some(([l, t, r, b]) => l < x + w && r > x - w && t < y + h && b > y - h);
+const onSheet = (x, y) => x >= 34 && y >= 34 && x <= 1366 && y <= 926;
+const cleared = (x, y) => !onSheet(x, y) || Math.hypot(x - inset.x, y - inset.y) < inset.r + 22 ||
+  (x < 392 && y > 862) || Math.hypot(x - 581, y - 178) < 62 || Math.hypot(x - 1092, y - 533) < 42 ||
+  (x > 1024 && y < 223) || (x > 1083 && y > 781);
+const lines = (segments, tol) => segments.map(p => line(p, false, tol)).join("");
+
+function margins(rows, view, say) {
+  const [x, y, a, b] = frame;
+  for (const edge of [rect(0, 0, 1400, y), rect(0, b, 1400, 960), rect(0, y, x, b), rect(a, y, 1400, b)])
+    path(rows, "frame", edge, null, null, { fill: "paper" });
+  for (const [i, sw] of [[0, 0.93], [4, 0.28], [15, 1.12]]) path(rows, "frame", rect(x - i, y - i, a + i, b + i), "ink", sw);
+  const labels = [], ticks = [[], [], []];
+  for (let j = -1010; j < -610; j++) {
+    const u = main.at(j / 10, 0)[0];
+    if (u < x || u > a) continue;
+    const len = j % 50 === 0 ? 4 : j % 10 === 0 ? 6 : j % 5 === 0 ? 4 : 2;
+    for (const [v, sign] of [[y, -1], [b, 1]]) ticks[len / 2 - 1].push([[u, v], [u, v + sign * len]]);
+    if (!(j % 50)) for (const v of [y - 5, b + 13]) labels.push([Math.abs(j / 10) + "°", u, v, 0]);
+  }
+  for (let j = 35; j < 300; j++) {
+    const v = main.at(0, j / 10)[1];
+    if (v < y || v > b) continue;
+    const len = j % 50 === 0 ? 4 : j % 10 === 0 ? 6 : j % 5 === 0 ? 4 : 2;
+    for (const [u, sign] of [[x, -1], [a, 1]]) ticks[len / 2 - 1].push([[u, v], [u + sign * len, v]]);
+    if (!(j % 50)) labels.push([j / 10 + "°", x - 5, v, -90], [j / 10 + "°", a + 5, v, 90]);
+  }
+  ticks.forEach((q, i) => path(rows, "frame", lines(q), "ink", [0.26, 0.46, 0.64][i]));
+  for (const [s, u, v, angle] of labels) text(rows, "frame", s, u, v, 11.6, { rotate: angle });
+
+  const mid = 1192, width = M.scale(main, 300, view.scale_units).width;
+  text(rows, "title", say("name").toUpperCase(), mid, 76, 25, { maxZoom: 2.4, ls: 2.6, weight: 600 });
+  text(rows, "title", say("name-end").toUpperCase(), mid, 103, 21, { maxZoom: 2.4, ls: 2.35 });
+  text(rows, "key", say("book"), mid, 125, 14, { maxZoom: 2.4, italic: true });
+  text(rows, "title", view.name.toUpperCase(), mid, 86, 17.4, { minZoom: 2.4, ls: 0.7, weight: 600 });
+  text(rows, "key", say("meridian"), mid, 114, 13.8, { minZoom: 2.4, italic: true });
+  path(rows, "frame", line([[mid-78, 137], [mid+78, 137]]), "faint", 0.45);
+  text(rows, "scale", say("scale-caption"), mid, 155, 14, { ls: 0.45 });
+  const left = mid - width / 2;
+  path(rows, "scale", rect(left, 167, left + width, 171), "ink", 0.7, { fill: "paper" });
+  for (let j = 0; j < 6; j += 2) path(rows, "scale", rect(left + width * j / 6, 167, left + width * (j + 1) / 6, 171), null, null, { fill: "ink" });
+  text(rows, "scale", view.scale_label + " · " + say("scale-metric"), mid, 190, 14.5);
+  text(rows, "key", say("meridian"), mid, 208, 12.6, { maxZoom: 2.4, fill: "faint", italic: true });
+}
+
+function key(rows, say) {
+  const x = 1220;
+  path(rows, "key", rect(1089, 782, 1358, 917), null, null, { fill: "land", opacity: 1 });
+  path(rows, "key", line([[1096, 788], [1344, 788]]) + line([[1096, 909], [1344, 909]]), "faint", 0.56);
+  function sample(id, x, y, style, dash) {
+    const [stroke, sw] = style;
+    path(rows, "key", id === "port-key" || id === "key-hint" ? circle(x, y - 4, id === "port-key" ? 2.4 : 4.5) : line([[x - 11, y - 4], [x + 11, y - 4]]),
+      stroke, sw, { ...(dash && { dash }), ...(id === "port-key" && { fill: "ink" }) });
+    text(rows, "key", say(id), x + 16, y, 12, { anchor: "start" });
+  }
+  sample("port-key", 1112, 812, ["ink", 0.8]);
+  sample("key-hint", 1219, 812, ["rust", 1.05], [2.6, 1.9]);
+  sample("shelf-key", 1112, 831, ["blue", 0.72], [1.2, 1.8]);
+  sample("reef-key", 1219, 831, ["ink", 1.05], [0.3, 1.5]);
+  path(rows, "key", line([[1271, 827], [1293, 827]]), "rust", 0.63, { dash: [2.6, 1.2], minZoom: 2.4 });
+  text(rows, "key", say("road-key"), 1299, 831, 12, { anchor: "start", minZoom: 2.4 });
+  text(rows, "key", say("height-key"), x, 852, 12.7);
+  text(rows, "key", say("depth-key"), x, 868, 12.7, { fill: "blue", italic: true });
+  text(rows, "key", say("imprint"), x, 885, 12.6, { ls: 1 });
+  text(rows, "key", say("survey-warning"), x, 901, 12.5, { italic: true, fill: "faint" });
+}
+
+function oceans(rows, say) {
+  const { x, y, r } = inset;
+  path(rows, "plan", circle(x, y, r + 3), "ink", 0.5, { fill: "paper" });
+  path(rows, "plan", circle(x, y, r), "ink", 0.8, { fill: "water" });
+  const meridians = times(12, i => times(37, j => [-180 + i * 30, -90 + j * 5]));
+  const parallels = times(5, i => times(73, j => [-180 + j * 5, -60 + i * 30]));
+  path(rows, "plan", lines(M.streams(globe, meridians.concat(parallels)), 0.34), "blue", 0.35, { opacity: 0.65 });
+  const continents = M.shores(globe, BASE.globe, { smallest: 1.5 });
+  path(rows, "plan", continents.map(p => line(p, true, 0.36)).join(""), "ink", 0.64, { fill: "land" });
+  path(rows, "plan", circle(x, y, r), "ink", 0.88);
+  text(rows, "title", say("globe").toUpperCase(), x, y + r + 20, 13.1, { ls: 2.6 });
+  text(rows, "key", say("globe-key"), x, y + r + 36, 11.3, { italic: true });
+}
+
+// Thirty-two compass points as in the Faden chart. Draw through the water
+// before printing the land, lifting the ruling pen at each name.
+function points(rows, lettering) {
+  for (const [lon, lat, radius] of [[-85, 25, 18], [-70, 15, 11]]) {
+    const [x, y] = main.at(lon, lat), runs = [];
+    for (let i = 0; i < 32; i++) {
+      if (!(i % 8)) continue; // already ruled by a meridian or a parallel
+      const angle = i * Math.PI / 16, ray = [];
+      for (let t = radius; t < 1550; t += 3) {
+        const u = x + Math.sin(angle) * t, v = y - Math.cos(angle) * t;
+        if (u < 31 || u > 1369 || v < 31 || v > 929 || (u > 1024 && v < 223)) break;
+        ray.push([u, v]);
+      }
+      runs.push(ray);
+    }
+    path(rows, "frame", fineLines(runs, lettering, 0.3), "ink", 0.33, { opacity: 0.35 });
+    if (lon === -70) {
+      path(rows, "frame", circle(x, y, radius), "ink", 0.54);
+      path(rows, "frame", line([[x - 1.6, y + 3], [x, y - 9], [x + 1.6, y + 3]], true), "ink", 0.6, { fill: "ink" });
+    }
+  }
+}
+
+function grid(rows, say, lettering) {
+  for (let i = -100; i <= -65; i += 5) {
+    const x = main.at(i, 0)[0];
+    path(rows, "frame", fineLines([times(899, j => [x, j + 31]).filter(([, y]) => i < -70 || y >= 230)], lettering, 0.25), "faint", 0.38, { opacity: 0.59, dash: [6, 2, 0.5, 2] });
+  }
+  for (let i = 5; i <= 25; i += 5) {
+    const y = main.at(0, i)[1];
+    path(rows, "frame", fineLines([times(i === 25 ? 980 : 1339, j => [31 + j, y])], lettering, 0.25), "faint", 0.38, { opacity: 0.59, dash: [6, 2, 0.5, 2] });
+  }
+  const [x, y] = main.at(-85, 25);
+  const on = (a, n) => [x + n * Math.sin(a), y - n * Math.cos(a)];
+  for (let i = 0; i < 32; i++) {
+    const a = i * Math.PI / 16, len = i % 4 === 0 ? 16 : i % 2 === 0 ? 12 : 10;
+    path(rows, "frame", line([on(a, len), on(a, 18)]), "ink", i % 4 ? 0.45 : 0.92);
+    if (!(i % 4)) path(rows, "frame", line([on(a, 19), on(a, i === 0 ? 27 : 48)]), "ink", 0.36);
+  }
+  path(rows, "frame", circle(x, y, 18), "ink", 0.62);
+  path(rows, "frame", line([[x - 2, y + 4], [x, y - 16], [x + 2, y + 4]], true), "ink", 0.6, { fill: "ink" });
+  text(rows, "key", say("north"), x, y - 30, 13, { weight: 600 });
+}
+
+// The ports use a point at the surveyed position. A place named out
+// to sea keeps its foot on the same point, even when the type is reduced.
+function letter(place, g, say, mask) {
+  const marks = [], names = [];
+  const name = id => g.byId.places.get(id).name;
+  const sea = { fill: "blue", italic: true };
+  function area(id, x, y, size, ls, rotate = 0, water = false, minZoom = 1) {
+    text(names, "place", name(id).toUpperCase(), x, y, size, {
+      place: id, ls, rotate, ...(water ? sea : { onLand: true }), minZoom,
+    });
+  }
+  area("gulf-of-mexico", 376, 176, 20, 5.8, -5, true);
+  area("caribbean-sea", 919, 550, 23, 9.9, -5, true);
+  area("pacific-ocean", 535, 812, 20, 5.2, 14, true);
+  text(names, "place", say("chart-ne").toUpperCase(), 1192, 254, 17, { ...sea, ls: 5.3 });
+  area("cuba", 793, 294, 13.2, 3.5, 24);
+  area("jamaica", 843, 397, 13.6, 3, 3);
+  area("hispaniola", 1061, 398, 12.2, 1.8, 0);
+  area("yucatan", 445, 368, 13.4, 3, -20);
+  area("new-spain", 126, 423, 15, 5.4, 12);
+  area("darien", 815, 751, 6.3, 1.55, 25, false, 2.4);
+
+  // id, x and y of the text, point size, depth, and its treatment:
+  // a port, an island, a conjectural site or an expanse of water.
+  const labels = [
+    ["havana", 630, 222, 16, 1, "port", "end"],
+    ["our-lady-of-bethlehem", 574, 276, 14.7, 1, "hint", "end"],
+    ["veracruz", 218, 370, 16, 1, "port", "start"],
+    ["mexico-city", 99, 350, 14.5, 1, "port", "middle", true],
+    ["gulf-of-campeche", 322, 354, 14.7, 1, "sea"],
+    ["miami", 761, 146, 6.6, 2.4, "port", "start"],
+    ["honduras-coast", 605, 481, 14.8, 1, "area"],
+    ["pearl-islands", 688, 586, 14.5, 1, "isle", "start"],
+    ["managua", 500, 625, 7, 2.4, "port", "end", true],
+    ["puntarenas", 529, 716, 14.8, 1, "port", "end"],
+    ["portobelo", 765, 658, 16.1, 1, "port", "end"],
+    ["gulf-of-saint-blaise", 786, 689, 6.8, 2.4, "sea", "start"],
+    ["saint-blaise-islands", 810, 717, 3, 6, "hint", "start"],
+    ["panama-city", 787, 839, 15, 1, "port", "end"],
+    ["santa-maria", 860, 811, 14.6, 1, "port", "start", true],
+    ["rio-hato", 673, 800, 14.6, 1, "port", "end"],
+    ["port-royal", 832, 482, 16.1, 1, "port", "end"],
+    ["long-bay", 872, 415, 3.4, 6, "port", "start"],
+    ["morant-point", 872, 438, 3.4, 6, "isle", "start"],
+    ["windward-passage", 942, 358, 6.3, 2.4, "sea", "end"],
+    ["tortuga", 1019, 342, 15.4, 1, "isle", "start"],
+    ["valentins-cave", 1119, 324, 14.9, 1, "hint", "start"],
+    ["hispaniola-buccaneer-coast", 1049, 350, 3.5, 6, "hint", "start"],
+    ["big-cayemite", 954, 395, 3.5, 6, "isle", "end"],
+    ["gulf-of-gonave", 958, 382, 3.1, 6, "sea", "end"],
+    ["cow-island", 967, 470, 14.6, 1, "isle", "end"],
+    ["san-domingo", 1098, 465, 15, 1, "port", "start"],
+    ["fat-virgin-island", 1335, 341, 14.6, 1, "isle", "end"],
+    ["spanish-town-vg", 1302, 428, 6.8, 2.4, "port", "start"],
+    ["vanderhorsts-plantation", 1298, 405, 3.1, 6, "hint", "start"],
+    ["curacao", 1156, 615, 14.5, 1, "isle", "start"],
+    ["gulf-of-venezuela", 1054, 658, 5.7, 2.4, "sea"],
+    ["pigeon-island-fort", 1053, 679, 3, 6, "hint", "start"],
+    ["maracaibo", 1014, 677, 14.9, 1, "port", "end", true],
+    ["gibraltar", 1071, 750, 6.9, 2.4, "port", "start", true],
+    ["coruna", 254, 645, 12.4, 1, "port", "end"],
+    ["callao", 156, 772, 12, 1, "port", "end"],
+    ["strait-of-magellan", 179, 819, 12.5, 1, "isle", "end"],
+    ["saddle-islands", 118, 701, 6.5, 2.4, "hint"],
+    ["atlantic-ocean", 261, 662, 7.2, 2.4, "sea"],
+  ];
+  // In crowded water, set the name again at each scale. A leader that
+  // clears a bay in one impression may lie right over it in the next.
+  const moved = {
+    "our-lady-of-bethlehem": [[566, 249], [642, 246]],
+    "windward-passage": [[947, 375], [942, 372]],
+    "port-royal": [[861, 473], [841, 441]],
+    "rio-hato": [[710, 820], [728, 766]],
+    "panama-city": [[795, 833], [783, 794]],
+    "valentins-cave": [[1103, 330], [1077, 361]],
+    "pearl-islands": [[677, 602], [662, 615]],
+    "mexico-city": [[114, 357], [101, 366]],
+    "managua": [[500, 625], [509, 631]],
+    "puntarenas": [[546, 728], [556, 718]],
+    "honduras-coast": [[617, 468], [610, 478]],
+    "gulf-of-campeche": [[320, 366], [320, 369]],
+    "strait-of-magellan": [[172, 825], [180, 832]],
+    "spanish-town-vg": [[1300, 437], [1298, 432]],
+    "santa-maria": [[867, 798], [854, 791]],
+  };
+  for (const [id, sx, sy, initial, first, kind, anchor = "middle", onLand = false] of labels) {
+    const [px, py] = place[id], value = id === "spanish-town-vg" ? say("at-spanish-town") : name(id);
+    for (const minZoom of [1, 2.4, 6]) {
+      if (minZoom < first) continue;
+      const opts = { minZoom, ...(minZoom < 6 && { maxZoom: minZoom === 1 ? 2.4 : 6 }) };
+      const pen = kind === "hint" ? "rust" : "ink";
+      const size = first === minZoom ? initial : minZoom === 2.4 ? 8.2 : 4.2;
+      const pull = first === minZoom ? 1 : minZoom === 2.4 ? 0.72 : first === 2.4 ? 0.72 : 0.51;
+      const [x, y] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
+        [px + pull * (sx - px), py + pull * (sy - py)];
+      if (anchor !== "middle" || kind === "port" || kind === "hint") {
+        const endX = x + ({ start: -3, end: 3, middle: 0 }[anchor]) / Math.sqrt(minZoom);
+        const endY = anchor === "middle" ? (y > py ? y - size : y + size * 0.24) : y - size * 0.28;
+        if (dist([px, py], [endX, endY]) > 6 / minZoom)
+          path(marks, "leader", line([[px, py], [endX, endY]]), pen, 0.58 / Math.sqrt(minZoom), opts);
+        mask.plot([[px, py], [endX, endY]]);
+      }
+      if (kind === "port" || kind === "hint") {
+        const r = (kind === "port" ? 2.36 : 4.3) / minZoom;
+        path(marks, "place", circle(px, py, round(r)), pen, 0.92 / Math.sqrt(minZoom),
+          { ...opts, ...(kind === "port" ? { fill: pen } : { dash: [2.3 / minZoom, 1.7 / minZoom] }) });
+      }
+      text(names, "place", value, x, y, size, { ...opts, place: id, anchor, onLand, fill: pen,
+        ...(kind === "sea" ? sea : {}), ...(kind === "port" ? { weight: 600 } : {}) });
+    }
+  }
+  return [...marks, ...names];
+}
+
+// Keep a one-unit register of the actual ink. No depth figure masks a
+// reef or crosses a shelf, name leader, graticule or coast.
+function clearance() {
+  const occupied = new Uint8Array(1400 * 960);
+  function plot(points) {
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1], [u, v] = points[i], length = Math.ceil(Math.hypot(u - x, v - y));
+      for (let k = 0; k < length; k++) occupied[1400 * Math.round(y + k * (v - y) / length) + Math.round(x + k * (u - x) / length)] = 1;
+    }
+  }
+  function busy(x, y, w, h) {
+    for (let j = Math.floor(y - h); j <= y + h; j++)
+      for (let i = Math.floor(x - w); i <= x + w; i++) if (occupied[j * 1400 + i]) return true;
+    return false;
+  }
+  return { plot, busy };
+}
+
+// A number denotes a grid node. Heights are measured in the same cells.
+// Give the shore and the banks the denser scale of figures.
+function figures(rows, model, lettering, mask) {
+  const boxes = lettering.slice();
+  for (const [minZoom, pitch, size] of [[1, 121, 12.4], [2.4, 52, 5.7], [6, 19, 2.75]]) {
+    for (let j = 0; j < BASE.grid.height - pitch; j += pitch) {
+      for (let i = 0; i < BASE.grid.width - pitch; i += pitch) {
+        let best = -Infinity, station;
+        for (let a = 3; a < pitch - 2; a += 3) for (let b = 3; b < pitch - 2; b += 3) {
+          const e = (i + a) * BASE.grid.step[0], s = (j + b) * BASE.grid.step[1];
+          const [x, y] = project([e, s]);
+          if (cleared(x, y) || x < 46 || x > 1354 || collides(boxes, x, y, size * 1.8, size)) continue;
+          const height = model.height(e, s), depth = model.depth(e, s);
+          if (height < 500 && (depth < 40 || !depth)) continue;
+          if (minZoom === 1 && (height || x < 375 && y > 543 || x > 990 && y < 223)) continue;
+          if (mask.busy(x, y, 1.24 * size, 0.66 * size)) continue;
+          const score = height ? height : 160 - Math.abs(depth - 110) * 0.2 - Math.hypot(a - pitch / 2, b - pitch / 2) * 20;
+          if (score > best) {
+            best = score;
+            station = [x, y, height, depth];
+          }
+        }
+        if (!station) continue;
+        const [x, y, high, deep] = station;
+        if (minZoom === 6 && !high && deep > 900) continue;
+        const n = Math.round((high || deep) / 10) * 10;
+        text(rows, high ? "index" : "sounding", String(n), x, y + size * 0.35, size,
+          { minZoom, ...(minZoom < 6 && { maxZoom: minZoom === 1 ? 2.4 : 6 }),
+            ...(high ? { onLand: true } : { italic: true, fill: "blue", opacity: 0.86 }) });
+        boxes.push([x - size * 2, y - size, x + size * 2, y + size]);
+      }
+    }
+  }
+}
+
+// Lift the fine pens over the letterer's work. Never lift the coast.
+function fineLines(runs, lettering, tolerance) {
+  const pieces = [];
+  for (const run of runs) {
+    let piece = [];
+    for (const point of run) {
+      if (!collides(lettering, ...point, 0, 0)) piece.push(point);
+      else if (piece.length) {
+        if (piece.length > 1) pieces.push(piece);
+        piece = [];
+      }
+    }
+    if (piece.length > 1) pieces.push(piece);
+  }
+  return lines(pieces, tolerance);
+}
+
+function survey(sheet, g, roads) {
+  const { place, onBall } = positions(sheet);
+  const { say } = sheetWords(g, sheet.sheet_id);
+  const mask = clearance();
+  const labels = letter(place, g, say, mask);
+  const lettering = labels.filter(q => q.text).map(boxOf);
+  const xy = rings => rings.map(p => p.map(project));
+  const coast = xy(BASE.coast), lakes = xy(BASE.lakes), rivers = xy(BASE.rivers);
+  const reserve = [[1083, 781, 1356, 918], [1024, 35, 1360, 223]];
+  const surface = relief(BASE, { project, reserve, lettering });
+  lettering.push(...reserve);
+  const sea = field([0, 0, 1400, 960], 1.4, (x, y) =>
+    x < 3 || x > 1397 || y < 3 || y > 957 ? 0 : surface.depth((x - origin[0]) / scale, (y - origin[1]) / scale) || 0);
+  const rows = [];
+  const rings = (polygons, tol) => polygons.map(p => line(p, true, tol)).join("");
+  path(rows, "water", rect(0, 0, 1400, 960), null, null, { fill: "water" });
+  const fine = labels.filter(q => q.text && !q.onLand && !q.maxZoom).map(boxOf).concat(reserve);
+  for (const depth of [200, 3000]) {
+    const runs = sea.contours(depth);
+    if (depth === 200) {
+      runs.forEach(mask.plot);
+      path(rows, "water", rings(runs, 0.45), "blue", 0.98, { fill: "deep", dash: [0.84, 1.76], opacity: 0.55, maxZoom: 2.4 });
+      path(rows, "water", rings(runs, 0.18), null, null, { fill: "deep", opacity: 0.55, minZoom: 2.4 });
+      path(rows, "water", fineLines(runs, lettering, 0.14), "blue", 0.54, { dash: [0.6, 1.1], opacity: 0.8, minZoom: 2.4, maxZoom: 6 });
+      path(rows, "water", fineLines(runs, fine, 0.08), "blue", 0.33, { dash: [0.4, 0.8], opacity: 0.84, minZoom: 6 });
+    } else path(rows, "water", rings(runs, 1.03), null, null, { fill: "deep", opacity: 0.26 });
+  }
+  for (const depth of [1000, 2000, 4000, 5000]) {
+    const runs = sea.contours(depth);
+    runs.forEach(mask.plot);
+    path(rows, "water", fineLines(runs, lettering, 0.24), "blue", 0.19, { opacity: 0.4, minZoom: 2.4 });
+  }
+  points(rows, lettering);
+  for (const [tol, sw, opts] of [[0.37, 0.84, { maxZoom: 6 }], [0, 0.27, { minZoom: 6 }]]) {
+    path(rows, "ground", rings(coast, tol), "ink", sw, { ...opts, fill: "land" });
+    path(rows, "water", rings(lakes, tol), "blue", sw * 0.8, { ...opts, fill: "water" });
+  }
+  // Bring in the last third of the fall lines at the second depth.
+  // The kit chooses the heavier pen on slopes facing away from the light.
+  for (const row of surface.rows) {
+    if (row.role !== "relief") {
+      rows.push(row);
+      continue;
+    }
+    const marks = row.d.split("M").slice(1);
+    for (const [n, pick] of [[0, {}], [1, { minZoom: 2.4 }]]) {
+      const selected = marks.filter((_, i) => Number(i % 3 === 2) === n);
+      if (selected.length) rows.push({ ...row, d: "M" + selected.join("M"), sw: row.sw * 1.6, opacity: Math.min(0.9, row.opacity * 1.36), ...pick });
+    }
+  }
+  path(rows, "water", lines(xy(BASE.reefs), 0.2), "ink", 0.88, { dash: [0.3, 1.52], maxZoom: 6 });
+  path(rows, "water", lines(xy(BASE.reefs)), "ink", 0.34, { dash: [0.12, 0.68], minZoom: 6 });
+  const routes = roads(place);
+  for (const route of routes) path(rows, "plan", line(route.points), "rust", 0.63, { dash: [2.6, 1.2], minZoom: route.minZoom });
+  grid(rows, say, lettering);
+  for (const item of [...coast, ...lakes, ...rivers, ...xy(BASE.reefs), ...routes.map(r => r.points)]) mask.plot(item);
+  for (let i = -100; i <= -65; i += 5) mask.plot([main.at(i, 3), main.at(i, 30)]);
+  for (let i = 5; i <= 25; i += 5) mask.plot([main.at(-102, i), main.at(-61, i)]);
+  figures(rows, surface, lettering.concat(surface.rows.filter(q => q.text).map(boxOf)), mask);
+  oceans(rows, say);
+  rows.push(...labels);
+  margins(rows, sheet, say);
+  key(rows, say);
+  const rounded = arr => arr.map(p => p.map(q => q.map(round)));
+  return { rows, place, onBall, measuredRelief: { base: "caribbean", origin, scale },
+    scale: M.scale(main, 300, sheet.scale_units),
+    land: { coast: rounded(coast), lakes: rounded(lakes), rivers: rounded(rivers), ridges: [], roads: routes } };
+}
+module.exports = { main, globe, survey };

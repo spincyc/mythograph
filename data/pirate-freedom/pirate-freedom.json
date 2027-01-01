@@ -58,9 +58,12 @@
         "Veracruz",
         "Veracruz",
         "Veracruz",
+        "Windward Passage",
+        "Atlantic Ocean",
         "Coruña",
         "Coruña",
         "Coruña",
+        "Atlantic Ocean",
         "Where Burt takes the Santa Charita",
         "Port Royal",
         "Port Royal",
@@ -207,7 +210,7 @@
         {
           "id": "chris/veracruz-treasure-house",
           "place": "Veracruz",
-          "label": "Silver on a hundred mules",
+          "label": "A mule train laden with silver",
           "locator": "Ch. 3, p. 37",
           "note": "Behind the new fort he sees soldiers carry bars of silver from a mule train into the treasure house. A robber, he thinks at once, should take it while it is still on the mules.",
           "refs": [2],
@@ -216,11 +219,29 @@
         {
           "id": "chris/veracruz-first",
           "place": "Veracruz",
-          "label": "A lost Englishman",
+          "label": "An Englishman in the dark",
           "locator": "Ch. 3, pp. 38–40",
           "note": "At night on a pier he swears in English and is hailed from a boat by Capt. Bram Burt. He tells him about the guns, the galleon and the treasure, and Burt puts him back aboard unseen.",
           "refs": [2],
           "told": { "from": "pirate-freedom/ch03" }
+        },
+        {
+          "id": "chris/windward-lessons",
+          "place": "Windward Passage",
+          "label": "Lessons with the astrolabe",
+          "locator": "Ch. 3, pp. 40–41",
+          "note": "Near the Windward Passage, Chris starts asking Señor how he finds their position. Señor shows him how to measure the height of the noon sun.",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch03" }
+        },
+        {
+          "id": "chris/atlantic",
+          "place": "Atlantic Ocean",
+          "label": "Across with the galleon",
+          "locator": "Ch. 3, pp. 40–41; Ch. 4, p. 43",
+          "note": "The brig sails home in the company of the Santa Lucía, creeping in light airs and racing when the wind blows. Señor teaches him to find the ship’s place by the sun.",
+          "refs": [2, 3],
+          "told": { "from": "pirate-freedom/ch03", "through": "pirate-freedom/ch04" }
         },
         {
           "id": "chris/spain-coruna",
@@ -248,6 +269,15 @@
           "note": "Night after night he plays for the maid behind the house, until the cook comes out and tells him that she and her mistress have been beaten because of him.",
           "refs": [3],
           "told": { "from": "pirate-freedom/ch04" }
+        },
+        {
+          "id": "chris/atlantic-storm",
+          "place": "Atlantic Ocean",
+          "label": "Three days of storm",
+          "locator": "Ch. 5, p. 51",
+          "note": "Halfway across the Atlantic the crew lose a man overboard. Chris nearly goes over too.",
+          "refs": [4],
+          "told": { "from": "pirate-freedom/ch05" }
         },
         {
           "id": "chris/burt-capture",
@@ -1122,7 +1152,7 @@
           "place": "Strait of Magellan",
           "label": "Too tired to kill him",
           "locator": "Ch. 31, p. 288",
-          "note": "In the storms of the Strait she tells Chris that she would kill him if she were not so tired. A minute later they lie in each other’s arms.",
+          "note": "In the storms of the Strait Novia tells Chris she would kill him if she had the strength. A minute or two later they embrace.",
           "refs": [26],
           "told": { "from": "pirate-freedom/ch31" }
         },
@@ -1407,8 +1437,8 @@
       "tint": "#6a3a78",
       "time": "The New Ark to Río Hato",
       "note": "Burt gives him to Chris as mate of the slave ship. He buys Azuka and saves his money. At the end he comes to Río Hato from the other side, and lends the pirates men who seize their ships.",
-      "stops": ["Port Royal", "Ambush on the road from Río Hato", "Río Hato"],
-      "refs": [5, 28, 29],
+      "stops": ["Port Royal", "Río Hato", "Ambush on the road from Río Hato"],
+      "refs": [5, 29, 28],
       "visits": [
         {
           "id": "lesage/port-royal",
@@ -1420,15 +1450,6 @@
           "told": { "from": "pirate-freedom/ch07" }
         },
         {
-          "id": "lesage/rio-hato",
-          "place": "Ambush on the road from Río Hato",
-          "label": "From the other side",
-          "locator": "Ch. 33, pp. 301–302",
-          "note": "With the crew of the Bretagne he blocks the road behind the mule train. He says that he has come after them as fast as he could, and gets a hug from Chris.",
-          "refs": [28],
-          "told": { "from": "pirate-freedom/ch33" }
-        },
-        {
           "id": "lesage/ships",
           "place": "Río Hato",
           "label": "Men on loan",
@@ -1436,6 +1457,15 @@
           "note": "He comes into the bay with four ships and lends men to the pirates’ ships, which are almost empty. When he has gone these men seize them.",
           "refs": [29],
           "told": { "from": "pirate-freedom/ch34" }
+        },
+        {
+          "id": "lesage/rio-hato",
+          "place": "Ambush on the road from Río Hato",
+          "label": "From the other side",
+          "locator": "Ch. 33, pp. 301–302",
+          "note": "With the crew of the Bretagne he blocks the road behind the mule train. He says that he has come after them as fast as he could, and gets a hug from Chris.",
+          "refs": [28],
+          "told": { "from": "pirate-freedom/ch33" }
         }
       ],
       "entity_id": "lesage"
@@ -1610,7 +1640,7 @@
           "place": "Pigeon Island and its fort",
           "label": "The island of pigeons",
           "locator": "Ch. 29, p. 273; Ch. 30, pp. 278–281",
-          "note": "Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush before the fort, and in vain.",
+          "note": "Esquemeling, a buccaneer himself, describes two islands at the mouth of the lake. One has a lookout, the other pigeons and a fort. The channel brings ships under its guns. In his story, too, the ambush outside the fort fails.",
           "refs": [24, 25, 32],
           "told": { "from": "pirate-freedom/ch29", "through": "pirate-freedom/ch30" }
         }
@@ -1619,7 +1649,7 @@
     {
       "name": "Chris & His Shipmates",
       "tint": "#a3271f",
-      "note": "Chris sailing and ashore alongside Novia, Capt. Burt, Capt. Lesage, and Azuka across Port Royal, Tortuga, the Spanish Main, and Cuba.",
+      "note": "Chris, Novia, Burt, Lesage and Azuka at sea and ashore, from Port Royal and Tortuga to the Spanish Main.",
       "stops": [
         "Havana",
         "Our Lady of Bethlehem",
@@ -1630,9 +1660,12 @@
         "Veracruz",
         "Veracruz",
         "Veracruz",
+        "Windward Passage",
+        "Atlantic Ocean",
         "Coruña",
         "Coruña",
         "Coruña",
+        "Atlantic Ocean",
         "Where Burt takes the Santa Charita",
         "Port Royal",
         "Port Royal",

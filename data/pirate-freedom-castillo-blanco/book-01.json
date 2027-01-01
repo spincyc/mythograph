@@ -1,33 +1,133 @@
 {
   "title": "Pirate Freedom",
-  "limits": "The rig and the cabins stand here as Chris first finds them. In Port Royal the carpenters take out the wall, and the two yards under the bowsprit come down. The dead of the later voyage lie below. The cabins, the false wall and the quarterdeck follow what Chris says of them. He says little of the hold, the galley and the sail locker. The second hiding place is his own reasoning, and nobody ever sees it.",
+  "limits": "The cabins and both spritsail yards appear as Chris first sees them. At Port Royal the wall comes down and the yards go into the hold. The killings continue. The guards watch the stores below, at a door of uncertain position. Chris suspects another hiding place. Bouton suggests the keel. Chris agrees but never finds it.",
   "sources": [
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 16, “The Accursed Galley”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 18, “This Horrible Ship”",
+    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 17, “God Has Punished Me”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 20, “The Voice of God and the Santa Lucía”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 22, “The Vincente”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 23, “Jaime”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 15, “A Woman Hiding”",
     "Royal Museums Greenwich, on Willem van de Velde the Younger, “The ‘Charles Galley’ before a light breeze” (1677), https://www.rmg.co.uk/collections/objects/rmgc-object-14727",
-    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 17, “God Has Punished Me”",
-    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 19, “Novia, Estrellita, and Some Others”"
+    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 19, “Novia, Estrellita, and Some Others”",
+    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 10, “He Was a Woman”"
   ],
   "routes": [
+    {
+      "name": "Chris",
+      "major": true,
+      "time": "Before Port Royal",
+      "note": "Chris drills the crew, searches the ship and catches a woman in the Guzmans’ cabin. Follow him in section to the sail locker, then in plan through both cabin doors. The way below is estimated.",
+      "tint": "#225c61",
+      "refs": [2, 1],
+      "stops": [
+        "The Castillo Blanco’s quarterdeck",
+        "Sail locker of the Castillo Blanco",
+        "Back cabin of the Castillo Blanco",
+        "The Guzmans’ cabin",
+        "Back cabin of the Castillo Blanco",
+        "The first hiding place",
+        "Back cabin of the Castillo Blanco",
+        "The Castillo Blanco’s quarterdeck"
+      ],
+      "visits": [
+        {
+          "id": "chris/castillo-quarterdeck",
+          "place": "The Castillo Blanco’s quarterdeck",
+          "label": "The black flag",
+          "note": "The watch gathers at the quarterdeck rail. Later Chris takes the wheel to try the Castillo Blanco. At his order Bouton runs up the black flag.",
+          "locator": "Ch. 17, pp. 164–166",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch17" }
+        },
+        {
+          "id": "chris/castillo-sail-locker",
+          "place": "Sail locker of the Castillo Blanco",
+          "label": "New canvas",
+          "note": "After dinner Chris and Bouton go below to inspect the spare sails and canvas.",
+          "locator": "Ch. 17, p. 166",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch17" }
+        },
+        {
+          "id": "chris/castillo-back-cabin",
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "A test of the pistols",
+          "note": "Back aboard the Castillo Blanco, Chris announces that they will fire at the wall between the cabins. He directs Novia’s pistol out the window instead.",
+          "locator": "Ch. 17, pp. 169–170",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch17" }
+        },
+        {
+          "id": "chris/castillo-guzmans",
+          "place": "The Guzmans’ cabin",
+          "label": "At the other door",
+          "note": "Chris slips out barefoot and reaches the lock before the shot. By starlight he makes out a figure and seizes her.",
+          "locator": "Ch. 17, p. 170",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch17" }
+        },
+        {
+          "id": "chris/castillo-return",
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "Recognition by candlelight",
+          "note": "Chris takes the woman through the narrow hall to his cabin. There he recognizes Estrellita.",
+          "locator": "Ch. 17, p. 170",
+          "refs": [2],
+          "told": { "from": "pirate-freedom/ch17" }
+        },
+        {
+          "id": "chris/castillo-secret-room",
+          "place": "The first hiding place",
+          "label": "The sliding peg",
+          "note": "Estrellita shows Chris how to release the cabinet. Behind it lie two leather bags of money.",
+          "locator": "Ch. 18, pp. 173–174",
+          "refs": [1],
+          "told": { "from": "pirate-freedom/ch18" }
+        },
+        {
+          "id": "chris/castillo-gold",
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "Gold on the table",
+          "note": "Chris carries both bags to the table. He and Bouton pour out the gold.",
+          "locator": "Ch. 17, p. 167; Ch. 18, pp. 173–174",
+          "refs": [2, 1],
+          "told": { "from": "pirate-freedom/ch17", "through": "pirate-freedom/ch18" }
+        },
+        {
+          "id": "chris/castillo-watch",
+          "place": "The Castillo Blanco’s quarterdeck",
+          "label": "A stranger aboard",
+          "note": "The day after Chris confines Novia, Boucher tells Chris that a sailor has seen an unfamiliar man. Chris warns the crew to keep watch.",
+          "locator": "Ch. 18, pp. 179–180",
+          "refs": [1],
+          "told": { "from": "pirate-freedom/ch18" }
+        }
+      ],
+      "entity_id": "chris"
+    },
     {
       "name": "Something kills aboard",
       "major": true,
       "tint": "#b52822",
       "note": "Pilar calls it a ghost and the crew call it a curse. One dead man follows another, until everybody leaves the ship and somebody is still on her.",
-      "refs": [0, 1, 2, 3, 4],
+      "refs": [0, 1, 2, 3, 4, 5],
       "stops": [
-        "The Guzmans’ cabin", "Quarterdeck", "Sail locker", "Galley", "Hold", "The guarded door", "Quarterdeck",
+        "The Guzmans’ cabin",
+        "The Castillo Blanco’s quarterdeck",
+        "Sail locker of the Castillo Blanco",
+        "Castillo Blanco",
+        "Hold of the Castillo Blanco",
+        "The guarded door",
+        "The Castillo Blanco’s quarterdeck",
         "The second hiding place"
       ],
       "visits": [
         {
           "id": "jaime/pilar",
           "place": "The Guzmans’ cabin",
-          "label": "Pilar tells of rich passengers and of a ghost",
+          "label": "Pilar’s warning",
           "locator": "Ch. 16, pp. 159–161",
           "note": "On the Magdelena Pilar tells of something that kills on the white ship. Señor Guzman, who had this cabin, was the first to go, and many sailors followed. He was not ruined, as Don José says. He brought very much gold.",
           "refs": [0],
@@ -35,65 +135,65 @@
         },
         {
           "id": "jaime/stranger",
-          "place": "Quarterdeck",
-          "label": "A sailor sees a man whom nobody knows",
-          "locator": "Ch. 18, pp. 179–180",
-          "note": "One of the men has shouted at somebody who was none of the crew, and who was then gone. Boucher speaks of a shadow, Bouton of a vision. Chris tells everybody and has them keep watch.",
-          "refs": [1],
-          "told": { "from": "pirate-freedom/ch18" }
+          "place": "The Castillo Blanco’s quarterdeck",
+          "label": "A stranger aboard",
+          "locator": "Ch. 18, pp. 179–180; Ch. 17, pp. 170–171",
+          "note": "A sailor shouts at a man he takes for a stranger, who vanishes. Boucher suggests a shadow and Bouton a hallucination. Chris warns the crew to keep watch.",
+          "refs": [1, 2],
+          "told": { "from": "pirate-freedom/ch17", "through": "pirate-freedom/ch18" }
         },
         {
           "id": "jaime/ben",
-          "place": "Sail locker",
-          "label": "The bosun is strangled, and nobody knows by whom",
+          "place": "Sail locker of the Castillo Blanco",
+          "label": "Ben outside the sail locker",
           "locator": "Ch. 20, p. 192",
-          "note": "Ben Benson lies dead outside the sail locker. A former hangman says that no rope did it, and in the sunlight they see the marks of strong fingers. Chris questions the men and looks at their hands, but nobody had anything against Ben.",
-          "refs": [2],
+          "note": "Ben Benson lies strangled outside the sail locker. A former hangman says no rope was used. Sunlight shows the finger marks. Chris questions the men, looking at their hands, but finds no one who disliked Ben.",
+          "refs": [3],
           "told": { "from": "pirate-freedom/ch20" }
         },
         {
           "id": "jaime/second",
-          "place": "Galley",
-          "label": "A second man is strangled while the crew is at dinner",
+          "place": "Castillo Blanco",
+          "label": "A Frenchman dies below",
           "locator": "Ch. 22, pp. 208–209",
-          "note": "A sailor gone for more butter finds one of the Frenchmen dead below. Pete, once a hangman, sees that he was strangled and his neck broken afterward. All but the two cooks were at dinner on deck. That night Chris sees only one explanation.",
-          "refs": [3],
+          "note": "A sailor goes below for butter and finds a Frenchman dead. Pete sees that his neck was broken after he was strangled. The two cooks were in the galley. Chris never names the room where the body lay.",
+          "refs": [4],
           "told": { "from": "pirate-freedom/ch22" }
         },
         {
           "id": "jaime/jose",
-          "place": "Hold",
-          "label": "Don José is left bound overnight, and is dead by morning",
+          "place": "Hold of the Castillo Blanco",
+          "label": "Don José in the hold",
           "locator": "Ch. 23, pp. 215–216",
-          "note": "Chris is sure that the ship has a second hiding place. He threatens Don José with hot irons, who swears that there is none, and leaves him tied to a timber in the hold to think it over. In the morning Don José has been strangled like the others. Chris can hardly bear to write of it.",
-          "refs": [4],
+          "note": "Chris threatens Don José with hot irons. Don José denies there is another hiding place. Chris leaves him tied to a timber overnight. By morning somebody has strangled him.",
+          "refs": [5],
           "told": { "from": "pirate-freedom/ch23" }
         },
         {
           "id": "jaime/pete",
           "place": "The guarded door",
-          "label": "Pete is strangled, and the crew will not stay aboard",
+          "label": "Pete dies on watch",
           "locator": "Ch. 23, pp. 217–218",
-          "note": "Pete is killed while the other guard is away for a moment. Red Jack and a committee tell Chris to sell the cursed ship, or they will choose another captain. He offers to leave her that same day. In a dead calm the guns and stores are swung across to the Vincente.",
-          "refs": [4],
+          "note": "Pete dies while the other guard is away. The men demand that Chris sell the ship. In a dead calm they move the guns and stores to the Vincente.",
+          "refs": [5],
           "told": { "from": "pirate-freedom/ch23" }
         },
         {
           "id": "jaime/fire",
-          "place": "Quarterdeck",
-          "label": "A man stands still on the burning ship",
+          "place": "The Castillo Blanco’s quarterdeck",
+          "label": "A man in the flames",
           "locator": "Ch. 23, pp. 218–219",
-          "note": "Before he leaves, Chris goes through the empty ship and calls to Jaime Guzman to come out, but no answer comes. From the Vincente he and Novia see her burn. A man appears on the quarterdeck and does not try to save himself. Through the glass Novia knows him for her husband.",
-          "refs": [4],
+          "note": "Chris calls Jaime by name as the crew abandon ship. Nobody answers. From the Vincente, Chris and Novia see a man standing still on the burning quarterdeck. Through the glass she recognises her husband.",
+          "refs": [5],
           "told": { "from": "pirate-freedom/ch23" }
         },
         {
           "id": "jaime/answer",
           "place": "The second hiding place",
-          "label": "Chris works out for Bouton where the stowaway lived",
+          "label": "Where Jaime may have hidden",
           "locator": "Ch. 23, pp. 219–222",
-          "note": "The white ship is gone, and on the Vincente Chris tells Bouton what he thinks. Near her keel was a second secret place, for smuggled gold. Jaime had lost his wife and then her maid, and hid there half mad. He strangled Don José too.",
-          "refs": [4],
+          "note": "After the fire Chris tells Bouton his theory. Jaime hid in a second compartment near the keel and strangled Don José. Chris searched for that compartment and never found it.",
+          "refs": [5],
           "told": { "from": "pirate-freedom/ch23" }
         }
       ]
@@ -102,34 +202,34 @@
       "name": "The wall between the cabins",
       "tint": "#1a607e",
       "note": "Jewelry vanishes from a locked cabin, so somebody must be close by. Behind a cabinet are a woman and two bags of gold, and with them comes out the true name of the girl he sails with.",
-      "refs": [0, 1, 5, 6, 7, 8],
+      "refs": [0, 1, 2, 6, 7, 8, 9],
       "stops": [
-        "Quarterdeck", "The Guzmans’ cabin", "The first hiding place", "Back cabin", "The Guzmans’ cabin",
-        "The first hiding place"
+        "Castillo Blanco", "Back cabin of the Castillo Blanco", "The first hiding place",
+        "Back cabin of the Castillo Blanco", "The Guzmans’ cabin", "Back cabin of the Castillo Blanco"
       ],
       "visits": [
         {
           "id": "wall/ship",
-          "place": "Quarterdeck",
-          "label": "The Magdelena comes back with a white galley",
+          "place": "Castillo Blanco",
+          "label": "A white galley under sail",
           "locator": "Ch. 15, p. 148",
-          "note": "Chris loves her at first sight. She is low, white and slender, with two square sails under a long bowsprit. She is a galley too, for in a dead calm her crew pull long oars called sweeps. Such ships were really built. In 1676 England built two galley frigates against the corsairs of North Africa.",
-          "refs": [5, 6],
+          "note": "Chris loves her at first sight. She carries two square sails under a long bowsprit. In a calm the crew pull long oars called sweeps. England built two such galley frigates in 1676.",
+          "refs": [6, 7],
           "told": { "from": "pirate-freedom/ch15" }
         },
         {
           "id": "wall/woman",
-          "place": "The Guzmans’ cabin",
-          "label": "The threat of a shot at the wall brings out the hidden woman",
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "A shot through the window",
           "locator": "Ch. 17, pp. 169–171",
-          "note": "Chris says loudly that they will try their pistols on the wall between the cabins. While Novia fires out of the window, he unlocks the other door and seizes a woman in the dark. Novia screams and shoots at her. By candlelight he sees that she is Estrellita, the girl from Coruña.",
-          "refs": [7],
+          "note": "Chris threatens to shoot through the wall. As Novia fires out of the window he opens the other door and catches a woman in the dark. By candlelight he recognises Estrellita.",
+          "refs": [2],
           "told": { "from": "pirate-freedom/ch17" }
         },
         {
           "id": "wall/gold",
           "place": "The first hiding place",
-          "label": "The Guzmans’ gold, behind the cabinet",
+          "label": "The Guzmans’ gold",
           "locator": "Ch. 16, p. 161; Ch. 18, pp. 173–174; Ch. 19, pp. 182, 185",
           "note": "Two bags of gold lie in the space between the cabins, and one has a G on it. Novia claims that one, and Chris rules that it belongs to all three crews. It is shared out in Port Royal.",
           "refs": [0, 1, 8],
@@ -137,30 +237,30 @@
         },
         {
           "id": "wall/name",
-          "place": "Back cabin",
-          "label": "Gold behind the cabinet, and Novia’s real name",
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "Novia gives herself away",
           "locator": "Ch. 18, pp. 173–175; Ch. 17, pp. 164–171",
-          "note": "Estrellita opens the false cabinet, and two bags of gold come out. Novia claims the one marked with a G, and so Chris knows that she is Señora Guzman. Estrellita says that her name is Sabina, and calls Jaime her own husband. Novia flies at her with a knife.",
-          "refs": [1, 7],
+          "note": "Novia claims the bag marked G. Now Chris knows she is Señora Guzman. Estrellita calls her Sabina, then claims Jaime as her own husband. Novia goes at her with a knife.",
+          "refs": [1, 2],
           "told": { "from": "pirate-freedom/ch17", "through": "pirate-freedom/ch18" }
         },
         {
           "id": "wall/maid",
           "place": "The Guzmans’ cabin",
-          "label": "How the wife ran away and the maid took her place",
-          "locator": "Ch. 18, pp. 175–177",
-          "note": "Chris lays it out before both women in the back cabin. Jaime Guzman beat his wife, for drawing Chris’s picture as she says, and she fled dressed as a sailor. He took her maid instead, and here, next door, Estrellita passed for Señora Guzman.",
-          "refs": [1],
-          "told": { "from": "pirate-freedom/ch18" }
+          "label": "The maid takes her mistress’s place",
+          "locator": "Ch. 18, pp. 175–177; Ch. 17, pp. 169–171; Ch. 10, p. 105",
+          "note": "After Jaime beat her, Sabina fled the house. She changed into sailor’s clothes in a friend’s room. Chris tells both women how Jaime took the maid instead and planned to pass her off as his wife in New Spain.",
+          "refs": [1, 2, 9],
+          "told": { "from": "pirate-freedom/ch10", "through": "pirate-freedom/ch18" }
         },
         {
           "id": "wall/jaime",
-          "place": "The first hiding place",
-          "label": "Two ways in which Jaime Guzman may have died",
-          "locator": "Ch. 18, pp. 177–179",
-          "note": "Here Estrellita used to meet Don José. In the back cabin she owns to it, and says that he tricked and forced her. Chris sees two answers. Jaime threw himself overboard, or Don José killed him to have both the money and the girl.",
-          "refs": [1],
-          "told": { "from": "pirate-freedom/ch18" }
+          "place": "Back cabin of the Castillo Blanco",
+          "label": "Two accounts of Jaime’s death",
+          "locator": "Ch. 18, pp. 177–179; Ch. 17, pp. 169–171",
+          "note": "In the back cabin Estrellita tells Chris about Don José. She says that he tricked and forced her. Did Jaime throw himself overboard, or did Don José kill him for the money and the girl?",
+          "refs": [1, 2],
+          "told": { "from": "pirate-freedom/ch17", "through": "pirate-freedom/ch18" }
         }
       ]
     }
