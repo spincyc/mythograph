@@ -54,6 +54,18 @@ Nothing here may hold a coordinate, a colour, a path or a size, also not in `ext
 
 A heading or legend that is printed on a map and is no name of a place stands in `wording.captions` of its sheet, such as `title-far-shore`. `wording.volumes` says which volume first tells each caption, and `wording.tells` which record it speaks of, so that a click opens the stop, the place or the note: `{ "one-night": "wk-k-disiri-manhood" }`.
 
+### Time between observations
+
+When a measured clock mixes observations and estimates, give each event on it a `time_basis`. The event keeps its own `certainty`. Explain the estimates in `calendar_basis`.
+
+| `time_basis` | What fixes the time |
+| --- | --- |
+| `told` | The book gives an hour, even an approximate one. Livesey puts the boats at about half past one. |
+| `estimated` | A clue such as sunset gives a time once the length of daylight has been estimated. |
+| `interpolated` | The scene falls between two such observations. Space successive instants evenly and count two accounts of the same instant once. |
+
+For an observation in a timeline layer, `plate.layers[].event_ids` gives the events in order. The labels in `wording.tide_labels` and `wording.chart_labels` are keyed by event id. When someone recalls a transfer, name the recollection at that point on the ruler. In the inn Bones tells Jim about Flint’s gift in Savannah.
+
 ### Stops, legs and milestones
 
 A plate can have every place right and still send somebody through the wrong gate. The pins, the arrows and the light on the map beside a timeline come from the records alone, so these must say it:
@@ -198,10 +210,11 @@ era: id label dates kind t0 t1 summary? note? refs? clock?
 track: id label sublabel? kind description?
 span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs allow? duration?
     # duration: How long it lasts, in the words of the book, or "not told". An era whose clock is order needs it, because the length of the bar says nothing there.
-event: id scene_id name reading_order story_order calendar_date? t era_id track_id kind work_ids
-    people? major? note locator refs certainty? witness? told? allow? covers?
+event: id scene_id name reading_order story_order calendar_date? t time_basis? era_id track_id kind
+    work_ids people? major? note locator refs certainty? witness? told? allow? covers?
     # calendar_date: The date as the book gives it. Left out when it gives none; a chapter is no date.
     # t: Position on the story clock.
+    # time_basis: How the event is timed. A told time follows a stated hour, an estimated time follows a clue such as sunset, and an interpolated time lies at an even step between two such observations.
     # covers: The finer events this one sums up. It stands among them on the clock, not before the first or after the last.
 person: entity_id? label? role?
     # label: For someone who has no record.

@@ -301,6 +301,14 @@
           "type": "number",
           "description": "Position on the story clock."
         },
+        "time_basis": {
+          "enum": [
+            "told",
+            "estimated",
+            "interpolated"
+          ],
+          "description": "How the event is timed. A told time follows a stated hour, an estimated time follows a clue such as sunset, and an interpolated time lies at an even step between two such observations."
+        },
         "era_id": {
           "$ref": "common.schema.json#/$defs/id"
         },
