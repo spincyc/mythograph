@@ -73,15 +73,15 @@ function buildTerrain(at) {
     [
       [-32, 206], [42, 206], [108, 212], [164, 218], [218, 232], [244, 266],
       [226, 298], [254, 326], [290, 354], [298, 384], [272, 404], [286, 424],
-      [310, 444], [294, 476], [262, 498], [248, 524], [282, 548], [306, 574],
-      [284, 604], [240, 616], [192, 608], [148, 634], [96, 650], [38, 646], [-32, 660],
+      [310, 444], [294, 476], [258, 498], [248, 514], [256, 534], [272, 544],
+      [250, 558], [216, 552], [192, 562], [148, 554], [96, 576], [38, 590], [-32, 594],
     ],
     {
       seed: 17,
       rough: 0.92,
       torn: 5,
       firths: [{ path: [[284, 408], [258, 412]], width: 15 }],
-      capes: [{ path: [[290, 560], [312, 570]], width: 14 }],
+      capes: [{ path: [[256, 538], [275, 540]], width: 10 }],
     },
   );
 
@@ -151,8 +151,8 @@ function buildTerrain(at) {
     [-6, -20], [-3, -15], [3, -14], [8, -21], [6, -27], [10, -24],
   ]));
   const islandStacks = [
-    rPts([[188, 682], [196, 677], [199, 685], [193, 691], [186, 688]]),
-    rPts([[292, 676], [300, 672], [302, 680], [295, 684], [290, 681]]),
+    around("the-island", [[-74, -16], [-66, -21], [-63, -13], [-69, -7], [-76, -10]]),
+    around("the-island", [[30, -22], [38, -26], [40, -18], [33, -14], [28, -17]]),
   ];
 
   // Two drifting mats. The eastern one cups the Salt Tarn.
@@ -219,7 +219,7 @@ function buildTerrain(at) {
 
   // ── Mountain Ranges & Foothills (using terrain.range with passes so NO river crosses a ridge) ──
   const shadelowNorthRange = T.range([[34, 248], [60, 294], [52, 344]], { seed: 11, spurs: 0.7, breadth: 0.75 });
-  const shadelowSouthRange = T.range([[42, 466], [76, 512], [96, 568]], { seed: 13, spurs: 0.65, breadth: 0.75 });
+  const shadelowSouthRange = T.range([[42, 466], [76, 512], [96, 546]], { seed: 13, spurs: 0.65, breadth: 0.75 });
   const mainNorthWestRange = T.range([[544, 52], [616, 44], [692, 56]], { seed: 21, spurs: 0.6, breadth: 0.8 });
   const mainNorthEastRange = T.range([[774, 62], [848, 52], [928, 66]], { seed: 23, spurs: 0.65, breadth: 0.85 });
   const howlingRange = T.range([[630, 446], [646, 486], [640, 522]], { seed: 27, spurs: 0.5, breadth: 0.65 });
@@ -274,21 +274,24 @@ function buildTerrain(at) {
   const on = T.ground({ coast, lakes, ridges, hills });
 
   // ── Natural Meandering Rivers ──────────────────────────────────────────────
+  // From Wichote the sloop keeps right at the lower fork and left at the
+  // upper one. The main line runs downstream from Pajarocu in reverse order.
+  const lowerFork = [187, 409], upperFork = [140, 378];
   const shadelowMain = T.river(
-    [[96, 392], shift(at.pajarocu, 0, -3), [138, 403], at["great-river-shadelow"],
-      [182, 410], shift(at.wichote, 0, -13), [256, 415], [292, 410]],
+    [[96, 392], shift(at.pajarocu, 0, -3), [126, 390], upperFork, at["great-river-shadelow"],
+      lowerFork, shift(at.wichote, 0, -13), [256, 415], [292, 410]],
     { on, seed: 101, swing: 0.63 },
   );
-  const shadelowNorthFork = T.river(
-    [[74, 332], [114, 344], [142, 376], [176, 390], [186, 412]],
-    { on, into: shadelowMain, seed: 103, swing: 1.05 },
+  const shadelowSouthFork = T.river(
+    [[76, 464], [106, 442], [134, 447], [164, 438], [179, 423], lowerFork],
+    { on, into: shadelowMain, seed: 103, swing: 0.65 },
   );
   const shadelowUpperBranch = T.river(
-    [[78, 372], [104, 392], [126, 388], [138, 404]],
-    { on, into: shadelowMain, seed: 105, swing: 0.85 },
+    [[74, 332], [114, 344], [127, 356], upperFork],
+    { on, into: shadelowMain, seed: 105, swing: 0.45 },
   );
   const fireCreek = T.river(
-    [[122, 520], [164, 540], [206, 526], [248, 544], [284, 548]],
+    [[122, 520], [156, 532], [182, 519], [219, 507], [254, 521]],
     { on, seed: 109, swing: 1.1 },
   );
   const northStream = T.river(
@@ -305,9 +308,12 @@ function buildTerrain(at) {
   );
   // The Nadi and its side channel enclose the wooded island. Join at
   // named points so the boat can follow the engraved course exactly.
+  // From the southern highlands the Nadi bends around the east side of
+  // Gaon, then runs back down from the northern farms through the city.
   const upperNadi = T.river(
-    [shift(at["highlands-of-han"], 40, 0), [866, 868], at.han, shift(at["gaon-front-line"], 3, 0),
-      [832, 766], at.gaon], { seed: 125, swing: 0.55 },
+    [shift(at["highlands-of-han"], 40, 0), [866, 868], at.han, [864, 808], [884, 772],
+      [882, 704], [856, 652], shift(at["gaon-front-line"], 3, 0), [840, 690], at.gaon],
+    { seed: 125, swing: 0.55 },
   );
   const reach = T.river([at.gaon, [790, 750], at["nadi-river"]], { seed: 126, swing: 0.6 });
   const isle = at["nadi-river-isle"];
@@ -322,7 +328,7 @@ function buildTerrain(at) {
 
   const rivers = [
     shadelowMain,
-    shadelowNorthFork,
+    shadelowSouthFork,
     shadelowUpperBranch,
     fireCreek,
     northStream,
@@ -355,15 +361,16 @@ function buildTerrain(at) {
 
   const marshes = [
     // The same marine-herb texture on both mats.
-    rPts([
-      [418, 732], [436, 722], [456, 728], [474, 734], [502, 730], [520, 742],
-      [524, 762], [512, 780], [488, 778], [466, 772], [440, 772], [418, 770],
-      [412, 752], [410, 740],
+    around("floating-green-plain", [
+      [-38, -18], [-20, -28], [0, -22], [18, -16], [46, -20], [64, -8],
+      [68, 12], [56, 30], [32, 28], [10, 22], [-16, 22], [-38, 20],
+      [-44, 2], [-46, -10],
     ]),
     // Frozen Marsh northwest of Blanko along the overland route to Dorp.
     ...T.cover([[612, 248], [658, 238], [692, 260], [682, 294], [634, 300], [598, 278]], { seed: 251, ragged: 0.7, patches: 0 }),
-    // Marshy flank on lower Nadi / Gaon Front Line.
-    ...T.cover([[786, 704], [818, 694], [834, 718], [814, 740], [780, 726]], { seed: 257, ragged: 0.65, patches: 0 }),
+    // Marshy forest on the western flank of the front.
+    ...T.cover(around("gaon-front-line", [[-48, -12], [-14, -20], [-2, 0], [-20, 24], [-54, 12]]),
+      { seed: 257, ragged: 0.65, patches: 0 }),
     // Green's mangrove estuary & flooded Qarya rice paddies.
     ...T.cover([[1006, 604], [1048, 596], [1068, 624], [1048, 648], [1014, 638]], { seed: 263, ragged: 0.65, patches: 0 }),
     ...T.cover([[1184, 744], [1232, 732], [1266, 756], [1248, 782], [1198, 780]], { seed: 269, ragged: 0.65, patches: 0 }),
@@ -409,7 +416,7 @@ function buildRoads(AT, { shadelowMain }, courses, spit) {
       return mk("sealane", [AT[a], ...via, AT[b]]);
     }),
     mk("sealane", [AT["land-of-fires"], ...spit, shadelowMouth]),
-    mk("sealane", [AT["dorp"], [418, 224], [358, 316], shadelowMouth]),
+    mk("sealane", [AT["dorp"], [364, 184], [320, 274], [312, 350], shadelowMouth]),
   ];
 }
 

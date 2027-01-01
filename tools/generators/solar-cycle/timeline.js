@@ -13,6 +13,7 @@ const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
   getSheet,
+  curly,
   resolveSheetDir,
   buildSourceIndex,
   scopeFilter,
@@ -365,29 +366,21 @@ function generate(outBase) {
   //   Tier 0 (lod: 0, minZoom: 1):   58 curated spine milestones (visible at 1x)
   //   Tier 1 (lod: 1, minZoom: 1.6): ~240 balanced chapter beats across 12 volumes
   //   Tier 2 (lod: 2, minZoom: 2.8): remaining canonical scene events
-  // The disputed earlier death shares the time of the fall.
-  const pitFall = group.byId.events.get("obw-ch08-circular-valley-pit-fall");
   const events = allSourceEvents.map((ev) => {
     const isSpine = spineIdSet.has(ev.id);
     const isTier1 = !isSpine && tier1SceneIds.has(ev.id);
-    const isPit = ev.id === "sc-seawrack-pit";
-    const isGreenDeath = ev.id === "sc-green-pit-silkhorn";
-    const cert = isPit || isGreenDeath ? "disputed" : CERTAINTY_MAP[ev.certainty];
+    const cert = CERTAINTY_MAP[ev.certainty];
     const evActors = eventActors(group, SHEET_ID, ev);
     const rank = rankByEventId.get(ev.id);
     const rawSign = EVENT_SIGN[ev.kind] || "milestone";
-    const sign = isGreenDeath ? "paradox" : (PLATE_EVENT_KIND[rawSign] || rawSign);
+    const sign = PLATE_EVENT_KIND[rawSign] || rawSign;
     const canonicalTrack = String(ev.track_id || "").replace(/-scenes$/, "");
     const theater = resolveEventTheater(group, ev, canonicalTrack);
     const denseMajors = DENSE_COL_MAJORS[ev.era_id];
     const isMajor = isSpine
       ? (denseMajors ? denseMajors.has(ev.id) : Boolean(ev.major))
       : isTier1;
-    const note = isGreenDeath
-      ? say("note-green-pit-silkhorn")
-      : ev.id === "rw-visiting-capsicum-and-receiving-calfs"
-        ? say("note-rw-capsicum")
-        : ev.note;
+    const note = ev.id === "rw-visiting-capsicum-and-receiving-calfs" ? say("note-rw-capsicum") : ev.note;
     const lod = isSpine ? 0 : isTier1 ? 1 : 2;
     const minZoom = isSpine ? 1 : isTier1 ? 1.6 : 2.8;
     const readingSegment = sheet.wording.reading_segments[ev.work_ids[0]];
@@ -396,7 +389,6 @@ function generate(outBase) {
       id: ev.id,
       name: ev.name,
       t: ev.t,
-      ...(isGreenDeath ? { tAlt: pitFall.t, altDate: say("island-pit") } : {}),
       readingOrder: rank,
       readingSegment,
       segment: ev.era_id,
@@ -412,7 +404,7 @@ function generate(outBase) {
       ...(cert ? { certainty: cert } : {}),
       locator: ev.locator,
       note,
-      refs: geoSrc.refs(isGreenDeath ? [...ev.refs, ...pitFall.refs] : ev.refs),
+      refs: geoSrc.refs(ev.refs),
     };
   });
 
@@ -560,7 +552,7 @@ function generate(outBase) {
         mustHold(Boolean(target), `unknown event_id "${v.event_id}" in visit "${v.id}"`);
         return {
           id: v.id,
-          place: target.name,
+          place: curly(target.name),
           label: v.label,
           locator: v.locator,
           note: v.note,

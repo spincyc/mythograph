@@ -4,14 +4,14 @@
     "Horn’s Paper Mill": { "at": [492, 342], "offset": [-10, 10], "minZoom": 1.55, "kind": "town" },
     "New Viron": { "at": [564, 446], "offset": [-12, 8], "major": true, "kind": "port" },
     "Mucor’s Rock": { "at": [498, 566], "offset": [-14, -12], "major": true, "kind": "illustrated" },
-    "Floating Green Plain": { "at": [456, 750], "offset": [-14, 4], "major": true, "kind": "illustrated" },
-    "The Island": { "at": [262, 698], "offset": [14, 14], "major": true, "kind": "ruin" },
-    "The Pit on the Island": { "at": [230, 712], "offset": [-10, 10], "minZoom": 1.55, "kind": "ruin" },
-    "The Land of Fires": { "at": [264, 538], "offset": [-12, 12], "major": true, "kind": "illustrated" },
+    "Floating Green Plain": { "at": [400, 252], "offset": [-14, 4], "major": true, "kind": "illustrated" },
+    "The Island": { "at": [186, 636], "offset": [14, 14], "major": true, "kind": "ruin" },
+    "The Pit on the Island": { "at": [154, 650], "offset": [-10, 10], "minZoom": 1.55, "kind": "ruin" },
+    "The Land of Fires": { "at": [245, 525], "offset": [-12, 12], "major": true, "kind": "illustrated" },
     "Wichote": { "at": [216, 420], "offset": [0, 16], "major": true, "kind": "city" },
     "Pajarocu": { "at": [106, 398], "offset": [0, -14], "major": true, "kind": "city" },
     "Gaon": { "at": [826, 738], "offset": [12, 4], "major": true, "kind": "capital" },
-    "Gaon Front Line": { "at": [834, 804], "offset": [10, -4], "minZoom": 1.5, "kind": "camp" },
+    "Gaon Front Line": { "at": [834, 658], "offset": [10, -4], "minZoom": 1.5, "kind": "camp" },
     "Orphans’ Forest Hovel": { "at": [768, 674], "offset": [-10, 8], "minZoom": 1.5, "kind": "camp" },
     "Cugino’s Forest & Village": { "at": [738, 606], "offset": [12, 4], "minZoom": 1.5, "kind": "town" },
     "Blanko": { "at": [724, 502], "offset": [12, 4], "major": true, "kind": "city" },
@@ -41,8 +41,8 @@
   },
   "estimates": {
     "Becalmed Sea off Main": { "at": [520, 396], "minZoom": 2.15 },
-    "Open Sea off Blue": { "at": [370, 536], "minZoom": 2.15 },
-    "Great River of Shadelow": { "at": [160, 408], "minZoom": 2.15 },
+    "Open Sea off Blue": { "at": [298, 614], "minZoom": 2.15 },
+    "Great River of Shadelow": { "at": [160, 389], "minZoom": 2.15 },
     "Nadi River": { "at": [756, 774], "minZoom": 2.15 },
     "Endroad (Long Sun Whorl)": { "at": [1130, 78], "minZoom": 16 },
     "Blood’s Villa (Long Sun Whorl)": { "at": [1159, 79], "minZoom": 16 },
@@ -51,15 +51,15 @@
   "details": {
     "Tail Bay": [504, 370, 2, "landmark"],
     "The Tor": [498, 326, 2, "landmark"],
-    "Marrow’s House": [580, 428, 2, "town"],
+    "Marrow’s House": { "at": [580, 428], "minZoom": 2, "kind": "town", "offset": [9, -5] },
     "New Viron Lander Site": [594, 466, 1.9, "ruin"],
-    "Gyrfalcon’s Estate": [574, 480, 1.9, "fort"],
+    "Gyrfalcon’s Estate": { "at": [574, 480], "minZoom": 1.9, "kind": "fort", "offset": [9, 5] },
     "Conical Driftwood Hut": [504, 558, 2, "landmark"],
-    "Salt Tarn on the Green Plain": { "at": [500, 758], "minZoom": 1.9, "kind": "landmark", "offset": [8, 3] },
-    "Dry Cave on the Island": [248, 686, 2, "landmark"],
+    "Salt Tarn on the Green Plain": { "at": [444, 260], "minZoom": 1.9, "kind": "landmark", "offset": [8, 3] },
+    "Dry Cave on the Island": [172, 624, 2, "landmark"],
     "He-pen-sheep’s Lean-to": { "at": [182, 514], "minZoom": 1.9, "kind": "village", "offset": [-7, -4] },
     "The Bush": { "at": [92, 426], "minZoom": 2, "kind": "town", "offset": [-8, 6] },
-    "Downriver Berry Bank": { "at": [176, 434], "minZoom": 1.95, "kind": "landmark", "offset": [0, 10] },
+    "Downriver Berry Bank": { "at": [148, 398], "minZoom": 1.95, "kind": "landmark", "offset": [0, 10] },
     "Palace of the Rajan": [836, 728, 2, "fort"],
     "Gaon Market Square": [816, 748, 2, "town"],
     "Nadi Grassy River Isle": { "at": [738, 804], "minZoom": 1.9, "kind": "landmark", "offset": [8, 6] },
@@ -84,20 +84,20 @@
     "Nabeanntan": { "at": [1236, 122], "minZoom": 1.9, "kind": "village", "offset": [7, 3] }
   },
   "titles": {
-    "Shadelow": { "at": [122, 248], "size": 20, "kind": "polity" },
+    "Shadelow": { "at": [122, 268], "size": 20, "kind": "polity" },
     "Main": { "at": [684, 90], "size": 23, "kind": "polity" },
-    "Open Sea off Blue": { "at": [452, 626], "angle": -18, "size": 19, "kind": "sea" },
-    "Undersea Realm of the Mother": { "at": [526, 868], "angle": 0, "size": 15, "kind": "sea" },
-    "Great River of Shadelow": { "at": [212, 378], "angle": -5, "size": 15, "kind": "river" },
+    "Open Sea off Blue": { "at": [380, 704], "angle": -18, "size": 19, "kind": "sea" },
+    "Undersea Realm of the Mother": { "at": [403, 190], "angle": 0, "size": 15, "kind": "sea" },
+    "Great River of Shadelow": { "at": [212, 359], "angle": -5, "size": 15, "kind": "river" },
     "High Hills": { "at": [834, 282], "angle": 0, "size": 15, "kind": "range" },
     "Snowy Hills": { "at": [884, 456], "angle": 8, "size": 15, "kind": "range" },
     "Cugino’s Forest": { "at": [682, 668], "angle": -10, "size": 15, "kind": "forest" },
     "Highlands of Han": { "at": [866, 886], "angle": 0, "size": 15, "kind": "range" },
     "Nadi River": {
-      "at": [740.5, 817.8],
+      "at": [769.9, 780.4],
       "along": [
-        [685.9,869.4], [696.8,856.7], [712,846.4], [727.6,831.4], [740.5,817.8], [751.3,802], [763.9,785.3],
-        [780.8,766.3], [795,753.2]
+        [691.4,865.6], [713,845.4], [730.1,826.5], [750.7,804.4], [769.9,780.4], [796.3,760.5], [819.9,741.7],
+        [845.9,720.4], [853.7,692]
       ],
       "size": 15,
       "kind": "river"
@@ -134,8 +134,8 @@
     "Shadelow, Wichote & Pajarocu": [16, 200, 340, 560],
     "Blanko, Soldo & the Snowy Hills": [624, 184, 324, 444],
     "Dorp, Gaon & the Nadi River": [442, 114, 506, 826],
-    "Southern Sea & Floating Green Plain": [186, 480, 396, 434],
-    "Green’s Jungles, the Prison and Crossings Between Worlds": [960, 18, 424, 924]
+    "Open Sea & Floating Green Plain": [250, 166, 320, 512],
+    "Green’s Jungles, Prison and Crossings Between Worlds": [960, 18, 424, 924]
   },
   "ids": {
     "Lizard Island": "lizard-island",
@@ -470,7 +470,7 @@
       "holds": ["Nadi Grassy River Isle"]
     },
     "Endroad (Long Sun Whorl)": {
-      "note": "Awakening wounded beside an open coffin under darkdays, SilkHorn meets blind giant Pig, slips beneath Great Pas’s godling, and is unmasked as Silk by Hound of Endroad.",
+      "note": "Pig and SilkHorn reach Endroad after passing under the bridge. Here Hound recognizes the sleeping stranger as Caldé Silk.",
       "locator": "SS3 Ch. 1–2, 4",
       "told": { "from": "return-to-the-whorl/ch01", "through": "return-to-the-whorl/ch04" }
     },

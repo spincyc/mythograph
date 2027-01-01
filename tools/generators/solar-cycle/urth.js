@@ -144,6 +144,9 @@ const DETAIL_LAYOUT = {
   "matachin-oubliette": [5.2, "ruin"],
   "corpse-door": [5.0, "pass"],
   // Nessus & Gyoll micro-details
+  "citadel-river-steps": [5.2, "port"],
+  "western-bartizan": [5.2, "fort"],
+  "hill-outside-nessus": [5.0, "landmark"],
   "water-way": [4.8, "port"],
   "illuminated-bridge": [4.8, "bridge"],
   "adamnian-steps": [5.0, "pass"],
@@ -613,6 +616,15 @@ function buildUrthSpec() {
   const sourceLeg = (a, b) => `${canonical(a)} -> ${canonical(b)}`;
   const passages = [];
   const covered = new Set();
+
+  // A gap in one account need not interrupt the same leg for other travellers.
+  for (const book of scopedBooks) for (const route of book.routes) {
+    route.visits.forEach((v, i) => {
+      if (!v.break || !i) return;
+      passages.push({ from: route.visits[i - 1].place, to: v.place, directed: true,
+        names: [curly(route.name)], break: curly(v.note) });
+    });
+  }
 
   // Pass 1: Explicit source breaks
   for (const [from, to] of walkedLegs) {

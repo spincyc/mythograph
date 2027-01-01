@@ -1,5 +1,12 @@
 [
   {
+    "from": "Sanguinary Field",
+    "to": "Blue Dimarchi Fortress & Hall of Justice",
+    "directed": true,
+    "break": "Severian next sees Agia beside her chained twin in Cell Three. When she reaches for his sabretache, he leads her out. How she got there from the field is never told.",
+    "names": ["Agia"]
+  },
+  {
     "from": "Matachin Tower",
     "to": "Beech Copse Camp",
     "directed": true,
@@ -35,10 +42,16 @@
     "names": ["Typhon’s Nessus & the Sunken Citadel"]
   },
   {
-    "from": "Gyoll River",
+    "from": "Citadel River Steps",
     "to": "Citadel Necropolis",
     "mode": "land",
-    "via": [[695,566], [698.5,557], [708,549.3], [746,558], [802,536], [823.4,519.1]]
+    "via": [[676,568], [695,566], [698.5,557], [708,549.3], [746,558], [802,536], [823.4,519.1]]
+  },
+  {
+    "from": "Citadel Necropolis",
+    "to": "Matachin Oubliette",
+    "mode": "land",
+    "via": [[870,566], [898,578], [934,580], [940.8,646.5], [932.8,649.2]]
   },
   {
     "from": "Citadel Necropolis",
@@ -46,101 +59,152 @@
     "mode": "land",
     "via": [[870,566], [898,578], [934,580], [940.8,646.5], [932.8,649.2]]
   },
-  { "from": "Matachin Tower", "to": "Bear Tower", "mode": "land", "via": [[876,634]] },
+  { "from": "Matachin Tower", "to": "Old Yard", "mode": "land", "via": [[920.5,639]] },
+  { "from": "Old Yard", "to": "Bear Tower", "mode": "land", "via": [[900,622], [876,634]] },
+  { "from": "Bear Tower", "to": "Matachin Oubliette", "mode": "land", "via": [[876,634], [900,622]] },
   {
-    "from": "Bear Tower",
+    "from": "Matachin Oubliette",
     "to": "Atrium of Time",
     "mode": "land",
-    "via": [[876,634], [900,622], [941,656], [962,656], [984,598], [1046,586]]
+    "via": [[941,656], [962,656], [1015,592], [1046,586]]
   },
-  { "from": "Atrium of Time", "to": "Citadel Library & Pinakotheken", "mode": "land", "via": [[1126,670]] },
+  {
+    "from": "Atrium of Time",
+    "to": "Barbican",
+    "mode": "land",
+    "via": [[1046,586], [984,598], [934,580], [944,564]]
+  },
+  {
+    "from": "Barbican",
+    "to": "Grand Court & Ruined Chapel",
+    "mode": "land",
+    "via": [[944,564], [934,580], [940,618], [941,656], [962,656], [986,680]]
+  },
+  {
+    "from": "Grand Court & Ruined Chapel",
+    "to": "Citadel Library & Pinakotheken",
+    "mode": "land",
+    "via": [[986,680], [962,656], [1015,592], [1046,586], [1098,624], [1126,670]]
+  },
   {
     "from": "Citadel Library & Pinakotheken",
-    "to": "Matachin Tower",
+    "to": "Thecla’s Cell",
     "mode": "land",
-    "via": [[1126,670], [1098,624], [1046,586], [984,598], [962,656], [941,656]]
+    "via": [[1126,670], [1098,624], [1046,586], [1015,592], [962,656], [941,656], [908.2,628.8]]
   },
+  { "from": "Thecla’s Cell", "to": "Matachin Tower", "mode": "land", "via": [[906.2,614.3]] },
   {
     "from": "Matachin Tower",
     "to": "Witches’ Keep",
     "mode": "land",
     "via": [[932.8,649.2], [940.8,646.5], [934,580], [944,564]]
   },
+  { "from": "Witches’ Keep", "to": "Broken Court", "mode": "land", "via": [[944,564], [934,580], [984,598]] },
   {
-    "from": "Witches’ Keep",
+    "from": "Broken Court",
     "to": "House Azure",
     "mode": "land",
     "via": [
-      [953.3,565.3], [946,554.7], [948,545.3], [956.1,535.5], [1014,526], [1072,554], [1157.7,571.9],
-      [1187.1,595.7], [1211.9,630.8], [1224,668], [1220.9,692.9], [1210.5,719.1], [1166.2,786.9], [1139.1,811.7]
+      [1072,554], [1157.7,571.9], [1177.6,586], [1196.2,606.6], [1211.9,630.8], [1222,655.9], [1220.9,692.9],
+      [1196.3,744.3], [1157.7,796.2], [1139.1,811.7]
     ]
   },
   {
     "from": "House Azure",
-    "to": "Nessus",
+    "to": "Citadel Necropolis",
     "mode": "land",
     "via": [
-      [1093.9,823.4], [1053,816], [920.9,808.2], [874.3,799.3], [854.2,789.1], [831,761], [797.5,660.9], [746,558],
-      [614,532], [532,510]
+      [1148.7,804.5], [1174.3,776.7], [1203.7,732], [1220.9,692.9], [1224,668], [1217.8,643.4], [1187.1,595.7],
+      [1157.7,571.9], [1072,554], [1014,526], [950,536], [872.6,516.9]
     ]
+  },
+  {
+    "from": "Citadel Necropolis",
+    "to": "Nessus",
+    "mode": "land",
+    "via": [[823.4,519.1], [802,536], [746,558], [627.7,535], [532,510]]
   },
   {
     "from": "Nessus",
-    "to": "Citadel of Nessus",
+    "to": "Grand Court & Ruined Chapel",
     "mode": "land",
     "via": [
-      [532,510], [614,532], [746,558], [786,616], [812.6,625.8], [818,634], [850,626], [876,634], [900,622],
-      [941,656]
+      [532,510], [614,532], [746,558], [779.3,608], [795.4,621.8], [812.6,625.8], [818,634], [850,626], [876,634],
+      [872,686]
     ]
   },
-  { "from": "Citadel of Nessus", "to": "Matachin Tower", "mode": "land", "via": [[941,656]] },
-  { "from": "Gyoll River", "to": "Western Nessus Inn", "mode": "land", "via": [[695,566], [702,548], [614,532]] },
-  { "from": "Western Nessus Inn", "to": "Rag Shop", "mode": "land", "via": [[458.1,496.4]] },
+  {
+    "from": "Grand Court & Ruined Chapel",
+    "to": "Thecla’s Cell",
+    "mode": "land",
+    "via": [[986,680], [962,656], [941,656], [908.2,628.8]]
+  },
+  { "from": "Thecla’s Cell", "to": "Matachin Oubliette", "mode": "land", "via": [[911,627]] },
+  { "from": "Matachin Oubliette", "to": "Matachin Tower", "mode": "land", "via": [[911.5,626.5]] },
+  {
+    "from": "Matachin Tower",
+    "to": "Corpse Door",
+    "mode": "land",
+    "via": [[932.8,649.2], [940.8,646.5], [934,580], [898,578]]
+  },
+  { "from": "Corpse Door", "to": "Citadel Necropolis", "mode": "land", "via": [[853,540]] },
+  { "from": "Citadel Necropolis", "to": "Water Way", "mode": "land", "via": [[802,536]] },
+  { "from": "Water Way", "to": "Illuminated Bridge of Gyoll", "mode": "land", "via": [[702,549]] },
+  { "from": "Illuminated Bridge of Gyoll", "to": "Western Bartizan", "mode": "land", "via": [[640,537]] },
+  { "from": "Western Bartizan", "to": "Western Nessus Inn", "mode": "land", "via": [[577,522]] },
+  { "from": "Western Nessus Inn", "to": "Nessus", "mode": "land", "via": [[514,477]] },
+  { "from": "Nessus", "to": "Rag Shop", "mode": "land", "via": [[526.9,500.6], [518.5,506.8], [444.8,495.1]] },
   { "from": "Rag Shop", "to": "Cathedral of the Pelerines", "mode": "land", "via": [[329.3,444.8]] },
   {
     "from": "Cathedral of the Pelerines",
-    "to": "Botanic Gardens",
+    "to": "Adamnian Steps",
     "mode": "land",
-    "via": [[339.7,418.5], [434,414], [536,404], [606,442], [630,441]]
+    "via": [[339.7,418.5], [434,414], [536,404]]
   },
-  { "from": "Botanic Gardens", "to": "Inn of Lost Loves", "mode": "land", "via": [[630,441], [606,442]] },
+  { "from": "Adamnian Steps", "to": "Botanic Gardens", "mode": "land", "via": [[630,441]] },
+  { "from": "Botanic Gardens", "to": "Jungle Garden", "mode": "portal", "via": [[719.2,400.7]] },
+  {
+    "from": "Jungle Garden",
+    "to": "Garden of Endless Sleep & Lake of Birds",
+    "mode": "land",
+    "via": [[706,412], [695.3,415.7]]
+  },
+  {
+    "from": "Garden of Endless Sleep & Lake of Birds",
+    "to": "Inn of Lost Loves",
+    "mode": "land",
+    "via": [[695.3,415.7], [630,441], [606,442]]
+  },
   { "from": "Inn of Lost Loves", "to": "Sanguinary Field", "mode": "land", "via": [[390,334], [373.9,313.9]] },
   {
     "from": "Sanguinary Field",
-    "to": "Wall of Nessus",
+    "to": "Blue Dimarchi Fortress & Hall of Justice",
     "mode": "land",
     "via": [[429.8,278], [437.2,268.4], [442,230]]
   },
   {
-    "from": "Wall of Nessus",
-    "to": "Beech Copse Camp",
+    "from": "Blue Dimarchi Fortress & Hall of Justice",
+    "to": "Scaffold before the Hall of Justice",
     "mode": "land",
-    "via": [[473.1,197.6], [486,202], [572.6,184.8], [622,179], [662.2,183.5], [716,198], [738.8,194.2]]
-  },
-  { "from": "Beech Copse Camp", "to": "Piteous Gate", "mode": "land", "via": [[817,197]] },
-  {
-    "from": "Rag Shop",
-    "to": "Blue Dimarchi Fortress & Hall of Justice",
-    "mode": "land",
-    "via": [
-      [341.4,453.1], [314.3,429.5], [320,358], [356,296.3], [365,292.8], [368.5,285.1], [429.8,278], [437.2,268.4],
-      [442,230]
-    ]
+    "via": [[396.2,242.3]]
   },
   {
-    "from": "Western Nessus Inn",
-    "to": "Beech Copse Camp",
+    "from": "Blue Dimarchi Fortress & Hall of Justice",
+    "to": "Moonlit Hill inside the Wall",
     "mode": "land",
-    "via": [
-      [496,444], [536,404], [567,361.3], [584,336], [614.3,275.1], [645.6,250.3], [686,240], [705.7,206.7],
-      [716,198], [738.8,194.2]
-    ]
+    "via": [[442,230], [436,278], [512.4,292.9], [534,294], [558.8,289.4]]
   },
   {
-    "from": "Nessus",
+    "from": "Moonlit Hill inside the Wall",
     "to": "Beech Copse Camp",
     "mode": "land",
-    "via": [[536,404], [567,361.3], [622,266], [645.6,250.3], [686,240], [705.7,206.7], [716,198], [738.8,194.2]]
+    "via": [[645.6,250.3], [686,240], [705.7,206.7], [716,198], [738.8,194.2]]
+  },
+  {
+    "from": "Beech Copse Camp",
+    "to": "Nessus",
+    "mode": "land",
+    "via": [[738.8,194.2], [716,198], [705.7,206.7], [686,240], [645.6,250.3], [622,266], [567,361.3], [536,404]]
   },
   {
     "from": "Nessus",
@@ -152,32 +216,39 @@
     ]
   },
   {
-    "from": "Citadel Necropolis",
-    "to": "Matachin Oubliette",
+    "from": "Blue Dimarchi Fortress & Hall of Justice",
+    "to": "Hall of Justice Steps",
     "mode": "land",
-    "via": [[870,566], [898,578], [934,580], [940.8,646.5], [932.8,649.2]]
+    "via": [[404.2,240.2]]
   },
-  { "from": "Matachin Oubliette", "to": "Broken Court", "mode": "land", "via": [[941,656], [962,656], [984,598]] },
   {
-    "from": "Broken Court",
-    "to": "House Azure",
+    "from": "Hall of Justice Steps",
+    "to": "Moonlit Hill inside the Wall",
+    "mode": "land",
+    "via": [[420,230], [442,230], [436,278], [501.2,291], [546.1,292.4]]
+  },
+  { "from": "Rag Shop", "to": "Sanguinary Field", "mode": "land", "via": [[341.4,453.1], [314.3,429.5], [320,358]] },
+  {
+    "from": "Western Nessus Inn",
+    "to": "Beech Copse Camp",
     "mode": "land",
     "via": [
-      [1072,554], [1157.7,571.9], [1177.6,586], [1196.2,606.6], [1211.9,630.8], [1222,655.9], [1220.9,692.9],
-      [1196.3,744.3], [1157.7,796.2], [1139.1,811.7]
+      [496,444], [536,404], [567,361.3], [584,336], [614.3,275.1], [645.6,250.3], [686,240], [705.7,206.7],
+      [716,198], [738.8,194.2]
     ]
   },
+  { "from": "Beech Copse Camp", "to": "Piteous Gate", "mode": "land", "via": [[817,197]] },
+  { "from": "Matachin Oubliette", "to": "Broken Court", "mode": "land", "via": [[941,656], [962,656], [1015,592]] },
   {
-    "from": "Nessus",
-    "to": "Grand Court & Ruined Chapel",
+    "from": "House Azure",
+    "to": "Nessus",
     "mode": "land",
     "via": [
-      [532,510], [614,532], [746,558], [779.3,608], [795.4,621.8], [812.6,625.8], [818,634], [850,626], [876,634],
-      [872,686]
+      [1093.9,823.4], [1053,816], [920.9,808.2], [874.3,799.3], [854.2,789.1], [831,761], [797.5,660.9], [746,558],
+      [614,532], [532,510]
     ]
   },
   { "from": "Grand Court & Ruined Chapel", "to": "Matachin Tower", "mode": "land", "via": [[872,686], [876,634]] },
-  { "from": "Bear Tower", "to": "Matachin Oubliette", "mode": "land", "via": [[876,634], [900,622]] },
   { "from": "Matachin Oubliette", "to": "Citadel of Nessus", "mode": "land", "via": [[941,656]] },
   {
     "from": "Citadel of Nessus",
@@ -201,7 +272,7 @@
     "from": "Atrium of Time",
     "to": "Matachin Tower",
     "mode": "land",
-    "via": [[1046,586], [984,598], [962,656], [941,656]]
+    "via": [[1046,586], [1015,592], [962,656], [941,656]]
   },
   {
     "from": "Matachin Tower",
@@ -221,16 +292,24 @@
       [716,198], [738.8,194.2], [817,197]
     ]
   },
+  { "from": "Matachin Tower", "to": "Bear Tower", "mode": "land", "via": [[876,634]] },
   { "from": "Bear Tower", "to": "Citadel of Nessus", "mode": "land", "via": [[944,708], [986,680]] },
   {
     "from": "Citadel of Nessus",
     "to": "House Azure",
     "mode": "land",
     "via": [
-      [984,598], [1046,586], [1072,554], [1145.9,567.5], [1168,578], [1187.1,595.7], [1204.6,618.4], [1217.8,643.4],
-      [1224,668], [1220.9,692.9], [1203.7,732], [1174.3,776.7], [1148.7,804.5]
+      [1015,592], [1046,586], [1072,554], [1145.9,567.5], [1168,578], [1187.1,595.7], [1204.6,618.4],
+      [1217.8,643.4], [1224,668], [1220.9,692.9], [1203.7,732], [1174.3,776.7], [1148.7,804.5]
     ]
   },
+  {
+    "from": "Cathedral of the Pelerines",
+    "to": "Botanic Gardens",
+    "mode": "land",
+    "via": [[339.7,418.5], [434,414], [536,404], [606,442], [630,441]]
+  },
+  { "from": "Botanic Gardens", "to": "Inn of Lost Loves", "mode": "land", "via": [[630,441], [606,442]] },
   {
     "from": "Ancient Pier in Southern Ruins",
     "to": "Southern Ruins of Nessus",
@@ -246,13 +325,35 @@
       [641,568]
     ]
   },
+  { "from": "Gyoll River", "to": "Citadel River Steps", "mode": "land", "via": [[675,585.5]] },
+  {
+    "from": "Citadel River Steps",
+    "to": "Barbican",
+    "mode": "land",
+    "via": [[676,568], [695,566], [698.5,557], [708,549.3], [746,558], [802,536], [823.4,519.1], [836,514], [872.6,516.9]]
+  },
+  { "from": "Citadel of Nessus", "to": "Matachin Tower", "mode": "land", "via": [[941,656]] },
   {
     "from": "Citadel Necropolis",
     "to": "Citadel of Nessus",
     "mode": "land",
     "via": [[870,566], [898,578], [934,580], [941,656]]
   },
-  { "from": "Nessus", "to": "Gyoll River", "mode": "land", "via": [[532,510], [614,532], [702,548], [695,566]] },
+  {
+    "from": "Citadel of Nessus",
+    "to": "Nessus",
+    "mode": "land",
+    "via": [
+      [941,656], [900,622], [876,634], [850,626], [818,634], [812.6,625.8], [786,616], [746,558], [614,532],
+      [532,510]
+    ]
+  },
+  {
+    "from": "Nessus",
+    "to": "Citadel River Steps",
+    "mode": "land",
+    "via": [[532,510], [614,532], [702,548], [695,566], [676,568]]
+  },
   {
     "from": "Gyoll River",
     "to": "Inn of Lost Loves",
@@ -284,7 +385,7 @@
     "mode": "land",
     "via": [[532,510], [614,532], [746,558], [786,616], [812.6,625.8], [818,634], [850,626], [876,634]]
   },
-  { "from": "Citadel of Nessus", "to": "Atrium of Time", "mode": "land", "via": [[984,598], [1046,586]] },
+  { "from": "Citadel of Nessus", "to": "Atrium of Time", "mode": "land", "via": [[1015,592], [1046,586]] },
   {
     "from": "Ancient Pier in Southern Ruins",
     "to": "Gyoll River",
@@ -316,7 +417,6 @@
     ]
   },
   { "from": "Citadel of Nessus", "to": "Old Yard", "mode": "land", "via": [[951.5,651]] },
-  { "from": "Old Yard", "to": "Matachin Tower", "mode": "land", "via": [[920.5,639]] },
   {
     "from": "Matachin Tower",
     "to": "Algedonic Quarter",

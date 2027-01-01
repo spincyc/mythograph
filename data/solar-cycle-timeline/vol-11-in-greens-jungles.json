@@ -110,13 +110,14 @@
         6
       ],
       "stops": [
-        "Horn Dies on Green, SilkHorn Wakes",
+        "Blind Cannibal Survivor and Clearing the Blocked Sewer",
+        "Krait’s Death and Binding Oath in Green’s Jungle",
         "Horn Dies on Green, SilkHorn Wakes"
       ],
       "visits": [
         {
           "id": "b11-green/sewer",
-          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "place": "Blind Cannibal Survivor and Clearing the Blocked Sewer",
           "label": "Black sword clearing the obsidian sewer",
           "locator": "SS2 Ch. 1, Ch. 4, Ch. 6",
           "note": "Freed from inhumi prison by a Neighbor honoring Seawrack’s ring, the swordsman hacks through corpses in Green’s sewer and recovers his blade.",
@@ -132,17 +133,28 @@
         },
         {
           "id": "b11-green/krait-secret",
-          "place": "Horn Dies on Green, SilkHorn Wakes",
-          "label": "Krait’s death and Neighbor’s bargain",
-          "locator": "SS2 Ch. 5, Ch. 8",
-          "note": "Dying beneath giant trees, Krait reveals human blood shapes inhumi; much later, dying Horn consents to a Neighbor’s bargain inside a ruined lander.",
+          "place": "Krait’s Death and Binding Oath in Green’s Jungle",
+          "label": "Krait’s last confidence",
+          "locator": "SS2 Ch. 5",
+          "note": "Beneath the trees Krait tells Horn what the inhumi take from human blood. Horn gives him his blessing.",
           "refs": [
-            5,
+            5
+          ],
+          "told": {
+            "from": "in-greens-jungles/ch05"
+          }
+        },
+        {
+          "id": "b11-green/lander",
+          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "label": "Horn’s bargain in the ruined lander",
+          "locator": "SS2 Ch. 8",
+          "note": "Dying in the wreck on Green, Horn looks through Seawrack’s ring. He accepts a Neighbor’s offer to carry him into another body.",
+          "refs": [
             6
           ],
           "told": {
-            "from": "in-greens-jungles/ch05",
-            "through": "in-greens-jungles/ch08"
+            "from": "in-greens-jungles/ch08"
           }
         }
       ]

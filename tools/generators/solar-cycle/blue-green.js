@@ -111,9 +111,9 @@ const SETTLEMENT_LAYOUT = {
 const DETAIL_LAYOUT = {
   "tail-bay": [2.0, "landmark"],
   "the-tor": [2.0, "landmark"],
-  "marrows-house": [2.0, "town"],
+  "marrows-house": [2.0, "town", 9, -5],
   "new-viron-lander-site": [1.9, "ruin"],
-  "gyrfalcons-estate": [1.9, "fort"],
+  "gyrfalcons-estate": [1.9, "fort", 9, 5],
   "conical-driftwood-hut": [2.0, "landmark"],
   "salt-tarn-green-plain": [1.9, "landmark", 8, 3],
   "dry-cave-island": [2.0, "landmark"],
@@ -162,7 +162,7 @@ const REGION_BOX = {
   "reg-shadelow-pajarocu": [16, 200, 340, 560],
   "reg-blanko-soldo-hills": [624, 184, 324, 444],
   "reg-dorp-gaon-nadi": [442, 114, 506, 826],
-  "reg-southern-sea-mother": [186, 480, 396, 434],
+  "reg-southern-sea-mother": [250, 166, 320, 512],
   "reg-green-jungles-crossings": [960, 18, 424, 924],
 };
 
@@ -224,15 +224,22 @@ function waterRoutes(at, { shadelowMain, nadiRiver, greenRiver }) {
   const cleft = [shift("mucors-rock", 26, 8), shift("mucors-rock", 10, 4)];
   const tail = [shift("tail-bay", -26, -3), shift("horns-paper-mill", -3, 8)];
   const channel = [shift("lizard-island", 16, 7), [538, 343], [540, 384], [543, 432], shift("new-viron", -12, 0)];
-  const headland = [[318, 596], [327, 565], [306, 534], shift("land-of-fires", 14, -4)];
+  const headland = [[232, 573], [279, 562], [292, 538], [273, 520], shift("land-of-fires", 14, -4)];
   const pitLanding = [shift("dry-cave-island", 9, -42), shift("dry-cave-island", -7, -5)];
+  // North along Main, then offshore into the channel between the mats.
+  const pastLizard = [...channel.slice(1).reverse(), [533, 325], [519, 289], [505, 253],
+    [477, 220], [437, 214], shift("floating-green-plain", 12, -24)];
+  // The gale carries Horn well south before the WNW course to Strik.
+  const storm = [shift("floating-green-plain", 10, 7), [408, 281], [401, 356], [392, 470],
+    [384, 553], shift("open-sea-off-blue", 76, 31)];
+  const west = [shift("open-sea-off-blue", -45, -7), shift("the-island", 33, -42)];
   const courses = {
-    "dorp||lizard-island": sea([452, 206], [462, 272], [473, 324]),
+    "dorp||lizard-island": sea([481, 202], [488, 266], [473, 324]),
     "lizard-island||new-viron": sea(...channel),
     "new-viron||mucors-rock": sea([538, 510], [532, 552], ...cleft),
-    "new-viron||floating-green-plain": sea([552, 530], [528, 647], [468, 711], [461, 740]),
-    "floating-green-plain||open-sea-off-blue": sea([469, 753], [462, 767], [465, 782], [406, 801], [315, 776], [310, 748], [366, 697], [370, 620]),
-    "open-sea-off-blue||the-island": sea([338, 618], ...cove),
+    "new-viron||floating-green-plain": sea(...pastLizard),
+    "floating-green-plain||open-sea-off-blue": sea(...storm),
+    "open-sea-off-blue||the-island": sea(...west, ...cove),
     "the-island||land-of-fires": sea(...cove.toReversed(), ...headland),
   };
   // Slice the actual river, including its meanders, between the nearest
@@ -242,7 +249,7 @@ function waterRoutes(at, { shadelowMain, nadiRiver, greenRiver }) {
   const up = shadelowMain.toReversed();
   const wichote = nearest(up, "wichote"), fork = nearest(up, "great-river-shadelow");
   const port = nearest(up, "pajarocu");
-  const spit = [headland.at(-1), [334, 474], [322, 428]];
+  const spit = [headland.at(-1), [307, 490], [334, 474], [322, 428]];
   const fromRock = [...cleft.toReversed(), [532, 584], [490, 596], [456, 540], [456, 400]];
   const extra = {
     "horns-paper-mill||becalmed-sea-off-main": sea(...tail.toReversed(), [486, 396]),
@@ -252,19 +259,20 @@ function waterRoutes(at, { shadelowMain, nadiRiver, greenRiver }) {
     "mucors-rock||lizard-island": sea(...fromRock, [472, 324]),
     "mucors-rock||horns-paper-mill": sea(...fromRock, ...tail),
     "lizard-island||open-sea-off-blue": sea([472, 324], [428, 466]),
-    "open-sea-off-blue||the-pit-on-the-island": sea([338, 618], ...pitLanding),
+    "open-sea-off-blue||the-pit-on-the-island": sea(...west, ...pitLanding),
     "the-pit-on-the-island||land-of-fires": sea(...pitLanding.toReversed(), ...headland),
     "land-of-fires||wichote": river(...spit, ...up.slice(0, wichote + 1)),
     "land-of-fires||pajarocu": river(...spit, ...up.slice(0, port + 1)),
     "open-sea-off-blue||wichote": river([342, 488], [322, 428], ...up.slice(0, wichote + 1)),
-    "dorp||new-viron": sea([448, 212], [456, 326], [506, 412]),
+    "dorp||new-viron": sea([481, 202], [488, 266], [456, 326], [506, 412]),
+    "dorp||open-sea-off-blue": sea([455, 163], [332, 195], [308, 258], [344, 427], [334, 518]),
     "new-viron||open-sea-off-blue": sea([456, 526]),
     "great-river-shadelow||wichote": river(...up.slice(wichote, fork).reverse()),
     "great-river-shadelow||pajarocu": river(...up.slice(fork + 1, port + 1)),
     "wichote||pajarocu": river(...up.slice(wichote, port + 1)),
     "lizard-island||mucors-rock#tour": sea([472, 324], ...fromRock.toReversed()),
-    "mucors-rock||the-island#tour": sea(...cleft.toReversed(), [520, 592], [392, 639], ...cove),
-    "the-island||pajarocu#tour": river(...cove.toReversed(), [334, 474], [322, 428], ...up.slice(0, port + 1)),
+    "mucors-rock||the-island#tour": sea(...cleft.toReversed(), [520, 592], [392, 639], ...west, ...cove),
+    "the-island||pajarocu#tour": river(...cove.toReversed(), ...headland.slice(0, 3), ...spit.slice(1), ...up.slice(0, port + 1)),
     "gaon-front-line||nadi-river": river(...nadiRiver.slice(nearest(nadiRiver, "gaon-front-line"), nearest(nadiRiver, "nadi-river"))),
     "gaon||nadi-river": river(...nadiRiver.slice(nearest(nadiRiver, "gaon") + 1, nearest(nadiRiver, "nadi-river"))),
     "city-of-the-inhumi||greens-jungle-river": river(...greenRiver.slice(0, nearest(greenRiver, "greens-jungle-river"))),
@@ -273,11 +281,11 @@ function waterRoutes(at, { shadelowMain, nadiRiver, greenRiver }) {
 }
 
 const EXPLICIT_VIA = {
-  "gaon||gaon-front-line": { mode: "land", via: [[832, 772]] },
+  "gaon||gaon-front-line": { mode: "land", via: [[821, 712], [830, 686]] },
   "new-viron||grand-manteion-new-viron": { mode: "land", via: [[575, 445]] },
   "nadi-river||orphans-forest-hovel": { mode: "land", via: [[760, 722]] },
   "lizard-island||horns-paper-mill": { mode: "land", via: [[498, 334]] },
-  "the-island||the-pit-on-the-island": { mode: "land", via: [[236, 706]] },
+  "the-island||the-pit-on-the-island": { mode: "land", via: [[174, 646]] },
   "blanko||moras-palaestra": { mode: "land", via: [[718, 508]] },
   "inclitos-farmhouse||moras-palaestra": { mode: "land", via: [[752, 528]] },
   "moras-palaestra||inclitos-farmhouse": { mode: "land", via: [[752, 528]] },
@@ -792,7 +800,7 @@ function buildSpec() {
 
   const shift = (id, x, y) => [AT[id][0] + x, AT[id][1] + y];
   const nadiCurve = T.beside(terrainData.nadiRiver, { off: -13, from: 0.56, to: 0.96 });
-  tell(say("title-shadelow"), { at: [122, 248], size: 20, kind: "polity" });
+  tell(say("title-shadelow"), { at: [122, 268], size: 20, kind: "polity" });
   tell(say("title-main"), { at: [684, 90], size: 23, kind: "polity" });
   tell(bluesSea, { at: shift("open-sea-off-blue", 82, 90), angle: -18, size: 19, kind: "sea" });
   tell(underseaMother, { at: AT["undersea-realm-mother"], angle: 0, size: 15, kind: "sea" });

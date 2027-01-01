@@ -19,6 +19,7 @@
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 32: the *samru*, pp. 445–451",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 33: the citadel of the autarch, pp. 452–458",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 35: father inire’s letter, pp. 468–474",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 34: the key to the universe, pp. 459–467",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 36: of bad gold and burning, pp. 475–480",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 37: across the river again, pp. 481–490",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
@@ -41,7 +42,6 @@
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 25: the mercy of agia, pp. 402–410",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 28: on the march, pp. 421–425",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 30: the corridors of time, pp. 432–436",
-    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 34: the key to the universe, pp. 459–467",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), appendix: the arms of the autarch and the ships of the hierodules, pp. 495–497"
   ],
   "routes": [
@@ -52,8 +52,8 @@
       "time": "Summer to autumn",
       "note": "Revives a fallen soldier, fights the Ascians, inherits the Autarchy in the northern jungle, and sails up Gyoll to reclaim the Citadel.",
       "refs": [
-        0, 1, 2, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 3, 29, 30, 4, 5, 7, 6, 31, 32, 33, 34, 8, 9, 35, 10,
-        36, 11, 12, 13, 37, 14, 15, 16, 17, 38
+        0, 1, 2, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 30, 31, 4, 5, 7, 6, 32, 33, 34, 35, 8, 9, 36, 10,
+        37, 11, 12, 13, 15, 14, 16, 17, 18, 38
       ],
       "stops": [
         "Orithyia Road & Glade",
@@ -68,12 +68,15 @@
         "Mouth of Gyoll",
         "Southern Ruins of Nessus",
         "Gyoll River",
-        "Nessus",
+        "Citadel River Steps",
+        "Barbican",
         "Citadel of Nessus",
         "Matachin Tower",
+        "Matachin Oubliette",
         "Citadel Necropolis",
         "Citadel of Nessus",
         "Nessus",
+        "Citadel River Steps",
         "Gyoll River",
         "Inn of Lost Loves",
         "Southern Ruins of Nessus",
@@ -193,10 +196,19 @@
         },
         {
           "id": "severian/ch33-citadel-river-steps",
-          "place": "Nessus",
+          "place": "Citadel River Steps",
           "label": "Put ashore at the slimy Citadel steps",
           "locator": "Citadel, Ch. 33, p. 453",
           "note": "Rowing past the poorest living edge of Nessus by evening and approaching the Citadel under sail by day, the Samru’s captain puts Severian ashore on the slimy eastern steps.",
+          "refs": [13],
+          "told": { "from": "citadel-of-the-autarch/ch33" }
+        },
+        {
+          "id": "ns4-sev/barbican",
+          "place": "Barbican",
+          "label": "A fight at the barbican",
+          "locator": "Citadel, Ch. 33, p. 454",
+          "note": "The locked necropolis gate sends Severian to the barbican. Facing a whipping, he overpowers two guards and forces their officer to take him to the castellan.",
           "refs": [13],
           "told": { "from": "citadel-of-the-autarch/ch33" }
         },
@@ -219,12 +231,21 @@
           "told": { "from": "citadel-of-the-autarch/ch33" }
         },
         {
+          "id": "ns4-sev/matachin-audit",
+          "place": "Matachin Oubliette",
+          "label": "Inspects fourteen cells with Palaemon",
+          "locator": "Ch. 34, pp. 459–467",
+          "note": "Slipping past royal guards down the ancient western stair with Master Palaemon, Severian inspects fourteen oubliette clients and weighs imperial duties.",
+          "refs": [15],
+          "told": { "from": "citadel-of-the-autarch/ch34" }
+        },
+        {
           "id": "ns4-sev/necropolis-coin",
           "place": "Citadel Necropolis",
           "label": "Reclaiming Vodalus’s hidden gold coin",
           "locator": "Ch. 36, pp. 475–480",
           "note": "Wearing a fuligin habit fetched by Roche, Severian slips through misty graves to recover the chrisos cached inside his boyhood mausoleum.",
-          "refs": [15],
+          "refs": [16],
           "told": { "from": "citadel-of-the-autarch/ch36" }
         },
         {
@@ -233,7 +254,7 @@
           "label": "To Severian’s quarters",
           "locator": "Citadel, Ch. 36, p. 476",
           "note": "After retrieving Vodalus’s coin and recalling his shaken boyhood walk back through the fog, Severian returns to his Flag Tower chambers by the way he came.",
-          "refs": [15],
+          "refs": [16],
           "told": { "from": "citadel-of-the-autarch/ch36" }
         },
         {
@@ -242,7 +263,16 @@
           "label": "Through Nessus’s waterfront streets",
           "locator": "Citadel, Ch. 37, p. 481",
           "note": "Exiting through the Necropolis into the squalid waterfront quarters of living Nessus to hire a river boat.",
-          "refs": [16],
+          "refs": [17],
+          "told": { "from": "citadel-of-the-autarch/ch37" }
+        },
+        {
+          "id": "severian/ch37-citadel-river-steps",
+          "place": "Citadel River Steps",
+          "label": "To river embankment",
+          "locator": "Citadel, Ch. 37, p. 481",
+          "note": "Severian at Slimy River Steps & Embankment Below the Citadel (Ch. 37, p. 481): They pass through the wall rent, follow the necropolis bone paths, exit its gate into squalid city streets, and reach the river embankment by sunrise.",
+          "refs": [17],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },
         {
@@ -251,7 +281,7 @@
           "label": "Sailing upstream on Gyoll by lugger",
           "locator": "Citadel, Ch. 37, p. 482",
           "note": "Severian’s party boards the grizzled steersman’s dipping-lugger and runs upstream past the nenuphar-choked reach above the Citadel toward the Inn of Lost Loves.",
-          "refs": [16],
+          "refs": [17],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },
         {
@@ -260,7 +290,7 @@
           "label": "Questioning waiter Ouen by lugger",
           "locator": "Ch. 37, pp. 481–490",
           "note": "Hiring the grizzled steersman’s dipping-lugger (crewed with his niece Maxellindis) alongside Roche, Drotte, and Eata, Severian sails upriver and compels puzzled waiter Ouen to accompany them south.",
-          "refs": [16],
+          "refs": [17],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },
         {
@@ -269,7 +299,7 @@
           "label": "Downriver into the silent southern ruins",
           "locator": "Citadel, Ch. 37, p. 488",
           "note": "The dipping-lugger carries Severian, his torturer escort, and waiter Ouen downriver along Gyoll past half-ruinous banks into the dead southern city.",
-          "refs": [16],
+          "refs": [17],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },
         {
@@ -278,7 +308,7 @@
           "label": "Leaving Ouen beside Dorcas’s house",
           "locator": "Ch. 37, pp. 481–490",
           "note": "Landing along ruined southern riverfronts, Severian enters Dorcas’s house with Ouen, orders him to stay and protect her, and shows him how to operate a pistol before leaving.",
-          "refs": [16],
+          "refs": [17],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },
         {
@@ -287,7 +317,7 @@
           "label": "To the oubliette under the Matachin Tower",
           "locator": "Citadel, Ch. 38, p. 492",
           "note": "Bearing a bright unfailing lamp, Severian descends to the lowest level of the oubliette.",
-          "refs": [17],
+          "refs": [18],
           "told": { "from": "citadel-of-the-autarch/ch38" }
         },
         {
@@ -296,7 +326,7 @@
           "label": "Dark maze of tunnels beneath the Citadel",
           "locator": "Citadel, Ch. 38, p. 492",
           "note": "Following boyhood footprints through ancient subterranean tunnels below the Matachin oubliette toward the Atrium of Time.",
-          "refs": [17],
+          "refs": [18],
           "told": { "from": "citadel-of-the-autarch/ch38" }
         },
         {
@@ -305,7 +335,7 @@
           "label": "Retracing boyhood tunnels to Valeria",
           "locator": "Ch. 38, pp. 491–494",
           "note": "Failing to spot the court by flier, Severian descends alone through the oubliette’s clock tunnels, emerges into the empty Atrium, and has the old servant summon Valeria as the walls awaken.",
-          "refs": [17],
+          "refs": [18],
           "told": { "from": "citadel-of-the-autarch/ch38" }
         }
       ],
@@ -317,7 +347,7 @@
       "tint": "#8c661c",
       "time": "Midsummer campaign",
       "note": "Marches north from House Absolute to command the army in Orithyia, rescues Severian on the battlefield, and passes the Autarchy before dying in Ascian hands.",
-      "refs": [32, 33, 34, 35, 10],
+      "refs": [33, 34, 35, 36, 10],
       "stops": ["House Absolute", "Orithyia Battle Valley", "Northern Jungle Ziggurat", "Ascian Jungle Camp"],
       "visits": [
         {
@@ -326,7 +356,7 @@
           "label": "Departing the subterranean capital",
           "locator": "Ch. 16, pp. 339–343; Ch. 24, pp. 394–401",
           "note": "Leaving House Absolute with household troops and his black-hulled cherry-leaf flier, the Old Autarch comes north to direct the Orithyia front.",
-          "refs": [29, 33],
+          "refs": [30, 34],
           "told": { "from": "citadel-of-the-autarch/ch16", "through": "citadel-of-the-autarch/ch24" }
         },
         {
@@ -335,7 +365,7 @@
           "label": "Rescuing Severian atop Mamillian",
           "locator": "Ch. 23, pp. 388–390",
           "note": "Riding his mammoth Mamillian across the battlefield after the day’s fighting, the Old Autarch rescues Severian after Mamillian lifts away the dead piebald and hoists him up by trunk.",
-          "refs": [32],
+          "refs": [33],
           "told": { "from": "citadel-of-the-autarch/ch23" }
         },
         {
@@ -344,7 +374,7 @@
           "label": "Captive inside Vodalus’s palanquin",
           "locator": "Ch. 25, pp. 402–410; Ch. 28, pp. 421–425",
           "note": "Snatched from the Ascian evzones who hauled him crippled from the wrecked flier, the dying Autarch is carried northward into the jungle by Vodalus’s allies.",
-          "refs": [34, 35],
+          "refs": [35, 36],
           "told": { "from": "citadel-of-the-autarch/ch25", "through": "citadel-of-the-autarch/ch28" }
         },
         {
@@ -365,7 +395,7 @@
       "tint": "#86386c",
       "time": "Midsummer in the north",
       "note": "Snatches Severian behind Ascian lines by winged monster, delivers him to Vodalus’s ziggurat, and later frees him into the dawn jungle.",
-      "refs": [34, 8, 36],
+      "refs": [35, 8, 37],
       "stops": ["Northern Jungle Ziggurat", "Ascian Jungle Camp"],
       "visits": [
         {
@@ -383,7 +413,7 @@
           "label": "Waking Severian in the Ascian prison tent",
           "locator": "Citadel, Ch. 30, p. 432",
           "note": "Slipping into the black-fabric Ascian prison tent beside the Green Man, Agia wakes Severian and leads him out into the dawn jungle.",
-          "refs": [36],
+          "refs": [37],
           "told": { "from": "citadel-of-the-autarch/ch30" }
         }
       ],
@@ -394,7 +424,7 @@
       "tint": "#5e2932",
       "time": "Midsummer in the jungle",
       "note": "Holds court atop an overgrown jungle ziggurat before marching the captive Autarch into the Ascian horde where treachery ends his life.",
-      "refs": [8, 9, 35, 10, 36],
+      "refs": [8, 9, 36, 10, 37],
       "stops": ["Northern Jungle Ziggurat", "Ascian Jungle Camp"],
       "visits": [
         {
@@ -412,7 +442,7 @@
           "label": "Fatal betrayal amid the Ascian horde",
           "locator": "Ch. 28–30, pp. 421–436",
           "note": "Leading his palanquin column a week through trackless rainforest to bargain with Ascian commanders, Vodalus is slain during the midnight transfer.",
-          "refs": [35, 10, 36],
+          "refs": [36, 10, 37],
           "told": { "from": "citadel-of-the-autarch/ch28", "through": "citadel-of-the-autarch/ch30" }
         }
       ],
@@ -423,7 +453,7 @@
       "tint": "#446a88",
       "time": "Summer in Orithyia",
       "note": "Revived from death beside the military road bearing Jonas’s borrowed voice and memories, walks to the lazaret before departing abruptly.",
-      "refs": [0, 1, 2, 18, 20],
+      "refs": [0, 1, 2, 19, 21],
       "stops": ["Orithyia Road & Glade", "Pelerines’ Lazaret"],
       "visits": [
         {
@@ -452,7 +482,7 @@
       "tint": "#8f4e28",
       "time": "Midsummer in Orithyia",
       "note": "Commands the irregular cavalry of the Eighteenth Bacele from a hidden hill meadow, leading raids and flank charges across Orithyia.",
-      "refs": [5, 7, 6, 31],
+      "refs": [5, 7, 6, 32],
       "stops": ["Camp of the Eighteenth Bacele", "Orithyia Battle Valley"],
       "visits": [
         {
@@ -484,7 +514,7 @@
         "Pelerines’ Lazaret", "Orithyia Battle Valley", "Ascian Jungle Camp", "Western Ocean Beach",
         "Mouth of Gyoll", "Citadel of Nessus"
       ],
-      "refs": [1, 20, 28, 29, 30, 4, 31, 32, 33, 34, 8, 9, 35, 10, 36, 11, 12, 13, 14, 15, 17],
+      "refs": [1, 21, 29, 30, 31, 4, 32, 33, 34, 35, 8, 9, 36, 10, 37, 11, 12, 13, 14, 16, 18],
       "visits": [
         {
           "id": "urth-war/lazaret",
@@ -492,7 +522,7 @@
           "label": "Pelerines’ lazaret and the Last House",
           "locator": "NS4 Ch. 1–18",
           "note": "Recovering along the frontier road, Severian visits Master Ash’s wind-carved cliff house.",
-          "refs": [1, 20, 28, 29, 30, 4],
+          "refs": [1, 21, 29, 30, 31, 4],
           "told": { "from": "citadel-of-the-autarch/ch02", "through": "citadel-of-the-autarch/ch18" }
         },
         {
@@ -501,7 +531,7 @@
           "label": "Orithyia Battle Valley",
           "locator": "NS4 Ch. 19–25",
           "note": "In the ridge rout across Orithyia, the Old Autarch rescues Severian before Ascian fire downs their flier.",
-          "refs": [31, 32, 33, 34],
+          "refs": [32, 33, 34, 35],
           "told": { "from": "citadel-of-the-autarch/ch22", "through": "citadel-of-the-autarch/ch25" }
         },
         {
@@ -510,7 +540,7 @@
           "label": "Succession at the Ascian jungle camp",
           "locator": "NS4 Ch. 26–30",
           "note": "Carried north through the jungle by Vodalus’s allies, Severian inherits the dying Autarch’s memories beside the Ascian camp.",
-          "refs": [8, 9, 35, 10, 36],
+          "refs": [8, 9, 36, 10, 37],
           "told": { "from": "citadel-of-the-autarch/ch26", "through": "citadel-of-the-autarch/ch30" }
         },
         {
@@ -537,7 +567,7 @@
           "label": "Twenty days up Gyoll to the Citadel",
           "locator": "NS4 Ch. 33–38",
           "note": "Sailing and rowing twenty days upriver aboard Samru, Autarch Severian reclaims the Citadel of Nessus and summons Valeria.",
-          "refs": [13, 14, 15, 17],
+          "refs": [13, 14, 16, 18],
           "told": { "from": "citadel-of-the-autarch/ch33", "through": "citadel-of-the-autarch/ch38" }
         }
       ]
@@ -560,12 +590,15 @@
         "Mouth of Gyoll",
         "Southern Ruins of Nessus",
         "Gyoll River",
-        "Nessus",
+        "Citadel River Steps",
+        "Barbican",
         "Citadel of Nessus",
         "Matachin Tower",
+        "Matachin Oubliette",
         "Citadel Necropolis",
         "Citadel of Nessus",
         "Nessus",
+        "Citadel River Steps",
         "Gyoll River",
         "Inn of Lost Loves",
         "Southern Ruins of Nessus",
@@ -575,8 +608,8 @@
         "Atrium of Time"
       ],
       "refs": [
-        0, 1, 2, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 3, 29, 30, 4, 5, 7, 6, 31, 32, 33, 34, 8, 9, 35, 10,
-        36, 11, 12, 13, 37, 14, 15, 16, 17, 38
+        0, 1, 2, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 30, 31, 4, 5, 7, 6, 32, 33, 34, 35, 8, 9, 36, 10,
+        37, 11, 12, 13, 15, 14, 16, 17, 18, 38
       ],
       "members": ["Severian"]
     },
@@ -586,7 +619,7 @@
       "entity_id": "vodalarii",
       "note": "Vodalus’s rebel network alongside Agia’s pursuit and Hethor’s monstrous shadow across the Commonwealth.",
       "stops": ["Northern Jungle Ziggurat", "Ascian Jungle Camp"],
-      "refs": [8, 9, 35, 10, 36, 34],
+      "refs": [8, 9, 36, 10, 37, 35],
       "members": ["Vodalus", "Agia"]
     },
     {
@@ -595,7 +628,7 @@
       "entity_id": "commonwealth-army",
       "note": "The Old Autarch, Miles, Guasacht, and court figures linking Matachin Tower to the Ascian frontier.",
       "stops": ["House Absolute", "Orithyia Battle Valley", "Northern Jungle Ziggurat", "Ascian Jungle Camp"],
-      "refs": [32, 33, 34, 35, 10, 0, 1, 2, 18, 20, 5, 7, 6, 31],
+      "refs": [33, 34, 35, 36, 10, 0, 1, 2, 19, 21, 5, 7, 6, 32],
       "members": ["Old Autarch", "Miles", "Guasacht"]
     }
   ]

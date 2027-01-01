@@ -59,12 +59,15 @@
         "Ancient Pier in Southern Ruins",
         "Southern Ruins of Nessus",
         "Gyoll River",
-        "Nessus",
+        "Citadel River Steps",
+        "Barbican",
         "Citadel of Nessus",
         "Matachin Tower",
+        "Matachin Oubliette",
         "Citadel Necropolis",
         "Citadel of Nessus",
         "Nessus",
+        "Citadel River Steps",
         "Gyoll River",
         "Inn of Lost Loves",
         "Southern Ruins of Nessus",
@@ -103,10 +106,19 @@
         },
         {
           "id": "severian/ch33-citadel-river-steps",
-          "place": "Nessus",
+          "place": "Citadel River Steps",
           "label": "To the slimy steps by ship",
           "locator": "Citadel, Ch. 33, p. 453",
           "note": "Rows past the poorest living edge of the city by evening and approaches the Citadel quarter under sail by day, where the captain puts Severian ashore on the slimy eastern steps.",
+          "refs": [1],
+          "told": { "from": "citadel-of-the-autarch/ch33" }
+        },
+        {
+          "id": "ns4-sev/barbican",
+          "place": "Barbican",
+          "label": "A fight at the barbican",
+          "locator": "Citadel, Ch. 33, p. 454",
+          "note": "The locked necropolis gate sends Severian to the barbican. Facing a whipping, he overpowers two guards and forces their officer to take him to the castellan.",
           "refs": [1],
           "told": { "from": "citadel-of-the-autarch/ch33" }
         },
@@ -120,8 +132,17 @@
           "told": { "from": "citadel-of-the-autarch/ch33", "through": "citadel-of-the-autarch/ch35" }
         },
         {
-          "id": "ns4-sev/matachin-audit",
+          "id": "severian/ch33-matachin-tower",
           "place": "Matachin Tower",
+          "label": "To Master Palaemon’s study",
+          "locator": "Citadel, Ch. 33, p. 455",
+          "note": "Clothed in ancient ceremonial armor and vestments, Severian proceeds under protective guard to Master Palaemon’s study in Matachin Tower.",
+          "refs": [1],
+          "told": { "from": "citadel-of-the-autarch/ch33" }
+        },
+        {
+          "id": "ns4-sev/matachin-audit",
+          "place": "Matachin Oubliette",
           "label": "Inspects fourteen cells with Palaemon",
           "locator": "Ch. 34, pp. 459–467",
           "note": "Slipping past royal guards down the ancient western stair with Master Palaemon, Severian inspects fourteen oubliette clients and weighs imperial duties.",
@@ -152,6 +173,15 @@
           "label": "Through squalid city streets",
           "locator": "Citadel, Ch. 37, p. 481",
           "note": "Armed with his guild companions before dawn, Severian slips through the Necropolis and squalid lanes toward the river.",
+          "refs": [5],
+          "told": { "from": "citadel-of-the-autarch/ch37" }
+        },
+        {
+          "id": "severian/ch37-citadel-river-steps",
+          "place": "Citadel River Steps",
+          "label": "To river embankment",
+          "locator": "Citadel, Ch. 37, p. 481",
+          "note": "They pass through the wall rent, follow the necropolis bone paths, exit its gate into squalid city streets, and reach the river embankment by sunrise.",
           "refs": [5],
           "told": { "from": "citadel-of-the-autarch/ch37" }
         },

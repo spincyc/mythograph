@@ -93,6 +93,11 @@ const REST_TITLES = {
 
 // Minor details appear with magnification.
 const DETAIL_ZOOM = {
+  "citadel-river-steps": [2.1, "port", [12, 12]],
+  "western-bartizan": [2.3, "fort", [-12, -10]],
+  "hill-outside-nessus": [2.0, "landmark", [-12, 10]],
+  "hall-of-justice-steps": [3.2, "landmark", [12, -10]],
+  "agiluss-scaffold": [3.2, "landmark", [-12, 12]],
   "water-way": [1.75, "port", [14, 12]],
   "adamnian-steps": [1.75, "pass", [-12, 14]],
   "ancient-pier-southern-nessus": [1.7, "port", [12, 8]],
@@ -247,7 +252,8 @@ function buildNessusSpec() {
       for (let i = 1; i < dedup.length; i++) {
         const prev = dedup[i - 1], cur = dedup[i];
         const key = `${bIdx}|${rName}|${prev.place}->${cur.place}`;
-        if (bk.work_id === "urth-of-the-new-sun" && r.key === "severian") {
+        if (cur.break) breakByRouteLeg.set(key, curly(cur.note));
+        else if (bk.work_id === "urth-of-the-new-sun" && r.key === "severian") {
           if (prev.pid === "gyoll-river" && cur.pid === "nessus") breakByRouteLeg.set(key, curly(say("break-ns5-alcyone-saltus")));
           if (prev.pid === "matachin-tower" && cur.pid === "wall-of-nessus") breakByRouteLeg.set(key, curly(say("break-ns5-typhon-to-flood")));
         } else if (bk.work_id === "urth-of-the-new-sun" && r.key === "captain-hadelin") {
@@ -411,11 +417,11 @@ function buildNessusSpec() {
   const itinById = groupData.byId.itineraries;
   const GROUP_STOPS = {
     "nessus-torturers-guild": {
-      "shadow-of-the-torturer": ["gyoll-river", "citadel-necropolis", "matachin-tower", "bear-tower", "citadel-of-nessus", "house-azure"],
+      "shadow-of-the-torturer": ["citadel-river-steps", "citadel-necropolis", "matachin-tower", "bear-tower", "citadel-of-nessus", "house-azure"],
       "citadel-of-the-autarch": ["southern-ruins-of-nessus", "gyoll-river", "citadel-of-nessus", "matachin-tower", "atrium-of-time"],
     },
     "nessus-exile-road": {
-      "shadow-of-the-torturer": ["rag-shop", "cathedral-of-the-pelerines", "botanic-gardens", "inn-of-lost-loves", "sanguinary-field", "wall-of-nessus", "beech-copse-camp", "piteous-gate"],
+      "shadow-of-the-torturer": ["rag-shop", "cathedral-of-the-pelerines", "botanic-gardens", "inn-of-lost-loves", "sanguinary-field", "blue-dimarchi-fortress", "hill-outside-nessus", "beech-copse-camp", "piteous-gate"],
     },
     "nessus-talos-troupe": {
       "shadow-of-the-torturer": ["western-nessus-inn", "beech-copse-camp", "piteous-gate"],

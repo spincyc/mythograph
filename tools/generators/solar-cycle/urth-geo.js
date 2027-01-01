@@ -334,7 +334,7 @@ function buildWays(spot) {
   const pampa = [
     at["house-absolute"], pt("house-absolute", -22, -18), at["cephissus-river"],
     pt("herdsman-pampa", -8, 20), at["herdsman-pampa"], pt("herdsman-pampa", -20, -32),
-    at["stone-town"], [746, 300], [818, 304], at.thrax,
+    at["stone-town"], pt("stone-town", 72, -14), pt("thrax", -62, 8), at.thrax,
   ];
   const mountain = [
     at.thrax, pt("thrax", 38, -14), at["casdoes-cabin"], pt("casdoes-cabin", 36, -12),

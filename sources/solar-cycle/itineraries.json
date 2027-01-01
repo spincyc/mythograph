@@ -54,8 +54,8 @@
         {
           "id": "ns1-sev/gyoll-swim",
           "seq": 1,
-          "place_id": "gyoll-river",
-          "scene_id": "scn-sc-necropolis",
+          "place_id": "citadel-river-steps",
+          "scene_id": "scn-st-ch02-revived-ashore",
           "label": "Saved beneath Gyoll’s blue nenuphars",
           "locator": "Ch. 2, pp. 13–19",
           "note": "Tangled in black nenuphar roots during a swim in Gyoll, boy Severian envisions giant hands grasping him, pulling him up, and flinging him down before he bursts out of the water and Drotte hauls him onto the stone landing.",
@@ -64,8 +64,21 @@
           ]
         },
         {
-          "id": "ns1-sev/necropolis-ambush",
+          "id": "ns1-sev/iron-gate",
+          "place_id": "necropolis-iron-gate",
+          "label": "Locked out at sunset",
+          "note": "By the time Severian can walk again, the boys find the iron gate locked and its guard gone.",
+          "scene_id": "scn-st-ch01-locked-gate",
           "seq": 2,
+          "refs": [
+            "ns1-ch01",
+            "ns1-ch02"
+          ],
+          "locator": "Shadow, Ch. 1, p. 5; Shadow, Ch. 2, p. 19"
+        },
+        {
+          "id": "ns1-sev/necropolis-ambush",
+          "seq": 3,
           "place_id": "citadel-necropolis",
           "scene_id": "scn-sc-necropolis",
           "label": "Graveyard ambush and Vodalus’s coin",
@@ -76,32 +89,80 @@
           ]
         },
         {
-          "id": "ns1-sev/matachin-chrisos",
-          "seq": 3,
-          "place_id": "matachin-tower",
-          "scene_id": "scn-sc-necropolis",
-          "label": "Oubliette lessons and hidden coin",
-          "locator": "Ch. 3, pp. 20–27",
-          "note": "Severian attends Master Palaemon's oubliette lecture, hides Vodalus's crowned chrisos inside his secret mausoleum, and later secretly scans prisoner files.",
+          "id": "ns1-sev/oubliette-lesson",
+          "place_id": "matachin-oubliette",
+          "label": "Vodalus’s coin in his pocket",
+          "note": "When Palaemon orders Severian to take his hands out of his pockets, he realizes he has been fingering the coin.",
+          "scene_id": "scn-st-ch03-oubliette-lesson",
+          "seq": 4,
           "refs": [
             "ns1-ch03"
-          ]
+          ],
+          "locator": "Shadow, Ch. 3, pp. 20–22"
+        },
+        {
+          "id": "ns1-sev/mausoleum",
+          "place_id": "severians-mausoleum",
+          "label": "Gold under the floor",
+          "note": "Severian hides the chrisos under a loose stone in his mausoleum and recites a charm he learnt from Roche.",
+          "scene_id": "scn-st-ch03-chrisos-buried",
+          "seq": 5,
+          "refs": [
+            "ns1-ch03"
+          ],
+          "locator": "Shadow, Ch. 3, p. 23"
+        },
+        {
+          "id": "ns1-sev/matachin-chrisos",
+          "place_id": "master-gurloess-study",
+          "label": "The new prisoners’ papers",
+          "note": "Left alone in Gurloes’s study, Severian reads the files and finds no supporter of Vodalus among them.",
+          "scene_id": "scn-st-ch03-dossiers-madness",
+          "seq": 6,
+          "refs": [
+            "ns1-ch03"
+          ],
+          "locator": "Shadow, Ch. 3, p. 26"
+        },
+        {
+          "id": "ns1-sev/old-yard",
+          "place_id": "old-yard",
+          "label": "An armored carriage in the yard",
+          "note": "Severian takes his bucket to the stone sink in the Old Yard. He hears the name Vodalus and wonders whether he imagined him.",
+          "scene_id": "scn-st-ch03-dossiers-madness",
+          "seq": 7,
+          "refs": [
+            "ns1-ch03"
+          ],
+          "locator": "Shadow, Ch. 3, pp. 26–27"
         },
         {
           "id": "ns1-sev/bear-tower",
-          "seq": 4,
           "place_id": "bear-tower",
-          "scene_id": "scn-sc-triskele-valeria",
-          "label": "Rescuing crippled dog Triskele",
-          "locator": "Ch. 4, pp. 28–35",
-          "note": "Finding a mangled fighting dog behind the Bear Tower, Severian smuggles Triskele underground, amputates one leg, and nurses him back to health.",
+          "label": "Triskele among the dead",
+          "note": "Among the dead animals discarded by the keepers of the Bear Tower, one dog opens an eye and licks Severian’s hand. He carries the dog back to the guild.",
+          "scene_id": "scn-st-ch04-triskele-saved",
+          "seq": 8,
           "refs": [
             "ns1-ch04"
-          ]
+          ],
+          "locator": "Shadow, Ch. 4, pp. 28–29"
+        },
+        {
+          "id": "ns1-sev/fourth-level",
+          "place_id": "oubliette-fourth-level",
+          "label": "An operation on the fourth level",
+          "note": "Severian hides Triskele under a borrowed cloak, takes him down to a deserted cell and amputates the crushed foreleg.",
+          "scene_id": "scn-st-ch04-triskele-saved",
+          "seq": 9,
+          "refs": [
+            "ns1-ch04"
+          ],
+          "locator": "Shadow, Ch. 4, pp. 29–30"
         },
         {
           "id": "ns1-sev/atrium-of-time",
-          "seq": 5,
+          "seq": 10,
           "place_id": "atrium-of-time",
           "scene_id": "scn-sc-triskele-valeria",
           "label": "Meeting Valeria amid snowbound sundials",
@@ -112,8 +173,33 @@
           ]
         },
         {
+          "id": "ns1-sev/barbican",
+          "place_id": "barbican",
+          "label": "Triskele comes running",
+          "note": "Almost a week later, as Severian carries a letter to the barbican, Triskele runs up to him on three legs.",
+          "scene_id": "scn-st-ch04-triskele-returns",
+          "seq": 11,
+          "refs": [
+            "ns1-ch04"
+          ],
+          "locator": "Shadow, Ch. 4, p. 35"
+        },
+        {
+          "id": "ns1-sev/captain",
+          "place_id": "grand-court",
+          "label": "Captain of apprentices",
+          "note": "At the feast of Holy Katharine, Drotte and Roche become journeymen. Severian takes charge of the apprentices.",
+          "scene_id": "scn-st-ch05-captain-feast",
+          "seq": 12,
+          "refs": [
+            "ns1-ch05",
+            "ns1-ch11"
+          ],
+          "locator": "Shadow, Ch. 5, p. 36; Shadow, Ch. 11, p. 85"
+        },
+        {
           "id": "ns1-sev/citadel-library",
-          "seq": 6,
+          "seq": 13,
           "place_id": "citadel-library",
           "label": "Rudesind’s painting and blind Ultan",
           "locator": "Ch. 5–6, pp. 36–53",
@@ -121,117 +207,251 @@
           "refs": [
             "ns1-ch05",
             "ns1-ch06"
-          ]
+          ],
+          "scene_id": "scn-st-ch06-master-ultan-cyby"
         },
         {
           "id": "ns1-sev/matachin-thecla",
-          "seq": 7,
-          "place_id": "matachin-tower",
-          "scene_id": "scn-sc-thecla-exile",
-          "label": "Bringing books to captive Thecla",
-          "locator": "Ch. 7–8, pp. 54–70",
-          "note": "Assigned to watch Chatelaine Thecla in the first-level oubliette, Severian carries her Ultan’s volumes and falls under her courtly spell.",
+          "place_id": "theclas-cell",
+          "label": "Books for Thecla",
+          "note": "Severian slips two books through the slot in Thecla’s cell door. The others are too wide, so he fetches Drotte’s keys.",
+          "scene_id": "scn-st-ch07-oubliette-thecla",
+          "seq": 14,
           "refs": [
-            "ns1-ch07",
+            "ns1-ch07"
+          ],
+          "locator": "Shadow, Ch. 7, pp. 56–57"
+        },
+        {
+          "id": "ns1-sev/borrowed-clothes",
+          "place_id": "matachin-tower",
+          "label": "A journeyman’s boots",
+          "note": "Roche outfits Severian for a night in town. The boots are so big he needs two pairs of stockings.",
+          "scene_id": "scn-st-ch08-roche-outfits-severian",
+          "seq": 15,
+          "refs": [
             "ns1-ch08"
-          ]
+          ],
+          "locator": "Shadow, Ch. 8, pp. 67–68"
         },
         {
           "id": "ns1-sev/witches-keep",
-          "seq": 8,
           "place_id": "witches-keep",
-          "label": "Snowy detour past the witches’ tower",
-          "locator": "Ch. 8, pp. 64–70",
-          "note": "Dressed in civilian disguise with Roche, Severian slips past Witches’ Keep along the covered walk to hire a fiacre at Broken Court.",
+          "label": "Past the Witches’ Keep",
+          "note": "As snow begins to fall, Severian and Roche round the keep and take the covered walk past the Martello.",
+          "scene_id": "scn-st-ch08-fiacre-to-echopraxia",
+          "seq": 16,
           "refs": [
             "ns1-ch08"
-          ]
+          ],
+          "locator": "Shadow, Ch. 8, p. 68"
+        },
+        {
+          "id": "ns1-sev/broken-court",
+          "place_id": "broken-court",
+          "label": "A fiacre in Broken Court",
+          "note": "Three coaches wait in Broken Court. Roche hails one of the two fiacres. They pass a guarded gate and are still inside the Citadel.",
+          "scene_id": "scn-st-ch08-fiacre-to-echopraxia",
+          "seq": 17,
+          "refs": [
+            "ns1-ch08"
+          ],
+          "locator": "Shadow, Ch. 8, pp. 68–69"
         },
         {
           "id": "ns1-sev/house-azure",
-          "seq": 9,
+          "seq": 18,
           "place_id": "house-azure",
           "label": "Impersonated chatelaines in Algedonic Quarter",
           "locator": "Ch. 9, pp. 71–77",
           "note": "Inside a blue-satin brothel of noble doubles, Severian passes a lookalike of Thea on the dim stairs before his uneasy initiation.",
           "refs": [
             "ns1-ch09"
-          ]
+          ],
+          "scene_id": "scn-st-ch09-house-azure-court"
+        },
+        {
+          "id": "ns1-sev/vigil",
+          "place_id": "citadel-necropolis",
+          "label": "Three nights in the necropolis",
+          "note": "Severian returns to the tombs for three nights running. On the fourth Roche takes him into town.",
+          "scene_id": "scn-st-ch10-death-roses-summer",
+          "seq": 19,
+          "refs": [
+            "ns1-ch10"
+          ],
+          "locator": "Shadow, Ch. 10, p. 82"
         },
         {
           "id": "ns1-sev/nessus-tavern",
-          "seq": 10,
           "place_id": "nessus",
-          "label": "Rumors of Vodalus in town",
-          "locator": "Ch. 10, pp. 78–84",
-          "note": "After vain nightly vigils in the necropolis, Severian joins Roche at a Nessus drinking den where patrons whisper of Vodalus’s northern raids.",
+          "label": "News of Vodalus",
+          "note": "Roche takes Severian into town. In a drinking den, Severian hears that Vodalus is raiding caravans far to the north.",
+          "scene_id": "scn-st-ch10-death-roses-summer",
+          "seq": 20,
           "refs": [
             "ns1-ch10"
-          ]
+          ],
+          "locator": "Shadow, Ch. 10, p. 82"
         },
         {
           "id": "ns1-sev/citadel-feast",
-          "seq": 11,
-          "place_id": "citadel-of-nessus",
-          "scene_id": "scn-sc-thecla-exile",
-          "label": "Feast of Holy Katharine elevation",
-          "locator": "Ch. 11, pp. 85–90",
-          "note": "Masked as a journeyman before the ruined chapel altar, Severian rides his brothers’ shoulders into Grand Court’s fireworks and drunken feast.",
+          "place_id": "grand-court",
+          "label": "Severian’s elevation to journeyman",
+          "note": "Drotte and Roche carry the newly masked Severian out of the chapel on their shoulders as the fireworks begin.",
+          "scene_id": "scn-st-ch11-severian-journeyman",
+          "seq": 21,
           "refs": [
             "ns1-ch11"
-          ]
+          ],
+          "locator": "Shadow, Ch. 11, pp. 85–89"
+        },
+        {
+          "id": "ns1-sev/thecla-knife",
+          "place_id": "theclas-cell",
+          "label": "The knife for Thecla",
+          "note": "Severian gives Thecla his sharpened kitchen knife. When blood seeps under her cell door, he confesses to Gurloes.",
+          "scene_id": "scn-st-ch12-thecla-knife-suicide",
+          "seq": 22,
+          "refs": [
+            "ns1-ch12"
+          ],
+          "locator": "Shadow, Ch. 12, p. 97"
+        },
+        {
+          "id": "ns1-sev/prisoner",
+          "place_id": "severians-oubliette-cell",
+          "label": "Ten days as a prisoner",
+          "note": "The guild keeps Severian in an unlocked cell near Thecla’s. Two armed journeymen stand guard.",
+          "scene_id": "scn-st-ch13-severian-imprisoned",
+          "seq": 23,
+          "refs": [
+            "ns1-ch13"
+          ],
+          "locator": "Shadow, Ch. 13, p. 98"
         },
         {
           "id": "ns1-sev/matachin-exile",
-          "seq": 12,
-          "place_id": "matachin-tower",
-          "scene_id": "scn-sc-thecla-exile",
-          "label": "Thecla’s death and exile to Thrax",
-          "locator": "Ch. 12–14, pp. 91–111",
-          "note": "After smuggling a knife to Thecla, Severian faces Master Palaemon's mercy, takes the brown book, receives Terminus Est, and departs.",
+          "place_id": "master-palaemons-study",
+          "label": "Exile to Thrax",
+          "note": "Palaemon orders Severian to Thrax and tells him he has prepared a letter of introduction to the archon.",
+          "scene_id": "scn-st-ch13-exile-to-thrax",
+          "seq": 24,
           "refs": [
-            "ns1-ch12",
-            "ns1-ch13",
+            "ns1-ch13"
+          ],
+          "locator": "Shadow, Ch. 13, pp. 99–101"
+        },
+        {
+          "id": "ns1-sev/brown-book",
+          "place_id": "theclas-cell",
+          "label": "A book from the empty cell",
+          "note": "Severian finds all four books still on Thecla’s table and takes the brown one for his journey.",
+          "scene_id": "scn-st-ch13-brown-book-tower-roof",
+          "seq": 25,
+          "refs": [
+            "ns1-ch13"
+          ],
+          "locator": "Shadow, Ch. 13, p. 103"
+        },
+        {
+          "id": "ns1-sev/terminus-est",
+          "place_id": "master-palaemons-study",
+          "label": "Palaemon’s parting gift",
+          "note": "Palaemon gives Severian the sword Terminus Est, its sheath and a baldric. Severian tucks the letter away with the sword.",
+          "scene_id": "scn-st-ch14-terminus-est-gift",
+          "seq": 26,
+          "refs": [
             "ns1-ch14"
-          ]
+          ],
+          "locator": "Shadow, Ch. 14, pp. 105–106"
+        },
+        {
+          "id": "ns1-sev/corpse-door",
+          "place_id": "corpse-door",
+          "label": "Through the Corpse Door",
+          "note": "With the sword over his left shoulder, Severian leaves by the Corpse Door.",
+          "scene_id": "scn-st-ch14-water-way-departure",
+          "seq": 27,
+          "refs": [
+            "ns1-ch14"
+          ],
+          "locator": "Shadow, Ch. 14, p. 106"
         },
         {
           "id": "ns1-sev/necropolis-departure",
-          "seq": 13,
           "place_id": "citadel-necropolis",
-          "label": "Passes through the corpse door",
-          "locator": "Ch. 14, pp. 105–111",
-          "note": "Bearing Terminus Est on his back, exiled Severian steps past Brother Porter down through the windy necropolis toward the eastern streets.",
+          "label": "Down through the necropolis",
+          "note": "The sentry at the lowest gate gives Severian strange looks but lets him through.",
+          "seq": 28,
           "refs": [
             "ns1-ch14"
-          ]
+          ],
+          "locator": "Shadow, Ch. 14, p. 106"
+        },
+        {
+          "id": "ns1-sev/water-way",
+          "place_id": "water-way",
+          "label": "Night on the Water Way",
+          "note": "Severian walks the Water Way beside Gyoll long after dark. He can still hear the oarsmen sing when their lamps are a league or more upriver.",
+          "scene_id": "scn-st-ch14-water-way-departure",
+          "seq": 29,
+          "refs": [
+            "ns1-ch14"
+          ],
+          "locator": "Shadow, Ch. 14, pp. 106–108"
+        },
+        {
+          "id": "ns1-sev/illuminated-bridge",
+          "place_id": "illuminated-bridge",
+          "label": "Up to the Illuminated Bridge",
+          "note": "Severian climbs broken steps from the Water Way into a crowd of travelers and vendors under the flambeaux.",
+          "scene_id": "scn-st-ch14-illuminated-bridge",
+          "seq": 30,
+          "refs": [
+            "ns1-ch14"
+          ],
+          "locator": "Shadow, Ch. 14, p. 108"
         },
         {
           "id": "ns1-sev/gyoll-bridge",
-          "seq": 14,
-          "place_id": "gyoll-river",
-          "label": "Detained at the western bridge bartizan",
-          "locator": "Ch. 14, pp. 105–111",
-          "note": "Marching north along the shadowed Water Way, Severian crosses the torchlit bridge until spear-bearing peltasts bring him to a lochage who tests his guild identity by smell and a nerve grip.",
+          "place_id": "western-bartizan",
+          "label": "Detained near the west bank",
+          "note": "Two peltasts stop Severian and take him upstairs to the lochage. To prove his trade, Severian fells Petronax with a grip on the neck.",
+          "scene_id": "scn-st-ch14-illuminated-bridge",
+          "seq": 31,
           "refs": [
             "ns1-ch14"
-          ]
+          ],
+          "locator": "Shadow, Ch. 14, pp. 108–111"
         },
         {
           "id": "ns1-sev/western-inn",
-          "seq": 15,
           "place_id": "western-nessus-inn",
-          "label": "Meeting Baldanders and Dr. Talos",
-          "locator": "Ch. 15–16, pp. 112–127",
-          "note": "Losing his way in western Nessus, Severian shares a single bed with giant Baldanders and breakfasts with Dr. Talos and waitress Jolenta.",
+          "label": "A bed with Baldanders",
+          "note": "Lost in western Nessus, Severian finds an inn by the sound of glasses and the smell of cooking. He shares a bed with Baldanders.",
+          "scene_id": "scn-st-ch15-western-inn-baldanders",
+          "seq": 32,
           "refs": [
-            "ns1-ch15",
+            "ns1-ch15"
+          ],
+          "locator": "Shadow, Ch. 15, pp. 112–114"
+        },
+        {
+          "id": "ns1-sev/cafe",
+          "place_id": "nessus-street-cafe",
+          "label": "A new actress at breakfast",
+          "note": "At a street café Dr. Talos recruits the waitress for his company. She leaves with Severian, Baldanders and the doctor.",
+          "scene_id": "scn-st-ch16-breakfast-waitress-troupe",
+          "seq": 33,
+          "refs": [
             "ns1-ch16"
-          ]
+          ],
+          "locator": "Shadow, Ch. 16, pp. 121–124"
         },
         {
           "id": "ns1-sev/rag-shop",
-          "seq": 16,
+          "seq": 34,
           "place_id": "rag-shop",
           "label": "The masked hipparch’s avern challenge",
           "locator": "Ch. 16–17, pp. 121–133",
@@ -239,39 +459,109 @@
           "refs": [
             "ns1-ch16",
             "ns1-ch17"
-          ]
+          ],
+          "scene_id": "scn-st-ch17-septentrion-challenge"
         },
         {
           "id": "ns1-sev/pelerines-cathedral",
-          "seq": 17,
+          "seq": 35,
           "place_id": "cathedral-of-the-pelerines",
           "label": "Runaway fiacre smashes the altar",
           "locator": "Ch. 18, pp. 134–141",
           "note": "Racing Sieur Racho’s carriage across the western common with Agia, Severian’s driverless fiacre tears through silk walls into the Pelerines’ high altar.",
           "refs": [
             "ns1-ch18"
-          ]
+          ],
+          "scene_id": "scn-st-ch18-cathedral-altar-crash"
+        },
+        {
+          "id": "ns1-sev/adamnian-steps",
+          "place_id": "adamnian-steps",
+          "label": "Down the Adamnian Steps",
+          "note": "On the white stair with Agia, Severian recognizes the distant stripe he used to see upstream from his swimming place.",
+          "scene_id": "scn-st-ch19-adamnian-steps",
+          "seq": 36,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, pp. 142–146"
         },
         {
           "id": "ns1-sev/botanic-gardens",
-          "seq": 18,
           "place_id": "botanic-gardens",
-          "scene_id": "scn-sc-botanic-dorcas",
-          "label": "Mirrored bioscapes and Dorcas’s rising",
-          "locator": "Ch. 19–24, pp. 142–184",
-          "note": "Descending the Adamnian Steps, Severian loses time in sand, visits a jungle hut, dives into brown waters for his sword, and is pulled onto the sedge by newly revived Dorcas.",
+          "label": "Into the glass gardens",
+          "note": "Severian insists on seeing the Botanic Gardens. He and Agia climb pale green steps and enter a corridor between walls of glass.",
+          "scene_id": "scn-st-ch19-botanic-gardens-corridor",
+          "seq": 37,
           "refs": [
-            "ns1-ch19",
-            "ns1-ch20",
-            "ns1-ch21",
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, pp. 146–147"
+        },
+        {
+          "id": "ns1-sev/sand-garden",
+          "place_id": "sand-garden",
+          "label": "A lost watch",
+          "note": "Agia pulls Severian back into the corridor. She tells him they have spent more than a watch in the Sand Garden.",
+          "scene_id": "scn-st-ch19-sand-garden-time-slip",
+          "seq": 38,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, p. 148"
+        },
+        {
+          "id": "ns1-sev/jungle-garden",
+          "place_id": "jungle-garden",
+          "label": "The vanishing door",
+          "note": "Agia wants to see the Garden of Delectation, but Severian asks to visit the Jungle Garden. The door vanishes behind them.",
+          "scene_id": "scn-st-ch19-jungle-entry",
+          "seq": 39,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, p. 149"
+        },
+        {
+          "id": "ns1-sev/endless-sleep",
+          "place_id": "garden-of-endless-sleep",
+          "label": "Dorcas on the floating path",
+          "note": "Severian dives to recover Terminus Est. He gets the sword onto the sedge, and Dorcas catches his wrist and pulls him up.",
+          "scene_id": "scn-st-ch23-dorcas-rises-hildegrin",
+          "seq": 40,
+          "refs": [
             "ns1-ch22",
-            "ns1-ch23",
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 22, pp. 169–170; Shadow, Ch. 23, pp. 171–173"
+        },
+        {
+          "id": "ns1-sev/scow",
+          "place_id": "hildegrins-boat",
+          "scene_id": "scn-st-ch23-scow-lake-of-birds",
+          "label": "A seat in the stern",
+          "note": "Severian offers to take an oar, but Hildegrin insists on rowing the scow himself. Dorcas sits beside Severian.",
+          "seq": 41,
+          "refs": [
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 23, pp. 175–176"
+        },
+        {
+          "id": "ns1-sev/avern",
+          "place_id": "garden-of-endless-sleep",
+          "label": "A weapon for the duel",
+          "note": "On the far shore Severian breaks off an avern. He cuts a sapling and Agia helps him bind the deadly plant to one end.",
+          "scene_id": "scn-st-ch24-plucking-the-avern",
+          "seq": 42,
+          "refs": [
             "ns1-ch24"
-          ]
+          ],
+          "locator": "Shadow, Ch. 24, pp. 180–182"
         },
         {
           "id": "ns1-sev/inn-of-lost-loves",
-          "seq": 19,
+          "seq": 43,
           "place_id": "inn-of-lost-loves",
           "label": "Ouen’s note discarded in treetops",
           "locator": "Ch. 25–26, pp. 185–198",
@@ -279,39 +569,109 @@
           "refs": [
             "ns1-ch25",
             "ns1-ch26"
-          ]
+          ],
+          "scene_id": "scn-st-ch26-copying-note-ouen-trudo"
         },
         {
           "id": "ns1-sev/sanguinary-field",
-          "seq": 20,
           "place_id": "sanguinary-field",
-          "scene_id": "scn-sc-agilus-wall",
-          "label": "Avern duel and Agilus’s execution",
-          "locator": "Ch. 27–31, pp. 199–229",
-          "note": "Struck down by the hipparch’s avern, Severian wakes healed in the Blue Dimarchi lazaret, unmasks twin Agilus in Cell Three, and beheads him.",
+          "label": "The duel of the averns",
+          "note": "Severian sits up and a bloody leaf falls from his chest. His opponent flees, striking at the spectators in his way.",
+          "scene_id": "scn-st-ch27-severian-rises-septentrion-flees",
+          "seq": 44,
           "refs": [
-            "ns1-ch27",
-            "ns1-ch28",
+            "ns1-ch27"
+          ],
+          "locator": "Shadow, Ch. 27, pp. 203–204"
+        },
+        {
+          "id": "ns1-sev/lazaret",
+          "place_id": "fortress-lazaret",
+          "label": "Awake in the lazaret",
+          "note": "Severian wakes in the fortress lazaret. Dorcas sleeps at the head of his bed with Terminus Est across her lap.",
+          "scene_id": "scn-st-ch28-waking-in-lazaret",
+          "seq": 45,
+          "refs": [
+            "ns1-ch28"
+          ],
+          "locator": "Shadow, Ch. 28, pp. 205–206"
+        },
+        {
+          "id": "ns1-sev/courtyard",
+          "place_id": "fortress-courtyard",
+          "label": "The portreeve’s commission",
+          "note": "In the courtyard the portreeve finds Severian and Dorcas. The trial is still under way, but he already needs an executioner.",
+          "scene_id": "scn-st-ch29-simar-portreeve-execution",
+          "seq": 46,
+          "refs": [
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 29, pp. 212–213"
+        },
+        {
+          "id": "ns1-sev/cell-three",
+          "place_id": "agiluss-cell",
+          "label": "The twins in Cell Three",
+          "note": "Severian finds Agia beside his chained prisoner. Agilus was his opponent on the field, and Agia wore the armor in the shop.",
+          "scene_id": "scn-st-ch29-unmasking-agilus-agia",
+          "seq": 47,
+          "refs": [
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 29, pp. 214–215"
+        },
+        {
+          "id": "ns1-sev/storeroom",
+          "place_id": "fortress-windowless-room",
+          "label": "Honing Terminus Est",
+          "note": "Back in the windowless room with Dorcas, Severian hones the edge he will use on the scaffold until it can cut a thread in midair.",
+          "scene_id": "scn-st-ch30-upside-down-gyoll-sharpening-sword",
+          "seq": 48,
+          "refs": [
             "ns1-ch29",
-            "ns1-ch30",
+            "ns1-ch30"
+          ],
+          "locator": "Shadow, Ch. 29, p. 213; Shadow, Ch. 30, pp. 221–222"
+        },
+        {
+          "id": "ns1-sev/scaffold",
+          "place_id": "agiluss-scaffold",
+          "label": "Agilus on the scaffold",
+          "note": "Severian adjusts the block so his shadow falls across it. He beheads Agilus before the Hall of Justice.",
+          "scene_id": "scn-st-ch31-agilus-beheaded",
+          "seq": 49,
+          "refs": [
             "ns1-ch31"
-          ]
+          ],
+          "locator": "Shadow, Ch. 31, pp. 224–225"
+        },
+        {
+          "id": "ns1-sev/fortress-departure",
+          "place_id": "blue-dimarchi-fortress",
+          "label": "A master’s fee",
+          "note": "The chiliarch pays Severian at a master’s rate. Severian and Dorcas wait until dark to leave the fortress.",
+          "scene_id": "scn-st-ch31-portreeve-fee-night-departure",
+          "seq": 50,
+          "refs": [
+            "ns1-ch31"
+          ],
+          "locator": "Shadow, Ch. 31, pp. 226–227"
         },
         {
           "id": "ns1-sev/wall-of-nessus",
-          "seq": 21,
-          "place_id": "wall-of-nessus",
-          "scene_id": "scn-sc-agilus-wall",
-          "label": "Moonlit stray beneath the black Wall",
-          "locator": "Ch. 31, pp. 224–229",
-          "note": "Slipping away after dark with Dorcas, Severian misses the portreeve’s directions and climbs an empty hilltop facing the sky-high black Wall.",
+          "place_id": "hill-outside-nessus",
+          "label": "The Claw on the hilltop",
+          "note": "With the Wall still ahead and the lights of Nessus behind, Severian reaches for a note and finds the Claw in his sabretache.",
+          "scene_id": "scn-st-ch31-claw-discovered-sky-building",
+          "seq": 51,
           "refs": [
             "ns1-ch31"
-          ]
+          ],
+          "locator": "Shadow, Ch. 31, pp. 228–229"
         },
         {
           "id": "ns1-sev/beech-copse",
-          "seq": 22,
+          "seq": 52,
           "place_id": "beech-copse-camp",
           "label": "Talos’s play and Hethor’s arrival",
           "locator": "Ch. 32–35, pp. 230–258",
@@ -321,22 +681,46 @@
             "ns1-ch33",
             "ns1-ch34",
             "ns1-ch35"
-          ]
+          ],
+          "scene_id": "scn-st-ch32-play-baldanders-breaks-loose"
+        },
+        {
+          "id": "ns1-sev/highway",
+          "place_id": "highway-to-piteous-gate",
+          "label": "A rider’s news",
+          "note": "At the edge of the highway Jonas tells Severian he saw the Pelerines pass along this road the night before.",
+          "scene_id": "scn-st-ch35-highway-jonas-pelerines",
+          "seq": 53,
+          "refs": [
+            "ns1-ch35"
+          ],
+          "locator": "Shadow, Ch. 35, pp. 253–256"
         },
         {
           "id": "ns1-sev/piteous-gate",
-          "seq": 23,
           "place_id": "piteous-gate",
-          "label": "Meeting Jonas at the northern Wall gate",
-          "locator": "Ch. 35, pp. 249–258",
-          "note": "Marching beside Baldanders's stage-barrow into the cavernous northern gate, Severian walks alongside mounted, metal-patched Jonas before panicked traffic blocks the exit.",
+          "label": "Panic in the gate",
+          "note": "A wagoneer’s lash strikes Dorcas on the cheek. Severian pulls the driver from his seat into the crush of traffic.",
+          "scene_id": "scn-st-ch35-piteous-gate-chaos",
+          "seq": 54,
           "refs": [
             "ns1-ch35"
-          ]
+          ],
+          "locator": "Shadow, Ch. 35, pp. 257–258"
         }
       ],
       "group_label": "Severian & Companions",
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "passes": [
+        {
+          "place_id": "world-river-uroboros",
+          "why": "Severian dreams of the brides of Abaia while he sleeps beside Baldanders at the inn."
+        },
+        {
+          "place_id": "house-absolute",
+          "why": "Severian pauses in his study to write about Ymar long after the encounter in the shop."
+        }
+      ]
     },
     {
       "id": "shadow-of-the-torturer/agia",
@@ -361,7 +745,8 @@
         "ns1-ch25",
         "ns1-ch26",
         "ns1-ch27",
-        "ns1-ch29"
+        "ns1-ch29",
+        "ns1-ch31"
       ],
       "visits": [
         {
@@ -369,43 +754,115 @@
           "seq": 1,
           "place_id": "rag-shop",
           "label": "Staging the hipparch’s quarrel",
-          "locator": "Ch. 17, pp. 128–133",
-          "note": "Emerging from dark rear storerooms after impersonating the hipparch herself, Agia plays along as her brother offers her to guide Severian to cut an avern.",
+          "note": "Agia plays the hipparch in armor. She reappears from a storeroom when Agilus offers to send her to help Severian find an avern.",
+          "scene_id": "scn-st-ch17-septentrion-challenge",
           "refs": [
-            "ns1-ch17"
-          ]
+            "ns1-ch17",
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 17, pp. 129–131; Shadow, Ch. 29, p. 214"
         },
         {
           "id": "ns1-agia/cathedral",
           "seq": 2,
           "place_id": "cathedral-of-the-pelerines",
-          "label": "Fiacre wreck and hidden theft",
-          "locator": "Ch. 18, pp. 134–141",
-          "note": "After their driver takes a shortcut across the common and wrecks the altar, limping Agia escapes the silk tent having hidden the Claw in Severian's sabretache.",
+          "label": "The crash at the altar",
+          "note": "Agia and Severian slip under the silk wall after the crash. Severian later concludes that she hid the Claw in his sabretache.",
+          "scene_id": "scn-st-ch18-cathedral-altar-crash",
           "refs": [
-            "ns1-ch18"
-          ]
+            "ns1-ch18",
+            "ns1-ch31"
+          ],
+          "locator": "Shadow, Ch. 18, pp. 138–141; Shadow, Ch. 31, pp. 228–229"
+        },
+        {
+          "id": "ns1-agia/adamnian-steps",
+          "place_id": "adamnian-steps",
+          "label": "The way down to Gyoll",
+          "note": "Agia asks for Severian’s arm while her leg still hurts. She leads him down the Adamnian Steps toward the landing.",
+          "scene_id": "scn-st-ch19-adamnian-steps",
+          "seq": 3,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, pp. 142–146"
         },
         {
           "id": "ns1-agia/botanic-gardens",
-          "seq": 3,
           "place_id": "botanic-gardens",
-          "scene_id": "scn-sc-botanic-dorcas",
-          "label": "Guiding Severian through mirrored rooms",
-          "locator": "Ch. 19–24, pp. 142–184",
-          "note": "Agia drags dazed Severian out of the Sand Garden, crosses the Jungle Garden, and chafes as resurgent Dorcas boards Hildegrin’s scow.",
+          "label": "Inside the Botanic Gardens",
+          "note": "Agia shows Severian how the chambers open off the glass corridor and tells him they widen as visitors go farther in.",
+          "scene_id": "scn-st-ch19-botanic-gardens-corridor",
+          "seq": 4,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, pp. 146–147"
+        },
+        {
+          "id": "ns1-agia/sand-garden",
+          "place_id": "sand-garden",
+          "label": "Out of the Sand Garden",
+          "note": "Agia draws Severian out of the Sand Garden and urges him to see the Garden of Delectation before they pick his avern.",
+          "scene_id": "scn-st-ch19-sand-garden-time-slip",
+          "seq": 5,
+          "refs": [
+            "ns1-ch19"
+          ],
+          "locator": "Shadow, Ch. 19, p. 148"
+        },
+        {
+          "id": "ns1-agia/jungle-garden",
+          "place_id": "jungle-garden",
+          "label": "Into the Jungle Garden",
+          "note": "Agia warns that a detour will cost them the Garden of Delectation. She enters the jungle with Severian anyway.",
+          "scene_id": "scn-st-ch19-jungle-entry",
+          "seq": 6,
           "refs": [
             "ns1-ch19",
-            "ns1-ch20",
-            "ns1-ch21",
-            "ns1-ch22",
-            "ns1-ch23",
+            "ns1-ch21"
+          ],
+          "locator": "Shadow, Ch. 19, p. 149; Shadow, Ch. 21, pp. 162–163"
+        },
+        {
+          "id": "ns1-agia/endless-sleep",
+          "place_id": "garden-of-endless-sleep",
+          "label": "A stranger on the sedge",
+          "note": "Agia says that when she looked back, a stranger was pulling Severian from the lake. The girl gives her name as Dorcas.",
+          "scene_id": "scn-st-ch23-dorcas-rises-hildegrin",
+          "seq": 7,
+          "refs": [
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 23, pp. 171–173"
+        },
+        {
+          "id": "ns1-agia/scow",
+          "place_id": "hildegrins-boat",
+          "scene_id": "scn-st-ch23-scow-lake-of-birds",
+          "label": "In the bow of the scow",
+          "note": "Agia sends Dorcas to the bow. Hildegrin asks Agia to sit there instead so that he can keep an eye on Dorcas.",
+          "seq": 8,
+          "refs": [
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 23, pp. 175–176"
+        },
+        {
+          "id": "ns1-agia/avern",
+          "place_id": "garden-of-endless-sleep",
+          "label": "A pole for the avern",
+          "note": "Agia helps Severian tie the avern to the end of a sapling so they can carry it away.",
+          "scene_id": "scn-st-ch24-plucking-the-avern",
+          "seq": 9,
+          "refs": [
             "ns1-ch24"
-          ]
+          ],
+          "locator": "Shadow, Ch. 24, p. 182"
         },
         {
           "id": "ns1-agia/lost-loves",
-          "seq": 4,
+          "seq": 10,
           "place_id": "inn-of-lost-loves",
           "label": "Discarding Ouen’s warning note",
           "locator": "Ch. 25–26, pp. 185–198",
@@ -413,20 +870,34 @@
           "refs": [
             "ns1-ch25",
             "ns1-ch26"
-          ]
+          ],
+          "scene_id": "scn-st-ch26-agia-destroys-note-dorcas-emerges"
         },
         {
           "id": "ns1-agia/sanguinary-field",
-          "seq": 5,
           "place_id": "sanguinary-field",
-          "scene_id": "scn-sc-agilus-wall",
-          "label": "Duel riot and Cell Three parting",
-          "locator": "Ch. 27, pp. 199–204; Ch. 29, pp. 212–217",
-          "note": "After Severian survives Agilus’s avern strike, Agia visits her condemned twin in Cell Three, tries to rob Severian’s sabretache, and scratches a parting design.",
+          "label": "A cry of recognition",
+          "note": "Agia calls out her brother’s name as the armored duelist flees through the crowd.",
+          "scene_id": "scn-st-ch27-severian-rises-septentrion-flees",
+          "seq": 11,
           "refs": [
             "ns1-ch27",
             "ns1-ch29"
-          ]
+          ],
+          "locator": "Shadow, Ch. 27, pp. 203–204; Shadow, Ch. 29, pp. 214–215"
+        },
+        {
+          "id": "ns1-agia/cell-three",
+          "place_id": "agiluss-cell",
+          "label": "At her twin’s side",
+          "note": "Severian next sees Agia beside her chained twin in Cell Three. When she reaches for his sabretache, he leads her out. How she got there from the field is never told.",
+          "break": true,
+          "scene_id": "scn-st-ch29-sabretache-expulsion-jurupari",
+          "seq": 12,
+          "refs": [
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 29, pp. 214–217"
         }
       ],
       "group_label": "Agia & Agilus",
@@ -460,21 +931,31 @@
       "visits": [
         {
           "id": "ns1-dorcas/botanic-gardens",
+          "place_id": "garden-of-endless-sleep",
+          "label": "Pulling Severian onto the sedge",
+          "note": "Dorcas saves Severian from the lake. Covered in mud and scarcely able to speak, she gives her name.",
+          "scene_id": "scn-st-ch23-dorcas-rises-hildegrin",
           "seq": 1,
-          "place_id": "botanic-gardens",
-          "scene_id": "scn-sc-botanic-dorcas",
-          "label": "Rising from the brown crater lake",
-          "locator": "Ch. 22–24, pp. 165–184",
-          "note": "Hauling sputtering Severian onto rotting sedge, dazed Dorcas recalls only a forgotten window before crossing the lake in Hildegrin’s rowboat.",
           "refs": [
-            "ns1-ch22",
-            "ns1-ch23",
-            "ns1-ch24"
-          ]
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 23, pp. 171–173"
+        },
+        {
+          "id": "ns1-dorcas/scow",
+          "place_id": "hildegrins-boat",
+          "label": "Across the Lake of Birds",
+          "note": "Agia wants Dorcas in the bow, but Hildegrin seats her beside Severian in the stern so he can watch her as he rows.",
+          "scene_id": "scn-st-ch23-scow-lake-of-birds",
+          "seq": 2,
+          "refs": [
+            "ns1-ch23"
+          ],
+          "locator": "Shadow, Ch. 23, pp. 175–176"
         },
         {
           "id": "ns1-dorcas/lost-loves",
-          "seq": 2,
+          "seq": 3,
           "place_id": "inn-of-lost-loves",
           "label": "Washing clean in the tree-inn",
           "locator": "Ch. 25–26, pp. 185–198",
@@ -482,39 +963,73 @@
           "refs": [
             "ns1-ch25",
             "ns1-ch26"
-          ]
+          ],
+          "scene_id": "scn-st-ch26-agia-destroys-note-dorcas-emerges"
         },
         {
           "id": "ns1-dorcas/sanguinary-field",
-          "seq": 3,
           "place_id": "sanguinary-field",
-          "scene_id": "scn-sc-agilus-wall",
-          "label": "Leading dazed Severian to safety",
-          "locator": "Ch. 27–31, pp. 199–229",
-          "note": "Seizing Severian's hand amid the duel riot, Dorcas walks beside his Blue Dimarchi litter, lodges with him in a windowless room, and watches Agilus's execution from the Hall of Justice steps.",
+          "label": "Leading Severian off the field",
+          "note": "Dorcas takes Severian by the hand. She later tells him how she knocked the avern from his grasp with his sheathed sword.",
+          "scene_id": "scn-st-ch27-severian-rises-septentrion-flees",
+          "seq": 4,
           "refs": [
             "ns1-ch27",
-            "ns1-ch28",
-            "ns1-ch29",
-            "ns1-ch30",
+            "ns1-ch28"
+          ],
+          "locator": "Shadow, Ch. 27, pp. 203–204; Shadow, Ch. 28, pp. 207–208"
+        },
+        {
+          "id": "ns1-dorcas/lazaret",
+          "place_id": "fortress-lazaret",
+          "label": "Vigil in the lazaret",
+          "note": "Dorcas tells Severian she walked beside his litter all the way. He wakes to find her asleep at his bedside with his sword in her lap.",
+          "scene_id": "scn-st-ch28-waking-in-lazaret",
+          "seq": 5,
+          "refs": [
+            "ns1-ch28"
+          ],
+          "locator": "Shadow, Ch. 28, pp. 205–209"
+        },
+        {
+          "id": "ns1-dorcas/storeroom",
+          "place_id": "fortress-windowless-room",
+          "label": "A room at the fortress",
+          "note": "The physician refuses to let Dorcas and Severian return to the lazaret. They get two beds in a windowless storeroom.",
+          "scene_id": "scn-st-ch29-windowless-room-cells-descent",
+          "seq": 6,
+          "refs": [
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 29, pp. 212–213"
+        },
+        {
+          "id": "ns1-dorcas/hall-steps",
+          "place_id": "hall-of-justice-steps",
+          "label": "Watching from the Hall steps",
+          "note": "Dorcas watches the execution of Agilus from a place the portreeve reserved for her at Severian’s request.",
+          "scene_id": "scn-st-ch31-agilus-beheaded",
+          "seq": 7,
+          "refs": [
             "ns1-ch31"
-          ]
+          ],
+          "locator": "Shadow, Ch. 31, pp. 224–225"
         },
         {
           "id": "ns1-dorcas/wall",
-          "seq": 4,
-          "place_id": "wall-of-nessus",
-          "scene_id": "scn-sc-agilus-wall",
-          "label": "Night walk beneath the dark Wall",
-          "locator": "Ch. 31, pp. 224–229",
-          "note": "Leaving the barracks compound after dark, Dorcas walks beside Severian onto a moonlit hill confronting the massive city rampart.",
+          "place_id": "hill-outside-nessus",
+          "label": "Between the city lights and the Wall",
+          "note": "On the moonlit hilltop Dorcas asks to see the note. When Severian draws out the Claw instead, she asks if he felt its warmth.",
+          "scene_id": "scn-st-ch31-claw-discovered-sky-building",
+          "seq": 8,
           "refs": [
             "ns1-ch31"
-          ]
+          ],
+          "locator": "Shadow, Ch. 31, pp. 228–229"
         },
         {
           "id": "ns1-dorcas/beech-copse",
-          "seq": 5,
+          "seq": 9,
           "place_id": "beech-copse-camp",
           "label": "Cast in Dr. Talos’s play",
           "locator": "Ch. 32–34, pp. 230–248",
@@ -523,22 +1038,42 @@
             "ns1-ch32",
             "ns1-ch33",
             "ns1-ch34"
-          ]
+          ],
+          "scene_id": "scn-st-ch32-play-baldanders-breaks-loose"
+        },
+        {
+          "id": "ns1-dorcas/highway",
+          "place_id": "highway-to-piteous-gate",
+          "label": "Jolenta’s understudy",
+          "note": "On the approach to the highway, Dr. Talos points to Dorcas as the actress who could take Jolenta’s place.",
+          "scene_id": "scn-st-ch35-highway-jonas-pelerines",
+          "seq": 10,
+          "refs": [
+            "ns1-ch35"
+          ],
+          "locator": "Shadow, Ch. 35, pp. 253–254"
         },
         {
           "id": "ns1-dorcas/piteous-gate",
-          "seq": 6,
           "place_id": "piteous-gate",
-          "label": "Entering the northern Wall tunnel",
-          "locator": "Ch. 35, pp. 249–258",
-          "note": "Marching north between Jolenta and Severian behind Dr. Talos, Dorcas enters the packed gate tunnel just before chaos erupts outside.",
+          "label": "A lash in the gate",
+          "note": "A whip catches Dorcas across the cheek in the crush at the gate. Severian drags the driver down.",
+          "scene_id": "scn-st-ch35-piteous-gate-chaos",
+          "seq": 11,
           "refs": [
             "ns1-ch35"
-          ]
+          ],
+          "locator": "Shadow, Ch. 35, pp. 257–258"
         }
       ],
       "group_label": "Severian & Companions",
-      "certainty": "canonical"
+      "certainty": "canonical",
+      "passes": [
+        {
+          "place_id": "agiluss-scaffold",
+          "why": "Dorcas watches from the Hall steps while Severian mounts the scaffold to execute Agilus."
+        }
+      ]
     },
     {
       "id": "shadow-of-the-torturer/dr-talos",
@@ -3304,8 +3839,20 @@
           "locator": "Citadel, Ch. 33, p. 453"
         },
         {
+          "id": "ns4-sev/barbican",
+          "place_id": "barbican",
+          "scene_id": "scn-ca-scuffle-at-the-citadel-barbican",
+          "label": "A fight at the barbican",
+          "note": "The locked necropolis gate sends Severian to the barbican. Facing a whipping, he overpowers two guards and forces their officer to take him to the castellan.",
+          "refs": [
+            "ns4-ch33"
+          ],
+          "locator": "Citadel, Ch. 33, p. 454",
+          "seq": 52
+        },
+        {
           "id": "ns4-sev/citadel-reclaim",
-          "seq": 52,
+          "seq": 53,
           "place_id": "citadel-of-nessus",
           "scene_id": "scn-ca-castellans-diagnosis-first-homage-and",
           "label": "Reclaiming the Citadel and Father Inire’s letter",
@@ -3323,7 +3870,7 @@
           "label": "To Master Palaemon's study",
           "note": "Severian at Matachin Tower (Ch. 33, p. 455): Clothed in ancient ceremonial armor and vestments, Severian proceeds under protective guard to Master Palaemon's study in Matachin Tower.",
           "certainty": "canonical",
-          "seq": 53,
+          "seq": 54,
           "refs": [
             "ns4-ch33"
           ],
@@ -3331,19 +3878,20 @@
         },
         {
           "id": "ns4-sev/matachin-audit",
-          "seq": 54,
-          "place_id": "matachin-tower",
+          "seq": 55,
+          "place_id": "matachin-oubliette",
           "label": "Inspects fourteen cells with Palaemon",
           "locator": "Ch. 34, pp. 459–467",
           "note": "Slipping past royal guards down the ancient western stair with Master Palaemon, Severian inspects fourteen oubliette clients and weighs imperial duties.",
           "refs": [
             "ns4-ch34"
           ],
-          "certainty": "canonical"
+          "certainty": "canonical",
+          "scene_id": "scn-ca-auditing-thirteen-more-cells-and"
         },
         {
           "id": "ns4-sev/necropolis-coin",
-          "seq": 55,
+          "seq": 56,
           "place_id": "citadel-necropolis",
           "label": "Reclaiming Vodalus’s hidden gold coin",
           "locator": "Ch. 36, pp. 475–480",
@@ -3360,7 +3908,7 @@
           "note": "After retrieving Vodalus's coin and recalling his shaken boyhood walk back through the fog, Severian returns to his Flag Tower chambers by the way he came.",
           "certainty": "canonical",
           "scene_id": "scn-ca-reclaiming-vodaluss-coin-in-the",
-          "seq": 56,
+          "seq": 57,
           "refs": [
             "ns4-ch36"
           ],
@@ -3373,7 +3921,7 @@
           "note": "Severian at Living Edge & Waterfront Streets of Nessus (Ch. 37, p. 481): Exiting Through the Necropolis and City Streets.",
           "certainty": "canonical",
           "scene_id": "scn-ca-exiting-through-the-necropolis-and",
-          "seq": 57,
+          "seq": 58,
           "refs": [
             "ns4-ch37"
           ],
@@ -3385,7 +3933,7 @@
           "label": "To river embankment",
           "note": "Severian at Slimy River Steps & Embankment Below the Citadel (Ch. 37, p. 481): They pass through the wall rent, follow the necropolis bone paths, exit its gate into squalid city streets, and reach the river embankment by sunrise.",
           "certainty": "canonical",
-          "seq": 58,
+          "seq": 59,
           "refs": [
             "ns4-ch37"
           ],
@@ -3397,7 +3945,7 @@
           "label": "To Gyoll by boat",
           "note": "Severian at Gyoll River (Ch. 37, p. 482): Severian's party boards the dipping-lugger and runs upstream past the nenuphar-choked reach above the Citadel; disembarkation is omitted across the break before p 36.",
           "certainty": "canonical",
-          "seq": 59,
+          "seq": 60,
           "refs": [
             "ns4-ch37"
           ],
@@ -3410,7 +3958,7 @@
           "note": "Severian at Severian's Hired Lugger (Ch. 37, p. 483): Sailing Upriver and the Steersman's Night Tale.",
           "certainty": "canonical",
           "scene_id": "scn-ca-sailing-upriver-and-the-steersmans",
-          "seq": 60,
+          "seq": 61,
           "refs": [
             "ns4-ch37"
           ],
@@ -3418,7 +3966,7 @@
         },
         {
           "id": "ns4-sev/lost-loves-ouen",
-          "seq": 61,
+          "seq": 62,
           "place_id": "inn-of-lost-loves",
           "label": "Questioning waiter Ouen by lugger",
           "locator": "Ch. 37, pp. 481–490",
@@ -3434,7 +3982,7 @@
           "label": "To the empty, silent south by boat",
           "note": "Severian at Southern Ruins of Nessus (Ch. 37, p. 488): The lugger carries them downriver along the Gyoll past half-ruinous banks into the dead city.",
           "certainty": "canonical",
-          "seq": 62,
+          "seq": 63,
           "refs": [
             "ns4-ch37"
           ],
@@ -3446,7 +3994,7 @@
           "label": "To Dorcas's ruined house",
           "note": "Severian at Dorcas's Ruined House & Shadowed Walk (Ch. 37, p. 488): Severian's party and Ouen go ashore into grass-grown streets of the dead city; Roche, Drotte, and Eata remain at a distance on watch while Severian and Ouen enter Dorcas's house.",
           "certainty": "canonical",
-          "seq": 63,
+          "seq": 64,
           "refs": [
             "ns4-ch37"
           ],
@@ -3454,7 +4002,7 @@
         },
         {
           "id": "ns4-sev/nessus-dead-city",
-          "seq": 64,
+          "seq": 65,
           "place_id": "nessus",
           "label": "Leaving Ouen beside Dorcas’s house",
           "locator": "Ch. 37, pp. 481–490",
@@ -3470,7 +4018,7 @@
           "label": "To the oubliette under the Matachin Tower",
           "note": "Bearing a bright unfailing lamp, Severian descends to the lowest level of the oubliette.",
           "certainty": "canonical",
-          "seq": 65,
+          "seq": 66,
           "refs": [
             "ns4-ch38"
           ],
@@ -3483,7 +4031,7 @@
           "note": "Severian at Citadel of Nessus (Ch. 38, p. 492): Retracing Boyhood Footprints Below the Oubliette.",
           "certainty": "canonical",
           "scene_id": "scn-ca-retracing-boyhood-footprints-below-the",
-          "seq": 66,
+          "seq": 67,
           "refs": [
             "ns4-ch38"
           ],
@@ -3491,7 +4039,7 @@
         },
         {
           "id": "ns4-sev/atrium-reunion",
-          "seq": 67,
+          "seq": 68,
           "place_id": "atrium-of-time",
           "scene_id": "scn-ca-summoning-valeria-at-the-atrium",
           "label": "Retracing boyhood tunnels to Valeria",
@@ -3509,7 +4057,7 @@
           "note": "Severian at House Absolute (Ch. 36, p. 476): Flashforward: Dr. Talos Pays an Owed Counterfeit Coin.",
           "certainty": "canonical",
           "scene_id": "scn-ca-flashforward-dr-talos-pays-an",
-          "seq": 68,
+          "seq": 69,
           "refs": [
             "ns4-ch36"
           ],
@@ -3522,7 +4070,7 @@
           "note": "Severian at House Absolute (Ch. 38, p. 491): Writing at Dawn in the Clerestory.",
           "certainty": "canonical",
           "scene_id": "scn-ca-writing-at-dawn-in-the",
-          "seq": 69,
+          "seq": 70,
           "refs": [
             "ns4-ch38"
           ],
@@ -9016,7 +9564,7 @@
         {
           "id": "silkhorn/ss3-endroad-field",
           "seq": 9,
-          "place_id": "endroad",
+          "place_id": "wheat-field-near-endroad",
           "label": "Bandages slashed wrists in pitch night",
           "locator": "Ch. 1, p. 15",
           "note": "Feeling rough tree bark in the darkness outside the poor little room, SilkHorn tears a folded handkerchief with his teeth to bandage oozing cuts on both arms and wrists and spots a distant golden light.",
@@ -10928,7 +11476,7 @@
         {
           "id": "oreb-ss3/endroad-warning",
           "seq": 3,
-          "place_id": "endroad-whorl",
+          "place_id": "darkday-rutted-road-endroad",
           "label": "Cries Silk’s name fleeing road godling",
           "locator": "Ch. 2, 4",
           "note": "Bolting upward from the road godling's fetid breeze crying Silk's name, Oreb rejoins SilkHorn and Pig by the woodland stream before passing under the bridge, and later directs waking Pig from Hound's yard to the shop.",
@@ -10954,7 +11502,7 @@
         {
           "id": "oreb/ss3-endroad-reunion",
           "seq": 5,
-          "place_id": "endroad",
+          "place_id": "darkday-woodland-stream",
           "label": "Rejoins SilkHorn at woodland stream",
           "locator": "SS3 Ch. 2, 4",
           "note": "Flapping down into the dark trees north of Viron, Oreb guides them beneath the godling’s bridge and later directs waking Pig from Hound’s yard toward Hound’s shop.",
@@ -12210,7 +12758,8 @@
         "ss1-unit02",
         "ss1-ch01",
         "ss1-ch14",
-        "ss1-ch16"
+        "ss1-ch16",
+        "ss2-ch08"
       ],
       "visits": [
         {
@@ -12399,13 +12948,13 @@
           "id": "horn-ss1/green-hinge-assault",
           "seq": 16,
           "place_id": "city-of-the-inhumi",
-          "scene_id": "scn-sc-green-pit-silkhorn",
           "label": "Storms lander nose descending onto Green",
-          "locator": "Ch. 14, 16",
-          "note": "Warned by weeping Krait in Freight Bay One, Horn slashes past deluded passengers into the barricaded nose too late as the lander settles among Green’s ruined towers.",
+          "locator": "Blue’s Waters, Ch. 14, 16; Green’s Jungles, Ch. 8",
+          "note": "Krait tells Horn when to rush the guards. Horn leads the rush into the nose too late to change course. Back in the City of the Inhumi, his party finds the landing site empty.",
           "refs": [
             "ss1-ch14",
-            "ss1-ch16"
+            "ss1-ch16",
+            "ss2-ch08"
           ]
         },
         {
@@ -12483,7 +13032,8 @@
         "ss1-ch12",
         "ss1-ch13",
         "ss1-ch14",
-        "ss1-ch16"
+        "ss1-ch16",
+        "ss2-ch08"
       ],
       "visits": [
         {
@@ -12551,13 +13101,13 @@
           "id": "sinew-ss1/green-lander-fight",
           "seq": 6,
           "place_id": "city-of-the-inhumi",
-          "scene_id": "scn-sc-green-pit-silkhorn",
           "label": "Stabs inhumu and lands on Green",
-          "locator": "Ch. 14, 16",
-          "note": "When a conspirator slashes Horn’s cheek inside the ascending craft, Sinew drives his hunting knife home and fights beside his father into Green’s ruined city.",
+          "locator": "Blue’s Waters, Ch. 14, 16; Green’s Jungles, Ch. 8",
+          "note": "Sinew stabs the inhumu that claws Horn’s cheek. Later he scouts the way back to the landing site in the City of the Inhumi.",
           "refs": [
             "ss1-ch14",
-            "ss1-ch16"
+            "ss1-ch16",
+            "ss2-ch08"
           ]
         }
       ],
@@ -12687,7 +13237,8 @@
         "ss1-ch12",
         "ss1-ch13",
         "ss1-ch14",
-        "ss1-ch16"
+        "ss1-ch16",
+        "ss2-ch08"
       ],
       "visits": [
         {
@@ -12790,13 +13341,13 @@
           "id": "krait-ss1/green-arrival",
           "seq": 9,
           "place_id": "city-of-the-inhumi",
-          "scene_id": "scn-sc-green-pit-silkhorn",
           "label": "Descends onto Green inside hijacked nose",
-          "locator": "Ch. 14, 16",
-          "note": "Unable to divert the lander’s course toward the Whorl, Krait rides Auk’s craft down into the ruined towers of Green alongside Horn and Sinew.",
+          "locator": "Blue’s Waters, Ch. 14, 16; Green’s Jungles, Ch. 8",
+          "note": "Krait tries to turn the lander toward the Whorl. The attempt fails, and the craft comes down in the City of the Inhumi on Green.",
           "refs": [
             "ss1-ch14",
-            "ss1-ch16"
+            "ss1-ch16",
+            "ss2-ch08"
           ]
         }
       ],
@@ -13104,7 +13655,9 @@
         "ss2-ch17",
         "ss2-ch21",
         "ss2-ch24",
-        "ss2-ch25"
+        "ss2-ch25",
+        "ss2-ch19",
+        "ss2-ch20"
       ],
       "visits": [
         {
@@ -13121,8 +13674,8 @@
         {
           "id": "silkhorn-ss2/inhumi-city-sewer",
           "seq": 2,
-          "place_id": "city-of-the-inhumi",
-          "scene_id": "scn-sc-green-pit-silkhorn",
+          "place_id": "obsidian-sewer-green",
+          "scene_id": "scn-igj-ch04-green-sewer-cleared",
           "label": "Clears corpse dam in obsidian sewer",
           "locator": "Ch. 4",
           "note": "Walking saw-grass streets beneath ruined towers, Horn descends past the Goddess of Purity’s altar, meets a blind cannibal, and hacks open the ceiling-high corpse dam.",
@@ -13164,7 +13717,8 @@
           "note": "Left dying in a canted wreck after Sinew defects and deserters steal sword and light, Horn looks through Seawrack’s ring and consents to cross into dying Silk’s body.",
           "refs": [
             "ss2-ch08"
-          ]
+          ],
+          "scene_id": "scn-sc-green-pit-silkhorn"
         },
         {
           "id": "silkhorn-ss2/cugino-staff",
@@ -13321,7 +13875,7 @@
           "place_id": "favas-grave",
           "label": "Learns trooper Cuoio is son Hide",
           "locator": "Ch. 19–20",
-          "note": "Walking away from camp up the split thorny slope toward Fava’s flat stone, SilkHorn hears young trooper Cuoio reveal himself as Horn’s younger twin Hide before facing a stalking baletiger.",
+          "note": "As they walk away from camp, the young trooper Cuoio tells SilkHorn his birth name is Hide and his father is Horn. They climb through the thorns, face a baletiger and sit together on the stone over Fava’s grave.",
           "refs": [
             "ss2-ch19",
             "ss2-ch20"
@@ -13848,7 +14402,7 @@
         "Cuoio"
       ],
       "time": "Search south from Lizard Island through Blanko’s war to Qarya and Dorp road",
-      "note": "Horn’s younger twin who travels south as Cuoio, reveals himself walking toward Fava’s grave, and accompanies SilkHorn across Urth, Blue, and Green.",
+      "note": "Hide, Hoof’s twin and Horn’s youngest son, goes south on Blue to look for his father. He takes the name Cuoio and tells SilkHorn his birth name on the way to Fava’s grave. Later he joins SilkHorn in Nessus and on Green.",
       "refs": [
         "ss2-ch16",
         "ss2-ch19",
@@ -13904,7 +14458,7 @@
           "id": "hide-ss2/favas-grave-unmask",
           "seq": 4,
           "place_id": "favas-grave",
-          "label": "Unmasks himself as Horn’s younger twin",
+          "label": "Cuoio reveals he is Hide, Horn’s son",
           "locator": "Ch. 19",
           "note": "Sent by Inclito to join Sfido’s escort, Cuoio reveals himself as Hide while walking with SilkHorn, then climbs the thorny slope, faces a baletiger, and sits beside him on Fava’s grave.",
           "refs": [
@@ -16523,9 +17077,9 @@
         {
           "id": "ns1-drotte/gyoll-swim",
           "seq": 1,
-          "place_id": "gyoll-river",
+          "place_id": "citadel-river-steps",
           "label": "Rescuing Severian from Gyoll",
-          "note": "Swims the Great Cistern and River Gyoll with the boys, pulling drowning Severian ashore by his hair.",
+          "note": "Drotte catches Severian by the hair and pulls him to the landing. There he and Roche take turns trying to revive him.",
           "scene_id": "scn-st-ch02-revived-ashore",
           "refs": [
             "ns1-ch02"
@@ -16596,9 +17150,9 @@
         {
           "id": "ns1-roche/gyoll-swim",
           "seq": 1,
-          "place_id": "gyoll-river",
+          "place_id": "citadel-river-steps",
           "label": "Reviving Severian on the river steps",
-          "note": "Swims in the cistern and Gyoll with the other apprentices and helps breathe life back into Severian on the wet stones.",
+          "note": "Roche and Drotte take turns breathing into Severian’s mouth on the stones. When Severian can sit up, Roche steadies his hand.",
           "scene_id": "scn-st-ch02-revived-ashore",
           "refs": [
             "ns1-ch02"
@@ -16714,9 +17268,9 @@
         {
           "id": "ns1-eata/gyoll-swim",
           "seq": 1,
-          "place_id": "gyoll-river",
-          "label": "Cistern and River Gyoll",
-          "note": "Joins the older apprentices in the Great Cistern and along the river steps on the day Severian nearly drowns.",
+          "place_id": "citadel-river-steps",
+          "label": "The crowd on the river steps",
+          "note": "Eata is among the four apprentices who swim at the boat landings. When Severian opens his eyes on the stones, he thinks the watching eyes are all Eata’s.",
           "scene_id": "scn-st-ch02-revived-ashore",
           "refs": [
             "ns1-ch02"
@@ -17356,8 +17910,21 @@
           "locator": "Shadow, Ch. 17, pp. 128–131"
         },
         {
-          "id": "ns1-agilus/cell-three",
+          "id": "ns1-agilus/sanguinary-field",
+          "place_id": "sanguinary-field",
+          "label": "Flight from the duel",
+          "note": "Agilus strikes at the spectators who block his escape when Severian gets up. Dorcas later describes how the crowd overpowered him.",
           "seq": 2,
+          "refs": [
+            "ns1-ch27",
+            "ns1-ch28",
+            "ns1-ch29"
+          ],
+          "locator": "Shadow, Ch. 27, pp. 203–204; Shadow, Ch. 28, p. 208; Shadow, Ch. 29, pp. 214–215"
+        },
+        {
+          "id": "ns1-agilus/cell-three",
+          "seq": 3,
           "place_id": "agiluss-cell",
           "label": "Unmasked in Cell Three",
           "note": "Found chained naked beside Agia in Cell Three and unmasked as the fleeing hipparch from the Sanguinary Field.",
@@ -17369,7 +17936,7 @@
         },
         {
           "id": "ns1-agilus/scaffold",
-          "seq": 3,
+          "seq": 4,
           "place_id": "agiluss-scaffold",
           "label": "Beheaded on the scaffold",
           "note": "Led out in chains by four sergeants at noon and beheaded cleanly by Severian.",
@@ -17383,7 +17950,9 @@
       "refs": [
         "ns1-ch17",
         "ns1-ch29",
-        "ns1-ch31"
+        "ns1-ch31",
+        "ns1-ch27",
+        "ns1-ch28"
       ]
     },
     {

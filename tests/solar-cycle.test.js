@@ -404,9 +404,13 @@ test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events,
   assert.ok(eventById.get("sc-stone-town-ruin").t > eventById.get("sc-apu-punchau-reign").t, "Apu-Punchau reign strictly precedes Stone Town ruin in story time");
   const retrograde = tl.links.filter(l => l.kind === "retrograde");
   assert.ok(retrograde.length >= 3, "retrograde links mark backward temporal leaps");
-  assert.match(eventById.get("sc-seawrack-pit").note, /disputed/i, "#180 isolates disputed Island Pit death");
-  assert.equal(eventById.get("sc-green-pit-silkhorn").tAlt, eventById.get("obw-ch08-circular-valley-pit-fall").t,
-    "the disputed Island Pit death shares the time of Horn’s fall");
+  const transfer = eventById.get("sc-green-pit-silkhorn");
+  assert.ok(eventById.get("obw-ch08-circular-valley-pit-fall").t < transfer.t);
+  assert.equal(transfer.tAlt, undefined, "the earlier fall on Blue is a different scene");
+  assert.equal(transfer.altDate, undefined);
+  assert.equal(transfer.place_ids[0], "ruined-lander-green");
+  assert.ok(!transfer.place_ids.includes("city-of-the-inhumi"));
+  assert.doesNotMatch(eventById.get("sc-book-of-silk").date, /fifteen|15/i);
 });
 
 test("canonical elevations, source hygiene, Track B print citations, and chapter bounds hold across all nine sheets", () => {
@@ -455,4 +459,19 @@ test("canonical elevations, source hygiene, Track B print citations, and chapter
       assert.doesNotMatch(raw, badChapters, `${id}/${rel} has no nonexistent chapter bounds`);
     }
   }
+});
+
+test("Severian returns to the same steps and sees the Wall before reaching it", () => {
+  const [shadow, citadel] = require("../data/solar-nessus/map.json").books
+    .map(file => require("../data/solar-nessus/" + file));
+  const stops = book => book.routes.find(r => r.name === "Severian").stops;
+  const away = stops(shadow), back = stops(citadel);
+  assert.equal(away[0], "Citadel River Steps");
+  assert.ok(back.includes(away[0]));
+  assert.ok(back.some(s => /barbican/i.test(s)));
+  const tower = away.indexOf("Western Bartizan"), hill = away.indexOf("Moonlit Hill inside the Wall");
+  assert.ok(tower > 0 && hill > tower);
+  assert.match(away[tower - 1], /illuminated bridge/i);
+  assert.match(away.at(-1), /piteous gate/i);
+  assert.ok(require("../data/solar-nessus/passages.json").some(p => p.names?.includes("Agia") && p.break));
 });
