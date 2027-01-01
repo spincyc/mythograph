@@ -5,9 +5,10 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { parseArgs } = require("node:util");
 const { compile } = require("../engine/spec");
-const { fontsCSS } = require("../engine/assets");
+const { printFontsCSS } = require("../engine/assets");
 const { printLayout, printDepth } = require("../engine/print-layout");
 const { loadSheetSource } = require("./kit/source");
+const { strokes } = require("./review/geometry");
 const { plate, world, esc } = require("../atlas/cartography");
 const { palette, visible } = require("../atlas/render/engraving");
 const { renderSVG } = require("../atlas/render/overlays");
@@ -78,6 +79,23 @@ function layerSample(c, layer, zoomRatio) {
   return renderSVG(c, [sample], { zoomRatio }).replaceAll("ovHatch_", "key_" + layer.id + "_");
 }
 
+// Median line width by approximate area on paper. Counting paths would
+// give a string of tiny rocks more say than the whole coastline.
+function samplePen(rows) {
+  if (rows.every(r => r.sw === rows[0].sw)) return rows[0];
+  const pens = rows.map(row => {
+    let length = 0;
+    for (const line of strokes(row.d)) {
+      for (let i = 1; i < line.length; i++) {
+        length += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]);
+      }
+    }
+    return { row, area: length * row.sw };
+  }).sort((a, b) => a.row.sw - b.row.sw);
+  let remaining = pens.reduce((sum, pen) => sum + pen.area, 0) / 2;
+  return pens.find(pen => (remaining -= pen.area) <= 0).row;
+}
+
 function key(geo, sheet, c, zoom, set) {
   const marks = [], pens = palette(c);
   const roles = {
@@ -87,20 +105,18 @@ function key(geo, sheet, c, zoom, set) {
   const entry = (label, svg) => svg
     ? `<div class="pen"><svg viewBox="0 0 40 10">${svg}</svg>${esc(label)}</div>`
     : `<b>${esc(label)}</b>`;
-  const strokes = {};
-  for (const r of geo.engraving || []) {
-    if (r.stroke && visible(r, zoom) && r.sw > (strokes[r.role]?.sw || 0)) strokes[r.role] = r;
-  }
+  const byRole = Object.groupBy((geo.engraving || []).filter(r =>
+    r.d && r.stroke && r.sw > 0 && r.opacity !== 0 && visible(r, zoom) && Object.hasOwn(roles, r.role)), r => r.role);
   for (const [role, label] of Object.entries(roles)) {
-    const row = strokes[role];
-    if (!row) continue;
+    if (!byRole[role]) continue;
+    const row = samplePen(byRole[role]);
     const pattern = row.dash ? ` stroke-dasharray="${row.dash.join(" ")}"` : "";
     marks.push(entry(label, `<path d="M1 5H39" stroke="${pens[row.stroke]}" stroke-width="${row.sw}"
       opacity="${row.opacity ?? 1}"${pattern}/>`));
   }
   const words = sheet.wording?.captions?.["print-key"];
   if (words) marks.push(`<p>${esc(words)}</p>`);
-  if (!marks.length) marks.push(...sheet.plate.base.shows.map(s => `<p>${esc(s)}</p>`));
+  if (marks.length) marks.unshift("<h2>Key</h2>");
   if (set) {
     marks.push(`<h2>${esc(set.label)}</h2>`);
     for (const id of set.layer_ids) {
@@ -124,7 +140,7 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
   const page = printLayout(format ?? plan.print.format);
   const zoomRatio = printDepth(page, plan.depth);
   const activeOverlays = selection?.layer_ids || [];
-  const p = plate({ ...data, assets: { font: fontsCSS() } }, style, { zoomRatio, activeOverlays });
+  const p = plate({ ...data, assets: { font: printFontsCSS() } }, style, { zoomRatio, activeOverlays });
   const { c } = p;
   const art = p.ground + p.labelsAt(world, 1, { zoomRatio });
   const cited = authorities(source);
@@ -153,15 +169,16 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
   const html = `<!doctype html><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
     <title>${esc(sheet.name)}</title>
-    <style>${fontsCSS()}
+    <style>${p.font}
     @page { size:${w}mm ${h}mm; margin:0 }
     body { margin:0; color:${c.pen}; background:${c.paper}; print-color-adjust:exact;
-      font-family:Georgia,serif; line-height:1.32 }
+      font-family:CartographerText; line-height:1.32; font-synthesis:none }
     header,main,aside,footer { position:absolute; box-sizing:border-box }
     header { ${bounds(title)}; text-align:center; font-size:${body}pt; border-bottom:0.2mm solid }
     header.running { display:flex; align-items:center; justify-content:center;
-      font-family:Cartographer,Georgia,serif; text-transform:uppercase; letter-spacing:0.18em }
-    h1,h2,b { font-family:Cartographer,Georgia,serif; font-weight:bold; margin:0 }
+      text-transform:uppercase; letter-spacing:0.18em }
+    header.running,h1,h2,b,main text { font-family:Cartographer,CartographerText }
+    h1,h2,b { font-weight:bold; margin:0 }
     h1 { font-size:2.6em; line-height:1.22; letter-spacing:0.12em; text-transform:uppercase }
     h2 { font-size:1.08em; margin:1.4em 0 0.6em; letter-spacing:0.09em }
     main { ${bounds(drawing)} }
@@ -180,9 +197,9 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
     <main><svg viewBox="${world.join(" ")}" xmlns="http://www.w3.org/2000/svg">${art}</svg></main>
     <aside><section><p>${esc(sheet.note)}</p>
       <h2>Scale</h2><p>${esc(plan.base.scale)}</p>${bar}
-      <h2>Key</h2>${key(geo, sheet, c, zoomRatio, selection)}</section>${references}</aside>
+      ${key(geo, sheet, c, zoomRatio, selection)}</section>${references}</aside>
     <footer><div><b>Sources</b> ${sources}</div>
-      <address>Mythograph · ${new Date().getUTCFullYear()}<br>${esc(c.label)} · ${page.id}</address></footer>`;
+      <address>Mythograph · ${new Date().getFullYear()}<br>${esc(c.label)} · ${page.id}</address></footer>`;
   const name = [data.id, style, page.id, selection?.id].filter(Boolean).join("-");
   return { name, html, zoomRatio, pixels: page.trimMm.map(mm => Math.round(mm * 300 / 25.4)) };
 }

@@ -1,7 +1,11 @@
 const assert = require("node:assert/strict");
+const path = require("node:path");
 const test = require("node:test");
+const { fontsCSS } = require("../engine/assets");
 const { loadEngine } = require("../engine/config");
 const { printLayout, printDepth } = require("../engine/print-layout");
+const { compile } = require("../engine/spec");
+const { loadSheetSource } = require("../tools/kit/source");
 const { compose } = require("../tools/print");
 
 const depth = [1, 2.4, 6].map(from => ({ from }));
@@ -69,4 +73,60 @@ test("an engraved title appears only once, at the depths where it is lettered", 
   assert.match(page.html, />UPPER DECK<\/text>/);
   assert.doesNotMatch(page.html, /<h1>/);
   assert.match(compose(titled, source, { format: "A3" }).html, /<h1>Upper deck<\/h1>/);
+});
+
+function islandSheet(name) {
+  const id = name ? "treasure-island-" + name : "treasure-island";
+  const [world] = compile({ spec: path.join(__dirname, "..", "data", id, "map.json") }).worlds;
+  return [world, loadSheetSource(world.companion, id)];
+}
+
+test("only the print adds an upright text face, also available for measures in the drawing", () => {
+  const { html } = compose(...islandSheet("stockade"));
+  assert.equal((fontsCSS().match(/@font-face/g) || []).length, 2);
+  assert.equal(html.match(/data:font\/woff2;base64,/g).length, 3);
+  assert.match(html.match(/body\s*{[^}]*}/)[0], /font-family:CartographerText/);
+  assert.match(html.match(/main text[^{]*{[^}]*}/)[0], /font-family:Cartographer,CartographerText/);
+  assert.ok(html.includes("′") && html.includes("″"));
+});
+
+function penWidths({ html }) {
+  return Object.fromEntries([...html.matchAll(
+    /<div class="pen"><svg[^>]*><path [^>]*stroke-width="([^"]+)"[^>]*><\/svg>([^<]+)/g
+  )].map(([, width, label]) => [label, Number(width)]));
+}
+
+test("the ship's key distinguishes the cut from the lighter work beyond it", () => {
+  const samples = penWidths(compose(...islandSheet("hispaniola")));
+  assert.ok(samples["In section"] >= 1.8 * samples["Beyond the cut"]);
+  assert.ok(samples["In section"] < 1.85);
+});
+
+test("the shore sample follows the coastline at the printed depth, even with many tiny rocks", () => {
+  const [world, plan] = islandSheet();
+  assert.equal(penWidths(compose(world, plan, { format: "A3" })).Shore, 0.79);
+  assert.equal(penWidths(compose(world, plan, { format: "A1" })).Shore, 0.54);
+});
+
+for (const name of ["timeline", "company"]) {
+  test(`the ${name} has its own key, and only a selected set needs explaining in the margin`, () => {
+    const [world, plan] = islandSheet(name);
+    const [set] = world.geography.sets;
+    for (const selected of [undefined, set.id]) {
+      const { html } = compose(world, plan, { set: selected });
+      const margin = html.match(/<aside>.*?<\/aside>/s)[0];
+      assert.doesNotMatch(margin, /<h2>Key<\/h2>/);
+      for (const item of plan.sheet.plate.base.shows) assert.ok(!margin.includes(`<p>${item}</p>`));
+      assert.equal(margin.includes(`<h2>${set.label}</h2>`), !!selected);
+    }
+  });
+}
+
+test("the imprint still shows the local year on New Year's Eve after midnight UTC", t => {
+  const zone = process.env.TZ;
+  t.after(() => { if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone; });
+  process.env.TZ = "America/Chicago";
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2027-01-01T01:00:00Z") });
+  const { html } = compose(data, source);
+  assert.match(html.match(/<address>.*?<\/address>/)[0], /Mythograph\s+·\s+2026/);
 });

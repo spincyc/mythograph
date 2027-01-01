@@ -111,6 +111,15 @@ function fontsCSS(options = {}) {
   return cachedInlineFonts;
 }
 
+// Cormorant Garamond v3.609, the same release and OFL as the plate faces.
+// Keep Regular and its primes (U+2032–33) out of the site and SVG exports.
+// pyftsubset CormorantGaramond-Regular.ttf --unicodes=U+0000-03FF,U+1E00-27FF --flavor=woff2 --output-file=Regular.woff2
+function printFontsCSS() {
+  const regular = uri("font/woff2", read("assets/Regular.woff2"));
+  return fontsCSS() +
+    `@font-face{font-family:CartographerText;src:url(${regular}) format("woff2");font-weight:400;font-style:normal}`;
+}
+
 function sharedAssets(options = {}) {
   return { font: fontsCSS(options), grain: grainPNG() };
 }
@@ -120,4 +129,4 @@ function attachRelief(world, options = {}) {
   return { ...world, relief: asset ? asset.uri : null };
 }
 
-module.exports = { sharedAssets, attachRelief, fontsCSS, fontFiles, grainPNG };
+module.exports = { sharedAssets, attachRelief, fontsCSS, printFontsCSS, fontFiles, grainPNG };
