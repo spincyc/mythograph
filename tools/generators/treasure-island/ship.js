@@ -140,9 +140,13 @@ function hullSection(d) {
     line(range(side ? railFrom : aft, side ? end : L, n, x => [x, upper(x)]), side ? 1.1 : 0.69);
     seam(range(side ? railFrom : aft, side ? end : L, n, x => [x, upper(x) - 0.12]), close);
   }
+  // Resume the seams at the first upright beyond the barrel and its measure.
+  const [apple, , diameter, height] = fittings.apple;
+  const upright = h.beamStations.find(x => x > apple + diameter / 2);
   for (let i = 1; i <= 5; i++) {
     const edge = x => deck(x) + (rail(x) - deck(x)) * i / 6;
-    for (const [a, b] of [[aft - 0.29 * i, fittings.apple[0]], [fittings.apple[0] + 2.21, L + i * 0.12]])
+    const resume = edge(apple) > deck(apple) + height ? apple : upright;
+    for (const [a, b] of [[aft - 0.29 * i, apple], [resume, L + i * 0.12]])
       seam(range(a, b, Math.ceil(n * (b - a) / L), x => [x, edge(x)]), { sw: 0.24, opacity: 0.63, ...(i % 2 ? close : {}) });
   }
   for (const x of h.beamStations) {
@@ -297,7 +301,8 @@ function accommodation(d) {
 
   const [a, b, , height] = table, top = sole(b) + height;
   beyond(rect(a, top - 0.14, b, top), { ...close, sw: 0.62 });
-  for (const x of [a + 0.29, b - 0.29]) {
+  // Carry the table on the two beams under it, clear of the powder cover.
+  for (const x of hull.beamStations.filter(x => between(x, table))) {
     beyond(rect(x - 0.1, sole(x), x + 0.1, top - 0.14), { ...close, sw: 0.45 });
     for (const h of [0.29, 0.47]) seam([[x - 0.14, top - h], [x + 0.14, top - h]], fine);
   }
@@ -507,6 +512,7 @@ function rigging(d) {
     }
   }
 
+  const sheetBand = 0.266;
   for (const spar of [rig.boom, rig.bowsprit, rig.jibBoom]) {
     const [a, b, width] = spar;
     const shape = limb([a, b], [width, width * 0.69]);
@@ -514,6 +520,7 @@ function rigging(d) {
     if (spar !== rig.boom) body(shape, "plank", { sw: 1.22, angle: -18 });
     for (const f of [0.25, 0.71]) seam([lerp(shape[0], shape[3], f), lerp(shape[1], shape[2], f)], fine);
     const bands = spar === rig.bowsprit ? [0.289, 0.356, 0.82, 0.93, 0.98] : [0.06, 0.875, 0.965];
+    if (spar === rig.boom) bands.push(sheetBand);
     if (spar === rig.jibBoom)
       for (const x of [82.21, 84.68]) {
         const pointOn = s => lerp(s[0], s[1], (x - s[0][0]) / (s[1][0] - s[0][0]))[1];
@@ -522,18 +529,10 @@ function rigging(d) {
         for (const f of [-0.07, 0.07]) seam([[low[0] + f, low[1]], [high[0] + f, high[1]]], close);
       }
     for (const f of bands) {
-      beyond([lerp(shape[0], shape[1], f), lerp(shape[0], shape[1], f + 0.009),
-        lerp(shape[3], shape[2], f + 0.009), lerp(shape[3], shape[2], f)], { ...close, sw: 0.49 });
+      const start = lerp(shape[3], shape[2], f), end = lerp(shape[3], shape[2], f + 0.009);
+      beyond([lerp(shape[0], shape[1], f), lerp(shape[0], shape[1], f + 0.009), end, start], { ...close, sw: 0.49 });
+      if (spar === rig.boom && f === sheetBand) afterTackle(d, start, end);
     }
-  }
-  // Running part of the sheet and the two sheaves at the stern.
-  const clew = lerp(rig.boom[0], rig.boom[1], 0.27);
-  const foot = [clew[0] + 0.4, deck(clew[0]) + 0.68];
-  for (const x of [-0.119, 0.119]) line([[clew[0] + x, clew[1]], [foot[0] + x, foot[1]]], 0.45);
-  for (const f of [0.17, 0.88]) {
-    const [x, z] = lerp(clew, foot, f);
-    beyond(ellipse(x, z, 0.23, 0.4, 17), { sw: 0.6 });
-    beyond(circle(x, z, 0.138, 13), { ...fine, sw: 0.29 });
   }
   for (const [i, spar] of [rig.bowsprit, rig.jibBoom].entries()) {
     const a = [70.35, hull.water + 0.36 + i * 0.43], b = lerp(spar[0], spar[1], 0.935);
@@ -544,6 +543,18 @@ function rigging(d) {
       beyond(ellipse(x, z, 0.28, 0.13, 13), { sw: 0.64 });
       beyond(circle(x, z, 0.046), { sw: 0.26, ...fine });
     }
+  }
+}
+
+// Lead both parts from the underside of the boom band to the sloping deck.
+function afterTackle({ deck, line, beyond, fine }, a, b) {
+  const foot = ([x]) => [x + 0.4, deck(x + 0.4)];
+  for (const end of [a, b]) line([end, foot(end)], 0.45);
+  const centre = lerp(a, b, 0.5);
+  for (const f of [0.12, 0.84]) {
+    const [x, z] = lerp(centre, foot(centre), f);
+    beyond(ellipse(x, z, 0.23, 0.4, 17), { sw: 0.6 });
+    beyond(circle(x, z, 0.138, 13), { ...fine, sw: 0.29 });
   }
 }
 
@@ -913,7 +924,8 @@ function lettering(d, sectionLine, title) {
   name("chain", point(58.19, 18.94), 3.5, { ...left, ...fine });
   name("frame", point(37.57, 12.19), 2.78, { ...fine, rotate: -90, anchor: "end" });
   const [apple, , barrel, height] = fittings.apple;
-  dimension([apple + barrel / 2, d.deck(apple)], [apple + barrel / 2, d.deck(apple) + height], 3.92, feet(height), { ...fine, size: 3.54 });
+  dimension([apple + barrel / 2, d.deck(apple)], [apple + barrel / 2, d.deck(apple) + height], 5.7, feet(height), { ...fine, size: 3.54 });
+  d.rows.at(-1).x -= 0.4; // Leave the descending 3 clear of the dimension line.
   const [first, second] = spaces.berths;
   dimension([first, spaces.berthInboard], [first, spaces.berthInboard + spaces.berthLength], -5, feet(spaces.berthLength), { ...fine, plan: true });
   dimension([second, spaces.berthInboard + spaces.berthLength], [spaces.berths[2], spaces.berthInboard + spaces.berthLength], -4.2, feet(second - first), { ...fine, plan: true });

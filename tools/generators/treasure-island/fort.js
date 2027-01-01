@@ -429,19 +429,16 @@ function planHouse(s, m) {
 function fencePlan(s, m) {
   const { north, south, east } = m;
   const centre = square(north, -east, south, east);
-  for (const [a, b] of [[north, south], [south, north]]) {
-    s.line([[a, Math.sign(a) * east], [b, Math.sign(a) * east]], "plan", { ...plan, sw: 1.8, maxZoom: arm });
-  }
-  const palings = [[], []];
+  const palings = [];
   for (const [i, [a, b]] of centre.entries()) {
     const [u, v] = centre[(i + 1) % centre.length];
     const n = Math.hypot(a - u, b - v) / fence.pitch;
     for (let j = 0; j < n; ++j) {
       const x = a + (u - a) * j / n, y = b + (v - b) * j / n;
-      palings[a === u ? 0 : 1].push(polyPath(roundEnd(x, y, fence.diameter / 2, fence.diameter / 2, 8).map((q) => s.plan(...q)), true));
+      palings.push(polyPath(roundEnd(x, y, fence.diameter / 2, fence.diameter / 2, 8).map((q) => s.plan(...q)), true));
     }
   }
-  palings.forEach((logs, i) => s.rows.push({ d: logs.join(""), role: "cut", material: "timber", stroke: "ink", sw: 0.42, fill: "ochre", minZoom: i ? arm : 1 }));
+  s.rows.push({ d: palings.join(""), role: "cut", material: "timber", stroke: "ink", sw: 0.42, fill: "ochre" });
   s.dimension([north, east], [south, east], -24, feet(fence.length), { ...plan, size: 14.5, sw: 0.5 });
   s.dimension([north, -east], [north, east], -17, feet(fence.span), { ...plan, size: 14.5, sw: 0.5 });
   s.rows.at(-1).y += 88;
