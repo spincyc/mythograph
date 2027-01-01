@@ -1190,7 +1190,11 @@ const AtlasScene = ((base) => {
       }
       if (!layerVisible(cmd.layer, disp, c)) continue;
 
-      if (cmd.op === "rect") {
+      if (cmd.op === "hillshade") {
+        if (typeof cmd.image === "string" && /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(cmd.image)) {
+          body += `<image width="${W}" height="${H}" preserveAspectRatio="none" href="${cmd.image}"/>`;
+        }
+      } else if (cmd.op === "rect") {
         const rx = cmd.rx ? ` rx="${r2(cmd.rx)}"` : "";
         const tf = rotateAttr(cmd.rotate, cmd.x + cmd.w * 0.5, cmd.y + cmd.h * 0.5);
         body += `<rect x="${cmd.x}" y="${cmd.y}" width="${cmd.w}" height="${cmd.h}"${rx}${styleAttrs(cmd)}${tf}/>`;

@@ -198,6 +198,7 @@ function geometry(spec, file, origin = file, options = {}) {
             : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "overlays", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march", "phases"];
   if (spec.standard === 4) {
     if (chart === "land" || elevation) allowed.push("engraving");
+    if (chart === "land" && g.engraving) allowed.push("measuredRelief");
     if (timeline || genealogy) allowed.push("overlays");
     if (allowed.includes("overlays")) allowed.push("sets");
   }
@@ -238,6 +239,13 @@ function geometry(spec, file, origin = file, options = {}) {
       : {}),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
+  if (Object.hasOwn(g, "measuredRelief")) {
+    const v = g.measuredRelief, loc = at + ".measuredRelief";
+    record(v, loc, ["base", "origin", "scale"]);
+    const base = string(v.base, loc + ".base");
+    expect(/^[a-z][a-z0-9-]*$/.test(base), loc, "invalid relief base");
+    geography.measuredRelief = { base, origin: point(v.origin, loc + ".origin", true), scale: number(v.scale, loc + ".scale", 1e-12, 1e12) };
+  }
   if (Object.hasOwn(g, "engraving")) {
     expect(!g.structures?.length && !g.lines?.length && !g.clouds?.length, at, "put the complete section in its measured drawing");
     geography.engraving = require("./engraving").engraving(g.engraving, at + ".engraving");

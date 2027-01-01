@@ -101,7 +101,7 @@
     const geo = data.geography;
     if (geo.standard === 4 && geo.engraving) {
       const press = typeof module !== "undefined" ? require("../render/engraving") : AtlasEngraving;
-      return press.canvas(AC, ctx, c, geo, view, opts, getOverlays());
+      return press.canvas(AC, ctx, c, geo, view, opts, getOverlays(), reliefImg);
     }
     const disp = opts.displayOpts || opts.display || null;
     const showTerrain = disp ? disp.terrain !== false : opts.terrainDetail !== false;

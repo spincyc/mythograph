@@ -5,7 +5,7 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { parseArgs } = require("node:util");
 const { compile } = require("../engine/spec");
-const { printFontsCSS } = require("../engine/assets");
+const { printFontsCSS, attachRelief } = require("../engine/assets");
 const { printLayout, printDepth } = require("../engine/print-layout");
 const { loadSheetSource } = require("./kit/source");
 const { strokes } = require("./review/geometry");
@@ -140,6 +140,10 @@ function compose(data, source, { format, style = "ink", set, base } = {}) {
   const page = printLayout(format ?? plan.print.format);
   const zoomRatio = printDepth(page, plan.depth);
   const activeOverlays = selection?.layer_ids || [];
+  if (geo.measuredRelief && data.styles[style]?.usesRelief) {
+    const size = page.layoutMm.art.slice(2).map(mm => Math.ceil(300 * mm / 25.4)).join("x");
+    data = attachRelief(data, { tier: "print", size });
+  }
   const p = plate({ ...data, assets: { font: printFontsCSS() } }, style, { zoomRatio, activeOverlays });
   const { c } = p;
   const art = p.ground + p.labelsAt(world, 1, { zoomRatio });
@@ -213,7 +217,7 @@ function print(args) {
   const [id] = positionals;
   if (positionals.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(id)) throw Error(usage);
   const spec = path.join(__dirname, "..", "data", id, "map.json");
-  const [data] = compile({ spec }).worlds;
+  const [data] = compile({ spec, reliefTier: "none" }).worlds;
   const page = compose(data, loadSheetSource(data.companion, id), values);
   fs.mkdirSync(values.out, { recursive: true });
   const dest = path.join(values.out, page.name);

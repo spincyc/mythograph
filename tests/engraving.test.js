@@ -56,7 +56,75 @@ test("both names of one stop can open it, without a duplicate label over the pla
   assert.equal(labels(c, compiled), "");
 });
 
-test("a measured base needs no additional terrain raster, even for the relief edition", () => {
+test("both painters shade Treasure Island above the land and below its linework and names", () => {
+  const vm = require("node:vm"), fs = require("node:fs");
+  const terrain = require("../atlas/render/terrain");
+  const styles = require("../engine/styles").loadStyles().land;
+  const chart = require("../data/treasure-island/geography.json");
+  const uri = "data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==";
+  const bitmap = {};
+  const ac = { getPath2D: d => d };
+  for (const file of ["diagram", "land"]) {
+    vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/canvas/" + file), "utf8"),
+      { _AtlasCanvasInternals: ac, AtlasEngraving: press });
+  }
+  const zoomRatio = 2.4;
+  const rows = chart.engraving.filter(row => press.visible(row, zoomRatio));
+  const land = rows.find(row => row.role === "ground" && row.fill === "land").d;
+  const hachures = rows.filter(row => row.role === "relief").map(row => row.d);
+  const [shore, contour, index] = ["shore", "contour", "index"].map(role => rows.find(row => row.role === role && row.d).d);
+  const name = rows.find(row => row.role === "place" && row.text).text;
+  assert.ok(hachures.length);
+  function paint(style, { measured = true, loaded = true, show = true } = {}) {
+    const geography = { ...chart, standard: 4, overlays: [], measuredRelief: measured ? {} : undefined };
+    const data = { geography, relief: loaded ? uri : null };
+    const opts = { zoomRatio, displayOpts: { terrain: show } };
+    const svg = terrain(styles[style], data, null, null, opts);
+    const marks = [];
+    const ctx = new Proxy({
+      fill: d => marks.push(d), stroke: d => marks.push(d), fillText: s => marks.push(s),
+      drawImage(img, ...box) {
+        assert.equal(img, bitmap);
+        assert.deepEqual(box, [0, 0, 1400, 960]);
+        marks.push(uri);
+      },
+    }, { get: (obj, key) => obj[key] ?? (() => {}) });
+    ac.drawLandBase(ctx, styles[style], data, null, null, loaded ? bitmap : null, opts);
+    return [svg, marks];
+  }
+  const [svg, marks] = paint("relief");
+  const images = svg.match(/<image [^>]+>/g);
+  assert.equal(images?.length, 1);
+  assert.match(images[0], /width="1400" height="960" preserveAspectRatio="none"/);
+  assert.equal(marks.filter(m => m === uri).length, 1);
+  for (const output of [svg, marks]) {
+    assert.ok(output.includes(land) && output.indexOf(land) < output.indexOf(uri));
+    assert.ok([shore, contour, index, name].every(mark => output.indexOf(mark) > output.indexOf(uri)));
+    assert.ok(hachures.every(d => !output.includes(d)));
+  }
+  for (const output of paint("relief", { loaded: false })) {
+    assert.ok(!output.includes(uri) && output.includes(contour));
+    assert.ok(hachures.every(d => !output.includes(d)));
+  }
+  const hidden = paint("relief", { show: false });
+  for (const output of hidden) {
+    assert.ok(!output.includes(uri) && !output.includes(contour) && output.includes(name));
+  }
+  const figures = rows.filter(row => row.role === "index" && row.text).length;
+  assert.ok(figures > 0);
+  assert.equal(svg.match(/<text /g).length - hidden[0].match(/<text /g).length, figures);
+  for (const style of ["parchment", "ink", "relief"]) {
+    const plain = paint(style, { measured: false });
+    for (const output of plain) assert.ok(!output.includes(uri) && hachures.every(d => output.includes(d)));
+    if (style !== "relief") assert.deepEqual(paint(style), plain);
+  }
+  for (const relief of ["https://example.com/map.webp", uri + '" onload="alert()']) {
+    const geography = { ...chart, standard: 4, overlays: [], measuredRelief: {} };
+    assert.ok(!terrain(styles.relief, { geography, relief }).includes("<image "));
+  }
+});
+
+test("an engraving without a measured height model needs no terrain raster", () => {
   const { getReliefAsset } = require("../engine/relief");
   const land = { coast: [[[0, 0], [0, 20], [10, 10]]] };
   const geography = { standard: 4, engraving: [path] };

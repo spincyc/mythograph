@@ -15,33 +15,42 @@ const AtlasEngraving = ((scene) => {
   }
   const visible = (row, zoom) => (row.minZoom ?? 1) <= zoom && zoom < (row.maxZoom ?? Infinity);
 
-  function build(c, rows, opts = {}) {
+  function build(c, rows, opts = {}, measuredRelief, image) {
     const p = palette(c), plate = scene.create(c), zoom = opts.zoomRatio ?? 1;
     const show = opts.displayOpts || opts.display || {};
+    // The edition decides which marks to omit, even while the bitmap loads.
+    const shaded = c.usesRelief && Boolean(measuredRelief);
+    let shade = shaded && show.terrain !== false ? image : null;
     plate.rect(0, 0, scene.W, scene.H, { fill: p.paper });
     for (const row of rows) {
       if (!visible(row, zoom)) continue;
+      if (shaded && row.role === "relief") continue;
+      if (show.terrain === false && (shaded || !row.text) &&
+          ["contour", "index", "cover", "relief"].includes(row.role)) continue;
       if (row.text) {
         if (show.labels === false || (show.titles === false && row.role === "title") ||
             (show.settlements === false && row.role === "place")) continue;
         plate.text(row.text, row.x, row.y, { ...row, fill: p[row.fill || "ink"], layer: "bg" });
       } else {
-        if (show.terrain === false && ["contour", "index", "cover", "relief"].includes(row.role)) continue;
         if (show.water === false && row.role === "water") continue;
         if (show.ornaments === false && row.role === "frame") continue;
         plate.path(row.d, { ...row, fill: p[row.fill], stroke: p[row.stroke], cap: "round", join: "round" });
+        if (shade && row.role === "ground" && row.fill === "land") {
+          plate.cmds.push({ op: "hillshade", image: shade });
+          shade = null;
+        }
       }
     }
     return plate;
   }
 
-  function svg(c, geo, opts, overlays) {
-    const drawing = scene.toSVG(build(c, geo.engraving, opts), c, {}, opts);
+  function svg(c, geo, opts, overlays, relief) {
+    const drawing = scene.toSVG(build(c, geo.engraving, opts, geo.measuredRelief, relief), c, {}, opts);
     return drawing + (geo.overlays?.length ? overlays.renderSVG(c, geo.overlays, opts) : "");
   }
 
-  function canvas(ac, ctx, c, geo, view, opts, overlays) {
-    const plate = build(c, geo.engraving, opts);
+  function canvas(ac, ctx, c, geo, view, opts, overlays, reliefImg) {
+    const plate = build(c, geo.engraving, opts, geo.measuredRelief, reliefImg);
     // SVG collapses ASCII white space in a text node. Canvas measures each
     // space, which displaces a centred caption by half the extra advance.
     for (const cmd of plate.cmds) {

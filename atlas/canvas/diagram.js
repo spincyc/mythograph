@@ -166,6 +166,14 @@
       }
       if (!layerVis(cmd.layer, disp, c)) continue;
 
+      if (cmd.op === "hillshade") {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(cmd.image, 0, 0, scene.W, scene.H);
+        ctx.restore();
+        continue;
+      }
       const baseOp = cmd.opacity !== undefined ? cmd.opacity : 1;
       if (cmd.op === "text") {
         ctx.save();

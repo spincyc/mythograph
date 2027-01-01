@@ -1560,7 +1560,7 @@ const AtlasTerrain = ((base) => {
     const { geography: geo, assets } = data;
     if (geo.standard === 4 && geo.engraving) {
       const press = typeof module !== "undefined" ? require("./engraving") : AtlasEngraving;
-      return press.svg(c, geo, opts, getOverlays());
+      return press.svg(c, geo, opts, getOverlays(), data.relief);
     }
     const { layers, weights } = c;
     const geom = precomputed || prepare(data);

@@ -62,7 +62,7 @@ function normalizeTarget(target, options = {}) {
   let climate = options.climate;
   let survey = options.survey;
   if (target.land && typeof target.land === "object") {
-    // All editions of a measured plate carry the same vector terrain.
+    // Never infer a second set of heights from the ridges of an engraving.
     if (target.geography?.standard === 4 && target.geography.engraving) return null;
     if (target.styles && !Object.values(target.styles).some((style) => style.usesRelief)) {
       return null;
@@ -103,7 +103,59 @@ function computeKey(input, size) {
   return sha256(JSON.stringify(tuple));
 }
 
+// Only the wash is a raster. The geography carries the same projection
+// as the coast, without shipping the height model in every reader.
+function measuredInput(target, options) {
+  const spec = target?.geography?.measuredRelief;
+  if (!spec || !Object.values(target.styles || {}).some(s => s.usesRelief)) return null;
+  const group = target.companion;
+  for (const slug of [group, spec.base])
+    if (typeof slug !== "string" || !/^[a-z][a-z0-9-]*$/.test(slug)) throw Error("Invalid measured relief source");
+  const base = readManifest(path.join(root, "tools/generators", group, "base", spec.base + ".json"));
+  if (!base) throw Error("Missing base for measured relief: " + spec.base);
+  const web = (options.tier ?? options.reliefTier) === "web";
+  const size = web ? options.webSize ?? "2800x1920" : options.size ?? "5600x3840";
+  const [width, height] = String(size).split("x").map(Number);
+  if (size !== width + "x" + height || ![width, height].every(n => Number.isInteger(n) && n > 0 && n <= 16383))
+    throw Error("Invalid measured relief size: " + size);
+  const sources = ["relief.js", "terrain.js", "shapes.js"].map(f => readMemoized(path.join(root, "tools/kit", f), "utf8"));
+  const key = sha256(JSON.stringify([sources, encodeShade, base, spec, width, height]));
+  return { key, width, height, base, spec };
+}
+
+// Pillow only encodes the transparent wash. It neither invents terrain
+// nor resizes the print from the reader's pixels.
+const encodeShade = `
+import sys
+from PIL import Image
+size = tuple(map(int, sys.argv[1:]))
+im = Image.new("RGBA", size, (34, 57, 53, 0))
+im.putalpha(Image.frombytes("L", size, sys.stdin.buffer.read()))
+im.save(sys.stdout.buffer, "WEBP", lossless=True, method=3)
+`;
+
+function measuredAsset({ key, width, height, base, spec }, options) {
+  const dir = options.cacheDir ?? path.join(root, ".scratch", "relief-cache");
+  const file = path.join(dir, key + "-shade.webp");
+  let bytes = !options.fresh && !options.rebuild && verified(file, read(file + ".sha256", "utf8")?.trim());
+  if (!bytes) {
+    const { hillshade } = require("../tools/kit/relief");
+    const input = hillshade(base, spec, width, height);
+    const run = spawnSync(options.python ?? process.env.PYTHON ?? "python3",
+      ["-c", encodeShade, String(width), String(height)], { input, maxBuffer: 64 * 1024 * 1024 });
+    if (run.error) throw run.error;
+    if (run.status || !isValidWebp(run.stdout)) throw Error("Encoding the relief failed: " + run.stderr);
+    bytes = run.stdout;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, bytes);
+    fs.writeFileSync(file + ".sha256", sha256(bytes) + "\n");
+  }
+  return assetRecord(key, file, bytes, "image/webp");
+}
+
 function reliefCacheKey(target, options = {}) {
+  const measured = measuredInput(target, options);
+  if (measured) return measured.key;
   const input = normalizeTarget(target, options);
   if (!input) return null;
   return computeKey(input, options.size);
@@ -187,6 +239,8 @@ function getReliefAsset(target, options = {}) {
     throw new Error("Unknown relief tier " + JSON.stringify(tier));
   }
   if (tier === "none") return null;
+  const measured = measuredInput(target, options);
+  if (measured) return measuredAsset(measured, options);
 
   const format = options.reliefFormat ?? options.format ?? "webp";
   if (format !== "webp" && format !== "jpg") {

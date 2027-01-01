@@ -569,4 +569,40 @@ function engrave(base, model, project, reserve, shoreline) {
   return rows.concat(labels);
 }
 
-module.exports = { relief };
+// Gradients are rise over run, east and south. A normal tipped to the
+// north-west faces the light. Retain a small wash on lit slopes so only
+// level ground has the full tone of the paper.
+function shade(east, south) {
+  const grade = Math.hypot(east, south);
+  if (!grade) return 0;
+  const exposure = (east + south) * Math.SQRT1_2 / grade;
+  return Math.round(215 * (1 - Math.exp(-3.1 * grade)) * (0.65 - 0.35 * exposure));
+}
+
+// Use the section's height function, sampled twice as closely as for the
+// contours. Take a central difference at each output pixel, with a fixed
+// footprint on the map so the light stays the same at every resolution.
+function hillshade(base, { origin: [ox, oy], scale }, width, height) {
+  const project = ([x, y]) => [ox + scale * x, oy + scale * y];
+  const [l, t, r, b] = bounds(base.coast.flat().map(project));
+  const x0 = Math.max(0, Math.floor(l)), x1 = Math.min(1400, Math.ceil(r));
+  const y0 = Math.max(0, Math.floor(t)), y1 = Math.min(960, Math.ceil(b));
+  if (!(x0 < x1 && y0 < y1)) throw Error("Relief lies outside the sheet");
+  const model = relief(base, { draw: false });
+  const { sample } = field([x0 - 2, y0 - 2, x1 + 2, y1 + 2], 0.5,
+    (x, y) => model.height((x - ox) / scale, (y - oy) / scale));
+  const dx = 1400 / width, dy = 960 / height, gain = scale / (2 * base.verticalPerUnit);
+  const pixels = new Uint8Array(width * height);
+  for (let j = Math.floor(y0 / dy); j < Math.ceil(y1 / dy); j++) {
+    const y = (j + 0.5) * dy;
+    for (let i = Math.floor(x0 / dx); i < Math.ceil(x1 / dx); i++) {
+      const x = (i + 0.5) * dx;
+      if (sample(x, y) <= 0) continue;
+      pixels[j * width + i] = shade((sample(x + 1, y) - sample(x - 1, y)) * gain,
+        (sample(x, y + 1) - sample(x, y - 1)) * gain);
+    }
+  }
+  return pixels;
+}
+
+module.exports = { relief, hillshade, shade };

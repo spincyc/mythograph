@@ -396,6 +396,7 @@ function buildSpec() {
   const geography = {
     chart: "land", allEstimated: true, note: curly(sheet.note),
     sources: buildSourceIndex(groupData, [...new Set([...sheet.sources, ...chart.base.refs])]).list,
+    measuredRelief: { base: "island", origin: chart.project([0, 0]), scale: chart.scale.width / (3 * chart.base.mileFeet) },
     scale: chart.scale, engraving: chart.rows, overlays: layers(sheet, chart, land.marshes), sets: sheet.plate.sets,
   };
 
