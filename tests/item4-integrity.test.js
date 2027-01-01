@@ -266,7 +266,7 @@ test("tagSheet emits canonical present_ids and engine/geography validates presen
   }, "test-ov-empty.json"), /at least one line, polygon, or marker/);
 });
 
-test("dynamic-ui.js restores placeParents map links (+697 Solar Cycle, +107 Coldfire) and present_ids genealogy links (+841 Solar Cycle)", () => {
+test("dynamic-ui.js links events to their enclosing places and the family trees of those present", () => {
   const { worlds } = compile({
     ids: [
       "solar-cycle-timeline", "solar-cycle-genealogy", "urth", "solar-nessus", "solar-viron", "solar-blue-green",
@@ -331,17 +331,31 @@ test("dynamic-ui.js restores placeParents map links (+697 Solar Cycle, +107 Cold
   const mrSC = loadReader(scWorlds);
   mrSC.data = scTimeline;
 
-  // Count events with map links WITH vs WITHOUT placeParents
-  const countMapEvents = (mr, tl) => tl.geography.events.filter(ev =>
+  const mapEvents = (mr, tl) => new Set(tl.geography.events.filter(ev =>
     mr.crossSheetActionsForCallout({ kind: "tevent", event: ev }).some(a => a.includes('data-xref-action="map-place"')),
-  ).length;
-  const scMapWithParents = countMapEvents(mrSC, scTimeline);
+  ).map(ev => ev.id));
+  const scLinked = mapEvents(mrSC, scTimeline);
   const savedParents = scTimeline.geography.placeParents;
   scTimeline.geography.placeParents = {};
-  const scMapDirectOnly = countMapEvents(mrSC, scTimeline);
+  const scDirect = mapEvents(mrSC, scTimeline);
   scTimeline.geography.placeParents = savedParents;
-  assert.ok(scMapWithParents - scMapDirectOnly >= 697,
-    `placeParents ancestry walk restores >=697 Solar Cycle callout map links (${scMapDirectOnly} -> ${scMapWithParents}, +${scMapWithParents - scMapDirectOnly})`);
+
+  // A new direct mark can replace a parent link. Check each event against
+  // the book's containment records, independent of the reader's index.
+  const marked = new Set(scWorlds.slice(2).flatMap(w =>
+    mrSC.drawnPlaces(w.places).map(name => w.places.ids?.[name]).filter(Boolean)));
+  const parent = new Map(scSource.geography.places.map(p => [p.id, p.within_id]));
+  const enclosed = id => {
+    for (let place = parent.get(id), depth = 1; place && depth < 8; place = parent.get(place), depth++)
+      if (marked.has(place)) return true;
+    return false;
+  };
+  const inherited = scTimeline.geography.events.filter(ev =>
+    !scDirect.has(ev.id) && ev.place_ids?.some(enclosed)).map(ev => ev.id);
+  assert.deepEqual(scLinked.difference(scDirect), new Set(inherited));
+  assert.ok(scLinked.size >= 1480);
+  // The farmhouse is an hour from Endroad. Its kitchen must not lead to the village.
+  assert.ok(!scLinked.has("rw-wounds-washed-in-the-farmhouse"));
 
   // Count timeline -> genealogy links WITH vs WITHOUT present_ids
   const countGenLinks = (mr, tl) => tl.geography.events.reduce((n, ev) =>
@@ -358,10 +372,10 @@ test("dynamic-ui.js restores placeParents map links (+697 Solar Cycle, +107 Cold
   const cfTimeline = structuredClone(byId.get("coldfire-timeline"));
   const mrCFMap = loadReader([cfTimeline, byId.get("coldfire")]);
   mrCFMap.data = cfTimeline;
-  const cfMapWithParents = countMapEvents(mrCFMap, cfTimeline);
+  const cfMapWithParents = mapEvents(mrCFMap, cfTimeline).size;
   const savedCfParents = cfTimeline.geography.placeParents;
   cfTimeline.geography.placeParents = {};
-  const cfMapDirectOnly = countMapEvents(mrCFMap, cfTimeline);
+  const cfMapDirectOnly = mapEvents(mrCFMap, cfTimeline).size;
   cfTimeline.geography.placeParents = savedCfParents;
   assert.ok(cfMapWithParents - cfMapDirectOnly >= 107,
     `placeParents ancestry walk restores >=107 Coldfire map callout links (${cfMapDirectOnly} -> ${cfMapWithParents}, +${cfMapWithParents - cfMapDirectOnly})`);

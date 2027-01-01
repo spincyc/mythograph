@@ -946,7 +946,8 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     "md-01.json#/routes/1/stops/10": "md-01.json#/routes/1/stops/7",
     // Flicker now sets out from Reliant City, so the trail is his second stop.
     "tale-04.json#/routes/0/stops/0": "tale-04.json#/routes/0/stops/1",
-    // Thecla arrives from House Absolute to Matachin Tower (stop 1); Severian reaches Matachin Tower at stop 2.
+    // Severian visits the oubliette before the study in Matachin Tower. Thecla comes from House Absolute.
+    "new-01.json#/routes/0/stops/2": "new-01.json#/routes/0/stops/4",
     "new-01.json#/routes/4/stops/0": "new-01.json#/routes/5/stops/1",
     // On Blue's Waters (cold-room): Horn / SilkHorn reaches New Viron at stop 3; Nettle lands at New Viron at stop 1.
     "books/short-01.json#/routes/0/stops/1": "books/short-01.json#/routes/0/stops/3",
