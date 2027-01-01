@@ -33,7 +33,7 @@ The best visual companions to these books that anybody has made: every fact read
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
 | The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
-| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R9 7.50, ship R11 7.50, stockade R11 7.50, timeline R7 and words R8 7.75, company R6 7.50) | step 3B pending |
+| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R9 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -58,58 +58,16 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ### First: the museum plate, on *Treasure Island*
 
-The first run put all five sheets at standard 4. Judges accepted them at means of 7.50 to 7.75, which is the bar and no more. A cold review on 31 December 2026 found that the map, the ship and the stockade do what the standard asks, and that the timeline does not yet. The next book starts with its timeline and would copy it, so the work below comes before another book.
+The island clock and both accounts stand. In the tenth round a new reader put Jim’s absence at about 29 hours from the plate alone. The other three small mends stand too.
 
-Step 3B needs independent readers for the changed claims. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
+All 149 changed claims were read independently. Step 3B still has 1,223 earlier claims to judge. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
 
 #### The museum plate: what the tools cannot do yet
 
 | | Work | Where | What it needs at the end |
 | --- | --- | --- | --- |
-| A | A ruler of real days | the chronology and view of the book, `tools/check-clock.js`, `tools/review/museum.js`, `atlas/render/timeline-layout.js`, `tools/generators/treasure-island/timeline.js` | A full round by a new judge |
 | E | Shading in the relief edition | `engine/relief.js`, `tools/kit/relief.js`, both painters, `tools/print.js` | The mark does not cover this edition, so a judge looks at it again |
 | F | Lettering over the relief, and a larger island | `tools/generators/treasure-island/island.js`, `tools/kit/relief.js` | `--mend` for the lettering, a full round for the size |
-
-Before the first change to the engine keep a hash of the exported plate of every active sheet in all three editions. Afterwards only the sheets named here may differ. Each check below is written first and seen to fail on the sheet as it is.
-
-##### A · A ruler of real days
-
-All six eras say `clock: "order"`, and `t` runs from 0 to 1050 in even steps, so each of the five parts has the same width. But all 88 scenes on the island already name their day in `calendar_date`, in the same order as `t`, and the plate prints “Day 1” to “Day 4” over columns that measure nothing. [One clock](briefs/forms.md#one-clock) now asks for more.
-
-**1. The sources.** The eras stay the parts of the book. Parts I and II and the frame keep `order` and their `t`. Parts III to V become `hours`. Part VI is split after the supper in the cave on day 4: `hours` before it, `order` after it, because Jim is not sure which night he heard the stranded men and gives no date for sailing. On the island let `t` be 400 + 24 × (day − 1) + hour. These times are fixed by the book:
-
-| Day | What fixes the time | Chapter | `t` |
-| --- | --- | --- | --- |
-| 1 | The boats go ashore at about half past one. This is A | XVI | 413.5 |
-| 1 | The cannon, with an hour or two of sun left. This is B | XV, XVII | 416.5 |
-| 1 | The sun has just set, and Jim is on the shore | XIX | 418 |
-| 2 | Early morning, the clearing still in shadow: the flag of truce | XIX, XX | 430 |
-| 2 | A little past noon: the doctor leaves | XXII | 436.2 |
-| 2 | The sun goes down behind the Spy-glass | XXII | 442 |
-| 3 | Full day, the sun still behind the Spy-glass: Jim wakes at sea | XXIV | 455 |
-| 3 | The sun a few degrees up, the tide just turned | XXVII | 465.7 |
-| 3 | The sun sets | XXVII | 466 |
-| 4 | Day has hardly come: the doctor’s visit | XXX | 478 |
-
-Everything else on the island lies between two of these, in order and at even steps, and C, the return to the stockade, lies after sunset on day 1. The attack on day 2 comes an hour after the sun has cleared the trees (XXI), so keep that hour. The table takes sunrise at 6 and sunset at 18. The book gives neither. Ask `look.py` for the length of the day in the tropics, and mark both as estimated. Give the event in `sources/schema/chronology.schema.json` a field that says whether its time is told or lies between, and describe it in [the sources](sources.md). Changed notes and labels are claims and are read again.
-
-**2. The check.** `check-clock.js` gets a new fault: an `order` era in which half of the scenes or more name a numbered day or a day and a month. Tried on all groups, this names the three island eras of this book and no other. A second fault: two clocks on one plate without a printed scale for each and a break between them.
-
-**3. The ruler.** `chronicleRuler` in `timeline-layout.js` refuses eras with different clocks, and breaks in the scale. Give it one segment for each run of eras with the same clock. `createScale` in the same file already takes segments with `weight` and `breakAfter`. By the number of scenes the three runs stand about as 3 : 6 : 1. A book with a single clock must come out as it does today, byte for byte. Test both sides of each join for the strokes, the ticks, the playhead and the pick, in all four projections. Three things will break, and should:
-
-- `tests/treasure-island.test.js` expects `order` and “Story order · no time scale”. That was a decision, and it has changed. Keep what the tests say about the book, such as the 137 scenes and their places.
-- `prepareChronicle` shows the register of the two accounts at the foot only if the eras number three more than the pairs. A seventh era would drop it without a word.
-- `axis_title`, `key_labels.ruler`, `note`, `plate.base` and the preset “The island days” still say that widths measure nothing, or point to the old `t`.
-
-**4. The plate.** The rules are in [the form](briefs/forms.md#timeline).
-
-- Days by name under the parts, a hairline at noon, each night one quiet tone through all lanes, and the two other runs plainly marked as order only.
-- The weights of the lanes are typed into the generator, and the officers have the highest lane for scenes in one part of five. The tint on every second lane also cuts through the heading “The two accounts” at the foot. Take it out.
-- `sceneRegister` turns every name on its side and goes down to 2.9 units, which is 8 at a zoom of 2.8. `chronicleNames` already sets a run as a staircase. Use the same for the scenes, and plan a fourth step of depth if day 1 with its 30 scenes needs one. `projectedNames` turns names too.
-- Two layers become possible once there are hours. The tide as it is told: the ebb as the doctor leaves the ship (XVI, XVII) and far out at sunset (XIX), the ebb after dark on day 2 (XXII, XXIII), the wait for the flood and the turn before sunset on day 3 (XXVI, XXVII), the flood that lifted the ship (XXXIII). And the chart from hand to hand, from `chain-flints-treasure-map` in `structures.json`.
-- `museum.js` stops before it looks at the type of a timeline. Hold it to the same smallest size and to “Empty depth”, on what `prepare` returns.
-
-**Done when** noon to sunset has the same length on days 1, 2 and 3; A, B and C each stand on one vertical through both accounts; every name on the island can be read with the head upright; and somebody who has not read the book can say from the plate how long Jim was away from the stockade.
 
 ##### E · Shading in the relief edition
 
@@ -122,7 +80,9 @@ Everything else on the island lies between two of these, in order and at even st
 
 #### What a clean review can still miss
 
-The judges accepted three small mends without changing the scores. These points remain.
+The ninth round returned the timeline to the sources. The rush at the fence and the glimpse into the cabin each took a small part of an hour. Keep the short intervals, the dashed estimates and the lighter strokes between them visible under both accounts. The judges accepted the revision and three small mends. These points remain.
+
+- **Timeline, round 10.** The sortie leader is faint on A1. Chapters II and III crowd one another.
 
 - **Company, round 6.** Below Gray, Silver’s line of command crosses two lines. The bracket beside Hands is far from the short underline beneath “Silver’s men”.
 - **Stockade, round 11.** The wall-head level crosses the eave. The datum near the shore is faint. Two key entries on the print repeat samples on the plate.
