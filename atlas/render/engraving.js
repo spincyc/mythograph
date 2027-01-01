@@ -30,7 +30,12 @@ const AtlasEngraving = ((scene) => {
       if (row.text) {
         if (show.labels === false || (show.titles === false && row.role === "title") ||
             (show.settlements === false && row.role === "place")) continue;
-        plate.text(row.text, row.x, row.y, { ...row, fill: p[row.fill || "ink"], layer: "bg" });
+        // Stroke the glyphs actually being printed at this depth, including
+        // the turns of an oblique name. A hidden label leaves no clearing.
+        const lift = measuredRelief && !shaded && show.terrain !== false &&
+          ["place", "level", "index", "contour"].includes(row.role) && row.fill !== "blue";
+        plate.text(row.text, row.x, row.y, { ...row, fill: p[row.fill || "ink"], layer: "bg",
+          ...(lift ? { halo: p.land, haloW: Math.min(2.6, 0.31 * row.size) } : {}) });
       } else {
         if (show.water === false && row.role === "water") continue;
         if (show.ornaments === false && row.role === "frame") continue;

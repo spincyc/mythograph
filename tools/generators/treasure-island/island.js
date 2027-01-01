@@ -486,7 +486,7 @@ function island() {
   }
 
   const shoreline = coast.map(line => smooth(line, 0.7, true));
-  const terrain = relief(base, { project, reserve, shoreline });
+  const terrain = relief(base, { project, lettering: reserve, shoreline });
   const rivers = terrain.rivers.map((stream) => stream.map(project));
   tool.fill(poly(box(18, 18, 1364, 924)), "water", "water", { opacity: 0.48 });
   tool.fill(coast.map(poly).join(""), "land", "ground");

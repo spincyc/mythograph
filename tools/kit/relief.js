@@ -208,7 +208,7 @@ function seabed({ soundings = [], surveyRadius: radius }, shore) {
  * returns null away from lead casts and their overlapping survey areas.
  * profile(a, b, n) includes both ends as [distance, height] in n intervals.
  */
-function relief(base, { draw = true, project = (p) => p, reserve = [], shoreline } = {}) {
+function relief(base, { draw = true, project = (p) => p, reserve = [], lettering = [], shoreline } = {}) {
   const { coast, verticalPerUnit } = base;
   if (!(verticalPerUnit > 0 && coast?.length)) throw Error("Relief needs coast rings and a positive verticalPerUnit");
   const [l, t, r, b] = bounds(coast.flat()), unit = Math.max(r - l, b - t) / 800;
@@ -224,7 +224,7 @@ function relief(base, { draw = true, project = (p) => p, reserve = [], shoreline
     return Array.from({ length: n + 1 }, (_, i) => [length * i / n, height(...lerp(a, b, i / n))]);
   };
   const model = { height, slope, depth, rivers, profile };
-  model.rows = draw ? engrave(base, model, project, reserve, shoreline) : [];
+  model.rows = draw ? engrave(base, model, project, reserve, lettering, shoreline) : [];
   return model;
 }
 
@@ -465,7 +465,7 @@ function tributaries({ sample }, box, nearest) {
   }));
 }
 
-function engrave(base, model, project, reserve, shoreline) {
+function engrave(base, model, project, reserve, lettering, shoreline) {
   const { coast, peaks = [], interval, isobaths = [], soundings = [], woods = [], marshes = [], seed = 1 } = base;
   if (!(interval > 0)) throw Error("Give the contour interval in height units");
   const rows = [], add = (row) => { if (row.d) rows.push(row); };
@@ -478,7 +478,10 @@ function engrave(base, model, project, reserve, shoreline) {
   const rivers = model.rivers.map((run) => run.map(project));
   const branches = rivers.length ? tributaries(terrain, box, edges(rivers, false)) : [];
   const nearest = rivers.length && edges([...rivers, ...branches], false);
-  const boxes = reserve.slice(), labels = [], levels = [];
+  // A permanent reservation clears all line work. Lettering only controls
+  // placement of contour figures and the breaks in fine lines. Its ink
+  // knocks out the fall lines when that particular name is typeset.
+  const boxes = reserve.concat(lettering), labels = [], levels = [];
   const max = Math.max(0, ...peaks.map((p) => p.height));
   for (let n = 1; n * interval < max; n++) {
     const level = n * interval, lines = terrain.contours(level);
@@ -524,7 +527,7 @@ function engrave(base, model, project, reserve, shoreline) {
   // Stop the pen inside the surveyed edge, allowing for its round cap.
   const lift = (x, y) => under(reserve, x, y) || (nearest && nearest(x, y, 1).d < 0.85) ||
     land(x, y, 1).d < 0.72;
-  rows.push(...hachures(terrain, levels, rise, lift, boxes.slice(reserve.length), seed));
+  rows.push(...hachures(terrain, levels, rise, lift, lettering.length ? [] : boxes.slice(reserve.length), seed));
   for (const { lines, index } of levels) {
     // Closely spaced contours form a grid with the fall lines if both
     // carry full ink. Fade the transverse hairlines as the grade rises.
