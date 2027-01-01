@@ -8890,7 +8890,9 @@ const AtlasTimelineLayout = ((base) => {
       run.weight += geo.events.filter(e => (e.segment || e.era) === c.id).length;
       c.run = run.id;
     }
-    const mixed = runs.length > 1 || geo._mixed;
+    // Event observations need a register below the lanes even on one
+    // continuous clock. A single run adds no break or change of scale.
+    const mixed = runs.length > 1 || geo._mixed || geo.overlays?.some(o => o.event_ids?.length);
     const least = Math.max(...runs.map(r => r.weight)) / 6;
     if (mixed) for (const run of runs) {
       if (!run.label) throw Error(`timeline: no printed measure for ${run.clock}`);
@@ -9182,23 +9184,32 @@ const AtlasTimelineLayout = ((base) => {
     return true;
   }
 
+  // The same chapter can supply many precise page locators. Print its
+  // heading once and keep the exact citation on the scene itself.
+  const chapterRef = e => e?.chapter || e?.locator;
+
   // Give each new chapter a short subject. A meeting cited in two chapters
   // can remain in the current one here and keep both citations under glass.
   function chapterRegister(ink, track, col, events, names, mixed, pairs = []) {
-    const headings = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator &&
-      (!names[e.locator] || names[e.locator] !== names[events[i - 1]?.locator]));
+    const headings = events.filter((e, i) => chapterRef(e) && chapterRef(e) !== chapterRef(events[i - 1]) &&
+      (!names[chapterRef(e)] || names[chapterRef(e)] !== names[chapterRef(events[i - 1])]));
     if (!headings.length) return;
     const depth = { minZoom: 1.6, maxZoom: 2.8 };
     const y = track.yTop, tight = track.yBottom - y <= 110;
     const below = tight && events.length === 1 && events[0]._labelBox;
     // Keep the register inside its part. Wrap long subjects before letting
     // a leader run along the heavy rule, and aim at the nearest letter.
-    for (const size of mixed ? [8.6, 8, 7.4, 7] : [8.6, 8, 7.4]) for (const limit of [Infinity, 3.5 * size]) {
+    for (const size of mixed ? [8.6, 8, 7.4, 7] : [8.6, 8, 7.4]) for (const limit of [Infinity, 3.5 * size, 0]) {
+      // In a dense register keep the chapter numbers even when the
+      // subjects will not fit. Never abbreviate the scene citations.
+      const compact = limit === 0;
+      if (compact && (!headings.every(e => e.chapter) || size !== 7)) continue;
       let drop = 8;
       const pitch = size + 1;
       const words = headings.map((e) => {
-        const subject = !tight && names[e.locator];
-        const refs = setLines(e.locator, Math.max(limit, typeW(e.locator.split(" (")[0], size, { italic: true })), size, { italic: true });
+        const label = chapterRef(e);
+        const subject = !compact && !tight && names[label];
+        const refs = compact ? [label.replace(/^Ch\. /, "")] : setLines(label, Math.max(limit, typeW(label.split(" (")[0], size, { italic: true })), size, { italic: true });
         const lines = subject ? setLines(subject, limit, size) : [];
         const width = Math.max(widest(refs, size, { italic: true }), widest(lines, size));
         return { refs, lines, width: width + 3, position: e.at[0] };
@@ -9206,7 +9217,7 @@ const AtlasTimelineLayout = ((base) => {
       const position = mixed ? balanceCaptions : registerPositions;
       if (!position(words, col.x0 + 0.5, col.x1 - 0.5)) continue;
       if (below) {
-        ink.text("tracks", headings[0].locator, words[0].center, track.yBottom - 8, size, { ...depth, italic: true });
+        ink.text("tracks", chapterRef(headings[0]), words[0].center, track.yBottom - 8, size, { ...depth, italic: true });
         return;
       }
       for (const item of words) {
@@ -9241,8 +9252,8 @@ const AtlasTimelineLayout = ((base) => {
     const room = half - inset - 2;
     const seen = new Set();
     const chapters = events.filter(e => {
-      const first = e.locator && !seen.has(e.locator);
-      seen.add(e.locator);
+      const first = chapterRef(e) && !seen.has(chapterRef(e));
+      seen.add(chapterRef(e));
       return first || e.shortName;
     });
     for (const chapter of [false, true]) {
@@ -9257,7 +9268,7 @@ const AtlasTimelineLayout = ((base) => {
         const fit = (size, vertical, subjects, limit) => {
           const pitch = size * 1.15, width = vertical ? room : limit;
           const run = row.map(e => {
-            const locator = chapter ? e.locator : null;
+            const locator = chapter ? chapterRef(e) : null;
             const heading = names[locator];
             const subject = subjects || !locator
               ? e.shortName || (events.some(other => other.shortName === heading) ? null : heading) : null;
@@ -9444,15 +9455,15 @@ const AtlasTimelineLayout = ((base) => {
   // half-day can need as many steps as a month with the same company.
   function clockNames(row, col, names, remap, depth, size) {
     const seen = new Set(), first = new Set();
-    for (const e of row) if (e.locator && !seen.has(e.locator)) {
-      seen.add(e.locator);
+    for (const e of row) if (chapterRef(e) && !seen.has(chapterRef(e))) {
+      seen.add(chapterRef(e));
       first.add(e);
     }
     const events = row.filter(e => depth > 1 || e.shortName || (depth && first.has(e)));
     if (!events.length) return { extent: 0, entries: [] };
     const fields = e => {
       if (depth === 0) return [[e.shortName, false]];
-      if (depth === 1) return [[e.locator, true], [e.shortName || names[e.locator], false]];
+      if (depth === 1) return [[chapterRef(e), true], [e.shortName || names[chapterRef(e)], false]];
       return [[e.name, false], [depth === 3 && [e.locator, e.sceneLabel].filter(Boolean).join(" · "), true]];
     };
     const plans = [false, true].map(reverse => staircase(events, col, size, fields, reverse)).filter(Boolean);
@@ -9513,7 +9524,7 @@ const AtlasTimelineLayout = ((base) => {
       const size = [12, 7.2, 4, 3.3][level], boxes = [];
       for (const [i, e] of events.entries()) {
         const title = level >= 2 ? e.name : e.shortName ||
-          (level && e.locator !== events[i - 1]?.locator ? names[e.locator] : null);
+          (level && chapterRef(e) !== chapterRef(events[i - 1]) ? names[chapterRef(e)] : null);
         if (!title) continue;
         const detail = level === 3 && [e.locator, e.sceneLabel].filter(Boolean).join(" · ");
         const w = typeW(title, size), width = w + (detail ? size + typeW(detail, size, { italic: true }) : 0);
@@ -9759,8 +9770,8 @@ const AtlasTimelineLayout = ((base) => {
     else drawChronicleRuler(ink, columns, axis, bottom);
     if (reading) {
       const byReading = [...events].sort((a, b) => a.at[1] - b.at[1]);
-      const words = byReading.filter((e, i) => e.locator && e.locator !== byReading[i - 1]?.locator)
-        .map((e) => ({ text: e.locator, position: e.at[1], width: 12 }));
+      const words = byReading.filter((e, i) => chapterRef(e) && chapterRef(e) !== chapterRef(byReading[i - 1]))
+        .map((e) => ({ text: chapterRef(e), position: e.at[1], width: 12 }));
       if (registerPositions(words, top + 2, bottom - 2)) {
         for (const { text, position, center } of words) {
           ink.text("tracks", text, xLeft - 11, center + 3, 11, { anchor: "end", italic: true });

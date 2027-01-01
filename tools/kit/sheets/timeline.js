@@ -217,6 +217,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
       sceneLabel: scene || undefined,
       timeBasis: ruled ? e.time_basis : undefined,
       books: booksOf(e), actors: evActors, readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
+      chapter: ruled ? layout.chapters?.[e.id] : undefined,
       locator: (ruled && sheet.wording?.captions?.[`loc-${e.locator}`]) || e.locator, note: e.note, refs: src.refs(list(e.refs)),
     });
   });
