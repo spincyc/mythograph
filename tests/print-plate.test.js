@@ -105,7 +105,9 @@ test("the ship's key distinguishes the cut from the lighter work beyond it", () 
 test("the shore sample follows the coastline at the printed depth, even with many tiny rocks", () => {
   const [world, plan] = islandSheet();
   assert.equal(penWidths(compose(world, plan, { format: "A3" })).Shore, 0.79);
-  assert.equal(penWidths(compose(world, plan, { format: "A1" })).Shore, 0.54);
+  const { Shore, Level } = penWidths(compose(world, plan, { format: "A1" }));
+  assert.equal(Shore, 0.54);
+  assert.ok(Shore >= 1.8 * Level);
 });
 
 for (const name of ["timeline", "company"]) {

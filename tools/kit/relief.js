@@ -354,8 +354,8 @@ function hachures(model, levels, rise, hidden, figures, seed) {
   const dry = (x, y) => !wet.has(spot(x, y));
   function ink([x, y]) {
     const c = spot(x, y);
-    for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
-      if (i * i + j * j <= 9) wet.add(c + i + 16384 * j);
+    for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) {
+      if (i * i + j * j <= 16) wet.add(c + i + 16384 * j);
     }
   }
   function grade(x, y) {
@@ -554,7 +554,7 @@ function engrave(base, model, project, reserve, lettering, shoreline) {
     // A confluence is a fixed vertex, even in the simplified course.
     const junctions = new Set(branches.map((line) => line.at(-1)));
     add({ role: "water", stroke: "blue", sw: 0.34, opacity: 0.85, minZoom: 2.4,
-      d: broken(branches, hidden, 0.15) });
+      d: broken(branches, (x, y) => under(reserve, x, y), 0.15) });
     for (let i = 0; i < 5; i++) {
       const pieces = [];
       for (const line of rivers) {

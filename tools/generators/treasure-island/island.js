@@ -11,8 +11,12 @@ const base = require("./base/island.json");
 const stockade = require("./base/stockade.json");
 
 const group = "treasure-island";
-const spring = [798, 580], mile = 70, k = mile / base.mileFeet;
+const spring = [816, 654], mile = 80, k = mile / base.mileFeet;
 const project = ([east, south]) => [spring[0] + k * east, spring[1] + k * south];
+// The plotted waypoints and leader bends use the working chart's grid,
+// 70 divisions per mile, with the spring at (798, 580). Carry these
+// points through the same change of scale as the surveyed stations.
+const chartPoint = ([x, y]) => project([(x - 798) * base.mileFeet / 70, (y - 580) * base.mileFeet / 70]);
 const between = (a, b, t) => a.map((v, i) => v + t * (b[i] - v));
 const path = (pts) => "M" + pts.map(([x, y]) => round(x) + " " + round(y)).join("L");
 const poly = (pts) => path(pts) + "Z";
@@ -65,7 +69,7 @@ function margins({ stroke, fill, text, word, view }) {
     ranks.forEach((d, i) => stroke(d, "ink", [0.28, 0.43, 0.63][i], "frame"));
   }
 
-  const cx = 256;
+  const cx = 244;
   const title = (s, y, size, style) => text(s, cx, y, size, { role: "title", ...style });
   title(word("chart-head"), 166, 16, { italic: true, ls: 1 });
   title(view.name.toUpperCase(), 214, 32, { ls: 3.1, weight: 600 });
@@ -142,21 +146,21 @@ function compass({ stroke, fill, text, word }) {
 
 function section({ stroke, fill, text, word }, model) {
   const { a, b, start, end } = cuts[0];
-  const y = 801, x = 258 - dist(a, b) / 2;
+  const y = 867, centre = 305, x = centre - dist(a, b) / 2;
   const profile = model.profile(start, end, 660).map(([s, h]) => [x + k * s, y - k * h]);
   const left = word("profile-a"), right = word("profile-b");
   const caption = (s, xx, yy, size, style) => text(s, xx, yy, size, { role: "key", ...style });
-  caption(word("profile-head").toUpperCase(), 258, y - 90, 13, { ls: 1.3 });
-  caption(word("profile-bearing"), 258, y - 68, 12, { italic: true });
+  caption(word("profile-head").toUpperCase(), centre, y - 90, 13, { ls: 1.3 });
+  caption(word("profile-bearing"), centre, y - 68, 12, { italic: true });
   const baseline = [x, y], last = profile.at(-1);
   const outline = simplify(profile, 0.06);
   fill(poly(outline), "shade", "ground", { opacity: 0.44 });
   stroke(path(outline), "ink", 0.78, "ground");
-  stroke(path([baseline, last]), "ink", 0.4, "level");
+  stroke(path([baseline, last]), "blue", 0.28, "level");
   for (const [s, xx] of [[left, x], [right, last[0]]]) caption(s, xx, y + 16, 12);
-  caption(word("profile-note"), 258, y + 41, 11.7);
+  caption(word("profile-note"), centre, y + 41, 11.7);
   for (let s = 1; s * mile < last[0] - x; s++) {
-    stroke(path([[x + mile * s, y], [x + mile * s, y + 3]]), "ink", 0.34, "level");
+    stroke(path([[x + mile * s, y], [x + mile * s, y + 3]]), "blue", 0.25, "level");
     caption(s + " " + word("profile-mile"), x + mile * s, y + 15, 11);
   }
   const peaks = profile.filter(([, h], i) => y - h > 3 && h === Math.min(...profile.slice(Math.max(i - 35, 0), i + 36).map((p) => p[1])));
@@ -169,7 +173,7 @@ function section({ stroke, fill, text, word }, model) {
   const valley = profile.slice(204, 337).reduce((a, b) => a[1] > b[1] ? a : b);
   caption(word("profile-stream"), valley[0], y - 20, 11, { italic: true, fill: "blue" });
   stroke(path([valley, [valley[0], y - 15]]), "blue", 0.4, "leader");
-  caption(word("profile-way"), 258, y - 45, 7, arm);
+  caption(word("profile-way"), centre, y - 45, 7, arm);
 }
 
 function key({ stroke, fill, text, word }) {
@@ -225,7 +229,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
       const factor = from === 1 ? ratio : from === 6 ? 1 : ratio / 0.68;
       const h = round(size * factor);
       text(s, x, y, h, { place, role: "place", italic: water, rotate: turn, weight: size >= 15 ? 600 : 400,
-        fill: water ? "blue" : "ink", ...(inland.has(place) ? { onLand: true } : {}), ls: spacing * factor, ...lod });
+        fill: water ? "blue" : "ink", onLand: !water || inland.has(place), ls: spacing * factor, ...lod });
     }
     if (leader) {
       fill(dot(px, py, 0.95), "ink", "place", { minZoom: from });
@@ -233,7 +237,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
       const gap = Math.min(0.68, (size * 0.6 + 2) / Math.max(1, Math.abs(tip[1] - py)),
         (s.length * (0.29 * size + spacing / 2) + 3) / Math.max(1, Math.abs(dx)));
       // The line to the cave turns round the 410 ft spot height.
-      const elbow = place === "ben-gunns-cave" ? [[805, 348]] : [];
+      const elbow = place === "ben-gunns-cave" ? [chartPoint([805, 348])] : [];
       stroke(path([positions[place], ...elbow, between(positions[place], tip, 1 - gap)]), "ink", 0.36, "leader", { minZoom: from });
     }
   }
@@ -266,12 +270,12 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
     ["island-marshes", [785, 531]],
   ];
   for (const [id, ...points] of leaders) {
-    stroke(path([positions[id], ...points]), "faint", 0.43, "leader");
+    stroke(path([positions[id], ...points.map(chartPoint)]), "faint", 0.43, "leader");
   }
   name("rum-cove", 94, 4, 15, -7, true);
   name("ben-gunns-cave", 22, 38, 11, -10, false, 1, 0, true);
   name("cape-of-the-woods", -118, 0, 14, -9);
-  name("haulbowline-head", -89, 11, 13, 6);
+  name("haulbowline-head", -85, 7, 13, 6);
   name("yellow-sand-bay", -1, -4, 11, -56, true);
   name("spy-glass-plateau", -5, -23, 13, -9, false, 1, 1.25);
   name("capt-kidds-anchorage", 11, -1, 11.5, 0, true);
@@ -282,7 +286,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("island-marshes", 19, -57, 12, -83, false, 1, 2);
 
   name("final-sand-spit", 19, 13, 6.1, 0, false, 2.4, 0, true);
-  name("west-coast-sea", -56, 31, 12, -7, true, 1, 1.7);
+  name("west-coast-sea", -46, 21, 12, -7, true, 1, 1.7);
   name("north-inlet-narrows", 20, -7, 6.7, -52, true, 2.4);
   name("sand-hill", -22, -3, 7.1, 0, false, 2.4);
   name("black-crag", -23, 0, 7.2, -10, false, 2.4);
@@ -309,15 +313,15 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("stockade-tidal-shore", -15, 11, 2.9, 0, false, 6, 0, true);
   name("knoll", -4, -5, 3, 0, false, 6);
   name("block-house", 10, -15, 3, 0, false, 6, 0, true);
-  name("shore-woods", -22, -1, 2.8, -13, false, 6);
+  name("shore-woods", -1, -5, 2.8, -71, false, 6);
   name("shore-side-thicket", 5, -8, 3, -60, false, 6);
   name("beach-with-the-gigs", 0, 7, 3.1, -21, false, 6);
   name("beach-near-the-stockade", 19, 4, 3, 11, false, 6);
   name("bog", -2, 10, 3.6, -17, false, 6);
   name("marshy-tract", -1, -4, 3.3, -73, false, 6);
 
-  text(word("label-foul"), 802, 757, 7.5, { role: "water", italic: true, fill: "blue", ls: 1.1, ...arm });
-  text(word("label-cliff"), 630, 776, 6.6, { role: "shore", italic: true, ...arm });
+  text(word("label-foul"), ...chartPoint([802, 757]), 7.5, { role: "water", italic: true, fill: "blue", ls: 1.1, ...arm });
+  text(word("label-cliff"), ...chartPoint([630, 776]), 6.6, { role: "shore", italic: true, ...arm });
   for (const [i, p] of base.springs.slice(0, 2).entries()) {
     const [x, y] = project(p);
     text(word("label-spring"), x + (i ? -10 : 9), y - 2, 3.4, { role: "water", onLand: true, italic: true, fill: "blue", ...glass });
@@ -327,11 +331,12 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
     if (profile) continue;
     const [x, y] = project(at);
     fill(dot(x, y, 0.48), "ink", "ground", glass);
-    text(String(height), x + 1, y - 1.4, 3.6, { role: "level", ...glass });
+    text(String(height), x + 1, y - 1.4, 3.6, { role: "level", onLand: true, ...glass });
   }
   // Retain only the clearest offshore casts on the small chart.
   for (const [i, p] of base.soundings.entries()) {
     const [x, y] = project(p);
+    if (x < 42 || x > 1358 || y < 42 || y > 918) continue;
     for (const [j, [lod]] of sizeAt.entries()) {
       if (!j && [8, 9, 10, 11, 12, 13, 14, 34, 40, 44, 45, 46, 51, 52, 53].includes(i)) continue;
       const size = [11.5, 7.5, 4.3][j];
@@ -349,6 +354,9 @@ function waters({ fill, stroke, reserve }) {
   const rnd = dice(base.seed), hidden = (x, y) => reserve.some(([l, t, r, b]) => l <= x && x <= r && t <= y && y <= b);
   for (const [k, chains] of [["shore", base.banks], ["water", base.marshes]]) {
     const fen = k === "water", regions = chains.map((chain) => chain.map(project));
+    // Carry the stipple and its tint to the same curved shoal edge.
+    if (!fen) for (let i = 0; i < regions.length; i++)
+      regions[i] = simplify(smooth(regions[i], 1.5, true), 0.34);
     fill(regions.map(poly).join(""), "deep", k, { opacity: fen ? 0.23 : 0.43 });
     let marks = "", small = "";
     const thin = dice(base.seed + 1);
@@ -368,7 +376,7 @@ function waters({ fill, stroke, reserve }) {
             if (!hidden(x, v) && !hidden(x + w, v)) {
               const dot = "M" + round(x) + " " + round(v) + "h" + (fen ? round(w) : ".1");
               marks += dot;
-              if (!fen && thin(0, 1) < 0.33) small += dot;
+              if (!fen && thin(0, 1) < 0.22) small += dot;
             }
             x += w;
           }
@@ -458,10 +466,10 @@ function island() {
   const positions = stations(view), coast = base.coast.map((r) => r.map(project));
   // The flag appears below a quarter mile ahead (XV, XIX).
   // The boarding is somewhere off the coast beyond the cape (XXIV).
-  positions["final-sand-spit"] = [768.6, 262.3];
-  positions["flag-sighting"] = [798, 566];
-  positions["reach-beyond-the-cape"] = [479, 535];
-  positions["coracle-on-swell"] = [459, 551];
+  positions["final-sand-spit"] = chartPoint([768.6, 262.3]);
+  positions["flag-sighting"] = chartPoint([798, 566]);
+  positions["reach-beyond-the-cape"] = chartPoint([479, 535]);
+  positions["coracle-on-swell"] = chartPoint([459, 551]);
   const scale = { width: 3 * mile, units: "mi", label: view.scale_label };
   const rows = [], labels = [], reserve = [];
   const pen = (target) => ({
@@ -475,9 +483,9 @@ function island() {
   // The chart locates the eastern summit. XIV and XV put the stop in
   // open woods at its foot, just beyond the ford described in XXVII.
   const two = "two-peaked-hill";
-  positions[two] = [797, 389];
-  pen(labels).stroke(path([positions[two], [863, 386], [931, 309]]), "faint", 0.38, "leader", rest);
-  pen(labels).text(tool.word("foot"), 814, 398, 6.8, { place: two, role: "place", ...arm });
+  positions[two] = chartPoint([797, 389]);
+  pen(labels).stroke(path([positions[two], chartPoint([863, 386]), chartPoint([931, 309])]), "faint", 0.38, "leader", rest);
+  pen(labels).text(tool.word("foot"), ...chartPoint([814, 398]), 6.8, { place: two, role: "place", onLand: true, ...arm });
   pen(labels).fill(dot(...positions[two], 0.7), "ink", "place", arm);
   for (const { x, y, size, text, rotate, ls, maxZoom } of labels) {
     if (!text || maxZoom === 2.4) continue;
@@ -488,12 +496,16 @@ function island() {
   }
 
   const shoreline = coast.map(line => smooth(line, 0.7, true));
-  const terrain = relief(base, { project, lettering: reserve, shoreline });
+  // The outer casts remain in the depth model. Terminate their contours
+  // before the frame graduations, on all four sides.
+  const frame = [[0, 0, 1400, 42], [0, 918, 1400, 1200], [0, 0, 42, 960], [1358, 0, 1400, 960]];
+  const terrain = relief(base, { project, reserve: frame, lettering: reserve, shoreline });
   const rivers = terrain.rivers.map((stream) => stream.map(project));
   tool.fill(poly(box(18, 18, 1364, 924)), "water", "water", { opacity: 0.48 });
   tool.fill(coast.map(poly).join(""), "land", "ground");
   waters(tool);
   for (const row of terrain.rows) {
+    if (row.text) row.onLand = true;
     rows.push(row.role === "relief" && row.d ? { ...row, d: relativeMoves(row.d) } : row);
   }
   cliffs(tool);
@@ -513,7 +525,7 @@ function island() {
   compass(tool);
   section(tool, terrain);
   key(tool);
-  return { rows, coast, rivers, positions, project, scale, terrain, base };
+  return { rows, coast, rivers, positions, project, chartPoint, scale, terrain, base };
 }
 
 module.exports = { island, clearRuns };

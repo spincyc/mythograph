@@ -26,7 +26,7 @@ const BOOK_FILE = "books/treasure-island.json";
 
 // The printed crosses can be registered. The reported E.S.E. and by E.
 // does not strike Skeleton Island when laid off from the estimated pine.
-function layers(sheet, { base, project, positions, rows }, marshes) {
+function layers(sheet, { base, project, chartPoint, positions, rows }, marshes) {
   const { clearRuns } = require("./island");
   const labels = rows.filter(r => r.text);
   const pine = positions["foot-of-the-big-pine"];
@@ -71,11 +71,11 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
       kind: "current",
       lines: [
         // Leave the clearing line open, and swing west of the casts and the strait name.
-        { points: [[839, 625], [807, 625], [782, 626], [767, 623]], smooth: true },
-        { points: [[743, 611], [726, 609], [710, 615], [701, 639], [703, 671], [707, 704], [697, 734]], smooth: true },
-        { points: [[555, 706], [539, 674], [511, 636], [490, 598], [478, 565]], smooth: true },
-        { points: [[444, 487], [446, 514], [452, 535], [454, 542]], smooth: true },
-        { points: [[812, 207], [789, 225], [767, 245], [756, 255], [745, 259], [730, 270], [707, 292]], smooth: true },
+        { points: [[839, 625], [807, 625], [782, 626], [767, 623]].map(chartPoint), smooth: true },
+        { points: [[743, 611], [726, 609], [710, 615], [701, 639], [703, 671], [707, 704], [697, 734]].map(chartPoint), smooth: true },
+        { points: [[555, 706], [539, 674], [511, 636], [490, 598], [478, 565]].map(chartPoint), smooth: true },
+        { points: [[444, 487], [446, 514], [452, 535], [454, 542]].map(chartPoint), smooth: true },
+        { points: [[812, 207], [789, 225], [767, 245], [756, 255], [745, 259], [730, 270], [707, 292]].map(chartPoint), smooth: true },
       ],
     },
     "fever-swamps": {
@@ -87,9 +87,9 @@ function layers(sheet, { base, project, positions, rows }, marshes) {
   return sheet.plate.layers.map(({ id, label, note }) => ({ id, label, note, defaultOn: false, ...marks[id] }));
 }
 
-// Waypoints are chart units. These are plausible courses between recorded
+// Waypoints follow the plotting grid of the chart. These are plausible courses between recorded
 // fixes, shared by every voyage through a given channel in either direction.
-function crossings(places, routes, say, positions) {
+function crossings(places, routes, say, { positions, chartPoint }) {
   const track = new Map();
   const key = (a, b) => a + "/" + b;
   function register(a, b, mode, via) {
@@ -101,92 +101,93 @@ function crossings(places, routes, say, positions) {
   const anchorage = "capt-kidds-anchorage", inlet = "north-inlet", cave = "ben-gunns-cave";
   const hollow = "hollow-beneath-the-white-rock", boarding = "coracle-on-swell";
   const plateau = "spy-glass-plateau", sea = "west-coast-sea";
-  const ebb = [[715, 625], [705, 644], [708, 680], [707, 711], [686, 759], [632, 772], [596, 762]];
+  const fix = (x, y) => chartPoint([x, y]);
+  const ebb = [fix(715, 625), fix(705, 644), fix(708, 680), fix(707, 711), fix(686, 759), fix(632, 772), fix(596, 762)];
   // XXIV. Jim misses the pines at close quarters. On the next reach
   // both vessels set south. The unsteered schooner repeatedly falls
   // into the wind. The curves represent the drift, not individual tacks.
-  const west = [[548, 687], [509, 640], [487, 608], [481, 594], [488, 577]];
-  const chase = [[479, 535], [475, 515], [466, 512], [453, 527]];
-  const north = [[436, 530], [450, 482], [477, 450], [508, 404], [518, 330], [508, 241], [511, 160],
-    [509, 109], [541, 78], [613, 51], [708, 49], [789, 68], [845, 144], [838, 191], [820, 221],
-    [790, 229], [769, 245], [760, 261], [752, 275], [734, 285]];
+  const west = [fix(548, 687), fix(509, 640), fix(487, 608), fix(481, 594), fix(488, 577)];
+  const chase = [fix(479, 535), fix(475, 515), fix(466, 512), fix(453, 527)];
+  const north = [fix(436, 530), fix(450, 482), fix(477, 450), fix(508, 404), fix(518, 330), fix(508, 241), fix(511, 160),
+    fix(509, 109), fix(541, 78), fix(613, 51), fix(708, 49), fix(789, 68), fix(845, 144), fix(838, 191), fix(820, 221),
+    fix(790, 229), fix(769, 245), fix(760, 261), fix(752, 275), fix(734, 285)];
   const mouth = "north-inlet-narrows";
-  const east = [[925, 316], [916, 287], [871, 277], [809, 256], [771, 251]];
-  const ferry = [[776, 603], [793, 595]];
+  const east = [fix(925, 316), fix(916, 287), fix(871, 277), fix(809, 256), fix(771, 251)];
+  const ferry = [fix(776, 603), fix(793, 595)];
 
-  sail(anchorage, "stockade", ...ferry, [798, 583]);
+  sail(anchorage, "stockade", ...ferry, fix(798, 583));
   sail(anchorage, "proper-landing-place", ...ferry);
-  sail(anchorage, "second-river-mouth", [737, 599]);
-  sail(anchorage, "shore-side-thicket", [737, 599]);
-  sail(hollow, anchorage, [850, 630], [829, 616], [788, 609]);
-  sail(anchorage, "fairway", [742, 612]);
-  sail(anchorage, sea, [737, 613], [727, 619], ...ebb);
+  sail(anchorage, "second-river-mouth", fix(737, 599));
+  sail(anchorage, "shore-side-thicket", fix(737, 599));
+  sail(hollow, anchorage, fix(850, 630), fix(829, 616), fix(788, 609));
+  sail(anchorage, "fairway", fix(742, 612));
+  sail(anchorage, sea, fix(737, 613), fix(727, 619), ...ebb);
   sail("fairway", sea, ...ebb);
   // The tour covers the chase in one step. Jim’s itinerary also has
   // his first sight of the schooner, before she bears down on him.
   const reach = "reach-beyond-the-cape";
-  sail(sea, reach, ...west, [484, 554]);
+  sail(sea, reach, ...west, fix(484, 554));
   sail(reach, boarding, ...chase.slice(1));
-  sail(sea, boarding, ...west, [484, 554], ...chase);
+  sail(sea, boarding, ...west, fix(484, 554), ...chase);
   // Hands is aboard the schooner. His track reaches the same swell
   // without giving him a stop in the coracle.
-  sail("fairway", inlet, ...ebb, [570, 732], [530, 672], [497, 621], [474, 561],
-    [463, 527], [452, 518], [449, 534], positions[boarding], ...north);
+  sail("fairway", inlet, ...ebb, fix(570, 732), fix(530, 672), fix(497, 621), fix(474, 561),
+    fix(463, 527), fix(452, 518), fix(449, 534), positions[boarding], ...north);
   sail(boarding, inlet, ...north);
   // XXXIII. The schooner floats off her first beach. The gig takes
   // the western strait, clears the foul ground and rounds the east coast.
-  sail("beach-with-the-gigs", mouth, [711, 605], [702, 640], [710, 694], [725, 717], [769, 753],
-    [814, 749], [841, 722], [866, 698], [877, 653], [888, 579], [904, 504], [908, 436], [929, 377], ...east);
-  sail("rum-cove", mouth, [886, 347], [902, 338], [919, 325], ...east);
-  sail(anchorage, "river-mouth", [745, 597]);
-  walk("river-mouth", "camp-among-the-swamps", [753, 567]);
-  walk("stockade", "trees", [798, 580.63]);
+  sail("beach-with-the-gigs", mouth, fix(711, 605), fix(702, 640), fix(710, 694), fix(725, 717), fix(769, 753),
+    fix(814, 749), fix(841, 722), fix(866, 698), fix(877, 653), fix(888, 579), fix(904, 504), fix(908, 436), fix(929, 377), ...east);
+  sail("rum-cove", mouth, fix(886, 347), fix(902, 338), fix(919, 325), ...east);
+  sail(anchorage, "river-mouth", fix(745, 597));
+  walk("river-mouth", "camp-among-the-swamps", fix(753, 567));
+  walk("stockade", "trees", fix(798, 580.63));
 
-  walk("live-oak-thicket", "two-peaked-hill", [765, 473], [772, 430], [786, 405]);
-  walk("two-peaked-hill", "cemetery", [805, 407], [793, 430]);
-  walk("cemetery", "flag-sighting", [805, 482], [799, 518], [796, 547]);
-  walk("flag-sighting", "sandy-spit", [819, 541], [840, 547], [855, 576], [857, 614]);
+  walk("live-oak-thicket", "two-peaked-hill", fix(765, 473), fix(772, 430), fix(786, 405));
+  walk("two-peaked-hill", "cemetery", fix(805, 407), fix(793, 430));
+  walk("cemetery", "flag-sighting", fix(805, 482), fix(799, 518), fix(796, 547));
+  walk("flag-sighting", "sandy-spit", fix(819, 541), fix(840, 547), fix(855, 576), fix(857, 614));
   // XIX. Work back along the inside of the spit, then through
   // the trees between the landing and the southern palisade.
-  walk("sandy-spit", "stockade", [854, 614], [846, 599], [828, 588], [812, 583],
-    [802, 582], [798.5, 581.9], [798, 581.75]);
-  walk("stockade", "east-coast", [827, 563], [844, 560]);
-  walk("east-coast", "spit-lookout", [862, 594], [859, 626]);
-  walk("stockade", hollow, [827, 563], [844, 560], [877, 567], [862, 594], [859, 626], [859, 638]);
+  walk("sandy-spit", "stockade", fix(854, 614), fix(846, 599), fix(828, 588), fix(812, 583),
+    fix(802, 582), fix(798.5, 581.9), fix(798, 581.75));
+  walk("stockade", "east-coast", fix(827, 563), fix(844, 560));
+  walk("east-coast", "spit-lookout", fix(862, 594), fix(859, 626));
+  walk("stockade", hollow, fix(827, 563), fix(844, 560), fix(877, 567), fix(862, 594), fix(859, 626), fix(859, 638));
   // XXVII. Round the spur and ford the stream just below its head,
   // returning close to the meeting place on the east bank.
-  walk(inlet, "north-east-island-woods", [729, 314], [745, 339], [757, 376], [776, 390], [803, 392]);
-  walk("north-east-island-woods", "stockade", [780, 435], [791, 485], [809, 523], [802, 560]);
-  walk("shore-side-thicket", "little-green-dell", [729, 568], [737, 546]);
+  walk(inlet, "north-east-island-woods", fix(729, 314), fix(745, 339), fix(757, 376), fix(776, 390), fix(803, 392));
+  walk("north-east-island-woods", "stockade", fix(780, 435), fix(791, 485), fix(809, 523), fix(802, 560));
+  walk("shore-side-thicket", "little-green-dell", fix(729, 568), fix(737, 546));
   track.set(key("little-green-dell", "stockade-tidal-shore"), { break: say("break-stores") });
   track.set(key("stockade-tidal-shore", "trees"), { break: say("break-truce") });
-  walk("second-river-mouth", "camp-among-the-swamps", [745, 564]);
-  walk("second-river-mouth", "foot-of-the-big-pine", [715, 573]);
-  walk("foot-of-the-big-pine", plateau, [677, 562]);
-  walk(plateau, "beach-with-the-gigs", [676, 564], [703, 575]);
-  walk("rum-cove", cave, [844, 349]);
-  walk(cave, "stockade", [820, 415], [808, 483], [811, 545]);
-  walk(cave, "excavation", [765, 403], [734, 470], [686, 507]);
+  walk("second-river-mouth", "camp-among-the-swamps", fix(745, 564));
+  walk("second-river-mouth", "foot-of-the-big-pine", fix(715, 573));
+  walk("foot-of-the-big-pine", plateau, fix(677, 562));
+  walk(plateau, "beach-with-the-gigs", fix(676, 564), fix(703, 575));
+  walk("rum-cove", cave, fix(844, 349));
+  walk(cave, "stockade", fix(820, 415), fix(808, 483), fix(811, 545));
+  walk(cave, "excavation", fix(765, 403), fix(734, 470), fix(686, 507));
   track.set(key("excavation", "final-sand-spit"), { break: say("break-flight") });
   track.set(key("two-peaked-hill", "camp-among-the-swamps"), { break: say("break-livesey") });
   track.set(key("flag-sighting", cave), { break: say("break-gunn") });
   track.set(key("trees", anchorage), { break: say("break-silver") });
 
-  walk("shore-side-thicket", "marshy-tract", [726, 574]);
-  walk("marshy-tract", "live-oak-thicket", [738, 546], [739, 535]);
-  walk("stockade", "two-peaked-hill", [801, 542], [808, 486], [803, 425]);
-  walk("spit-lookout", hollow, [859, 644]);
+  walk("shore-side-thicket", "marshy-tract", fix(726, 574));
+  walk("marshy-tract", "live-oak-thicket", fix(738, 546), fix(739, 535));
+  walk("stockade", "two-peaked-hill", fix(801, 542), fix(808, 486), fix(803, 425));
+  walk("spit-lookout", hollow, fix(859, 644));
   // XXXII. From the halt the last stretch runs nearly north-west.
   // Share this course with the tour that passes the halt without a stop.
   const tree = "third-tall-tree";
   const fall = positions[plateau].map((v, i) => (v + positions[tree][i]) / 2);
   walk(plateau, tree, fall);
   walk("excavation", plateau, fall);
-  walk("stockade", "camp-among-the-swamps", [782, 561]);
-  walk("foot-of-the-big-pine", tree, [677, 562], positions[plateau], fall);
-  walk("proper-landing-place", "stockade", [798, 582]);
-  walk("stockade-tidal-shore", "stockade", [798, 582]);
-  walk("third-tall-tree", "excavation", [643.53, 544.67]);
+  walk("stockade", "camp-among-the-swamps", fix(782, 561));
+  walk("foot-of-the-big-pine", tree, fix(677, 562), positions[plateau], fall);
+  walk("proper-landing-place", "stockade", fix(798, 582));
+  walk("stockade-tidal-shore", "stockade", fix(798, 582));
+  walk("third-tall-tree", "excavation", fix(643.53, 544.67));
 
   const passages = [], used = new Set();
   for (const { stops } of routes) {
@@ -721,7 +722,7 @@ function buildSpec() {
     });
   }
 
-  const passages = crossings(places, book.routes, say, chart.positions);
+  const passages = crossings(places, book.routes, say, chart);
   return {
     id: sheet.sheet_id,
     name: curly(sheet.name),

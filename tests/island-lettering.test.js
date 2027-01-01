@@ -43,3 +43,68 @@ test("inland water names and the cave clear streams as well as hachures", () => 
     assert.ok(labels.every(cmd => cmd.halo === palette(c).land && cmd.haloW > 0), text);
   }
 });
+
+test("the main island fills four fifths of the chart inside the neatline", () => {
+  const ys = world.land.coast[0].map(p => p[1]);
+  const frame = engraving.find(r => r.role === "frame" && r.d.endsWith("Z"));
+  const border = strokes(frame.d)[0].map(p => p[1]);
+  const height = Math.max(...border) - Math.min(...border);
+  assert.ok((Math.max(...ys) - Math.min(...ys)) / height >= 0.8);
+  assert.ok(Math.min(...ys) >= Math.min(...border) + 16);
+  assert.ok(Math.max(...ys) <= Math.max(...border) - 16);
+  assert.equal(world.geography.scale.width, 3 * measuredRelief.scale * 5280);
+});
+
+test("the shore woods name sits over woods at sixfold enlargement", () => {
+  const woods = engraving.filter(r => r.role === "cover" && r.fill && visible(r, 6)).flatMap(r => strokes(r.d));
+  const name = engraving.find(r => r.place === "shore-woods" && visible(r, 6));
+  const inside = (x, y) => woods.some(ring => ring.reduce((inRing, [u, v], i) => {
+    const [a, b] = ring.at(i - 1);
+    return (v > y) !== (b > y) && x < (a - u) * (y - v) / (b - v) + u ? !inRing : inRing;
+  }, false));
+  assert.ok(inside(name.x, name.y - name.size * 0.35));
+});
+
+test("the sea level line is a lighter pen than the mapped shore at print depth", () => {
+  const datum = engraving.find(r => r.role === "level" && r.stroke && visible(r, 2.4));
+  // Compare every closed shoreline. The chains of open, short cliff
+  // strokes have a longer path string than the outline of the island.
+  const shores = engraving.filter(r => r.role === "shore" && r.stroke === "ink" &&
+    visible(r, 2.4) && r.d.endsWith("Z"));
+  assert.equal(shores.length, world.land.coast.length);
+  for (const coast of shores) assert.ok(coast.sw >= 1.8 * datum.sw);
+});
+
+test("each feeder reaches a joint on the printed channel at both close depths", () => {
+  const streams = engraving.filter(r => r.role === "water" && r.stroke === "blue");
+  const feeders = streams.filter(r => r.sw === 0.34 && r.opacity === 0.85).flatMap(r => strokes(r.d));
+  assert.ok(feeders.length > 0);
+  for (const zoom of [2.4, 6]) {
+    const channels = streams.filter(r => visible(r, zoom) && (r.maxZoom === 6 || r.minZoom === 6))
+      .flatMap(r => strokes(r.d)).flat();
+    for (const line of feeders) {
+      const [x, y] = line.at(-1);
+      assert.ok(channels.some(([u, v]) => Math.hypot(x - u, y - v) < 0.15), "loose end at " + x + ", " + y);
+    }
+  }
+});
+
+test("the larger survey prints every sounding in the field and clips isobaths to the field", () => {
+  const base = require("../tools/generators/treasure-island/base/island.json");
+  const { origin, scale } = measuredRelief;
+  const inFrame = ([x, y]) => x >= 42 && x <= 1358 && y >= 42 && y <= 918;
+  const casts = base.soundings.filter(p => inFrame(origin.map((v, i) => v + scale * p[i])));
+  const figures = engraving.filter(r => r.role === "sounding" && visible(r, 6));
+  assert.equal(figures.length, casts.length);
+  assert.ok(figures.every(r => inFrame([r.x, r.y])));
+  const contours = engraving.filter(r => r.role === "water" && r.dash).flatMap(r => strokes(r.d));
+  assert.ok(contours.length && contours.flat().every(inFrame));
+});
+
+test("the section clears the border graduations and the printed casts", () => {
+  const datum = engraving.find(r => r.role === "level" && r.stroke);
+  const [[left, y], [right]] = strokes(datum.d)[0];
+  assert.ok(left > 42 && right - left > 5 * world.geography.scale.width / 3);
+  for (const cast of engraving.filter(r => r.role === "sounding"))
+    assert.ok(cast.x < left - 8 || cast.x > right + 8 || Math.abs(cast.y - y) > 8);
+});
