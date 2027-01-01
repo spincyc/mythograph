@@ -32,3 +32,14 @@ test("both painters clear the actual letters of each inscription only while it i
     assert.ok(hidden.cmds.every(cmd => !cmd.halo));
   }
 });
+
+test("inland water names and the cave clear streams as well as hachures", () => {
+  for (const c of Object.values(world.styles)) for (const [text, zoomRatio, n] of [
+    ["Second river", 2.4, 1], ["Spring", 6, 2], ["Ben Gunn’s Cave", 1, 1],
+  ]) {
+    const labels = build(c, engraving, { zoomRatio }, measuredRelief).cmds
+      .filter(cmd => cmd.op === "text" && cmd.text === text);
+    assert.equal(labels.length, n);
+    assert.ok(labels.every(cmd => cmd.halo === palette(c).land && cmd.haloW > 0), text);
+  }
+});

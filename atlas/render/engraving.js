@@ -32,8 +32,8 @@ const AtlasEngraving = ((scene) => {
             (show.settlements === false && row.role === "place")) continue;
         // Stroke the glyphs actually being printed at this depth, including
         // the turns of an oblique name. A hidden label leaves no clearing.
-        const lift = measuredRelief && !shaded && show.terrain !== false &&
-          ["place", "level", "index", "contour"].includes(row.role) && row.fill !== "blue";
+        const lift = measuredRelief && (row.onLand ||
+          (["place", "level", "index", "contour"].includes(row.role) && row.fill !== "blue"));
         plate.text(row.text, row.x, row.y, { ...row, fill: p[row.fill || "ink"], layer: "bg",
           ...(lift ? { halo: p.land, haloW: Math.min(2.6, 0.31 * row.size) } : {}) });
       } else {

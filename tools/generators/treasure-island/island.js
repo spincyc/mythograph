@@ -214,6 +214,8 @@ function key({ stroke, fill, text, word }) {
 // names can use a shorter reach of shore. The last column tips the type
 // along that reach. Only the label moves, never the point.
 function letter({ positions, src, word, text, stroke, fill, reserve }) {
+  // These names are in water blue but sit on the bank or the hillside.
+  const inland = new Set(["river-mouth", "second-river-mouth", "eastern-watercourse"]);
   const sizeAt = [[rest, 1], [{ ...arm, maxZoom: 6 }, 0.68], [glass, 0.5]];
   function name(place, dx, dy, size, turn = 0, water = false, from = 1, spacing = 0, leader = false) {
     const s = word("label-" + place) || src.byId.places.get(place).name.replaceAll("'", "’");
@@ -223,7 +225,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
       const factor = from === 1 ? ratio : from === 6 ? 1 : ratio / 0.68;
       const h = round(size * factor);
       text(s, x, y, h, { place, role: "place", italic: water, rotate: turn, weight: size >= 15 ? 600 : 400,
-        fill: water ? "blue" : "ink", ls: spacing * factor, ...lod });
+        fill: water ? "blue" : "ink", ...(inland.has(place) ? { onLand: true } : {}), ls: spacing * factor, ...lod });
     }
     if (leader) {
       fill(dot(px, py, 0.95), "ink", "place", { minZoom: from });
@@ -267,7 +269,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
     stroke(path([positions[id], ...points]), "faint", 0.43, "leader");
   }
   name("rum-cove", 94, 4, 15, -7, true);
-  name("ben-gunns-cave", 15, 38, 11, -10, false, 1, 0, true);
+  name("ben-gunns-cave", 22, 38, 11, -10, false, 1, 0, true);
   name("cape-of-the-woods", -118, 0, 14, -9);
   name("haulbowline-head", -89, 11, 13, 6);
   name("yellow-sand-bay", -1, -4, 11, -56, true);
@@ -318,7 +320,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   text(word("label-cliff"), 630, 776, 6.6, { role: "shore", italic: true, ...arm });
   for (const [i, p] of base.springs.slice(0, 2).entries()) {
     const [x, y] = project(p);
-    text(word("label-spring"), x + (i ? -10 : 9), y - 2, 3.4, { role: "water", italic: true, fill: "blue", ...glass });
+    text(word("label-spring"), x + (i ? -10 : 9), y - 2, 3.4, { role: "water", onLand: true, italic: true, fill: "blue", ...glass });
     stroke(poly(ring(x, y, 1.1)), "blue", 0.41, "water", glass);
   }
   for (const { at, height, profile } of base.peaks) {
