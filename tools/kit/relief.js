@@ -194,6 +194,41 @@ function seabed({ soundings = [], surveyRadius: radius }, shore) {
   };
 }
 
+// A regular survey in base coordinates. The origin is the north-west sample,
+// not the corner of a cell. Columns run east and rows south. Elevations share
+// one datum with depths, so interpolate the signed values before splitting
+// them. Keep the grid out of reader data and decode it only once per model.
+function surveyGrid({ width, height, origin, step, zlibInt16LE }) {
+  const pair = (a) => Array.isArray(a) && a.length === 2 && a.every(Number.isFinite);
+  if (![width, height].every(n => Number.isInteger(n) && n > 1) ||
+      !pair(origin) || !pair(step) || step.some(d => d <= 0))
+    throw Error("A relief grid needs dimensions, a sample origin and positive east and south steps");
+  const bytes = 2 * width * height;
+  const data = require("node:zlib").inflateSync(Buffer.from(zlibInt16LE, "base64"), { maxOutputLength: bytes });
+  if (data.length !== bytes) throw Error("Relief grid length disagrees with its dimensions");
+  const z = new Int16Array(width * height);
+  let maximum = 0;
+  for (let k = 0; k < z.length; k++) {
+    z[k] = data.readInt16LE(k * 2);
+    maximum = Math.max(maximum, z[k]);
+  }
+  const at = (x, y) => {
+    const u = (x - origin[0]) / step[0], v = (y - origin[1]) / step[1];
+    if (u < 0 || v < 0 || u > width - 1 || v > height - 1) return null;
+    const i = Math.min(width - 2, Math.floor(u)), j = Math.min(height - 2, Math.floor(v));
+    const k = j * width + i;
+    return mix(mix(z[k], z[k + 1], u - i), mix(z[k + width], z[k + width + 1], u - i), v - j);
+  };
+  return {
+    maximum,
+    height: (x, y) => Math.max(0, at(x, y) ?? 0),
+    depth(x, y) {
+      const h = at(x, y);
+      return h < 0 ? -h : null;
+    },
+  };
+}
+
 /**
  * Base coordinates run east and south. Each peak gives at, height, radii
  * and optionally clockwise angle, flat (summit fraction), lean (foot
@@ -213,9 +248,11 @@ function relief(base, { draw = true, project = (p) => p, reserve = [], lettering
   if (!(verticalPerUnit > 0 && coast?.length)) throw Error("Relief needs coast rings and a positive verticalPerUnit");
   const [l, t, r, b] = bounds(coast.flat()), unit = Math.max(r - l, b - t) / 800;
   if (!(unit > 0)) throw Error("Relief needs a coast with nonzero extent");
-  const shore = edges(coast), raw = uplands(base, shore, unit), depth = seabed(base, shore);
-  const { courses: rivers, carve } = drainage(base, shore, raw, unit);
-  const height = (x, y) => carve(x, y, raw(x, y, shore(x, y).d));
+  const survey = base.grid && surveyGrid(base.grid), shore = !survey && edges(coast);
+  const raw = !survey && uplands(base, shore, unit);
+  const depth = survey ? survey.depth : seabed(base, shore);
+  const { courses: rivers, carve } = survey ? { courses: base.rivers || [] } : drainage(base, shore, raw, unit);
+  const height = survey ? survey.height : (x, y) => carve(x, y, raw(x, y, shore(x, y).d));
   const slope = (x, y, step = unit / 10) => Math.hypot(height(x + step, y) - height(x - step, y),
     height(x, y + step) - height(x, y - step)) / (2 * step * verticalPerUnit);
   const profile = (a, b, n = 100) => {
@@ -224,7 +261,7 @@ function relief(base, { draw = true, project = (p) => p, reserve = [], lettering
     return Array.from({ length: n + 1 }, (_, i) => [length * i / n, height(...lerp(a, b, i / n))]);
   };
   const model = { height, slope, depth, rivers, profile };
-  model.rows = draw ? engrave(base, model, project, reserve, lettering, shoreline) : [];
+  model.rows = draw ? engrave(base, model, project, reserve, lettering, shoreline, survey?.maximum) : [];
   return model;
 }
 
@@ -465,7 +502,7 @@ function tributaries({ sample }, box, nearest) {
   }));
 }
 
-function engrave(base, model, project, reserve, lettering, shoreline) {
+function engrave(base, model, project, reserve, lettering, shoreline, surveyedMax) {
   const { coast, peaks = [], interval, isobaths = [], soundings = [], woods = [], marshes = [], seed = 1 } = base;
   if (!(interval > 0)) throw Error("Give the contour interval in height units");
   const rows = [], add = (row) => { if (row.d) rows.push(row); };
@@ -476,13 +513,13 @@ function engrave(base, model, project, reserve, lettering, shoreline) {
   const rise = base.verticalPerUnit / k;
   const terrain = field(box, 0.95, (x, y) => model.height((x - ox) / k, (y - oy) / k));
   const rivers = model.rivers.map((run) => run.map(project));
-  const branches = rivers.length ? tributaries(terrain, box, edges(rivers, false)) : [];
+  const branches = rivers.length && !base.grid ? tributaries(terrain, box, edges(rivers, false)) : [];
   const nearest = rivers.length && edges([...rivers, ...branches], false);
   // A permanent reservation clears all line work. Lettering only controls
   // placement of contour figures and the breaks in fine lines. Its ink
   // knocks out the fall lines when that particular name is typeset.
   const boxes = reserve.concat(lettering), labels = [], levels = [];
-  const max = Math.max(0, ...peaks.map((p) => p.height));
+  const max = surveyedMax ?? Math.max(0, ...peaks.map((p) => p.height));
   for (let n = 1; n * interval < max; n++) {
     const level = n * interval, lines = terrain.contours(level);
     levels.push({ index: !(n % 5), lines });
@@ -608,4 +645,4 @@ function hillshade(base, { origin: [ox, oy], scale }, width, height) {
   return pixels;
 }
 
-module.exports = { relief, hillshade, shade };
+module.exports = { relief, hillshade, shade, field };
