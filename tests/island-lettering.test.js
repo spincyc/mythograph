@@ -108,3 +108,35 @@ test("the section clears the border graduations and the printed casts", () => {
   for (const cast of engraving.filter(r => r.role === "sounding"))
     assert.ok(cast.x < left - 8 || cast.x > right + 8 || Math.abs(cast.y - y) > 8);
 });
+
+test("all soundings clear the compass and its numbered rim at every depth", () => {
+  const marks = engraving.filter(r => r.role === "scale" && r.text);
+  const west = marks.find(r => r.text === "W"), east = marks.find(r => r.text === "E");
+  const north = marks.find(r => r.text === "N"), south = marks.find(r => r.text === "S");
+  const x = (west.x + east.x) / 2, y = (north.y + south.y) / 2 - north.size * 0.3;
+  const radius = (east.x - west.x) / 2 + east.size / 2;
+  for (const cast of engraving.filter(r => r.role === "sounding")) {
+    const distance = Math.hypot(cast.x - x, cast.y - cast.size * 0.34 - y);
+    assert.ok(distance > radius + cast.size / 2, "cast " + cast.text + " inside the compass at " + cast.x + ", " + cast.y);
+  }
+});
+
+test("the italic water names clear the figures of depth in the approaches", () => {
+  const { typeWidth } = require("../tools/type");
+  for (const zoom of [1, 2.4, 6]) {
+    const labels = engraving.filter(r => r.text && visible(r, zoom));
+    const casts = labels.filter(r => r.role === "sounding");
+    for (const name of labels.filter(r => r.role === "place" && r.fill === "blue" && !r.onLand)) {
+      const half = typeWidth(name.text, name.size, true, name.ls) / 2;
+      const angle = (name.rotate || 0) * Math.PI / 180;
+      for (const cast of casts) {
+        const dx = cast.x - name.x, dy = cast.y - cast.size * 0.34 - name.y;
+        const across = dx * Math.cos(angle) + dy * Math.sin(angle);
+        const down = dy * Math.cos(angle) - dx * Math.sin(angle);
+        const gap = Math.hypot(Math.max(0, Math.abs(across) - half),
+          Math.max(0, down - name.size * 0.15, -down - name.size * 0.7));
+        assert.ok(gap > cast.size * 0.5, name.text + " touches " + cast.text + " at " + zoom);
+      }
+    }
+  }
+});

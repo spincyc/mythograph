@@ -105,7 +105,7 @@ function margins({ stroke, fill, text, word, view }) {
 }
 
 function compass({ stroke, fill, text, word }) {
-  const x = 1159, y = 249;
+  const x = 1159, y = 207;
   const at = (d, r) => [x + Math.sin(angle(d)) * r, y - Math.cos(angle(d)) * r];
   const rim = (r) => poly(ring(x, y, r, r, 144));
   stroke(rim(65) + rim(58), "ink", 0.5, "scale");
@@ -258,7 +258,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   summit("spy-glass-hill", -126, 7, 17, 0, 1.1);
   summit("mizzenmast-hill", -211, -2, 15, -5, 0.6);
   summit("two-peaked-hill", 156, -6, 13.4, 0);
-  name("north-inlet", 70, -122, 20, -49, true, 1, 1.4);
+  name("north-inlet", 70, -134, 20, -49, true, 1, 1.4);
   const leaders = [
     ["west-coast-sea", [552, 751]],
     ["north-inlet", [753, 268], [761, 235], [767, 225]],
