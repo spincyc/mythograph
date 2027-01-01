@@ -64,6 +64,8 @@ When a measured clock mixes observations and estimates, give each event on it a 
 | `estimated` | A clue such as sunset gives a time once the length of daylight has been estimated. |
 | `interpolated` | The scene falls between two such observations. Space successive instants evenly and count two accounts of the same instant once. |
 
+A short interval can be a cue as well. In chapter XXI of *Treasure Island*, one of the attackers is still astride the fence when the fighting ends. Estimate the end of that rush before spacing its incidents. The following hours include the dressing of wounds and the meal. A dashed stroke marks an estimate. Lighter strokes between estimates give the order of the scenes, and their spacing alone cannot tell how long a scene took. Keep these differences visible when the accounts are switched on.
+
 For an observation in a timeline layer, `plate.layers[].event_ids` gives the events in order. The labels in `wording.tide_labels` and `wording.chart_labels` are keyed by event id. When someone recalls a transfer, name the recollection at that point on the ruler. In the inn Bones tells Jim about Flint’s gift in Savannah.
 
 ### Stops, legs and milestones

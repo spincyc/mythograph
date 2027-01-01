@@ -105,3 +105,27 @@ test("The tide follows observations and Flint’s chart follows its four changes
     assert.ok(view.plate.sets.some(s => s.layer_ids.includes(id)));
   }
 });
+
+test("a rush, a glimpse and a fall stay brief beside an hour of waiting", () => {
+  const gap = (a, b) => scene(b).t - scene(a).t;
+  for (const [from, to] of [
+    ["opening-volley", "aftermath-joyce"],  // XXI, still astride the fence
+    ["overhearing-cabin", "peeking-into"],  // XXIII, alongside as the ship swings
+    ["hands-charges", "hands-sinks-dead"], // XXVI–XXVII, the dirk and the fall
+    ["gold-fever", "mutiny-at-the-empty"],  // XXXII, a short exchange before the shots
+  ]) assert.ok(gap(from, to) > 0 && gap(from, to) <= 0.25, from);
+  assert.ok(gap("peeking-into", "watchmen-wake") >= 2);
+  assert.ok(gap("aftermath-joyce", "doctor-tends") > 3);
+  assert.match(view.key_labels.interpolated, /order.*no duration/);
+  assert.match(view.key_labels.daylight, /dashed.*estimat/i);
+});
+
+test("Jim’s two estimates bound his absence, and the short walk to the pit stays near midday", () => {
+  for (const prefix of ["narrator-arms", "sneaking-into-stockade"])
+    assert.equal(scene(prefix).time_basis, "estimated");
+  const skeleton = scene("fragrant-climb").t;
+  const pit = scene("gold-fever").t;
+  assert.ok(skeleton < 484 && pit > 484 && pit - skeleton < 1);
+  assert.ok(scene("heading-off").t - pit < 1);
+  assert.ok(scene("aftermath-joyce").t - scene("opening-volley").t < 0.15);
+});
