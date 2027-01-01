@@ -97,7 +97,7 @@ function discoverMaps(specFile = defaultSpec, { stage } = {}) {
   return found.map((item) => item.ref);
 }
 const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
-function book(source, at, title, places, chart, companion) {
+function book(source, at, title, places, chart, companion, overlays) {
   record(source, at, ["title", "series", "unit", "limits", "sources", "routes"]);
   if (source.unit !== undefined)
     expect(["book", "part", "season", "overview"].includes(source.unit), at + ".unit", "unknown catalogue unit");
@@ -112,7 +112,7 @@ function book(source, at, title, places, chart, companion) {
   const optional = companion && ["diagram", "genealogy"].includes(chart);
   b.routes = list(source.routes, at + ".routes", optional ? 0 : 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
-    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits", "major", "tint", "entity_id"]);
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits", "major", "tint", "entity_id", "layer_ids"]);
     const name = string(route.name, loc + ".name");
     const stops = list(route.stops, loc + ".stops", 1);
     for (const [j, k] of stops.entries()) {
@@ -136,6 +136,12 @@ function book(source, at, title, places, chart, companion) {
     const entry = {
       name,
       stops,
+      ...(route.layer_ids === undefined ? {} : {
+        layer_ids: unique(list(route.layer_ids, loc + ".layer_ids", 1).map(id => {
+          expect(overlays?.some(layer => layer.id === id), loc + ".layer_ids", "unknown journey layer " + id);
+          return id;
+        }), loc + ".layer_ids"),
+      }),
       ...(route.major === undefined ? {} : { major: boolean(route.major, loc + ".major") }),
       ...(route.tint === undefined ? {} : { tint: color(route.tint, loc + ".tint") }),
       note: route.note === undefined ? "" : string(route.note, loc + ".note"),
@@ -272,7 +278,7 @@ function compileMap(input, at, owner, engine, options = {}) {
   if (input.standard) shape.geography.standard = input.standard;
   const books = list(input.books ?? [], at + ".books").map((value, i) => {
     const [b, loc] = document(owner, value, at + ".books[" + i + "]");
-    return book(b, loc, title, shape.places, shape.geography.chart, companion);
+    return book(b, loc, title, shape.places, shape.geography.chart, companion, shape.geography.overlays);
   });
   unique(
     books.map((b) => JSON.stringify([b.series, b.title])),

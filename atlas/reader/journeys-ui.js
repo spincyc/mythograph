@@ -174,6 +174,7 @@
         refs: single ? apps[0].route.refs || [] : [],
         ...(tint ? { tint } : {}),
         ...(apps.some(a => a.route.entity_id) ? { entity_id: [...new Set(apps.flatMap(a => a.route.entity_id || []))] } : {}),
+        ...(apps.some(a => a.route.layer_ids) ? { layer_ids: [...new Set(apps.flatMap(a => a.route.layer_ids || []))] } : {}),
         ...(apps.some(a => a.route.major) ? { major: true } : {}),
         ...(hasMembers ? { members: [...memberSet] } : {}),
         ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
@@ -529,11 +530,11 @@
       MR.renderDisplayMenu?.();
       return;
     }
-    refresh();
+    refresh(opts);
   }
 
-  function setBook(next) {
-    setBooks(next ? [next] : []);
+  function setBook(next, opts) {
+    setBooks(next ? [next] : [], opts);
   }
 
   function renderFollow() {
@@ -586,23 +587,29 @@
 
   // Open the journeys an address names. Without a volume, take every volume
   // that has the first of them.
-  function openJourneys(books, { journey, at } = {}) {
+  function openJourneys(books, { journey, at, overlays, ov, set } = {}) {
     const wanted = String(journey || "").split(",").filter(Boolean);
     const chosen = books.length ? books : MR.data.books.filter((b) => b.unit !== "overview" && MR.routeFor(b.routes, wanted[0]));
     MR.routes = [];
     MR.previousName = "";
-    setBooks(chosen);
+    const keepLayers = Boolean(overlays || ov || set);
+    setBooks(chosen, { keepLayers });
     const found = wanted.map((slug) => MR.routeFor(MR.mergedCatalog?.routes || [], slug)).filter(Boolean).slice(0, MR.MAX_ROUTES);
     if (!found.length) return;
     MR.routes = [...new Set(found)].map((r) => ({ ...r }));
     MR.activeRoute = 0;
-    refresh();
+    refresh({ keepLayers });
     const stop = MR.stopFrom(MR.routes[0], at);
     if (stop >= 0) showStop(stop, true);
   }
 
-  function refresh() {
+  function refresh({ keepLayers } = {}) {
     stopPlayback();
+    if (MR.syncJourneyLayers?.(MR.data, MR.routes, keepLayers)) {
+      MR.renderPrimaryOverlayBar?.();
+      MR.clearPlateCache?.();
+      MR.sharpBox = null;
+    }
     MR.current = -1;
     if (MR.activeRoute >= MR.routes.length) MR.activeRoute = 0;
     MR.lastJourneyKey = "";
@@ -816,7 +823,9 @@
       // A visit may open a passage above the controls. Fit after it has its final height.
       progress();
       if (!MR.playTimer) MR.a11y?.stop(route.stops[index], route, index);
-      if (panCamera) {
+      if (panCamera && index === 0 && route.layer_ids?.length) {
+        MR.fit(MR.frame, false);
+      } else if (panCamera) {
         const pt = trips.position(MR.data, route.stops[index]);
         if (index === 0 || interrupted || reverseBreak || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
           MR.fit(MR.clampBoxToWorldAndPanel(MR.roomyBox([pt[0] - 95, pt[1] - 64, 190, 128], pt), pt), !interrupted && !reverseBreak);

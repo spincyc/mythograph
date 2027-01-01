@@ -872,10 +872,38 @@ var _MR = (() => {
   // Keep the name on the selection, outside the layer ids sent to the painters.
   // Replacing or forgetting the selection also forgets its name.
   const layerSets = new WeakMap();
+  // A tour can borrow a layer. Turn off only what the tour itself turned on.
+  const journeyLayers = new WeakMap();
+  MR.syncJourneyLayers = function syncJourneyLayers(sheet, routes, keepLayers = false) {
+    const wanted = new Set(routes.flatMap(route => route.layer_ids || []));
+    const previous = journeyLayers.get(MR.activeOverlaysBySheet.get(sheet?.id));
+    if (!previous && !wanted.size) return false;
+    const state = MR.activeOverlaysFor(sheet);
+    const borrowed = new Set();
+    let changed = false;
+    for (const id of previous?.borrowed || []) {
+      if (wanted.has(id)) borrowed.add(id);
+      else if (state[id] && !keepLayers) {
+        state[id] = false;
+        changed = true;
+      }
+    }
+    for (const id of wanted) {
+      if (keepLayers || previous?.wanted.has(id) || state[id]) continue;
+      borrowed.add(id);
+      state[id] = true;
+      changed = true;
+    }
+    if (wanted.size) journeyLayers.set(state, { wanted, borrowed });
+    else journeyLayers.delete(state);
+    if (changed) layerSets.delete(state);
+    return changed;
+  };
   MR.activeLayerSet = (sheet = MR.data) => layerSets.get(MR.activeOverlaysBySheet.get(sheet?.id));
 
   MR.applyLayerSet = function applyLayerSet(sheet, set) {
     const state = MR.activeOverlaysFor(sheet);
+    journeyLayers.get(state)?.borrowed.clear();
     for (const layer of sheet.geography.overlays) state[layer.id] = !!set?.layer_ids.includes(layer.id);
     if (set) layerSets.set(state, set);
     else layerSets.delete(state);
@@ -909,7 +937,7 @@ var _MR = (() => {
       if (curOn !== defOn) differs = true;
       if (curOn) activeIds.push(ov.id);
     }
-    if (!differs) return "";
+    if (!differs && !journeyLayers.get(state)?.wanted.size) return "";
     return activeIds.length ? activeIds.join(",") : "none";
   };
 

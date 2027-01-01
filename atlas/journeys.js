@@ -257,6 +257,15 @@ const Journeys = ((map, labelsMod) => {
     return branches;
   }
 
+  function journeyLayers(data, routes) {
+    return (data.geography.overlays || []).filter(layer => routes.some(route => route.layer_ids?.includes(layer.id)));
+  }
+
+  function journeyMarkers(data, routes, active, zoom) {
+    return journeyLayers(data, routes).filter(layer => active?.[layer.id])
+      .flatMap(layer => layer.markers || []).filter(marker => (marker.minZoom || 1) <= zoom);
+  }
+
   function bounds(data, routes) {
     if (!routes.length) return world;
     // Timeline and schematic diagram coordinates only have meaning with their
@@ -276,6 +285,11 @@ const Journeys = ((map, labelsMod) => {
           ...r.stops.map(name => position(data, name)),
           ...legs(data, r).flatMap(points => points.slice(1, -1)),
         ]);
+    // A charted sight or a cross can lie well outside the traveller’s path.
+    for (const layer of journeyLayers(data, routes)) {
+      for (const marker of layer.markers || []) points.push(marker.at);
+      for (const line of [...(layer.lines || []), ...(layer.polygons || [])]) points.push(...line.points);
+    }
     if (!points.length) return world;
     const xs = points.map((p) => p[0]),
       ys = points.map((p) => p[1]);
@@ -1523,6 +1537,7 @@ const Journeys = ((map, labelsMod) => {
     segmentInfo,
     legs,
     bounds,
+    journeyMarkers,
     compute,
     overlay,
     keys,

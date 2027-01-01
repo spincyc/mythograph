@@ -952,7 +952,22 @@
     if (MR.displayOpts.routes && MR.usesJourneyOverlay() && MR.lastJourneyLayout) {
       // On a map only the little pictures light up. The road itself is still the reader's to draw.
       const g = MR.data.geography, painted = new Set(["elevation", "timeline", "genealogy"].includes(g?.chart) ? g.owners : []);
-      if (MR.aheadLayout) renderer.drawJourneysLayer(octx, c, MR.aheadLayout, factor, { displayOpts: MR.displayOpts, zoomRatio, showPresenceRings: false, painted, ahead: true });
+      if (MR.aheadLayout) {
+        // Leave the chart’s own marks clear of arrows on the way ahead.
+        // Draw the traveller’s present position over them as usual.
+        const markers = trips.journeyMarkers(MR.data, shown, MR.activeOverlaysFor?.(MR.data), zoomRatio);
+        octx.save();
+        for (const { at: [x, y], r } of markers) {
+          octx.beginPath();
+          octx.rect(...world);
+          const radius = (r ?? 4.2) / Math.pow(Math.max(1, zoomRatio), 0.56);
+          octx.moveTo(x + radius, y);
+          octx.arc(x, y, radius, 0, 2 * Math.PI);
+          octx.clip("evenodd");
+        }
+        renderer.drawJourneysLayer(octx, c, MR.aheadLayout, factor, { displayOpts: MR.displayOpts, zoomRatio, showPresenceRings: false, painted, ahead: true });
+        octx.restore();
+      }
       renderer.drawJourneysLayer(octx, c, MR.lastJourneyLayout, factor, {
         showChevrons: MR.displayOpts.chevrons,
         showBadges: MR.displayOpts.badges,

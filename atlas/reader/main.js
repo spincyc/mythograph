@@ -502,7 +502,7 @@
         MR.setStyle?.(params.style);
       }
       if (restore) MR.restoreNavSnapshot(restore);
-      else if (visit) MR.selectVisit(visit);
+      else if (visit) MR.selectVisit({ ...visit, keepLayers: Boolean(layerSet || rawOv) });
       else if (MR.isDynamicChart()) {
         if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: !cam });
         else MR.resetDynamicView({ refit: !cam, fromHash: true });

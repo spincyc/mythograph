@@ -138,9 +138,9 @@ function compass({ stroke, fill, text, word }) {
   fill(poly(north.slice(0, 3)), "ink", "scale");
   for (const { bearing } of cuts) {
     const [a, b] = at(bearing > 45 ? bearing + 16 : bearing - 13, 30);
-    stroke(path([at(bearing, -45), at(bearing, 64)]), "rust", 0.74, "scale");
+    stroke(path([at(bearing, -45), at(bearing, 64)]), "blue", 0.74, "scale");
     text(Math.round(bearing) + word("degree-mark"), a, b + 2, 6.4,
-      { role: "scale", fill: "rust", ...arm });
+      { role: "scale", fill: "blue", ...arm });
   }
 }
 
@@ -210,7 +210,7 @@ function key({ stroke, fill, text, word }) {
     stroke(path([[p, q], [p + 9, q], [p + 11, q]]) + path([[p + 15, q], [p + 21, q]]), "blue", 0.55, "key");
   }
   swatch("key-fen", a, y + 25);
-  stroke(path([[b, y + 25], [b + 27, y + 25]]), "rust", 0.6, "key", { dash: [8, 2, 1, 2] });
+  stroke(path([[b, y + 25], [b + 27, y + 25]]), "blue", 0.6, "key", { dash: [8, 2, 1, 2] });
   swatch("key-cut", b, y + 25);
 }
 
@@ -277,7 +277,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("cape-of-the-woods", -118, 0, 14, -9);
   name("haulbowline-head", -85, 7, 13, 6);
   name("yellow-sand-bay", -1, -4, 11, -56, true);
-  name("spy-glass-plateau", -5, -23, 13, -9, false, 1, 1.25);
+  name("spy-glass-plateau", -9, -39, 13, -9, false, 1, 1.25);
   name("capt-kidds-anchorage", 11, -1, 11.5, 0, true);
   name("stockade", 37, -24, 12.5, 0, false, 1, 0, true);
   name("white-rock", 69, 26, 12, 8, false, 1, 0, true);
@@ -304,7 +304,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
   name("little-point", -6, -15, 6.2, 0, false, 2.4, 0, true);
   name("river-mouth", 17, -15, 6.1, -50, true, 2.4);
   name("second-river-mouth", -21, -6, 6.2, -8, true, 2.4);
-  name("third-tall-tree", -5, 10, 6.8, -4, false, 2.4, 0, true);
+  name("third-tall-tree", -27, 10, 6.8, -4, false, 2.4, 0, true);
   name("foot-of-the-big-pine", -9, -12, 6.8, 0, false, 2.4, 0, true);
   name("fairway", 3, 6, 6.5, -24, true, 2.4);
   name("spit-lookout", -13, 0, 3, 0, false, 6, 0, true);
@@ -344,7 +344,7 @@ function letter({ positions, src, word, text, stroke, fill, reserve }) {
     }
   }
   for (const [i, p] of [cuts[0].a, cuts[0].b].entries()) {
-    text(word(i ? "profile-b" : "profile-a"), p[0] + (i ? 7 : -7), p[1] + 4, 12, { role: "plan", italic: true, fill: "rust" });
+    text(word(i ? "profile-b" : "profile-a"), p[0] + (i ? 7 : -7), p[1] + 4, 12, { role: "plan", italic: true, fill: "blue" });
   }
 }
 
@@ -435,7 +435,7 @@ function drawCuts({ stroke }, labels) {
     const names = labels.filter((p) => p.text && (!p.minZoom || z >= p.minZoom) && (!p.maxZoom || z < p.maxZoom));
     for (const { a, b } of cuts) {
       const d = clearRuns(a, b, names).map(run => path(run)).join("");
-      stroke(d, "rust", 0.59, "plan", { dash: [8, 2, 1, 2], opacity: 0.86, ...lod });
+      stroke(d, "blue", 0.59, "plan", { dash: [8, 2, 1, 2], opacity: 0.86, ...lod });
     }
   }
 }

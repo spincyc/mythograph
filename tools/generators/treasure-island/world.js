@@ -64,7 +64,7 @@ function layers(sheet, { base, project, chartPoint, positions, rows }, marshes) 
   const marks = {
     "flints-bearings": {
       kind: "annotation", color: "#9c2824",
-      markers: base.crosses.map((p) => ({ at: project(p), r: 5.2, kind: "cross" })),
+      markers: base.crosses.map((p) => ({ at: project(p), r: 12, kind: "cross" })),
       lines: [...sight(pine, 9, 107, [2, 2]), ...sight(tree, 1, 136, [6, 2]), ...sight(tree, 9, 159, [6, 2])],
     },
     "currents-tides": {
@@ -660,6 +660,7 @@ function buildSpec() {
     });
     routes.push({
       name: curly(tour.name),
+      ...(tour.id === "ti-three-crosses" ? { layer_ids: ["flints-bearings"], tint: "#155749" } : {}),
       ...(tour.major ? { major: true } : {}),
       note: curly(tour.note),
       stops: visits.map((v) => v.place),

@@ -140,3 +140,39 @@ test("the italic water names clear the figures of depth in the approaches", () =
     }
   }
 });
+
+test("the survey sights and their key use a blue pen distinct from Flint’s red directions", () => {
+  const cuts = engraving.filter(r => r.role === "plan" && r.stroke);
+  const key = engraving.find(r => r.role === "key" && r.dash);
+  assert.ok(cuts.length && cuts.every(r => r.stroke === "blue" && r.stroke === key.stroke));
+  assert.ok(engraving.filter(r => r.role === "plan" && r.text).every(r => r.fill === "blue"));
+  const marks = world.geography.overlays.find(r => r.id === "flints-bearings");
+  assert.equal(marks.color, "#9c2824");
+  for (const cut of cuts) for (const line of marks.lines) assert.notDeepEqual(cut.dash, line.dash);
+});
+
+test("the hunt has its own pen and each red cross spans the path underneath", () => {
+  const hunt = world.books[0].routes.find(r => r.layer_ids?.includes("flints-bearings"));
+  const marks = world.geography.overlays.find(r => r.id === "flints-bearings");
+  for (const c of [world.styles.parchment, world.styles.relief]) {
+    const pen = require("../atlas/journeys").color(0, c, hunt);
+    assert.ok(parseInt(pen.slice(3, 5), 16) > parseInt(pen.slice(1, 3), 16), pen);
+  }
+  // The cross spans 1.56 radii. Allow an arm on each side of a
+  // six-unit route casing, even at the southern turn below the pine.
+  for (const cross of marks.markers) assert.ok(1.56 * cross.r >= 16);
+});
+
+test("neither the Plateau nor the Third pine label covers the southern cross", () => {
+  const { typeWidth } = require("../tools/type");
+  const marks = world.geography.overlays.find(r => r.id === "flints-bearings");
+  const { at: [x, y], r } = marks.markers.toSorted((a, b) => b.at[1] - a.at[1])[0];
+  const names = engraving.filter(row => row.place === "spy-glass-plateau" || row.place === "third-tall-tree");
+  assert.equal(names.length, 5);
+  for (const name of names) {
+    const half = typeWidth(name.text, name.size, name.italic, name.ls) / 2;
+    const reach = r / Math.pow(name.minZoom || 1, 0.56);
+    assert.ok(Math.abs(y - name.y + name.size * 0.35) > reach + name.size * 0.6 ||
+      Math.abs(x - name.x) > reach + half, name.text + " at " + (name.minZoom || 1));
+  }
+});

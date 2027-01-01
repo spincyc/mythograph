@@ -13,11 +13,11 @@
     return null;
   }
 
-  function selectVisit({ book, route, index }) {
+  function selectVisit({ book, route, index, keepLayers }) {
     if ((MR.hasFamilyTours?.() || MR.hasBoardTours?.()) && MR.dynamicViewKey()) MR.resetDynamicView({ refit: false });
     MR.routes = [];
     MR.previousName = route.name;
-    MR.setBook(book);
+    MR.setBook(book, { keepLayers });
     // The dynamic bar replaces the map's journey dock. Open the actual
     // event, person, or board card and select the requested occurrence in its callout.
     const visit = route.visits?.[index];
