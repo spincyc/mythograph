@@ -42,6 +42,7 @@ test("each planned depth, layer and set changes the ink impression", () => {
       const p = plate({ ...w, assets: { grain: "", font: "" } }, "ink", { zoomRatio, activeOverlays });
       return p.ground + p.labelsAt(world, 1, { zoomRatio });
     };
+    assert.deepEqual(plan.depth.map(d => d.from), w === timeline ? [1, 1.6, 2.8, 4.8] : [1, 2.4, 6]);
     const impressions = plan.depth.map(d => ink(d.from));
     assert.equal(new Set(impressions).size, plan.depth.length, w.id + " has an empty depth");
     const base = impressions[0];
