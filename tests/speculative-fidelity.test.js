@@ -100,8 +100,11 @@ test("Cugel encounters Pharesm between Magnatz and the pilgrims", () => {
 test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
   const places = data("solar-blue-green", "places.json");
   const [x, y] = places.settlements["The Pit on the Island"].at;
-  const [left, top, width, height] = places.regions["Southern Sea & Floating Green Plain"];
-  assert.ok(x > left && y > top && x < left + width && y < top + height);
+  const { contains } = require("../atlas/cartography");
+  const island = data("solar-blue-green", "land.json").coast.find(ring =>
+    contains(ring, ...places.settlements["The Island"].at));
+  assert.ok(island && contains(island, x, y), "the pit lies on Horn’s island");
+  assert.ok(x < places.regions["Green’s Jungles, Prison and Crossings Between Worlds"][0]);
   for (const name of ["Krait", "Horn / SilkHorn"]) {
     ordered(route(book("solar-blue-green"), name).stops, "The Pit on the Island", "Pajarocu", "City of the Inhumi");
   }
