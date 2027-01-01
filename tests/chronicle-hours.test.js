@@ -5,6 +5,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const timeline = require("../atlas/render/timeline");
+const { printLayout, printDepth } = require("../engine/print-layout");
+const { plate: plan } = require("../sources/treasure-island/sheets/treasure-island-timeline.json");
+const printZoom = printDepth(printLayout("A1"), plan.depth);
 const geo = { ...require("../data/treasure-island-timeline/geography.json"), standard: 4 };
 const style = { layers: {}, ink: true, pen: "black" };
 const projections = ["story", "reading-2d", "theaters", "characters"];
@@ -139,6 +142,73 @@ test("each tide observation and each change of hands has a separate, switchable 
       for (const layer of ["events", "frame"])
         assert.ok(selected.some(it => it.layer === layer && it.d?.startsWith("M" + x + " ")), event);
       assert.ok(selected.some(it => it.text === layer.labels[event]), event);
+    }
+  }
+});
+
+test("an account or observation never overprints a scene stroke, including on A1", () => {
+  const combinations = [
+    ...geo.overlays.map(o => [o.id]), ["hawkins", "loyalists"], geo.overlays.map(o => o.id),
+  ];
+  for (const projection of projections) {
+    const geom = timeline.prepare(geo, { projection });
+    for (const zoomRatio of [1, printZoom]) for (const activeOverlays of combinations) {
+      const printed = timeline.engravedItems(style, geom, null, { activeOverlays, zoomRatio });
+      for (const id of activeOverlays) assert.ok(printed.some(it => it.overlay?.id === id && it.d), id);
+      const ticks = printed.filter(it => it.layer === "events" && /^M[-.\d]+ [-.\d]+v/.test(it.d));
+      assert.equal(ticks.length, geom.events.length, projection + " " + activeOverlays);
+      for (const tick of ticks)
+        assert.equal(tick.opacity < 1, tick.of[1].timeBasis === "interpolated", tick.of[1].name);
+    }
+  }
+});
+
+test("only estimated hours use dashed scene strokes", () => {
+  for (const projection of projections) {
+    const geom = timeline.prepare(geo, { projection });
+    for (const zoomRatio of [1, printZoom]) {
+      const printed = timeline.engravedItems(style, geom, null, { zoomRatio, activeOverlays: ["hawkins", "loyalists"] });
+      for (const e of geom.events) {
+        const tick = printed.find(it => it.of?.[1] === e && it.d?.includes("v"));
+        assert.equal(Boolean(tick.dash), e.timeBasis === "estimated", e.name);
+        if (tick.dash) assert.ok(tick.dash[1] >= 1 && tick.dash[0] + tick.dash[1] < 8, e.name);
+      }
+    }
+  }
+});
+
+test("the chapter pointers below A, B and C stay on their own side of each meeting", () => {
+  const geom = timeline.prepare(geo);
+  const shown = timeline.engravedItems(style, geom, null, { zoomRatio: printZoom });
+  const rule = geom.tracks[1].yTop;
+  const pointers = shown.filter(it => it.layer === "tracks" && it.d?.includes(" " + rule + "L"));
+  assert.ok(pointers.length >= 3);
+  for (const e of geom.events.filter(e => geo.keyLabels[e.id])) {
+    const x = e.at[0];
+    for (const it of pointers) {
+      const [a, , b] = it.d.slice(1).split(/[ L]/).map(Number);
+      assert.ok((x - a) * (x - b) >= 0, geo.keyLabels[e.id] + " crossed by " + it.d);
+    }
+  }
+});
+
+test("even in a sudden rush the clock leaves paper between adjacent strokes", () => {
+  for (const projection of projections) {
+    const geom = timeline.prepare(geo, { projection });
+    const ticks = timeline.engravedItems(style, geom, null, { zoomRatio: 4.8 })
+      .filter(it => it.of?.[0] === "event" && it.d?.includes("v"));
+    const length = it => Number(it.d.split("v")[1]);
+    assert.equal(ticks.length, geom.events.length);
+    if (projection !== "reading-2d") for (const tick of ticks) {
+      const stem = geom.engraving.find(it => it.minZoom === 4.8 && it.d && it.of?.[1] === tick.of[1]);
+      assert.ok(stem.width <= tick.width, tick.of[1].name);
+    }
+    for (const [i, a] of ticks.entries()) for (const b of ticks.slice(i + 1)) {
+      const [first, second] = [a.of[1], b.of[1]];
+      const dy = Math.abs(first.at[1] - second.at[1]);
+      if (dy > (length(a) + length(b)) / 2) continue;
+      const dx = Math.abs(first.at[0] - second.at[0]);
+      assert.ok(dx > (a.width + b.width) / 2, projection + " " + first.name + " / " + second.name);
     }
   }
 });
