@@ -2,7 +2,7 @@
 
 Read [the museum plate](README.md) first. It says what every plate is made of: a base, layers, depth and a print. This page says what those four are on each form, and where each form goes wrong.
 
-All plates stand on one grid of **1400 × 960** units. Keep 16 units clear inside the border. [The handoff](../handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) lists what remains to be built. The helpers are in [the drawing kit](../kit.md), the fields in [the map specifications](../maps.md), the palettes in [the styles](../styles.md).
+All plates stand on one grid of **1400 × 960** units. Keep 16 units clear inside the border. [The handoff](../handoff.md#first-the-museum-plate-on-treasure-island) lists what the judges still find hard to read. The helpers are in [the drawing kit](../kit.md), the fields in [the map specifications](../maps.md), the palettes in [the styles](../styles.md).
 
 ## Four tiers, in this order
 

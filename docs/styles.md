@@ -8,7 +8,7 @@ Every plate is printed in three editions, as an engraving used to be sold plain,
 | `relief`, [20-relief.json](../engine/styles/20-relief.json) | **Relief** (land), **Blueprint** (timeline, cutaway), **Survey** (city), **Obsidian** (tree, board, stars) | The survey: continuous tone from the model of heights on land, light lines on a dark ground for measured drawings |
 | `ink`, [30-ink.json](../engine/styles/30-ink.json) | **Ink** (all) | The proof: black on white, everything by width of line, dash and hatching. What cannot be told apart here is not told apart |
 
-The paper is clean in all three: no stains, no torn or darkened edges, no grain that covers a line. The files still hold the washes, stamps and textures of the older sheets. They go sheet by sheet as [standard 4](handoff.md#the-museum-plate-what-the-tools-cannot-do-yet) arrives.
+The paper is clean in all three: no stains, no torn or darkened edges, no grain that covers a line. The files still hold the washes, stamps and textures of the older sheets. They go sheet by sheet as [standard 4](maps.md#standard-4) arrives.
 
 ## Adding a custom style (external engines)
 

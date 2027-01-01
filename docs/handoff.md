@@ -33,7 +33,7 @@ The best visual companions to these books that anybody has made: every fact read
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
 | The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
-| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R10 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
+| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R15 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -58,35 +58,25 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ### First: the museum plate, on *Treasure Island*
 
-The island clock and both accounts stand. In the tenth round a new reader put Jim’s absence at about 29 hours from the plate alone. The other three small mends stand too.
+All five plates stand at standard 4. The 88 island scenes use hours. Breaks on either side separate them from the undated parts of the story. On the revised plate a new reader put Jim’s absence at about 29 hours. Both ends of the interval are estimates.
+
+The main island now fills four fifths of the frame from north to south. The new scale places six southern soundings outside the frame. All 66 still shape the estimated depths. The chart, the relief and the section use one survey. The relief print takes its light from the north-west and carries 300 pixels to the inch. Keep the two engraved editions beside it when comparing a change of lettering.
 
 All 149 changed claims were read independently. Step 3B still has 1,223 earlier claims to judge. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
 
-#### The museum plate: what the tools cannot do yet
-
-| | Work | Where | What it needs at the end |
-| --- | --- | --- | --- |
-| F | Lettering over the relief, and a larger island | `tools/generators/treasure-island/island.js`, `tools/kit/relief.js` | `--mend` for the lettering, a full round for the size |
-
-##### F · Lettering over the relief, and a larger island
-
-- `reserve` in `island.js` is a list of boxes, and the hachures stop at their straight edges. It also takes in names that only appear at 2.4. That is the blank beside Ben Gunn’s Cave: it waits for “Foot of the hill”. Follow the letters, and leave room only for what is printed at that step.
-- The island fills 71 percent of the height inside the frame and a third of the width. At about 79 units to the mile in place of 70 it reaches four fifths. Everything hangs on `mile`, but each label and table is set by hand. Do this last, and only if the map goes to a full round.
-
 #### What a clean review can still miss
 
-The ninth round returned the timeline to the sources. The rush at the fence and the glimpse into the cabin each took a small part of an hour. Keep the short intervals, the dashed estimates and the lighter strokes between them visible under both accounts. The judges accepted the revision and three small mends. These points remain.
+The ninth round returned the timeline to the sources. The rush at the fence and the glimpse into the cabin each took a small part of an hour. Keep the short intervals, the dashed estimates and the lighter strokes between them visible under both accounts.
 
-- **Map, round 10.** The pale summit of Spy-glass leads the eye away from its western slope. The shoal edges are angular. The island fills only seven tenths of the frame. At 6× the name “Shore woods” lies over sand. On A1 the samples for level and shore look alike.
+- **Map, round 15.** Flint’s tour opens with the three crosses and bearings in red, the hunt in blue-green and the clearing lines in blue. In ink the fever boundary still competes with the sights between Big pine and Little Point. At 6× and on A1 the plateau flattens abruptly into two smooth patches at 265 and 247 feet. The pale summit of Spy-glass still draws the eye away from its western face. Livesey’s repeated arrows overlap the names of the stockade and Ben Gunn’s Cave and crowd the stretch by the cemetery. On a phone the opening view cuts off the title, scales and remarks.
 - **Timeline, round 10.** The sortie leader is faint on A1. Chapters II and III crowd one another.
-
 - **Company, round 6.** Below Gray, Silver’s line of command crosses two lines. The bracket beside Hands is far from the short underline beneath “Silver’s men”.
 - **Stockade, round 11.** The wall-head level crosses the eave. The datum near the shore is faint. Two key entries on the print repeat samples on the plate.
 - **Hispaniola, round 11.** At 6×, two braces under the berths end short and the lower tick of the barrel measure merges into the deck. Four line samples appear twice on the print.
 
 Heights, depths between soundings and timber sizes remain estimates. Stevenson gives no unit for his soundings. Keep both accounts of the run to North Inlet, because the chart and the story give different distances. Look for a leader through a dimension, an overprint that hides an arrow, or a moving boat that lights the wrong shore. Compare the full set in ink, and trace the journey with the timeline beside it.
 
-When A has been accepted, begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates.
+Begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates.
 
 ### The Solar Cycle on one ground and one clock
 
