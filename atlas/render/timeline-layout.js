@@ -7425,8 +7425,9 @@ const AtlasTimelineLayout = ((base) => {
     return round(col.x0 + 8 + u * (col.x1 - col.x0 - 16));
   }
 
-  // An alternative can name another scene. Keep it distinct from the date or duration.
-  const writtenDate = ev => [ev.date, ev.altDate && `Other reading — ${ev.altDate}`].filter(Boolean).join(" · ");
+  // Keep the compact alternate date of the engraved edition. An alternative
+  // reading of a scene belongs in its note, never on the ruler as a date.
+  const writtenDate = ev => [ev.date, ev.altDate && `or ${ev.altDate}`].filter(Boolean).join(" ");
 
   // The words of one event beside its mark: right if they fit there, else left.
   function eventLabel(ev, col) {

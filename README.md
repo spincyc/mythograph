@@ -604,6 +604,8 @@ python3 -B tests/studies_browser.py --gallery .scratch/site/studies.html --stand
 
 ### Publishing to GitHub Pages and Releases
 
+Use a checkout with Git history. While a book is being revised, its `edition` in [data/site.json](data/site.json) keeps the last accepted set of sheets together in Pages and the offline readers. See [publication checks](docs/algorithm.md) for when to remove it. Use `BOOKS=all` to preview the working sheets.
+
 - The [GitHub Pages workflow](.github/workflows/pages.yml) builds the site of the books in [data/site.json](data/site.json) and the custom example, checks them in a browser, and enforces file and total site size limits. Pushes to `main` deploy to Pages. For a fork, select **GitHub Actions** in **Settings → Pages → Build and deployment**.
 - The [release workflow](.github/workflows/release.yml) runs on `v*` tags or manual `workflow_dispatch`. It builds and attaches `mythograph-vector.html`, per-collection `offline-<slug>.html` readers, deterministic `relief-cache.tar.zst` (consumed by `tools/fetch-relief.py`), `SHA256SUMS`, and optionally 8,400 × 5,760 `plates-<id>.tar.zst` print plate packs.
 

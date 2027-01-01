@@ -266,19 +266,24 @@ test("CLI output and --json cleanly separate active and retired (STAGE=off) verd
   assert.equal(parsed.summary.active_accepted, parsed.active.filter(r => r.state === "accepted").length);
   assert.equal(parsed.summary.retired_verified, parsed.retired.filter(r => r.state === "accepted").length);
 
-  // A recorded return must fail the publication gate in both output modes.
-  // Check the latest decisions independently. A stale or broken round cannot stand in for a return.
-  const returned = new Set();
+  // The working catalogue still fails for an edit since judgment or a return.
+  const rejected = new Map();
   for (const row of [...parsed.active, ...parsed.retired]) {
     const last = read(path.join(root, "verdicts", row.sheet + ".json")).rounds.at(-1);
-    if (!row.retired && last.verdict === "return") returned.add(row.sheet);
-    assert.equal(row.state, returned.has(row.sheet) ? "returned" : "accepted", row.sheet);
+    if (!row.retired && last.picture !== pictureOf(row.sheet)) rejected.set(row.sheet, "stale");
+    else if (last.verdict === "return") rejected.set(row.sheet, "returned");
+    else if (!row.retired && last.words !== wordsOf(row.sheet) &&
+             last.words !== wordsOf(row.sheet, undefined, { limits: false })) rejected.set(row.sheet, "reread");
+    assert.equal(row.state, rejected.get(row.sheet) || "accepted", row.sheet);
   }
-  const expectedStatus = returned.size ? 1 : 0;
+  const expectedStatus = rejected.size ? 1 : 0;
   assert.equal(jsonRun.status, expectedStatus, jsonRun.stderr);
   const cliRun = run();
   assert.equal(cliRun.status, expectedStatus, cliRun.stderr);
-  for (const sheet of returned) assert.ok(cliRun.stdout.includes(sheet + " was returned to "), sheet);
+  for (const [sheet, state] of rejected) {
+    const message = { returned: "was returned to", stale: "looks different", reread: "has other words" }[state];
+    assert.ok(cliRun.stdout.includes(sheet + " " + message), sheet);
+  }
   if (parsed.retired.length > 0) {
     assert.match(cliRun.stdout, /\[retired\]/, "retired rows are tagged with [retired]");
     assert.match(cliRun.stdout, new RegExp(`${parsed.summary.active_accepted} of ${parsed.summary.active_total} active sheets? accepted \\(${parsed.summary.retired_verified} retired verified\\)\\.`));
@@ -317,4 +322,43 @@ test("a retired sheet keeps its sealed verdict history without re-compiling with
   const res = now();
   assert.equal(res.state, "accepted");
   assert.equal(res.retired, true);
+});
+
+test("the published catalogue checks the selected impressions and reports every working state", () => {
+  const { editions } = require("../tools/site-books").siteBooks();
+  const published = spawnSync(process.execPath, ["tools/check-verdicts.js", "--published", "--json"], { cwd: root, encoding: "utf8" });
+  const { active, retired } = JSON.parse(published.stdout);
+  assert.equal(published.status, 0, published.stderr || JSON.stringify(active.filter(r => r.state !== "accepted")));
+  assert.ok([...active, ...retired].every(r => r.state === "accepted"));
+  for (const { commit, sheets } of Object.values(editions || {})) {
+    for (const sheet of sheets) {
+      const found = active.find(r => r.sheet === sheet);
+      assert.equal(found.edition, commit);
+      assert.equal(found.working, check(sheet).state);
+    }
+  }
+});
+
+test("a reviewed edition needs an immutable revision, the entire book and matching verdicts", () => {
+  const { editionOf } = require("../tools/editions");
+  const { siteBooks } = require("../tools/site-books");
+  const { sheets } = require("../sources/registry.json").groups["solar-cycle"];
+  const tree = spawnSync("git", ["rev-parse", "HEAD^{tree}"], { cwd: root, encoding: "utf8" }).stdout.trim();
+  assert.throws(() => editionOf("solar-cycle", tree, sheets, assert.fail), /commit in this branch/);
+  const site = { version: 1, books: [{ group: "solar-cycle", edition: "main" }] };
+  assert.throws(() => siteBooks(site), /full commit ID/);
+  assert.throws(() => editionOf("solar-cycle", "15523903e4d7efb97dacfdb6af63db31bed8f174", sheets.slice(1), assert.fail),
+    /set of published sheets/);
+  assert.throws(() => editionOf("solar-cycle", "f99d639f061aa648870518f9bb06bac38ac8054d", sheets, () => {}),
+    /looks different|returned|has other words/);
+});
+
+test("a returned drawing cannot be published again by changing its words", () => {
+  const { rejects } = require("../tools/check-verdicts");
+  const pinned = { picture: "view", words: "earlier" };
+  const returned = { verdict: "return", picture: "view", words: "later" };
+  for (const return_to of ["draw", "choose"])
+    assert.equal(rejects({ ...returned, return_to }, pinned), true);
+  assert.equal(rejects({ ...returned, return_to: "source" }, pinned), false);
+  assert.equal(rejects({ ...returned, return_to: "source", words: "earlier" }, pinned), true);
 });

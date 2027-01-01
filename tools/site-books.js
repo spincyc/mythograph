@@ -6,20 +6,24 @@ const PARTS = ["bible", "tours", "taxonomy"];
 
 function siteBooks(site = require("../data/site.json"), registry = require("../sources/registry.json")) {
   record(site, FILE, ["version", "description", "books", "also"]);
-  const sheets = [], limits = {};
+  const sheets = [], limits = {}, editions = {};
   const groups = list(site.books, FILE + ".books", 1).map((book, i) => {
     const at = `${FILE}.books[${i}]`;
-    record(book, at, ["group", "limited"]);
+    record(book, at, ["group", "limited", "edition"]);
     const group = Object.hasOwn(registry.groups, book.group) && registry.groups[book.group];
     expect(group, at + ".group", `${JSON.stringify(book.group)} is not in sources/registry.json`);
     if (book.limited !== undefined) limits[group.title] = string(book.limited, at + ".limited");
+    if (book.edition !== undefined) {
+      expect(/^[0-9a-f]{40}$/.test(string(book.edition, at + ".edition")), at + ".edition", "expected a full commit ID");
+      editions[book.group] = { commit: book.edition, sheets: group.sheets };
+    }
     sheets.push(...group.sheets);
     return book.group;
   });
   unique(groups, FILE + ".books");
   const also = list(site.also ?? [], FILE + ".also");
   for (const part of also) expect(PARTS.includes(part), FILE + ".also", `unknown part ${JSON.stringify(part)}`);
-  return { groups, sheets, limits, also };
+  return { groups, sheets, limits, also, ...(Object.keys(editions).length && { editions }) };
 }
 
 // The selection of this build, or null for the whole library.

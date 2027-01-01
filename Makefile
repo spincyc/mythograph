@@ -20,7 +20,7 @@ RENDER := $(wildcard atlas/render/*.js) atlas/cartography.js atlas/journeys.js
 JS := $(RENDER) $(wildcard atlas/canvas/*.js atlas/reader/*.js)
 CSS := $(wildcard atlas/*.css atlas/reader/*.css)
 COMPILER := $(ENGINE) atlas/render/base.js atlas/render/timeline-layout.js tools/inventory.js data/selection-identity.json
-BUILDER := tools/emit.js tools/build.js tools/data.js tools/site-books.js tools/library.js tools/catalog-meta.js tools/web-artifacts.py tools/bible.js data/publication-dates.json
+BUILDER := tools/emit.js tools/build.js tools/data.js tools/site-books.js tools/editions.js tools/library.js tools/catalog-meta.js tools/web-artifacts.py tools/bible.js data/publication-dates.json
 REGISTER := $(wildcard data/*.json data/works/*.json data/figures/*.json data/plates/*.json data/bible/*.json \
   docs/*.html studies/*/* atlas/bible/* assets/plates/* research/volume-review/*.json)
 FONTS := $(wildcard assets/*.woff2) assets/OFL.txt
@@ -34,11 +34,15 @@ $(shell mkdir -p $(BUILD) && tmp="$(STAGE_STAMP).tmp.$$$$" && printf '%s\n' '$(S
 include $(DEPS)
 endif
 
-$(DEPS): $(STAGE_STAMP) data/collection.json data/site.json sources/registry.json tools/make-deps.js tools/site-books.js $(ENGINE) $(wildcard data/*/STAGE data/*/map.json data/*/geography.json data/*/land.json)
+$(DEPS): $(STAGE_STAMP) data/collection.json data/site.json sources/registry.json tools/make-deps.js tools/site-books.js tools/editions.js $(ENGINE) $(wildcard data/*/STAGE data/*/map.json data/*/geography.json data/*/land.json)
 	@mkdir -p $(@D)
 	@tmp="$@.tmp.$$$$"; $(NODE) tools/make-deps.js > "$$tmp" && (cmp -s "$$tmp" $@ 2>/dev/null && rm -f "$$tmp" || mv "$$tmp" $@)
 
 WORLDS := $(SHEETS:%=$(BUILD)/worlds/%.json)
+# Keep the editable sheets available to the register, generators and tests.
+# A site edition is compiled separately, including its thumbnails and offline reader.
+EDITION_WORLDS := $(EDITION_SHEETS:%=$(BUILD)/editions/%.json)
+site-world = $(BUILD)/$(if $(filter $(1),$(EDITION_SHEETS)),editions,worlds)/$(1).json
 THUMBS := $(SITE_SHEETS:%=$(SITE)/thumbs/%.svg.json)
 JSONS := $(SITE_SHEETS:%=$(SITE)/data/%.json)
 TERRAIN := $(SITE_LAND_SHEETS:%=$(SITE)/relief/%.webp) $(SITE_LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
@@ -62,15 +66,20 @@ $(FONT_FILES) &: $(FONTS) engine/assets.js $(BUILDER)
 	@$(EMIT) fonts $(SITE)
 $(BUILD)/worlds/%.json: $(COMPILER) tools/emit.js
 	@$(EMIT) world $@ $*
-$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js $(wildcard tools/review/*) $(wildcard tools/kit/*.js tools/kit/sheets/*.js) tools/tasks.js tools/type.js
+SHEET_CHECKS := $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js $(wildcard tools/review/*) $(wildcard tools/kit/*.js tools/kit/sheets/*.js) tools/tasks.js tools/type.js
+$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(SHEET_CHECKS)
 	@$(EMIT) check $@ $* $^ >/dev/null
-$(SITE)/thumbs/%.svg.json: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
-	@$(EMIT) thumb $@ $*
+ifneq ($(EDITION_WORLDS),)
+$(EDITION_WORLDS) &: data/site.json sources/registry.json $(SHEET_CHECKS) tools/check-verdicts.js verdicts/rounds.jsonl $(EDITION_SHEETS:%=verdicts/%.json)
+	@$(EMIT) editions
+endif
 
 # The terrain engine computes both WebP tiers together and verifies their
 # content-addressed cache. Group the outputs so two jobs never render a pair.
 define sheet
-$(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(BUILD)/worlds/$(1).json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER) tools/site-relief.py)
+$(SITE)/thumbs/$(1).svg.json: $(call site-world,$(1)) $(RENDER) $(BUILDER) $(STAGE_STAMP) data/site.json
+	@$$(EMIT) thumb $$@ $(1)
+$(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(call site-world,$(1)) $(STAGE_STAMP) data/site.json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER) tools/site-relief.py)
 	@$$(EMIT) sheet $$(SITE) $(1) $$(DEFAULT_LAYOUT)
 endef
 $(foreach id,$(SITE_SHEETS),$(eval $(call sheet,$(id))))
@@ -82,11 +91,14 @@ $(SHELL_FILES) &: $(sort $(INDEXES)) $(ASSETS) $(FONT_FILES) $(STATIC) $(BUILDER
 $(SITE)/examples/index.html: $(ASSETS) $(EXAMPLES) $(STATIC) $(COMPILER) $(RASTER) $(FONTS)
 	@$(EMIT) examples $(SITE)/examples
 
-dist/mythograph-vector.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(SITE_SHEETS:%=$(BUILD)/worlds/%.json) $(REGISTER) $(FONTS)
+dist/mythograph-vector.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(foreach id,$(SITE_SHEETS),$(call site-world,$(id))) $(STAGE_STAMP) $(REGISTER) $(FONTS)
 	@$(EMIT) offline $@
-dist/offline-%.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
+dist/offline-%.html: $(STAGE_STAMP) data/site.json $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
 	@$(EMIT) offline $@ $(or $(IDS),$(error Unknown collection $*))
-dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.sh tools/verify.py tools/world.py tools/export.js $(FONTS)
+# The optional release packs must use the same reviewed sheets as the site.
+$(foreach id,$(EDITION_SHEETS),$(eval dist/plates-$(id).tar.zst: $(BUILD)/editions/$(id).json))
+dist/plates-%.tar.zst: export MYTHOGRAPH_RELEASE = 1
+dist/plates-%.tar.zst: $(BUILD)/worlds/%.json data/site.json $(STAGE_STAMP) $(RASTER) $(RENDER) tools/package.sh tools/verify.py tools/world.py tools/export.js $(FONTS)
 	@mkdir -p dist
 	tools/package.sh --out .scratch/plates $*
 	$(PYTHON) tools/verify.py --out .scratch/plates $*
@@ -123,7 +135,7 @@ check-register: $(WORLDS)
 	$(NODE) tools/check-ground.js
 	$(NODE) tools/check-clock.js
 	$(NODE) tools/check-journeys.js
-	$(NODE) tools/check-verdicts.js
+	$(NODE) tools/check-verdicts.js --published
 	$(NODE) tools/depth.js --check
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
 # Stages 4 to 6 of docs/algorithm.md for one group: make check-fitness GROUP=coldfire
@@ -167,4 +179,4 @@ budgets: site
 release-bundles: dist/mythograph-vector.html $(COLLECTIONS:%=dist/offline-%.html)
 plate-packs: $(SHEETS:%=dist/plates-%.tar.zst)
 clean:
-	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STAGE_STAMP) $(STATE) _site dist
+	rm -rf $(BUILD)/assets $(BUILD)/editions $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STAGE_STAMP) $(STATE) _site dist

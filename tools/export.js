@@ -48,6 +48,13 @@ function plan(model, options = {}) {
 }
 
 function exportMaps(options) {
+  if (process.env.MYTHOGRAPH_RELEASE === "1") {
+    const editions = require("./site-books").selection()?.editions || {};
+    const pinned = new Set(Object.values(editions).flatMap(e => e.sheets));
+    options = { ...options, readWorld: (id, make) => pinned.has(id)
+      ? JSON.parse(fs.readFileSync(path.join(__dirname, "../.build/editions", id + ".json"), "utf8"))
+      : make() };
+  }
   const model = compile(options);
   const rowsByWorld = model.worlds.map((world) => sheets(world, options));
   const plans = model.worlds.map((world, i) => worldPlan(world, model.sizes[0], rowsByWorld[i]));

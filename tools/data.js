@@ -35,7 +35,13 @@ function library(options = {}, corpus) {
       !reviewed || options.collection !== undefined || options.ids?.length))
     throw new Error("--work requires one ID from the default catalogue without another selection");
   // published: only the books that the public site shows, or all of them with BOOKS=all.
-  const shown = options.published && !options.ids?.length ? selection() : null;
+  const shelfBooks = options.published ? selection() : null;
+  const shown = options.ids?.length ? null : shelfBooks;
+  if (shelfBooks?.editions && !options.readWorld && !corpus) {
+    const shelf = new Map();
+    require("./editions").editions(shelfBooks, (id, file) => shelf.set(id, compile({ spec: file }).worlds[0]));
+    options = { ...options, readWorld: (id, make) => shelf.get(id) ?? kept(id, make) };
+  }
   let { works, ...model } = corpus ?? compile(shown ? { ...options, only: shown.sheets } : options);
   if (works && !reviewed) throw new Error("Research works require the default catalogue");
   const full = !options.collection && !options.ids?.length && reviewed && !options.work;

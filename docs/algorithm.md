@@ -214,10 +214,11 @@ Someone who did not draw the sheet looks at the pictures and says what is wrong.
 Register the sheets, reconcile the old tests, and run everything.
 
 - For a rebuilt sheet, keep its address and every id that is still right. Keep any test that checks a fact about the book. Correct a test that checks a count.
-- Put the book on the site: add its group to [data/site.json](../data/site.json). The public site shows only the books listed there, and `check-verdicts.js` fails while a listed book has a sheet that is not accepted. A book that was read whole needs no mark. If one is listed although part of its text could not be had, say so in `limited`, in one sentence. Its card then carries the tag “Limited sources” with that reason.
+- Put the book on the site: add its group to [data/site.json](../data/site.json). The public site shows only the books listed there, and `check-verdicts.js --published` checks every sheet of the chosen editions. A book that was read whole needs no mark. If one is listed although part of its text could not be had, say so in `limited`, in one sentence. Its card then carries the tag “Limited sources” with that reason.
 - Everything else stays in `data/`, is checked like the rest, and is built with `BOOKS=all`.
 - `make verify` passes here. It is the gate of the site, `make check` is only its first part, and tests of the browser skip themselves where Playwright is missing. After a push, look at the result of the run on GitHub: when it fails, no book is published, and nobody is told.
-- A returned sheet of a listed book stops the site for every book. Push the redrawn set when its last sheet is accepted, not before.
+- While revising a book, keep its last accepted edition on the site by setting `edition` to the full Git commit ID in its entry. This selects the entire book, including the verdicts, from a commit where it was live. The build needs Git history. It verifies those sheets with the current renderer and checks the history of judgments for loss or retraction. A missing or unaccepted edition stops publication.
+- Run `node tools/check-verdicts.js --group GROUP` on the working sheets. Remove the pin when all the new sheets stand accepted together. Keep the pin while any one needs work.
 - `check_leakage.py` passes in `$CORPUS` over every public file, not only the changed ones.
 - Write down what this work taught. If a checker missed a fault, fix the checker. If a reader had no field for a fact, fix the schema. A lesson that stays in prose will be forgotten.
 

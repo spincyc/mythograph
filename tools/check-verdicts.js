@@ -164,6 +164,10 @@ function shape(v, n) {
 }
 
 // What is wrong with all the rounds of a sheet, one after the other.
+function rejects(r, v) {
+  return r.verdict === "return" && r.picture === v.picture && (r.words === v.words || ["draw", "choose"].includes(r.return_to));
+}
+
 function inOrder(rounds) {
   const out = rounds.flatMap((v, i) => shape(v, i + 1).map(p => `round ${i + 1} ${p}`));
   if (out.length) return out;
@@ -181,7 +185,7 @@ function inOrder(rounds) {
     }
     if (rounds.slice(0, i).some(r => plainName(r.maker) === who)) out.push(`round ${i + 1} was judged by ${JSON.stringify(v.judge)}, who made the sheet of an earlier round`);
     // Otherwise a second opinion would do instead of a better picture.
-    if (v.verdict === "accept") for (const [k, r] of rounds.slice(0, i).entries()) if (r.verdict === "return" && r.picture === v.picture && (r.words === v.words || ["draw", "choose"].includes(r.return_to))) { out.push(`round ${i + 1} accepts the very picture that round ${k + 1} returned to ${r.return_to}`); break; }
+    if (v.verdict === "accept") for (const [k, r] of rounds.slice(0, i).entries()) if (rejects(r, v)) { out.push(`round ${i + 1} accepts the very picture that round ${k + 1} returned to ${r.return_to}`); break; }
     if (before?.verdict === "return") {
       const open = before.faults.filter(f => !(Array.isArray(v.answered) && v.answered.some(a => a?.fault === f.what && said(a.now) >= 3)));
       if (open.length) out.push(`round ${i + 1} does not say in answered what became of: ${open.map(f => f.what).join("; ")}`);
@@ -336,8 +340,8 @@ function sheetsOf(group) {
 }
 
 function main() {
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { words: { type: "boolean" }, mend: { type: "boolean" }, picture: { type: "boolean" }, blank: { type: "boolean" }, record: { type: "string" }, maker: { type: "string" }, group: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean" } } });
-  if (values.help) return console.log("node tools/check-verdicts.js [SHEET... | --group GROUP] [--json]\nnode tools/check-verdicts.js --picture SHEET | --blank SHEET [--maker NAME] [--words | --mend] | --record FILE");
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { published: { type: "boolean" }, words: { type: "boolean" }, mend: { type: "boolean" }, picture: { type: "boolean" }, blank: { type: "boolean" }, record: { type: "string" }, maker: { type: "string" }, group: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean" } } });
+  if (values.help) return console.log("node tools/check-verdicts.js [SHEET... | --group GROUP | --published] [--json]\nnode tools/check-verdicts.js --picture SHEET | --blank SHEET [--maker NAME] [--words | --mend] | --record FILE");
   if (values.record) {
     const r = record(readJSON(values.record));
     return console.log(r.state === "accepted" ? `${r.sheet} accepted in round ${r.round}, mean ${r.mean.toFixed(2)}` : `${r.sheet} ${r.problems.join("; ")}`);
@@ -352,8 +356,20 @@ function main() {
   const ids = named ? [...new Set([...positionals, ...(values.group === undefined ? [] : sheetsOf(values.group))])] : [...new Set([...now, ...written, ...ledger(DIR).map(r => r.sheet), ...dropped(DIR).map(r => r.sheet)])].sort();
   // Nothing examined is no pass.
   if (named && !ids.length) throw new Error(`The group ${values.group} has no drawn sheet, so nothing was examined.`);
+  const shelf = new Map();
+  if (values.published) {
+    if (named) throw Error("Use --published for the whole site and --group for working sheets");
+    const shown = siteBooks();
+    for (const id of shown.sheets) if (!now.includes(id) || readStage(path.join(DATA, id)) !== "live")
+      throw Error("Missing live sheet " + id);
+    require("./editions").editions(shown, (id, _, result) => shelf.set(id, result));
+  }
   const results = ids.map(id => {
-    try { return check(id); } catch (e) { return { sheet: id, state: "broken", retired: false, problems: [e.message] }; }
+    try {
+      const working = check(id);
+      if (!shelf.has(id) || working.retired || ["missing", "broken"].includes(working.state)) return working;
+      return { ...shelf.get(id), working: working.state };
+    } catch (e) { return { sheet: id, state: "broken", retired: false, problems: [e.message] }; }
   });
   const active = results.filter(r => !r.retired);
   const retired = results.filter(r => r.retired);
@@ -372,7 +388,7 @@ function main() {
     }, null, 2));
   } else {
     for (const r of results) {
-      const tag = r.retired ? " [retired]" : "";
+      const tag = r.edition ? ` [${r.edition.slice(0, 8)}, working sheet ${r.working}]` : r.retired ? " [retired]" : "";
       console.log(r.problems.length ? `  ${r.sheet}${tag} ${r.problems.join("\n    ")}` : `  ${r.sheet}${tag} accepted in round ${r.round}, mean ${r.mean.toFixed(2)}`);
     }
     if (ids.length) {
@@ -391,4 +407,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
-module.exports = { blank, captionsOf, check, needed, passes, pictureOf, record, wordsOf };
+module.exports = { blank, captionsOf, check, needed, passes, pictureOf, record, rejects, wordsOf };

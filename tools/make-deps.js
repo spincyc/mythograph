@@ -7,7 +7,7 @@ const { loadEngine } = require("../engine/config");
 const { discoverMaps } = require("../engine/spec");
 const { selection } = require("./site-books");
 const engine = loadEngine();
-const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
+const { execFileSync } = require("node:child_process");
 const root = "data/collection.json";
 const stage = process.env.STAGE || "live";
 function part(owner, name) {
@@ -16,7 +16,10 @@ function part(owner, name) {
   return file;
 }
 
-function sheet(ref) {
+function sheet(ref, commit) {
+  const read = f => JSON.parse(commit
+    ? execFileSync("git", ["show", commit + ":" + f], { encoding: "utf8", maxBuffer: 64 << 20 })
+    : fs.readFileSync(f, "utf8"));
   const file = part(root, ref);
   const m = read(file);
   const deps = new Set([file]);
@@ -35,13 +38,20 @@ function sheet(ref) {
   if (!/^[a-z][a-z0-9-]*$/.test(m.id) || file !== "data/" + m.id + "/map.json") throw Error("Unexpected sheet path " + file);
   return { id: m.id, deps: [...deps], relief, title: m.title || m.name, layout: m.layout || engine.defaultLayout };
 }
-const sheets = discoverMaps(root, { stage }).map(sheet);
+// Source checks depend on the working files. The site's terrain, layout and
+// collection membership come from the sheets that will actually be served.
+const shown = selection();
+const revisions = new Map(Object.values(shown?.editions || {}).flatMap(e => e.sheets.map(id => [id, e.commit])));
+const sheets = discoverMaps(root, { stage }).map(ref => {
+  const working = sheet(ref), commit = revisions.get(working.id);
+  return commit ? { ...sheet(ref, commit), deps: working.deps } : working;
+});
 const collections = Object.entries(Object.groupBy(sheets, s => s.title)).map(([title, rows]) => [slug(title), rows]);
 if (new Set(collections.map(([key]) => key)).size !== collections.length) throw Error("Duplicate collection slug");
 const ids = rows => rows.map(s => s.id).join(" ");
 console.log("# stage:", stage);
 console.log("SHEETS :=", ids(sheets));
-const shown = selection();
+console.log("EDITION_SHEETS :=", [...revisions.keys()].join(" "));
 const site = sheets.filter(s => !shown || shown.sheets.includes(s.id));
 console.log("LAND_SHEETS :=", ids(sheets.filter(s => s.relief)));
 console.log("SITE_SHEETS :=", ids(site));
@@ -52,5 +62,5 @@ console.log("DEFAULT_LAYOUT :=", layouts.length ? layouts.sort((a, b) => b[1].le
 for (const { id, deps } of sheets) console.log("$(BUILD)/worlds/" + id + ".json:", deps.join(" "));
 for (const [name, rows] of collections) {
   console.log("dist/offline-" + name + ".html: IDS :=", ids(rows));
-  console.log("dist/offline-" + name + ".html:", rows.map(s => "$(BUILD)/worlds/" + s.id + ".json").join(" "));
+  console.log("dist/offline-" + name + ".html:", rows.map(s => "$(BUILD)/" + (revisions.has(s.id) ? "editions" : "worlds") + "/" + s.id + ".json").join(" "));
 }
