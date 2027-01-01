@@ -20,6 +20,7 @@ const { weigh } = require("../../kit/write");
 const { sheetWords, tagSheet, tellNames } = require("../../kit/source");
 const {
   getGroup,
+  showEstimates,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -233,7 +234,7 @@ const DETAIL_LAYOUT = {
   // Toras Keep & House Durav widely separated with clean air from Herelech River, roads, and Andarist's Estate!
   "toras-keep": { at: [538, 456], minZoom: 2.0, kind: "fort", offset: [8, 3] },
   "misharn-plain": { at: [1038, 796], minZoom: 2.0, kind: "town", offset: [8, 3] },
-  "home-of-house-durav": { at: [634, 468], minZoom: 2.1, kind: "fort", offset: [8, 3], captionKey: "det-durav" },
+  "home-of-house-durav": { at: [634, 468], minZoom: 2.1, kind: "fort", offset: [8, 3] },
   // Positioned cleanly NW of Omtose Phellack, well clear of both river & vertical track on phone zoom!
   "azath-house-3": { at: [86, 314], minZoom: 2.0, kind: "fort", offset: [8, 3], captionKey: "det-azath" },
   "fallen-tower": { at: [232, 722], minZoom: 2.0, kind: "fort", offset: [8, 3], captionKey: "det-fallen" },
@@ -1350,6 +1351,7 @@ function buildKharkanasSpec() {
   // Tag canonical source metadata (told, places.ids, places.about), then wire full place_id coverage
   tagSheet(groupData, SHEET_ID, spec);
   places.ids = { ...extraPlaceIds, ...(places.ids || {}) };
+  showEstimates(sheet, places);
   tellNames(groupData, SHEET_ID, places, books);
 
   // Append canonical character_groups (`members`) to each volume

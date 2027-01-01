@@ -147,3 +147,20 @@ test("all twelve canonical Malazan sheets clear blocking review, depth floors, c
     assert.deepEqual(res.failed, [], `depth deficits on ${w.id}`);
   }
 });
+
+test("the Malazan ruler locates sourced events on the story clock", () => {
+  const { axis } = byId("malazan-timeline").geography;
+  const view = require("../sources/malazan/sheets/malazan-timeline.json");
+  const { events, eras } = require("../sources/malazan/chronology.json");
+  assert.ok(eras.every(e => e.clock === "order"));
+  assert.equal(axis.measures, view.axis_title);
+  assert.match(axis.measures, /story order/i);
+  assert.equal(axis.ticks.length, view.axis_marks.length);
+  for (const tick of axis.ticks) {
+    const mark = view.axis_marks.find(m => m.label === tick.label && m.t === tick.t);
+    const scene = events.find(e => e.id === mark.id);
+    assert.equal(scene.t, mark.t, mark.id);
+    assert.equal(scene.era_id, mark.era_id);
+    assert.ok(mark.refs.length && mark.refs.every(ref => scene.refs.includes(ref)), mark.id);
+  }
+});

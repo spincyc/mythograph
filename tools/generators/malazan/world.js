@@ -20,6 +20,7 @@ const { weigh } = require("../../kit/write");
 const { sheetWords, tagSheet, entityTag, outBase } = require("../../kit/source");
 const {
   getGroup,
+  showEstimates,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -588,9 +589,9 @@ function buildLandGeometry() {
     { pts: [[568, 248], [556, 270], [562, 294], [546, 320]], seed: 511, amp: 5.4 },
     // Genabackis: Lake Azur west outflow -> Seeker's Deep
     { pts: [[992, 258], [972, 268], [954, 274], [936, 282]], seed: 521, amp: 4.0 },
-    // Genabackis: Catlin River (inland highlands north of Capustan -> east coast) + tributary
-    { pts: [[1046, 250], [1064, 254], [1078, 264], [1094, 272]], seed: 523, amp: 4.0 },
-    { pts: [[1056, 274], [1068, 266], [1078, 264]], seed: 527, amp: 2.0 },
+    // Genabackis: Catlin River (south of Capustan to the east coast) + tributary
+    { pts: [[1042, 320], [1060, 326], [1078, 324], [1096, 316]], seed: 523, amp: 4.0 },
+    { pts: [[1058, 350], [1067, 338], [1078, 324]], seed: 527, amp: 2.0 },
     // Genabackis: Northern Silver Lake river + eastern highland tributary (eased south with northern shore!)
     { pts: [[1052, 166], [1034, 154], [1024, 138], [1006, 120]], seed: 531, amp: 5.0 },
     { pts: [[1064, 148], [1044, 144], [1028, 140]], seed: 532, amp: 2.6 },
@@ -782,7 +783,7 @@ const WORLD_PLACES = {
   mott:             { at: [1006, 170], offset: [10, 6],  minZoom: 1.95, kind: "city" },
   blued:            { at: [1050, 168], offset: [10, 4],  minZoom: 2.0,  kind: "city" },
   saltoan:          { at: [1042, 250], offset: [10, -8], minZoom: 2.1,  kind: "city" },
-  "catlin-river":   { at: [1064, 264], offset: [10, -6], minZoom: 2.2,  kind: "landmark" },
+  "catlin-river":   { at: [1060, 326], offset: [10, -6], minZoom: 2.2,  kind: "landmark" },
   bastion:          { at: [1022, 326], offset: [-10, 4], minZoom: 1.85, kind: "city" },
   callows:          { at: [978, 352], offset: [-10, 4],  minZoom: 1.9,  kind: "city" },
   morn:             { at: [1004, 404], offset: [-10, 6], minZoom: 1.85, kind: "ruin" },
@@ -790,7 +791,7 @@ const WORLD_PLACES = {
   "forgotten-holding": { at: [1108, 416], offset: [-10, 6], minZoom: 2.1, kind: "landmark" },
   "seguleh-island": { at: [938, 412], offset: [-17, 0],  minZoom: 1.85, kind: "landmark", displayName: "Seguleh Island" },
   spawns:           { at: [1132, 436], offset: [10, 4],  minZoom: 2.0,  kind: "landmark" },
-  maiten:           { at: [1076, 368], offset: [-10, 4], minZoom: 2.05, kind: "city" },
+  maiten:           { at: [966, 292], offset: [-10, 4], minZoom: 2.05, kind: "city" },
 
   // ── Quon Tali, Falar & Malaz Island (Li Heng clear of river/forest/route, City of Cawn NW clear of route & coast, Dariyal clear of Nap coast!)
   unta:             { at: [774, 466], offset: [-10, -10], major: true, kind: "capital" },
@@ -2144,6 +2145,7 @@ function buildWorldSpec() {
     if (knownPlaceNames.has(name) && !fullIds[name]) fullIds[name] = pid;
   }
   places.ids = fullIds;
+  showEstimates(sheet, places);
 
   return {
     id: sheet.sheet_id,

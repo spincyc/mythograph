@@ -7,7 +7,6 @@
     "Riven Keep": { "at": [436, 258], "offset": [-14, 4], "major": true, "kind": "fortress" },
     "Sedis Hold": { "at": [548, 122], "offset": [0, -16], "major": true, "kind": "fortress" },
     "Omtose Phellack of the Jaghut": { "at": [152, 356], "offset": [14, 3], "major": true, "kind": "ruin" },
-    "Andarist’s Estate": { "at": [756, 462], "offset": [-14, 4], "major": true, "kind": "fortress" },
     "Hust Forge": { "at": [802, 560], "offset": [-14, 4], "major": true, "kind": "fortress" },
     "Yedan Monastery": { "at": [988, 536], "offset": [14, 4], "major": true, "kind": "temple" },
     "Valley of Tarns": { "at": [1068, 628], "offset": [14, 8], "major": true, "kind": "battlefield" },
@@ -21,17 +20,11 @@
     "Great Hall of the Citadel": { "at": [934, 624], "offset": [12, -6], "minZoom": 2.6, "kind": "temple" },
     "Yannis Monastery": { "at": [1062, 504], "offset": [10, -8], "minZoom": 1.8, "kind": "temple" },
     "Vanut Hold": { "at": [854, 602], "offset": [-10, -8], "minZoom": 1.8, "kind": "fortress" },
-    "Great House of Enes": { "at": [714, 338], "offset": [-12, 4], "minZoom": 1.8, "kind": "fortress" },
     "Azathanai Village": { "at": [252, 418], "offset": [10, -10], "minZoom": 1.6, "kind": "city" },
     "Drukorlas Estate": { "at": [494, 424], "offset": [10, 6], "minZoom": 1.9, "kind": "fortress" },
-    "The Estate of Hish Tulla": { "at": [684, 520], "offset": [0, -14], "minZoom": 1.9, "kind": "fortress" },
     "Calat’s Seasonal Headquarters": { "at": [1104, 260], "offset": [-12, 8], "minZoom": 1.8, "kind": "fortress" },
     "Urusander’s Camp at Neret Sorr": { "at": [1216, 502], "offset": [10, 6], "minZoom": 1.8, "kind": "camp" },
-    "The Hust Legion Encampment": { "at": [760, 742], "offset": [-10, 4], "minZoom": 1.8, "kind": "camp" },
-    "Kagamandra’s Family Estate": { "at": [994, 344], "offset": [10, 4], "minZoom": 2, "kind": "fortress" },
-    "Deniers’ Camp": { "at": [798, 416], "offset": [10, 4], "minZoom": 2, "kind": "camp" },
-    "Varandas’s Tower": { "at": [218, 314], "offset": [10, 4], "minZoom": 2, "kind": "fortress" },
-    "Manaleth Keep": { "at": [952, 510], "offset": [10, 4], "minZoom": 2, "kind": "fortress" }
+    "The Hust Legion Encampment": { "at": [760, 742], "offset": [-10, 4], "minZoom": 1.8, "kind": "camp" }
   },
   "estimates": {
     "Kharkanas": { "at": [902, 646], "minZoom": 16 },
@@ -39,16 +32,23 @@
     "Youth Forest": { "at": [896, 444], "minZoom": 16 },
     "Old Forest": { "at": [722, 616], "minZoom": 16 },
     "Glimmer Fate": { "at": [960, 250], "minZoom": 16 },
-    "Forulkan Border": { "at": [786, 908], "minZoom": 16 }
+    "Forulkan Border": { "at": [786, 908], "minZoom": 16 },
+    "Andarist’s Estate": { "at": [756, 462], "minZoom": 1 },
+    "Great House of Enes": { "at": [714, 338], "minZoom": 1.8 },
+    "The Estate of Hish Tulla": { "at": [684, 520], "minZoom": 1.9 },
+    "Kagamandra’s Family Estate": { "at": [994, 344], "minZoom": 2 },
+    "Deniers’ Camp": { "at": [798, 416], "minZoom": 2 },
+    "Varandas’s Tower": { "at": [218, 314], "minZoom": 2 },
+    "Manaleth Keep": { "at": [952, 510], "minZoom": 2 },
+    "Toras Keep": { "at": [538, 456], "minZoom": 2 },
+    "Misharn Plain": { "at": [1038, 796], "minZoom": 2 },
+    "The Home of House Durav": { "at": [634, 468], "minZoom": 2.1 }
   },
   "details": {
     "Hall of Portraits": { "at": [884, 614], "minZoom": 2.8, "kind": "town", "offset": [-8, -4] },
     "Suruth Common": { "at": [902, 696], "minZoom": 2, "kind": "town", "offset": [8, 3] },
     "Tower of Hate": { "at": [112, 514], "minZoom": 1.9, "kind": "fort", "offset": [8, 3] },
     "Hust Mines": { "at": [806, 692], "minZoom": 1.9, "kind": "town", "offset": [8, 3] },
-    "Toras Keep": { "at": [538, 456], "minZoom": 2, "kind": "fort", "offset": [8, 3] },
-    "Misharn Plain": { "at": [1038, 796], "minZoom": 2, "kind": "town", "offset": [8, 3] },
-    "House Durav": { "at": [634, 468], "minZoom": 2.1, "kind": "fort", "offset": [8, 3] },
     "Azath House at Omtose Phellack": { "at": [86, 314], "minZoom": 2, "kind": "fort", "offset": [8, 3] },
     "Fallen Tower": { "at": [232, 722], "minZoom": 2, "kind": "fort", "offset": [8, 3] }
   },
@@ -135,7 +135,7 @@
     "Hust Mines": "hust-mines",
     "Toras Keep": "toras-keep",
     "Misharn Plain": "misharn-plain",
-    "House Durav": "home-of-house-durav",
+    "The Home of House Durav": "home-of-house-durav",
     "Azath House at Omtose Phellack": "azath-house-3",
     "Fallen Tower": "fallen-tower",
     "Sea of Vitr": "sea-of-vitr",
@@ -390,7 +390,7 @@
       "locator": "Forge of Darkness, Ch. 9",
       "told": { "from": "forge-of-darkness/ch09" }
     },
-    "House Durav": {
+    "The Home of House Durav": {
       "note": "Cryl anticipates feeling like a stranger at the family table when he returns to House Durav.",
       "locator": "Forge of Darkness, Ch. 2",
       "told": { "from": "forge-of-darkness/ch02" }

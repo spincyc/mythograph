@@ -183,7 +183,25 @@ function climbTo(groupData, pid, targetSet) {
   return null;
 }
 
+// A traveller can stop at a place even when no bearing fixes its position.
+// Keep the coordinates and zoom threshold. The map draws an estimate mark.
+function showEstimates(sheet, places) {
+  const unresolved = new Set(sheet.scope.estimate_place_ids);
+  for (const [name, id] of Object.entries(places.ids)) {
+    if (!unresolved.has(id)) continue;
+    const mark = places.settlements[name] || places.details[name];
+    if (!mark) continue;
+    const [x, y, minZoom] = Array.isArray(mark) ? mark : [...mark.at, mark.minZoom ?? 1];
+    (places.estimates ??= {})[name] = { at: [x, y], minZoom };
+    delete places.settlements[name];
+    delete places.details[name];
+    unresolved.delete(id);
+  }
+  if (unresolved.size) throw Error("Missing estimated places: " + [...unresolved].join(", "));
+}
+
 module.exports = {
+  showEstimates,
   ROOT,
   DATA,
   GROUP,

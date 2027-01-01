@@ -18,6 +18,7 @@ const { tidy, weigh } = require("../../kit/write");
 const { sheetWords, tagSheet, tellNames, entityTag } = require("../../kit/source");
 const {
   getGroup,
+  showEstimates,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -2279,6 +2280,7 @@ function buildLiHengSpec() {
   for (const pid of drawnIds) {
     places.ids[nameOf(pid)] = pid;
   }
+  showEstimates(sheet, places);
   tellNames(groupData, SHEET_ID, places, cleanBooks);
 
   cleanBooks.forEach((bk, bIdx) => {

@@ -493,6 +493,7 @@ function generate(outBaseDir) {
   titles[sheet.name] = { at: [218, 60], size: 20.4, kind: "tier", wrap: 22 };
   titles[sheet.title] = { at: [218, 114], size: 16.8, kind: "plain" };
   titles[sheet.author] = { at: [218, 134], size: 16.4, kind: "plain" };
+  titles[cap[sheet.axes.says]] = { at: [218, 166], size: 16.4, kind: "plain", wrap: 21 };
 
   const places = {
     settlements,

@@ -88,23 +88,6 @@ const THEATER_TINT = {
   "th-lands":        "#6e553b",
 };
 
-// Strictly temporal Burn's Sleep & epoch ruler ticks (captions resolved from sheet.wording).
-const AXIS_TICKS = [
-  { t: 10500,  segment: "era-elder",     captionKey: "tick-elder-age" },
-  { t: 25101,  segment: "era-elder",     captionKey: "tick-300k-before-bs" },
-  { t: 30356,  segment: "era-rise",      captionKey: "tick-1058-bs" },
-  { t: 50622,  segment: "era-rise",      captionKey: "tick-1084-bs" },
-  { t: 70002,  segment: "era-rise",      captionKey: "tick-1154-bs" },
-  { t: 109023, segment: "era-campaigns", captionKey: "tick-1159-bs" },
-  { t: 120500, segment: "era-campaigns", captionKey: "tick-1163-bs" },
-  { t: 140043, segment: "era-campaigns", captionKey: "tick-1164-bs" },
-  { t: 210011, segment: "era-campaigns", captionKey: "tick-1165-bs" },
-  { t: 230027, segment: "era-campaigns", captionKey: "tick-1167-bs" },
-  { t: 271490, segment: "era-campaigns", captionKey: "tick-1168-bs" },
-  { t: 300080, segment: "era-witness",   captionKey: "tick-1174-bs" },
-  { t: 300600, segment: "era-witness",   captionKey: "tick-1175-bs" },
-];
-
 // Curated 63 Tier-0 resting saga milestones with individually audited glyph kind and
 // disciplined major emphasis (<= 45% per era so Era 3 retains full primary type & turning-point rings).
 const TIER0_CURATED = new Map([
@@ -436,11 +419,8 @@ function generate(outDirArg) {
   const eraById = new Map(eras.map((e) => [e.id, e]));
 
   const axis = {
-    ticks: AXIS_TICKS.map((tk) => ({
-      t: tk.t,
-      segment: tk.segment,
-      label: say(tk.captionKey),
-    })),
+    measures: sheet.axis_title,
+    ticks: sheet.axis_marks.map(({ t, label, era_id }) => ({ t, label, segment: era_id })),
   };
 
   const tracks = scopedTracks.map((tr) => ({
