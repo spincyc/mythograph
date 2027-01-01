@@ -1,8 +1,9 @@
 # Where the project stands, and what comes next
 
-Updated on 31 December 2026. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
+Updated on 1 January 2027. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
 
 ```sh
+node tools/check-verdicts.js --published      # the editions selected for the site
 node tools/check-verdicts.js                  # which sheets are accepted, returned or changed since
 node tools/check-fitness.js                   # the choice of plates, and the plan of each museum plate
 cd $CORPUS && make status GROUP=<group>       # which jobs are done, ready or waiting
@@ -31,8 +32,8 @@ The best visual companions to these books that anybody has made: every fact read
 | Dracula | complete (29 chapters read; **3,875 of 3,875 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`dracula-timeline` R5 **8.00**, `dracula-map` R3 `--words` **8.25**, all Phase 2B archival cutaways modernized & accepted **8.00–9.00**); Stages 0–6 settled in DAG | yes |
 | Wuthering Heights | complete (34 chapters read; **2,789 of 2,789 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`wuthering-heights-timeline` R7 **8.25**, `wuthering-heights-map` R3 **8.25**, all Phase 2B archival cutaways modernized & accepted **8.50–9.25**); Stages 0–6 settled in DAG | yes |
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
-| The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
-| Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
+| The Solar Cycle, 12 volumes | All 329 chapters read. New or corrected claims await independent reading. | The genealogy stands. [Eight sheets are being revised.](#the-solar-cycle-on-one-ground-and-one-clock) | Last accepted edition |
+| Malazan, 31 volumes available | 782 units read. *Upon a Dark of Evil Overlords* is unavailable. New bearings and chronology notes await independent reading. | [Twelve sheets](#malazan), with work in progress on the maps and timeline. | Last accepted edition, limited sources |
 | Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R15 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
@@ -80,28 +81,23 @@ Begin the next book with its timeline. Leave the earlier sheets at their present
 
 ### The Solar Cycle on one ground and one clock
 
-The repair of its sources, steps 1 to 3 below, does not depend on the museum plate and can go on beside it.
+The independent readings below concern the working sheets of 31 December. The public site and the offline readers keep the accepted edition during revision. See [publication](algorithm.md) before changing the edition in `data/site.json`.
 
 On 30–31 December the first pass settled 384 records of direction or distance, aligned the clock, then laid 301 place IDs on three local grids. The Whorl cutaway went first. Inspect it beside Viron. Looking east, north falls on the left. Blood’s villa, Viron and Lake Limna follow one another from north to south. The pole line belongs in its own west–east inset. Horn remembers the lake to the north in *On Blue’s Waters*, chapter 14. The journeys in *Lake*, chapter 6 and *Exodus*, chapter 13 put it south. The sources preserve the contrary reading.
 
-All five eras measure order. Distances between ticks and lengths of bars cannot give elapsed years or days. Consult each span’s duration. The alternative date at the island pit shares the position of the fall. The judge found that moving the death and transfer there leaves the reader pointing to Green. Keep the uncertainty in the notes and check the lander separately. Dates in an appendix need the same proof as dates in a chapter. The translator can describe a town without going there. In *In Green’s Jungles*, chapter 19, the written account of the sleeping camp comes before the story of meeting Hide. The meeting came first in the story.
+All five eras measure order. Consult each span for duration. The revised timeline distinguishes the pit on Blue from the transfer at the ruined lander on Green. The earlier death remains uncertain. The interval after the exodus has no fixed fifteen-year length.
 
 The new ground uses local distances. On Urth the half league below the Vincula and the twenty leagues from the lazaret to the Last House do not justify a continental ruler. The old 100-league bar is gone. The mapping of Thrax is enlarged. A place drawn as a point may span much of a plate. From the barracks in *Shadow*, chapter 30, the Field lies southwest and the Wall to the north and east. The setting sun in chapter 27 picks out a different stretch of that same Wall. The compound had been filed inside the Field, so the automatic direction check skipped them. Compare the city and country plates at both marks.
 
-The reader finds at least one map mark for all 58 overview events. Of the 1,721 events, 1,686 have place IDs, 785 match a named marker directly, and 710 more match through a containing place. Of the 191 located events left without a map target, 54 are aboard Horn’s sloop, the *Wavelily* or the *Samru*. A vessel needs the position of that leg of its voyage. A permanent mark would mislead. Thirty-five other events have no matching canonical place, including editorial notes and descriptions of places that the speaker never visits.
+#### Changes since the returns
 
-#### Why eight came back, and where to start
+The source checks now account for the 42 courses and 24 milestones. Endroad and the bridge are separate. The Great Keep is north of Matachin Tower and Thrax is north of Stone Town. Blue and Green show Horn’s northern course, the turn beyond Strik, the forks of the Shadelow and the front north of Gaon.
 
-The maps now agree with one another. What was still wrong is mostly where people go on them: of the seventeen faults that mislead, ten are a stop on the wrong mark or a leg that leaves the wrong way, and two a milestone that points to the wrong place. The plates were not to blame. The sources folded several places into one stop, and said “north” in a sentence that no check read. `check-journeys.js` now reads both ([the rules](sources.md#stops-legs-and-milestones)). So start in the sources, not at the plates:
+In Nessus the apprentices swim from the steps where Severian later lands. He crosses the Illuminated Bridge before the guards detain him near the west bank. Dorcas watches from the Hall steps while Severian stands on the scaffold. The hill where he sees the Wall is inside it. The chapter leaves a gap in Agia’s journey from the field to the cell.
 
-1. `check-journeys.js --group solar-cycle --facts`: 42 ways told only in words. On eight of them a plate seems to go the other way, among them Gaon to its front line, New Viron to the floating plain, Stone Town to Thrax and Orchid’s house to the Orilla. Then 24 milestones that leave the map dark.
-2. The same without `--facts`: 89 marks where somebody who carries the volume acts and the journey goes by, such as the fortress in *Shadow* 28 to 31. Each becomes a stop, or is written into `passes`.
-3. Endroad: `godlings-bridge` lies a league away and is filed inside `endroad`, so the reader shows the arrival at the bridge. Look for other places filed inside what they are only near.
-4. Then lay the ground again where a new bearing moves it, draw the seven spatial sheets and the timeline, walk each main journey with `--walk`, and have all eight judged by new judges.
+Both the ground and the clock pass. The Nessus journeys pass. The other six maps have 59 stops to investigate with `node tools/check-journeys.js --group solar-cycle`. They are on Urth (14), Blue and Green (9), the Whorl (5), Viron (8), House Absolute (8) and Tzadkiel’s ship (15). Begin with the arrest before the plum grove. Check the passages before adding visits. A person looking at a place need never reach it. Use `passes` for such a case, with the reason.
 
-`$CORPUS/tools/dag.py` runs the ground and the clock check for a job and not yet this one: add it to the jobs `source`, `draw` and `judge`. Until then run it by hand. An accept is refused without it.
-
-Until the last of the eight is accepted, the gate fails for the whole site. Its last good edition is of 30 December. `make check` stops at the verdicts, before the tests, so run `make test` by itself as well: a heading that had changed on the timeline and not in `data/comparisons.json`, and a stale depth audit, stayed unseen this way.
+After the repairs, walk each main journey with `--walk` and have all eight sheets judged again. The working verdicts remain open. No fresh verdict follows from a passing layout check.
 
 #### The independent readings
 
@@ -131,7 +127,7 @@ Desktop zoom reached 58, 303 and 1,721 events at 1×, 1.6× and 2.8×. At phone 
 - The three style IDs are `parchment`, `relief` and `ink`. Names such as Chronicle and Folio vary by form. The drawing brief now points to the list. A mistaken style name produced only a Node version, or vanished beside a valid one. The picture tool now reports the name and available choices.
 - The repository entry points assumed a branch named `main` even where the workspace required a feature branch. In a managed workspace follow its branch instructions.
 - Use a full visit ID when two books give a route the same name. The name opens the first one. A place selection can also need the canonical ID. Several phone selections frame the label while the feature itself is offscreen.
-- A test of the verdict report used to require every active sheet to stand accepted. It now compares each state with the last recorded decision and requires both report formats to exit with failure when a sheet is returned. The publication check still fails on a return.
+- Run the working verdict check before removing an edition pin. A changed picture needs another look even when its previous round was accepted.
 
 #### Other issues from the earlier review
 
@@ -142,6 +138,14 @@ Desktop zoom reached 58, 303 and 1,721 events at 1×, 1.6× and 2.8×. At phone 
 - Tales told of an earlier time stand on the timelines without a mark.
 
 Detailed private execution checklist (including `$CORPUS` claim counts, Storage Plan `#7` retrofit, and weak-agent DAG guardrails) lives in `$CORPUS/docs/handoff.md`.
+
+### Malazan
+
+The four eras measure story order. All thirteen ruler marks have chapter references. The ruler uses named events where no year is established. The two conversations involving Heboric and Picker occur after the separate scenes with overlapping participants. All 16,965 events pass the clock check.
+
+All seven maps have axes. The Catlin runs south of Capustan and Maiten lies west of Darujhistan. Twenty-nine marks without enough evidence for a position are estimates. The ground check passes on all seven maps. They have too few shared marks to require a common grid. Check three inferred directions again, for Icarias, the Jaghut barrow and the inner wall of Li Heng.
+
+The sources pass the journey check. Of the 69 stops to investigate, 38 are on the world map, eight in Darujhistan, nine in Malaz City and fourteen in Li Heng. Run `node tools/check-journeys.js --group malazan`. Compare the locations of characters with those of witnesses, especially at Aren. Each changed sheet needs an independent reading before the new edition can go on the site.
 
 ### Settled policy decisions (30 December 2026)
 
