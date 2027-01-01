@@ -76,7 +76,7 @@ const { library } = require("./tools/data");
 const { plateStyle } = require("./tools/build");
 const map = require("./atlas/cartography");
 const journeys = require("./atlas/journeys");
-const { ids, spec, styles, close } = JSON.parse(process.argv[1]);
+const { ids, spec, styles, close, zooms } = JSON.parse(process.argv[1]);
 const relief = !styles.length || styles.includes("relief");
 const { worlds, shared } = library({ ids: ids.length ? ids : undefined, spec: spec || undefined,
   ...(relief ? { reliefTier: "web" } : { vectorOnly: true }) });
@@ -90,7 +90,7 @@ const out = worlds.map(w => {
   return { id: w.id, drawings: wanted.map(style => {
     const p = map.plate({ ...w, assets: shared }, style);
     return { style, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960"><style><![CDATA[${shared.font}]]></style>${p.ground}${p.labels}</svg>`,
-      close: close.map(box => journeys.sheet({ ...w, assets: shared }, p, box, w.id, [], 1400, undefined, { preserveCrop: true })) };
+      close: close.map((box, i) => journeys.sheet({ ...w, assets: shared }, p, box, w.id, [], 1400, undefined, { preserveCrop: true, zoomRatio: zooms[i] })) };
   }) };
 });
 fs.writeSync(1, JSON.stringify(out));
@@ -347,7 +347,7 @@ def box(value):
 
 def plates(cameras, args, out):
     boxes = [closer(*view) for view in args.close]
-    sheets = node(DRAW, {"ids": args.sheets, "spec": args.spec, "styles": args.styles, "close": boxes})
+    sheets = node(DRAW, {"ids": args.sheets, "spec": args.spec, "styles": args.styles, "close": boxes, "zooms": [view[2] for view in args.close]})
     with TemporaryDirectory(prefix="mythograph-shots.") as tmp:
         def shoot(svg, stem, crops, zoom=None):
             page = Path(tmp) / f"{stem}{crops[0][0]}.html"

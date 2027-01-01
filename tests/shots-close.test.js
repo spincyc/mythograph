@@ -27,3 +27,9 @@ test("what waits for a zoom is on the close view and not on the plate at rest", 
   assert.ok(!text(p.ground + p.labels).includes(word), `${name} is on the plate at rest`);
   assert.ok(text(journeys.sheet({ ...w, assets: shared }, p, box, "close", [], 1400, undefined, { preserveCrop: true })).includes(word), `${name} is missing at zoom 4`);
 });
+
+test("a rounded crop cannot hide the people who appear at exactly 4.8×", () => {
+  const run = python(`views = [(650, 420, z) for z in (2.8, 4.8)]; options = {"ids": ["treasure-island-timeline"], "spec": None, "styles": ["ink"], "close": [shots.closer(*view) for view in views], "zooms": [v[2] for v in views]}; print(json.dumps(["Cabin · Anchorage · Livesey" in svg for svg in shots.node(shots.DRAW, options)[0]["drawings"][0]["close"]]))`);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(JSON.parse(run.stdout), [false, true]);
+});
