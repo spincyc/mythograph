@@ -33,7 +33,7 @@ The best visual companions to these books that anybody has made: every fact read
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
 | The Solar Cycle, 12 volumes | All 329 chapters read. The local revision has 46,213 of 46,226 claims judged right and 13 open. | The genealogy stands. See [the eight fresh verdicts](#the-solar-cycle-on-one-ground-and-one-clock). | Earlier edition only |
 | Malazan, 31 volumes available | complete (782 units read; 77,552 entities; 25,087 scenes; 16,965 events; **332,544 of 332,544 claims judged right — `CLAIMS CHECK PASSED`**, including all `1,104` `sheets/*` claims; *Upon a Dark of Evil Overlords* unavailable and disclosed via `limited` in `data/site.json`) | **12 of 12** canonical Standard-3 sheets accepted (`malazan-timeline` R3 `--mend` **8.50**, `malazan` R7 `--words` **7.75**, `kharkanas` R4 `--words` **8.50**, `malazan-darujhistan` R7 `--words` **7.75**, `malazan-malaz-city` R5 `--words` **8.25**, `malazan-letheras` R6 `--words` **8.50**, `malazan-li-heng` R5 `--words` **8.25**, `malazan-moons-spawn` R5 `--words` **8.75**, `malazan-genealogy` R6 `--words` **9.00**, `malazan-houses` R3 `--mend` **7.75**, `malazan-cosmology` R5 `--words` **8.00**, `malazan-relics` R4 `--words` **8.50**); Stages 0–6 settled in DAG; 6 superseded legacy sheets retired (`STAGE=off`) & aliased in `data/collection.json`; 7 legacy monolithic generators removed | yes (`limited`) |
-| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R9 7.50, ship R10 7.50, stockade R10 7.50, timeline R7 and words R8 7.75, company R5 7.50) | step 3B pending |
+| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R9 7.50, ship R11 7.50, stockade R11 7.50, timeline R7 and words R8 7.75, company R6 7.50) | step 3B pending |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -67,13 +67,10 @@ Step 3B needs independent readers for the changed claims. Keep the book off the 
 | | Work | Where | What it needs at the end |
 | --- | --- | --- | --- |
 | A | A ruler of real days | the chronology and view of the book, `tools/check-clock.js`, `tools/review/museum.js`, `atlas/render/timeline-layout.js`, `tools/generators/treasure-island/timeline.js` | A full round by a new judge |
-| B | Headings that hold | `tools/generators/treasure-island/company.js`, `tools/review/museum.js` | `--mend` if no more than a twentieth of the plate changes, otherwise a full round |
-| C | The margin of the print | `tools/print.js`, `engine/assets.js`, `assets/` | No round. Look at all five prints |
-| D | One fence, and three small things on the ship | `tools/generators/treasure-island/fort.js`, `ship.js` | `--mend` for each sheet |
 | E | Shading in the relief edition | `engine/relief.js`, `tools/kit/relief.js`, both painters, `tools/print.js` | The mark does not cover this edition, so a judge looks at it again |
 | F | Lettering over the relief, and a larger island | `tools/generators/treasure-island/island.js`, `tools/kit/relief.js` | `--mend` for the lettering, a full round for the size |
 
-A is the long one and the one that matters most. B, C and D can go on beside it, but A and B share `museum.js`. E follows C, and F follows E, because they share files. Before the first change to the engine keep a hash of the exported plate of every active sheet in all three editions. Afterwards only the sheets named here may differ. Each check below is written first and seen to fail on the sheet as it is.
+Before the first change to the engine keep a hash of the exported plate of every active sheet in all three editions. Afterwards only the sheets named here may differ. Each check below is written first and seen to fail on the sheet as it is.
 
 ##### A · A ruler of real days
 
@@ -114,23 +111,6 @@ Everything else on the island lies between two of these, in order and at even st
 
 **Done when** noon to sunset has the same length on days 1, 2 and 3; A, B and C each stand on one vertical through both accounts; every name on the island can be read with the head upright; and somebody who has not read the book can say from the plate how long Jim was away from the stockade.
 
-##### B · Headings that hold
-
-Sixteen of the 39 names stand under the heading of another group. Under “Squire’s faithful party & retainers” stand the mutineers, Job Anderson, George Merry, Dick Johnson, the forecastle mutineers and the man shot on deck. Silver and Israel Hands stand under “Bristol hands, civilians & the Crown”, and so does Jim. `BAND_SPECS` ends the three groups at 555, 415 and 790, and the plate never shows it. Give up the three wide headings, or show their limits, and give the mutineers at the lower left a name of their own. Check in `museum.js`: on a relations plate every person stands inside the printed limits of the group that `faction` names, or outside all of them. **Done when** a stranger with the key covered names the side of each of the six in the first list.
-
-##### C · The margin of the print
-
-- **Type.** The running text asks for `Georgia,serif` and falls back on a font of the machine. The family of the plates is Cormorant Garamond, and the library holds only its bold and its semi-bold italic. Add an upright weight for text from the same family under the same licence, for the print only, so that the site does not grow. The signs ′ and ″ are missing from both files, so A′ and every measure in feet and inches fall back as well, also inside the drawing. Draw them as strokes or add a font that has them.
-- **Key.** `key()` takes the heaviest stroke of each role, so on the ship “In section” and “Beyond the cut” look alike. Take the weight that carries most of the drawing. Where there are no roles it prints `plate.base.shows`, which is no key: on the timeline and the company leave the heading out, because the plate has its own key.
-- **Year.** `getUTCFullYear()` prints the next year on the evening of 31 December. Use the local year.
-
-**Done when** `pdffonts` lists one family for each of the five prints, and `tests/print-plate.test.js` holds the key and the year.
-
-##### D · Small mends
-
-- **The fence of the stockade.** In `fencePlan`, two sides are pickets at rest and the other two a solid bar until 2.4. No reason is recorded. Draw four alike, and watch the limit of 320 KiB.
-- **The ship, under the glass.** A leg of the cabin table runs over the hatching, the ends of the tackle by the tiller hang in the air, and the measure of the barrel touches the barrel.
-
 ##### E · Shading in the relief edition
 
 `engine/relief.js` returns nothing for a measured plate, with the remark that all editions carry the same terrain. So the relief edition of the map is the hachures in other colours. [The rule](briefs/README.md#how-it-is-drawn) is now settled: this edition has continuous shading and no hachures. Compute it from `relief(base).height`, the model that gives the contours and the section. Do not use the heights of `tools/relief.py`, which are invented from ridge lines. Light from the north-west, level ground the lightest, contours and names above it as lines. The export, the reader and the print take the same shading, the print at 300 to the inch. Parchment and ink stay as they are, byte for byte. **Done when** the edition hangs beside the San Diego chart on [the wall](briefs/README.md#the-wall), and the steep side in the shading is the steep side in the section.
@@ -141,6 +121,12 @@ Sixteen of the 39 names stand under the heading of another group. Under “Squir
 - The island fills 71 percent of the height inside the frame and a third of the width. At about 79 units to the mile in place of 70 it reaches four fifths. Everything hangs on `mile`, but each label and table is set by hand. Do this last, and only if the map goes to a full round.
 
 #### What a clean review can still miss
+
+The judges accepted three small mends without changing the scores. These points remain.
+
+- **Company, round 6.** Below Gray, Silver’s line of command crosses two lines. The bracket beside Hands is far from the short underline beneath “Silver’s men”.
+- **Stockade, round 11.** The wall-head level crosses the eave. The datum near the shore is faint. Two key entries on the print repeat samples on the plate.
+- **Hispaniola, round 11.** At 6×, two braces under the berths end short and the lower tick of the barrel measure merges into the deck. Four line samples appear twice on the print.
 
 Heights, depths between soundings and timber sizes remain estimates. Stevenson gives no unit for his soundings. Keep both accounts of the run to North Inlet, because the chart and the story give different distances. Look for a leader through a dimension, an overprint that hides an arrow, or a moving boat that lights the wrong shore. Compare the full set in ink, and trace the journey with the timeline beside it.
 
