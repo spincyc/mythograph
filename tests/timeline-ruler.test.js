@@ -289,7 +289,8 @@ test("the schooner follows local waters and the coracle leaves the bow after the
   assert.ok(scene("overhearing-cabin").place_ids.includes("ben-gunns-handmade-boat"));
   assert.ok(scene("peeking-into-cabin").place_ids.includes("coracle-at-stern-window"));
   assert.equal(scene("overhearing-cabin").mobilePlace, undefined);
-  for (const [name, water] of [["watchmen-wake", "fairway"], ["waking-off-haulbowline", "west-coast-sea"],
+  assert.ok(scene("watchmen-wake").place_ids.includes("hispaniola"));
+  for (const [name, water] of [["watchmen-wake", "skeleton-island-straits"], ["waking-off-haulbowline", "west-coast-sea"],
     ["mastering-the-coracle", "west-coast-sea"], ["sighting-and-chasing", "reach-beyond-the-cape"]]) {
     const e = scene(name);
     assert.ok(e.place_ids.includes("ben-gunns-handmade-boat"));

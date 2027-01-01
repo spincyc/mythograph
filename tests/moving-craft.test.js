@@ -21,7 +21,9 @@ const atHawser = reader.resolvePlaceOnTimeline(boat, ship, timeline).eventIds;
 
 test("Jim’s coracle keeps its identity while its links follow the water in both directions", () => {
   for (const [prefix, water, shipMarks = []] of [
-    ["watchmen-wake", "The Anchorage Fairway"],
+    // In XXIII the current has swept both craft through the narrows by the
+    // time Jim hears the watchmen. The stern-window scene is still in the fairway.
+    ["watchmen-wake", "Skeleton Island Straits", ["The Hispaniola"]],
     ["waking-off-haulbowline", "The West Coast Sea"],
     ["mastering-the-coracle", "The West Coast Sea"],
     ["sighting-and-chasing", "The Reach Beyond the Cape", ["The Hispaniola"]],
