@@ -27,6 +27,12 @@ const total = (list) => list.reduce((n, f) => n + f.n, 0);
 // Standalone locators are not dates. A date may still cite the part in parentheses.
 const CHAPTER = /^\s*(?:(?:\S+\s+)?(?:[Cc]h(?:apters?|s)?\.?|[Bb]k\.?|[Vv]ol\.?)\s*(?:\d|[IVXLC]+\b)|[Aa]ppendix\s*$)/;
 
+// A month on its own or a year attached to one is no day. Count scenes,
+// not the number of dates mentioned in a single scene.
+const MONTH = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+const DATE = "(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?";
+const DAY = new RegExp("\\b(?:day\\s+\\d+|" + DATE + "\\s+(?:of\\s+)?" + MONTH + "|" + MONTH + "\\.?\\s+" + DATE + ")\\b", "i");
+
 /** The clock itself: [{ kind, n, text }] */
 function clockFaults(g) {
   const out = [], add = (kind, list, text) => { if (list.length) out.push({ kind, n: list.length, text: text(list) }); }, { eras, events, spans = [] } = g.chronology;
@@ -63,6 +69,11 @@ function clockFaults(g) {
   add("One happening at two times", loose, (l) => `${some(l)}. Say in covers which finer events it sums up, and set it among them. If it is something else, let covers name what it does sum up, or allow it with a reason`);
   add("Chapter for a date", events.filter((e) => CHAPTER.test(e.calendar_date || "")), (l) => `${count(l.length, "event")} ${l.length === 1 ? "has" : "have"} a chapter as calendar_date, and locator says that already: ${l.slice(0, 4).map((e) => `${e.id} “${e.calendar_date}”`).join("; ")}. Give the date the book gives, or none`);
   const order = eras.filter((e) => e.clock === "order"), inOrder = (s) => order.some((e) => e.t0 <= s.t1 && e.t1 >= s.t0);
+  const dated = order.filter(era => {
+    const scenes = events.filter(e => e.era_id === era.id && e.scene_id);
+    return scenes.length && scenes.filter(e => DAY.test(e.calendar_date)).length * 2 >= scenes.length;
+  });
+  add("Days left unmeasured", dated, l => "At least half the scenes name days in " + l.map(e => e.id).join(", ") + ". Give each stretch a scale in days or hours.");
   add("Span without a duration", spans.filter((s) => inOrder(s) && !s.duration), (l) => `${l.map((s) => s.id).join(", ")} ${l.length === 1 ? "lies" : "lie"} where the clock is only order, so the bar cannot show how long it lasts. Say it in duration`);
   return out;
 }
@@ -74,6 +85,26 @@ function plateFaults(g, view, dataDir) {
   const geo = readJSON(file), out = [], add = (kind, n, text) => out.push({ kind, n, text }), marks = view.axis_marks || [], ticks = geo.axis?.ticks || [];
   if (!view.axis_title) add("Ruler not said", 1, "the view has no axis_title, so the plate does not say what its ruler measures. Where the clock is only order, say that it is not to scale");
   else if (geo.axis?.measures !== view.axis_title) add("Ruler not said", 1, `axis_title is “${view.axis_title}”, and the key of the plate ${geo.axis?.measures ? `says “${geo.axis.measures}”` : "says nothing of it"}. The generator puts it in geography.axis.measures`);
+  const eras = g.chronology.eras.filter(e => !view.scope?.era_ids || view.scope.era_ids.includes(e.id));
+  const runs = eras.filter((era, i) => era.clock !== eras[i - 1]?.clock);
+  if (runs.length > 1) {
+    // Check the strokes and type actually returned to the painters. A label
+    // in the view or a discontinuity in the numbers alone will not do.
+    try {
+      const plate = require("../atlas/render/timeline-layout").prepare({ ...geo, standard: readJSON(path.join(dataDir, view.sheet_id, "map.json")).standard });
+      const visible = (plate.engraving || []).filter(r => !(r.minZoom > 1));
+      const missing = runs.filter((era, i) => {
+        const run = plate.axis.runs?.[i];
+        return run?.clock !== era.clock || !run.label ||
+          !visible.some(r => r.runIndex === i && r.text === run.label && r.x >= run.p0 && r.x <= run.p1) ||
+          (i && !(run.p0 > plate.axis.runs[i - 1].p1 && visible.some(r => r.breakIndex === i - 1 && r.d)));
+      });
+      if (missing.length || plate.axis.runs?.length !== runs.length)
+        add("Unmarked change of clock", 1, "Print a scale in each run and break the rule between clocks: " + runs.map(e => e.clock).join(" / "));
+    } catch (error) {
+      add("Unmarked change of clock", 1, "Cannot draw the mixed ruler: " + error.message);
+    }
+  }
   const own = ticks.filter((t) => !marks.some((m) => m.label === t.label && Math.abs(m.t - t.t) < 1e-6));
   if (own.length) add("Tick without a source", own.length, `${some(own.map((t) => `“${t.label}” at ${t.t}`))} ${own.length === 1 ? "is" : "are"} on the ruler and not in axis_marks. A date is a fact: it belongs in the view with refs, and no generator may hold one`);
   const bare = marks.filter((m) => !m.refs?.length);

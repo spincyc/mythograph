@@ -24,12 +24,10 @@ test("a fourth-standard ruler takes its unit and its cited ticks from the book",
   const file = path.resolve(__dirname, "../data/treasure-island-timeline/map.json");
   const geography = structuredClone(require("../data/treasure-island-timeline/geography.json"));
   const read = () => geometry({ ...require(file), geography, standard: 4 }, file).geography;
-  for (const era of geography.eras) era.clock = "order";
-  geography.axis.measures = "Story order · no time scale";
   delete geography.scale;
   geography.events.forEach((event, i) => { event.name = String(i + 1); });
   for (const tick of geography.axis.ticks) tick.refs = [0];
-  assert.equal(read().eras[0].clock, "order");
+  assert.deepEqual(read().eras.map(e => e.clock), ["order", "order", "hours", "hours", "hours", "order", "order"]);
   assert.deepEqual(read().axis.ticks[0].refs, [0]);
   geography.eras[0].clock = "chapters";
   assert.throws(read, /unit of time/);

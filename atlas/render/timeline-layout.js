@@ -8862,33 +8862,63 @@ const AtlasTimelineLayout = ((base) => {
     return null;
   }
 
-  // A chronicle with a single clock. Give the entire domain to the scale before
-  // setting any type. Even the white space between eras belongs to the clock.
+  // Only a change of clock interrupts the scale. Within a run even the
+  // empty space between eras belongs to the clock. Keep enough room for
+  // the heading of a short last run, then share the rest by scene count.
   function chronicleRuler(geo) {
     const columns = engravedColumns(geo), clock = columns[0].era.clock;
-    if (!geo.axis?.measures || !clock || columns.some((c) => c.era.clock !== clock))
-      throw Error("timeline: a ruled chronicle needs one clock and a printed measure");
+    if (!geo.axis?.measures || columns.some((c) => !c.era.clock))
+      throw Error("timeline: a ruled chronicle needs a clock and a printed measure");
     if (columns.some((c, i) => !(c.t1 > c.t0) || c.t0 < columns[i - 1]?.t1))
       throw Error("timeline: era intervals must run forward without overlap");
-    if (geo.scale?.segments?.some((s) => s.mode === "log" || s.breakAfter) || geo.spans?.length)
-      throw Error("timeline: the single ruler does not support broken scales or spans");
+    const unsupported = geo.scale?.segments?.some(s => {
+      const i = columns.findIndex(c => c.id === s.id);
+      return s.mode === "log" || (s.breakAfter && (!columns[i + 1] || columns[i]?.era.clock === columns[i + 1].era.clock));
+    });
+    if (unsupported || geo.spans?.length)
+      throw Error("timeline: use linear clocks without spans, breaking only where the clock changes");
+    const runs = [];
+    for (const c of columns) {
+      const unit = c.era.clock;
+      if (runs.at(-1)?.clock !== unit) {
+        if (runs.length) runs.at(-1).breakAfter = true;
+        runs.push({ id: c.id, t0: c.t0, clock: unit, weight: 0, label: geo.keyLabels?.[unit] });
+      }
+      const run = runs.at(-1);
+      run.t1 = c.t1;
+      run.weight += geo.events.filter(e => (e.segment || e.era) === c.id).length;
+      c.run = run.id;
+    }
+    const mixed = runs.length > 1 || geo._mixed;
+    const least = Math.max(...runs.map(r => r.weight)) / 6;
+    if (mixed) for (const run of runs) {
+      if (!run.label) throw Error(`timeline: no printed measure for ${run.clock}`);
+      run.weight = Math.max(run.weight, least);
+    }
     const scale = createScale({
-      unit: clock, xLeft: 157.5, xRight: 1365,
-      segments: [{ t0: columns[0].t0, t1: columns.at(-1).t1 }],
+      unit: runs.length === 1 ? clock : geo.axis.measures, xLeft: 157.5, xRight: 1365,
+      segments: mixed ? runs : [{ t0: columns[0].t0, t1: columns.at(-1).t1 }],
     });
     for (const c of columns) {
-      c.x0 = scale.project(c.t0);
-      c.x1 = scale.project(c.t1);
+      c.x0 = scale.project(c.t0, c.run);
+      c.x1 = scale.project(c.t1, c.run);
     }
     const ticks = (geo.axis.ticks || []).map((t) => {
       if (!Number.isFinite(t.t) || !t.refs?.length) throw Error(`timeline: "${t.label}" needs a clock position and source`);
       if (t.segment && !columns.some((c) => c.id === t.segment)) throw Error(`timeline: unknown era "${t.segment}"`);
-      columnOf(columns, { ...t, name: t.label });
-      return { ...t, x: scale.project(t.t) };
+      const c = columnOf(columns, { ...t, name: t.label });
+      return { ...t, x: scale.project(t.t, c.run) };
     }).sort((a, b) => a.x - b.x);
     const axis = { ...geo.axis, y: 155, xLeft: scale.xLeft, xRight: scale.xRight, ticks };
+    if (mixed) {
+      axis.runs = scale.segments;
+      axis.y = 172;
+      axis.days = ticks.filter(t => /^tick-day\d+$/.test(t.id));
+    }
     return { columns, axis, scale };
   }
+
+  const CLOCK_DEPTHS = [[1, 1.6], [1.6, 2.8], [2.8, 4.8], [4.8]];
 
   // The vertical divisions pass through the plate, stopping for the words
   // actually in print at this depth. No halos or white rectangles.
@@ -8901,14 +8931,16 @@ const AtlasTimelineLayout = ((base) => {
         : wordsBox(it.x - offset, it.y - 0.85 * it.size, width, it.size * 1.15);
       return { box, it };
     }).sort((a, b) => a.box[1] - b.box[1]);
-    const grid = new Set(axis.ticks.filter((t) => t.major).map((t) => t.x));
+    const grid = new Set(axis.ticks.filter((t) => t.major || axis.days?.includes(t)).map((t) => t.x));
     const borders = new Set([...columns.map((c) => c.x0), axis.xRight]);
+    for (const run of axis.runs || []) borders.add(run.p1);
     for (const x of new Set([...grid, ...borders, ...pairs.map((p) => p.x)])) {
       const pair = pairs.find((p) => p.x === x);
       const edge = borders.has(x);
       const gaps = type.filter(({ box: b }) => x >= b[0] - 2 && x <= b[2] + 2);
-      for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
-        let y = pair ? pair.first.at[1] : edge ? 80 : axis.y, d = "";
+      if (edge && axis.runs) ink.line("eras", `M${x} 80V126`, "pen", 0.65);
+      for (const [minZoom, maxZoom] of axis.runs ? CLOCK_DEPTHS : [[1, 1.6], [1.6, 2.8], [2.8]]) {
+        let y = pair ? pair.first.at[1] : edge && !axis.runs ? 80 : axis.y, d = "";
         // At the foot, the key compares witnesses rather than periods.
         // Only the writing frame to its right is still on the ruler.
         const end = pair ? pair.second.at[1] : x < columns.at(-1).x0 ? keyTop : bottom;
@@ -8925,6 +8957,96 @@ const AtlasTimelineLayout = ((base) => {
     return type;
   }
 
+  function columnHeadings(ink, columns, { y, runs }) {
+    for (const col of columns) {
+      const width = col.x1 - col.x0 - (runs ? 5 : 8), x = (col.x0 + col.x1) / 2;
+      const title = col.era.shortLabel || col.era.label;
+      const size = width < 80 ? 11 : runs && width < 200 ? 13 : 14;
+      const tracking = width < 80 ? 0 : runs && width < 200 ? 0.5 : 0.9;
+      const head = fitWords(title.toUpperCase(), width, size, { tracking }) || setLines(runs ? title.toUpperCase() : title, width, size);
+      const dates = col.era.dates && (!runs || (col.era.clock === "order" && width > 85)) ? setLines(col.era.dates, width, 11.5, { italic: true }) : [];
+      const top = (runs ? 102 : 117) - (head.length * (size + 1) + dates.length * 12) / 2;
+      head.forEach((s, i) => ink.text("eras", s, x, top + size + i * (size + 1), size, { tracking }));
+      dates.forEach((s, i) => ink.text("eras", s, x, top + head.length * (size + 1) + (i + 1) * 12, 11.5, { italic: true, ink: "date" }));
+      col.head = head;
+      col.headSize = size;
+      col.headBox = wordsBox(col.x0, 80, col.x1 - col.x0, runs ? 46 : y - 80);
+    }
+  }
+
+  // Matching rulers above and below the lanes. The intervals of darkness
+  // start and stop at the estimates printed in the key. Neither the wash
+  // nor the hourly ruling extends into the comparison of the two accounts.
+  function drawClockRuns(ink, columns, axis, scale, bottom, keyTop) {
+    const { y, days, ticks, runs } = axis;
+    columnHeadings(ink, columns, axis);
+    for (const [runIndex, run] of runs.entries()) {
+      const { p0, p1, t0, t1 } = run;
+      const dayTicks = days.filter(d => d.x >= p0 && d.x <= p1);
+      const center = (p0 + p1) / 2;
+      const legendX = dayTicks.some(d => Math.abs(d.x - center) < 50) ? p0 + 31 : center;
+      ink.line("axis", `M${p0} 126H${p1}`, "pen", 0.5);
+      ink.text("axis", run.label, legendX, 145, 13, { runIndex, italic: true });
+      for (const line of [y, bottom]) {
+        ink.line("axis", `M${runIndex ? p0 : PAGE.left} ${line}H${p1}`, "pen", 1.35);
+        ink.line("axis", `M${p0} ${line === y ? line - 3 : line + 3}H${p1}`, "pen", 0.4);
+      }
+      for (const { t, x, label } of dayTicks) {
+        ink.text("axis", label, x, 144, 14, { tracking: 1 });
+        for (let h = 0; h < 24; h++) {
+          const time = t - 12 + h;
+          if (time < t0 || time > t1) continue;
+          const at = scale.project(time, run.id);
+          const length = !(h % 6) ? 7 : !(h % 3) ? 5 : 3;
+          ink.line("axis", `M${at} ${y - length}V${y}M${at} ${bottom}v${length}`, "pen", h % 6 ? 0.5 : 1);
+          if (!(h % 6)) {
+            const hour = String(h).padStart(2, "0");
+            for (const yy of [y - 10, bottom + 18]) ink.text("axis", hour, at, yy, 11.5);
+          }
+        }
+      }
+      const shade = (a, b) => {
+        if (a >= b) return;
+        const left = scale.project(a, run.id), right = scale.project(b, run.id);
+        ink.fill("tracks", `M${left} ${y}H${right}V${keyTop}H${left}Z`, "#354863", { op: 0.1 });
+      };
+      if (dayTicks.length) {
+        shade(t0, dayTicks[0].t - 6);
+        for (const [i, { t }] of dayTicks.entries())
+          shade(t + 6, i + 1 < dayTicks.length ? dayTicks[i + 1].t - 6 : t1);
+      }
+    }
+    for (const [breakIndex, { x }] of scale.breaks.entries()) {
+      let d = "";
+      for (const line of [y, bottom]) for (const dx of [-3, 3])
+        d += `M${round(x + dx - 2)} ${line + 6}l4 -12`;
+      ink.line("axis", d, "pen", 1.45, { breakIndex });
+    }
+    // A crowded order-only run may need the second row. Leave each
+    // caption on its own side of the break, even at the very last tick.
+    for (const { p0, p1, clock } of runs) {
+      const marks = ticks.filter(t => t.x >= p0 && t.x <= p1 && !days.includes(t)).map(t => {
+        const size = t.major ? 12 : 11.5;
+        return { ...t, position: t.x, size, width: typeW(t.label, size, { italic: !t.major }) + 8 };
+      });
+      const stacked = !balanceCaptions(marks, p0, p1);
+      if (stacked) for (const row of [0, 1]) {
+        if (!balanceCaptions(marks.filter((_, i) => i % 2 === row), p0, p1))
+          throw Error("timeline: no room for the marks below the ruler");
+      }
+      for (const [i, { x, center, width, major, size, label }] of marks.entries()) {
+        const end = clamp(x, center - width / 2 + 6, center + width / 2 - 6);
+        const base = bottom + (stacked && i % 2 === 0 ? 20 : 34);
+        const start = clock === "hours" ? bottom + 20 : bottom + 5;
+        const stop = base - 11;
+        // Do not run through the name on the nearer row.
+        const leader = stacked && i % 2 ? "" : `M${x} ${start}L${round(end)} ${stop}`;
+        ink.line("axis", `M${x} ${bottom}v5${leader}`, "pen", major ? 1.1 : 0.6);
+        ink.text("axis", label, center, base, size, { italic: !major });
+      }
+    }
+  }
+
   // A pair of matching rules. A crowded caption takes a second line below
   // the foot, never another position on the rule.
   function drawChronicleRuler(ink, columns, axis, bottom) {
@@ -8933,20 +9055,7 @@ const AtlasTimelineLayout = ((base) => {
       ink.line("axis", `M${PAGE.left} ${line}H${xRight}`, "pen", 1.35);
       ink.line("axis", `M${xLeft} ${line === y ? line - 3 : line + 3}H${xRight}`, "pen", 0.4);
     }
-    for (const col of columns) {
-      const width = col.x1 - col.x0 - 8, x = (col.x0 + col.x1) / 2;
-      const title = col.era.shortLabel || col.era.label;
-      const size = width < 80 ? 11 : 14;
-      const tracking = width < 80 ? 0 : 0.9;
-      const head = fitWords(title.toUpperCase(), width, size, { tracking }) || setLines(title, width, size);
-      const dates = col.era.dates ? setLines(col.era.dates, width, 11.5, { italic: true }) : [];
-      const top = 117 - (head.length * (size + 1) + dates.length * 12) / 2;
-      head.forEach((s, i) => ink.text("eras", s, x, top + size + i * (size + 1), size, { tracking }));
-      dates.forEach((s, i) => ink.text("eras", s, x, top + head.length * (size + 1) + (i + 1) * 12, 11.5, { italic: true, ink: "date" }));
-      col.head = head;
-      col.headSize = size;
-      col.headBox = wordsBox(col.x0, 80, col.x1 - col.x0, y - 80);
-    }
+    columnHeadings(ink, columns, axis);
     const ends = [];
     for (const tick of ticks) {
       const { x, major, label } = tick, size = major ? 12 : 11, w = typeW(label, size, { italic: !major });
@@ -9030,18 +9139,41 @@ const AtlasTimelineLayout = ((base) => {
     return cursor >= left;
   }
 
+  // A cluster of adjacent pointers shares its sideways displacement. Pool
+  // overlapping captions around their mean while preserving reading order.
+  function balanceCaptions(words, left, right) {
+    const blocks = [];
+    let used = 0;
+    for (const word of words) {
+      word.offset = used + word.width / 2;
+      used += word.width;
+      let block = { words: [word], start: word.position - word.offset };
+      while (blocks.length && blocks.at(-1).start > block.start) {
+        const prior = blocks.pop(), words = [...prior.words, ...block.words];
+        const start = (prior.start * prior.words.length + block.start * block.words.length) / words.length;
+        block = { words, start };
+      }
+      blocks.push(block);
+    }
+    if (used > right - left) return false;
+    for (const block of blocks) for (const word of block.words)
+      word.center = clamp(block.start, left, right - used) + word.offset;
+    return true;
+  }
+
   // Give each new chapter a short subject. A meeting cited in two chapters
   // can remain in the current one here and keep both citations under glass.
-  function chapterRegister(ink, track, col, events, names) {
+  function chapterRegister(ink, track, col, events, names, mixed) {
     const headings = events.filter((e, i) => e.locator && e.locator !== events[i - 1]?.locator &&
       (!names[e.locator] || names[e.locator] !== names[events[i - 1]?.locator]));
     if (!headings.length) return;
     const depth = { minZoom: 1.6, maxZoom: 2.8 };
-    const y = track.yTop, drop = 8, tight = track.yBottom - y <= 110;
+    const y = track.yTop, tight = track.yBottom - y <= 110;
     const below = tight && events.length === 1 && events[0]._labelBox;
     // Keep the register inside its part. Wrap long subjects before letting
     // a leader run along the heavy rule, and aim at the nearest letter.
-    for (const size of [8.6, 8, 7.4]) for (const limit of [Infinity, 3.5 * size]) {
+    for (const size of mixed ? [8.6, 8, 7.4, 7] : [8.6, 8, 7.4]) for (const limit of [Infinity, 3.5 * size]) {
+      let drop = 8;
       const pitch = size + 1;
       const words = headings.map((e) => {
         const subject = !tight && names[e.locator];
@@ -9050,15 +9182,19 @@ const AtlasTimelineLayout = ((base) => {
         const width = Math.max(widest(refs, size, { italic: true }), widest(lines, size));
         return { refs, lines, width: width + 3, position: e.at[0] };
       });
-      if (!registerPositions(words, col.x0 + 0.5, col.x1 - 0.5)) continue;
+      const position = mixed ? balanceCaptions : registerPositions;
+      if (!position(words, col.x0 + 0.5, col.x1 - 0.5)) continue;
       if (below) {
         ink.text("tracks", headings[0].locator, words[0].center, track.yBottom - 8, size, { ...depth, italic: true });
         return;
       }
+      for (const item of words) {
+        const half = Math.max(0, typeW(item.refs[0], size, { italic: true }) / 2 - 2);
+        item.end = clamp(item.position, item.center - half, item.center + half);
+        if (mixed) drop = Math.max(drop, Math.ceil(Math.abs(item.end - item.position) + 0.1));
+      }
       if (words.some(item => {
         const { center, position, width, refs, lines } = item;
-        const half = Math.max(0, typeW(refs[0], size, { italic: true }) / 2 - 2);
-        item.end = clamp(position, center - half, center + half);
         const bottom = y + drop + (refs.length + lines.length) * pitch + 2;
         return Math.abs(item.end - position) > drop || events.some(({ _labelBox: b }) =>
           b && b[1] < bottom && b[0] < center + width / 2 && b[2] > center - width / 2);
@@ -9217,6 +9353,204 @@ const AtlasTimelineLayout = ((base) => {
     }
   }
 
+  // A close run reads as a staircase on either side of the hairline.
+  // If the words run right, start at the rightmost stroke, then step up
+  // only where earlier words would touch. The mirror order gives the
+  // staircase with its words to the left. No stem passes through a name.
+  function staircase(events, col, size, fields, reverse) {
+    const rows = [[], []], load = [0, 0], gap = Math.max(1, size * 0.23), pitch = size * 1.15;
+    const setting = (e, space) => {
+      const words = fields(e).filter(([s]) => s).map(([text, italic]) => ({ text, italic, width: typeW(text, size, { italic }) }));
+      const span = words.reduce((w, f) => w + f.width, 0) + size * (words.length - 1);
+      if (span <= space) return { width: span, lines: [words] };
+      const parts = words.flatMap(({ text, italic }) => setLines(text, space, size, { italic }).map(text => ({ text, italic, width: typeW(text, size, { italic }) })));
+      return { lines: parts.map(item => [item]), width: Math.max(...parts.map(l => l.width)) };
+    };
+    if (events.length === 1) {
+      const e = events[0], room = col.x1 - col.x0 - 3;
+      const side = Math.sign(e._offset) || -1;
+      const { lines, width } = setting(e, room);
+      if (width > room) return;
+      const start = clamp(e.at[0], col.x0 + 1.5 + width / 2, col.x1 - 1.5 - width / 2);
+      const inner = 9 + Math.abs(e._offset), outer = inner + pitch * lines.length;
+      return { extent: outer + 3, size, pitch, entries: [{ e, side, dir: 0, start, lines, left: start - width / 2, right: start + width / 2, inner, outer }] };
+    }
+    const choices = events.map(e => {
+      const opts = [];
+      for (const side of [-1, 1]) {
+        if (e._offset && Math.sign(e._offset) !== side) continue;
+        const dir = reverse ? side : -side, x = e.at[0], start = x + dir * gap;
+        const space = (dir > 0 ? col.x1 - start : start - col.x0) - gap;
+        const { lines, width } = setting(e, space);
+        if (width > space) continue;
+        const left = dir < 0 ? start - width : start;
+        opts.push({ e, side, dir, start, lines, left, right: left + width, height: lines.length * pitch });
+      }
+      return opts;
+    });
+    if (choices.some(opts => !opts.length)) return;
+    // Place the names which can go only one way first.
+    const preference = opts => Math.abs(opts[0].height - opts.at(-1).height);
+    choices.sort((a, b) => a.length - b.length || preference(b) - preference(a));
+    for (const opts of choices) {
+      const cost = l => load[+(l.side > 0)] + l.height * 5;
+      const item = opts.length === 1 || cost(opts[0]) <= cost(opts[1]) ? opts[0] : opts[1];
+      const row = +(item.side > 0);
+      rows[row].push(item);
+      load[row] += item.height + gap;
+    }
+    let extent = 0;
+    for (const row of rows) {
+      row.sort((a, b) => a.dir * (b.e.at[0] - a.e.at[0]));
+      const set = [];
+      for (const item of row) {
+        let inner = 9 + Math.abs(item.e._offset);
+        for (const other of set) {
+          if (item.left < other.right + gap && item.right > other.left - gap)
+            inner = Math.max(inner, other.outer + size * 0.12);
+        }
+        item.inner = inner;
+        item.outer = inner + item.height;
+        extent = Math.max(extent, item.outer + 3);
+        set.push(item);
+      }
+    }
+    return { extent, size, pitch, entries: rows.flat() };
+  }
+
+  // Use the actual type in each part to measure a lane. One crowded
+  // half-day can need as many steps as a month with the same company.
+  function clockNames(row, col, names, remap, depth, size) {
+    const seen = new Set(), first = new Set();
+    for (const e of row) if (e.locator && !seen.has(e.locator)) {
+      seen.add(e.locator);
+      first.add(e);
+    }
+    const events = row.filter(e => depth > 1 || e.shortName || (depth && first.has(e)));
+    if (!events.length) return { extent: 0, entries: [] };
+    const fields = e => {
+      if (depth === 0) return [[e.shortName, false]];
+      if (depth === 1) return [[e.locator, true], [e.shortName || names[e.locator], false]];
+      return [[e.name, false], [depth === 3 && [e.locator, e.sceneLabel].filter(Boolean).join(" · "), true]];
+    };
+    const plans = [false, true].map(reverse => staircase(events, col, size, fields, reverse)).filter(Boolean);
+    // The chapter openings drop from the top edge of a story lane.
+    const cost = p => !remap && !depth ? Math.max(p.extent, ...p.entries.filter(l => l.side < 0).map(l => l.outer + 42)) : p.extent;
+    return plans.sort((a, b) => cost(a) - cost(b))[0];
+  }
+
+  function clockLane(row, columns, names, remap) {
+    const cells = columns.map(col => ({ col, row: row.filter(e => col.items.includes(e)) })).filter(c => c.row.length);
+    const depths = remap ? [0, 1, 2, 3] : [0, 2, 3];
+    const plans = [];
+    for (const { col, row } of cells) for (const depth of depths) {
+      const sizes = [[15, 14, 13, 12, 11], [9, 8, 7], [5.6, 5, 4.5, 4], [3.4, 3, 2.7, 2.4, 2.3]][depth];
+      const options = sizes.map(size => clockNames(row, col, names, remap, depth, size)).filter(Boolean);
+      if (!options.length) throw Error(`timeline: no room for level type at ${CLOCK_DEPTHS[depth][0]} in ${col.era.label}, ${row[0].track}`);
+      plans.push({ col, depth, options });
+    }
+    const extent = Math.max(19, ...plans.map(p => Math.min(...p.options.map(o => o.extent))));
+    return { extent, plans };
+  }
+
+  function printClockNames(ink, track, plans, remap) {
+    const y = round((track.yTop + track.yBottom) / 2), half = (track.yBottom - track.yTop) / 2;
+    for (const { depth, options } of plans) {
+      const inset = !remap && depth >= 2 && track._idx < 2 ? 7 : 0;
+      const fits = p => p.extent + inset <= half + 0.1;
+      const room = p => remap || depth || p.entries.length === 1 || p.entries.every(l => l.side > 0 || l.outer + 42 <= half);
+      const { entries, size, pitch } = options.find(p => fits(p) && room(p)) || options.find(fits) || options.at(-1);
+      const [minZoom, maxZoom] = CLOCK_DEPTHS[depth];
+      for (const { e, side, dir, start, left, right, inner, outer, lines } of entries) {
+        const shift = side === (track._idx === 0 ? 1 : -1) ? inset : 0;
+        const top = y + (side > 0 ? inner + shift : -outer - shift);
+        const box = wordsBox(left, top, right - left, outer - inner);
+        const stem = [[e.at[0], e.at[1] + side * (shift ? 15 : 6)], [e.at[0], y + side * (inner + shift + (dir ? pitch / 2 : -2))]];
+        const style = { minZoom, maxZoom: !depth && !remap ? 2.8 : maxZoom, of: ["event", e] };
+        ink.line("events", polyPath(stem, false), "pen", depth < 2 ? 0.45 : 0.3, { ...style, op: 0.8 });
+        lines.forEach((line, i) => {
+          const width = line.reduce((s, w) => s + w.width, 0) + size * (line.length - 1);
+          let x = dir > 0 ? start : dir < 0 ? start - width : start - width / 2;
+          for (const word of line) {
+            ink.text("events", word.text, x, top + pitch * (i + 0.5) + size * 0.3, size, { ...style, anchor: "start", italic: word.italic });
+            x += word.width + size;
+          }
+        });
+        e[["_labelBox", "_chapterBox", "_sceneBox", "_detailBox"][depth]] = box;
+        if (!depth) e._stem = stem;
+      }
+    }
+  }
+
+  // In the reading view the rows already follow each other by one line of
+  // type. Give each line the clearer side of the course, stepping past
+  // neighbouring strokes before printing the first word.
+  function readingRegister(ink, events, axis, names) {
+    for (const [level, [minZoom, maxZoom]] of CLOCK_DEPTHS.entries()) {
+      const size = [12, 7.2, 4, 3.3][level], boxes = [];
+      for (const [i, e] of events.entries()) {
+        const title = level >= 2 ? e.name : e.shortName ||
+          (level && e.locator !== events[i - 1]?.locator ? names[e.locator] : null);
+        if (!title) continue;
+        const detail = level === 3 && [e.locator, e.sceneLabel].filter(Boolean).join(" · ");
+        const w = typeW(title, size), width = w + (detail ? size + typeW(detail, size, { italic: true }) : 0);
+        const [x, y] = e.at;
+        const options = [-1, 1].map(dir => {
+          let gap = level < 2 ? 16 : 10;
+          for (const other of events) {
+            if (Math.abs(other.at[1] - y) > size * 0.55 + (other.major ? 8 : 5)) continue;
+            const dx = (other.at[0] - x) * dir;
+            if (dx >= gap - 2 && dx < gap + width + 2) gap = dx + 4;
+          }
+          const near = boxes.filter(b => round(y - size * 0.55) < b[3]);
+          for (const b of near) {
+            const lo = dir > 0 ? b[0] - x : x - b[2], hi = dir > 0 ? b[2] - x : x - b[0];
+            if (lo < gap + width + 3 && hi > gap - 3) gap = hi + 4;
+          }
+          const left = dir > 0 ? x + gap : x - gap - width;
+          if (left < axis.xLeft + 2 || left + width > axis.xRight - 2) return;
+          const box = wordsBox(left, y - size * 0.55, width, size * 1.1);
+          return { gap, left, box, dir };
+        }).filter(Boolean).sort((a, b) => a.gap - b.gap);
+        if (!options.length) continue;
+        const { dir, left, box, gap } = options[0], style = { minZoom, maxZoom, of: ["event", e] };
+        const leader = accountPath([[x + dir * 3, y], [x + dir * (gap - 2), y]], boxes);
+        boxes.push(box);
+        if (leader) ink.line("events", leader, "pen", 0.4, style);
+        ink.text("events", title, left, y + size * 0.3, size, { ...style, anchor: "start" });
+        if (detail) ink.text("events", detail, left + w + size, y + size * 0.3, size, { ...style, anchor: "start", italic: true });
+        e[["_labelBox", "_chapterBox", "_sceneBox", "_detailBox"][level]] = box;
+      }
+    }
+  }
+
+  // A separate rule for each sequence of observations. Mark only the
+  // reported instants. A continuous tide curve would invent a forecast.
+  function observationRules(ink, overlays, events, axis) {
+    for (const [i, overlay] of overlays.filter(o => o.event_ids).entries()) {
+      const entries = events.filter(e => overlay.event_ids.includes(e.id)).sort((a, b) => a.t - b.t);
+      if (!entries.length) continue;
+      const size = 11.5, base = 861 + i * 22, pen = i % 2 ? "#843925" : "#235b6b";
+      const words = entries.map(e => {
+        const text = overlay.labels[e.id];
+        return { text, position: e.at[0], width: typeW(text, size, { italic: true }) + 7 };
+      });
+      if (!balanceCaptions(words, axis.xLeft, axis.xRight)) throw Error("timeline: no space for " + overlay.label);
+      ink.text("frame", overlay.label, axis.xLeft - 12, base, 13, { overlay, ink: pen, anchor: "end" });
+      for (const e of entries) {
+        const [x, y] = e.at;
+        const marker = i % 2 ? `M${x} ${y - 6}v12m-2 -2h4` : `M${x} ${y - 6}v12m-2 -10h4`;
+        ink.line("events", marker, pen, 1.5, { overlay });
+      }
+      for (const { text, position, center, width } of words) {
+        const end = clamp(position, center - width / 2 + 6, center + width / 2 - 6);
+        const d = `M${position} ${base - 17}v4L${round(end)} ${base - 10}`;
+        ink.line("frame", d, pen, 1, { overlay });
+        ink.text("frame", text, center, base, size, { overlay, italic: true, ink: pen });
+      }
+    }
+  }
+
   // A pair of witnesses may describe a single instant. Their strokes touch
   // the same vertical. If the last band holds only a later writing frame,
   // the spare paper before it can carry the two accounts in parallel.
@@ -9228,19 +9562,20 @@ const AtlasTimelineLayout = ((base) => {
     }).filter(Boolean);
   }
 
-  function compareAccounts(ink, rows, tracks, columns, names, pairs, register) {
+  function compareAccounts(ink, rows, tracks, columns, names, pairs, register, mixed) {
     for (const { x, first, second, title } of pairs) {
       const letter = title.split(" · ")[0];
       ink.text("tracks", letter, x - 4, tracks[0].yBottom - 7, 14,
         { anchor: "end", italic: true, ink: "#904927", maxZoom: 2.8 });
-      for (const y of [first.at[1] + 12, second.at[1] - 8.5])
+      for (const y of mixed ? [first.at[1] + 13, second.at[1] - 10] : [first.at[1] + 12, second.at[1] - 8.5])
         ink.text("tracks", letter, x, y, 5.2, { italic: true, ink: "#904927", minZoom: 2.8 });
     }
     const frame = tracks.at(-1);
     if (!register) return;
     const middle = (frame.yTop + frame.yBottom) / 2;
-    const last = columns.at(-2), center = (last.x0 + last.x1) / 2;
-    const step = (last.x0 - PAGE.left) / (pairs.length + 1);
+    const last = columns.at(-2), left = mixed ? Math.min(last.x0, last.x1 - 215) : last.x0;
+    const center = (left + last.x1) / 2;
+    const step = (left - PAGE.left) / (pairs.length + 1);
     const panel = (index, label, upper, lower) => {
       const x = PAGE.left + step * index, cx = x + step / 2;
       ink.text("tracks", label.toUpperCase(), cx, middle - 15, 14, { tracking: 1, ink: index ? "#904927" : "pen" });
@@ -9298,16 +9633,16 @@ const AtlasTimelineLayout = ((base) => {
 
   // A layer follows the original track even after the reader changes the
   // ordinate. Its sample in the key and its stroke use the same dash.
-  function accountTraces(ink, overlays, events, type) {
+  function accountTraces(ink, overlays, events, type, mixed) {
     let left = 600;
     for (const [i, overlay] of overlays.entries()) {
-      const selected = events.filter((e) => overlay.track_ids.includes(e._sourceTrack)).sort((a, b) => a.t - b.t);
+      const selected = events.filter((e) => overlay.track_ids?.includes(e._sourceTrack)).sort((a, b) => a.t - b.t);
       if (!selected.length) continue;
       const pen = i % 2 ? "#954029" : "#24586e", dash = overlay.dash || (i % 2 ? [5, 2.5] : undefined);
       const stroke = (layer, d, depth) => ink.line(layer, d, pen, type ? 1.45 : 2.2, { dash, overlay, ...depth });
       const points = selected.map(e => e.at);
       if (points.length > 1 && type) {
-        for (const [minZoom, maxZoom] of [[1, 1.6], [1.6, 2.8], [2.8]]) {
+        for (const [minZoom, maxZoom] of mixed ? CLOCK_DEPTHS : [[1, 1.6], [1.6, 2.8], [2.8]]) {
           const boxes = type.filter(({ it }) => !(minZoom < it.minZoom || minZoom >= it.maxZoom)).map(t => t.box);
           const d = accountPath(points, boxes);
           if (d) stroke("tracks", d, { minZoom, maxZoom });
@@ -9322,7 +9657,7 @@ const AtlasTimelineLayout = ((base) => {
 
   function prepareChronicle(geo, view) {
     const ink = engraver(), { axis, columns, scale } = chronicleRuler(geo);
-    const { xLeft, xRight } = axis, top = axis.y, bottom = 818;
+    const { xLeft, xRight } = axis, top = axis.y, bottom = axis.runs ? 806 : 818;
     const projection = view?.norm.projection || "story";
     const reading = projection === "reading-2d" || projection === "reading";
     const remap = ["theaters", "characters", "volumes"].includes(projection);
@@ -9336,23 +9671,39 @@ const AtlasTimelineLayout = ((base) => {
     const trackOrder = (e) => geo.tracks?.findIndex(t => t.id === e._sourceTrack) ?? 0;
     const rows = tracks.map((track) => events.filter((e) => rowOf(e) === track)
       .sort((a, b) => a.t - b.t || trackOrder(a) - trackOrder(b)));
-    const weights = rows.map((r, i) => tracks[i].weight || Math.max(3, Math.sqrt(r.length)));
-    const sum = weights.reduce((s, n) => s + n, 0);
     const names = geo.keyLabels || {};
+    for (const e of events) {
+      const col = columnOf(columns, e);
+      if (!Number.isFinite(e.t)) throw Error(`timeline: "${e.name}" needs a clock position`);
+      e.at = [scale.project(e.t, col.run), 0];
+      col.items.push(e);
+    }
+    if (axis.runs && !reading) for (const row of rows) {
+      for (let i = 0; i < row.length; i++) {
+        const x = row[i].at[0];
+        row[i]._offset = x === row[i - 1]?.at[0] ? 8 : x === row[i + 1]?.at[0] ? -8 : 0;
+      }
+    }
+    const lanes = axis.runs && !reading ? rows.map(row => clockLane(row, columns, names, remap)) : null;
+    const weights = rows.map((r, i) => lanes ? Math.max(1, Math.sqrt(r.length)) : tracks[i].weight || Math.max(3, Math.sqrt(r.length)));
+    const sum = weights.reduce((s, n) => s + n, 0);
+    const heights = lanes?.map(({ extent }, i) => Math.max(2 * extent, tracks[i].kind === "thread" ? 84 : 0));
+    const extra = bottom - top - (heights?.reduce((s, n) => s + n, 0) || 0);
+    if (extra < 0) throw Error(`timeline: ${-extra} more units needed for ${projection} (${heights.join(" / ")})`);
     const pairs = reading || remap ? [] : parallelAccounts(rows, names);
     const shared = new Set(pairs.flatMap(({ first, second }) => [first, second]));
     const register = pairs.length && tracks.at(-1).kind === "thread" && rows.at(-1).length === 1 &&
-      rows.at(-1)[0].era === columns.at(-1).id && pairs.length + 3 === columns.length;
+      rows.at(-1)[0].era === columns.at(-1).id && columns.length > 1;
     const order = events.map((e) => e.readingOrder ?? e._origIdx);
     const first = Math.min(...order), last = Math.max(...order);
     let cursor = top;
     tracks.forEach((tr, i) => {
       const yTop = cursor;
-      cursor = round(cursor + (bottom - top) * weights[i] / sum);
+      cursor = round(cursor + (heights?.[i] || 0) + extra * weights[i] / sum);
       Object.assign(tr, { _idx: i, xLeft, xRight, yTop, yBottom: cursor });
       if (reading) return;
       const line = round((tr.yTop + tr.yBottom) / 2);
-      if (i % 2) ink.fill("tracks", `M${xLeft} ${yTop}H${xRight}V${cursor}H${xLeft}Z`, "trim", { op: 0.06 });
+      if (!axis.runs && i % 2) ink.fill("tracks", `M${xLeft} ${yTop}H${xRight}V${cursor}H${xLeft}Z`, "trim", { op: 0.06 });
       if (i) ink.line("tracks", `M${PAGE.left} ${yTop}H${xRight}`, "pen", 0.65);
       if (register && tr === tracks.at(-1)) return;
       ink.line("tracks", `M${xLeft} ${line}H${xRight}`, "pen", 0.45);
@@ -9366,11 +9717,10 @@ const AtlasTimelineLayout = ((base) => {
       }
     });
     for (const e of events) {
-      const col = columnOf(columns, e), tr = rowOf(e);
-      if (!Number.isFinite(e.t)) throw Error(`timeline: "${e.name}" needs a clock position`);
+      const tr = rowOf(e);
       const y = reading ? top + 12 + (bottom - top - 24) * ((e.readingOrder ?? e._origIdx) - first) / (last - first || 1)
         : (tr.yTop + tr.yBottom) / 2;
-      e.at = [scale.project(e.t), round(y)];
+      e.at[1] = round(y);
       e._trackObj = tr;
       // The ruler strikes every scene at rest. Only its lettering waits
       // for enlargement. Both reader and export must see the same stroke.
@@ -9378,9 +9728,9 @@ const AtlasTimelineLayout = ((base) => {
       e._lodDetail = e._labelMinZoom > 1;
       e.minZoom = e._effMinZoom = 1;
       e._r = 4;
-      col.items.push(e);
     }
-    drawChronicleRuler(ink, columns, axis, bottom);
+    if (axis.runs) drawClockRuns(ink, columns, axis, scale, bottom, register ? tracks.at(-1).yTop : bottom);
+    else drawChronicleRuler(ink, columns, axis, bottom);
     if (reading) {
       const byReading = [...events].sort((a, b) => a.at[1] - b.at[1]);
       const words = byReading.filter((e, i) => e.locator && e.locator !== byReading[i - 1]?.locator)
@@ -9392,10 +9742,11 @@ const AtlasTimelineLayout = ((base) => {
         }
       }
       const course = byReading.map((e) => e.at);
-      ink.line("tracks", polyPath(course, false), "trim", 0.9);
+      if (axis.runs) readingRegister(ink, byReading, axis, names);
+      else ink.line("tracks", polyPath(course, false), "trim", 0.9);
       // Keep the two sides of each turn clear of the line, including the
       // journey back to the opening after the writing frame.
-      for (const [minZoom, maxZoom, size] of [[1, 1.6, 12], [1.6, 2.8, 8.6], [2.8, undefined, 5.1]]) {
+      if (!axis.runs) for (const [minZoom, maxZoom, size] of [[1, 1.6, 12], [1.6, 2.8, 8.6], [2.8, undefined, 5.1]]) {
         const used = [top, top];
         for (const e of byReading) {
           const text = minZoom === 2.8 ? e.name : e.shortName;
@@ -9429,6 +9780,11 @@ const AtlasTimelineLayout = ((base) => {
           for (let k = j; k < end; k++) row[k].at[1] += (k - (end - 1 + j) / 2) * 16;
           j = end;
         }
+        if (lanes) {
+          printClockNames(ink, tr, lanes[i].plans, remap);
+          if (!remap) for (const col of columns) chapterRegister(ink, tr, col, row.filter(e => col.items.includes(e)), names, true);
+          return;
+        }
         for (const col of columns) {
           const inCell = row.filter((e) => col.items.includes(e));
           const middle = round((tr.yBottom + tr.yTop) / 2);
@@ -9448,11 +9804,19 @@ const AtlasTimelineLayout = ((base) => {
         }
       });
     }
-    if (pairs.length) compareAccounts(ink, rows, tracks, columns, names, pairs, register);
+    if (pairs.length) compareAccounts(ink, rows, tracks, columns, names, pairs, register, axis.runs);
     const type = chronicleGrid(ink, columns, axis, bottom, pairs, register ? tracks.at(-1).yTop : bottom);
+    if (reading && axis.runs) {
+      const points = [...events].sort((a, b) => a.at[1] - b.at[1]).map(e => e.at);
+      for (const [minZoom, maxZoom] of CLOCK_DEPTHS) {
+        const boxes = type.filter(({it}) => !(minZoom < it.minZoom || minZoom >= it.maxZoom)).map(t => t.box);
+        ink.line("tracks", accountPath(points, boxes), "trim", 0.9, { minZoom, maxZoom });
+      }
+    }
     for (const e of events) {
       const [x, y] = e.at, length = e.major ? 14 : 8;
-      ink.line("events", `M${x} ${y - length / 2}v${length}`, "pen", e.major ? 1.4 : 0.7, { of: ["event", e] });
+      const faint = e.timeBasis === "interpolated" ? { op: 0.52 } : {};
+      ink.line("events", `M${x} ${y - length / 2}v${length}`, "pen", e.major ? 1.4 : 0.7, { of: ["event", e], ...faint });
     }
     const kinds = [...new Set(events.map((e) => "event:" + (e.kind || "milestone")))];
     const key = [{ id: "ruler", kinds: ["ruler"], label: axis.measures }, { id: "event", kinds, label: names.event || "Event" }];
@@ -9464,7 +9828,12 @@ const AtlasTimelineLayout = ((base) => {
     const rule = reading ? names.readingRule : projection === "characters" ? names.characterRule : remap ? names.theaterRule : pairs.length ? names.ruler : undefined;
     if (rule) ink.text("frame", rule, 1365, 920, 14, { anchor: "end", italic: true });
     if (reading) ink.text("axis", names.reading || "Reading order", xLeft - 10, 124, 14, { anchor: "end", italic: true });
-    accountTraces(ink, geo.overlays || [], events, reading || remap ? type : null);
+    if (axis.runs) {
+      observationRules(ink, geo.overlays || [], events, axis);
+      if (names.daylight) ink.text("frame", names.daylight, 1365, 934, 12, { anchor: "end", italic: true });
+      if (names.interpolated) ink.text("frame", names.interpolated, 360, 934, 12, { anchor: "start", italic: true });
+    }
+    accountTraces(ink, geo.overlays || [], events, reading || remap ? type : null, axis.runs);
     // A causal connection is read by selecting its scene. Drawing every
     // connection through the bands would obscure the alignment of accounts.
     const links = (geo.links || []).map((l, i) => {
@@ -9473,7 +9842,7 @@ const AtlasTimelineLayout = ((base) => {
     });
     return engravedGeom(geo, view, {
       ink, columns, tracks, events, eventById, links, scale, axis, plotBottom: bottom,
-      key, clusters: [], breaks: [], spans: [], crossings: 0,
+      key, clusters: [], breaks: scale.breaks, spans: [], crossings: 0,
     });
   }
 
@@ -10204,6 +10573,8 @@ const AtlasTimelineLayout = ((base) => {
         const ids = new Set(kept.eras.map((e) => e.segment || e.id));
         kept.axis = { ...kept.axis, ticks: kept.axis.ticks.filter((t) => ids.has(t.segment)) };
       }
+      // A refit to one clock retains its day divisions and lettering.
+      if (keep && geo.eras?.some(e => e.clock !== geo.eras[0].clock)) kept._mixed = true;
       const geom = prepareChronicle(kept, { norm, dynKey, refit: Boolean(keep), filter });
       applySpotlightFlags(geom, geo, norm, filter);
       return geom;

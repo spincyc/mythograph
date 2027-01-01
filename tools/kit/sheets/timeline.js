@@ -215,6 +215,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
       place_ids: placeIds.length ? placeIds : undefined,
       shortName: ruled ? sheet.wording?.event_short_names?.[e.id] : undefined,
       sceneLabel: scene || undefined,
+      timeBasis: ruled ? e.time_basis : undefined,
       books: booksOf(e), actors: evActors, readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
       locator: (ruled && sheet.wording?.captions?.[`loc-${e.locator}`]) || e.locator, note: e.note, refs: src.refs(list(e.refs)),
     });
@@ -245,7 +246,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   })();
 
   const ticks = list(sheet.axis_marks).filter((m) => eraIds.has(m.era_id)).map((m) => clean({
-    t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined, refs: ruled ? src.refs(list(m.refs)) : undefined,
+    id: ruled ? m.id : undefined, t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined, refs: ruled ? src.refs(list(m.refs)) : undefined,
   }));
   const eraKind = ruled ? { narrative: "era", frame: "era" } : {};
   const trackKind = ruled ? { ...TRACK_KIND, character: "personal", frame: "thread" } : TRACK_KIND;
@@ -258,7 +259,9 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
       id: t.id, label: named(t, t.label), sublabel: t.sublabel, weight: ruled ? layout.weights?.[t.id] : undefined,
       kind: trackKind[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length],
     })),
-    overlays: ruled ? list(sheet.plate?.layers).map(({ id, label, note, track_ids }) => clean({ id, label, note, track_ids, kind: "annotation", defaultOn: false })) : undefined,
+    overlays: ruled ? list(sheet.plate?.layers).map(({ id, label, note, track_ids, event_ids }) => clean({
+      id, label, note, track_ids, event_ids, labels: event_ids && sheet.wording?.[id + "_labels"], kind: "annotation", defaultOn: false,
+    })) : undefined,
     sets: ruled ? sheet.plate?.sets : undefined,
     ribbons: braid?.ribbons, sessions: braid?.sessions,
     spans: spans.map((s) => clean({ id: s.id, label: named(s, s.label), track: s.track_id, t0: s.t0, t1: s.t1, kind: SPAN_KIND[s.kind] || s.kind, certainty: CERTAINTY[s.certainty], books: booksOf(s), actors: here(s), note: s.note })),

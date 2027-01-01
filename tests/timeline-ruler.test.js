@@ -105,9 +105,30 @@ test("coincident accounts keep two targets and their original layers on a common
   assert.equal(shown.filter((it) => it.overlay && it.layer === "events").length, 2);
 });
 
+// Horizontal names in the staircase start or end beside their leader.
+// Follow each upright to the type, including when the names run to the left.
+function sceneLeader(plate, e, zoom) {
+  const x = e.at[0], box = zoom === 2.8 ? "_sceneBox" : "_detailBox";
+  const lines = plate.engraving.filter(it => it.minZoom === zoom && it.of?.[1] === e);
+  const stem = lines.find(it => it.d)?.d;
+  const [x1, y1, x2, y2] = stem.slice(1).split(/[ L]/).map(Number);
+  assert.equal(x1, x);
+  assert.equal(x2, x);
+  const [left, top, right, bottom] = e[box];
+  assert.ok(x >= left - 2 && x <= right + 2 && y2 >= top - 2 && y2 <= bottom + 2, e.name);
+  assert.equal(lines.filter(it => it.text && !it.italic).map(it => it.text).join(" "), e.name);
+  for (const other of plate.events) {
+    if (other === e) continue;
+    const [l, t, r, b] = other[box];
+    assert.ok(x < l || x > r || Math.max(y1, y2) <= t || Math.min(y1, y2) >= b, e.name + " through " + other.name);
+  }
+  return x2;
+}
+
 test("the six accounts of the three shared moments keep their own words on their vertical", () => {
   const geo = require("../data/treasure-island-timeline/geography.json");
-  const { engraving, events } = timeline.prepare({ ...geo, standard: 4 });
+  const plate = timeline.prepare({ ...geo, standard: 4 });
+  const { engraving, events } = plate;
   const pairs = events.filter(e => geo.keyLabels[e.id]);
   assert.equal(pairs.length, 3);
   for (const first of pairs) {
@@ -117,10 +138,7 @@ test("the six accounts of the three shared moments keep their own words on their
     assert.equal(engraving.filter(it => it.minZoom === 2.8 && it.x === x && it.text === letter).length, 2);
     for (const e of witnesses) {
       assert.equal(e.at[0], x);
-      const [left, , right] = e._sceneBox;
-      assert.ok(Math.abs((left + right) / 2 - x) <= 0.1, e.name);
-      assert.ok(events.every(other => other === e || other.track !== e.track ||
-        other._sceneBox[2] < x || other._sceneBox[0] > x), e.name);
+      for (const zoom of [2.8, 4.8]) assert.equal(sceneLeader(plate, e, zoom), x);
     }
   }
 });
@@ -263,47 +281,51 @@ test("projected turns and chapter openings stay beside their own strokes and ins
 test("the schooner follows local waters and the coracle leaves the bow after the hawser is cut", () => {
   const geo = require("../data/treasure-island-timeline/geography.json");
   const { events } = timeline.prepare({ ...geo, standard: 4 }, { projection: "theaters" });
-  const at = t => events.find(e => e.t === t);
-  assert.equal(at(279).track, "west-country-england");
-  assert.equal(at(332).track, "atlantic-and-spanish-main");
-  for (const e of events.filter(e => e.t >= 374 && e.t <= 980))
+  const scene = prefix => events.find(e => e.id.startsWith("ti-" + prefix));
+  assert.equal(events.find(e => e.t === 279).track, "west-country-england");
+  assert.equal(events.find(e => e.t === 332).track, "atlantic-and-spanish-main");
+  for (const e of events.filter(e => e.t >= 374 && e.t <= scene("weighing-anchor").t))
     assert.equal(e.track, "treasure-island", e.name);
-  assert.ok(at(651).place_ids.includes("ben-gunns-handmade-boat"));
-  assert.ok(at(658).place_ids.includes("coracle-at-stern-window"));
-  assert.equal(at(651).mobilePlace, undefined);
-  for (const [t, water] of [[666, "fairway"], [673, "west-coast-sea"], [681, "west-coast-sea"], [689, "reach-beyond-the-cape"]]) {
-    const e = at(t);
+  assert.ok(scene("overhearing-cabin").place_ids.includes("ben-gunns-handmade-boat"));
+  assert.ok(scene("peeking-into-cabin").place_ids.includes("coracle-at-stern-window"));
+  assert.equal(scene("overhearing-cabin").mobilePlace, undefined);
+  for (const [name, water] of [["watchmen-wake", "fairway"], ["waking-off-haulbowline", "west-coast-sea"],
+    ["mastering-the-coracle", "west-coast-sea"], ["sighting-and-chasing", "reach-beyond-the-cape"]]) {
+    const e = scene(name);
     assert.ok(e.place_ids.includes("ben-gunns-handmade-boat"));
+    assert.ok(e.place_ids.includes(water));
     assert.equal(e.mobilePlace.id, "ben-gunns-handmade-boat");
     assert.equal(e.mobilePlace.at, water);
   }
-  assert.ok(at(666).place_ids.includes("fairway"));
-  for (const t of [673, 681]) assert.ok(at(t).place_ids.includes("west-coast-sea"));
-  for (const t of [689, 704, 711, 719]) {
-    assert.ok(at(t).place_ids.includes("reach-beyond-the-cape"));
-    assert.ok(!at(t).place_ids.includes("west-coast-sea"));
+  for (const name of ["sighting-and-chasing", "hawkins-boards-deck", "foraging-in", "hawkins-claims-ship"]) {
+    assert.ok(scene(name).place_ids.includes("reach-beyond-the-cape"));
+    assert.ok(!scene(name).place_ids.includes("west-coast-sea"));
   }
-  assert.ok(at(696).place_ids.includes("coracle-on-swell"));
-  assert.ok(at(696).place_ids.includes("hispaniola-bowsprit"));
-  assert.ok(!at(696).place_ids.some(id => ["west-coast-sea", "reach-beyond-the-cape"].includes(id)));
-  assert.equal(at(765).place_ids[0], "hispaniola-mizzen-cross-trees");
-  assert.ok(at(765).place_ids.includes("north-inlet"));
+  const swell = scene("schooner-charges").place_ids;
+  assert.ok(swell.includes("coracle-on-swell"));
+  assert.ok(swell.includes("hispaniola-bowsprit"));
+  assert.ok(!swell.some(id => ["west-coast-sea", "reach-beyond-the-cape"].includes(id)));
+  assert.equal(scene("shrouds-standoff").place_ids[0], "hispaniola-mizzen-cross-trees");
+  assert.ok(scene("shrouds-standoff").place_ids.includes("north-inlet"));
 });
 
 test("the return from the pit has five names on their own ticks, including the days spent loading gold", () => {
   const geo = require("../data/treasure-island-timeline/geography.json");
   const plate = timeline.prepare({ ...geo, standard: 4 });
-  const pit = plate.events.find(e => e.t === 934).at[0];
-  const turns = plate.events.filter(e => [942, 965, 972, 987, 995].includes(e.t));
+  const pit = plate.events.find(e => e.id.startsWith("ti-gold-fever")).at[0];
+  const turns = plate.events.filter(e => e.at[0] > pit && e.track === "track-jim" && e.shortName);
   assert.equal(turns.length, 5);
   for (const e of turns) {
     assert.ok(e._stem.every(([x]) => x === e.at[0] && x > pit), e.name);
-    assert.ok(e._sceneBox[0] > pit, e.name);
+    for (const zoom of [2.8, 4.8]) assert.ok(sceneLeader(plate, e, zoom) > pit, e.name);
   }
   for (const zoomRatio of [1, 1.6]) {
     const shown = timeline.engravedItems(style, plate, null, { zoomRatio });
-    for (const e of turns) assert.ok(shown.some(it => it.text === e.shortName), e.name);
-    assert.match(turns.find(e => e.t === 972).shortName, /loading gold.*days/i);
+    for (const e of turns) {
+      const name = shown.filter(it => it.text && it.of?.[1] === e && !it.italic).map(it => it.text).join(" ");
+      assert.equal(name, e.shortName);
+    }
+    assert.match(turns.find(e => e.id.startsWith("ti-loading-gold")).shortName, /loading gold.*days/i);
   }
 });
 
@@ -341,4 +363,31 @@ test("a tick without evidence or outside its own era cannot be printed", () => {
   geo.axis.ticks[0].refs = [0];
   geo.axis.ticks[0].t = 80;
   assert.throws(() => timeline.prepare(geo), /outside/);
+});
+
+test("the moving camera reaches the full scene register at exactly the fourth step", () => {
+  const mr = { data: { geography: { standard: 4, chart: "timeline" } }, fitted: 0.41 };
+  require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../atlas/reader/compositor"), "utf8"),
+    { _MR: mr, window: {}, requestAnimationFrame: () => 1 });
+  for (const [zoom, step] of [[2.8, 2.8], [4.79, 2.8], [4.8, 4.8], [6, 4.8]]) {
+    mr.scale = zoom * mr.fitted;
+    assert.equal(mr.plateDepth(), step);
+  }
+});
+
+test("timeline layers name their own scenes and every label belongs to its mark", () => {
+  const spec = { ...require("../data/treasure-island-timeline/map.json"), geography: structuredClone(require("../data/treasure-island-timeline/geography.json")), places: require("../data/treasure-island-timeline/places.json") };
+  const g = spec.geography, id = g.events[0].id;
+  const layer = { id: "observation", label: "Observation", kind: "annotation", event_ids: [id], labels: { [id]: "A mark" } };
+  g.overlays.push(layer);
+  const compile = () => geometry(spec, spec.id).geography;
+  assert.deepEqual(compile().overlays.at(-1).labels, layer.labels);
+  layer.labels.other = "Orphan";
+  assert.throws(compile, /other/);
+  delete layer.labels.other;
+  layer.event_ids = ["missing"];
+  assert.throws(compile, /missing/);
+  layer.event_ids = [id];
+  g.events[0].timeBasis = "invented";
+  assert.throws(compile, /timeBasis/);
 });

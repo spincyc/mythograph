@@ -43,7 +43,7 @@ test("each planned depth, layer and set changes the ink impression", () => {
       return p.ground + p.labelsAt(world, 1, { zoomRatio });
     };
     const impressions = plan.depth.map(d => ink(d.from));
-    assert.equal(new Set(impressions).size, 3, w.id + " has an empty depth");
+    assert.equal(new Set(impressions).size, plan.depth.length, w.id + " has an empty depth");
     const base = impressions[0];
     assert.ok(base === ink(1, []), w.id + " should open without a layer");
     for (const { id, layer_ids } of g.sets) {
@@ -84,9 +84,9 @@ test("Chronicle covers all 137 events with place links and separates story time 
   assert.equal(events.length, 137);
   assert.deepEqual(events.filter(e => !e.place_ids?.length).map(e => e.id), ["ti-narrator-opens-the-written-treasure"]);
   assert.ok(links.length >= 20);
-  assert.equal(timeline.geography.axis.measures, "Story order · no time scale");
-  assert.ok(timeline.geography.eras.every(e => e.clock === "order"));
-  assert.equal(timeline.geography.axis.ticks.length, 12);
+  assert.equal(timeline.geography.axis.measures, "Island hours · Order only elsewhere");
+  assert.deepEqual(timeline.geography.eras.map(e => e.clock), ["order", "order", "hours", "hours", "hours", "order", "order"]);
+  assert.equal(timeline.geography.axis.ticks.length, 13);
   assert.ok(timeline.geography.axis.ticks.every(t => t.refs.length));
   const story = prepare(timeline.geography, { projection: "story" });
   const reading = prepare(timeline.geography, { projection: "reading" });

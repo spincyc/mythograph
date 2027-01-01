@@ -85,7 +85,6 @@ function buildSpec() {
   const built = timelineSheet(group, sheet, {
     standard: 4, companion: sheet.companion, tier0, tier1, major: tier0,
     names: sheet.wording.event_names,
-    weights: { "track-jim": 8.1, "track-loyalists": 10, "track-mutineers": 5.35, "track-frame": 2.9 },
     tints: {
       "track-jim": "#275f74", "track-loyalists": "#3b685b",
       "track-mutineers": "#883d2c", "track-frame": "#6b5245",
@@ -110,8 +109,8 @@ function buildSpec() {
   if (plate.events.length !== sheet.scope.event_ids.length || plate.links.length !== sheet.scope.event_link_ids.length)
     throw Error("A scene or a link is missing from the chronicle.");
   for (const e of plate.events) {
-    const index = plate.engraving.filter((item) => item.text && item.minZoom === 2.8 && item.of?.[1] === e);
-    const words = (italic) => index.filter((item) => item.italic === italic).map((item) => item.text).join(" ");
+    const index = plate.engraving.filter((item) => item.text && item.minZoom === sheet.plate.depth.at(-1).from && item.of?.[1] === e);
+    const words = (italic) => index.filter((item) => Boolean(item.italic) === italic).map((item) => item.text).join(" ");
     if (words(false) !== e.name || words(true) !== [e.locator, e.sceneLabel].filter(Boolean).join(" · "))
       throw Error("Incomplete entry in the scene register for " + e.id);
   }

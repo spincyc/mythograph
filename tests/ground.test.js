@@ -143,7 +143,10 @@ test("the clock says what it measures, and no ruler holds a date of its own", (t
   assert.ok(kinds(run().clock).includes("Clock not said"));
   assert.ok(kinds(run().sheets[sheet]).includes("Tick without a source"));
   d.source("chronology", (c) => {
+    // This fixture deliberately leaves only story order. An era with
+    // numbered dates can no longer be used to test an ordinal ruler.
     for (const e of c.eras) e.clock = "order";
+    for (const e of c.events) delete e.calendar_date;
     c.events.sort((x, y) => x.story_order - y.story_order).forEach((e, i) => { e.t = c.events[0].t + i; });
   });
   const ref = Object.keys(read(path.join(d.at.sourcesDir, "treasure-island", "citations.json")).sources)[0];
@@ -235,4 +238,34 @@ test("a sheet without a ruler is not blamed for the clock of its book", () => {
   const tree = run("solar-cycle-genealogy");
   assert.equal(tree.status, 0, tree.stdout + tree.stderr);
   assert.match(tree.stdout, /is no timeline/);
+});
+
+test("a numbered day or a date in half the scenes rules out order alone", (t) => {
+  const d = desk(t, "treasure-island");
+  const dated = () => clock.check("treasure-island", d.at).clock.find(f => f.kind === "Days left unmeasured");
+  d.source("chronology", c => { for (const e of c.eras) e.clock = "order"; });
+  const found = dated();
+  assert.equal(found?.n, 3);
+  for (const id of ["era-shore-stockade", "era-sea-adventure", "era-captain-silver"]) assert.ok(found.text.includes(id));
+  d.source("chronology", c => {
+    for (const e of c.events) delete e.calendar_date;
+    c.events = c.events.filter(e => e.era_id === c.eras[0].id).slice(0, 4);
+    c.events[0].calendar_date = "Day 17";
+    c.events[1].calendar_date = "March 2nd";
+    c.events[2].calendar_date = "January 1890";
+    c.events[3].calendar_date = "The day after the fire";
+  });
+  assert.equal(dated()?.n, 1);
+  d.source("chronology", c => { c.events[1].calendar_date = "During April"; });
+  assert.equal(dated(), undefined);
+  d.source("chronology", c => { c.events[2].calendar_date = "3 June"; });
+  assert.equal(dated()?.n, 1);
+});
+
+test("a second clock needs a printed measure on both sides and a visible break", (t) => {
+  const d = desk(t, "treasure-island"), id = "treasure-island-timeline";
+  const faults = () => kinds(clock.check("treasure-island", d.at).sheets[id]);
+  d.source("chronology", c => { c.eras[2].clock = "hours"; });
+  d.data(id, "geography", g => { delete g.keyLabels.hours; });
+  assert.ok(faults().includes("Unmarked change of clock"));
 });

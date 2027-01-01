@@ -16,7 +16,7 @@
     const g = camera.data?.geography;
     if (g?.standard !== 4) return 1;
     if (!depths.has(g)) {
-      const steps = new Set(g.chart === "timeline" ? [1, 1.6, 2.8] : [1, 2.4, 6]);
+      const steps = new Set(g.chart === "timeline" ? [1, 1.6, 2.8, 4.8] : [1, 2.4, 6]);
       function add(rows) {
         for (const row of rows || []) {
           if (row.minZoom) steps.add(row.minZoom);
