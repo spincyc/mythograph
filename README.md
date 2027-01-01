@@ -65,7 +65,7 @@ This section counts all sheets, on the site or not.
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **794 sheets** with 2,470 named regions and zones. Explore the 289 geographical sheets below, the [165 timelines](docs/chronology.md), or the [79 genealogies and 261 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **794 sheets** with 2,472 named regions and zones. Explore the 289 geographical sheets below, the [165 timelines](docs/chronology.md), or the [79 genealogies and 261 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **672 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1625 local records, including 728 geographical selections, 459 timeline selections, 146 genealogy guides and 292 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 399 entries.
 
