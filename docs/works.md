@@ -961,5 +961,5 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 | Robinson Crusoe | Daniel Defoe | Atlas | — | [Record](../data/works/travel.json#L277) · [Evidence](readings/travel.md#reading-651) · [Data](../data/plates/travel.json) |
 | The Adventurous Simplicissimus | Hans Jakob Christoph von Grimmelshausen | Atlas | — | [Record](../data/works/travel.json#L295) · [Evidence](readings/travel.md#reading-652) · [Data](../data/plates/travel.json) |
 | Tom Jones | Henry Fielding | Atlas | — | [Record](../data/works/travel.json#L313) · [Evidence](readings/travel.md#reading-653) · [Data](../data/plates/travel.json) |
-| Treasure Island | Robert Louis Stevenson | Atlas | — | [Record](../data/works/travel.json#L331) · [Evidence](readings/travel.md#reading-654) · [Data](../data/plates/travel.json) |
+| Treasure Island | Robert Louis Stevenson | [Atlas](https://spincyc.github.io/mythograph/#work/treasure-island) | — | [Record](../data/works/travel.json#L331) · [Evidence](readings/travel.md#reading-654) · [Data](../data/plates/travel.json) |
 | The War of the Worlds | H. G. Wells | [Atlas](https://spincyc.github.io/mythograph/#work/the-war-of-the-worlds) | — | [Record](../data/works/travel.json#L350) · [Evidence](readings/travel.md#reading-655) · [Data](../data/plates/travel.json) |

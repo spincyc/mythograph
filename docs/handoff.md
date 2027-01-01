@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 
 1. Review the process and the drawings from cold. **Done.**
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
-3. Take Coldfire, Gene Wolfe (*The Wizard Knight*, *Pirate Freedom*, *The Sorcerer’s House*, and the 12-volume *Solar Cycle*), *Dracula*, *Wuthering Heights*, *The War of the Worlds*, and *Malazan* through the process. **Done:** all **9** books (**62** active sheets) are published in [data/site.json](../data/site.json).
+3. The nine earlier editions have 62 sheets. *Treasure Island* adds five. The [site list](../data/site.json) now selects ten books and 67 sheets. See [the audit](#how-the-published-editions-fare-under-the-current-checks) for the checks the older editions still need.
 4. Second review from cold, unified museum-print 4-tier refactor (D1–D4), Phase 2B cutaway modernization across all 29 dark-ground cutaways, reader callout scroll polish, Malazan Stage 3–7 native production & retirement of superseded legacy sheets, and Research Queue Batch 1 (*Treasure Island* and *Around the World in Eighty Days* through Stage 3). **Done** (30 December 2026).
 5. Raise every plate to [the museum plate](briefs/README.md), one book after another. See [the first run](#first-the-museum-plate-on-treasure-island).
 
@@ -34,7 +34,7 @@ The best visual companions to these books that anybody has made: every fact read
 | The War of the Worlds | complete (28 chapters read; 2 of 2 `look`; **2,356 of 2,356 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 5 of 5 accepted (`war-worlds-timeline` R7 `--words` **8.25**, `war-worlds` R6 `--words` **8.75**, `war-worlds-dead-london` R4 `--words` **7.75**, all Phase 2B archival cutaways modernized & accepted **7.75–8.25**); Stages 0–6 settled in DAG | yes |
 | The Solar Cycle, 12 volumes | All 329 chapters read. New or corrected claims await independent reading. | The genealogy stands. [Eight sheets are being revised.](#the-solar-cycle-on-one-ground-and-one-clock) | Last accepted edition |
 | Malazan, 31 volumes available | 782 units read. *Upon a Dark of Evil Overlords* is unavailable. New bearings and chronology notes await independent reading. | [Twelve sheets](#malazan), with work in progress on the maps and timeline. | Last accepted edition, limited sources |
-| Treasure Island | 35 units, 948 facts, six measured comparisons and five planned plates | **5 of 5** accepted at standard 4 (map R15 7.50, ship R11 7.50, stockade R11 7.50, timeline R10 7.50, company R6 7.50) | step 3B pending |
+| Treasure Island | 35 units read, 1,308 research entries accounted for and 3,777 claims checked against the book | All five sheets accepted at standard 4 | yes |
 | Around the World in Eighty Days | Stage 3 complete (`37` units read, `1,217` facts); Stages 4–6 visuals & `sources/eighty-days/` separated (`sheets/*` claims open before publication) | **5 of 5** canonical Standard-3 sheets accepted (`eighty-days-timeline` R3 **7.75**, `eighty-days` R2 **8.00**, `eighty-days-henrietta` R2 **8.50**, `eighty-days-relations` R3 **7.75**, `eighty-days-itinerary` R3 **7.75**) | pending `sheets/*` claims |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -81,7 +81,7 @@ All five plates stand at standard 4. The 88 island scenes use hours. Breaks on e
 
 The main island now fills four fifths of the frame from north to south. The new scale places six southern soundings outside the frame. All 66 still shape the estimated depths. The chart, the relief and the section use one survey. The relief print takes its light from the north-west and carries 300 pixels to the inch. Keep the two engraved editions beside it when comparing a change of lettering.
 
-All 149 changed claims were read independently. Step 3B still has 1,223 earlier claims to judge. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
+Independent readers checked the complete set of claims, including what appears when a reader opens a card. Check those descriptions against their labels. Smollett concludes that Arrow went overboard. Silver identifies the skeleton by the hair and the length of the bones. Both are judgments by characters. The stockade routes now have a test that compares their dates with the scenes each traveller visits.
 
 #### What a clean review can still miss
 
@@ -173,7 +173,7 @@ The sources pass the journey check. Of the 69 stops to investigate, 38 are on th
 
 | | Step | For | Size | Done when |
 | --- | --- | --- | --- | --- |
-| 3B | **Stage 7 publication for Batch 1.** Use `claims.py` to judge the changed source and sheet claims for `treasure-island` and `eighty-days` independently. Regenerate affected sheets and obtain fresh verdicts on changed words or drawings. With owner approval, add both books to `data/site.json`, regenerate the guide, run the site checks and record the publication jobs. | claims + publish | 2 books | `claims.py check`, `check-verdicts.js` (`72/72`), `make check`, `make site budgets`, CDP QA, and `check_leakage.py --require-complete` pass with both books live in `data/site.json` |
+| 3B | *Treasure Island* is in the site list. Finish the independent claim review for *Around the World in Eighty Days*. Regenerate its sheets and obtain fresh verdicts for any changes. With owner approval, add it to the site list, regenerate the guide and run the publication checks. | claims and publication | 1 book | `claims.py check`, accepted sheets, `make verify` and a complete leakage scan |
 | 4 | **Research Queue Batch 2+ & calibrated small-model trial (`$CORPUS` + `#4` ledger schema here):** create `series/*.json` + `0 ingest` for Batch 2 (`iliad`, `odyssey`, `aeneid`); run the first calibrated small-model `read` trial (scored by `supplement.py --second` + Plan `#7` Part B blind recall) before scaling across the `510` ready reading jobs and Batches 2–9; add structured `#4 Quantitative Ledgers` support when Batch 2 requires it | corpus + schema | per batch | Trial recall/error metrics recorded; Batch 2 passes Stage 3 cleanly under enforced guardrails |
 
 ## Environment notes
