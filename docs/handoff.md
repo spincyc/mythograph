@@ -58,15 +58,93 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ### First: the museum plate, on *Treasure Island*
 
-All five views have plans, bases, three depths and A1 print editions. Step 3B needs independent readers for the changed claims. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
+The first run put all five sheets at standard 4. Judges accepted them at means of 7.50 to 7.75, which is the bar and no more. A cold review on 31 December 2026 found that the map, the ship and the stockade do what the standard asks, and that the timeline does not yet. The next book starts with its timeline and would copy it, so the work below comes before another book.
+
+Step 3B needs independent readers for the changed claims. Keep the book off the site until the claims pass, leakage has been checked against the complete collection and the owner approves publication. *Around the World in Eighty Days* has its own claims to clear.
 
 #### The museum plate: what the tools cannot do yet
 
-- The [kit](kit.md) derives the island, its section and the stockade slope from the same ground. Heights, depths between soundings and timber sizes remain estimates. Stevenson gives no sounding unit. Keep both accounts of the run to North Inlet. The chart and the narrative give different distances.
-- The [ruler](briefs/forms.md) keeps one unit across the plate. This book measures story order. A book that changes from hours to days or to uncertain intervals will need a labelled break in the ruler and a test at the join.
-- A clean review can still miss a leader through a dimension, an overprint hiding an arrow or a moving boat lighting the wrong shore. Compare the full set in ink and trace the journey with the timeline beside it. Then compare the print to the [wall](briefs/README.md#the-wall).
+| | Work | Where | What it needs at the end |
+| --- | --- | --- | --- |
+| A | A ruler of real days | the chronology and view of the book, `tools/check-clock.js`, `tools/review/museum.js`, `atlas/render/timeline-layout.js`, `tools/generators/treasure-island/timeline.js` | A full round by a new judge |
+| B | Headings that hold | `tools/generators/treasure-island/company.js`, `tools/review/museum.js` | `--mend` if no more than a twentieth of the plate changes, otherwise a full round |
+| C | The margin of the print | `tools/print.js`, `engine/assets.js`, `assets/` | No round. Look at all five prints |
+| D | One fence, and three small things on the ship | `tools/generators/treasure-island/fort.js`, `ship.js` | `--mend` for each sheet |
+| E | Shading in the relief edition | `engine/relief.js`, `tools/kit/relief.js`, both painters, `tools/print.js` | The mark does not cover this edition, so a judge looks at it again |
+| F | Lettering over the relief, and a larger island | `tools/generators/treasure-island/island.js`, `tools/kit/relief.js` | `--mend` for the lettering, a full round for the size |
 
-Begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates.
+A is the long one and the one that matters most. B, C and D can go on beside it, but A and B share `museum.js`. E follows C, and F follows E, because they share files. Before the first change to the engine keep a hash of the exported plate of every active sheet in all three editions. Afterwards only the sheets named here may differ. Each check below is written first and seen to fail on the sheet as it is.
+
+##### A · A ruler of real days
+
+All six eras say `clock: "order"`, and `t` runs from 0 to 1050 in even steps, so each of the five parts has the same width. But all 88 scenes on the island already name their day in `calendar_date`, in the same order as `t`, and the plate prints “Day 1” to “Day 4” over columns that measure nothing. [One clock](briefs/forms.md#one-clock) now asks for more.
+
+**1. The sources.** The eras stay the parts of the book. Parts I and II and the frame keep `order` and their `t`. Parts III to V become `hours`. Part VI is split after the supper in the cave on day 4: `hours` before it, `order` after it, because Jim is not sure which night he heard the stranded men and gives no date for sailing. On the island let `t` be 400 + 24 × (day − 1) + hour. These times are fixed by the book:
+
+| Day | What fixes the time | Chapter | `t` |
+| --- | --- | --- | --- |
+| 1 | The boats go ashore at about half past one. This is A | XVI | 413.5 |
+| 1 | The cannon, with an hour or two of sun left. This is B | XV, XVII | 416.5 |
+| 1 | The sun has just set, and Jim is on the shore | XIX | 418 |
+| 2 | Early morning, the clearing still in shadow: the flag of truce | XIX, XX | 430 |
+| 2 | A little past noon: the doctor leaves | XXII | 436.2 |
+| 2 | The sun goes down behind the Spy-glass | XXII | 442 |
+| 3 | Full day, the sun still behind the Spy-glass: Jim wakes at sea | XXIV | 455 |
+| 3 | The sun a few degrees up, the tide just turned | XXVII | 465.7 |
+| 3 | The sun sets | XXVII | 466 |
+| 4 | Day has hardly come: the doctor’s visit | XXX | 478 |
+
+Everything else on the island lies between two of these, in order and at even steps, and C, the return to the stockade, lies after sunset on day 1. The attack on day 2 comes an hour after the sun has cleared the trees (XXI), so keep that hour. The table takes sunrise at 6 and sunset at 18. The book gives neither. Ask `look.py` for the length of the day in the tropics, and mark both as estimated. Give the event in `sources/schema/chronology.schema.json` a field that says whether its time is told or lies between, and describe it in [the sources](sources.md). Changed notes and labels are claims and are read again.
+
+**2. The check.** `check-clock.js` gets a new fault: an `order` era in which half of the scenes or more name a numbered day or a day and a month. Tried on all groups, this names the three island eras of this book and no other. A second fault: two clocks on one plate without a printed scale for each and a break between them.
+
+**3. The ruler.** `chronicleRuler` in `timeline-layout.js` refuses eras with different clocks, and breaks in the scale. Give it one segment for each run of eras with the same clock. `createScale` in the same file already takes segments with `weight` and `breakAfter`. By the number of scenes the three runs stand about as 3 : 6 : 1. A book with a single clock must come out as it does today, byte for byte. Test both sides of each join for the strokes, the ticks, the playhead and the pick, in all four projections. Three things will break, and should:
+
+- `tests/treasure-island.test.js` expects `order` and “Story order · no time scale”. That was a decision, and it has changed. Keep what the tests say about the book, such as the 137 scenes and their places.
+- `prepareChronicle` shows the register of the two accounts at the foot only if the eras number three more than the pairs. A seventh era would drop it without a word.
+- `axis_title`, `key_labels.ruler`, `note`, `plate.base` and the preset “The island days” still say that widths measure nothing, or point to the old `t`.
+
+**4. The plate.** The rules are in [the form](briefs/forms.md#timeline).
+
+- Days by name under the parts, a hairline at noon, each night one quiet tone through all lanes, and the two other runs plainly marked as order only.
+- The weights of the lanes are typed into the generator, and the officers have the highest lane for scenes in one part of five. The tint on every second lane also cuts through the heading “The two accounts” at the foot. Take it out.
+- `sceneRegister` turns every name on its side and goes down to 2.9 units, which is 8 at a zoom of 2.8. `chronicleNames` already sets a run as a staircase. Use the same for the scenes, and plan a fourth step of depth if day 1 with its 30 scenes needs one. `projectedNames` turns names too.
+- Two layers become possible once there are hours. The tide as it is told: the ebb as the doctor leaves the ship (XVI, XVII) and far out at sunset (XIX), the ebb after dark on day 2 (XXII, XXIII), the wait for the flood and the turn before sunset on day 3 (XXVI, XXVII), the flood that lifted the ship (XXXIII). And the chart from hand to hand, from `chain-flints-treasure-map` in `structures.json`.
+- `museum.js` stops before it looks at the type of a timeline. Hold it to the same smallest size and to “Empty depth”, on what `prepare` returns.
+
+**Done when** noon to sunset has the same length on days 1, 2 and 3; A, B and C each stand on one vertical through both accounts; every name on the island can be read with the head upright; and somebody who has not read the book can say from the plate how long Jim was away from the stockade.
+
+##### B · Headings that hold
+
+Sixteen of the 39 names stand under the heading of another group. Under “Squire’s faithful party & retainers” stand the mutineers, Job Anderson, George Merry, Dick Johnson, the forecastle mutineers and the man shot on deck. Silver and Israel Hands stand under “Bristol hands, civilians & the Crown”, and so does Jim. `BAND_SPECS` ends the three groups at 555, 415 and 790, and the plate never shows it. Give up the three wide headings, or show their limits, and give the mutineers at the lower left a name of their own. Check in `museum.js`: on a relations plate every person stands inside the printed limits of the group that `faction` names, or outside all of them. **Done when** a stranger with the key covered names the side of each of the six in the first list.
+
+##### C · The margin of the print
+
+- **Type.** The running text asks for `Georgia,serif` and falls back on a font of the machine. The family of the plates is Cormorant Garamond, and the library holds only its bold and its semi-bold italic. Add an upright weight for text from the same family under the same licence, for the print only, so that the site does not grow. The signs ′ and ″ are missing from both files, so A′ and every measure in feet and inches fall back as well, also inside the drawing. Draw them as strokes or add a font that has them.
+- **Key.** `key()` takes the heaviest stroke of each role, so on the ship “In section” and “Beyond the cut” look alike. Take the weight that carries most of the drawing. Where there are no roles it prints `plate.base.shows`, which is no key: on the timeline and the company leave the heading out, because the plate has its own key.
+- **Year.** `getUTCFullYear()` prints the next year on the evening of 31 December. Use the local year.
+
+**Done when** `pdffonts` lists one family for each of the five prints, and `tests/print-plate.test.js` holds the key and the year.
+
+##### D · Small mends
+
+- **The fence of the stockade.** In `fencePlan`, two sides are pickets at rest and the other two a solid bar until 2.4. No reason is recorded. Draw four alike, and watch the limit of 320 KiB.
+- **The ship, under the glass.** A leg of the cabin table runs over the hatching, the ends of the tackle by the tiller hang in the air, and the measure of the barrel touches the barrel.
+
+##### E · Shading in the relief edition
+
+`engine/relief.js` returns nothing for a measured plate, with the remark that all editions carry the same terrain. So the relief edition of the map is the hachures in other colours. [The rule](briefs/README.md#how-it-is-drawn) is now settled: this edition has continuous shading and no hachures. Compute it from `relief(base).height`, the model that gives the contours and the section. Do not use the heights of `tools/relief.py`, which are invented from ridge lines. Light from the north-west, level ground the lightest, contours and names above it as lines. The export, the reader and the print take the same shading, the print at 300 to the inch. Parchment and ink stay as they are, byte for byte. **Done when** the edition hangs beside the San Diego chart on [the wall](briefs/README.md#the-wall), and the steep side in the shading is the steep side in the section.
+
+##### F · Lettering over the relief, and a larger island
+
+- `reserve` in `island.js` is a list of boxes, and the hachures stop at their straight edges. It also takes in names that only appear at 2.4. That is the blank beside Ben Gunn’s Cave: it waits for “Foot of the hill”. Follow the letters, and leave room only for what is printed at that step.
+- The island fills 71 percent of the height inside the frame and a third of the width. At about 79 units to the mile in place of 70 it reaches four fifths. Everything hangs on `mile`, but each label and table is set by hand. Do this last, and only if the map goes to a full round.
+
+#### What a clean review can still miss
+
+Heights, depths between soundings and timber sizes remain estimates. Stevenson gives no unit for his soundings. Keep both accounts of the run to North Inlet, because the chart and the story give different distances. Look for a leader through a dimension, an overprint that hides an arrow, or a moving boat that lights the wrong shore. Compare the full set in ink, and trace the journey with the timeline beside it.
+
+When A has been accepted, begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates.
 
 ### The Solar Cycle on one ground and one clock
 

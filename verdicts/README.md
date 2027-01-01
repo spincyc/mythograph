@@ -21,10 +21,10 @@ A file holds the `sheet` and its `rounds`, oldest first. Each round has these fi
 | `maker` | Who drew the sheet as it was judged. A name, not a part such as “the author” or “judge 1” |
 | `judge` | Who judged. No one judges a picture of a sheet twice, and no one judges a sheet they made. Case, spaces, signs and numbers do not make a new name: “Ada 2” is “Ada” |
 | `scores` | `composition`, `craft`, `legibility` and `insight`, each out of 10 |
-| `faults` | Each has `what`, `where` and `misleads`: true when it tells the reader something that is not so, and false when it does not |
+| `faults` | Each has `what`, `where` and `misleads`: true when it tells the reader something that is not so, and false when it does not. Decide it [on the plate alone](../docs/algorithm.md#6--judge), with the notes and the key covered |
 | `captions` | Only where a plate carries event captions (reference base maps and clean architectural cutaways may carry none). `--blank` prints each beside what its record says. Write `true` or `false` after reading both |
 | `siblings` | Only where other plates show places of this one. `--blank` lists each `sheet` with how many `places` both show. Look at the two side by side and write `agrees`, `true` or `false`, and in `note` what differs |
-| `answered` | Only after a return. What became of each fault of the round before |
+| `answered` | Only after a return. What became of each fault of the round before. If one still stands, even in part, it is a fault of this round too. If it lies in what the plate says and not only in its craft, the sheet goes back |
 | `verdict` | `accept` or `return` |
 | `return_to` | `draw`, `choose`, `source` or `read`; `null` when accepted |
 

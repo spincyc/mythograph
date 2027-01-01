@@ -71,7 +71,7 @@ What is cut is at least five times as heavy as a joint.
 
 **Section.** The body that is cut is filled after its material, as the [guidelines for ships](https://www.nps.gov/subjects/heritagedocumentation/upload/Guidelines-For-Recording-Historic-Ships_508.pdf) (4.6) ask: end grain, plank, stone, brick, earth, iron. Boards and stones that are seen are drawn one by one, or in one corner that fades out, and never laid on as a pattern. Depth comes from the width of the line and not from shadows. The cut goes through doors and stairs. Heights count from one datum.
 
-**Relief.** The light comes from the north-west, on every map. The flat land stays the lightest. There are two ways, and an edition uses one of them, with or without contours: continuous shading, or hachures. Hachures run down the steepest slope, in rows, as long as the step between two contours, denser and thicker as it gets steeper: level ground is white, and at 45 degrees it is black. Every fifth contour is about twice as heavy and carries its height, set in italics.
+**Relief.** The light comes from the north-west, on every map. The flat land stays the lightest. There are two ways, and an edition uses one of them, with or without contours: continuous shading, or hachures. Parchment and ink have hachures. The relief edition has continuous shading and no hachures: the same strokes in other colours are not a third edition. Both come from one model. Hachures run down the steepest slope, in rows, as long as the step between two contours, denser and thicker as it gets steeper: level ground is white, and at 45 degrees it is black. Every fifth contour is about twice as heavy and carries its height, set in italics.
 
 **Water.** The shore is a fine line. Then lines of equal depth, soundings with their unit and what they count from, and one or two flat tints. Rivers begin as a hair and widen.
 
@@ -91,6 +91,8 @@ What is cut is at least five times as heavy as a joint.
 | 24×36 | 0.50 mm | zoom 2.6 | 10800 × 7200 |
 
 So A2 reaches arm’s length on a timeline, and A1 and 24×36 reach it on every form. What is read under the glass belongs to the screen. If the wall needs it, draw that part larger in an inset. Lines and type are printed as vectors, and only shading as a picture. Nothing important stands within 10 mm of the edge, where the frame covers it.
+
+**The margin of a print** is part of the plate. All of it is set in the type of the plate, down to the signs for feet and inches, and nothing falls back on a font of the machine. The key explains only marks that are on this sheet, each at its ordinary weight and not at its heaviest. Two entries that look alike explain nothing. Where the plate carries its own key, the margin has none, and a list of what the base shows is no key. The year is the year on the owner’s calendar.
 
 ## Signs of a cartoon
 
@@ -129,7 +131,7 @@ The plates named under `references` set the scale. Our own sheets never do.
 | 5 | A clear graphic for a web page |
 | 4 and less | A drawing for children, a slide, or a plate that cannot be read |
 
-Below 7 in any of the four scores the sheet is drawn again. A sign of a cartoon keeps craft below 7.
+Below 7 in any of the four scores the sheet is drawn again. A sign of a cartoon keeps craft below 7. A plate accepted at the bar may stand, and is not finished: the faults its judges left open are the first work of the next pass.
 
 ## Look, and write down what is wrong
 
@@ -152,7 +154,8 @@ A `--crop` and the quarters only enlarge the plate at rest, so they show line an
 8. **Beside its siblings.** Three places on two plates: do they lie the same way from one another, on the same hill and the same shore? Can one tell from the plate alone which way it looks?
 9. **Measured.** Two lengths by the scale bar, or two gaps on the ruler. Does the book agree, or does the plate say that it is not to scale?
 10. **The book.** What would a careful reader say is missing or wrong?
-11. **The print.** At full size, from three metres and from thirty centimetres. Would you hang it?
+11. **The print.** At full size, from three metres and from thirty centimetres. Would you hang it? Hold each entry of the key against the drawing, and run `pdffonts FILE.pdf`: it lists the type of the plate and nothing else.
+12. **The plate alone.** Cover the notes, the cards and the key. What would a stranger say that each heading, tone, width and gap means? Where the stranger would be wrong, the plate misleads.
 
 `review.js` finds collisions, small type, wrong geometry and forbidden content. Clear every `MUST FIX`. It cannot see whether a plate is any good.
 
@@ -171,6 +174,9 @@ Large things first: the choice of the cut or the frame, then masses, line, type,
 | A stop on the wrong mark, a leg that leaves the wrong way | Mend the visit, the bearing or `within_id` in [the sources](../sources.md#stops-legs-and-milestones), then draw again |
 | A layer that covers what the book leaves clear | Give its edge a place that the book names, or leave the edge open |
 | Events that leave the map dark | Give their scenes `place_ids[]` in `scenes.json` |
+| The ruler measures less than the book does | Mend `clock` and `t` in the chronology, then draw the ruler again. New names on the old ruler will not help |
+| People under the heading of another side | Show how far the party reaches, or set its name among its people |
+| A fault that an earlier judge also found | Mend it before anything else |
 | Crossing lines between people | Put those who are linked side by side before you bend a line |
 
 ## Plain words
