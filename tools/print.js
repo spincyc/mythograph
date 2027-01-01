@@ -57,13 +57,18 @@ function authorities({ sheet, group, citations }) {
     const file = path.join(__dirname, "generators", sheet.group, "base", id + ".json");
     collect(JSON.parse(fs.readFileSync(file, "utf8")));
   }
-  const sources = [];
+  // Chapters already printed in an edition range cannot also serve as
+  // the outside authority for a finding. Keep citations unique when the
+  // same survey underlies more than one part of the plate.
+  const chapters = new Set(group.manifest.volumes.flatMap(b => b.units.map(u => u.cite_id))
+    .filter(id => sheet.sources.includes(id)));
+  const sources = new Set();
   for (const finding of group.research?.findings || []) {
-    const matches = finding.refs.filter(id => refs.has(id)).map(id => citations[id]);
+    const matches = finding.refs.filter(id => refs.has(id) && !chapters.has(id)).map(id => citations[id]);
     const source = matches.find(s => /https?:\/\//.test(s)) || matches[0];
-    if (source) sources.push(source);
+    if (source) sources.add(source);
   }
-  return sources;
+  return [...sources];
 }
 
 // Let the painter make the sample, including its dashes, hatch or marker,

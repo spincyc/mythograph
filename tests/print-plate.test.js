@@ -44,6 +44,17 @@ test("the paper admits complete depths and the map stays at its full extent", ()
   assert.match(small.html, /viewBox="0 0 1400 960"/);
 });
 
+test("the colophon prints each authority once and keeps chapters in their edition range", () => {
+  const shared = structuredClone(source);
+  shared.sheet.sources.push("pilot");
+  shared.citations = { I: "Opening chapter", III: "Third chapter", pilot: "Pilot survey" };
+  shared.group.research = { findings: [{ refs: ["I"] }, { refs: ["III", "pilot"] }, { refs: ["pilot"] }] };
+  const { html } = compose(data, shared, {});
+  assert.match(html, /A voyage \(1890\), I, III–IV/);
+  assert.doesNotMatch(html, /Opening chapter|Third chapter/);
+  assert.equal(html.match(/Pilot survey/g)?.length, 1);
+});
+
 test("an explicit set prints its strokes, key and sources with the planned depth", () => {
   const page = compose(data, source, { set: "boarding" });
   assert.equal(page.name, "deck-ink-A1-boarding");
