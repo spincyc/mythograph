@@ -247,15 +247,22 @@ function geometry(spec, file, origin = file, options = {}) {
     const overlayIds = new Set();
     // A layer on a ruler or a table moves with its subjects when they are rearranged.
     const targets = timeline ? "track_ids" : genealogy ? "edge_ids" : undefined;
-    const ids = targets && new Set((timeline ? g.tracks : g.edges)?.map((r) => r.id));
+    const groups = targets && new Set((timeline ? g.tracks : g.edges)?.map((r) => r.id));
+    const observations = timeline && spec.standard === 4 && new Set(g.events?.map(e => e.id));
     const parseDash = (arr, loc) => list(arr, loc, 1).map((d, j) => number(d, loc + "[" + j + "]", 0.2, 80));
     geography.overlays = list(g.overlays, at + ".overlays", 1).map((ov, i) => {
       const loc = at + ".overlays[" + i + "]";
-      record(ov, loc, ["id", "label", "note", "defaultOn", "kind", "color", "dash", ...(targets ? [targets] : ["lines", "polygons", "markers"])]);
-      const members = targets && unique(list(ov[targets], loc + "." + targets, 1).map((ref) => {
-        expect(ids.has(string(ref, loc)), loc, "unknown " + targets + " member " + ref);
+      const scenes = observations && Object.hasOwn(ov, "event_ids");
+      const key = scenes ? "event_ids" : targets, ids = scenes ? observations : groups;
+      record(ov, loc, ["id", "label", "note", "defaultOn", "kind", "color", "dash", ...(scenes ? ["event_ids", "labels"] : targets ? [targets] : ["lines", "polygons", "markers"])]);
+      const members = key && unique(list(ov[key], loc + "." + key, 1).map((ref) => {
+        expect(ids.has(string(ref, loc)), loc, "unknown " + key + " member " + ref);
         return ref;
       }), loc);
+      if (scenes) {
+        record(ov.labels, loc + ".labels", members);
+        for (const ref of members) string(ov.labels[ref], loc + ".labels." + ref);
+      }
       const id = string(ov.id, loc + ".id");
       expect(/^[a-z0-9][a-z0-9_-]*$/i.test(id), loc + ".id", "invalid overlay id " + id);
       expect(!overlayIds.has(id), loc + ".id", "duplicate overlay id " + id);
@@ -313,7 +320,8 @@ function geometry(spec, file, origin = file, options = {}) {
         kind,
         ...(ov.color !== undefined ? { color: color(ov.color, loc + ".color") } : {}),
         ...(ov.dash !== undefined ? { dash: parseDash(ov.dash, loc + ".dash") } : {}),
-        ...(members ? { [targets]: members } : {}),
+        ...(members ? { [key]: members } : {}),
+        ...(scenes ? { labels: { ...ov.labels } } : {}),
         ...(lines?.length ? { lines } : {}),
         ...(polygons?.length ? { polygons } : {}),
         ...(markers?.length ? { markers } : {}),
@@ -322,7 +330,7 @@ function geometry(spec, file, origin = file, options = {}) {
     for (let i = 0; i < geography.overlays.length; i++) {
       const ov = geography.overlays[i];
       expect(
-        Boolean(ov.lines?.length || ov.polygons?.length || ov.markers?.length || ov[targets]?.length),
+        Boolean(ov.lines?.length || ov.polygons?.length || ov.markers?.length || ov[targets]?.length || ov.event_ids?.length),
         at + ".overlays[" + i + "]",
         "overlay must define at least one line, polygon, or marker",
       );
@@ -635,7 +643,7 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "bands")) {
       geography.bands = list(g.bands, at + ".bands").map((item, i) => {
         const loc = at + ".bands[" + i + "]";
-        record(item, loc, ["id", "label", "x", "y", "w", "h", "left", "right", "top", "bottom", "kind", "tint"]);
+        record(item, loc, ["id", "label", "x", "y", "w", "h", "left", "right", "top", "bottom", "kind", "tint", ...(spec.standard === 4 ? ["bounded", "faction"] : [])]);
         const left =
           item.left !== undefined
             ? number(item.left, loc + ".left", 0, WIDTH - 1)
@@ -672,6 +680,8 @@ function geometry(spec, file, origin = file, options = {}) {
           top,
           bottom,
           kind,
+          ...(item.bounded !== undefined ? { bounded: boolean(item.bounded, loc + ".bounded") } : {}),
+          ...(item.faction !== undefined ? { faction: string(item.faction, loc + ".faction") } : {}),
           ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
         };
       });
@@ -1163,8 +1173,9 @@ function geometry(spec, file, origin = file, options = {}) {
       };
     };
     const parseTick = (t, tLoc) => {
-      record(t, tLoc, ["x", "t", "y", "segment", "prologue", "label", "sublabel", "major", "break", ...(spec.standard === 4 ? ["refs"] : [])]);
+      record(t, tLoc, ["x", "t", "y", "segment", "prologue", "label", "sublabel", "major", "break", ...(spec.standard === 4 ? ["refs", "id"] : [])]);
       return {
+        ...(t.id !== undefined ? { id: string(t.id, tLoc + ".id") } : {}),
         ...(spec.standard === 4 ? { refs: referenceIndices(t, tLoc, geography.sources, true) } : {}),
         ...(t.x !== undefined ? { x: number(t.x, tLoc + ".x", 0, WIDTH) } : {}),
         ...(t.t !== undefined ? { t: number(t.t, tLoc + ".t", -1e12, 1e12) } : {}),
@@ -1730,7 +1741,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "readingSegment",
         "actors",
         "axisLabel",
-        ...(spec.standard === 4 ? ["sceneLabel", "mobilePlace"] : []),
+        ...(spec.standard === 4 ? ["sceneLabel", "mobilePlace", "timeBasis"] : []),
         "narrativeRole",
         "properT",
         "worldT",
@@ -1750,6 +1761,8 @@ function geometry(spec, file, origin = file, options = {}) {
         ...TAGS,
       ]);
       const id = string(item.id, loc + ".id");
+      if (item.timeBasis !== undefined)
+        expect(["told", "estimated", "interpolated"].includes(item.timeBasis), loc + ".timeBasis", "unknown basis for the hour");
       expect(!eventIds.has(id), loc + ".id", "duplicate event id " + id);
       eventIds.add(id);
       const pt = item.at !== undefined ? vertex(item.at, loc + ".at") : undefined;
@@ -1839,6 +1852,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.readingSegment !== undefined ? { readingSegment: string(item.readingSegment, loc + ".readingSegment") } : {}),
         ...(actors ? { actors } : {}),
         ...(item.axisLabel !== undefined ? { axisLabel: string(item.axisLabel, loc + ".axisLabel") } : {}),
+        ...(item.timeBasis !== undefined ? { timeBasis: item.timeBasis } : {}),
         ...(item.sceneLabel !== undefined ? { sceneLabel: string(item.sceneLabel, loc + ".sceneLabel") } : {}),
         ...(narrativeRole !== undefined ? { narrativeRole } : {}),
         ...(item.properT !== undefined ? { properT: number(item.properT, loc + ".properT", -1e12, 1e12) } : {}),

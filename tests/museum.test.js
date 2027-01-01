@@ -34,3 +34,17 @@ test("the two ends of a single leader must tie the mark to the name", () => {
   assert.ok(!ledBy([path.slice(0, 2), path.slice(1)], at, box));
   assert.ok(!ledBy([path], [45, 40], box));
 });
+
+test("a timeline must add legible marks at each promised depth in each projection", () => {
+  const g = { ...require("../data/treasure-island-timeline/geography.json"), standard: 4 };
+  const sheet = structuredClone(require("../sources/treasure-island/sheets/treasure-island-timeline.json"));
+  const inspect = () => {
+    const out = [];
+    museum({ g, world: { sheet }, spot: (x, y) => [x, y].join(), add: (_, key) => out.push(key) });
+    return out;
+  };
+  sheet.plate.depth.push({ from: 9, shows: "Detail absent from the plate" });
+  assert.ok(inspect().includes("Empty depth"));
+  sheet.plate.depth.pop();
+  assert.deepEqual(inspect(), []);
+});

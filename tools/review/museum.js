@@ -2,6 +2,8 @@
 // in the view alone cannot substitute for ink on the paper.
 const { visible } = require("../../atlas/render/engraving");
 const { strokes, extent } = require("./geometry");
+const { prepare } = require("../../atlas/render/timeline-layout");
+const { companyHeadings } = require("./company-headings");
 
 function repeatOutlines(rows) {
   const groups = new Map();
@@ -22,7 +24,7 @@ function repeatOutlines(rows) {
   return [...groups.values()].filter((g) => g.n >= 5);
 }
 
-function museum({ world, g, facts, add, spot }) {
+function museum({ world, g, facts, add, spot, plate, drawn }) {
   if (g.standard !== 4) return;
   const sheet = world.sheet || facts?.sheets?.[world.id], plan = sheet?.plate;
   const fault = (what, why, fix) => add("must", what, why, fix);
@@ -36,13 +38,26 @@ function museum({ world, g, facts, add, spot }) {
     fault("Missing layer set", s.label, "Give the reader the planned combination of layers.");
   if (g.clouds?.length || g.structures?.some((v) => v.kind === "glow"))
     fault("Scenery over the drawing", "A cloud or a glow obscures the ground.", "Use the paper and shade the surfaces themselves.");
+  if (g.chart === "genealogy" && (sheet?.recommended_form?.endsWith("relations") || g.nodes?.some(n => n.faction)))
+    companyHeadings(g, fault, drawn, plate?.geom);
+  function checkDepth(rows, prefix = "") {
+    const small = rows.find(r => r.text && r.minZoom > 1 && r.minZoom * r.size < 10.95);
+    if (small) fault("Small type at depth", prefix + small.text + " at " + spot(small.x, small.y), "Enlarge it or defer it to a closer view.");
+    for (const depth of plan?.depth?.slice(1) || []) if (!rows.some(r => r.minZoom === depth.from))
+      fault("Empty depth", prefix + depth.shows, "Add the planned marks at zoom " + depth.from + ".");
+  }
+  if (g.chart === "timeline") {
+    for (const projection of g.dynamic?.projections || ["story"]) {
+      const rows = prepare(g, { projection }).engraving || [];
+      checkDepth(rows, projection + " · ");
+    }
+  }
   if (g.chart !== "land" && g.chart !== "elevation") return;
   const rows = g.engraving || [], rest = rows.filter((r) => visible(r, 1));
   const weights = new Set(rest.filter((r) => r.stroke).map((r) => r.sw.toFixed(2)));
   if (weights.size < 4)
     fault("Line weights", "Only " + weights.size + " widths at rest.", "Give the parts of the drawing at least four distinct weights.");
-  const small = rows.filter((r) => r.text && r.minZoom > 1 && r.minZoom * r.size < 10.95);
-  if (small.length) fault("Small type at depth", small[0].text + " at " + spot(small[0].x, small[0].y), "Enlarge it or defer it to a closer view.");
+  checkDepth(rows);
   const has = (role) => rest.some((r) => r.d && r.role === role);
   if (!g.scale?.width || !has("scale") || !rest.some((r) => r.role === "scale" && r.text))
     fault("No graduated scale", "There is no measured scale in the drawing.", "Draw the scale from the projection and label it.");
@@ -58,8 +73,7 @@ function museum({ world, g, facts, add, spot }) {
   }
   for (const { n, x, y } of repeatOutlines(rest).slice(0, 3))
     fault("One stamp repeated", n + " equal outlines from " + spot(x, y), "Draw cover and topography from the ground.");
-  for (const depth of plan?.depth?.slice(1) || []) if (!rows.some((r) => r.minZoom === depth.from))
-    fault("Empty depth", depth.shows, "Add the planned marks at zoom " + depth.from + ".");
+
 }
 
 module.exports = { museum };
