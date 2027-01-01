@@ -296,7 +296,7 @@
     {
       "id": "mr-arrow",
       "name": "Mr. Arrow",
-      "epithet": "Mate · lost overboard",
+      "epithet": "Mate · presumed overboard",
       "kind": "person",
       "house": "house-england-and-sea",
       "major": false,
@@ -306,7 +306,7 @@
       "eraOrders": [1],
       "generation": 1,
       "locator": "VII; IX; X; XI",
-      "note": "Incompetent first mate unearthed by Silver in Bristol who grows too familiar with the crew, turns up repeatedly intoxicated from liquor Jim infers came from Silver’s private keg, and vanishes overboard on a dark night in heavy seas.",
+      "note": "The first mate mixes freely with the crew and keeps turning up drunk. He disappears one dark night in a head sea. Smollett says he went overboard. Jim later suspects the drink came from Silver’s keg.",
       "refs": [6, 8, 9, 10],
       "at": [445, 199],
       "entity_id": "mr-arrow",
@@ -457,7 +457,7 @@
       "eraOrders": [0, 1, 2, 3, 4],
       "generation": 2,
       "locator": "III; IV; V; VI; X; XI; XV; XVII; XIX; XXIII; XXIX; XXXI; XXXII; XXXIII; XXXIV",
-      "note": "Notorious dead commander of the pirate ship Walrus who murdered the six seamen who helped bury his hoard, left Allardyce’s skeleton as a compass pointer, died screaming for rum at Savannah, and passed his map to Billy Bones.",
+      "note": "Gunn saw the captain of the Walrus return alone after taking six men ashore to bury his treasure. Silver believes Flint killed all six and laid out one body as a compass pointer. Bones says Flint gave him the secret at Savannah.",
       "refs": [2, 3, 4, 5, 9, 10, 14, 16, 18, 22, 28, 30, 31, 32, 33],
       "at": [1050, 481],
       "entity_id": "captain-flint",
@@ -655,20 +655,20 @@
     {
       "id": "allardyce",
       "name": "Allardyce",
-      "epithet": "Walrus hand · compass bones",
+      "epithet": "Skeleton · Silver’s guess",
       "kind": "person",
       "house": "house-buccaneers",
       "major": false,
       "faction": "grp-buccaneers",
       "size": 16,
-      "eraOrders": [4],
+      "eraOrders": [2, 4],
       "generation": 2,
-      "locator": "XXXI",
-      "note": "Yellow-haired seaman from Flint’s Walrus—remembered by Tom Morgan as borrowing his knife—slain by Flint on Treasure Island and laid out beneath the big pine as a skeletal compass pointer toward the hoard.",
-      "refs": [30],
+      "locator": "XXXI; XV",
+      "note": "Morgan remembers a shipmate who owed him money and took his knife ashore. The length of the bones and the yellow hair make Silver think the skeleton under the pine is Allardyce’s.",
+      "refs": [30, 14],
       "at": [1182, 529],
       "entity_id": "allardyce",
-      "told": { "from": "treasure-island/u0032" }
+      "told": { "from": "treasure-island/u0016", "through": "treasure-island/u0032" }
     },
     {
       "id": "mutineer-shot-on-deck",
@@ -1194,7 +1194,7 @@
       "certainty": "canonical",
       "layer": "structural",
       "label": "Rescues",
-      "note": "Connives at Silver’s shore-boat escape in Spanish America out of lingering fear of his old quartermaster.",
+      "note": "Jim says Ben Gunn still fears his former quartermaster. In Spanish America Gunn admits helping Silver escape in a shore boat and says he did it to save the others’ lives.",
       "locator": "XXXIV",
       "refs": [33],
       "told": { "from": "treasure-island/u0035" }
@@ -1363,10 +1363,10 @@
       "from": "captain-flint",
       "to": "allardyce",
       "kind": "killing",
-      "certainty": "canonical",
+      "certainty": "inferred",
       "layer": "structural",
       "label": "Kills",
-      "note": "Silver says Flint killed Allardyce and his five fellow landing hands alone and laid Allardyce out by compass.",
+      "note": "Silver believes Flint killed all six men. He thinks the skeleton Flint laid out as a pointer is Allardyce’s.",
       "locator": "XXXI",
       "refs": [30],
       "told": { "from": "treasure-island/u0032" }
@@ -1801,7 +1801,7 @@
       "width": 314,
       "kind": "note",
       "title": "Flint’s landing & three maroons",
-      "text": "Flint killed six hands ashore, Allardyce among them. At the empty pit George Merry and bandaged John fell. Tom Morgan, Dick Johnson and one other man escaped the ambush. All three were marooned."
+      "text": "Silver counts Allardyce among Flint’s six victims. At the empty pit George Merry and bandaged John fell. Tom Morgan, Dick Johnson and one other man escaped the ambush. All three were marooned."
     },
     {
       "at": [42, 766],

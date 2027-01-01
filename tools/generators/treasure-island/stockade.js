@@ -157,7 +157,7 @@ const SOLO_ROUTES = [
     itinerary_id: "treasure-island/john-hunter",
     noteKey: "rt-hunter",
     stops: [
-      { id: "john-hunter/u0017-stockade-2", place_id: "stockade", labelKey: "vl-first-cargo", noteKey: "v-hun-stores", refs: ["ti-u0017"] },
+      { id: "john-hunter/u0017-stockade-3", place_id: "stockade", labelKey: "vl-first-cargo", noteKey: "v-hun-stores", refs: ["ti-u0017"] },
       { id: "john-hunter/u0019-block-house", place_id: "block-house", labelKey: "vl-hunter-flag", noteKey: "v-hun-flag", refs: ["ti-u0019"] },
       { id: "john-hunter/u0019-stockade-tidal-shore-2", place_id: "stockade-tidal-shore", labelKey: "vl-tide-scout", noteKey: "v-hun-tide", refs: ["ti-u0019"] },
       { id: "john-hunter/u0019-block-house-2", place_id: "block-house", labelKey: "vl-east-ports", noteKey: "v-hun-east", refs: ["ti-u0022", "ti-u0023"] },

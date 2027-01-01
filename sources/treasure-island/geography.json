@@ -118,7 +118,7 @@
       "kind": "tavern",
       "estimated": true,
       "visited_in_text": true,
-      "note": "Lonely coastal inn run by Jim Hawkins's parents above Black Hill Cove along the coast road toward Bristol, where Billy Bones lodges and dies, Pew's buccaneers raid the sea-chest, and Squire Trelawney later funds repairs.",
+      "note": "Jim Hawkins’s parents run this lonely inn at Black Hill Cove on the coast road to Bristol. Billy Bones lodges and dies here. Pew’s men raid the sea-chest, and Squire Trelawney has the inn repaired.",
       "major": true,
       "aliases": [
         "Admiral Benbow inn",
@@ -296,7 +296,7 @@
       "kind": "boat",
       "estimated": true,
       "visited_in_text": true,
-      "note": "Small boat crafted by Ben Gunn with his own hands and hidden under the white rock for possible night use. Buoyant, sea-kindly, yet lop-sided skiff that makes excessive leeway and spins in circles, swept down the fairway and narrows behind the Hispaniola. Small, light boat that threads wave valleys safely when its occupant lies flat, dives nose-first if weight shifts suddenly, and is struck under water by the Hispaniola.",
+      "note": "Gunn hides his handmade boat under the white rock for possible use after dark. Light, buoyant and lopsided, it spins and drifts, following the Hispaniola through the narrows. It rides the waves with Jim lying flat but dives when he shifts. Jim stamps it under as he leaps aboard and the schooner strikes it.",
       "refs": [
         "ti-u0016",
         "ti-u0023",
@@ -639,7 +639,7 @@
       "aliases": [
         "The companion"
       ],
-      "within_id": "hispaniola",
+      "within_id": "hispaniola-deck",
       "refs": [
         "ti-u0010",
         "ti-u0026",
@@ -855,13 +855,13 @@
       "kind": "landmark",
       "estimated": true,
       "visited_in_text": true,
-      "note": "Half a mile uphill near the plateau brow where Allardyce's stripped skeleton lies entwined in green creeper.",
-      "within_id": "spy-glass-hill",
+      "note": "The men are climbing towards the brow of the plateau when they find a skeleton tangled in a creeper beneath a pine. Silver thinks the bones are Allardyce’s.",
+      "within_id": "treasure-island-isle",
       "refs": [
         "ti-u0032"
       ],
       "locator": "XXXI",
-      "spatial_clues": "Allardyce lies straight under the pine, arms extended past his head. The compass line along the bones runs E.S.E. and by E. to the tooth-like summit of Skeleton Island."
+      "spatial_clues": "A skeleton Silver thinks is Allardyce’s lies straight beneath the pine, arms beyond its head. The bearing along the bones to the tooth-like peak of Skeleton Island is E.S.E. and by E."
     },
     {
       "id": "fore-hold",
@@ -1066,7 +1066,7 @@
       "kind": "room",
       "estimated": true,
       "visited_in_text": true,
-      "note": "Main upper deck bearing a long brass nine-pounder swivel gun amidships where the crew haul powder and arms aft. Upper deck equipped with capstan-bars, lanterns, rigged ropes called Long John's earrings, broached waist apple barrel, helm, and forward lookout. Upper deck where all hands throng the weather bow, Smollett questions Silver, and grog is served out.",
+      "note": "The deck carries a brass nine-pounder amidships. The crew shift arms and powder aft. Lanterns, capstan-bars, Silver’s crossing lines, the open apple barrel in the waist, the helm and the forward lookout all feature here. At the weather bow Smollett questions Silver, then later promises grog.",
       "aliases": [
         "The deck"
       ],
@@ -1147,7 +1147,7 @@
       "kind": "boat",
       "estimated": true,
       "visited_in_text": true,
-      "note": "Ship's boats used to warp the schooner into harbour and then race thirteen crewmen to the beach, with Jim crouched in the lighter lead boat's fore-sheets. Two pirate shore boats moored near the river mouth, concealed from the loyalists' landing by a coastal bend. Two shore boats into one of which pirates tumble before the ebb delays them while the rest cut round overland.",
+      "note": "After helping warp the schooner in, the gigs race thirteen men ashore, Jim hiding forward in the lighter boat. Moored near the river mouth, both disappear beyond the bend as the loyalists land. Later the ebb slows one gig while Livesey suspects the other crew is coming by land.",
       "aliases": [
         "The gigs"
       ],
@@ -1291,7 +1291,7 @@
       "theater_id": "treasure-island",
       "kind": "clearing",
       "estimated": true,
-      "visited_in_text": false,
+      "visited_in_text": true,
       "note": "Sunlit grass clearing ringed tightly with trees beside the marsh where Silver kills Tom.",
       "aliases": [
         "The little green dell"
@@ -1829,7 +1829,7 @@
       "kind": "island",
       "estimated": true,
       "visited_in_text": false,
-      "note": "Small rocky islet lying off the southern end of Treasure Island that shelters Captain Kidd's Anchorage and serves as the east-southeast compass sighting landmark from Allardyce's skeleton.",
+      "note": "The small island shelters the anchorage. A compass reading along the skeleton points to its toothlike summit, E.S.E. and by E.",
       "major": true,
       "refs": [
         "ti-u0007",
@@ -1911,7 +1911,7 @@
       "kind": "hill",
       "estimated": true,
       "visited_in_text": false,
-      "note": "Tallest central conical hill of Treasure Island, rising steeply with a sheer cliffside and pine-clad shoulder that carries the landmark tree sighting toward Flint's cache.",
+      "note": "The Spy-glass rises sheer to a flat top. Jim puts it three or four hundred feet above the island’s other hills. A tall pine on the adjoining plateau marks Flint’s cache.",
       "major": true,
       "aliases": [
         "The Spy-glass",
@@ -2535,6 +2535,20 @@
         "ti-u0026"
       ],
       "locator": "XXIV; XXV"
+    },
+    {
+      "id": "main-island-shore",
+      "name": "Main Shore of the Anchorage",
+      "theater_id": "treasure-island",
+      "within_id": "treasure-island-isle",
+      "kind": "coast",
+      "estimated": true,
+      "visited_in_text": false,
+      "note": "The Hispaniola drops anchor between this shore and Skeleton Island. Jim puts both shores about a third of a mile from the ship.",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
     }
   ],
   "connections": [],
@@ -2841,7 +2855,9 @@
         "ti-u0017",
         "ti-u0019"
       ],
-      "locator": "XVI; XVIII"
+      "locator": "XVI; XVIII",
+      "distance": 100,
+      "unit": "yards"
     },
     {
       "id": "brg-river-mouth-proper-landing-place",
@@ -2945,7 +2961,7 @@
       "to_id": "white-rock",
       "distance": 0.125,
       "unit": "mile",
-      "note": "Jim puts the walk south along the ridge at roughly an eighth of a mile.",
+      "note": "Jim reckons the white rock is another eighth of a mile down the spit. He crawls through the scrub to reach it.",
       "certainty": "inferred",
       "bearing": "S",
       "refs": [
@@ -3019,6 +3035,65 @@
         "ti-u0035"
       ],
       "locator": "XXXIII; XXXIV"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-skeleton-island-straits",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "skeleton-island-straits",
+      "bearing": "S",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0018"
+      ],
+      "locator": "XVII"
+    },
+    {
+      "id": "brg-spy-glass-hill-mizzenmast-hill",
+      "from_id": "spy-glass-hill",
+      "to_id": "mizzenmast-hill",
+      "bearing": "S",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0013"
+      ],
+      "locator": "XII"
+    },
+    {
+      "id": "brg-proper-landing-place-shore-woods-level",
+      "from_id": "proper-landing-place",
+      "to_id": "shore-woods",
+      "level": "above",
+      "refs": [
+        "ti-u0018"
+      ],
+      "locator": "XVII"
+    },
+    {
+      "id": "brg-east-coast-hispaniola",
+      "from_id": "east-coast",
+      "to_id": "hispaniola",
+      "distance": 0.5,
+      "unit": "mile",
+      "note": "The becalmed Hispaniola lies about half a mile southeast of the low eastern shore.",
+      "certainty": "inferred",
+      "bearing": "SE",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
+    },
+    {
+      "id": "brg-capt-kidds-anchorage-main-island-shore",
+      "from_id": "capt-kidds-anchorage",
+      "to_id": "main-island-shore",
+      "distance": 0.3333333333333333,
+      "unit": "mile",
+      "note": "Jim puts the charted berth about a third of a mile off the main island’s shore, as far as it is from Skeleton Island.",
+      "certainty": "inferred",
+      "refs": [
+        "ti-u0014"
+      ],
+      "locator": "XIII"
     }
   ]
 }

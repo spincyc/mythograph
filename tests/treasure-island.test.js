@@ -195,6 +195,50 @@ test("Jim doubles back before going to the bow and boards a different gig from S
   assert.notEqual(jim[0], silver[0]);
 });
 
+test("Silver calls from the second gig before he meets Tom in the dell", () => {
+  const { itineraries } = require("../sources/treasure-island/itineraries.json");
+  const { visits } = itineraries.find(r => r.id === "treasure-island/long-john-silver");
+  const firstLanding = visits.filter(v => ["XIII", "XIV"].includes(v.locator));
+  assert.deepEqual(firstLanding.slice(-2).map(v => v.place_id), ["hispaniolas-gigs", "little-green-dell"]);
+  assert.ok(!firstLanding.some(v => ["shore-side-thicket", "live-oak-thicket"].includes(v.place_id)));
+
+  const silver = island.books[0].routes.find(r => r.name === "Long John Silver");
+  assert.deepEqual(silver.stops.slice(0, 3), ["Captain Kidd’s Anchorage", "The Shore-Side Thicket", "The Little Green Dell"]);
+  assert.match(silver.visits[1].note, /hundred yards behind/);
+});
+
+test("each dated stockade route spans its visits on the island clock", () => {
+  const { events } = require("../sources/treasure-island/chronology.json");
+  const { itineraries } = require("../sources/treasure-island/itineraries.json");
+  const scene = new Map(itineraries.flatMap(r => r.visits.map(v => [v.id, v.scene_id])));
+  const day = new Map(events.map(e => [e.scene_id, e.calendar_date?.match(/Day (\d+)/)?.[1]]));
+  const dated = stockade.books[0].routes.filter(r => r.time);
+  assert.ok(dated.some(r => r.name === "Jim Hawkins"));
+  for (const route of dated) {
+    const days = route.visits.map(v => day.get(scene.get(v.id))).filter(Boolean);
+    assert.equal(route.time, `Island Days ${Math.min(...days)} to ${Math.max(...days)}`, route.name);
+  }
+});
+
+test("Hunter's first cargo belongs to the second trip ashore", () => {
+  const { itineraries } = require("../sources/treasure-island/itineraries.json");
+  const hunter = itineraries.find(r => r.id === "treasure-island/john-hunter");
+  const scouting = hunter.visits.filter(v => v.locator === "XVI");
+  assert.deepEqual(scouting.map(v => v.place_id), ["hispaniola", "proper-landing-place", "hispaniola", "stockade"]);
+  const cargo = stockade.books[0].routes.find(r => r.name === "John Hunter").visits[0];
+  assert.equal(cargo.id, scouting[3].id);
+});
+
+test("the Hispaniola anchors about a third of a mile from each shore", () => {
+  const { at } = require("../tools/generators/treasure-island/ground.json").grounds["treasure-island"];
+  const { mileFeet } = require("../tools/generators/treasure-island/base/island.json");
+  const [x, y] = at["capt-kidds-anchorage"];
+  for (const shore of ["main-island-shore", "skeleton-island"]) {
+    const [u, v] = at[shore];
+    assert.ok(Math.abs(Math.hypot(x - u, y - v) / mileFeet - 1 / 3) < 0.01, shore);
+  }
+});
+
 test("the walk from the halt to the third pine runs nearly northwest and a little downhill", () => {
   const { relief } = require("../tools/kit/relief");
   const base = require("../tools/generators/treasure-island/base/island.json");

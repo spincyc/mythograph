@@ -416,7 +416,6 @@ function buildSpec() {
     if (slug === "captain-smollett" && visit.locator === "XVI" && pid === "stockade") return null;
     if (pid === "north-inlet" && ["XXXIII", "XXXIV"].includes(visit.locator)) return "north-inlet-narrows";
     if (pid === "trees" && /^To /i.test(visit.label)) return "trees";
-    if (pid === "live-oak-thicket" && slug === "long-john-silver") return "little-green-dell";
     if (pid === "hispaniola") {
       // Ch. XXXIV weighing anchor out of North Inlet past the marooned mutineers.
       if (visit.locator === "XXXIV" && !/^From\b/i.test(visit.label || "")) return "north-inlet-narrows";
@@ -515,6 +514,13 @@ function buildSpec() {
       arrival.v = fullJourney.visits.find((v) => v.place_id === "stockade" && v.locator === "XIX");
     }
     if (slug === "long-john-silver") {
+      // The ship sheet follows the two gigs. On the island sheet mark their
+      // destination on the beach. Silver calls out from the boat behind Jim.
+      const gig = fullJourney.visits.find(v => v.locator === "XIII" && v.place_id === "hispaniolas-gigs");
+      const landing = groupData.byId.scenes.get(gig?.scene_id)?.place_id;
+      const dell = collapsed.findIndex(s => s.pid === "little-green-dell");
+      if (!landing || dell < 1) throw new Error("Silver’s first landing needs the gigs and the dell");
+      collapsed.splice(dell, 0, station(landing, gig));
       const start = fullJourney.visits.find((v) => v.place_id === "trees" && v.locator === "XX");
       collapsed.splice(collapsed.findIndex((s) => s.pid === "stockade"), 0, station("trees", start));
     }
