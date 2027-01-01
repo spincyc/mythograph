@@ -296,6 +296,20 @@ test("an event in a year its people did not live warns", (t) => {
 
 // ---- the schemas -----------------------------------------------------------------
 
+test("course, where and covers each take an explanation in the closed source schema", () => {
+  const validate = loadSchemas(path.join(ROOT, "sources/schema"));
+  for (const [file, rows, name] of [["geography", "connections", "course"], ["chronology", "events", "where"], ["chronology", "events", "covers"]]) {
+    const source = read(path.join(HOME, file + ".json"));
+    const row = source[rows][0];
+    row.allow = { [name]: "The chapter records the turn after the crossing." };
+    assert.deepEqual(validate(file, source), []);
+    row.allow[name] = "";
+    assert.ok(validate(file, source).length);
+    row.allow = { [name + "s"]: "A misspelling" };
+    assert.ok(validate(file, source).length);
+  }
+});
+
 test("every object in the schemas is closed, except ext", () => {
   const dir = path.join(ROOT, "sources/schema");
   const open = [];
