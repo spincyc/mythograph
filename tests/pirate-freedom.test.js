@@ -250,6 +250,8 @@ test("nobody ever sees the second hiding place on the white ship", () => {
   const kills = routeOf(ship.id, "Something kills aboard");
   assert.equal(kills.stops.at(-1), second.name, "the answer comes when the ship is gone");
   assert.ok(!kills.stops.includes(first.name));
+  const stranger = visitOf(ship.id, "jaime/stranger");
+  assert.match(ship.passages.find(p => p.from === kills.stops[0] && p.to === stranger.place).break, /Boucher/);
 });
 
 test("the Pirate Freedom generators take their facts from the sources only", () => {
