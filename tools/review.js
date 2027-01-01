@@ -183,7 +183,8 @@ function reviewType(world, plate, drawn, cards, add) {
 function freeOffset(world, texts, plate, label) {
   const { settlements } = plate.labelsLayout(map.world, 1);
   const own = settlements.find(s => s.name === label.text);
-  if (!own?.label) return null;
+  // Estimated places have no movable settlement tuple.
+  if (!own?.label || !world.places.settlements[own.name]) return null;
   const { fontSize } = own.label, w = typeWidth(own.name, fontSize);
   const others = texts.filter(t => t !== label).flatMap(bodies);
   const marksAt = settlements.filter(s => s !== own).map(s => corners([s.x - 7, s.y - 7, s.x + 7, s.y + 7]));
