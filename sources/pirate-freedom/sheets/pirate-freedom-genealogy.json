@@ -5,16 +5,17 @@
   "title": "Pirate Freedom",
   "kind": "Crew",
   "name": "The Ship’s Company",
-  "subtitle": "Who sails with Chris, and how it ends for each of them",
+  "subtitle": "Who sails with Chris? Who returns?",
   "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Literary & historical",
-  "brief": "docs/briefs/memory.md#pirate-freedom",
+  "companion": "pirate-freedom",
+  "brief": "docs/briefs/forms.md#family-tree-and-relations",
   "reader_question": "Who sails with Chris from ship to ship, and what becomes of each of them?",
-  "recommended_form": "elevation",
+  "recommended_form": "relations",
   "tier": "relations",
   "canon_only": true,
-  "idea": "The ships that Chris commands stand in a row from the New Ark to a sloop for one man, and his people run through their hulls as threads. Ben and Pete stop short on the white ship, and Willy at a river. Six threads end off Callao on the broken Sabina. Chris names Azuka among the dead and will not list the others, so the ends of those five stay open. At Río Hato Lesage turns on him, and only Novia and Mahu go on with him to Veracruz.",
+  "idea": "Chris and Novia marry in Veracruz. Around them stand the crews of the New Ark, the Magdelena, the Rosa and the white ship. Follow the men who win commands and the seven people who die. Off Callao Chris names only Azuka among the dead, leaving five shipmates unaccounted for.",
   "note": "Chris first commands a stolen slave ship with a crew that Burt has lent him. Some of those men follow him from deck to deck, and others join in chains, in disguise or out of an open boat. Hardly anybody is left at the end.",
   "sources": [
     "pf-preface",
@@ -135,7 +136,17 @@
       "rel-chris-bouton",
       "rel-jaime-ben",
       "rel-jaime-pete",
-      "rel-chris-hoodahs"
+      "rel-chris-hoodahs",
+      "rel-ignacio-novia",
+      "rel-ben-pete",
+      "rel-azuka-willy",
+      "rel-bigneed-oleary",
+      "rel-oleary-hoodahs",
+      "rel-bouton-boucher",
+      "rel-boucher-redjack",
+      "rel-novia-azuka",
+      "rel-lesage-novia",
+      "rel-jarden-michet"
     ],
     "item_ids": [
       "cl-azuka-papers"
@@ -143,12 +154,15 @@
     "theater_ids": [
       "caribbean-main",
       "pacific-approaches"
+    ],
+    "union_ids": [
+      "veracruz"
     ]
   },
   "books": [
     {
       "work_id": "pirate-freedom",
-      "limits": "A thread starts where somebody first sails with Chris and stops at the last page that tells of them there. Where the book falls silent the thread breaks off, and nobody can say whether that is a death.",
+      "limits": "Each life follows the shipmates Chris remembers, up to the last time he mentions them. Only seven deaths are certain among these twenty-three people.",
       "routes": [
         {
           "itinerary_id": "pirate-freedom/chris"
@@ -198,7 +212,7 @@
           "heading": "Chris comes aboard",
           "label": "Captain of a slave ship",
           "locator": "Ch. 6, pp. 62–63",
-          "note": "Burt asks for six men who will vote for Chris, and sends him off with a slave ship to sell. His is the one thread that runs through all seven hulls.",
+          "note": "Burt asks for six men who will vote for Chris, and sends him off with a slave ship to sell.",
           "refs": [
             "pf-ch06"
           ]
@@ -761,65 +775,428 @@
     }
   ],
   "wording": {
+    "names": {
+      "chris": "Chris",
+      "ben": "Ben",
+      "lesage": "Lesage",
+      "rombeau": "Rombeau",
+      "jarden": "Jarden",
+      "willy": "Willy",
+      "pete": "Pete",
+      "oleary": "O’Leary",
+      "ignacio": "Ignacio"
+    },
     "captions": {
-      "name-chris": "Chris",
-      "name-ben": "Ben",
-      "name-lesage": "Lesage",
-      "name-rombeau": "Rombeau",
-      "name-jarden": "Jarden",
-      "name-willy": "Willy",
-      "name-pete": "Pete",
-      "name-oleary": "O’Leary",
-      "name-ignacio": "Ignacio",
-      "was-new-ark": "once Duquesa de Corruna",
-      "when-new-ark": "Ch. 6–7",
-      "when-windward": "Ch. 7",
-      "when-magdelena": "Ch. 9–34",
-      "when-rosa": "Ch. 12–19",
-      "when-castillo": "Ch. 15–23",
-      "was-sabina": "once San Vincente de Zaragozza, Ch. 22–33",
-      "when-sloop": "Ch. 34",
-      "end-magnan": "Magnan, his nose slit",
-      "end-dubec": "Dubec, in port",
-      "end-melind": "Melind never wakes",
-      "end-yancy": "Yancy, in a duel",
-      "end-michet": "Michet, while he shakes hands",
-      "end-ben": "Ben, at the sail locker",
-      "end-pete": "Pete, on guard below",
-      "end-jarden": "Jarden, after the gold",
-      "end-antonio": "Antonio, with Burt",
-      "end-willy": "Willy, in a small river",
-      "end-hoodahs": "Hoodahs?",
-      "end-ned": "Ned?",
-      "end-oleary": "O’Leary?",
-      "end-red-jack": "Red Jack commands the Fancy",
-      "end-bouton": "Bouton?",
-      "end-boucher": "Boucher?",
-      "end-azuka": "Azuka.",
-      "off-callao": "Off Callao",
-      "callao-dead": "Chris will not list the dead",
-      "end-rombeau": "Rombeau to the rescue",
-      "end-lesage": "Lesage comes as a friend",
-      "end-chris": "Nobody sails with him now",
-      "key-aboard": "aboard with Chris",
-      "key-joined": "color and dashes: the ship where they first appear here",
-      "key-turned": "Lesage, against Chris",
-      "key-away": "elsewhere at sea",
-      "key-silent": "the book falls silent",
-      "key-freed": "set free",
-      "key-veracruz": "safe in Veracruz",
-      "key-strangled": "strangled",
-      "key-blade": "killed by Chris",
-      "key-drowned": "drowned",
-      "key-battle": "died in the battle",
-      "key-asleep": "never wakes again",
-      "key-wrecked": "wrecked, then found",
-      "way-darien": "The white ship is gone, and they march through Darien.",
-      "way-march": "Then comes the march through Darien.",
-      "way-pacific": "Then the fleet sails round South America into the Pacific.",
-      "way-callao": "Then they wait ten days for the treasure ships, and fight them.",
-      "way-sinking": "Then the Sabina begins to sink.",
-      "way-ashore": "Then they go ashore at Río Hato."
+      "sabina": "The Santa Sabina",
+      "magdelena": "The Magdelena",
+      "rosa": "The Rosa",
+      "new-ark": "The New Ark",
+      "white": "The Castillo Blanco",
+      "windward-title": "The Windward",
+      "windward": "Red Jack and Ben sail with Lesage in the sloop. They leave him and come back to Chris at Port Royal.",
+      "betrayal-title": "Río Hato",
+      "betrayal": "Novia tells how Lesage lends her twenty men. They seize her ship and tear off her gown. She jumps overboard and swims ashore in the dark.",
+      "dead-title": "The seven dead",
+      "dead": "Melind never wakes. Chris kills Yancy and Michet. Ben and Pete are strangled on the white ship. Willy drowns in Darien. Azuka dies in battle.",
+      "missing-title": "Off Callao",
+      "missing": "Chris names only Azuka among the dead. He leaves the fate of Big Ned, O’Leary, Hoodahs, Bouton and Boucher in doubt.",
+      "gulf-title": "Veracruz",
+      "gulf": "Chris and Novia marry in Veracruz. Mahu and Ignacio stay with her. A storm breaks up the little sloop Chris sails alone. Fishermen take him aboard.",
+      "silent-title": "Seven last sightings",
+      "silent": "Magnan and Dubec disappear early. Chris is sure Jarden went after the gold. Antonio turns back and Red Jack gets the Fancy. Rombeau drops out after the rescue. We lose sight of Lesage at Río Hato.",
+      "print-key": "Read from the name at the tail of an arrow. Chris commands Bouton, while Lesage serves Chris. The double line joins Chris and Novia in marriage. A dot marks an association such as the one between Pete and Ben. Pete knows the marks of a strangling when he sees them on Ben’s neck."
+    },
+    "epithets": {
+      "chris": "Captain and priest",
+      "novia": "Sabina Guzmán, second in command",
+      "lesage": "First mate, then captain",
+      "azuka": "Freed by Chris, killed in the battle with the treasure ships",
+      "redjack": "Quartermaster, then captain",
+      "ben": "Bosun found strangled by the sail locker",
+      "mahu": "Cook, called Manuel in Veracruz",
+      "bigneed": "Freed with Mahu, last seen dancing",
+      "magnan": "Chris slits his nose",
+      "melind": "Buccaneer, buried at sea",
+      "yancy": "Rival for captain, killed in a duel",
+      "rombeau": "Chris’s lieutenant, then captain",
+      "dubec": "Likely third mate, last heard of in port",
+      "jarden": "Second mate, then captain",
+      "willy": "Mzwilili, drowned in Darien",
+      "michet": "Killed with a handspike",
+      "antonio": "Navigator, turns back with Burt",
+      "bouton": "First mate, last heard of off Callao",
+      "boucher": "Second mate, last seen at the guns",
+      "pete": "Once a hangman, strangled on guard",
+      "oleary": "Third mate and fiddler, Pat the Rat",
+      "hoodahs": "Moskito scout who dances on deck",
+      "ignacio": "Lay brother hired to guard Novia"
+    },
+    "ties": {
+      "rel-jarden-chris-friend": "The friend",
+      "rel-chris-melind": "Melind’s successor",
+      "rel-chris-azuka": "One doubloon",
+      "rel-chris-willy": "Willy stays",
+      "rel-lesage-chris": "First mate",
+      "rel-chris-redjack": "Quartermaster",
+      "rel-jarden-michet": "Into the sea",
+      "rel-bouton-boucher": "First and second mates",
+      "rel-chris-michet": "A handshake",
+      "rel-antonio-chris": "A navigator",
+      "rel-mahu-bigneed": "One chain",
+      "rel-azuka-willy": "Azuka’s lover"
+    },
+    "accounts": {
+      "rel-jarden-chris-friend": "Jarden takes the dead man’s feet and helps Chris throw the body overboard. As captain of the Rosa he still takes orders from Chris.",
+      "rel-chris-magnan": "Someone throws Magnan a dirk. Chris takes it away, slits his nose and knows which way Magnan will vote.",
+      "rel-chris-mahu": "Mahu swears loyalty to Chris on his knees. On the road north he finds him again and takes the name Manuel.",
+      "rel-chris-redjack": "Red Jack warns Chris that the men will elect another captain unless he gets rid of the white ship. After Maracaibo he commands the Fancy.",
+      "rel-redjack-ben": "They leave the Windward together. When Ben is strangled on the white ship, Red Jack says he wants to kill whoever did it.",
+      "rel-chris-melind": "Melind teaches Chris the customs of the buccaneers. Chris buries him at sea and the crew elect him in Melind’s place.",
+      "rel-chris-rombeau": "Chris gives his lieutenant the Magdelena. When the Sabina starts to sink, Rombeau breaks off his chase to rescue her company.",
+      "rel-chris-azuka": "Under her bill of sale Chris writes that she is free. In the hold of the Rosa she cuts him loose. One night she comes to him on the quarterdeck.",
+      "rel-chris-willy": "Willy asks to stay on the captured Rosa. Her captain says no. Chris tells him he is free.",
+      "rel-antonio-chris": "Thrown into the hold with Chris when the Spanish take the Rosa, Antonio proves his worth as the pirates tack without a mainmast.",
+      "rel-chris-michet": "Once the Rosa is theirs again, Chris takes Michet by the hand and beats him down with a handspike. He calls it murder.",
+      "rel-chris-bouton": "Chris trusts Bouton with the key to Novia’s chain. Off Callao his first mate wants to board the Zumaya too soon.",
+      "rel-chris-hoodahs": "The slave whispers the name of Jesus. Chris buys him for eighteen reales and sets him free. Hoodahs stays with him as a scout.",
+      "rel-azuka-willy": "In the dark hold of the Rosa, Willy offers to marry Azuka. When he drowns she cannot stop crying.",
+      "rel-bouton-boucher": "Both discount the report of a stranger aboard. Off Callao the first mate asks about going alongside. The second sees to the guns below.",
+      "rel-novia-azuka": "They sew gowns together and later try to kill each other. In the forest of Darien Novia promises to protect Azuka.",
+      "rel-lesage-novia": "Novia says the men Lesage lends her seize the ship and tear off her gown. She jumps into the sea.",
+      "rel-lesage-chris": "Lesage serves as first mate aboard the New Ark. He commands the Bretagne when the two men meet again at Río Hato."
+    },
+    "labels": {
+      "redjack/pacific": "Off Callao in the Fancy"
+    },
+    "forms": {
+      "chris": "Captain Chris",
+      "novia": "The boy",
+      "mahu": "Manuel"
+    },
+    "visits": {
+      "redjack/honduras": "The officers each pick one of the Cimaroons. Red Jack answers for one man and Bouton for another. Each must kill the man he chose if he plots."
+    },
+    "pages": {
+      "rel-lesage-chris": "(pp. 73–74, 259, 301–302)",
+      "rel-chris-mahu": "(pp. 190, 301–302, 308–311)",
+      "rel-mahu-bigneed": "(pp. 190, 208–209)",
+      "rel-chris-redjack": "(pp. 186–187, 211, 217, 266, 287)",
+      "rel-redjack-ben": "(pp. 74–75, 186–187, 192)",
+      "rel-chris-melind": "(pp. 95–99, 104–107)",
+      "rel-chris-rombeau": "(pp. 153, 168, 226, 296–297, 300)",
+      "rel-chris-azuka": "(pp. 114–117, 119–122, 129–131, 143, 147–148, 251–252, 299)",
+      "rel-chris-willy": "(pp. 190, 216, 251, 317)",
+      "rel-antonio-chris": "(pp. 128–132, 141–143, 146)",
+      "rel-chris-michet": "(pp. 120, 129–133)",
+      "rel-jarden-chris-friend": "(pp. 102, 122, 132–133, 141–143)",
+      "rel-chris-bouton": "(pp. 194, 219–222, 235, 250, 266, 295)",
+      "rel-chris-hoodahs": "(pp. 269–274, 277–278)",
+      "rel-ben-pete": "(pp. 208–209, 217)",
+      "rel-azuka-willy": "(pp. 148, 190, 216, 251)",
+      "rel-oleary-hoodahs": "(p. 289)",
+      "rel-bouton-boucher": "(pp. 266, 295)",
+      "rel-boucher-redjack": "(p. 266)",
+      "rel-novia-azuka": "(pp. 122, 162, 193, 229, 251)",
+      "rel-lesage-novia": "(pp. 306–307)"
     }
-  }
+  },
+  "key_labels": {
+    "rescue": "releases",
+    "liaison": "liaison",
+    "bond": "association"
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "Stammbaum der Herrentiere",
+        "maker": "Ernst Haeckel",
+        "year": "1906",
+        "url": "https://commons.wikimedia.org/wiki/File:Haeckel_-_Stammbaum_der_Herrentiere.jpg",
+        "take": "Let weight and size distinguish the chief names, with plain paper between each pair of branches."
+      },
+      {
+        "title": "Carte généalogique de la maison de Plantagenette et des ducs de Normandie",
+        "url": "https://commons.wikimedia.org/wiki/File:Carte_genealogique_de_la_maison_de_Plantagenette_et_des_Ducs_de_Normandie_-_avec_les_branches_et_les_alliances_quelles_ont_(IA_dr_carte-genealogique-de-la-maison-de-plantagenette-et-des-ducs-de-normandie-13272248).jpg",
+        "take": "Give the long lines between groups a clear way past the short connections within each one."
+      },
+      {
+        "title": "A Specimen of a Chart of Biography",
+        "maker": "Joseph Priestley",
+        "year": "1765",
+        "url": "https://commons.wikimedia.org/wiki/File:PriestleyChart.gif",
+        "take": "Distinguish the known end of a life from a gap in the evidence. Put the names close to their own lines."
+      }
+    ],
+    "base": {
+      "shows": [
+        "The shipboard parties around Chris and Novia",
+        "The offices and personal ties of twenty-three people",
+        "The seven deaths, the last sightings and the four in Veracruz"
+      ],
+      "basis": "The names, offices and accounts of the last sightings come from Chris’s story. A double line joins the couple married in Veracruz.",
+      "scale": "Each bracket gathers shipmates. Some change ships more than once. The spaces between names have no scale."
+    },
+    "layers": [
+      {
+        "id": "new-ark-reunions-betrayal",
+        "label": "From the New Ark",
+        "note": "Mahu, Big Ned, Red Jack and Ben join Chris again at Port Royal. He buys Azuka free on another island. Lesage returns pretending friendship and betrays him.",
+        "relationship_ids": [
+          "rel-lesage-chris",
+          "rel-lesage-novia",
+          "rel-redjack-ben",
+          "rel-mahu-bigneed",
+          "rel-chris-azuka"
+        ]
+      },
+      {
+        "id": "command",
+        "label": "New commands",
+        "note": "Jarden gets the Rosa and Rombeau the Magdelena. Bouton is first mate of the white ship. Red Jack, once the quartermaster, sails the Fancy.",
+        "relationship_ids": [
+          "rel-chris-rombeau",
+          "rel-chris-bouton",
+          "rel-jarden-chris-friend",
+          "rel-chris-redjack"
+        ]
+      },
+      {
+        "id": "freedom",
+        "label": "Set free",
+        "note": "Chris unchains Mahu, who kneels to swear loyalty. He buys Azuka and Hoodahs free and gives Willy a pistol.",
+        "relationship_ids": [
+          "rel-chris-azuka",
+          "rel-chris-mahu",
+          "rel-chris-willy",
+          "rel-chris-hoodahs"
+        ],
+        "item_ids": [
+          "cl-azuka-papers"
+        ]
+      },
+      {
+        "id": "fallen-crew-ties",
+        "label": "How seven die",
+        "note": "Two die by Chris’s own hand, and two are strangled on the white ship. One is hit on the head, a river takes one, and the last dies fighting the treasure ships bound for Panama.",
+        "relationship_ids": [
+          "rel-chris-melind",
+          "rel-chris-yancy",
+          "rel-chris-michet",
+          "rel-ben-pete",
+          "rel-azuka-willy"
+        ],
+        "entity_ids": [
+          "melind",
+          "yancy",
+          "michet",
+          "ben",
+          "pete",
+          "willy",
+          "azuka"
+        ]
+      },
+      {
+        "id": "sabina",
+        "label": "Five last seen",
+        "note": "Big Ned swings Azuka round the deck. O’Leary plays the fiddle and Hoodahs chants. Later, Bouton and Boucher fight off Callao. Chris never says which of those five men get away.",
+        "relationship_ids": [
+          "rel-bigneed-oleary",
+          "rel-oleary-hoodahs",
+          "rel-bouton-boucher"
+        ],
+        "event_ids": [
+          "pf-callao-fight",
+          "pf-sabina-lost"
+        ]
+      },
+      {
+        "id": "veracruz",
+        "label": "In Veracruz",
+        "note": "Mahu finds Chris on the road north. Chris hires Brother Ignacio to look after Novia and goes to sea alone.",
+        "relationship_ids": [
+          "rel-chris-mahu",
+          "rel-ignacio-novia"
+        ],
+        "event_ids": [
+          "pf-ignacio-guards",
+          "pf-gulf-return"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "old-hands",
+        "label": "Old hands, new captains",
+        "layer_ids": [
+          "new-ark-reunions-betrayal",
+          "command"
+        ]
+      },
+      {
+        "id": "last-seen",
+        "label": "Deaths and last sightings",
+        "layer_ids": [
+          "fallen-crew-ties",
+          "sabina"
+        ]
+      },
+      {
+        "id": "departures",
+        "label": "Who sails on",
+        "layer_ids": [
+          "command",
+          "veracruz"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The parties, the principal ties and how the company breaks up."
+      },
+      {
+        "from": 2.4,
+        "shows": "Offices aboard ship, changes of command and last appearances."
+      },
+      {
+        "from": 6,
+        "shows": "Each encounter in Chris’s account, with the chapter and pages for the connection."
+      }
+    ],
+    "print": {
+      "format": "A1",
+      "set_id": "last-seen"
+    }
+  },
+  "presets": [
+    {
+      "id": "company",
+      "label": "The whole company",
+      "mode": "atlas",
+      "note": "Follow the shipmates who stay with Chris and those who go their own way."
+    },
+    {
+      "id": "first",
+      "label": "The New Ark and the Windward",
+      "mode": "era",
+      "era": "e3",
+      "note": "The first command and the sloop that takes Chris back toward Burt.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "lesage",
+        "azuka",
+        "redjack",
+        "ben",
+        "mahu",
+        "bigneed",
+        "magnan"
+      ]
+    },
+    {
+      "id": "buccaneers",
+      "label": "The Magdelena",
+      "mode": "era",
+      "era": "e4",
+      "note": "The buccaneers choose a new captain after Melind dies.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "melind",
+        "yancy",
+        "rombeau",
+        "jarden",
+        "azuka"
+      ]
+    },
+    {
+      "id": "prizes",
+      "label": "The Rosa and the white ship",
+      "mode": "era",
+      "era": "e5",
+      "note": "Jarden takes the Rosa, and Chris hands the Magdelena over to Rombeau.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "jarden",
+        "dubec",
+        "antonio",
+        "michet",
+        "willy",
+        "azuka",
+        "oleary",
+        "bouton",
+        "boucher",
+        "redjack",
+        "ben",
+        "mahu",
+        "bigneed"
+      ]
+    },
+    {
+      "id": "white",
+      "label": "Deaths on the Castillo Blanco",
+      "mode": "era",
+      "era": "e6",
+      "note": "Ben dies at the sail locker and Pete below on guard.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "willy",
+        "azuka",
+        "oleary",
+        "bouton",
+        "boucher",
+        "redjack",
+        "ben",
+        "pete",
+        "mahu",
+        "bigneed"
+      ]
+    },
+    {
+      "id": "pacific",
+      "label": "The Santa Sabina in the Pacific",
+      "mode": "era",
+      "era": "e7",
+      "note": "A dance on deck, then the fight off Callao and the loss of the ship.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "jarden",
+        "antonio",
+        "willy",
+        "azuka",
+        "oleary",
+        "bouton",
+        "boucher",
+        "redjack",
+        "mahu",
+        "bigneed",
+        "hoodahs",
+        "lesage"
+      ]
+    },
+    {
+      "id": "gulf",
+      "label": "Veracruz and the last sloop",
+      "mode": "era",
+      "era": "e9",
+      "note": "Mahu and Brother Ignacio stay with Novia when Chris sails for the treasure.",
+      "era_mode": "cohort",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "mahu",
+        "ignacio"
+      ]
+    }
+  ]
 }

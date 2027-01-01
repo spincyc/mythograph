@@ -1061,13 +1061,14 @@
             "id": "azuka",
             "label": "Azuka"
           },
-          "event": "drawn in the dark hold",
-          "locator": "Ch. 13, pp. 129–130",
-          "note": "Azuka marks Michet’s cheek with it and saws at Chris’s ropes.",
+          "event": "slipped from its sheath",
+          "locator": "Ch. 12, p. 124; Ch. 13, p. 130",
+          "note": "Azuka says she took the dagger when Chris turned her away from the cabin. She left the sheath in his belt.",
           "refs": [
+            "pf-ch12",
             "pf-ch13"
           ],
-          "scene_id": "scn-pf-in-the-hold"
+          "scene_id": "scn-pf-antonio"
         },
         {
           "from": {
@@ -1091,7 +1092,8 @@
         "pf-ch07",
         "pf-ch08",
         "pf-ch09",
-        "pf-ch13"
+        "pf-ch13",
+        "pf-ch12"
       ]
     },
     {
@@ -1500,6 +1502,35 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cust-pistol-to-willy",
+      "item_name": "The pistol Chris gives Willy",
+      "category": "weapon",
+      "origin_locator": "Ch. 12, pp. 121–122",
+      "final_state": "Willy fires it at the captain of the Rosa.",
+      "transitions": [
+        {
+          "from": {
+            "id": "chris",
+            "label": "Chris"
+          },
+          "to": {
+            "id": "willy",
+            "label": "Willy"
+          },
+          "event": "Given to Willy",
+          "scene_id": "scn-pf-rosa-taken",
+          "locator": "Ch. 12, pp. 121–122",
+          "note": "Chris accepts Willy into the crew and hands him a pistol. Willy turns and shoots the Spanish captain.",
+          "refs": [
+            "pf-ch12"
+          ]
+        }
+      ],
+      "refs": [
+        "pf-ch12"
+      ]
     }
   ],
   "epistemic_threads": [
@@ -1778,7 +1809,7 @@
       "kind": "callback",
       "planted_locator": "Ch. 3, pp. 39–40",
       "payoff_locator": "Ch. 5, pp. 53–54",
-      "surface_claim": "A lost Englishman with a boat asks Chris about the harbor of Veracruz, laughs, and helps him to get back aboard unseen. Chris soon forgets Capt. Burt.",
+      "surface_claim": "An Englishman who says he is trying to get his bearings with a boat asks Chris about the harbor of Veracruz, laughs, and helps him to get back aboard unseen. Chris soon forgets Capt. Burt.",
       "textual_evidence": "On the deck of the captured Santa Charita he knows the round face and the long mustache, and cannot think from where. In the cabin Burt asks whether he is not the Jerseyman from Veracruz.",
       "refs": [
         "pf-ch03",
@@ -2319,7 +2350,7 @@
       "kind": "foreshadow_payoff",
       "planted_locator": "Ch. 3, p. 37; Ch. 14, pp. 137–138",
       "payoff_locator": "Ch. 33, pp. 301–302",
-      "surface_claim": "In Veracruz the young sailor watches a hundred mules bring silver to the treasure house. He sees at once that a thief should take it on the way. Burt works out for him later what one share of a mule train would be.",
+      "surface_claim": "At Veracruz Chris sees perhaps a hundred mules bringing silver and knows it would be easiest to steal on the road. Later, at Burt’s prompting, he works out what one share of a trainload of gold would be.",
       "textual_evidence": "At Río Hato they wait for such a train beside the road. There are a dozen ingots to a mule, and all of it is gold. For the rest of the day they are rich.",
       "refs": [
         "pf-ch03",
@@ -3026,6 +3057,399 @@
         "pf-ch14",
         "pf-ch34"
       ]
+    },
+    {
+      "id": "rd-was-guzman-ruined",
+      "title": "Did the loss of a trading ship ruin Guzman?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 16, p. 156",
+      "payoff_locator": "Never settled",
+      "surface_claim": "De Santiago says Guzman lost his fortune when his trading ship never returned.",
+      "textual_evidence": "De Santiago says the loss of Guzman’s trading ship ruined him. Pilar says the Guzmans had a fortune in gold, and Rombeau believes her.",
+      "certainty": "disputed",
+      "refs": [
+        "pf-ch16"
+      ]
+    },
+    {
+      "id": "rd-what-did-de-santiago-expect",
+      "title": "What did de Santiago expect to happen in the fight?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 16, p. 158",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Rombeau thinks de Santiago went into the fight expecting to die.",
+      "textual_evidence": "Rombeau thinks he expected death. Novia thinks he counted on killing Chris.",
+      "certainty": "disputed",
+      "refs": [
+        "pf-ch16"
+      ]
+    },
+    {
+      "id": "rd-the-woman-in-the-old-town",
+      "title": "Whom does Chris still picture in the old town?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 19, p. 181",
+      "payoff_locator": "Never settled",
+      "surface_claim": "A woman from Jamaica tells Chris that the old Port Royal is gone. He still pictures a woman there in that earlier time.",
+      "textual_evidence": "He seems to mean Novia. Chris puts her in the same vanished era as old Port Royal, and his final plan is to reach Sabina again in Veracruz.",
+      "certainty": "inferred",
+      "refs": [
+        "pf-ch19",
+        "pf-ch34"
+      ]
+    },
+    {
+      "id": "rd-why-did-the-spanish-sail-on",
+      "title": "Why did the Spanish leave the damaged ships afloat?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 33, p. 299",
+      "payoff_locator": "Never settled",
+      "surface_claim": "The Spanish sail on. Chris is sure the Sabina could never have escaped if they had turned back.",
+      "textual_evidence": "Chris suggests the gold mattered more than finishing the fight. He also thinks the sight of Princess going for help might have put them off.",
+      "certainty": "disputed",
+      "refs": [
+        "pf-ch33"
+      ]
+    },
+    {
+      "id": "rd-who-attacked-the-sleepers",
+      "title": "Who attacked the sleepers in the camp?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 33, p. 302",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Chris hears shots and screaming. In the moonlight he can barely see the man coming at him with a cutlass.",
+      "textual_evidence": "Chris says they were fighting Lesage while Novia swam ashore. Lesage had joined them on the road, and his men had seized the ships. Chris barely sees the man with the cutlass and gives no name.",
+      "certainty": "inferred",
+      "refs": [
+        "pf-ch33",
+        "pf-ch34"
+      ]
+    },
+    {
+      "id": "th-the-empty-sheath",
+      "title": "Azuka and the empty sheath",
+      "kind": "callback",
+      "planted_locator": "Ch. 12, p. 124",
+      "payoff_locator": "Ch. 13, pp. 129–131",
+      "surface_claim": "Chris sends Azuka away from the cabin when he goes in with Jarden and Antonio.",
+      "textual_evidence": "In the hold of the Rosa, Azuka cuts Chris loose. Only then does he ask how she got his dagger. She says she took it when he turned her away, leaving the sheath in his belt.",
+      "refs": [
+        "pf-ch12",
+        "pf-ch13"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-rosas-jury-mast",
+      "title": "A gaffsail for the Rosa",
+      "kind": "callback",
+      "planted_locator": "Ch. 13, p. 128",
+      "payoff_locator": "Ch. 14, pp. 135, 141 and Ch. 15, p. 146",
+      "surface_claim": "A Spanish broadside knocks down the Rosa’s mainmast as Chris tries to surrender.",
+      "textual_evidence": "Chris tells Burt that the Spaniards cut the wreckage clear. Burt suggests a jury mast and lends a dozen sailors. The crew rigs a gaffsail on the longest spar aboard.",
+      "refs": [
+        "pf-ch13",
+        "pf-ch14",
+        "pf-ch15"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-three-buccaneers",
+      "title": "A crew without Valentin",
+      "kind": "callback",
+      "planted_locator": "Ch. 19, p. 187",
+      "payoff_locator": "Ch. 21, pp. 203–205",
+      "surface_claim": "Chris tells his shipmates they will call at Hispaniola if they need more men.",
+      "textual_evidence": "Both ships put in on the north coast. Chris hopes to recruit Valentin and finds him dead in the cave. Back aboard, he learns that Bouton has signed on three buccaneers.",
+      "refs": [
+        "pf-ch19",
+        "pf-ch21"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-youth-center-boys",
+      "title": "The boys at Saint Teresa’s",
+      "kind": "callback",
+      "planted_locator": "Ch. 2, p. 30",
+      "payoff_locator": "Ch. 22, pp. 209–210",
+      "surface_claim": "Four boys wait for Father Chris outside the Youth Center and knock him down.",
+      "textual_evidence": "At a meeting about abuse by priests, Chris says boys should be taught to fight back. Two priests accuse him of blaming the victims. Writing afterward, Chris insists the boys at Saint Teresa’s would have fought.",
+      "refs": [
+        "pf-ch02",
+        "pf-ch22"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-the-race-to-panama",
+      "title": "The race to Panama",
+      "kind": "callback",
+      "planted_locator": "Ch. 32, p. 296",
+      "payoff_locator": "Ch. 32, pp. 297–298 and Ch. 33, pp. 299–300",
+      "surface_claim": "Four ships go south to look for the Spanish. Chris takes the Sabina, Magdelena and Princess north. Whichever party finds the treasure ships is to send word to the other.",
+      "textual_evidence": "Chris catches up with the Spanish and sends the Princess to fetch Burt. He and Rombeau twice hold them up. Then the three ships break through. By the time Burt arrives, much of the gold is ashore in Panama.",
+      "refs": [
+        "pf-ch32",
+        "pf-ch33"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-two-more-hands",
+      "title": "Two more for the other watch",
+      "kind": "question",
+      "planted_locator": "Ch. 6, p. 68",
+      "payoff_locator": "Ch. 7, p. 72",
+      "surface_claim": "Chris frees Mahu and Ned. The other watch wants two men too. Chris offers to put it to a vote, then shuts himself in his cabin to laugh.",
+      "textual_evidence": "Chris has his four gromettos. Now the New Ark can spread even the spritsail and the topgallants. Mahu learns to climb a mast.",
+      "refs": [
+        "pf-ch06",
+        "pf-ch07"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-captain-a-second-time",
+      "title": "A captain for the second time",
+      "kind": "callback",
+      "planted_locator": "Ch. 6, p. 63; Ch. 9, p. 99",
+      "payoff_locator": "Ch. 10, p. 107; Ch. 12, p. 121",
+      "surface_claim": "Burt once had Chris voted captain of the New Ark. With Melind unconscious he takes charge again. He is the only navigator aboard and wonders whether a warship might win back his money.",
+      "textual_evidence": "Chris tells the crew that he has been a pirate and will go after what Spain owes them. They elect him. The Rosa surrenders, and he tells her men why the hunters have turned pirate.",
+      "refs": [
+        "pf-ch06",
+        "pf-ch09",
+        "pf-ch10",
+        "pf-ch12"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-magdelena-under-sail",
+      "title": "A clean bottom and a jib",
+      "kind": "callback",
+      "planted_locator": "Ch. 7, p. 77; Ch. 10, p. 103; Ch. 11, p. 112",
+      "payoff_locator": "Ch. 12, pp. 122–123; Ch. 15, p. 148",
+      "surface_claim": "With Red Jack’s encouragement Chris tries a triangular sail on the Windward. Rombeau proposes that the men scrape and tar the Magdelena themselves. On Fat Virgin Island they haul her up the beach to do it.",
+      "textual_evidence": "When the Rosa drops out of sight Chris has the men make a bigger jib. He can spare the time because the Magdelena with a clean hull can catch the Rosa easily. Only with her bottom clean and the jib up, he says, did he fall in love with her.",
+      "refs": [
+        "pf-ch07",
+        "pf-ch10",
+        "pf-ch11",
+        "pf-ch12",
+        "pf-ch15"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-navigation-for-the-mates",
+      "title": "The figures Jarden has to learn",
+      "kind": "callback",
+      "planted_locator": "Ch. 12, p. 126; Ch. 13, p. 132",
+      "payoff_locator": "Ch. 19, p. 186",
+      "surface_claim": "Antonio says he can teach navigation if he has instruments. Chris wants him to teach Jarden and Rombeau. After the fight he takes Antonio into the crew.",
+      "textual_evidence": "At Port Royal Antonio reports that Jarden can use the backstaff but has trouble with charts. The quartermaster is teaching him written numbers and learning navigation himself. Rombeau can already read and work sums.",
+      "refs": [
+        "pf-ch12",
+        "pf-ch13",
+        "pf-ch19"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-one-of-the-crew",
+      "title": "The clothes she keeps wearing",
+      "kind": "callback",
+      "planted_locator": "Ch. 19, p. 182; Ch. 20, p. 193",
+      "payoff_locator": "Ch. 20, pp. 193–194; Ch. 20, p. 196",
+      "surface_claim": "Novia puts on sailor’s clothes to leave Chris. After she comes back, the sight of her in the same clothes frightens him.",
+      "textual_evidence": "She keeps wearing them at sea. Chris thinks that in coming back she has chosen the crew as well as him. Watching her direct the gun crew, he sees who would succeed him.",
+      "refs": [
+        "pf-ch19",
+        "pf-ch20"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-two-ransoms",
+      "title": "What Bowen kept",
+      "kind": "callback",
+      "planted_locator": "Ch. 19, p. 182",
+      "payoff_locator": "Ch. 23, pp. 215–216; Ch. 24, pp. 224–225",
+      "surface_claim": "Don José asks his friends and relations to ransom him. Chris chooses a ship chandler in Port Royal who will collect the money for a tenth.",
+      "textual_evidence": "Don José dies while Chris has him bound in the hold. Bowen has collected ransoms for both husband and wife. Chris thinks Bowen is taking too much of the money, but accepts the bargain because he blames himself for the death.",
+      "refs": [
+        "pf-ch19",
+        "pf-ch23",
+        "pf-ch24"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-the-third-boat",
+      "title": "A third boat",
+      "kind": "callback",
+      "planted_locator": "Ch. 21, p. 203",
+      "payoff_locator": "Ch. 22, pp. 211–212; Ch. 33, p. 300",
+      "surface_claim": "At Tortuga Chris buys a piragua to go with the longboat and the jolly. He has heard of Burt taking boats from fishermen and dislikes the idea.",
+      "textual_evidence": "Bouton takes the piragua to the larboard side of the Vincente. Much later the longboat of the Sabina is smashed. Some of the men get away in the jolly and the piragua.",
+      "refs": [
+        "pf-ch21",
+        "pf-ch22",
+        "pf-ch33"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-cow-island-beach",
+      "title": "The scrape on the bottom",
+      "kind": "callback",
+      "planted_locator": "Ch. 22, p. 207",
+      "payoff_locator": "Ch. 23, p. 216",
+      "surface_claim": "The Castillo Blanco grazed the bottom while escaping the Santa Lucía. Chris tells Rombeau to meet him at Cow Island. He wants to inspect the hull and hopes to find more hands.",
+      "textual_evidence": "All three ships are hauled up in turn. Chris thinks he signs on four men. He has no use for recruits who want to wait for the hard work to be over.",
+      "refs": [
+        "pf-ch22",
+        "pf-ch23"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-cow-island-carpenter",
+      "title": "The three men who came back",
+      "kind": "question",
+      "planted_locator": "Ch. 22, pp. 213–214",
+      "payoff_locator": "Ch. 23, p. 216; Ch. 24, p. 224",
+      "surface_claim": "Chris keeps the doctor, carpenter and sailmaker from the Vincente. If they work quietly he will let them go at Cow Island. Each will have two witnesses that he was forced to serve.",
+      "textual_evidence": "Chris frees all three. Unable to reach the Spanish side of Hispaniola, they return and decide to sail with him to Jamaica. The carpenter cuts gunports for the guns from the Castillo Blanco.",
+      "refs": [
+        "pf-ch22",
+        "pf-ch23",
+        "pf-ch24"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-road-to-the-stockade",
+      "title": "The road behind Portobello",
+      "kind": "callback",
+      "planted_locator": "Ch. 24, p. 228; Ch. 25, p. 236; Ch. 25, p. 239",
+      "payoff_locator": "Ch. 25, p. 240; Ch. 26, pp. 242–243",
+      "surface_claim": "Harker says that Cox has found guides for the march behind Portobello. Nearly two hundred Kuna march with the pirates. Burt will not risk leaving the stockade in Spanish hands.",
+      "textual_evidence": "Chris counts his steps on the way back from scouting and reports the distances to Burt. Firing on the road warns the garrison. The gate stands up to the log, but the pirates climb over the wall.",
+      "refs": [
+        "pf-ch24",
+        "pf-ch25",
+        "pf-ch26"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-getting-to-havana",
+      "title": "A passport and a plan",
+      "kind": "question",
+      "planted_locator": "Ch. 26, p. 245; Ch. 27, p. 256; Ch. 31, p. 290",
+      "payoff_locator": "Ch. 34, p. 312; Ch. 34, p. 312",
+      "surface_claim": "Father Chris expects to anger Bishop Scully by leaving for the airport dressed as a layman. His passport comes while no airline he calls is flying to Havana. As he writes about the fleet he catches himself making plans like Burt.",
+      "textual_evidence": "He finishes the account in the air on the way to Miami. He expects to change planes there for Havana. He means to enter the monastery as a lay brother and follow the boy he was back into the past.",
+      "refs": [
+        "pf-ch26",
+        "pf-ch27",
+        "pf-ch31",
+        "pf-ch34"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-saturday-confessions",
+      "title": "Two hours on Saturdays",
+      "kind": "callback",
+      "planted_locator": "Ch. 10, p. 109; Ch. 24, pp. 225–226",
+      "payoff_locator": "Ch. 26, p. 244",
+      "surface_claim": "Chris would like to hear confessions more often. When Mrs. Taylor asks at Holy Family, he sets aside two hours every Saturday. He hopes those hours will keep him from the trip he longs to make to New Jersey.",
+      "textual_evidence": "At a parish meeting people thank him for the Saturday confessions. When nobody has more to say he proposes Adoration.",
+      "refs": [
+        "pf-ch10",
+        "pf-ch24",
+        "pf-ch26"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-a-fortnight-at-maracaibo",
+      "title": "Fourteen days to learn the defenses",
+      "kind": "callback",
+      "planted_locator": "Ch. 28, pp. 266–267",
+      "payoff_locator": "Ch. 29, pp. 274–275; Ch. 30, p. 278",
+      "surface_claim": "Burt gives Chris a fortnight to learn what guards Maracaibo. If he is caught, he must say nothing and count on the others to get him out.",
+      "textual_evidence": "The colonel himself shows him the fort. Chris sails out to meet Harker when his fortnight ends. Back with Burt, he can give him the number and sizes of the guns facing the water.",
+      "refs": [
+        "pf-ch28",
+        "pf-ch29",
+        "pf-ch30"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-ten-cimaroons",
+      "title": "The ten men chosen",
+      "kind": "question",
+      "planted_locator": "Ch. 28, p. 266",
+      "payoff_locator": "Ch. 30, p. 277",
+      "surface_claim": "Chris tells each officer who chooses a Cimaroon to answer for his man and to kill him if he plots with the others. Ten are taken on the Sabina.",
+      "textual_evidence": "When Chris returns, Novia has shot one of the Cimaroons. The man is recovering. Chris does not say why she shot him or that the ten conspired.",
+      "refs": [
+        "pf-ch28",
+        "pf-ch30"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-half-crews",
+      "title": "Half the men aboard",
+      "kind": "callback",
+      "planted_locator": "Ch. 25, p. 235; Ch. 26, p. 246; Ch. 30, p. 279",
+      "payoff_locator": "Ch. 33, p. 300; Ch. 33, p. 301; Ch. 34, p. 306",
+      "surface_claim": "At Portobello the ships fight with half their crews. Chris objects that a march on Maracaibo would tie up half the men again.",
+      "textual_evidence": "At Río Hato half the men are to stay with the ships. Many go after the gold instead. With only five men left to Novia, Lesage offers reinforcements. His men take the ships.",
+      "refs": [
+        "pf-ch25",
+        "pf-ch26",
+        "pf-ch30",
+        "pf-ch33",
+        "pf-ch34"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-pirates-after-maracaibo",
+      "title": "Turning men away",
+      "kind": "callback",
+      "planted_locator": "Ch. 30, p. 283",
+      "payoff_locator": "Ch. 31, p. 287",
+      "surface_claim": "The pirates take two more ships at Maracaibo to carry away the silver, gold and cacao.",
+      "textual_evidence": "At Port Royal the news brings so many recruits that Burt’s men turn applicants away by the second day. Red Jack takes one of the prizes and the Sabina needs a new quartermaster.",
+      "refs": [
+        "pf-ch30",
+        "pf-ch31"
+      ],
+      "certainty": "canonical"
+    },
+    {
+      "id": "th-the-colonels-mistake",
+      "title": "The colonel and the Christmas sermon",
+      "kind": "callback",
+      "planted_locator": "Ch. 29, pp. 274–275",
+      "payoff_locator": "Ch. 30, pp. 283–284",
+      "surface_claim": "A letter with a forged seal gets Chris into the fort. The colonel pours him wine and shows him the defenses.",
+      "textual_evidence": "Chris thinks the colonel was careless. His ambush might have killed them all. In his Christmas homily Chris tells the people of Holy Family that God does not judge anyone by intelligence.",
+      "refs": [
+        "pf-ch29",
+        "pf-ch30"
+      ],
+      "certainty": "canonical"
     }
   ],
   "hypotheses": [
@@ -4634,6 +5058,50 @@
         "pf-ch25",
         "pf-ch28"
       ]
+    },
+    {
+      "id": "portobello-silver",
+      "name": "Silver for shipment at Portobello",
+      "category": "trade",
+      "note": "Harker says most captains want to raid Portobello. They have heard that the Spanish are shipping silver bars from there because the mint in Mexico cannot keep up.",
+      "witness": "harker",
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, p. 228"
+    },
+    {
+      "id": "monastery-bag",
+      "name": "Chris’s holiday bag, T-shirt and jeans",
+      "category": "other",
+      "note": "Chris leaves the monastery in his old T-shirt and jeans, carrying his holiday bag. By Coruña he has thrown away the worn-out T-shirt. He still has the bag, with little in it but clothes from the ship’s slop chest.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch04"
+      ],
+      "locator": "Ch. 1, p. 21; Ch. 4, p. 44"
+    },
+    {
+      "id": "piraguas",
+      "name": "Piraguas",
+      "category": "seamanship",
+      "note": "The buccaneers paddle back to Hispaniola in a hollowed log. Under sail a piragua needs paddles in the water to keep it from drifting sideways. Chris later buys a piragua at Tortuga. Bouton takes one into the night attack on the Vincente.",
+      "refs": [
+        "pf-ch08",
+        "pf-ch21",
+        "pf-ch22"
+      ],
+      "locator": "Ch. 8, p. 91; Ch. 21, p. 203; Ch. 22, pp. 211–212"
+    },
+    {
+      "id": "folding-knife",
+      "name": "The sailor’s knife",
+      "category": "tool",
+      "note": "Chris buys a folding knife in Coruña. Its wooden handle reminds him of the guitar he returned to the priest. He loses it when he is put in chains on the Weald.",
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 49"
     }
   ],
   "links": [

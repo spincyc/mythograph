@@ -9,12 +9,12 @@
   "author": "Gene Wolfe",
   "category": "Literary & historical",
   "brief": "docs/briefs/forms.md#timeline",
-  "reader_question": "Could the brother who weeps at the monastery gate be Chris himself, grown old?",
-  "recommended_form": "timeline:cycle",
+  "reader_question": "How does Chris’s life lead from Brother Ignacio’s farewell at the gate to the plan he writes on the flight to Miami?",
+  "recommended_form": "timeline:chronicle",
   "tier": "timeline",
   "canon_only": true,
-  "idea": "A two-century coordinate chronicle across five eras and four tracks—Chris’s modern boyhood and seminary, his writing days, the seventeenth-century voyages and fleet, and the households and masks of Novia and Azuka—linking Havana, Veracruz, Portobello, Maracaibo, and Miami, with open inferred loop arcs from Father Chris’s plan on the plane back to Brother Ignacio.",
-  "note": "One hundred and thirty-two events across near-future Cuba, the late seventeenth-century Caribbean and Pacific, and Father Chris’s modern parishes. Scale breaks mark the step out of the monastery gate and the storm home; dashed arcs show his unexecuted plan to return as Brother Ignacio.",
+  "idea": "Follow Chris from the monastery gate to Veracruz and read his plan on the plane to Miami beside the encounters with Brother Ignacio that give it meaning.",
+  "note": "Brother Ignacio weeps at the gate. The road outside leads Chris into another century. After a storm wrecks his sloop, a weather radio tells him he is back in his own time. Flying to Miami, he plans to return as a lay brother.",
   "sources": [
     "pf-preface",
     "pf-ch01",
@@ -51,11 +51,7 @@
     "pf-ch22",
     "pf-ch24",
     "pf-ch28",
-    "pf-ch31",
-    "sec-contastorie",
-    "pf-res-urth-6304",
-    "pf-res-haring",
-    "pf-res-dampier"
+    "pf-ch31"
   ],
   "scope": {
     "era_ids": [
@@ -66,30 +62,22 @@
       "parishes-miami"
     ],
     "track_ids": [
-      "modern-frame",
+      "modern-life",
       "voyages-fleet",
       "households-masks",
-      "modern-life"
+      "modern-frame"
     ],
-    "span_ids": [
-      "sp-frame",
-      "sp-voyages",
-      "sp-boyhood",
-      "sp-households"
-    ],
+    "span_ids": [],
     "calendar_seam_ids": [
       "seam-ogeron-1665",
       "seam-panama-1671",
       "seam-carteret-nj",
       "seam-swan-1684",
-      "seam-port-royal-1692",
       "seam-carronades-1770s",
       "seam-port-au-prince-1749",
       "seam-lake-bayana-1976",
       "seam-jib-bootstrap",
-      "seam-lesage-rital-rio-hato",
-      "seam-parish-name-slip",
-      "seam-open-miami-return"
+      "seam-parish-name-slip"
     ],
     "frame_interruption_ids": [
       "fi-preface",
@@ -121,55 +109,25 @@
     "event_ids": [
       "pf-nj-cuba",
       "pf-summers-recall",
+      "pf-lessons",
       "pf-monastery",
       "pf-abbot-gate",
       "pf-gate-slip",
-      "pf-veracruz-burt",
-      "pf-spain-estrellita",
-      "pf-burt-captures",
-      "pf-new-ark",
-      "pf-prize",
-      "pf-marooned",
-      "pf-tortuga-magdelena",
-      "pf-novia-disguise",
-      "pf-fat-virgin-azuka",
-      "pf-michet-murder",
-      "pf-burt-cape-horn",
-      "pf-pilar-testimony",
-      "pf-novia-reveal",
-      "pf-voice-santa-lucia",
-      "pf-tortuga-ogeron",
-      "pf-valentin-dead",
-      "pf-cow-island-fire",
-      "pf-portobello",
-      "pf-novia-council",
-      "pf-hoodahs-bluff",
-      "pf-maracaibo",
-      "pf-callao-fight",
-      "pf-rio-hato",
-      "pf-veracruz-wedding",
-      "pf-ignacio-guards",
-      "pf-gulf-return",
-      "pf-seminary",
-      "pf-preface",
-      "pf-scully-study",
-      "pf-capt-cos-web",
-      "pf-priest-miami",
-      "pf-ignacio-plan",
-      "pf-lessons",
       "pf-stolen-chicken",
       "pf-senor-hires",
       "pf-battery-girl",
       "pf-second-beating",
-      "pf-youth-center-fight",
       "pf-dark-ship",
       "pf-dead-men",
       "pf-water-for-slaves",
       "pf-treasure-house",
+      "pf-veracruz-burt",
       "pf-navigation-lessons",
+      "pf-spain-estrellita",
       "pf-borrowed-guitar",
       "pf-estrellita-beaten",
       "pf-atlantic-storm",
+      "pf-burt-captures",
       "pf-burts-offer",
       "pf-weald-refit",
       "pf-slaver-taken",
@@ -178,10 +136,13 @@
       "pf-magnans-nose",
       "pf-azuka-and-lesage",
       "pf-five-reasons",
+      "pf-new-ark",
       "pf-mahu-and-ned",
+      "pf-prize",
       "pf-alone-at-the-wheel",
       "pf-jib-sail",
       "pf-refuses-burt",
+      "pf-marooned",
       "pf-valentin-met",
       "pf-valentins-tale",
       "pf-cave-of-bones",
@@ -190,67 +151,94 @@
       "pf-camp-shelled",
       "pf-broken-parley",
       "pf-melinds-speech",
+      "pf-tortuga-magdelena",
       "pf-five-captives",
+      "pf-novia-disguise",
       "pf-melind-buried",
       "pf-novias-tale",
       "pf-elected-captain",
       "pf-yancy-killed",
-      "pf-english-penitent",
       "pf-azuka-in-the-kitchen",
+      "pf-fat-virgin-azuka",
       "pf-rosa-taken",
       "pf-antonio",
       "pf-rosa-retaken",
       "pf-in-the-hold",
       "pf-rosa-won-back",
-      "pf-homily",
+      "pf-michet-murder",
+      "pf-burt-cape-horn",
       "pf-azuka-by-night",
       "pf-white-ship",
       "pf-don-jose-duel",
+      "pf-pilar-testimony",
       "pf-black-flag",
       "pf-hidden-woman",
+      "pf-novia-reveal",
       "pf-wife-and-maid",
       "pf-how-jaime-died",
       "pf-stranger-aboard",
       "pf-novia-leaves",
       "pf-estrellita-sent-home",
       "pf-novia-returns",
-      "pf-next-parish",
       "pf-ben-strangled",
       "pf-voice-of-god",
+      "pf-voice-santa-lucia",
+      "pf-tortuga-ogeron",
       "pf-price-on-valentin",
-      "pf-plan-ready",
+      "pf-valentin-dead",
       "pf-second-body",
       "pf-vincente-taken",
       "pf-don-jose-strangled",
       "pf-crew-wants-off",
+      "pf-cow-island-fire",
       "pf-jaime-explained",
-      "pf-news-from-cuba",
-      "pf-no-trip-to-new-jersey",
       "pf-harkers-letter",
       "pf-burt-tests-novia",
       "pf-novia-chained",
       "pf-stockade-taken",
       "pf-eight-slaves-saved",
       "pf-novia-forces-harbor",
+      "pf-portobello",
       "pf-march-to-santa-maria",
       "pf-santa-maria",
       "pf-kuna-kill-the-spared",
+      "pf-novia-council",
       "pf-whom-burt-trusts",
       "pf-cimaroons-by-night",
       "pf-whispered-name",
       "pf-english-on-the-gulf",
+      "pf-hoodahs-bluff",
       "pf-fort-from-behind",
+      "pf-maracaibo",
       "pf-two-bodies",
-      "pf-christmas-homily",
       "pf-strait-of-magellan",
       "pf-tempted-ashore",
+      "pf-callao-fight",
       "pf-line-of-three",
       "pf-sabina-lost",
       "pf-novias-oath",
+      "pf-rio-hato",
+      "pf-novia-overboard",
       "pf-night-attack",
       "pf-burt-dies",
       "pf-lady-at-the-inn",
-      "pf-novia-overboard"
+      "pf-veracruz-wedding",
+      "pf-ignacio-guards",
+      "pf-gulf-return",
+      "pf-seminary",
+      "pf-preface",
+      "pf-youth-center-fight",
+      "pf-english-penitent",
+      "pf-scully-study",
+      "pf-homily",
+      "pf-next-parish",
+      "pf-plan-ready",
+      "pf-news-from-cuba",
+      "pf-no-trip-to-new-jersey",
+      "pf-capt-cos-web",
+      "pf-christmas-homily",
+      "pf-priest-miami",
+      "pf-ignacio-plan"
     ],
     "event_link_ids": [
       "tl-lnk-01",
@@ -270,13 +258,14 @@
       "tl-lnk-15",
       "tl-lnk-16",
       "tl-lnk-17",
-      "tl-lnk-18"
+      "tl-lnk-18",
+      "tl-hispaniola-portobello"
     ]
   },
   "books": [
     {
       "work_id": "pirate-freedom",
-      "limits": "Events stand in the order in which Chris lives them. Chris names no year for his time among the pirates and says only that it was the wrong century. What Burt says of Panama and Drake, and the governor of Tortuga, point to the 1670s. Other things that he meets happened as late as 1684. That he goes back as Brother Ignacio is his plan on the last page, and never more than a plan."
+      "limits": "Chris never gives a year for his life among the pirates. The day of a voyage or the hour of a watch sometimes survives. The gaps between scenes can be minutes or years. Father Chris describes his plan to become Brother Ignacio while his plane is still in the air."
     }
   ],
   "tours": [
@@ -285,7 +274,7 @@
       "work_id": "pirate-freedom",
       "name": "One life, in the order he lives it",
       "major": true,
-      "note": "From New Jersey to the monastery, out among the pirates, and home again as a priest.",
+      "note": "His father takes him from New Jersey to Cuba. Chris goes to sea, commands ships of his own and becomes a priest. He writes his last page on the flight to Miami.",
       "stops": [
         {
           "id": "chron/nj",
@@ -398,6 +387,10 @@
         {
           "id": "chron/miami",
           "event_id": "pf-priest-miami"
+        },
+        {
+          "id": "chron/plan",
+          "event_id": "pf-ignacio-plan"
         }
       ]
     },
@@ -406,7 +399,7 @@
       "work_id": "pirate-freedom",
       "name": "Wherever Brother Ignacio stands",
       "major": true,
-      "note": "A silent man at the gate, a cheated man in the market, a guest at supper. The last stop is a plan, and nobody has seen it carried out.",
+      "note": "At the monastery gate Ignacio weeps. In Veracruz he reminds Chris of a stolen chicken. On the plane Father Chris writes how he means to become the lay brother.",
       "stops": [
         {
           "id": "loop/pigs",
@@ -458,15 +451,7 @@
         },
         {
           "id": "frame/new-jersey",
-          "event_id": "pf-no-trip-to-new-jersey",
-          "note": "The storm set the priest down in about the year of his own birth. So all the while that he serves in his parish, a boy named Chris is growing up in New Jersey. A reader who signs as thalassocrat first worked this out, on the Urth list.",
-          "locator": "Ch. 24, pp. 225–226; Ch. 1, p. 17; Ch. 14, pp. 138–139",
-          "refs": [
-            "pf-ch24",
-            "pf-ch01",
-            "pf-ch14",
-            "pf-res-urth-6304"
-          ]
+          "event_id": "pf-no-trip-to-new-jersey"
         },
         {
           "id": "frame/cos",
@@ -486,7 +471,7 @@
       "id": "pf-novia",
       "work_id": "pirate-freedom",
       "name": "Whom he wants to go back to",
-      "note": "Chris meets Novia in Coruña, finds her again under another name and marries her in Veracruz. A storm takes him from her before their child is born.",
+      "note": "Chris plays the guitar under a window in Coruña. The mistress of the house follows him to sea. He marries her in Veracruz, and a storm takes him from her before their child is born.",
       "stops": [
         {
           "id": "novia/coruna",
@@ -598,56 +583,618 @@
   "presets": [
     {
       "id": "preset-two-ages",
-      "label": "Two ages and four tracks",
-      "note": "All five eras across the modern frame, voyages and fleet, households and masks, and Chris’s modern life.",
-      "projection": "calendar-worlds",
+      "label": "One life in two ages",
+      "note": "Read across from the school in Cuba to the day Father Chris writes his last page.",
+      "projection": "story",
       "fit_axes": false
     },
     {
       "id": "preset-reading-order",
-      "label": "Story time vs. reading order",
-      "note": "Plots lived sequence against chapter order, exposing the preface and modern rectory interruptions braided through the pirate memoir.",
+      "label": "The order of telling",
+      "note": "Read down the chapters. Each long stroke to the right takes us back to the priest as he writes.",
       "projection": "reading-2d",
       "fit_axes": false
     },
     {
       "id": "preset-by-theater",
-      "label": "By sea and theater",
-      "note": "Groups events across the Caribbean and Spanish Main, the Pacific and Strait of Magellan, Atlantic Spain, and North America.",
+      "label": "Seas and shores",
+      "note": "Follow the ships from the Atlantic to the Pacific and find Chris again in North America.",
       "projection": "theaters",
       "fit_axes": false
     },
     {
       "id": "preset-by-character",
-      "label": "By character lifeline",
-      "note": "Separates the chronicle into individual lifelines for Chris, Brother Ignacio, Novia, Burt, Lesage, Azuka, Bouton, Rombeau, Mahu, and Estrellita.",
+      "label": "In company",
+      "note": "Find a scene under one of the people in it and open it to see who else was there.",
       "projection": "characters",
       "fit_axes": false
     },
     {
       "id": "pf-ignacio-loop",
       "label": "Brother Ignacio",
-      "note": "Focuses on the places where Brother Ignacio stands beside Chris and the open plan that would send Father Chris back.",
-      "projection": "calendar-worlds",
+      "note": "Follow the meetings with the lay brother to the plan that Father Chris sets down on the plane.",
+      "projection": "story",
       "loop_id": "ignacio-mobius-loop",
       "fit_axes": true
     }
   ],
   "projections": [
-    "calendar-worlds",
+    "story",
     "reading-2d",
     "theaters",
     "characters"
   ],
-  "default_projection": "calendar-worlds",
-  "calendar_title": "Near-future Cuba and the late 17th century",
-  "time_unit": "Story sequence",
+  "default_projection": "story",
+  "calendar_title": "Chris’s two ages",
+  "time_unit": "Order of events",
   "wording": {
     "captions": {
-      "proj-calendar-worlds": "Time × tracks",
-      "proj-reading-2d": "Story × reading",
-      "proj-theaters": "By theater",
-      "proj-characters": "By character"
+      "proj-story": "One life",
+      "proj-reading-2d": "Order of telling",
+      "proj-theaters": "By place",
+      "proj-characters": "By person",
+      "th-caribbean-main": "Caribbean and Gulf",
+      "th-pacific-approaches": "Strait and Pacific",
+      "th-atlantic-spain": "Atlantic and Spain",
+      "th-modern-north-america": "United States",
+      "print-key": "A short stroke marks a scene. The longer strokes mark turning points. Read the times along the lower rule as clues to individual scenes.",
+      "renamed-santa-charita": "Weald",
+      "renamed-santa-sabina": "Sabina"
+    },
+    "era_labels": {
+      "boyhood-cuba": "Cuba",
+      "brig-to-marooned": "Havana to Hispaniola",
+      "magdelena-galley": "Captain of his own ships",
+      "main-to-veracruz": "With Burt’s fleet",
+      "parishes-miami": "Priest and writer"
+    },
+    "event_short_names": {
+      "pf-nj-cuba": "To Cuba",
+      "pf-monastery": "Latin Mass",
+      "pf-abbot-gate": "Ignacio weeps",
+      "pf-gate-slip": "On a dirt road to Havana",
+      "pf-senor-hires": "Señor hires Chris",
+      "pf-water-for-slaves": "Water for the slaves",
+      "pf-veracruz-burt": "Burt’s hail",
+      "pf-borrowed-guitar": "A serenade in Coruña",
+      "pf-burt-captures": "Burt takes the brig",
+      "pf-voted-captain": "Captain of a slave ship",
+      "pf-new-ark": "The log gives the century",
+      "pf-prize": "The slaves are sold",
+      "pf-marooned": "Marooned on Hispaniola",
+      "pf-gear-for-valentin": "A musket for Valentin",
+      "pf-tortuga-magdelena": "The theft of the Magdelena",
+      "pf-novia-disguise": "Novia in disguise",
+      "pf-elected-captain": "Chris wins the vote",
+      "pf-fat-virgin-azuka": "Azuka goes free",
+      "pf-rosa-won-back": "The Rosa regained",
+      "pf-michet-murder": "Chris kills Michet",
+      "pf-burt-cape-horn": "Burt’s map of Peru",
+      "pf-white-ship": "The Castillo Blanco",
+      "pf-novia-reveal": "Novia’s real name",
+      "pf-voice-santa-lucia": "Novia fires the stern gun",
+      "pf-valentin-dead": "Two bodies in the cave",
+      "pf-cow-island-fire": "The galley burns",
+      "pf-harkers-letter": "A change of target",
+      "pf-novia-forces-harbor": "Novia sails under fire",
+      "pf-portobello": "Portobello falls",
+      "pf-march-to-santa-maria": "The march to Santa Maria",
+      "pf-maracaibo": "Maracaibo sacked",
+      "pf-strait-of-magellan": "Through the Strait",
+      "pf-callao-fight": "Battle off Callao",
+      "pf-rio-hato": "Ambush at Río Hato",
+      "pf-burt-dies": "Burt dies",
+      "pf-veracruz-wedding": "Marriage in Veracruz",
+      "pf-ignacio-guards": "Chris hires Ignacio",
+      "pf-gulf-return": "The storm and the radio",
+      "pf-seminary": "A place in the seminary",
+      "pf-preface": "First page",
+      "pf-priest-miami": "Miami flight",
+      "pf-ignacio-plan": "Plan to be Ignacio"
+    },
+    "brother_labels": {
+      "pf-lessons": "The pigs",
+      "pf-abbot-gate": "Tears",
+      "pf-stolen-chicken": "A stolen chicken",
+      "pf-ignacio-guards": "He says he paid",
+      "pf-ignacio-plan": "The priest’s plan"
+    },
+    "novia_labels": {
+      "pf-borrowed-guitar": "Chris courts the maid",
+      "pf-novia-disguise": "Dressed as a boy",
+      "pf-novia-reveal": "Señora Guzman",
+      "pf-voice-santa-lucia": "She breaks a yard",
+      "pf-novia-forces-harbor": "Under the fort’s guns",
+      "pf-veracruz-wedding": "Marriage in Veracruz",
+      "pf-news-from-cuba": "Chris vows to see her again"
+    },
+    "scene_names": {
+      "chris": "Chris",
+      "novice-master": "Novice master",
+      "monks-of-bethlehem": "Monks and pupils",
+      "abbot": "Abbot",
+      "ignacio": "Ignacio",
+      "senor": "Señor",
+      "burt": "Burt",
+      "lesage": "Lesage",
+      "rombeau": "Rombeau",
+      "santa-charita": "Santa Charita",
+      "battery-girl": "Girl in the hold",
+      "chicken-woman": "Market woman",
+      "wagon-farmer": "Farmer",
+      "crew-of-the-santa-charita": "Brig’s crew",
+      "crew-of-the-weald": "Burt’s pirates",
+      "crew-of-the-duquesa": "Duquesa crew",
+      "crew-of-the-new-ark": "New Ark crew",
+      "slaves-of-the-new-ark": "New Ark slaves",
+      "crew-of-the-magdelena": "Magdelena crew",
+      "crew-of-the-sabina": "Sabina crew",
+      "crew-of-the-castillo-blanco": "Pirate crew",
+      "spanish-crew-of-the-castillo-blanco": "Spanish crew",
+      "veracruz-church": "Market church in Veracruz",
+      "veracruz-priest": "Veracruz priest",
+      "sabinas-house": "Sabina’s house",
+      "coruna-church": "Church in Coruña",
+      "new-ark-captains-cabin": "New Ark cabin",
+      "magdelena-captains-cabin": "Magdelena cabin",
+      "castillo-back-cabin": "Castillo Blanco aft cabin",
+      "castillo-quarterdeck": "Castillo Blanco quarterdeck",
+      "castillo-secret-room": "First hiding place",
+      "castillo-blanco-grounds": "Galley’s capture",
+      "hispaniola-buccaneer-coast": "Buccaneer coast",
+      "spanish-town-vg": "Spanish Town",
+      "sea-lanes-capture": "Burt’s capture of the brig",
+      "rosa-capture-grounds": "Capture of the Rosa",
+      "portobello-force": "Pirates at Portobello",
+      "spanish-at-portobello": "Spanish at Portobello",
+      "santa-maria-force": "Marchers to Santa Maria",
+      "settlers-of-santa-maria": "Settlers",
+      "spanish-road": "Portobello road",
+      "portobello-stockade": "Stockade",
+      "pigeon-island-fort": "Pigeon Island fort",
+      "pigeon-island-trench": "Pigeon Island trench",
+      "south-atlantic-magellan": "South Atlantic",
+      "pacific-approach-callao": "Off Callao",
+      "second-mule-train": "Mule train",
+      "ambush-road": "Río Hato road",
+      "bay-of-campeche-wreck": "Sloop wreck",
+      "northern-approach-parishes": "United States",
+      "youth-center-boys": "Youth Center boys",
+      "santa-sabina": "Vincente"
+    },
+    "event_names": {
+      "pf-nj-cuba": "His father takes him to Cuba",
+      "pf-monastery": "The wristwatches go",
+      "pf-abbot-gate": "Brother Ignacio weeps",
+      "pf-gate-slip": "Havana is a small wooden town",
+      "pf-dark-ship": "A ship without lights",
+      "pf-water-for-slaves": "Water for the slaves",
+      "pf-treasure-house": "About a hundred mules bring silver",
+      "pf-veracruz-burt": "Burt asks about the treasure",
+      "pf-navigation-lessons": "Lessons in finding the ship’s place",
+      "pf-spain-estrellita": "A parrot for Señora Sabina",
+      "pf-borrowed-guitar": "He plays under her window",
+      "pf-burt-captures": "Burt’s pirates take the Santa Charita",
+      "pf-burts-offer": "Burt offers him a ship",
+      "pf-weald-refit": "Burt refits the captured brig",
+      "pf-slaver-taken": "A slave ship under Burt’s guns",
+      "pf-magnans-nose": "Chris slits Magnan’s nose",
+      "pf-mahu-and-ned": "Mahu and Big Ned swear loyalty",
+      "pf-prize": "The slaves and their ship are sold",
+      "pf-alone-at-the-wheel": "Alone at the wheel of the Windward",
+      "pf-refuses-burt": "Chris refuses to go pirating",
+      "pf-marooned": "Burt leaves Chris on Hispaniola",
+      "pf-valentin-met": "A man, his dog and a pig",
+      "pf-cave-of-bones": "They pile the bones at the back",
+      "pf-gagne-duel": "Gagne keeps the dagger",
+      "pf-gear-for-valentin": "Chris leaves a musket for Valentin",
+      "pf-melinds-speech": "Melind proposes to steal a ship",
+      "pf-tortuga-magdelena": "The buccaneers steal the Magdelena",
+      "pf-five-captives": "Four go off, and a boy stays",
+      "pf-novia-disguise": "The boy is a girl from Coruña",
+      "pf-melind-buried": "Melind is buried at sea",
+      "pf-yancy-killed": "Yancy dead on the sand",
+      "pf-fat-virgin-azuka": "One bid for Azuka, then her freedom",
+      "pf-rosa-taken": "Willy shoots his former master",
+      "pf-antonio": "Jarden shows him Antonio",
+      "pf-in-the-hold": "In the hold Azuka has his dagger",
+      "pf-rosa-won-back": "The prisoners win back the Rosa",
+      "pf-burt-cape-horn": "Burt spreads out a map",
+      "pf-black-flag": "A hard drill, then the black flag",
+      "pf-novia-reveal": "Gold behind the cabinet",
+      "pf-stranger-aboard": "A sailor reports a stranger",
+      "pf-novia-leaves": "Novia asks to load her pistols",
+      "pf-valentin-dead": "Chris finds Valentin and Francine dead",
+      "pf-second-body": "A second man is strangled at dinner",
+      "pf-vincente-taken": "Novia is first over the rail",
+      "pf-don-jose-strangled": "Don José is dead by morning",
+      "pf-crew-wants-off": "The crew will not stay aboard",
+      "pf-cow-island-fire": "A man stands on the burning ship",
+      "pf-burt-tests-novia": "Burt tests Novia",
+      "pf-stockade-taken": "The stockade is stormed",
+      "pf-novia-forces-harbor": "Novia sails the Sabina under the guns",
+      "pf-portobello": "The fort is opened from inside",
+      "pf-kuna-kill-the-spared": "Screams follow Burt’s party",
+      "pf-whom-burt-trusts": "Whom can Burt trust?",
+      "pf-cimaroons-by-night": "The Cimaroons attack by night",
+      "pf-whispered-name": "A slave whispers a name in English",
+      "pf-english-on-the-gulf": "Chris dares to speak English",
+      "pf-hoodahs-bluff": "A glass of wine with the colonel",
+      "pf-fort-from-behind": "The fort falls from behind",
+      "pf-tempted-ashore": "Chris thinks of walking away",
+      "pf-callao-fight": "A long fight with the San Felipo",
+      "pf-line-of-three": "The Spanish break through",
+      "pf-novias-oath": "Novia swears to stay aboard",
+      "pf-rio-hato": "Lesage comes from the other side",
+      "pf-novia-overboard": "Novia goes over the side",
+      "pf-night-attack": "Somebody starts to kill the sleepers",
+      "pf-burt-dies": "Burt gives him the maps, and dies",
+      "pf-lady-at-the-inn": "A lady is hiding at the inn",
+      "pf-ignacio-guards": "Ignacio is hired to guard Novia",
+      "pf-seminary": "Chris entered the seminary",
+      "pf-youth-center-fight": "Four boys outside the Youth Center",
+      "pf-english-penitent": "A British voice in the confessional",
+      "pf-scully-study": "Bishop Scully asks about pride",
+      "pf-plan-ready": "His plan is ready",
+      "pf-news-from-cuba": "News from Cuba sets a priest singing"
     }
-  }
+  },
+  "lead": true,
+  "axis_title": "In order, without a time scale",
+  "key_labels": {
+    "event": "Scene",
+    "major": "Turning point",
+    "order": "In the order Chris lives it",
+    "reading": "Reading order",
+    "readingRule": "Read down the chapters and across Chris’s life.",
+    "characterRule": "Each scene stands beside one of the people in it.",
+    "theaterRule": "Scenes follow the ships from sea to sea.",
+    "unlocated": "No place given",
+    "Preface": "The visitor",
+    "Ch. 1": "The gate",
+    "Ch. 2": "At sea",
+    "Ch. 3": "The pier",
+    "Ch. 4": "The guitar",
+    "Ch. 5": "Burt",
+    "Ch. 6": "The logbook",
+    "Ch. 7": "Marooned",
+    "Ch. 8": "Valentin",
+    "Ch. 9": "The theft",
+    "Ch. 10": "Novia",
+    "Ch. 11": "The auction",
+    "Ch. 12": "The Rosa",
+    "Ch. 13": "The hold",
+    "Ch. 14": "Peru",
+    "Ch. 15": "The galley",
+    "Ch. 16": "The duel",
+    "Ch. 17": "The flag",
+    "Ch. 18": "The cabinet",
+    "Ch. 19": "Port Royal",
+    "Ch. 20": "The chase",
+    "Ch. 21": "The cave",
+    "Ch. 22": "The Vincente",
+    "Ch. 23": "The fire",
+    "Ch. 24": "The letter",
+    "Ch. 25": "In chains",
+    "Ch. 26": "Portobello",
+    "Ch. 27": "The council",
+    "Ch. 28": "Hoodahs",
+    "Ch. 29": "The trench",
+    "Ch. 30": "Maracaibo",
+    "Ch. 31": "The Strait",
+    "Ch. 32": "Callao",
+    "Ch. 33": "The ambush",
+    "Ch. 34": "Two ages"
+  },
+  "axis_marks": [
+    {
+      "id": "tick-nj-cuba",
+      "t": 1,
+      "label": "Aged about ten",
+      "major": true,
+      "era_id": "boyhood-cuba",
+      "refs": [
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, pp. 17–18"
+    },
+    {
+      "id": "tick-abbot-gate",
+      "t": 5,
+      "label": "Easter still ahead",
+      "major": false,
+      "era_id": "boyhood-cuba",
+      "refs": [
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, pp. 20–21"
+    },
+    {
+      "id": "tick-treasure-house",
+      "t": 14,
+      "label": "Second day in Veracruz",
+      "major": true,
+      "era_id": "brig-to-marooned",
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, p. 37"
+    },
+    {
+      "id": "tick-atlantic-storm",
+      "t": 20,
+      "label": "Three days of storm",
+      "major": false,
+      "era_id": "brig-to-marooned",
+      "refs": [
+        "pf-ch05"
+      ],
+      "locator": "Ch. 5, pp. 51–52"
+    },
+    {
+      "id": "tick-new-ark",
+      "t": 30,
+      "label": "Change of watch",
+      "major": true,
+      "era_id": "brig-to-marooned",
+      "refs": [
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, p. 67"
+    },
+    {
+      "id": "tick-gagne-duel",
+      "t": 40,
+      "label": "Third day in camp",
+      "major": false,
+      "era_id": "brig-to-marooned",
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 88–90"
+    },
+    {
+      "id": "tick-tortuga-magdelena",
+      "t": 45,
+      "label": "By moonlight",
+      "major": true,
+      "era_id": "magdelena-galley",
+      "refs": [
+        "pf-ch09",
+        "pf-ch10"
+      ],
+      "locator": "Ch. 9, pp. 98–99; Ch. 10, pp. 102–103"
+    },
+    {
+      "id": "tick-fat-virgin-azuka",
+      "t": 53,
+      "label": "Saturday",
+      "major": false,
+      "era_id": "magdelena-galley",
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, pp. 116–117"
+    },
+    {
+      "id": "tick-don-jose-duel",
+      "t": 63,
+      "label": "Nightfall",
+      "major": true,
+      "era_id": "magdelena-galley",
+      "refs": [
+        "pf-ch16"
+      ],
+      "locator": "Ch. 16, pp. 156–158"
+    },
+    {
+      "id": "tick-hidden-woman",
+      "t": 66,
+      "label": "Night of the black flag",
+      "major": false,
+      "era_id": "magdelena-galley",
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 169–171"
+    },
+    {
+      "id": "tick-second-body",
+      "t": 80,
+      "label": "After dinner",
+      "major": true,
+      "era_id": "magdelena-galley",
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 208–209"
+    },
+    {
+      "id": "tick-harkers-letter",
+      "t": 86,
+      "label": "Letter of 12 September",
+      "major": false,
+      "era_id": "main-to-veracruz",
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 226–228"
+    },
+    {
+      "id": "tick-stockade-taken",
+      "t": 89,
+      "label": "Morning at the stockade",
+      "major": true,
+      "era_id": "main-to-veracruz",
+      "refs": [
+        "pf-ch26",
+        "pf-ch25"
+      ],
+      "locator": "Ch. 26, pp. 242–243; Ch. 25, pp. 239–240"
+    },
+    {
+      "id": "tick-kuna-kill-the-spared",
+      "t": 95,
+      "label": "About noon",
+      "major": false,
+      "era_id": "main-to-veracruz",
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 253–254"
+    },
+    {
+      "id": "tick-callao-fight",
+      "t": 107,
+      "label": "Eleventh day off Callao",
+      "major": true,
+      "era_id": "main-to-veracruz",
+      "refs": [
+        "pf-ch32"
+      ],
+      "locator": "Ch. 32, pp. 294–296"
+    },
+    {
+      "id": "tick-gulf-return",
+      "t": 118,
+      "label": "Fifth day out",
+      "major": true,
+      "era_id": "parishes-miami",
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, pp. 311–312"
+    },
+    {
+      "id": "tick-christmas-homily",
+      "t": 130,
+      "label": "Midnight Mass",
+      "major": false,
+      "era_id": "parishes-miami",
+      "refs": [
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, pp. 284–285"
+    },
+    {
+      "id": "tick-ignacio-plan",
+      "t": 132,
+      "label": "In flight",
+      "major": true,
+      "era_id": "parishes-miami",
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, p. 312"
+    }
+  ],
+  "plate": {
+    "references": [
+      {
+        "title": "Joseph Priestley, A New Chart of History, 1769",
+        "url": "https://commons.wikimedia.org/wiki/File:A_new_chart_of_history._J._Priestley_LLD._FRS._Invt._et_del._-_To_Benjamin_Franklin_LL._D.F.R.S._this_chart_is_in_testimony_of_(IA_dr_a-new-chart-of-history-j-priestley-lld-frs-invt-et-del-to-benjamin-6747000).jpg",
+        "take": "Carry the main divisions down the page in hairlines. Let the paper show where a life has left one band for another."
+      },
+      {
+        "title": "Ibry, Trains from Paris to Lyon, 1878",
+        "url": "https://commons.wikimedia.org/wiki/File:Ibry%27s_Visual_Train_Schedule.png",
+        "take": "Give a journey a stronger stroke than the ruling underneath. Set the smaller names in clear type beside their marks."
+      }
+    ],
+    "base": {
+      "shows": [
+        "Chris’s boyhood and his time in the seminary",
+        "The ships and the fleet",
+        "Life with Novia and the crew",
+        "The days when Father Chris writes"
+      ],
+      "basis": "The gate and the rescue divide Chris’s life into three stretches. He remembers certain hours and days within them. No calendar joins the voyages.",
+      "scale": "One step for each scene shown, in the order Chris lives it. The step gives no duration."
+    },
+    "layers": [
+      {
+        "id": "ships",
+        "label": "The sailor",
+        "note": "Señor hires Chris in Havana. He commands ships for Burt and then for himself. A storm breaks up the sloop on his last voyage.",
+        "track_ids": [
+          "voyages-fleet"
+        ]
+      },
+      {
+        "id": "writing",
+        "label": "The priest",
+        "note": "Father Chris begins after a visit from a penitent. He writes in two rectories and finishes on the plane to Miami.",
+        "track_ids": [
+          "modern-frame"
+        ]
+      },
+      {
+        "id": "brother",
+        "label": "Brother Ignacio",
+        "note": "Ignacio tends pigs with Chris and sees him to the gate. In Veracruz he says that he paid for the chicken Chris stole in Havana. Chris hires him to guard Novia.",
+        "event_ids": [
+          "pf-lessons",
+          "pf-abbot-gate",
+          "pf-stolen-chicken",
+          "pf-ignacio-guards",
+          "pf-ignacio-plan"
+        ]
+      },
+      {
+        "id": "novia",
+        "label": "Novia",
+        "note": "Chris plays for a maid in Coruña. Her mistress follows him to sea and he mistakes her for the maid. The woman he marries in Veracruz is the one who aimed the gun at the Santa Lucía.",
+        "event_ids": [
+          "pf-borrowed-guitar",
+          "pf-novia-disguise",
+          "pf-novia-reveal",
+          "pf-voice-santa-lucia",
+          "pf-novia-forces-harbor",
+          "pf-veracruz-wedding",
+          "pf-news-from-cuba"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "sailor-and-priest",
+        "label": "The sailor and the priest",
+        "layer_ids": [
+          "ships",
+          "writing"
+        ]
+      },
+      {
+        "id": "way-back",
+        "label": "The way back to Novia",
+        "layer_ids": [
+          "brother",
+          "novia"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The turns of Chris’s life by name and a stroke for each scene shown."
+      },
+      {
+        "from": 1.6,
+        "shows": "The chapters and their subjects, from the visitor in the rectory to the flight to Miami."
+      },
+      {
+        "from": 2.8,
+        "shows": "What happens at each stroke, even in the crowded days of battle."
+      },
+      {
+        "from": 4.8,
+        "shows": "The people, places and pages of each scene, with what survives of its date."
+      }
+    ],
+    "print": {
+      "format": "A1",
+      "set_id": "way-back"
+    }
+  },
+  "companion": "pirate-freedom"
 }

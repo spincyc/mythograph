@@ -9,13 +9,13 @@
   "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Literary & historical",
-  "brief": "docs/briefs/memory.md#pirate-freedom",
+  "brief": "docs/briefs/forms.md#cutaway",
   "reader_question": "What kills on the white ship, and where aboard her can it hide?",
   "recommended_form": "elevation",
   "tier": "atlas",
   "canon_only": true,
-  "idea": "The Castillo Blanco lies cut open from her toy of a quarterdeck down to the keel. Lamplit cabins with Novia, Estrellita and the Guzmans’ gold stand over a black hold where Don José sits tied to a timber, and deep below him, in broken lines, is the space where Chris thinks that Jaime lay.",
-  "note": "Men are strangled on the most beautiful ship that Chris has ever seen, and every search finds nothing. She has one hiding place behind a wall between the cabins. He works out that there must be a second, and never finds it.",
+  "idea": "The long white hull of the Castillo Blanco opens down the middle. Below it, the same station marks divide a plan where a reader can measure the gap between the cabins. Swing the cabinet out to find Estrellita and the gold. Take the wall away as the carpenters did, and the killings go on.",
+  "note": "The reconstruction takes its scale from Mynden, a Danish frigate of 1679. Reports of her breadth differ. All dimensions are estimates. Chris describes the two cabins but says little about the galley, forecastle or hold.",
   "sources": [
     "pf-ch15",
     "pf-ch16",
@@ -25,7 +25,10 @@
     "pf-ch20",
     "pf-ch22",
     "pf-ch23",
-    "pf-res-charles-galley"
+    "pf-res-charles-galley",
+    "pf-res-mynden-wreck",
+    "pf-res-mynden-ratios",
+    "pf-res-castillo-rig"
   ],
   "scope": {
     "theater_ids": [
@@ -101,7 +104,19 @@
   "books": [
     {
       "work_id": "pirate-freedom",
-      "limits": "The rig and the cabins stand here as Chris first finds them. In Port Royal the carpenters take out the wall, and the two yards under the bowsprit come down. The dead of the later voyage lie below. The cabins, the false wall and the quarterdeck follow what Chris says of them. He says little of the hold, the galley and the sail locker. The second hiding place is his own reasoning, and nobody ever sees it."
+      "limits": "The cabins and both spritsail yards appear as Chris first sees them. At Port Royal the wall comes down and the yards go into the hold. The killings continue. The guards watch the stores below, at a door of uncertain position. Chris suspects another hiding place. Bouton suggests the keel. Chris agrees but never finds it.",
+      "routes": [
+        {
+          "itinerary_id": "pirate-freedom/chris",
+          "major": true,
+          "time": "Before Port Royal",
+          "note": "Chris drills the crew, searches the ship and catches a woman in the Guzmans’ cabin. Follow him in section to the sail locker, then in plan through both cabin doors. The way below is estimated.",
+          "refs": [
+            "pf-ch17",
+            "pf-ch18"
+          ]
+        }
+      ]
     }
   ],
   "tours": [
@@ -115,36 +130,48 @@
         {
           "id": "jaime/pilar",
           "event_id": "pf-pilar-testimony",
-          "note": "On the Magdelena Pilar tells of something that kills on the white ship. Señor Guzman, who had this cabin, was the first to go, and many sailors followed. He was not ruined, as Don José says. He brought very much gold."
+          "note": "On the Magdelena Pilar tells of something that kills on the white ship. Señor Guzman, who had this cabin, was the first to go, and many sailors followed. He was not ruined, as Don José says. He brought very much gold.",
+          "label": "Pilar’s warning"
         },
         {
           "id": "jaime/stranger",
-          "event_id": "pf-stranger-aboard"
+          "event_id": "pf-stranger-aboard",
+          "label": "A stranger aboard"
         },
         {
           "id": "jaime/ben",
-          "event_id": "pf-ben-strangled"
+          "event_id": "pf-ben-strangled",
+          "label": "Ben outside the sail locker"
         },
         {
           "id": "jaime/second",
-          "event_id": "pf-second-body"
+          "event_id": "pf-second-body",
+          "note": "A sailor goes below for butter and finds a Frenchman dead. Pete sees that his neck was broken after he was strangled. The two cooks were in the galley. Chris never names the room where the body lay.",
+          "label": "A Frenchman dies below"
         },
         {
           "id": "jaime/jose",
-          "event_id": "pf-don-jose-strangled"
+          "event_id": "pf-don-jose-strangled",
+          "label": "Don José in the hold",
+          "note": "Chris threatens Don José with hot irons. Don José denies there is another hiding place. Chris leaves him tied to a timber overnight. By morning somebody has strangled him."
         },
         {
           "id": "jaime/pete",
-          "event_id": "pf-crew-wants-off"
+          "event_id": "pf-crew-wants-off",
+          "label": "Pete dies on watch",
+          "note": "Pete dies while the other guard is away. The men demand that Chris sell the ship. In a dead calm they move the guns and stores to the Vincente."
         },
         {
           "id": "jaime/fire",
-          "event_id": "pf-cow-island-fire"
+          "event_id": "pf-cow-island-fire",
+          "label": "A man in the flames",
+          "note": "Chris calls Jaime by name as the crew abandon ship. Nobody answers. From the Vincente, Chris and Novia see a man standing still on the burning quarterdeck. Through the glass she recognises her husband."
         },
         {
           "id": "jaime/answer",
           "event_id": "pf-jaime-explained",
-          "note": "The white ship is gone, and on the Vincente Chris tells Bouton what he thinks. Near her keel was a second secret place, for smuggled gold. Jaime had lost his wife and then her maid, and hid there half mad. He strangled Don José too."
+          "note": "After the fire Chris tells Bouton his theory. Jaime hid in a second compartment near the keel and strangled Don José. Chris searched for that compartment and never found it.",
+          "label": "Where Jaime may have hidden"
         }
       ]
     },
@@ -157,56 +184,284 @@
         {
           "id": "wall/ship",
           "event_id": "pf-white-ship",
-          "note": "Chris loves her at first sight. She is low, white and slender, with two square sails under a long bowsprit. She is a galley too, for in a dead calm her crew pull long oars called sweeps. Such ships were really built. In 1676 England built two galley frigates against the corsairs of North Africa.",
+          "note": "Chris loves her at first sight. She carries two square sails under a long bowsprit. In a calm the crew pull long oars called sweeps. England built two such galley frigates in 1676.",
           "refs": [
             "pf-ch15",
             "pf-res-charles-galley"
           ],
-          "locator": "Ch. 15, p. 148"
+          "locator": "Ch. 15, p. 148",
+          "label": "A white galley under sail"
         },
         {
           "id": "wall/woman",
-          "event_id": "pf-hidden-woman"
+          "event_id": "pf-hidden-woman",
+          "label": "A shot through the window",
+          "note": "Chris threatens to shoot through the wall. As Novia fires out of the window he opens the other door and catches a woman in the dark. By candlelight he recognises Estrellita."
         },
         {
           "id": "wall/gold",
           "item_id": "guzmans-gold",
-          "label": "The Guzmans’ gold, behind the cabinet"
+          "label": "The Guzmans’ gold"
         },
         {
           "id": "wall/name",
-          "event_id": "pf-novia-reveal"
+          "event_id": "pf-novia-reveal",
+          "label": "Novia gives herself away",
+          "note": "Novia claims the bag marked G. Now Chris knows she is Señora Guzman. Estrellita calls her Sabina, then claims Jaime as her own husband. Novia goes at her with a knife."
         },
         {
           "id": "wall/maid",
           "event_id": "pf-wife-and-maid",
-          "note": "Chris lays it out before both women in the back cabin. Jaime Guzman beat his wife, for drawing Chris’s picture as she says, and she fled dressed as a sailor. He took her maid instead, and here, next door, Estrellita passed for Señora Guzman."
+          "note": "After Jaime beat her, Sabina fled the house. She changed into sailor’s clothes in a friend’s room. Chris tells both women how Jaime took the maid instead and planned to pass her off as his wife in New Spain.",
+          "label": "The maid takes her mistress’s place"
         },
         {
           "id": "wall/jaime",
           "event_id": "pf-how-jaime-died",
-          "note": "Here Estrellita used to meet Don José. In the back cabin she owns to it, and says that he tricked and forced her. Chris sees two answers. Jaime threw himself overboard, or Don José killed him to have both the money and the girl."
+          "note": "In the back cabin Estrellita tells Chris about Don José. She says that he tricked and forced her. Did Jaime throw himself overboard, or did Don José kill him for the money and the girl?",
+          "label": "Two accounts of Jaime’s death"
         }
       ]
     }
   ],
   "wording": {
     "captions": {
-      "before": "The cabins as they were before Port Royal",
-      "wheel": "The deck where the last man stands",
-      "cabinet": "Estrellita and the gold, behind the cabinet",
-      "back-cabin": "Here Novia has to say who she is",
-      "locker": "Ben Benson lies strangled at the sail locker",
-      "galley": "A second man dies",
-      "door": "Pete dies on guard",
-      "fire": "The same deck, the evening she burns",
-      "hold": "Don José, tied to a timber and dead by morning",
-      "keel": "Never found: a place about as large as a coffin",
-      "sweeps": "Long oars for a dead calm"
-    },
-    "tells": {
-      "Estrellita and the gold, behind the cabinet": "pf-novia-reveal",
-      "sweeps": "pf-white-ship"
+      "section-line": "A–A′  ·  Stern to bow, seen from starboard",
+      "date": "Before the refit at Port Royal",
+      "schedule": "PRINCIPAL DIMENSIONS",
+      "posts": "Between posts",
+      "beam": "Breadth",
+      "depth": "Depth in hold",
+      "clear": "Cabin headroom",
+      "metre": "m",
+      "cm": "cm",
+      "keel-level": "Keel  0 m",
+      "length-between-posts": "25.6 m  ·  Between posts",
+      "inner-yard-diameter": "19 cm",
+      "outer-yard-diameter": "16 cm",
+      "mainmast-at-deck": "43.3 cm",
+      "foremast-at-deck": "38.2 cm",
+      "passage-width": "66 cm",
+      "foot": "ft",
+      "estimate": "All dimensions estimated. Length and depth follow",
+      "width": "Mynden (1679). Reports of her breadth differ.",
+      "cut": "Timber in section",
+      "beyond": "Beyond the cut",
+      "hidden": "Hidden edge",
+      "assumed": "Assumed position",
+      "head": "Upper rigging omitted",
+      "mainmast": "Mainmast",
+      "foremast": "Foremast",
+      "bow": "Bowsprit",
+      "yards": "Spritsail yards",
+      "castillo-blanco": "Castillo Blanco",
+      "castillo-quarterdeck": "Quarterdeck",
+      "castillo-back-cabin": "Back cabin",
+      "castillo-secret-room": "The first hiding place",
+      "guzmans-cabin": "Guzmans’ cabin",
+      "castillo-sail-locker": "Sail locker",
+      "castillo-hold": "Hold",
+      "castillo-guarded-door": "Guarded door",
+      "castillo-galley": "Galley",
+      "castillo-forecastle": "Forecastle",
+      "castillo-keel-space": "The second hiding place",
+      "assumed-door": "Assumed",
+      "unknown": "Chris suspects a space near the keel.",
+      "unseen": "No one finds it.",
+      "keel": "Keel",
+      "water": "Waterline",
+      "wheel": "Wheel",
+      "chest": "Signals",
+      "peg": "Sliding peg",
+      "travel": "½ inch",
+      "table": "Table",
+      "hall": "Passage",
+      "cabinet": "Cabinet",
+      "rolls": "Spare canvas",
+      "hatch": "Main hatch",
+      "rudder": "Rudder",
+      "bunks": "Bunks",
+      "sweeps": "Sweeps",
+      "main-deck": "Main deck",
+      "locks": "Oarlocks",
+      "pins": "Treenails",
+      "aft": "After",
+      "fore": "Forward",
+      "body": "BODY PLAN",
+      "plan": "DECK PLAN",
+      "door-note": "The guarded door protects the food and water. Its position below deck is assumed.",
+      "section": "LONGITUDINAL SECTION",
+      "witness": "Pilar tells this on the Magdelena.",
+      "later": "Ben dies after the refit at Port Royal.",
+      "second": "The Frenchman dies below. The room is unknown.",
+      "third": "Chris questions Don José later, at Cow Island.",
+      "pete": "Pete dies at his post on a later watch.",
+      "fire": "The men have left the ship.",
+      "missing": "Chris offers his explanation on the Vincente, after the fire.",
+      "meeting": "Estrellita tells of an earlier meeting.",
+      "search": "Chris searches both cabins.",
+      "gold": "Gold",
+      "ben": "Ben",
+      "jose": "Don José",
+      "pete-name": "Pete",
+      "last": "Last man",
+      "sweep-detail": "A sweep at the rail",
+      "sweep-note": "Length and angle assumed",
+      "joint": "Keel scarf",
+      "treenail": "Treenail",
+      "heel": "Mast step",
+      "working": "Rail",
+      "blade": "Blade",
+      "shaft": "Loom",
+      "back-to-deck": "He returns to the deck before searching the cabins.",
+      "on-watch": "The next report comes after a night aboard.",
+      "pivot": "Hinge",
+      "shrouds": "Shrouds",
+      "deck": "Deck",
+      "outboard": "Outer planking",
+      "peg-note": "Peg travel",
+      "catch": "Catch"
     }
-  }
+  },
+  "axes": {
+    "across": "none",
+    "down": "depth",
+    "why": "The ship changes heading. The stern stays at the left in section and in plan.",
+    "says": "section-line"
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "Coupe d’une galère avec ses proportions",
+        "maker": "Henri Sbonski de Passebon, engraved by Barthélemy Chassé",
+        "year": "c. 1690",
+        "url": "https://commons.wikimedia.org/wiki/File:Sbonski_de_Passabon-Coupe_d%27une_galere.jpeg",
+        "take": "Carry each mast down through the deck to its step. Keep the ends of the deck beams clear above the narrow hold."
+      },
+      {
+        "title": "Architectura Navalis Mercatoria, plate XL",
+        "maker": "Fredrik Henrik af Chapman",
+        "year": "1768",
+        "url": "https://commons.wikimedia.org/wiki/File:Plate_40_Architectura_navalis_mercatoria.JPG",
+        "take": "Run the same fine station lines through the side view and the plan. Let their numbers identify the curves on the body plan."
+      },
+      {
+        "title": "La Réale",
+        "maker": "Jean-Antoine Barras de la Penne",
+        "year": "1697",
+        "url": "https://commons.wikimedia.org/wiki/File:Galley_La_Reale.jpg",
+        "take": "Give the sweeps their full reach and keep the stays fine enough to read the spars through them."
+      }
+    ],
+    "base": {
+      "ids": [
+        "castillo-blanco"
+      ],
+      "shows": [
+        "The hull before Port Royal, cut along the keel",
+        "Plan through the two cabins, with the line of the cut",
+        "Cross sections at numbered stations",
+        "Deck levels, mast steps, sweeps and the two yards under the bowsprit",
+        "A sweep at the rail in cross section"
+      ],
+      "basis": "Chris gives the rig, the low hull and the arrangement of the two cabins. Length and depth follow Mynden, a Danish frigate of 1679. Her recorded breadths disagree. All dimensions here are estimates. The positions of fittings and rooms below the main deck are assumed.",
+      "scale": "Feet and metres at one scale in section, plan and cross sections."
+    },
+    "layers": [
+      {
+        "id": "false-wall-cavity",
+        "label": "Behind the cabinet",
+        "note": "Both cabinets open into the gap between the cabins. Estrellita shows Chris the sliding peg. He later jams the catch on the Guzmans’ side.",
+        "place_ids": [
+          "castillo-back-cabin",
+          "castillo-secret-room",
+          "guzmans-cabin"
+        ],
+        "event_ids": [
+          "pf-hidden-woman",
+          "pf-novia-reveal"
+        ],
+        "item_ids": [
+          "guzmans-gold"
+        ]
+      },
+      {
+        "id": "port-royal-refit",
+        "label": "The work at Port Royal",
+        "note": "The carpenters remove the wall. Rings mark the two yards taken down from the bowsprit. Dashes show them stowed in the hold.",
+        "place_ids": [
+          "castillo-secret-room",
+          "castillo-blanco",
+          "castillo-hold"
+        ]
+      },
+      {
+        "id": "guarded-stores",
+        "label": "The watch at the door",
+        "note": "Wounded men guard the food and water, pistols in their laps. After one dies they sit in pairs.",
+        "place_ids": [
+          "castillo-guarded-door"
+        ],
+        "entity_ids": [
+          "strangled-sentry",
+          "pete"
+        ]
+      },
+      {
+        "id": "deaths-aboard",
+        "label": "Where the men died",
+        "note": "Ben lies outside the sail locker, Don José at a timber in the hold and Pete by the door. The last man stands on the quarterdeck as she burns.",
+        "place_ids": [
+          "castillo-sail-locker",
+          "castillo-hold",
+          "castillo-guarded-door",
+          "castillo-quarterdeck"
+        ],
+        "event_ids": [
+          "pf-ben-strangled",
+          "pf-don-jose-strangled",
+          "pf-crew-wants-off",
+          "pf-cow-island-fire"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "the-missing-wall",
+        "label": "Before and after Port Royal",
+        "layer_ids": [
+          "false-wall-cavity",
+          "port-royal-refit"
+        ],
+        "note": "The hiding place Chris found was gone before Ben Benson died."
+      },
+      {
+        "id": "the-watch-below",
+        "label": "The watch below",
+        "layer_ids": [
+          "guarded-stores",
+          "deaths-aboard"
+        ],
+        "note": "The men guard the food and water in pairs. Pete’s partner says he stepped away and came back to find Pete dead."
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The low sheer, the two cabins aft and the hold below, with the same stations in all three views."
+      },
+      {
+        "from": 2.4,
+        "shows": "The narrow hall, the cabinet, the hatch, the wheel and the fittings for the sweeps."
+      },
+      {
+        "from": 6,
+        "shows": "The cabinet hinges, the fastenings of the spars and the joints and thicknesses of the timbers."
+      }
+    ],
+    "print": {
+      "format": "A1"
+    }
+  },
+  "companion": "pirate-freedom"
 }

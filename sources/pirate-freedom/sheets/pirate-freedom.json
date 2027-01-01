@@ -8,13 +8,157 @@
   "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Literary & historical",
-  "brief": "docs/briefs/memory.md#pirate-freedom",
+  "brief": "docs/briefs/forms.md#map",
   "reader_question": "By what way does Chris come from the monastery near Havana to the altar in Veracruz, and where does he cross the road of the gold?",
   "recommended_form": "land",
   "tier": "atlas",
+  "axes": {
+    "across": "E",
+    "down": "S",
+    "insets": [
+      {
+        "place_ids": [
+          "coruna",
+          "callao",
+          "strait-of-magellan",
+          "saddle-islands",
+          "pacific-approach-callao",
+          "atlantic-ocean",
+          "sea-lanes-capture"
+        ],
+        "across": "E",
+        "down": "S",
+        "why": "The globe gives the ocean passages at a separate scale. Its meridians converge at the poles."
+      }
+    ]
+  },
+  "plate": {
+    "references": [
+      {
+        "title": "A New General Chart of the West Indies",
+        "maker": "Robert Sayer",
+        "year": "1790",
+        "url": "https://www.geographicus.com/P/AntiqueMap/westindies-sayer-1790",
+        "take": "Give the coast a finer line than the edge of the chart. Space the names of the open seas across the water and graduate the margins."
+      },
+      {
+        "title": "A Chart of the Windward Passage Between the Islands of Jamaica Hispaniola and Cuba",
+        "maker": "William Faden",
+        "year": "1795",
+        "url": "https://www.geographicus.com/P/AntiqueMap/CubaBahamasHispaniola-faden-1795",
+        "take": "Let the shoals and broken coastline carry the darkest detail. Turn the lesser names out into the water and keep compass lines finer than a headland."
+      }
+    ],
+    "base": {
+      "ids": [
+        "caribbean"
+      ],
+      "shows": [
+        "The Antilles, the Spanish Main and New Spain",
+        "Ridges, rivers, reefs and the sea floor",
+        "Ports and the roads across Panama and inland from Veracruz",
+        "An Atlantic and Pacific globe",
+        "Compass points on the open water"
+      ],
+      "basis": "Natural Earth supplies the shorelines and rivers. Modern heights and depths come from NOAA’s ETOPO1 grid sampled every two minutes of arc. The book locates the inland paths, hiding places and encounters only approximately.",
+      "scale": "300 nautical miles at the middle parallel of the main chart, equal to 555.6 km. The globe has a separate, varying scale."
+    },
+    "layers": [
+      {
+        "id": "peru-crossing",
+        "label": "Across the isthmus",
+        "note": "Historically the silver from Callao went by mule from Panama to the fair at Portobello. The galleons waited there.",
+        "place_ids": [
+          "callao",
+          "panama-city",
+          "portobelo"
+        ]
+      },
+      {
+        "id": "burt-gold-road",
+        "label": "Burt’s road of gold",
+        "note": "Burt expects the mules to go north from Panama to Mexico or Veracruz. The pirates wait above Río Hato. The broken line follows Chris’s way north as one possible road.",
+        "place_ids": [
+          "panama-city",
+          "rio-hato",
+          "ambush-road",
+          "mexico-city",
+          "veracruz"
+        ],
+        "event_ids": [
+          "pf-rio-hato"
+        ],
+        "item_ids": [
+          "gold-of-peru"
+        ]
+      },
+      {
+        "id": "darien-raids",
+        "label": "The Darien raids",
+        "note": "Kuna guides lead Burt’s men inland from the Gulf of Saint Blaise to attack Portobello from behind. At Santa Maria the gold has already left for Panama.",
+        "place_ids": [
+          "gulf-of-saint-blaise",
+          "portobelo",
+          "santa-maria"
+        ],
+        "event_ids": [
+          "pf-portobello",
+          "pf-santa-maria"
+        ]
+      },
+      {
+        "id": "western-cuba",
+        "label": "Chris’s plan off Cuba",
+        "note": "Chris plans to look in on western Cuba before meeting Rombeau at Cow Island. The broken line gives one possible course. He never says whether he saw the cape.",
+        "place_ids": [
+          "valentins-cave",
+          "cuba",
+          "cow-island"
+        ],
+        "event_ids": [
+          "pf-vincente-taken"
+        ]
+      }
+    ],
+    "sets": [
+      {
+        "id": "roads-of-gold",
+        "label": "Two roads out of Panama",
+        "layer_ids": [
+          "peru-crossing",
+          "burt-gold-road"
+        ]
+      },
+      {
+        "id": "isthmus",
+        "label": "The raids and the silver road",
+        "layer_ids": [
+          "peru-crossing",
+          "darien-raids"
+        ]
+      }
+    ],
+    "depth": [
+      {
+        "from": 1,
+        "shows": "The arc of the Antilles, the narrow land at Panama, the main ports and the open basins. The globe locates Spain and the Pacific coast of South America."
+      },
+      {
+        "from": 2.4,
+        "shows": "The ports of the Spanish Main, the smaller islands, the two overland roads, contours on the ridges and depth figures near the banks."
+      },
+      {
+        "from": 6,
+        "shows": "The bends of smaller rivers, reefs off the islands, spot heights and the close quarters of the farm and Spanish Town on Virgin Gorda."
+      }
+    ],
+    "print": {
+      "format": "A1"
+    }
+  },
   "canon_only": true,
-  "idea": "A clean geographic reference map of the Caribbean, the Spanish Main, New Spain, and the Atlantic–Pacific globe inset, with real ports, historic overland roads, and hinted sites ready for Chris, Brother Ignacio, Novia, Captain Burt, Lesage, Azuka, and the true-history tour to be layered dynamically.",
-  "note": "The seas, ports, and shores of Pirate Freedom: Cuba, New Spain, the Caribbean, and the Spanish Main on the main chart, with Coruña, Callao, the Saddle Islands, and the Strait of Magellan on the Atlantic–Pacific globe. Towns, islands, and the historic roads of Panama and Veracruz stand where they really lie; the monastery near Havana, Valentin’s cave, the Saddle Islands, and closer-in sites of captures and landings are placed by the book’s hints and marked with broken rings. Across these waters Chris travels from the monastery gate to the altar in Veracruz while pursuing the gold of Peru from Callao through Panama.",
+  "idea": "Follow Chris from Havana through the island passages to the Pacific and back to Veracruz. Compare Burt’s road north past Río Hato with the historical silver road from Panama to Portobello.",
+  "note": "The Caribbean chart reaches from Veracruz past Yucatán to the Virgin Islands and north to Miami. The globe carries the Atlantic and Pacific Ocean passages. Compare the historical silver road from Callao via Panama and Portobello with Burt’s road towards Mexico. Natural Earth gives the coasts, rivers and reefs. Modern heights and depths come from NOAA’s ETOPO1 model, sampled every two minutes of arc and rounded to ten metres. Not for navigation. The monastery, inland camps, encounters and courses between places are estimates.",
   "sources": [
     "pf-ch01",
     "pf-ch02",
@@ -53,7 +197,11 @@
     "pf-glossary",
     "geo-ne-land",
     "geo-ne-places",
-    "pf-res-haring"
+    "pf-res-haring",
+    "pf-res-etopo1-pmel",
+    "pf-res-etopo1-limits",
+    "pf-res-ne-physical",
+    "pf-res-ne-rivers"
   ],
   "scope": {
     "theater_ids": [
@@ -119,7 +267,8 @@
       "yucatan",
       "new-spain",
       "darien",
-      "calm-off-cow-island"
+      "calm-off-cow-island",
+      "windward-passage"
     ],
     "settlement_place_ids": [
       "havana",
@@ -149,7 +298,9 @@
       "managua",
       "mexico-city",
       "miami",
-      "strait-of-magellan"
+      "strait-of-magellan",
+      "windward-passage",
+      "atlantic-ocean"
     ],
     "estimate_place_ids": [
       "our-lady-of-bethlehem",
@@ -175,7 +326,6 @@
     "title_place_ids": [
       "gulf-of-mexico",
       "caribbean-sea",
-      "atlantic-ocean",
       "pacific-ocean",
       "cuba",
       "hispaniola",
@@ -188,7 +338,6 @@
       "conn-havana-to-our-lady-of-bethlehem",
       "conn-havana-to-veracruz-break",
       "conn-havana-to-veracruz",
-      "conn-valentin-s-cave-to-parlay-clearing",
       "conn-caribbean-sea-lanes-capture-to-port-royal",
       "conn-port-royal-to-tortuga",
       "conn-hispaniola-buccaneer-coast-to-valentin-s-cave",
@@ -244,6 +393,7 @@
       "conn-strait-of-magellan-to-saddle-islands",
       "conn-saddle-islands-to-pacific-approach-callao",
       "conn-rio-hato-to-ambush-road",
+      "conn-port-royal-to-rio-hato",
       "conn-managua-to-mexico-city",
       "conn-mexico-city-to-veracruz",
       "conn-bay-of-campeche-wreck-to-miami",
@@ -261,7 +411,6 @@
       "conn-honduras-coast-to-curacao",
       "conn-port-royal-to-saddle-islands",
       "conn-pacific-approach-callao-to-ambush-road",
-      "conn-port-royal-to-ambush-road",
       "conn-rosa-capture-grounds-to-cow-island",
       "conn-cow-island-on-to-pearl-islands",
       "conn-pearl-islands-to-santa-maria",
@@ -272,7 +421,12 @@
       "conn-gold-panama-city-to-rio-hato",
       "conn-gold-rio-hato-to-mexico-city",
       "conn-tortuga-to-calm-off-cow-island",
-      "conn-cow-island-to-santa-maria"
+      "conn-cow-island-to-santa-maria",
+      "conn-veracruz-to-windward-passage",
+      "conn-windward-passage-to-coruna",
+      "conn-coruna-to-atlantic-ocean",
+      "conn-atlantic-ocean-to-sea-lanes-capture",
+      "conn-windward-passage-to-atlantic-ocean"
     ],
     "region_ids": [
       "reg-cuba-threshold",
@@ -334,13 +488,35 @@
     }
   ],
   "scale_label": "300 nautical miles",
+  "scale_units": "nmi",
   "wording": {
     "captions": {
-      "key-hint": "Somewhere near here",
+      "key-hint": "Estimated position",
       "name": "The Caribbean",
       "name-end": "& Spanish Main",
       "book": "Pirate Freedom, by Gene Wolfe",
-      "true-break": "Overland across Darien to the Caribbean coast, then via Campeche and Honduras east to Venezuela."
+      "true-break": "Overland across Darien to the Caribbean coast, then via Campeche and Honduras east to Venezuela.",
+      "north": "N",
+      "west": "W",
+      "east": "E",
+      "scale-caption": "Main chart at 16°30′ N",
+      "scale-metric": "555.6 km",
+      "globe": "Ocean passages",
+      "globe-key": "Separate scale",
+      "depth-key": "Italic figures give depths in metres",
+      "height-key": "Heights in metres · contour interval 500 m",
+      "reef-key": "Reef",
+      "shelf-key": "200 m line",
+      "road-key": "Road",
+      "port-key": "Port or town",
+      "imprint": "Natural Earth  ·  NOAA ETOPO1",
+      "survey-warning": "Modern relief  ·  Not for navigation",
+      "meridian": "Longitude west of Greenwich",
+      "chart-ne": "Atlantic Ocean",
+      "at-spanish-town": "Spanish Town",
+      "off-chart": "The chart follows the Gulf coast as far as Veracruz. The Atlantic crossing continues on the globe.",
+      "silver-route": "Silver from Peru",
+      "western-cuba": "Proposed cruise"
     }
   },
   "tours": [
@@ -402,7 +578,7 @@
           "id": "true/pigeons",
           "event_id": "pf-fort-from-behind",
           "label": "The island of pigeons",
-          "note": "Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush before the fort, and in vain.",
+          "note": "Esquemeling, a buccaneer himself, describes two islands at the mouth of the lake. One has a lookout, the other pigeons and a fort. The channel brings ships under its guns. In his story, too, the ambush outside the fort fails.",
           "locator": "Ch. 29, p. 273; Ch. 30, pp. 278–281",
           "refs": [
             "pf-ch29",
@@ -424,7 +600,7 @@
         "pirate-freedom/lesage",
         "pirate-freedom/azuka"
       ],
-      "note": "Chris sailing and ashore alongside Novia, Capt. Burt, Capt. Lesage, and Azuka across Port Royal, Tortuga, the Spanish Main, and Cuba."
+      "note": "Chris, Novia, Burt, Lesage and Azuka at sea and ashore, from Port Royal and Tortuga to the Spanish Main."
     }
   ]
 }
