@@ -96,6 +96,11 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
   // Real places keep their bearings.
   const at = (name) => pf.places.settlements[name];
   assert.ok(at("Havana")[1] < at("Port Royal")[1], "Havana lies north of Jamaica");
+  // The glossary fixes the coast. More than one Long Bay lies on it.
+  const bay = facts.byId.places.get("long-bay");
+  assert.ok(bay.estimated && bay.real_geo.lat < 18);
+  const [west, south] = pf.places.estimates["Long Bay"];
+  assert.ok(west < at("Port Royal")[0] && south > at("Port Royal")[1], "the possible anchorage off Gut River");
   assert.ok(at("Veracruz")[0] < at("Havana")[0] && at("Havana")[0] < at("Tortuga")[0]);
   assert.ok(at("Maracaibo")[0] > at("Portobello")[0] && at("Curaçao")[0] > at("Maracaibo")[0]);
   // His Pearl Islands are the ones off Nicaragua, as the glossary says, not those in the Gulf of Panama.

@@ -214,7 +214,7 @@ function letter(place, g, say, mask) {
   // id, x and y of the text, point size, depth, and its treatment:
   // a port, an island, a conjectural site or an expanse of water.
   const labels = [
-    ["havana", 630, 222, 16, 1, "port", "end"],
+    ["havana", 630, 211, 16, 1, "port", "end"],
     ["our-lady-of-bethlehem", 574, 276, 14.7, 1, "hint", "end"],
     ["veracruz", 218, 370, 16, 1, "port", "start"],
     ["mexico-city", 99, 350, 14.5, 1, "port", "middle", true],
@@ -231,7 +231,7 @@ function letter(place, g, say, mask) {
     ["santa-maria", 860, 811, 14.6, 1, "port", "start", true],
     ["rio-hato", 673, 800, 14.6, 1, "port", "end"],
     ["port-royal", 832, 482, 16.1, 1, "port", "end"],
-    ["long-bay", 872, 415, 3.4, 6, "port", "start"],
+    ["long-bay", 812, 440, 6.3, 2.4, "hint", "end"],
     ["morant-point", 872, 438, 3.4, 6, "isle", "start"],
     ["windward-passage", 942, 358, 6.3, 2.4, "sea", "end"],
     ["tortuga", 1019, 342, 15.4, 1, "isle", "start"],
@@ -258,10 +258,12 @@ function letter(place, g, say, mask) {
   // In crowded water, set the name again at each scale. A leader that
   // clears a bay in one impression may lie right over it in the next.
   const moved = {
+    "havana": [[658, 215], [663, 228]],
+    "long-bay": [null, [828, 440]],
     "our-lady-of-bethlehem": [[566, 249], [642, 246]],
     "windward-passage": [[947, 375], [942, 372]],
-    "port-royal": [[861, 473], [841, 441]],
-    "rio-hato": [[710, 820], [728, 766]],
+    "port-royal": [[861, 473], [868, 448, "start"]],
+    "rio-hato": [[710, 820], [756, 779, "start"]],
     "panama-city": [[795, 833], [783, 794]],
     "valentins-cave": [[1103, 330], [1077, 361]],
     "pearl-islands": [[677, 602], [662, 615]],
@@ -274,7 +276,7 @@ function letter(place, g, say, mask) {
     "spanish-town-vg": [[1300, 437], [1298, 432]],
     "santa-maria": [[867, 798], [854, 791]],
   };
-  for (const [id, sx, sy, initial, first, kind, anchor = "middle", onLand = false] of labels) {
+  for (const [id, sx, sy, initial, first, kind, align = "middle", onLand = false] of labels) {
     const [px, py] = place[id], value = id === "spanish-town-vg" ? say("at-spanish-town") : name(id);
     for (const minZoom of [1, 2.4, 6]) {
       if (minZoom < first) continue;
@@ -282,7 +284,7 @@ function letter(place, g, say, mask) {
       const pen = kind === "hint" ? "rust" : "ink";
       const size = first === minZoom ? initial : minZoom === 2.4 ? 8.2 : 4.2;
       const pull = first === minZoom ? 1 : minZoom === 2.4 ? 0.72 : first === 2.4 ? 0.72 : 0.51;
-      const [x, y] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
+      const [x, y, anchor = align] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
         [px + pull * (sx - px), py + pull * (sy - py)];
       if (anchor !== "middle" || kind === "port" || kind === "hint") {
         const endX = x + ({ start: -3, end: 3, middle: 0 }[anchor]) / Math.sqrt(minZoom);
@@ -405,7 +407,7 @@ function survey(sheet, g, roads) {
     runs.forEach(mask.plot);
     path(rows, "water", fineLines(runs, lettering, 0.24), "blue", 0.19, { opacity: 0.4, minZoom: 2.4 });
   }
-  points(rows, lettering);
+  const beforeCoast = rows.length;
   for (const [tol, sw, opts] of [[0.37, 0.84, { maxZoom: 6 }], [0, 0.27, { minZoom: 6 }]]) {
     path(rows, "ground", rings(coast, tol), "ink", sw, { ...opts, fill: "land" });
     path(rows, "water", rings(lakes, tol), "blue", sw * 0.8, { ...opts, fill: "water" });
@@ -432,6 +434,10 @@ function survey(sheet, g, roads) {
   for (let i = -100; i <= -65; i += 5) mask.plot([main.at(i, 3), main.at(i, 30)]);
   for (let i = 5; i <= 25; i += 5) mask.plot([main.at(-102, i), main.at(-61, i)]);
   figures(rows, surface, lettering.concat(surface.rows.filter(q => q.text).map(boxOf)), mask);
+  // Rule the compass behind the coast once every sounding has its place.
+  const compass = [];
+  points(compass, lettering.concat(rows.filter(r => r.role === "sounding").map(boxOf)));
+  rows.splice(beforeCoast, 0, ...compass);
   oceans(rows, say);
   rows.push(...labels);
   margins(rows, sheet, say);

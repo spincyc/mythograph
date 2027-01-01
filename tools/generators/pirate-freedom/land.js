@@ -59,8 +59,9 @@ const VIA = {
   "conn-valentins-cave-to-cow-island": [[-71.96, 19.73], [-72.23, 19.92], HEAD, TAIL, ...CRUISE],
   "conn-cow-island-to-calm-off-cow-island": [[-73.78, 17.975]],
   "conn-calm-off-cow-island-to-port-royal": [[-75.34, 17.02], ...HOME],
-  "conn-santa-maria-to-long-bay": [[-76.35, 17.7], [-76.05, 17.85]],
-  "conn-long-bay-to-pearl-islands": [[-76.15, 18], [-76.14, 17.85], [-76.35, 17.55], ...PEARLS],
+  // From Port Royal round Portland Point, then into Long Bay off Gut River.
+  "conn-santa-maria-to-long-bay": [[-76.86, 17.8], [-76.99, 17.68], [-77.15, 17.59], [-77.30, 17.63], [-77.39, 17.75]],
+  "conn-long-bay-to-pearl-islands": [[-77.51, 17.62], [-77.84, 17.19], [-79.06, 16.05], [-80.6, 14.75]],
   "conn-port-royal-to-pearl-islands": [[-76.81, 17.66], ...PEARLS],
   "conn-pearl-islands-to-gulf-of-saint-blaise": COAST,
   "conn-gulf-of-saint-blaise-to-portobelo": MARCH,

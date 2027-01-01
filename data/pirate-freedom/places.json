@@ -7,7 +7,6 @@
     "Tortuga": { "at": [996.91, 353.78], "kind": "illustrated", "minZoom": 1 },
     "San Domingo": { "at": [1094.37, 409.38], "kind": "illustrated", "minZoom": 1 },
     "Cow Island": { "at": [968.16, 424], "kind": "illustrated", "minZoom": 1 },
-    "Long Bay": { "at": [876.95, 423.15], "kind": "illustrated", "minZoom": 6 },
     "Fat Virgin Island": { "at": [1282.94, 409.48], "kind": "illustrated", "minZoom": 1 },
     "Spanish Town (Virgin Gorda)": { "at": [1281.76, 410.84], "kind": "illustrated", "minZoom": 2.4 },
     "Big Cayemite Island": { "at": [964.18, 404.74], "kind": "illustrated", "minZoom": 6 },
@@ -50,6 +49,7 @@
     "Ambush on the road from Río Hato": [741.09, 766.04],
     "Where Chris’s sloop is lost": [273.83, 366.22],
     "Calm off Cow Island": [926.68, 435.56],
+    "Long Bay": { "at": [839.07, 432], "minZoom": 2.4 },
     "Our Lady of Bethlehem": { "at": [676.45, 247.82], "minZoom": 1 },
     "Valentin’s cave": { "at": [1026.23, 375.47], "minZoom": 1 },
     "Buccaneer coast of Hispaniola": { "at": [1025.2, 365.16], "minZoom": 6 },
@@ -82,7 +82,7 @@
   "regions": {
     "Cuba & Modern Threshold": [610.7, 90.7, 193.9, 217.1],
     "Gulf & New Spain": [141.1, 306.2, 192.8, 138.7],
-    "Jamaica & Hispaniola": [798.8, 293.8, 366.9, 251.5],
+    "Jamaica & Hispaniola": [779.1, 293.8, 386.6, 251.5],
     "Virgin Islands & Lesser Antilles": [1221.8, 349.5, 121.2, 121.4],
     "Nicaragua & Costa Rica": [478.5, 564.6, 216.1, 207.4],
     "Isthmus & Darien": [685.5, 666.9, 203.8, 171.5],
@@ -96,7 +96,6 @@
     "Tortuga": "tortuga",
     "San Domingo": "san-domingo",
     "Cow Island": "cow-island",
-    "Long Bay": "long-bay",
     "Fat Virgin Island": "fat-virgin-island",
     "Spanish Town (Virgin Gorda)": "spanish-town-vg",
     "Big Cayemite Island": "big-cayemite",
@@ -137,6 +136,7 @@
     "Ambush on the road from Río Hato": "ambush-road",
     "Where Chris’s sloop is lost": "bay-of-campeche-wreck",
     "Calm off Cow Island": "calm-off-cow-island",
+    "Long Bay": "long-bay",
     "Our Lady of Bethlehem": "our-lady-of-bethlehem",
     "Valentin’s cave": "valentins-cave",
     "Buccaneer coast of Hispaniola": "hispaniola-buccaneer-coast",
@@ -183,11 +183,6 @@
       "note": "Meeting place of Chris and Rombeau. Don José is threatened here, tied in the hold and found strangled in the morning. The three ships are careened one after another. Few men sign on. The crews leave for Jamaica from here.",
       "locator": "Ch. 22, pp. 207, 214; Ch. 23, pp. 215–216; Glossary, p. 316",
       "told": { "from": "pirate-freedom/ch22", "through": "pirate-freedom/glossary" }
-    },
-    "Long Bay": {
-      "note": "Meeting place of Burt’s fleet. When Chris and Rombeau arrive only Harker is there. He tells them that the target is now Portobello, and they are to meet at the Pearls.",
-      "locator": "Ch. 24, pp. 226–228; Ch. 27, p. 256; Glossary, p. 317",
-      "told": { "from": "pirate-freedom/ch24", "through": "pirate-freedom/glossary" }
     },
     "Fat Virgin Island": {
       "note": "Chris careens the Magdelena here and likes the name of the island better than the island itself. He goes to the town for tar and comes back with Azuka, free.",
@@ -397,6 +392,11 @@
       "note": "The wind fails for some days, and one more man is strangled aboard the Castillo Blanco. Her crew move to the Vincente, and from there they see the white ship burn with Jaime on her deck.",
       "locator": "Ch. 23, pp. 217–219",
       "told": { "from": "pirate-freedom/ch23" }
+    },
+    "Long Bay": {
+      "note": "Burt leaves Harker here to direct the larger ships to him. Harker tells Chris and Rombeau that the target is now Portobello and they are to meet at the Pearls.",
+      "locator": "Ch. 24, pp. 226–228; Ch. 27, p. 256; Glossary, p. 317",
+      "told": { "from": "pirate-freedom/ch24", "through": "pirate-freedom/glossary" }
     },
     "Our Lady of Bethlehem": {
       "note": "Chris goes to school here and becomes a novice. When he walks out of the gate he is in another century. As a priest he waits for the monastery to be opened again, and he means to go back to it.",
