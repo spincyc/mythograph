@@ -76,7 +76,7 @@
     "mode": "sea",
     "via": [[877.3,465.8], [863,448]]
   },
-  { "from": "Port Royal", "to": "Morant Point", "mode": "sea", "via": [[869.8,434.5]] },
+  { "from": "Port Royal", "to": "Morant Point", "mode": "sea", "via": [[869.8,435.9]] },
   {
     "from": "Morant Point",
     "to": "Big Cayemite Island",
@@ -117,7 +117,15 @@
     "from": "Gulf of Saint Blaise",
     "to": "Portobello",
     "mode": "land",
+    "directed": true,
     "via": [[787.4,730.8], [779.8,735.3], [767.8,734.6]]
+  },
+  {
+    "from": "Portobello",
+    "to": "Gulf of Saint Blaise",
+    "mode": "sea",
+    "directed": true,
+    "via": [[763.4,721.1], [775.7,718.9], [786.9,722.5]]
   },
   {
     "from": "Maracaibo",
@@ -324,7 +332,10 @@
     "to": "Mexico City",
     "mode": "land",
     "directed": true,
-    "via": [[505.7,589.5], [444.3,570.7], [376.1,536.9], [307.9,492.4], [239.8,469.3], [178.4,448], [140.9,401.8]]
+    "via": [
+      [525.5,636.4], [516.6,625.1], [510.8,606.2], [505.7,589.5], [444.3,570.7], [376.1,536.9], [307.9,492.4],
+      [239.8,469.3], [178.4,448], [140.9,401.8]
+    ]
   },
   {
     "from": "Mexico City",
@@ -399,7 +410,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Capt. Burt"],
-    "via": [[1044.3,350.2], [1088.6,350.2], [1146.6,384], [1156.8,440.9]]
+    "via": [[1027.3,351.3], [1051.1,344.9], [1095.5,344.2], [1158.5,382.2], [1157.5,428.4]]
   },
   {
     "from": "Waters where the Rosa is taken",

@@ -49,7 +49,7 @@ const VIA = {
   "conn-spanish-town-virgin-gorda-to-rosa-capture-grounds": [[-65.4, 17.15], [-67.4, 16.55]],
   "conn-rosa-capture-grounds-to-castillo-blanco-grounds": [[-72.4, 15.95]],
   "conn-castillo-blanco-grounds-to-port-royal": HOME,
-  "conn-port-royal-to-big-cayemite": [[-76.52, 17.78]],
+  "conn-port-royal-to-big-cayemite": [[-76.52, 17.74]],
   "conn-castillo-blanco-grounds-to-big-cayemite": [[-75.3, 18.35], [-74.55, 18.75], [-74.15, 18.74], [-73.92, 18.61], [-73.80, 18.575]],
   "conn-big-cayemite-to-tortuga": [[-73.66, 18.58], [-73.52, 18.68], [-73.6, 19], ...GULF],
   "conn-valentins-cave-to-cow-island": [[-71.96, 19.73], [-72.23, 19.92], HEAD, TAIL, ...CRUISE],
@@ -62,7 +62,7 @@ const VIA = {
   "conn-pearl-islands-to-gulf-of-saint-blaise": COAST,
   "conn-gulf-of-saint-blaise-to-portobelo": MARCH,
   "conn-portobelo-to-santa-maria": OVERLAND,
-  "conn-pearl-islands-to-portobelo": [[-79.15, 9.7]],
+  "conn-pearl-islands-to-portobelo": [[-79.64, 9.72], [-79.28, 9.78], [-78.95, 9.68]],
   "conn-gulf-of-saint-blaise-to-saint-blaise-islands": [],
   "conn-saint-blaise-islands-to-gulf-of-campeche": UP,
   "conn-gulf-of-campeche-to-honduras-coast": DOWN,
@@ -74,7 +74,7 @@ const VIA = {
   "conn-rio-hato-to-ambush-road": [],
   "conn-rio-hato-to-puntarenas": [[-81.1, 8.42], [-82.8, 8.72], [-83.7, 9.35], [-84.4, 9.75], [-84.59, 9.96], [-84.78, 9.98]],
   "conn-puntarenas-to-managua": [[-84.8, 9.99], [-84.92, 10.13], [-85.35, 10.55], [-85.57, 11.1], [-85.78, 11.31]],
-  "conn-managua-to-mexico-city": [[-87.2, 13.42], [-89, 13.95], [-91, 14.9], [-93, 16.15], [-95, 16.8], [-96.8, 17.4], [-97.9, 18.7]],
+  "conn-managua-to-mexico-city": [[-86.62, 12.10], [-86.88, 12.42], [-87.05, 12.95], [-87.2, 13.42], [-89, 13.95], [-91, 14.9], [-93, 16.15], [-95, 16.8], [-96.8, 17.4], [-97.9, 18.7]],
   "conn-mexico-city-to-veracruz": [[-98, 19.75], [-97, 19.6]],
   "conn-veracruz-to-bay-of-campeche-shipwreck": [[-95.1, 19.45]],
   "conn-havana-to-our-lady-of-bethlehem": [],
@@ -86,7 +86,7 @@ const VIA = {
   "conn-saint-blaise-islands-to-honduras-coast": CAPE,
   "conn-gulf-of-saint-blaise-to-honduras-coast": [[-78.95, 9.65], ...CAPE],
   "conn-honduras-coast-to-pigeon-island-fort": [[-82.4, 15.2], [-80.8, 13], [-78.6, 11.95], [-75.6, 12.05], [-73, 12.95], [-71.4, 12.72], [-70.95, 12.1]],
-  "conn-marooning-beach-to-rosa-capture-grounds": [[-71.4, 20.15], [-70.1, 20.15], [-68.4, 19.2], [-68.1, 17.6]],
+  "conn-marooning-beach-to-rosa-capture-grounds": [[-71.90, 20.12], [-71.2, 20.30], [-69.9, 20.32], [-68.05, 19.25], [-68.08, 17.95]],
   "conn-rosa-capture-grounds-to-pearl-islands": [[-72.4, 16], [-75.6, 16.1], [-77.3, 15.85], [-79.3, 14.9], [-81.9, 13.35]],
   "conn-rosa-capture-grounds-to-cow-island": [[-71.6, 16.7]],
   "conn-cow-island-on-to-pearl-islands": [[-74.8, 17], [-76.9, 16.1], [-79.3, 14.9], [-81.9, 13.35]],
@@ -222,7 +222,9 @@ function buildLandMap(outBase) {
     visits.slice(1).forEach((v, i) => {
       const a = visits[i].at, b = v.at;
       if (a === b) return;
-      const fit = ways.filter((c) => (c.from_id === a && c.to_id === b) || (!c.directed && c.from_id === b && c.to_id === a)), own = fit.filter((c) => c.traveler_ids?.some((id) => rt.traveler_ids.includes(id))), way = own[0] || fit.find((c) => !c.traveler_ids);
+      const exact = ways.filter((c) => c.from_id === a && c.to_id === b);
+      const rev = ways.filter((c) => !c.directed && c.from_id === b && c.to_id === a);
+      const fit = exact.length ? exact : rev, own = fit.filter((c) => c.traveler_ids?.some((id) => rt.traveler_ids.includes(id))), way = own[0] || fit.find((c) => !c.traveler_ids);
       if (!way) missing.push(`${rt.name}: ${a} to ${b}`); else used.add(way.id);
     });
     const built = { name: rt.name, ...(rt.major && { major: true }), ...(TINT[rt.traveler_ids[0]] && { tint: TINT[rt.traveler_ids[0]] }), ...(rt.time && { time: rt.time }), note: rt.note, stops: visits.map((v) => v.place), refs: [...new Set(visits.flatMap((v) => v.refs))], visits: visits.map(({ at, ...v }) => v) };

@@ -220,6 +220,27 @@ test("Burt and Novia return to Portobello from Santa Maria, and Chris lands at S
   assert.equal(chris[fvi + 2], "Vanderhorst’s farm", "Chris then goes to Vanderhorst’s farm");
   const vgSea = pf.passages.find(p => p.from === "Fat Virgin Island" && p.to === "Spanish Town (Virgin Gorda)");
   assert.ok(vgSea && vgSea.mode === "sea" && !vgSea.break, "Fat Virgin Island -> Spanish Town is a sea passage");
+  const pbSea = pf.passages.find(p => p.from === "Portobello" && p.to === "Gulf of Saint Blaise");
+  assert.ok(pbSea && pbSea.mode === "sea" && pbSea.directed && !pbSea.break, "Portobello -> Gulf of Saint Blaise is a directed sea passage");
+  const pip = (pt, poly) => {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  };
+  const seaPts = [pf.places.settlements.Portobello, ...(pbSea.via || []), pf.places.settlements["Gulf of Saint Blaise"]];
+  for (let i = 1; i < seaPts.length; i++) {
+    const a = seaPts[i - 1], b = seaPts[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.ceil(len / 0.5));
+    for (let k = 1; k < n; k++) {
+      const t = k / n;
+      if (i === 1 && t * len < 1.5) continue;
+      if (i === seaPts.length - 1 && (1 - t) * len < 1.5) continue;
+      const pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      assert.equal(pf.land.coast.some(ring => pip(pt, ring)), false, `Portobello -> Gulf of Saint Blaise stays offshore at ${pt.map(v => v.toFixed(1))}`);
+    }
+  }
 });
 
 test("the chart distinguishes a rendezvous and a destination from confirmed arrivals", () => {
