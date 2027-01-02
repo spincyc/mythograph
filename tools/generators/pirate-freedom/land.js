@@ -49,8 +49,8 @@ const VIA = {
   "conn-spanish-town-virgin-gorda-to-rosa-capture-grounds": [[-65.4, 17.15], [-67.4, 16.55]],
   "conn-rosa-capture-grounds-to-castillo-blanco-grounds": [[-72.4, 15.95]],
   "conn-castillo-blanco-grounds-to-port-royal": HOME,
-  "conn-port-royal-to-big-cayemite": [[-76.5, 17.62], [-74.55, 18.75], [-73.92, 18.60], [-73.80, 18.575]],
-  "conn-castillo-blanco-grounds-to-big-cayemite": [[-75.3, 18.35], [-74.55, 18.75], [-73.92, 18.60], [-73.80, 18.575]],
+  "conn-port-royal-to-big-cayemite": [[-76.52, 17.78]],
+  "conn-castillo-blanco-grounds-to-big-cayemite": [[-75.3, 18.35], [-74.55, 18.75], [-74.15, 18.74], [-73.92, 18.61], [-73.80, 18.575]],
   "conn-big-cayemite-to-tortuga": [[-73.66, 18.58], [-73.52, 18.68], [-73.6, 19], ...GULF],
   "conn-valentins-cave-to-cow-island": [[-71.96, 19.73], [-72.23, 19.92], HEAD, TAIL, ...CRUISE],
   "conn-cow-island-to-calm-off-cow-island": [[-73.78, 17.975]],
@@ -79,13 +79,13 @@ const VIA = {
   "conn-veracruz-to-bay-of-campeche-shipwreck": [[-95.1, 19.45]],
   "conn-havana-to-our-lady-of-bethlehem": [],
   // the others
-  "conn-san-domingo-to-spanish-town-vg": [[-69.2, 17.6], [-67.5, 17.45], [-65.6, 17.7]],
+  "conn-san-domingo-to-spanish-town-vg": [[-69.2, 17.6], [-67.5, 17.45], [-65.6, 17.7], [-64.52, 18.22]],
   "conn-spanish-town-vg-to-castillo-blanco-grounds": [[-65.4, 17.15], [-67.4, 16.55], [-69.6, 16.35], [-72.4, 15.95]],
   "conn-pearl-islands-on-to-portobelo": [[-82.4, 11], [-80.8, 10.2], [-80, 9.85]],
   "conn-santa-maria-to-gulf-of-saint-blaise": [[-78.3, 8.8]],
   "conn-saint-blaise-islands-to-honduras-coast": CAPE,
   "conn-gulf-of-saint-blaise-to-honduras-coast": [[-78.95, 9.65], ...CAPE],
-  "conn-honduras-coast-to-pigeon-island-fort": [[-82.4, 15.2], [-81.2, 13], [-78.6, 11.95], [-75.6, 12.05], [-73, 12.95], [-71.4, 12.72], [-70.95, 12.1]],
+  "conn-honduras-coast-to-pigeon-island-fort": [[-82.4, 15.2], [-80.8, 13], [-78.6, 11.95], [-75.6, 12.05], [-73, 12.95], [-71.4, 12.72], [-70.95, 12.1]],
   "conn-marooning-beach-to-rosa-capture-grounds": [[-71.4, 20.15], [-70.1, 20.15], [-68.4, 19.2], [-68.1, 17.6]],
   "conn-rosa-capture-grounds-to-pearl-islands": [[-72.4, 16], [-75.6, 16.1], [-77.3, 15.85], [-79.3, 14.9], [-81.9, 13.35]],
   "conn-rosa-capture-grounds-to-cow-island": [[-71.6, 16.7]],
@@ -131,12 +131,18 @@ function layers(sheet, spot, roads, say) {
   const darienLabel = sheet.plate.layers.find(l => l.id === "darien-raids")?.label;
   const peruLabel = sheet.plate.layers.find(l => l.id === "peru-crossing")?.label;
   const buccaneerOffshore = main.at(-72.18, 19.95);
+  const cayemiteChannel = main.at(-73.75, 18.575);
   const marks = {
-    "chriss-passages": { kind: "annotation", lines: [
-      ...note(main.at(-73.75, 18.575), "cayemite-channel", 952, 296, 1),
-      ...note("miami-plane", "miami-flight", 796, 86, 1),
-    ] },
-    "fleet-rendezvous": { kind: "annotation", lines: note("curacao", "curacao-plan", 1156, 577) },
+    "chriss-passages": { kind: "annotation",
+      lines: [
+        { points: [cayemiteChannel, [934, 410], [954, 474]], width: 1.3, dash: [2.2, 1.8], minZoom: 1 },
+        { points: [[946, 474], [962, 474]], width: 1, label: say("cayemite-channel"), minZoom: 1 },
+        ...note("miami-plane", "miami-flight", 796, 86, 1),
+      ],
+      markers: [{ at: cayemiteChannel, kind: "ring", r: 3.0 }] },
+    "fleet-rendezvous": { kind: "annotation",
+      lines: note("curacao", "curacao-plan", 1162, 588),
+      markers: [{ at: spot.curacao, kind: "ring", r: 4.2 }] },
     "peru-crossing": route("#166978", [
       [spot.callao, ...[[-81.55, -8], [-82.3, -4], [-81.78, 1], [-80, 5], [-79.32, 7.1], [-79.52, 8.98]].map(ll => globe.at(...ll))],
       roads[0].points,
@@ -157,8 +163,8 @@ function layers(sheet, spot, roads, say) {
     },
   };
   marks["peru-crossing"].lines.push(
-    { points: [spot["panama-city"], [818, 846]], width: 1.2, dash: [2.2, 1.8] },
-    { points: [[810, 846], [826, 846]], width: 1, label: peruLabel },
+    { points: [spot["panama-city"], [814, 842]], width: 1.2, dash: [2.2, 1.8] },
+    { points: [[806, 842], [822, 842]], width: 1, label: peruLabel },
   );
   marks["darien-raids"].lines.push(
     { points: [spot["gulf-of-saint-blaise"], [842, 710]], width: 1.2, dash: [2.2, 1.8] },

@@ -188,6 +188,17 @@ test("Chris walks in from the shore, then sails out with Hoodahs", () => {
   assert.equal(leg(chris.stops[landing + 4], "Gibraltar").mode, "sea");
 });
 
+test("Port Royal to Morant Point stays strictly offshore along southeastern Jamaica", () => {
+  const pf = worldOf("pirate-freedom");
+  const leg = pf.passages.find(p => p.from === "Port Royal" && p.to === "Morant Point");
+  assert.ok(leg && leg.mode === "sea" && !leg.break);
+  const pts = [pf.places.settlements["Port Royal"], ...(leg.via || []), pf.places.settlements["Morant Point"]];
+  for (const [x] of pts) assert.ok(x < 890, `waypoint x=${x} stays west of 890`);
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  assert.ok(total < 40, `Port Royal to Morant Point length ${total.toFixed(1)} < 40`);
+});
+
 test("the chart distinguishes a rendezvous and a destination from confirmed arrivals", () => {
   const pf = worldOf("pirate-freedom");
   const lettering = pf.geography.engraving.map(row => row.text).join(" ");
