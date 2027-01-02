@@ -12,7 +12,7 @@ const ID = "pirate-freedom", RED = "#a3271f";
 
 // ---- the ways, as bends in degrees, by connection (for dynamic reader routes) ----
 const OUT = [[-76.49, 17.44], [-76.11, 17.34], [-75.64, 17.42], [-75.2, 17.73], [-74.9, 18.18], [-74.68, 18.63], [-74.41, 19.02], [-74.02, 19.44], [-73.64, 19.84], [-73.34, 20.07]];
-const CRUISE = [[-73.62, 20.18], [-73.84, 19.98], [-74.21, 19.61], [-74.6, 19.31], [-75.01, 19.17], [-75.59, 19.15], [-76.46, 19.21], [-78.5, 19.24], [-81.5, 19.62], [-83.5, 19.45], [-84.55, 19.95], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.86], [-78.5, 18.84], [-76.46, 18.84], [-75.83, 18.84], [-75.34, 18.77], [-75.01, 18.61], [-74.74, 18.34], [-74.46, 18.07], [-74.08, 17.89], [-73.73, 17.88]];
+const CRUISE = [[-73.62, 20.18], [-73.84, 19.98], [-74.21, 19.65], [-74.6, 19.48], [-75.2, 19.46], [-76.46, 19.50], [-78.5, 19.60], [-80.2, 19.90], [-81.5, 19.82], [-83.5, 19.62], [-84.55, 19.95], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.88], [-79.8, 19.06], [-78.5, 19.28], [-77.2, 19.26], [-75.83, 19.18], [-75.1, 18.95], [-74.6, 18.52], [-74.2, 18.12], [-73.73, 17.88]];
 // Where the ways touch Tortuga: landing under the turtle, leaving by its tail or its head.
 const UNDER = [-72.96, 19.97], TAIL = [-73.3, 20.17], HEAD = [-72.34, 20.36];
 const HOME = [[-76.3, 16.9], [-76.72, 17.4]];
@@ -49,9 +49,9 @@ const VIA = {
   "conn-spanish-town-virgin-gorda-to-rosa-capture-grounds": [[-65.4, 17.15], [-67.4, 16.55]],
   "conn-rosa-capture-grounds-to-castillo-blanco-grounds": [[-72.4, 15.95]],
   "conn-castillo-blanco-grounds-to-port-royal": HOME,
-  "conn-port-royal-to-big-cayemite": [[-76.5, 17.62]],
-  "conn-castillo-blanco-grounds-to-big-cayemite": [[-75.3, 18.35], [-74.55, 18.75]],
-  "conn-big-cayemite-to-tortuga": [[-73.6, 19], ...GULF],
+  "conn-port-royal-to-big-cayemite": [[-76.5, 17.62], [-74.55, 18.75], [-73.92, 18.60], [-73.80, 18.575]],
+  "conn-castillo-blanco-grounds-to-big-cayemite": [[-75.3, 18.35], [-74.55, 18.75], [-73.92, 18.60], [-73.80, 18.575]],
+  "conn-big-cayemite-to-tortuga": [[-73.66, 18.58], [-73.52, 18.68], [-73.6, 19], ...GULF],
   "conn-valentins-cave-to-cow-island": [[-71.96, 19.73], [-72.23, 19.92], HEAD, TAIL, ...CRUISE],
   "conn-cow-island-to-calm-off-cow-island": [[-73.78, 17.975]],
   "conn-calm-off-cow-island-to-port-royal": [[-75.34, 17.02], ...HOME],
@@ -117,18 +117,22 @@ const TRUE = { id: "pf-true-stories", tint: "#0c6672", ways: [
 function layers(sheet, spot, roads, say) {
   // Set the qualifications beside the journey, outside the numbered stops.
   // A dotted leader joins each note to its point without tracing a course.
-  const note = (id, key, x, y, minZoom = 1) => [
-    { points: [spot[id], [x, y]], width: 1.1, dash: [1, 3], minZoom },
-    { points: [[x - 8, y], [x + 8, y]], width: 1, label: say(key), minZoom },
-  ];
+  const note = (target, key, x, y, minZoom = 1) => {
+    const pt = Array.isArray(target) ? target : spot[target];
+    return [
+      { points: [pt, [x, y]], width: 1.3, dash: [2.2, 1.8], minZoom },
+      { points: [[x - 8, y], [x + 8, y]], width: 1, label: say(key), minZoom },
+    ];
+  };
   const route = (color, ways, sites, dash) => ({ kind: "route", color,
     lines: ways.map(points => ({ points, width: 1.9, ...(dash && { dash }) })),
     markers: sites.map(id => ({ at: spot[id], kind: "ring", r: 4.2 })) });
   const part = (name) => VIA["conn-" + name].map(ll => main.at(...ll));
+  const darienLabel = sheet.plate.layers.find(l => l.id === "darien-raids")?.label;
   const marks = {
     "chriss-passages": { kind: "annotation", lines: [
-      ...note("big-cayemite", "cayemite-channel", 1034, 474, 2.4),
-      ...note("miami", "miami-flight", 699, 84),
+      ...note(main.at(-73.75, 18.575), "cayemite-channel", 994, 522, 1),
+      ...note("miami-plane", "miami-flight", 796, 86, 1),
     ] },
     "fleet-rendezvous": { kind: "annotation", lines: note("curacao", "curacao-plan", 1156, 577) },
     "peru-crossing": route("#166978", [
@@ -143,20 +147,23 @@ function layers(sheet, spot, roads, say) {
     "western-cuba": route("#714727", [
       [spot["valentins-cave"], ...part("valentins-cave-to-cow-island"), spot["cow-island"]],
     ], ["valentins-cave", "cow-island"], [5, 3.5]),
-    "darien-raids": route("#643275", [
-      [spot["gulf-of-saint-blaise"], ...part("gulf-of-saint-blaise-to-portobelo"), spot.portobelo,
-        ...part("portobelo-to-santa-maria"), spot["santa-maria"]],
-    ], ["gulf-of-saint-blaise", "santa-maria"], [1.2, 2.3]),
+    "darien-raids": {
+      ...route("#643275", [
+        [spot["gulf-of-saint-blaise"], ...part("gulf-of-saint-blaise-to-portobelo"), spot.portobelo],
+        [spot.portobelo, ...part("portobelo-to-santa-maria"), spot["santa-maria"]],
+      ], ["gulf-of-saint-blaise", "santa-maria"], [1.2, 2.3]),
+    },
   };
+  marks["darien-raids"].lines.push(
+    { points: [spot["gulf-of-saint-blaise"], [842, 710]], width: 1.2, dash: [2.2, 1.8] },
+    { points: [[834, 710], [850, 710]], width: 1, label: darienLabel },
+  );
   marks["western-cuba"].lines[0].label = say("western-cuba");
   marks["peru-crossing"].lines[0].label = say("silver-route");
   return sheet.plate.layers.map(({ id, label, note }) => ({ id, label, note, defaultOn: false, ...marks[id] }));
 }
 
 function stopOf(g, stops, visit) {
-  // The last page is written in flight. Mark the destination after the break,
-  // leaving the parish, the flight path and any arrival out of the account.
-  if (visit.id === "chris/miami-flight") return g.byId.places.get("miami");
   const up = (id) => { for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) if (stops.has(p.id)) return p; };
   const at = up(visit.place_id);
   if (at) return at;
@@ -197,7 +204,8 @@ function buildLandMap(outBase) {
       if (rt.traveler_ids.includes("chris") && g.byId.places.get(v.place_id)?.within_id === "castillo-blanco") return [];
       const at = stopOf(g, stops, v);
       return at ? [{ at: at.id, id: v.id, place: at.name, label: v.label, locator: v.locator, note: v.note,
-        refs: bookSrc.refs(v.refs), ...(v.links && { links: v.links }) }] : [];
+        refs: bookSrc.refs(v.refs), ...(v.links && { links: v.links }),
+        ...(v.certainty && v.certainty !== "canonical" && { certainty: v.certainty }) }] : [];
     });
     visits.slice(1).forEach((v, i) => {
       const a = visits[i].at, b = v.at;

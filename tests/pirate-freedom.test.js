@@ -123,7 +123,7 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
   assert.equal(chris.major, true);
   assert.equal(chris.stops[0], "Havana");
   assert.ok(chris.stops.includes("Curaçao"), "the agreed rendezvous");
-  assert.equal(chris.stops.at(-1), "Miami");
+  assert.equal(chris.stops.at(-1), "Plane to Miami");
   assert.match(chris.visits.at(-1).locator, /p\. 312/);
   for (const stop of ["Veracruz", "Coruña", "Port Royal", "Tortuga", "San Domingo", "Cow Island", "Gulf of Saint Blaise", "Portobello",
     "Santa Maria", "Maracaibo", "Strait of Magellan", "Río Hato", "Puntarenas", "Managua", "Mexico City"]) {
@@ -149,9 +149,10 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
       assert.ok(fact, `${r.name}: ${v.id} is told`);
       if (fact.id === "chris/miami-flight") {
         assert.equal(fact.place_id, "miami-plane");
-        assert.equal(r.stops[i], "Miami");
+        assert.equal(r.stops[i], "Plane to Miami");
         assert.match(v.label, /plane to Miami/);
-        assert.ok(pf.passages.some(p => p.to === "Miami" && p.break), "the flight has no invented course");
+        assert.ok(pf.places.estimates["Plane to Miami"], "the airborne stop is estimated");
+        assert.ok(pf.passages.some(p => p.to === "Plane to Miami" && p.break), "the flight has no invented course");
         return;
       }
       const here = around(fact.place_id);
@@ -201,7 +202,8 @@ test("the chart distinguishes a rendezvous and a destination from confirmed arri
   const calls = pf.passages.filter(p => [p.from, p.to].includes("Curaçao"));
   assert.ok(calls.length && calls.every(p => p.break && !p.via), "no invented tracks to or from Curaçao");
   assert.equal(facts.byId.places.get("curacao").visited_in_text, false);
-  assert.equal(facts.byId.itineraries.get("pirate-freedom/chris").visits.find(v => v.id === "chris/curacao").certainty, "inferred");
+  assert.equal(routeOf(pf.id, "Chris").visits.find(v => v.id === "chris/curacao").certainty, "inferred");
+  assert.equal(routeOf(pf.id, "Capt. Burt").visits.find(v => v.id === "burt/curacao").certainty, "inferred");
 });
 
 test("Valentin is found dead between Tortuga and Portobello, and Ignacio was never there", () => {
