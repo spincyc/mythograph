@@ -211,13 +211,21 @@
             ctx.fillStyle = haloColor;
             ctx.fill();
           }
+        } else if (b.chosen && !b.approx) {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, unit * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = b.fill;
+          ctx.fill();
+          ctx.strokeStyle = haloColor;
+          ctx.lineWidth = 0.9 * unit;
+          ctx.stroke();
         } else {
           ctx.beginPath();
-          ctx.arc(b.x, b.y, unit * (b.chosen ? 2.4 : 3.1), 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, unit * 3.1, 0, Math.PI * 2);
           ctx.fillStyle = b.approx ? haloColor : b.fill;
           ctx.fill();
           ctx.strokeStyle = b.approx ? b.fill : haloColor;
-          ctx.lineWidth = (b.chosen ? 1.15 : 1.35) * unit;
+          ctx.lineWidth = 1.35 * unit;
           ctx.stroke();
         }
       }
@@ -225,14 +233,14 @@
       if ((b.chosen || isHover) && !b.isRingAnchored && !b.card && !c.timeline && !c.diagram) {
         const ringColor = isHover ? "#e09c2b" : c.dark ? "#ffffff" : b.activeColor;
         ctx.beginPath();
-        ctx.arc(b.x, b.y, unit * 10.5, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, unit * 12, 0, Math.PI * 2);
         ctx.strokeStyle = haloColor;
-        ctx.lineWidth = unit * 2.4;
-        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = unit * 2.2;
+        ctx.globalAlpha = 0.6;
         ctx.stroke();
         ctx.strokeStyle = ringColor;
-        ctx.lineWidth = unit * 1.5;
-        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = unit * 1.4;
+        ctx.globalAlpha = 0.92;
         ctx.stroke();
       }
 
