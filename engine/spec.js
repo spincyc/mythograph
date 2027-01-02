@@ -158,8 +158,9 @@ function book(source, at, title, places, chart, companion, overlays) {
     if (route.visits !== undefined) {
       entry.visits = list(route.visits, loc + ".visits", stops.length, stops.length).map((visit, j) => {
         const field = loc + ".visits[" + j + "]";
-        record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links", "told"]);
-        const { id, place, label, locator } = visit;
+        record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links", "told", "certainty"]);
+        const { id, place, label, locator, certainty } = visit;
+        if (certainty !== undefined) expect(["canonical", "inferred", "disputed", "false-belief"].includes(certainty), field + ".certainty", "unknown visit certainty " + certainty);
         // On a timeline a stop is an event, and the event tells what happened. The stop needs a
         // note only when the tour adds something to that.
         const note = chart === "timeline" ? visit.note ?? "" : visit.note;
@@ -177,7 +178,7 @@ function book(source, at, title, places, chart, companion, overlays) {
           expect(visitTargetPattern.test(string(link.hash, dest + ".hash")), dest, "expected a link to an event, an item or a visit");
           return link;
         });
-        return { id, place, label, locator, note, refs, links, ...(visit.told === undefined ? {} : { told: told(visit.told, field + ".told") }) };
+        return { id, place, label, locator, note, refs, links, ...(certainty === undefined ? {} : { certainty }), ...(visit.told === undefined ? {} : { told: told(visit.told, field + ".told") }) };
       });
     }
     if (route.aliases !== undefined) {

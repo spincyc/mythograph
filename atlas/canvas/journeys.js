@@ -171,15 +171,17 @@
         if (b.breakBefore) {
           ctx.beginPath();
           ctx.arc(b.x, b.y, unit * 6, 0, Math.PI * 2);
-          ctx.fillStyle = b.routeColors[0];
+          ctx.fillStyle = b.approx ? haloColor : b.routeColors[0];
           ctx.fill();
-          ctx.strokeStyle = haloColor;
+          if (b.approx) ctx.setLineDash([2.8 * unit, 1.8 * unit]);
+          ctx.strokeStyle = b.approx ? b.routeColors[0] : haloColor;
           ctx.lineWidth = 1.5 * unit;
           ctx.stroke();
+          ctx.setLineDash([]);
           ctx.font = `700 ${9 * unit}px Arial, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillStyle = haloColor;
+          ctx.fillStyle = b.approx ? b.routeColors[0] : haloColor;
           ctx.fillText("‖", b.x, b.y);
         } else if (b.isOrigin && !b.isDest) {
           ctx.beginPath();
@@ -196,15 +198,19 @@
         } else if (b.isDest) {
           ctx.beginPath();
           ctx.arc(b.x, b.y, unit * 4.8, 0, Math.PI * 2);
-          ctx.fillStyle = b.routeColors[0];
+          ctx.fillStyle = b.approx ? haloColor : b.routeColors[0];
           ctx.fill();
-          ctx.strokeStyle = haloColor;
+          if (b.approx) ctx.setLineDash([2.8 * unit, 1.8 * unit]);
+          ctx.strokeStyle = b.approx ? b.routeColors[0] : haloColor;
           ctx.lineWidth = 1.6 * unit;
           ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, unit * 1.7, 0, Math.PI * 2);
-          ctx.fillStyle = haloColor;
-          ctx.fill();
+          ctx.setLineDash([]);
+          if (!b.approx) {
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, unit * 1.7, 0, Math.PI * 2);
+            ctx.fillStyle = haloColor;
+            ctx.fill();
+          }
         } else {
           ctx.beginPath();
           ctx.arc(b.x, b.y, unit * 3.1, 0, Math.PI * 2);

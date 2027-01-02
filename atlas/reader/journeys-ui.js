@@ -690,7 +690,7 @@
       .join("");
 
     const renderStopBtn = (routeIdx, stopName, globalIdx, continued = false) => {
-      const approx = trips.estimated(MR.data, stopName);
+      const approx = trips.estimated(MR.data, stopName) || trips.uncertainVisit(MR.routes[routeIdx], globalIdx);
       const badgeText = multi ? trips.letter(names.indexOf(stopName)) : String(globalIdx + 1);
       const isSel = MR.activeRoute === routeIdx && MR.current === globalIdx && !continued;
       const interruption = !continued && trips.breakBefore(MR.data, MR.routes[routeIdx], globalIdx);

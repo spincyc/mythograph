@@ -142,3 +142,29 @@ test("absorbing a parent area on either side of a cut cannot bridge it", () => {
     assert.deepEqual(new Set([layout.legs[0].from, layout.legs[0].to]), new Set(["C", "D"]));
   }
 });
+
+test("inferred visits at a real place render with hollow dashed badges and break pins", () => {
+  const world = read([gap]);
+  const route = {
+    name: "First",
+    stops: ["A", "B"],
+    visits: [
+      { id: "first/start", place: "A", label: "Start", locator: "Ch. 1", note: "Confirmed.", refs: [0] },
+      { id: "first/plan", place: "B", label: "Planned meeting", locator: "Ch. 2", note: "Inferred.", refs: [0], certainty: "inferred" },
+    ],
+  };
+  const layout = trips.compute(world, [route], c, 1, { active: 1 });
+  const a = layout.badges.find(b => b.name === "A");
+  const b = layout.badges.find(b => b.name === "B");
+  assert.equal(a.approx, false);
+  assert.equal(b.approx, true);
+  assert.equal(b.breakBefore, true);
+  const svg = trips.overlay(world, [route], c, 1, 1, 0, trips.keys([route]), { box: map.world });
+  assert.match(svg.badges, /stroke-dasharray="[^"]+"[^>]*\/>.*>‖<\/text>/);
+  const canvas = { tracePoly() {} };
+  load("../atlas/canvas/journeys", { _AtlasCanvasInternals: canvas });
+  const dashes = [];
+  const ctx = new Proxy({}, { get: (_, method) => (...args) => { if (method === "setLineDash" && args[0].length) dashes.push(args[0]); } });
+  canvas.drawJourneysLayer(ctx, c, layout, 1, { displayOpts: { badges: true } });
+  assert.ok(dashes.length >= 2, "both the break pin and stop badge are dashed");
+});

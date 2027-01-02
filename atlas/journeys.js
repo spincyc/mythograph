@@ -28,6 +28,10 @@ const Journeys = ((map, labelsMod) => {
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
   const estimated = (data, name) =>
     !!data.geography.allEstimated || Object.hasOwn(data.places.estimates, name);
+  const uncertainVisit = (route, step) => {
+    const c = route?.visits?.[step]?.certainty;
+    return !!c && c !== "canonical";
+  };
   const color = (i, c, route) => {
     if (!route?.tint || c.ink) return c.routes[i % c.routes.length];
     if (!c.dark) return route.tint;
@@ -883,6 +887,7 @@ const Journeys = ((map, labelsMod) => {
         name,
         pos: basePos,
         approx: estimated(data, name),
+        confirmed: false,
         visits: [],
         routeSet: new Set(),
         isOrigin: false,
@@ -905,6 +910,7 @@ const Journeys = ((map, labelsMod) => {
         const info = visitMap.get(targetName);
         if (!info) continue;
         info.visits.push({ routeIdx: ri, stopIdx: si, route, stopName: name });
+        if (!uncertainVisit(route, si)) info.confirmed = true;
         if (breaksByRoute[ri][si]) info.breakBefore = true;
         info.routeSet.add(ri);
         if (absorbedChild && targetName === absorbedChild) info.absorbedAreas.add(name);
@@ -912,6 +918,9 @@ const Journeys = ((map, labelsMod) => {
         if (si === rLen - 1 && rLen > 1) info.isDest = true;
       }
     });
+    for (const info of visitMap.values()) {
+      if (info.visits.length && !info.confirmed) info.approx = true;
+    }
 
     // 4. Compute conflict-free badge positions with merged tagged static grid, precomputed sin/cos, zero-alloc scoring.
     const r = data.journeys.badgeRadius * unit;
@@ -1217,16 +1226,25 @@ const Journeys = ((map, labelsMod) => {
         }
       } else if (!b.isRingAnchored) {
         if (b.breakBefore) {
-          pins += circle(b.x, b.y, unit * 6, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(unit * 1.5)}"`) +
-            text("‖", b.x, b.y + 3 * unit, 9 * unit, `fill="${haloColor}"`);
+          if (b.approx) {
+            pins += circle(b.x, b.y, unit * 6, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(unit * 1.5)}" stroke-dasharray="${round(2.8 * unit)} ${round(1.8 * unit)}"`) +
+              text("‖", b.x, b.y + 3 * unit, 9 * unit, `fill="${b.routeColors[0]}"`);
+          } else {
+            pins += circle(b.x, b.y, unit * 6, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(unit * 1.5)}"`) +
+              text("‖", b.x, b.y + 3 * unit, 9 * unit, `fill="${haloColor}"`);
+          }
         } else if (b.isOrigin && !b.isDest) {
           pins +=
             circle(b.x, b.y, unit * 4.5, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}"`) +
             circle(b.x, b.y, unit * 1.8, `fill="${b.routeColors[0]}"`);
         } else if (b.isDest) {
-          pins +=
-            circle(b.x, b.y, unit * 4.8, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(1.6 * unit)}"`) +
-            circle(b.x, b.y, unit * 1.7, `fill="${haloColor}"`);
+          if (b.approx) {
+            pins += circle(b.x, b.y, unit * 4.8, `fill="${haloColor}" stroke="${b.routeColors[0]}" stroke-width="${round(1.6 * unit)}" stroke-dasharray="${round(2.8 * unit)} ${round(1.8 * unit)}"`);
+          } else {
+            pins +=
+              circle(b.x, b.y, unit * 4.8, `fill="${b.routeColors[0]}" stroke="${haloColor}" stroke-width="${round(1.6 * unit)}"`) +
+              circle(b.x, b.y, unit * 1.7, `fill="${haloColor}"`);
+          }
         } else {
           pins += circle(
             b.x,
@@ -1328,7 +1346,7 @@ const Journeys = ((map, labelsMod) => {
     routes.forEach((route, i) => {
       const explanations = [];
       const record = route.stops.map((name, step) => {
-        const est = estimated(data, name);
+        const est = estimated(data, name) || uncertainVisit(route, step);
         if (est) hasApprox = true;
         const idx = nameIndex.has(name) ? nameIndex.get(name) : -1;
         const label = (c.genealogy || c.timeline || c.diagram) && routes.length === 1 ? step + 1 : letter(idx >= 0 ? idx : 0);
@@ -1530,6 +1548,7 @@ const Journeys = ((map, labelsMod) => {
     deepened,
     onDisc,
     estimated,
+    uncertainVisit,
     isContainedIn,
     sheet,
     position,
