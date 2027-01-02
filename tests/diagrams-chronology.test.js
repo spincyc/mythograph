@@ -19,7 +19,7 @@ test("Each chronology and its links point to identifiable scenes, and the volume
       const events = g.events.filter((e) => e.books.includes(title));
       const names = new Set(events.map((e) => e.name));
       // A painted sheet may show scenes that no tour visits. Every stop of its tours is still one of them.
-      if (standard === 3) for (const r of routes) assert.deepEqual(r.stops.filter((s) => !names.has(s)), [], `${title}: ${r.name}`);
+      if (standard >= 3) for (const r of routes) assert.deepEqual(r.stops.filter((s) => !names.has(s)), [], `${title}: ${r.name}`);
       else assert.deepEqual(new Set(routes[0].stops), names, title);
     }
   }

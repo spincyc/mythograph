@@ -134,7 +134,7 @@ function expectedProjection(sheet, original) {
 // Charts redrawn since the review. The Black Company has every family in it and three more views.
 // Gormenghast has its office-holders and the people of Titus Alone. Coldfire upgraded from phase-space to board.
 // Painted sheets are later than all of these. One that was drawn again as a painting leaves the old lists.
-const painted = id => require(`../data/${id}/map.json`).standard === 3;
+const painted = id => require(`../data/${id}/map.json`).standard >= 3;
 const redrawn = {
   "gormenghast-genealogy": { nodes: 38 },
   "coldfire-phase": {
@@ -403,7 +403,7 @@ const visitsOf = world => require(`../data/${world}/map.json`).books
   .flatMap(file => require(`../data/${world}/${file}`).routes).flatMap(route => route.visits);
 const destinations = {
   "succession/10": { eventLocator: "Midnight Tides, Ch. 11 & 25" },
-  "bootstrap/6": { ...onSheet("pirate-freedom-timeline", "pf-gate-slip"), label: "The road is dirt, and Havana is a small wooden town" },
+  "bootstrap/6": { ...onSheet("pirate-freedom-timeline", "pf-gate-slip"), label: "The road is dirt, and Havana is a small wooden town", scope: `${geography("pirate-freedom-timeline").calendar} · Primary witness` },
   "bootstrap/8": { date: "Briah transit outside linear time", scope: `${geography("solar-cycle-timeline").calendar} · Primary witness`, eventLocator: "NS5 Ch. 1–14" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
@@ -1088,7 +1088,7 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const [file, ref] = (corrected[operand] ?? operand).split("#");
       return pointer(require(`../data/${r.sheet}/${file}`), ref);
     });
-    assert.ok(gazetteer[r.index][r.place] || require(`../data/${r.sheet}/map.json`).standard === 3 && gazetteer.estimates[r.place], r.id);
+    assert.ok(gazetteer[r.index][r.place] || require(`../data/${r.sheet}/map.json`).standard >= 3 && gazetteer.estimates[r.place], r.id);
     if (r.id === "firefall.must_be_co_located.1") {
       assert.deepEqual(stops, ["Earth", "Siri Keeton Return Drift"]);
       const siri = require("../data/firefall/ff-01.json").routes[1];

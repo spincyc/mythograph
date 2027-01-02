@@ -242,7 +242,7 @@ function buildGenealogy(outBase) {
   const { name, title, author, kind, category, tier } = sheet;
   const map = {
     version: 1, id: SHEET, standard: 4, tier, name, title, author, category, kind,
-    companion: sheet.companion, layout: "dense", preview: [14, 14, 1372, 932],
+    ...(sheet.companion ? { companion: sheet.companion } : {}), layout: "dense", preview: [14, 14, 1372, 932],
     geography: "geography.json", places: "places.json", passages: "passages.json", books: ["vol-01-pirate-freedom.json"],
   };
   const errors = faults({ id: SHEET, name, geography, places, books, passages: [], note: sheet.note });

@@ -65,15 +65,15 @@ test("journeys.sheet forwards chosen single-stop owners to labels so partial-sto
 });
 
 test("strict.js enforces sheet.canon_only and catches plain-kind story captions on base maps", () => {
-  const { worlds } = compile({ ids: ["pirate-freedom", "solar-cycle-timeline"], reliefTier: "none" });
-  const pf = structuredClone(worlds.find(w => w.id === "pirate-freedom"));
+  const { worlds } = compile({ ids: ["coldfire", "solar-cycle-timeline"], reliefTier: "none" });
+  const cf = structuredClone(worlds.find(w => w.id === "coldfire"));
   // Clean base map passes with zero Baked story findings
-  assert.deepEqual(review(pf).filter(f => f.kind === "Baked story on base map"), []);
+  assert.deepEqual(review(cf).filter(f => f.kind === "Baked story on base map"), []);
   // Adding a plain-kind story caption naming a route traveler triggers Baked story on base map
-  const traveler = pf.books[0].routes[0].name;
-  pf.places.titles[`${traveler} escapes across the harbor`] = [500, 450, 0, 14, "plain"];
+  const traveler = cf.books[0].routes[0].name;
+  cf.places.titles[`${traveler} escapes across the harbor`] = [500, 450, 0, 14, "plain"];
   assert.ok(
-    review(pf).some(f => f.level === "must" && f.kind === "Baked story on base map"),
+    review(cf).some(f => f.level === "must" && f.kind === "Baked story on base map"),
     "plain-kind narrative caption mentioning a traveler must be flagged",
   );
 

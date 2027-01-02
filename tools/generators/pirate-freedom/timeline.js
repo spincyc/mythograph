@@ -86,7 +86,7 @@ function buildSpec(group = loadSourceGroup(GROUP)) {
     seen.add(opening);
   }
   const built = timelineSheet(group, sheet, {
-    standard: 4, companion: sheet.companion, tier0, tier1, major: tier0, chapters,
+    standard: 4, ...(sheet.companion ? { companion: sheet.companion } : {}), tier0, tier1, major: tier0, chapters,
     names: sheet.wording.event_names,
     tints: {
       "modern-life": "#37614e", "voyages-fleet": "#235b6b",

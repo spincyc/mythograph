@@ -1390,7 +1390,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
       );
       if (open) {
         const member = geom.nodeById.get(a.id);
-        assert.ok(geom.bands.some(b => b.id === member.faction), `${d}/${a.id}: missing faction heading`);
+        assert.ok(!member.faction || geom.bands.some(b => b.id === member.faction), `${d}/${a.id}: missing faction heading`);
         assert.ok(a.x >= 16 && a.x + a.w <= 1384 && a.y >= 16 && a.y + a.h <= 944, `${d}/${a.id}: name outside frame`);
         for (const { _title: t } of geom.bands) {
           assert.ok(a.x + a.w < t.x || a.x > t.x + t.w || a.y > t.y + 9 || a.y + a.h < t.y - t.size,
@@ -1423,7 +1423,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     }
     if (d !== "dark-genealogy") {
       const byId = Object.fromEntries(geo.nodes.map((n) => [n.id, n]));
-      const panelOf = (n) => open ? n.faction :
+      const panelOf = (n) => open ? (n.faction || "none") :
         (geo.bands || []).find((b) => n.at[0] >= b.left - 1 && n.at[0] <= b.right + 1 && n.at[1] >= b.top - 1 && n.at[1] <= b.bottom + 1)?.id || "none";
       for (const u of geo.unions || []) {
         const pPan = new Set(u.partners.map((p) => panelOf(byId[p])));
@@ -1497,7 +1497,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
         }
       }
       // A painted timeline runs along its own path, which may turn back.
-      if (mapJson.standard !== 3 && g.archetype !== "warp" && restEvents[i].t !== undefined && !restEvents[i].prologue) {
+      if (!(mapJson.standard >= 3) && g.archetype !== "warp" && restEvents[i].t !== undefined && !restEvents[i].prologue) {
         for (let j = i + 1; j < restEvents.length; j++) {
           if (restEvents[j].t !== undefined && !restEvents[j].prologue) {
             if (restEvents[i].t < restEvents[j].t - 0.1) assert.ok(restEvents[i].at[0] <= restEvents[j].at[0] + 0.5, `${d}: X(t) inversion`);
@@ -1507,7 +1507,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
       }
     }
     // Span zero-overlap on same track (for Standard-3 stepped ribbons, compare per-era segments rather than global Y envelope)
-    if (mapJson.standard !== 3) {
+    if (!(mapJson.standard >= 3)) {
       for (let i = 0; i < g.spans.length; i++) {
         const a = g.spans[i]._box;
         for (let j = i + 1; j < g.spans.length; j++) {

@@ -255,7 +255,7 @@ function buildWhiteShip(out) {
   const errors=faults({id:SHEET,name:sheet.name,note:sheet.note,geography,places,passages,books});
   if (errors.length) throw Error(errors.join("\n"));
   const map={
-    version:1,standard:4,tier:sheet.tier,companion:sheet.companion,id:SHEET,name:sheet.name,title:sheet.title,author:sheet.author,
+    version:1,standard:4,tier:sheet.tier,...(sheet.companion?{companion:sheet.companion}:{}),id:SHEET,name:sheet.name,title:sheet.title,author:sheet.author,
     category:sheet.category,kind:sheet.kind,layout:"dense",preview:[14,14,1372,932],
     geography:"geography.json",places:"places.json",passages:"passages.json",books:["book-01.json"],
   };

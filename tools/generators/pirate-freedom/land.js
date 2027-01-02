@@ -281,7 +281,7 @@ function buildLandMap(outBase) {
       members: [...new Set(matched.map((m) => m.name))],
     });
   }
-  const map = { version: 1, standard: 4, tier: sheet.tier, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", companion: sheet.group, preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: ["pirate-freedom.json"] };
+  const map = { version: 1, standard: 4, tier: sheet.tier, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", ...(sheet.companion ? { companion: sheet.companion } : {}), preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: ["pirate-freedom.json"] };
   for (const [file, doc] of Object.entries({ map, geography, land, places, passages, "pirate-freedom": book })) writeText(path.join(dir, `${file}.json`), doc);
   writeStage(dir);
   return weigh(path.join(dir, "map.json"));

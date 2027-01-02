@@ -24,7 +24,7 @@ test("timeline lettering fits without losing milestones, links or names", () => 
     assert.deepEqual(geom.ribbons.map(r => r.label), (geo.ribbons || []).map(r => r.label), w.id);
     const problems = review(w).filter(f =>
       /^(Type |Small type|Bare ground|Plate too large)/.test(f.kind) &&
-      !(f.level === "look" && f.kind === "Type under 10 px on a laptop" && geo.standard === 3),
+      !(f.level === "look" && f.kind === "Type under 10 px on a laptop" && geo.standard >= 3),
     );
     assert.deepEqual(problems, [], w.id);
   }
