@@ -12,7 +12,7 @@ const ID = "pirate-freedom", RED = "#a3271f";
 
 // ---- the ways, as bends in degrees, by connection (for dynamic reader routes) ----
 const OUT = [[-76.49, 17.44], [-76.11, 17.34], [-75.64, 17.42], [-75.2, 17.73], [-74.9, 18.18], [-74.68, 18.63], [-74.41, 19.02], [-74.02, 19.44], [-73.64, 19.84], [-73.34, 20.07]];
-const CRUISE = [[-73.62, 20.18], [-73.84, 19.98], [-74.21, 19.65], [-74.6, 19.48], [-75.2, 19.46], [-76.46, 19.50], [-78.5, 19.65], [-80.2, 20.10], [-81.5, 20.15], [-83.5, 19.95], [-84.55, 20.10], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.88], [-79.8, 19.06], [-78.5, 19.28], [-77.2, 19.26], [-75.83, 19.18], [-75.1, 18.95], [-74.6, 18.52], [-74.2, 18.12], [-73.73, 17.88]];
+const CRUISE = [[-73.62, 20.18], [-73.84, 19.98], [-74.2, 19.90], [-74.6, 19.76], [-75.2, 19.74], [-76.46, 19.72], [-78.5, 19.65], [-80.2, 20.10], [-81.5, 20.15], [-83.5, 19.95], [-84.55, 20.10], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.88], [-79.8, 19.06], [-78.5, 19.22], [-77.2, 19.16], [-75.8, 19.00], [-75.2, 18.55], [-74.75, 18.18], [-74.3, 17.95], [-73.73, 17.88]];
 // Where the ways touch Tortuga: landing under the turtle, leaving by its tail or its head.
 const UNDER = [-72.96, 19.97], TAIL = [-73.3, 20.17], HEAD = [-72.34, 20.36];
 const HOME = [[-76.3, 16.9], [-76.72, 17.4]];
@@ -126,10 +126,11 @@ function layers(sheet, spot, roads, say) {
   };
   const route = (color, ways, sites, dash) => ({ kind: "route", color,
     lines: ways.map(points => ({ points, width: 1.9, ...(dash && { dash }) })),
-    markers: sites.map(id => ({ at: spot[id], kind: "ring", r: 4.2 })) });
+    markers: sites.map(id => ({ at: Array.isArray(id) ? id : spot[id], kind: "ring", r: 4.2 })) });
   const part = (name) => VIA["conn-" + name].map(ll => main.at(...ll));
   const darienLabel = sheet.plate.layers.find(l => l.id === "darien-raids")?.label;
   const peruLabel = sheet.plate.layers.find(l => l.id === "peru-crossing")?.label;
+  const buccaneerOffshore = main.at(-72.18, 19.95);
   const marks = {
     "chriss-passages": { kind: "annotation", lines: [
       ...note(main.at(-73.75, 18.575), "cayemite-channel", 952, 296, 1),
@@ -146,8 +147,8 @@ function layers(sheet, spot, roads, say) {
         spot.managua, ...part("managua-to-mexico-city"), ...roads[1].points],
     ], ["ambush-road", "mexico-city", "veracruz"], [8, 5]),
     "western-cuba": route("#714727", [
-      [spot["hispaniola-buccaneer-coast"], ...[HEAD, TAIL, ...CRUISE].map(ll => main.at(...ll)), spot["cow-island"]],
-    ], ["hispaniola-buccaneer-coast", "cow-island"], [5, 3.5]),
+      [buccaneerOffshore, ...[HEAD, TAIL, ...CRUISE].map(ll => main.at(...ll)), spot["cow-island"]],
+    ], [buccaneerOffshore, "cow-island"], [5, 3.5]),
     "darien-raids": {
       ...route("#643275", [
         [spot["gulf-of-saint-blaise"], ...part("gulf-of-saint-blaise-to-portobelo"), spot.portobelo],
@@ -156,8 +157,8 @@ function layers(sheet, spot, roads, say) {
     },
   };
   marks["peru-crossing"].lines.push(
-    { points: [main.at(-79.6, 9.28), [692, 696]], width: 1.2, dash: [2.2, 1.8] },
-    { points: [[684, 696], [700, 696]], width: 1, label: peruLabel },
+    { points: [spot["panama-city"], [818, 846]], width: 1.2, dash: [2.2, 1.8] },
+    { points: [[810, 846], [826, 846]], width: 1, label: peruLabel },
   );
   marks["darien-raids"].lines.push(
     { points: [spot["gulf-of-saint-blaise"], [842, 710]], width: 1.2, dash: [2.2, 1.8] },
