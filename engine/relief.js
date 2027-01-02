@@ -103,12 +103,19 @@ function computeKey(input, size) {
   return sha256(JSON.stringify(tuple));
 }
 
+function measuredGroup(target) {
+  if (target?.companion !== undefined) return target.companion;
+  const reg = readManifest(path.join(root, "sources/registry.json"));
+  const found = reg && Object.entries(reg.groups || {}).find(([, g]) => Array.isArray(g.sheets) && g.sheets.includes(target?.id));
+  return found?.[0];
+}
+
 // Only the wash is a raster. The geography carries the same projection
 // as the coast, without shipping the height model in every reader.
 function measuredInput(target, options) {
   const spec = target?.geography?.measuredRelief;
   if (!spec || !Object.values(target.styles || {}).some(s => s.usesRelief)) return null;
-  const group = target.companion;
+  const group = measuredGroup(target);
   for (const slug of [group, spec.base])
     if (typeof slug !== "string" || !/^[a-z][a-z0-9-]*$/.test(slug)) throw Error("Invalid measured relief source");
   const base = readManifest(path.join(root, "tools/generators", group, "base", spec.base + ".json"));

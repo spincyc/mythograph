@@ -7,7 +7,7 @@ const { parseArgs } = require("node:util");
 const { compile } = require("../engine/spec");
 const { printFontsCSS, attachRelief } = require("../engine/assets");
 const { printLayout, printDepth } = require("../engine/print-layout");
-const { loadSheetSource } = require("./kit/source");
+const { groupOfSheet, loadSheetSource } = require("./kit/source");
 const { strokes } = require("./review/geometry");
 const { plate, world, esc } = require("../atlas/cartography");
 const { palette, visible } = require("../atlas/render/engraving");
@@ -232,7 +232,7 @@ function print(args) {
   if (positionals.length !== 1 || !/^[a-z][a-z0-9-]*$/.test(id)) throw Error(usage);
   const spec = path.join(__dirname, "..", "data", id, "map.json");
   const [data] = compile({ spec, reliefTier: "none" }).worlds;
-  const page = compose(data, loadSheetSource(data.companion, id), values);
+  const page = compose(data, loadSheetSource(groupOfSheet(id, data), id), values);
   fs.mkdirSync(values.out, { recursive: true });
   const dest = path.join(values.out, page.name);
   const job = spawnSync(process.env.PYTHON || "python3", ["-B", path.join(__dirname, "print.py"), dest],

@@ -5,7 +5,7 @@ const { fontsCSS } = require("../engine/assets");
 const { loadEngine } = require("../engine/config");
 const { printLayout, printDepth } = require("../engine/print-layout");
 const { compile } = require("../engine/spec");
-const { loadSheetSource } = require("../tools/kit/source");
+const { groupOfSheet, loadSheetSource } = require("../tools/kit/source");
 const { compose } = require("../tools/print");
 
 const depth = [1, 2.4, 6].map(from => ({ from }));
@@ -92,7 +92,7 @@ function islandSheet(name) {
 
 function printedSheet(id) {
   const [world] = compile({ spec: path.join(__dirname, "..", "data", id, "map.json") }).worlds;
-  return [world, loadSheetSource(world.companion, id)];
+  return [world, loadSheetSource(groupOfSheet(id, world), id)];
 }
 
 test("only the print adds an upright text face, also available for measures in the drawing", () => {

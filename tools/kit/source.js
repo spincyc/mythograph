@@ -1134,6 +1134,13 @@ function buildSourceIndex(groupData, citeIds = [], options = {}) {
   return { list, refs, index, add };
 }
 
+function groupOfSheet(sheetId, world, options = {}) {
+  if (world?.companion) return world.companion;
+  const registry = loadRegistry(options);
+  const found = Object.entries(registry.groups || {}).find(([, g]) => Array.isArray(g.sheets) && g.sheets.includes(sheetId));
+  return found?.[0];
+}
+
 function loadSheetSource(groupOrData, sheetId, options = {}) {
   const groupData = typeof groupOrData === "string"
     ? loadSourceGroup(groupOrData, options)
@@ -1185,6 +1192,7 @@ module.exports = {
   validateNonVisualTree,
   loadRegistry,
   loadSourceGroup,
+  groupOfSheet,
   loadSheetSource,
   resolveCitations,
   buildSourceIndex,
