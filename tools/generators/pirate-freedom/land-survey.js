@@ -48,8 +48,9 @@ const line = (points, close = false, tolerance = 0) => {
   return d && close ? d + "Z" : d;
 };
 const circle = (x, y, r) => {
-  const a = round(x - r), b = round(x + r);
-  return "M" + a + " " + round(y) + "A" + r + " " + r + " 0 1 0 " + b + " " + round(y) + "A" + r + " " + r + " 0 1 0 " + a + " " + round(y) + "Z";
+  const fmt = r < 1 ? (v => Math.round(v * 100) / 100) : round;
+  const a = fmt(x - r), b = fmt(x + r), cy = fmt(y), rr = fmt(r);
+  return "M" + a + " " + cy + "A" + rr + " " + rr + " 0 1 0 " + b + " " + cy + "A" + rr + " " + rr + " 0 1 0 " + a + " " + cy + "Z";
 };
 const rect = (a, b, c, d) => line([[a, b], [c, b], [c, d], [a, d]], true);
 const path = (rows, role, d, stroke, sw, opts = {}) => {
@@ -219,7 +220,7 @@ function letter(place, g, say, mask) {
     ["veracruz", 218, 370, 16, 1, "port", "start"],
     ["mexico-city", 99, 350, 14.5, 1, "port", "middle", true],
     ["gulf-of-campeche", 322, 354, 14.7, 1, "sea"],
-    ["miami", 761, 146, 6.6, 2.4, "port", "start"],
+    ["miami", 756, 148, 6.4, 2.4, "port", "start"],
     ["honduras-coast", 605, 481, 14.8, 1, "area"],
     ["pearl-islands", 688, 586, 14.5, 1, "isle", "start"],
     ["managua", 500, 625, 7, 2.4, "port", "end", true],
@@ -238,18 +239,19 @@ function letter(place, g, say, mask) {
     ["valentins-cave", 1126, 368, 14.9, 1, "hint", "start"],
     ["valentin-forest", 1047, 319, 6.8, 2.4, "hint", "start"],
     ["hispaniola-buccaneer-coast", 1054, 345, 3.5, 6, "hint", "start"],
-    ["big-cayemite", 954, 395, 3.5, 6, "isle", "end"],
+    ["big-cayemite", 951, 396, 5.4, 2.4, "isle", "end"],
     ["gulf-of-gonave", 958, 382, 3.1, 6, "sea", "end"],
     ["cow-island", 967, 470, 14.6, 1, "isle", "end"],
     ["san-domingo", 1098, 465, 15, 1, "port", "start"],
     ["fat-virgin-island", 1335, 341, 14.6, 1, "isle", "end"],
     ["spanish-town-vg", 1302, 428, 6.8, 2.4, "port", "start"],
-    ["vanderhorsts-plantation", 1298, 405, 3.1, 6, "hint", "start"],
-    ["curacao", 1156, 615, 14.5, 1, "isle", "start"],
+    ["vanderhorsts-plantation", 1300, 412, 3.1, 6, "hint", "start"],
+    ["curacao", 1154, 624, 14.5, 1, "isle", "start"],
     ["gulf-of-venezuela", 1054, 658, 5.7, 2.4, "sea"],
     ["pigeon-island-fort", 1058, 674, 3, 6, "hint", "start", true],
-    ["maracaibo", 1014, 677, 14.9, 1, "port", "end", true],
-    ["gibraltar", 1071, 750, 6.9, 2.4, "port", "start", true],
+    ["maracaibo-landing", 1025, 665, 5.2, 2.4, "hint", "end", true],
+    ["maracaibo", 1014, 706, 14.9, 1, "port", "end", true],
+    ["gibraltar", 1036, 753, 6.2, 2.4, "hint", "end", true],
     ["coruna", 254, 645, 12.4, 1, "port", "end"],
     ["callao", 156, 772, 12, 1, "port", "end"],
     ["strait-of-magellan", 179, 819, 12.5, 1, "isle", "end"],
@@ -276,7 +278,12 @@ function letter(place, g, say, mask) {
     "honduras-coast": [[617, 468], [610, 478]],
     "gulf-of-campeche": [[320, 366], [320, 369]],
     "strait-of-magellan": [[172, 825], [180, 832]],
-    "spanish-town-vg": [[1300, 437], [1298, 432]],
+    "fat-virgin-island": [null, [1272, 392, "end"]],
+    "spanish-town-vg": [[1300, 437], [1275, 428, "end"]],
+    "curacao": [null, [1143, 620]],
+    "maracaibo-landing": [null, [1029, 676, "end", 3.2]],
+    "maracaibo": [[1028, 702], [1030, 697]],
+    "gibraltar": [null, [1038, 750, "end", 3.6]],
     "santa-maria": [[867, 798], [854, 791]],
   };
   for (const [id, sx, sy, initial, first, kind, align = "middle", onLand = false] of labels) {
@@ -285,21 +292,28 @@ function letter(place, g, say, mask) {
       if (minZoom < first) continue;
       const opts = { minZoom, ...(minZoom < 6 && { maxZoom: minZoom === 1 ? 2.4 : 6 }) };
       const pen = kind === "hint" ? "rust" : "ink";
-      const size = first === minZoom ? initial : minZoom === 2.4 ? 8.2 : 4.2;
       const pull = first === minZoom ? 1 : minZoom === 2.4 ? 0.72 : first === 2.4 ? 0.72 : 0.51;
-      const [x, y, anchor = align] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
+      const [x, y, anchor = align, customSize] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
         [px + pull * (sx - px), py + pull * (sy - py)];
+      const size = customSize ?? (first === minZoom ? initial : minZoom === 2.4 ? 8.2 : 4.2);
+      const tight = minZoom === 6 && (id === "vanderhorsts-plantation" || id === "spanish-town-vg");
+      const r = (kind === "port" ? 2.36 : 4.3) / minZoom * (tight ? 0.5 : 1);
       if (anchor !== "middle" || kind === "port" || kind === "hint") {
         const endX = x + ({ start: -3, end: 3, middle: 0 }[anchor]) / Math.sqrt(minZoom);
         const endY = anchor === "middle" ? (y > py ? y - size : y + size * 0.24) : y - size * 0.28;
-        if (dist([px, py], [endX, endY]) > 6 / minZoom)
-          path(marks, "leader", line([[px, py], [endX, endY]]), pen, 0.58 / Math.sqrt(minZoom), opts);
+        const gap = dist([px, py], [endX, endY]);
+        if (gap > 6 / minZoom) {
+          const inset = kind === "hint" ? r / gap : 0;
+          const startPt = [px + (endX - px) * inset, py + (endY - py) * inset];
+          path(marks, "leader", line([startPt, [endX, endY]]), pen, 0.58 / Math.sqrt(minZoom), opts);
+        }
         mask.plot([[px, py], [endX, endY]]);
       }
       if (kind === "port" || kind === "hint") {
-        const r = (kind === "port" ? 2.36 : 4.3) / minZoom;
-        path(marks, "place", circle(px, py, round(r)), pen, 0.92 / Math.sqrt(minZoom),
-          { ...opts, ...(kind === "port" ? { fill: pen } : { dash: [2.3 / minZoom, 1.7 / minZoom] }) });
+        const sw = (tight ? 0.6 : 0.92) / Math.sqrt(minZoom);
+        const dash = tight ? [1.2 / minZoom, 0.9 / minZoom] : [2.3 / minZoom, 1.7 / minZoom];
+        path(marks, "place", circle(px, py, tight ? Math.round(r * 100) / 100 : round(r)), pen, sw,
+          { ...opts, ...(kind === "port" ? { fill: pen } : { dash }) });
       }
       text(names, "place", value, x, y, size, { ...opts, place: id, anchor, onLand, fill: pen,
         ...(kind === "sea" ? sea : {}), ...(kind === "port" ? { weight: 600 } : {}) });

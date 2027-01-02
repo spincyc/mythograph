@@ -122,10 +122,11 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
   assert.equal(chris.name, "Chris", "the map leads with Chris");
   assert.equal(chris.major, true);
   assert.equal(chris.stops[0], "Havana");
+  assert.ok(chris.stops.includes("Curaçao"), "the agreed rendezvous");
   assert.equal(chris.stops.at(-1), "Miami");
   assert.match(chris.visits.at(-1).locator, /p\. 312/);
   for (const stop of ["Veracruz", "Coruña", "Port Royal", "Tortuga", "San Domingo", "Cow Island", "Gulf of Saint Blaise", "Portobello",
-    "Santa Maria", "Curaçao", "Maracaibo", "Strait of Magellan", "Río Hato", "Puntarenas", "Managua", "Mexico City"]) {
+    "Santa Maria", "Maracaibo", "Strait of Magellan", "Río Hato", "Puntarenas", "Managua", "Mexico City"]) {
     assert.ok(chris.stops.includes(stop), `Chris comes to ${stop}`);
   }
   // Every journey but the tour of true history has one traveller, and every stop is where the sources put
@@ -160,6 +161,47 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
       assert.ok(here.some(p => p.name === r.stops[i]), `${r.name}: ${v.id} happens at ${r.stops[i]}`);
     });
   }
+});
+
+test("Chris walks in from the shore, then sails out with Hoodahs", () => {
+  const { distToSegSqVal } = require("../atlas/render/base");
+  const pf = worldOf("pirate-freedom");
+  const chris = routeOf(pf.id, "Chris");
+  const landing = chris.visits.findIndex(v => v.id === "chris/gulf-by-night");
+  const shore = "The muddy shore", gulf = "Gulf of Venezuela";
+  assert.deepEqual(chris.stops.slice(landing, landing + 4), [shore, "Maracaibo", gulf, "Gibraltar"]);
+  for (const name of [shore, "Gibraltar"]) {
+    const [x, y] = pf.places.estimates[name];
+    assert.ok(pf.land.coast.some(ring => ring.some((p, i) => {
+      const q = ring[(i + 1) % ring.length];
+      return distToSegSqVal(x, y, p[0], p[1], q[0], q[1]) < 0.1 ** 2;
+    })), name + " lies at the water’s edge");
+  }
+  const [x, y] = pf.places.estimates[shore], [a, b] = pf.places.settlements.Maracaibo;
+  assert.ok(Math.hypot(x - a, y - b) < 10, "Chris can see the city lights");
+  const leg = (from, to) => pf.passages.find(p => p.from === from && p.to === to);
+  assert.ok(leg(chris.stops[landing - 1], shore).break);
+  assert.equal(leg(shore, "Maracaibo").mode, "land");
+  assert.equal(leg("Maracaibo", gulf).mode, "sea");
+  assert.equal(leg("Gibraltar", gulf).mode, "sea");
+  assert.equal(leg(chris.stops[landing + 4], "Gibraltar").mode, "sea");
+});
+
+test("the chart distinguishes a rendezvous and a destination from confirmed arrivals", () => {
+  const pf = worldOf("pirate-freedom");
+  const lettering = pf.geography.engraving.map(row => row.text).join(" ");
+  assert.doesNotMatch(lettering, /Proposed rendezvous|Still in flight/, "journey qualifiers stay off the resting base");
+  const byId = Object.fromEntries(pf.geography.overlays.map(o => [o.id, o]));
+  for (const [id, want] of [["fleet-rendezvous", /Proposed rendezvous/], ["chriss-passages", /Still in flight/]]) {
+    assert.equal(byId[id].defaultOn, false, `${id} is off at rest`);
+    assert.match(byId[id].lines.map(l => l.label).join(" "), want);
+  }
+  assert.deepEqual(routeOf(pf.id, "Chris").layer_ids, ["chriss-passages", "fleet-rendezvous"]);
+  assert.deepEqual(routeOf(pf.id, "Capt. Burt").layer_ids, ["fleet-rendezvous"]);
+  const calls = pf.passages.filter(p => [p.from, p.to].includes("Curaçao"));
+  assert.ok(calls.length && calls.every(p => p.break && !p.via), "no invented tracks to or from Curaçao");
+  assert.equal(facts.byId.places.get("curacao").visited_in_text, false);
+  assert.equal(facts.byId.itineraries.get("pirate-freedom/chris").visits.find(v => v.id === "chris/curacao").certainty, "inferred");
 });
 
 test("Valentin is found dead between Tortuga and Portobello, and Ignacio was never there", () => {

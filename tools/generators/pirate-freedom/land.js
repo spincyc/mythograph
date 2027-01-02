@@ -20,8 +20,6 @@ const PEARLS = [[-77.7, 17.1], [-80.6, 14.75]];
 const COAST = [[-82.61, 11.31], [-81.21, 10.49], [-79.97, 10.21], [-79.26, 10.17], [-78.9, 10.07], [-78.71, 9.86]];
 const UP = [[-78.71, 9.68], [-78.69, 9.92], [-78.69, 10.31], [-78.95, 10.75], [-79.95, 11.55], [-81.2, 12.75], [-82, 14.2], [-82.64, 15.49], [-83.95, 16.57], [-85.19, 17.78], [-85.95, 19.3], [-85.95, 21.2], [-86.6, 22.2], [-88.5, 22.42], [-90.6, 21.68], [-92.5, 20.2]];
 const DOWN = [[-93, 19.2], [-92.65, 19.4], [-91.5, 20.45], [-89.6, 21.65], [-87.5, 21.95], [-86.45, 21.3], [-86.35, 19.6], [-85.85, 17.95], [-85.05, 16.81]];
-const AWAY = [[-83.18, 15.24], [-82.48, 14.2], [-82.45, 13], [-81.9, 12.05]];
-const EAST = [[-80.6, 11.65], [-78.6, 11.6], [-75.6, 12], [-73.2, 12.85]];
 const ROUND = [[-70.4, 20.26], [-69.17, 20.39], [-68.04, 20.05], [-67.41, 19.26], [-67.52, 18.36], [-68.56, 17.86]];
 const OVERLAND = [[-79.18, 9.4], [-78.55, 9.31], [-77.95, 9.07], [-77.67, 8.68]];
 
@@ -29,7 +27,6 @@ const OVERLAND = [[-79.18, 9.4], [-78.55, 9.31], [-77.95, 9.07], [-77.67, 8.68]]
 const ENTRANCE = [[-71.58, 10.63], [-71.56, 10.71], [-71.61, 10.8]];
 const STRAIT = [[-71.54, 10.93], [-71.49, 11.07], [-71.22, 11.32]];
 const DEEP = [[-70.86, 11.73], [-70.83, 12.16], [-71.05, 12.49]];
-const EASTERN_CHANNEL = [[-69.03, 11.95], [-69.45, 12.19], [-69.91, 12.33], [-70.46, 12.29], [-70.75, 12.03]];
 const LAKE = [[-71.52, 10.42], [-71.46, 9.84], [-71.28, 9.47], [-71.15, 9.33]];
 const CAPE = [[-80.2, 10.8], [-82, 12.4], [-82.5, 14.8], [-83, 15.68], [-83.85, 15.97]];
 const GULF = [[-73.69, 19.46], [-73.64, 19.91], UNDER];
@@ -69,13 +66,10 @@ const VIA = {
   "conn-gulf-of-saint-blaise-to-saint-blaise-islands": [],
   "conn-saint-blaise-islands-to-gulf-of-campeche": UP,
   "conn-gulf-of-campeche-to-honduras-coast": DOWN,
-  "conn-honduras-coast-to-gulf-of-venezuela": [[-84.04, 15.99], ...AWAY, ...EAST, [-71.75, 12.75], ...DEEP.toReversed()],
   "conn-santa-maria-to-maracaibo": [...ENTRANCE, ...STRAIT],
   "conn-gibraltar-to-port-royal": [...LAKE.toReversed(), ...ENTRANCE, ...STRAIT],
   "conn-pigeon-island-fort-to-gibraltar": [...ENTRANCE.toReversed(), ...LAKE],
-  "conn-curacao-to-pigeon-island-fort": [...EASTERN_CHANNEL, ...STRAIT.toReversed()],
   "conn-pigeon-island-fort-to-maracaibo": ENTRANCE.toReversed(),
-  "conn-curacao-to-maracaibo": [...EASTERN_CHANNEL, ...STRAIT.toReversed(), ...ENTRANCE.toReversed()],
   "conn-maracaibo-to-port-royal": [...ENTRANCE, ...STRAIT, ...DEEP, [-71.5, 12.95], [-73.2, 14.5], [-74.9, 15.75], [-75.9, 16.6], ...HOME],
   "conn-rio-hato-to-ambush-road": [],
   "conn-rio-hato-to-puntarenas": [[-81.1, 8.42], [-82.8, 8.72], [-83.7, 9.35], [-84.4, 9.75], [-84.59, 9.96], [-84.78, 9.98]],
@@ -92,7 +86,6 @@ const VIA = {
   "conn-saint-blaise-islands-to-honduras-coast": CAPE,
   "conn-gulf-of-saint-blaise-to-honduras-coast": [[-78.95, 9.65], ...CAPE],
   "conn-honduras-coast-to-pigeon-island-fort": [[-82.4, 15.2], [-81.2, 13], [-78.6, 11.95], [-75.6, 12.05], [-73, 12.95], [-71.4, 12.72], [-70.95, 12.1]],
-  "conn-honduras-coast-to-curacao": [[-83.9, 15.97], [-82.4, 15.2], [-81.5, 13], [-78.6, 11.95], [-75.6, 12.05], [-72.6, 12.85], [-70, 12.75], [-69, 12.55], [-68.87, 12.3]],
   "conn-marooning-beach-to-rosa-capture-grounds": [[-71.4, 20.15], [-70.1, 20.15], [-68.4, 19.2], [-68.1, 17.6]],
   "conn-rosa-capture-grounds-to-pearl-islands": [[-72.4, 16], [-75.6, 16.1], [-77.3, 15.85], [-79.3, 14.9], [-81.9, 13.35]],
   "conn-rosa-capture-grounds-to-cow-island": [[-71.6, 16.7]],
@@ -122,11 +115,22 @@ const TRUE = { id: "pf-true-stories", tint: "#0c6672", ways: [
 // The two accounts of the treasure roads share Panama. A gap in scale
 // separates the Callao run on the globe from its overland continuation.
 function layers(sheet, spot, roads, say) {
+  // Set the qualifications beside the journey, outside the numbered stops.
+  // A dotted leader joins each note to its point without tracing a course.
+  const note = (id, key, x, y, minZoom = 1) => [
+    { points: [spot[id], [x, y]], width: 1.1, dash: [1, 3], minZoom },
+    { points: [[x - 8, y], [x + 8, y]], width: 1, label: say(key), minZoom },
+  ];
   const route = (color, ways, sites, dash) => ({ kind: "route", color,
     lines: ways.map(points => ({ points, width: 1.9, ...(dash && { dash }) })),
     markers: sites.map(id => ({ at: spot[id], kind: "ring", r: 4.2 })) });
   const part = (name) => VIA["conn-" + name].map(ll => main.at(...ll));
   const marks = {
+    "chriss-passages": { kind: "annotation", lines: [
+      ...note("big-cayemite", "cayemite-channel", 1034, 474, 2.4),
+      ...note("miami", "miami-flight", 699, 84),
+    ] },
+    "fleet-rendezvous": { kind: "annotation", lines: note("curacao", "curacao-plan", 1156, 577) },
     "peru-crossing": route("#166978", [
       [spot.callao, ...[[-81.55, -8], [-82.3, -4], [-81.78, 1], [-80, 5], [-79.32, 7.1], [-79.52, 8.98]].map(ll => globe.at(...ll))],
       roads[0].points,
@@ -202,6 +206,8 @@ function buildLandMap(outBase) {
       if (!way) missing.push(`${rt.name}: ${a} to ${b}`); else used.add(way.id);
     });
     const built = { name: rt.name, ...(rt.major && { major: true }), ...(TINT[rt.traveler_ids[0]] && { tint: TINT[rt.traveler_ids[0]] }), ...(rt.time && { time: rt.time }), note: rt.note, stops: visits.map((v) => v.place), refs: [...new Set(visits.flatMap((v) => v.refs))], visits: visits.map(({ at, ...v }) => v) };
+    if (rt.traveler_ids.includes("chris")) built.layer_ids = ["chriss-passages", "fleet-rendezvous"];
+    else if (rt.traveler_ids.includes("burt")) built.layer_ids = ["fleet-rendezvous"];
     soloByItId.set(rt.id, built);
     return built;
   });
@@ -248,6 +254,7 @@ function buildLandMap(outBase) {
       ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
       note: cg.note,
       stops: lead.stops,
+      layer_ids: lead.layer_ids,
       refs: [...new Set(matched.flatMap((m) => m.refs))],
       members: [...new Set(matched.map((m) => m.name))],
     });

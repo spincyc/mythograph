@@ -414,7 +414,7 @@
       "theater_id": "caribbean-main",
       "kind": "island",
       "estimated": false,
-      "visited_in_text": true,
+      "visited_in_text": false,
       "major": false,
       "real_geo": {
         "lat": 12.1696,
@@ -423,7 +423,7 @@
       },
       "spatial_clues": "About as near the Gulf of Venezuela as the pirates care to go before they are ready.",
       "material_and_architectural_description": "A Dutch island.",
-      "note": "Burt’s ships meet here before the attack on Maracaibo, while Harker takes Chris into the Gulf.",
+      "note": "Gosling promises to meet the fleet here after recruiting in Jamaica. Harker takes Chris into the Gulf ahead of the others.",
       "locator": "Ch. 28, p. 266; Glossary, p. 315",
       "refs": [
         "pf-ch28",
@@ -564,26 +564,44 @@
       ]
     },
     {
+      "id": "maracaibo-landing",
+      "name": "The muddy shore",
+      "kind": "landmark",
+      "theater_id": "caribbean-main",
+      "estimated": true,
+      "visited_in_text": true,
+      "spatial_clues": "Close enough for Chris to see the lights of Maracaibo and walk into town. He gives no direction or distance.",
+      "material_and_architectural_description": "The mud comes up to his ankles.",
+      "note": "Harker leaves Chris here after dark. Chris keeps out of sight on the walk into Maracaibo. By midmorning he is looking for an inn near the water.",
+      "locator": "Ch. 28, pp. 266–267",
+      "refs": [
+        "pf-ch28"
+      ],
+      "within_id": "gulf-of-venezuela"
+    },
+    {
       "id": "gibraltar",
       "name": "Gibraltar",
       "theater_id": "caribbean-main",
       "kind": "port",
-      "estimated": false,
+      "estimated": true,
       "visited_in_text": true,
       "major": false,
       "real_geo": {
-        "lat": 9.2167,
-        "lon": -71.0667,
-        "basis": "Southern Lake Maracaibo port in Venezuela"
+        "lat": 9.2713,
+        "lon": -71.1347,
+        "basis": "San Antonio de Gibraltar, the town in the historical gazetteer for 1592–1751. The exact landing on the lake is unknown."
       },
       "spatial_clues": "On the eastern shore of Lake Maracaibo, toward the south end.",
       "material_and_architectural_description": "A little Spanish town.",
-      "note": "Chris and Hoodahs stop here for wine and food on their fishing trip. The seller makes Hoodahs eat outside. That is all that happens here.",
+      "note": "Chris and Hoodahs stop for wine and food on their fishing trip. Chris talks fishing with two men. The seller makes Hoodahs eat outside and predicts he will run away. Hoodahs stays.",
       "locator": "Ch. 29, p. 273; Glossary, p. 315",
       "refs": [
         "pf-ch29",
         "pf-ch30",
-        "pf-glossary"
+        "pf-glossary",
+        "pf-res-gibraltar",
+        "pf-res-gibraltar-port"
       ]
     },
     {
@@ -4005,7 +4023,12 @@
       "from_id": "curacao",
       "to_id": "pigeon-island-fort",
       "mode": "sea",
-      "directed": false
+      "directed": false,
+      "break": "The fleet agrees to meet at Curaçao. Chris leaves the place of the meeting uncertain.",
+      "refs": [
+        "pf-ch28",
+        "pf-ch30"
+      ]
     },
     {
       "id": "conn-pigeon-island-fort-to-maracaibo",
@@ -4252,7 +4275,13 @@
       "from_id": "curacao",
       "to_id": "maracaibo",
       "mode": "sea",
-      "directed": false
+      "directed": false,
+      "break": "The fleet agrees to meet at Curaçao. Chris leaves the place of the meeting uncertain.",
+      "refs": [
+        "pf-ch28",
+        "pf-ch29",
+        "pf-ch30"
+      ]
     },
     {
       "id": "conn-portobelo-to-maracaibo",
@@ -4558,11 +4587,32 @@
       "directed": true
     },
     {
-      "id": "conn-honduras-coast-to-gulf-of-venezuela",
+      "id": "conn-honduras-coast-to-maracaibo-landing",
       "from_id": "honduras-coast",
-      "to_id": "gulf-of-venezuela",
+      "to_id": "maracaibo-landing",
       "mode": "sea",
-      "directed": true
+      "directed": true,
+      "note": "Chris goes on board Harker’s sloop. They sail into the Gulf in the evening.",
+      "locator": "Ch. 28, p. 266",
+      "refs": [
+        "pf-ch28"
+      ],
+      "break": "Chris changes ships. He leaves the approach to the landing undescribed."
+    },
+    {
+      "id": "conn-maracaibo-landing-to-maracaibo",
+      "from_id": "maracaibo-landing",
+      "to_id": "maracaibo",
+      "mode": "land",
+      "directed": true,
+      "traveler_ids": [
+        "chris"
+      ],
+      "note": "Chris walks into Maracaibo under cover.",
+      "locator": "Ch. 28, p. 267",
+      "refs": [
+        "pf-ch28"
+      ]
     },
     {
       "id": "conn-pearl-islands-to-strait-of-magellan",
@@ -4782,7 +4832,13 @@
       "from_id": "honduras-coast",
       "to_id": "curacao",
       "mode": "sea",
-      "directed": true
+      "directed": true,
+      "break": "The fleet agrees to meet at Curaçao. Chris leaves the place of the meeting uncertain.",
+      "refs": [
+        "pf-ch27",
+        "pf-ch28",
+        "pf-ch30"
+      ]
     },
     {
       "id": "conn-port-royal-to-saddle-islands",
@@ -5253,7 +5309,8 @@
         "maracaibo",
         "gibraltar",
         "lookout-island",
-        "gulf-of-venezuela"
+        "gulf-of-venezuela",
+        "maracaibo-landing"
       ],
       "note": "Curaçao and the Gulf of Venezuela with Maracaibo behind its fort and watchtower. The pirates take the city after Chris has spied it out.",
       "locator": "Ch. 28–30",

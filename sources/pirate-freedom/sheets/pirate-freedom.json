@@ -118,6 +118,23 @@
         "event_ids": [
           "pf-vincente-taken"
         ]
+      },
+      {
+        "id": "chriss-passages",
+        "label": "Chris’s passages",
+        "note": "The Castillo Blanco slips through the channel south of Big Cayemite. At the end of his account Chris is still in the air on the way to Miami.",
+        "place_ids": [
+          "big-cayemite",
+          "miami"
+        ]
+      },
+      {
+        "id": "fleet-rendezvous",
+        "label": "Curaçao",
+        "note": "Gosling agrees to meet the fleet at Curaçao. Chris leaves the location of his report to Burt uncertain.",
+        "place_ids": [
+          "curacao"
+        ]
       }
     ],
     "sets": [
@@ -159,7 +176,7 @@
   },
   "canon_only": true,
   "idea": "Follow Chris from Havana through the island passages to the Pacific and back to Veracruz. Compare Burt’s road north past Río Hato with the historical silver road from Panama to Portobello.",
-  "note": "The Caribbean chart reaches from Veracruz past Yucatán to the Virgin Islands and north to Miami. The globe carries the Atlantic and Pacific Ocean passages. Compare the historical silver road from Callao via Panama and Portobello with Burt’s road towards Mexico. Natural Earth gives the coasts, rivers and reefs. Modern heights and depths come from NOAA’s ETOPO1 model, sampled every two minutes of arc and rounded to ten metres. Not for navigation. The monastery, inland camps, encounters and courses between places are estimates. Two bays on Jamaica’s south coast bear the name Long Bay. Harker may have waited off Gut River.",
+  "note": "The Caribbean chart reaches from Veracruz past Yucatán to the Virgin Islands and north to Miami. The globe carries the Atlantic and Pacific Ocean passages. Compare the historical silver road from Callao via Panama and Portobello with Burt’s road towards Mexico. Natural Earth gives the coasts, rivers and reefs. Modern heights and depths come from NOAA’s ETOPO1 model, sampled every two minutes of arc and rounded to ten metres. Not for navigation. The monastery, inland camps, encounters and courses between places are estimates. Two bays on Jamaica’s south coast bear the name Long Bay. Harker may have waited off Gut River. Both the muddy landing near Maracaibo and the landing at Gibraltar are estimates.",
   "sources": [
     "pf-ch01",
     "pf-ch02",
@@ -204,7 +221,9 @@
     "pf-res-ne-physical",
     "pf-res-ne-rivers",
     "pf-res-jamaica",
-    "pf-res-jamaica-old-harbour"
+    "pf-res-jamaica-old-harbour",
+    "pf-res-gibraltar",
+    "pf-res-gibraltar-port"
   ],
   "scope": {
     "theater_ids": [
@@ -257,6 +276,7 @@
       "ambush-road",
       "bay-of-campeche-wreck",
       "strait-of-magellan",
+      "maracaibo-landing",
       "gulf-of-venezuela",
       "gulf-of-gonave",
       "morant-point",
@@ -294,7 +314,6 @@
       "panama-city",
       "curacao",
       "maracaibo",
-      "gibraltar",
       "callao",
       "rio-hato",
       "puntarenas",
@@ -324,9 +343,11 @@
       "pacific-approach-callao",
       "ambush-road",
       "bay-of-campeche-wreck",
+      "maracaibo-landing",
       "gulf-of-venezuela",
       "gulf-of-campeche",
-      "calm-off-cow-island"
+      "calm-off-cow-island",
+      "gibraltar"
     ],
     "title_place_ids": [
       "gulf-of-mexico",
@@ -394,7 +415,8 @@
       "conn-gulf-of-saint-blaise-to-saint-blaise-islands",
       "conn-saint-blaise-islands-to-gulf-of-campeche",
       "conn-gulf-of-campeche-to-honduras-coast",
-      "conn-honduras-coast-to-gulf-of-venezuela",
+      "conn-honduras-coast-to-maracaibo-landing",
+      "conn-maracaibo-landing-to-maracaibo",
       "conn-pearl-islands-to-strait-of-magellan",
       "conn-strait-of-magellan-to-saddle-islands",
       "conn-saddle-islands-to-pacific-approach-callao",
@@ -522,7 +544,10 @@
       "at-spanish-town": "Spanish Town",
       "off-chart": "The chart follows the Gulf coast as far as Veracruz. The Atlantic crossing continues on the globe.",
       "silver-route": "Silver from Peru",
-      "western-cuba": "Proposed cruise"
+      "western-cuba": "Proposed cruise",
+      "curacao-plan": "Proposed rendezvous",
+      "miami-flight": "Still in flight",
+      "cayemite-channel": "Chris takes the southern channel"
     }
   },
   "tours": [

@@ -9,7 +9,7 @@
     "Cow Island": { "at": [968.16, 424], "kind": "illustrated", "minZoom": 1 },
     "Fat Virgin Island": { "at": [1282.94, 409.48], "kind": "illustrated", "minZoom": 1 },
     "Spanish Town (Virgin Gorda)": { "at": [1281.76, 410.84], "kind": "illustrated", "minZoom": 2.4 },
-    "Big Cayemite Island": { "at": [964.18, 404.74], "kind": "illustrated", "minZoom": 6 },
+    "Big Cayemite Island": { "at": [964.18, 404.74], "kind": "illustrated", "minZoom": 2.4 },
     "Pearl Islands": { "at": [634.63, 624.59], "kind": "illustrated", "minZoom": 1 },
     "Gulf of Saint Blaise": { "at": [787.48, 727.7], "kind": "illustrated", "minZoom": 2.4 },
     "Portobello": { "at": [762.88, 726.92], "kind": "illustrated", "minZoom": 1 },
@@ -17,7 +17,6 @@
     "Panama": { "at": [767.59, 747.26], "kind": "illustrated", "minZoom": 1 },
     "Curaçao": { "at": [1126.46, 633.97], "kind": "illustrated", "minZoom": 1 },
     "Maracaibo": { "at": [1037.05, 688.26], "kind": "illustrated", "minZoom": 1 },
-    "Gibraltar": { "at": [1055.66, 738.96], "kind": "illustrated", "minZoom": 2.4 },
     "Callao": { "at": [169.4, 751.3], "kind": "illustrated", "minZoom": 1 },
     "Río Hato": { "at": [745.46, 768.75], "kind": "illustrated", "minZoom": 1 },
     "Puntarenas": { "at": [586.16, 711.95], "kind": "illustrated", "minZoom": 1 },
@@ -59,8 +58,10 @@
     "Honduras coast": { "at": [603.77, 504.32], "minZoom": 1 },
     "Saint Blaise Islands": { "at": [800.2, 730.31], "minZoom": 6 },
     "Saddle Islands": { "at": [133.6, 723.9], "minZoom": 2.4 },
+    "The muddy shore": { "at": [1036.85, 684.68], "minZoom": 2.4 },
     "Gulf of Venezuela": { "at": [1057.93, 661.33], "minZoom": 2.4 },
-    "Gulf of Campeche": { "at": [301.1, 376.89], "minZoom": 1 }
+    "Gulf of Campeche": { "at": [301.1, 376.89], "minZoom": 1 },
+    "Gibraltar": { "at": [1053.22, 736.32], "minZoom": 2.4 }
   },
   "details": {},
   "titles": {},
@@ -78,6 +79,7 @@
     "Valentin’s cave": "Hispaniola",
     "Vanderhorst’s farm": "Fat Virgin Island",
     "Saint Blaise Islands": "Gulf of Saint Blaise",
+    "The muddy shore": "Gulf of Venezuela",
     "Gulf of Campeche": "Gulf of Mexico",
     "Calm off Cow Island": "Caribbean Sea"
   },
@@ -88,7 +90,7 @@
     "Virgin Islands & Lesser Antilles": [1221.8, 349.5, 121.2, 121.4],
     "Nicaragua & Costa Rica": [478.5, 564.6, 216.1, 207.4],
     "Isthmus & Darien": [685.5, 666.9, 203.8, 171.5],
-    "Maracaibo & Spanish Main": [977.1, 574, 209.4, 225]
+    "Maracaibo & Spanish Main": [976.9, 574, 209.6, 222.4]
   },
   "ids": {
     "Havana": "havana",
@@ -108,7 +110,6 @@
     "Panama": "panama-city",
     "Curaçao": "curacao",
     "Maracaibo": "maracaibo",
-    "Gibraltar": "gibraltar",
     "Callao": "callao",
     "Río Hato": "rio-hato",
     "Puntarenas": "puntarenas",
@@ -148,8 +149,10 @@
     "Honduras coast": "honduras-coast",
     "Saint Blaise Islands": "saint-blaise-islands",
     "Saddle Islands": "saddle-islands",
+    "The muddy shore": "maracaibo-landing",
     "Gulf of Venezuela": "gulf-of-venezuela",
-    "Gulf of Campeche": "gulf-of-campeche"
+    "Gulf of Campeche": "gulf-of-campeche",
+    "Gibraltar": "gibraltar"
   },
   "about": {
     "Havana": {
@@ -230,7 +233,7 @@
       "told": { "from": "pirate-freedom/ch14", "through": "pirate-freedom/glossary" }
     },
     "Curaçao": {
-      "note": "Burt’s ships meet here before the attack on Maracaibo, while Harker takes Chris into the Gulf.",
+      "note": "Gosling promises to meet the fleet here after recruiting in Jamaica. Harker takes Chris into the Gulf ahead of the others.",
       "locator": "Ch. 28, p. 266; Glossary, p. 315",
       "told": { "from": "pirate-freedom/ch28", "through": "pirate-freedom/glossary" }
     },
@@ -238,11 +241,6 @@
       "note": "The city that Burt wants from the first and takes in the end. Chris lives here for two weeks as a Cuban officer, buys Hoodahs and spies out the fort. The pirates sack the city for days, and Chris confesses that they tortured people for their money.",
       "locator": "Ch. 21, p. 202; Ch. 24, p. 228; Ch. 27, p. 256; Ch. 28, pp. 266–267; Ch. 29, pp. 270–273; Ch. 30, pp. 279–283; Ch. 31, p. 287; Glossary, p. 317",
       "told": { "from": "pirate-freedom/ch21", "through": "pirate-freedom/glossary" }
-    },
-    "Gibraltar": {
-      "note": "Chris and Hoodahs stop here for wine and food on their fishing trip. The seller makes Hoodahs eat outside. That is all that happens here.",
-      "locator": "Ch. 29, p. 273; Glossary, p. 315",
-      "told": { "from": "pirate-freedom/ch29", "through": "pirate-freedom/glossary" }
     },
     "Callao": {
       "note": "The treasure ships sail from Callao for Panama every six weeks or so. The pirates wait ten days in front of it, always under way, until three ships come out.",
@@ -446,15 +444,26 @@
       "locator": "Ch. 31, pp. 289–291; Glossary, p. 319",
       "told": { "from": "pirate-freedom/ch31", "through": "pirate-freedom/glossary" }
     },
+    "The muddy shore": {
+      "note": "Harker leaves Chris here after dark. Chris keeps out of sight on the walk into Maracaibo. By midmorning he is looking for an inn near the water.",
+      "locator": "Ch. 28, pp. 266–267",
+      "told": { "from": "pirate-freedom/ch28" }
+    },
     "Gulf of Venezuela": {
       "note": "Harker lands Chris on the mud at night so that he can spy on the city. The pirates come back in daylight with black flags up. Burt thinks of a landing on the western shore and gives it up.",
       "locator": "Ch. 27, p. 256; Ch. 28, p. 266; Ch. 29, pp. 271–272; Ch. 30, pp. 279–280; Glossary, pp. 317, 320",
-      "told": { "from": "pirate-freedom/ch27", "through": "pirate-freedom/glossary" }
+      "told": { "from": "pirate-freedom/ch27", "through": "pirate-freedom/glossary" },
+      "holds": ["The muddy shore"]
     },
     "Gulf of Campeche": {
       "note": "Burt hints that he has been raiding the Spanish here. Later the pirates come to hire logwood cutters and find few willing to join them.",
       "locator": "Ch. 14, p. 136; Ch. 27, p. 257; Ch. 28, pp. 264–265; Glossary, p. 314",
       "told": { "from": "pirate-freedom/ch14", "through": "pirate-freedom/glossary" }
+    },
+    "Gibraltar": {
+      "note": "Chris and Hoodahs stop for wine and food on their fishing trip. Chris talks fishing with two men. The seller makes Hoodahs eat outside and predicts he will run away. Hoodahs stays.",
+      "locator": "Ch. 29, p. 273; Glossary, p. 315",
+      "told": { "from": "pirate-freedom/ch29", "through": "pirate-freedom/glossary" }
     }
   }
 }
