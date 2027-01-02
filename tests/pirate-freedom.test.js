@@ -199,6 +199,29 @@ test("Port Royal to Morant Point stays strictly offshore along southeastern Jama
   assert.ok(total < 40, `Port Royal to Morant Point length ${total.toFixed(1)} < 40`);
 });
 
+test("Burt and Novia return to Portobello from Santa Maria, and Chris lands at Spanish Town by sea", () => {
+  const pf = worldOf("pirate-freedom");
+  for (const who of ["Capt. Burt", "Novia"]) {
+    const stops = routeOf(pf.id, who).stops;
+    const sm = stops.indexOf("Santa Maria");
+    assert.ok(sm >= 0, `${who} visits Santa Maria`);
+    assert.equal(stops[sm + 1], "Portobello", `${who} returns to Portobello after Santa Maria`);
+    assert.equal(stops[sm + 2], "Gulf of Saint Blaise", `${who} sails from Portobello to Gulf of Saint Blaise`);
+  }
+  assert.equal(
+    pf.passages.find(p => p.from === "Santa Maria" && p.to === "Gulf of Saint Blaise"),
+    undefined,
+    "no direct Santa Maria -> Gulf of Saint Blaise passage exists",
+  );
+  const chris = routeOf(pf.id, "Chris").stops;
+  const fvi = chris.indexOf("Fat Virgin Island");
+  assert.ok(fvi >= 0, "Chris visits Fat Virgin Island");
+  assert.equal(chris[fvi + 1], "Spanish Town (Virgin Gorda)", "Chris lands at Spanish Town before the farm");
+  assert.equal(chris[fvi + 2], "Vanderhorst’s farm", "Chris then goes to Vanderhorst’s farm");
+  const vgSea = pf.passages.find(p => p.from === "Fat Virgin Island" && p.to === "Spanish Town (Virgin Gorda)");
+  assert.ok(vgSea && vgSea.mode === "sea" && !vgSea.break, "Fat Virgin Island -> Spanish Town is a sea passage");
+});
+
 test("the chart distinguishes a rendezvous and a destination from confirmed arrivals", () => {
   const pf = worldOf("pirate-freedom");
   const lettering = pf.geography.engraving.map(row => row.text).join(" ");

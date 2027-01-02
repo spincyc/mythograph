@@ -12,7 +12,7 @@ const ID = "pirate-freedom", RED = "#a3271f";
 
 // ---- the ways, as bends in degrees, by connection (for dynamic reader routes) ----
 const OUT = [[-76.49, 17.44], [-76.11, 17.34], [-75.64, 17.42], [-75.2, 17.73], [-74.9, 18.18], [-74.68, 18.63], [-74.41, 19.02], [-74.02, 19.44], [-73.64, 19.84], [-73.34, 20.07]];
-const CRUISE = [[-73.62, 20.18], [-73.84, 19.98], [-74.2, 19.96], [-74.6, 19.86], [-75.2, 19.82], [-76.46, 19.78], [-78.5, 19.65], [-80.2, 20.10], [-81.5, 20.15], [-83.5, 19.95], [-84.55, 20.10], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.94], [-79.8, 19.16], [-78.5, 19.28], [-77.2, 19.22], [-75.8, 19.08], [-75.15, 18.62], [-74.75, 18.18], [-74.3, 17.95], [-73.73, 17.88]];
+const CRUISE = [[-73.62, 20.18], [-73.92, 20.05], [-74.35, 19.95], [-74.85, 19.86], [-75.5, 19.82], [-76.46, 19.78], [-78.5, 19.65], [-80.2, 20.10], [-81.5, 20.15], [-83.5, 19.95], [-84.55, 20.10], [-84.93, 20.6], [-85.0, 21], [-85.22, 21.16], [-85.44, 21], [-85.48, 20.5], [-85.22, 19.9], [-84.58, 19.35], [-83.46, 18.98], [-81.4, 18.94], [-79.8, 19.16], [-78.5, 19.28], [-77.2, 19.22], [-75.8, 18.98], [-75.15, 18.52], [-74.75, 18.14], [-74.3, 17.92], [-73.73, 17.88]];
 // Where the ways touch Tortuga: landing under the turtle, leaving by its tail or its head.
 const UNDER = [-72.96, 19.97], TAIL = [-73.3, 20.17], HEAD = [-72.34, 20.36];
 const HOME = [[-76.3, 16.9], [-76.72, 17.4]];
@@ -79,10 +79,10 @@ const VIA = {
   "conn-veracruz-to-bay-of-campeche-shipwreck": [[-95.1, 19.45]],
   "conn-havana-to-our-lady-of-bethlehem": [],
   // the others
+  "conn-fat-virgin-island-to-spanish-town-vg": [[-64.37, 18.465], [-64.415, 18.415]],
   "conn-san-domingo-to-spanish-town-vg": [[-69.2, 17.6], [-67.5, 17.45], [-65.6, 17.7], [-64.52, 18.22]],
   "conn-spanish-town-vg-to-castillo-blanco-grounds": [[-65.4, 17.15], [-67.4, 16.55], [-69.6, 16.35], [-72.4, 15.95]],
   "conn-pearl-islands-on-to-portobelo": [[-82.4, 11], [-80.8, 10.2], [-80, 9.85]],
-  "conn-santa-maria-to-gulf-of-saint-blaise": [[-78.3, 8.8]],
   "conn-saint-blaise-islands-to-honduras-coast": CAPE,
   "conn-gulf-of-saint-blaise-to-honduras-coast": [[-78.95, 9.65], ...CAPE],
   "conn-honduras-coast-to-pigeon-island-fort": [[-82.4, 15.2], [-80.8, 13], [-78.6, 11.95], [-75.6, 12.05], [-73, 12.95], [-71.4, 12.72], [-70.95, 12.1]],
@@ -163,8 +163,8 @@ function layers(sheet, spot, roads, say) {
     },
   };
   marks["peru-crossing"].lines.push(
-    { points: [spot["panama-city"], [814, 842]], width: 1.2, dash: [2.2, 1.8] },
-    { points: [[806, 842], [822, 842]], width: 1, label: peruLabel },
+    { points: [spot["panama-city"], [816, 804], [822, 852], [782, 878]], width: 1.2, dash: [2.2, 1.8] },
+    { points: [[774, 878], [790, 878]], width: 1, label: peruLabel },
   );
   marks["darien-raids"].lines.push(
     { points: [spot["gulf-of-saint-blaise"], [842, 710]], width: 1.2, dash: [2.2, 1.8] },

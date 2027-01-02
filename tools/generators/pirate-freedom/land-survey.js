@@ -195,7 +195,7 @@ function key(rows, say) {
   sample("port-key", 1124, 815, ["ink", 0.72]);
   sample("key-hint", 1222, 815, ["rust", 0.90], [2.0, 2.4], { textFill: "rust" });
   sample("shelf-key", 1124, 831, ["blue", 0.52], [1.3, 1.3]);
-  sample("reef-key", 1222, 831, ["ink", 1.15], [0.15, 1.95]);
+  sample("reef-key", 1222, 831, ["ink", 0.78], [0.12, 1.55]);
   sample("road-key", 1124, 847, ["rust", 0.50], [4.5, 2.0], { minZoom: 2.4 });
   sample("depth-contours-key", 1222, 847, ["blue", 0.24], null, { opacity: 0.55, minZoom: 2.4 });
   const heightKey = say("height-key");
@@ -294,7 +294,7 @@ function letter(place, g, say, mask) {
   text(names, "place", say("chart-ne").toUpperCase(), 1192, 254, 17, { ...sea, ls: 5.3 });
   area("cuba", 793, 294, 13.2, 3.5, 24);
   area("jamaica", 843, 403, 13.6, 3, 3, false, 1, false);
-  area("hispaniola", 1061, 398, 12.2, 1.8, 0);
+  area("hispaniola", 1065, 408, 11.6, 1.8, 0);
   area("yucatan", 445, 368, 13.4, 3, -20);
   area("new-spain", 126, 423, 15, 5.4, 12);
   area("darien", 810, 752, 5.2, 1.0, 28, false, 2.4);
@@ -326,7 +326,7 @@ function letter(place, g, say, mask) {
     ["valentins-cave", 1048, 348, 14.5, 1, "hint", "start"],
     ["valentin-forest", 1020, 342, 6.8, 2.4, "hint", "start"],
     ["hispaniola-buccaneer-coast", 1039, 347, 3.5, 6, "hint", "start"],
-    ["big-cayemite", 955, 379, 12.4, 1, "isle", "end"],
+    ["big-cayemite", 952, 381, 12.4, 1, "isle", "end"],
     ["gulf-of-gonave", 974, 392, 3.1, 6, "sea", "middle", false, -15],
     ["cow-island", 972, 444, 14.2, 1, "isle", "start"],
     ["san-domingo", 1102, 444, 14.8, 1, "port", "start"],
@@ -359,8 +359,8 @@ function letter(place, g, say, mask) {
     "gulf-of-saint-blaise": [null, [800, 704, "middle", 4.0]],
     "big-cayemite": [[948, 396, "end", 5.4], [952, 396, "end", 4.0]],
     "port-royal": [[862, 456, "end"], [868, 444, "start"]],
-    "rio-hato": [[752, 794, "start"], [752, 779, "start"]],
-    "panama-city": [[784, 763, "start", 4.7], [784, 763, "start", 4.0]],
+    "rio-hato": [[752, 796, "start"], [752, 779, "start"]],
+    "panama-city": [[784, 783, "middle", 7.2], [786, 764, "start", 4.2]],
     "tortuga": [[986, 340, "end"], [988, 347, "end"]],
     "valentin-forest": [null, [1016, 338, "end"]],
     "valentins-cave": [[1045, 355, "start"], [1044, 356, "start"]],
@@ -374,19 +374,19 @@ function letter(place, g, say, mask) {
     "cow-island": [[980, 438, "start"], [976, 432, "start"]],
     "san-domingo": [[1099, 436, "start"], [1098, 428, "start"]],
     "fat-virgin-island": [[1296, 396, "start"], [1290, 401, "start", 3.6]],
-    "spanish-town-vg": [[1280, 430, "start"], [1277, 422, "end", 3.3]],
+    "spanish-town-vg": [[1280, 430, "start"], [1280, 427, "start", 3.3]],
     "curacao": [[1142, 626, "start"], [1139, 627, "start"]],
     "maracaibo-landing": [null, [1029, 676, "end", 3.2]],
     "maracaibo": [[1024, 700], [1028, 696]],
     "gibraltar": [null, [1038, 749, "end", 3.6]],
-    "santa-maria": [[844, 792, "start"], [840, 786, "start"]],
+    "santa-maria": [[844, 792, "start"], [836, 792, "start"]],
   };
   for (const [id, sx, sy, initial, first, kind, align = "middle", onLand = false, rotate = 0] of labels) {
     const [px, py] = place[id], value = id === "spanish-town-vg" ? say("at-spanish-town") : name(id);
     for (const minZoom of [1, 2.4, 6]) {
       if (minZoom < first) continue;
       const opts = { minZoom, ...(minZoom < 6 && { maxZoom: minZoom === 1 ? 2.4 : 6 }) };
-      const pen = kind === "hint" ? "rust" : "ink";
+      const pen = kind === "hint" || kind === "area" ? "rust" : "ink";
       const pull = first === minZoom ? 1 : minZoom === 2.4 ? 0.72 : first === 2.4 ? 0.72 : 0.51;
       const [x, y, anchor = align, customSize] = (minZoom > 1 && moved[id]?.[minZoom === 6 ? 1 : 0]) ||
         [px + pull * (sx - px), py + pull * (sy - py)];
@@ -420,7 +420,7 @@ function letter(place, g, say, mask) {
           { ...opts, fill: "ink" });
       }
       text(names, "place", value, x, y, size, { ...opts, place: id, anchor, onLand, fill: pen,
-        ...(rotate ? { rotate } : {}), ...(kind === "sea" ? sea : {}), ...(kind === "port" ? { weight: 600 } : {}) });
+        ...(rotate ? { rotate } : {}), ...(kind === "sea" ? sea : {}), ...(kind === "area" ? { italic: true } : {}), ...(kind === "port" ? { weight: 600 } : {}) });
     }
   }
   return [...marks, ...names];
@@ -901,8 +901,8 @@ function survey(sheet, g, roads) {
     path(rows, "water", lines(segs, 0.45), "blue", round2(0.15 + i * 0.0625), { opacity: 0.72, maxZoom: 6 });
     path(rows, "water", lines(segs, 0.08), "blue", round2(0.10 + i * 0.04), { opacity: 0.72, minZoom: 6 });
   }
-  path(rows, "water", lines(xy(BASE.reefs), 0.2), "ink", 1.15, { dash: [0.15, 1.95], maxZoom: 6 });
-  path(rows, "water", lines(xy(BASE.reefs)), "ink", 0.44, { dash: [0.08, 0.90], minZoom: 6 });
+  path(rows, "water", lines(xy(BASE.reefs), 0.2), "ink", 0.78, { dash: [0.12, 1.55], maxZoom: 6 });
+  path(rows, "water", lines(xy(BASE.reefs)), "ink", 0.36, { dash: [0.08, 0.85], minZoom: 6 });
   for (const route of routes) {
     path(rows, "plan", line(route.points), "rust", 0.50, { dash: [4.5, 2.0], minZoom: route.minZoom, maxZoom: 6 });
     path(rows, "plan", line(route.points), "rust", 0.24, { dash: [2.2, 1.0], minZoom: 6 });
