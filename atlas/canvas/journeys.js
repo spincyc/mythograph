@@ -213,11 +213,11 @@
           }
         } else {
           ctx.beginPath();
-          ctx.arc(b.x, b.y, unit * 3.1, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, unit * (b.chosen ? 2.4 : 3.1), 0, Math.PI * 2);
           ctx.fillStyle = b.approx ? haloColor : b.fill;
           ctx.fill();
           ctx.strokeStyle = b.approx ? b.fill : haloColor;
-          ctx.lineWidth = 1.35 * unit;
+          ctx.lineWidth = (b.chosen ? 1.15 : 1.35) * unit;
           ctx.stroke();
         }
       }
@@ -227,12 +227,12 @@
         ctx.beginPath();
         ctx.arc(b.x, b.y, unit * 10.5, 0, Math.PI * 2);
         ctx.strokeStyle = haloColor;
-        ctx.lineWidth = unit * 3.6;
-        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = unit * 2.4;
+        ctx.globalAlpha = 0.65;
         ctx.stroke();
         ctx.strokeStyle = ringColor;
-        ctx.lineWidth = unit * 2.0;
-        ctx.globalAlpha = 1;
+        ctx.lineWidth = unit * 1.5;
+        ctx.globalAlpha = 0.95;
         ctx.stroke();
       }
 
