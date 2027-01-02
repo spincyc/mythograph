@@ -4,7 +4,7 @@
 
 For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,951 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 5325 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 5326 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -56,7 +56,6 @@ The reader’s **Links** view lets you inspect 5325 connections, including 270 j
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
 | [Dracula](#dracula) | chronicle | 1 book | 204 | 130 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 132 | 18 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |
@@ -134,6 +133,7 @@ The reader’s **Links** view lets you inspect 5325 connections, including 270 j
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 103 | 8 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 106 | 12 |
+| [Pirate Freedom](#pirate-freedom) | chronicle | 1 book | 132 | 19 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 69 | 8 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 60 | 10 |
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
@@ -579,17 +579,6 @@ The journal dates give days and months. The year 1893 is conventional. Compare [
 ## [The Name of the Rose](../data/name-of-the-rose-timeline/geography.json)
 
 The seven days follow the offices in [William Weaver’s translation](https://www.perlego.com/book/3185823/the-name-of-the-rose-pdf). The November hours are estimates. Lauds on the second day dates the discovery. Compare the two Nights with the Last Page, where the fire and Adso’s much later return share a heading.
-
-<a id="pirate-freedom"></a>
-## [Pirate Freedom](../data/pirate-freedom-timeline/geography.json)
-
-Events follow the order in which Christopher lives them: his boyhood in our own century, his years among pirates, and his life as a priest afterward. The days on which he writes his account have a track of their own. The clock counts how far the telling has gone, and not days or years. Chapter and page numbers follow Tor Books (2007), pp. 13–320.
-
-Mexican fishermen with a weather radio bring Chris back to modern times. On the plane to Miami he writes down how he means to go back as Brother Ignacio, and the account ends before the plane lands.
-
-The book gives the pirate years no date. The people and towns that Chris meets belong to the 1660s to 1690s, and some of its guns and harbors are of later times. How he crosses from one age to the other, and who kills Valentin, stays open.
-
-[Source 21](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Preface>) · [Source 1](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 1, “The Monastery”>) · [Source 11](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 14, “Thousands of Miles”>) · [Source 25](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 19, “Novia, Estrellita, and Some Others”>) · [Source 22](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 21, “Good-bye, Old Buddy”>) · [Source 15](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 26, “Portobello and Santa Maria”>) · [Source 26](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 29, “Hoodahs”>) · [Source 19](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 33, “Gold!”>) · [Source 20](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 34, “Afterward”>) · [Source 27](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Glossary>)
 
 <a id="blood-meridian"></a>
 ## [Blood Meridian](../data/blood-meridian-timeline/geography.json)
@@ -1395,6 +1384,17 @@ Follow Much-afraid from the return of the eight to her father’s summons. At th
 The interval between dreams has no date. Christiana has up to ten days to answer her call. The dreamer leaves before seeing any of her sons cross.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/6048/pg6048.txt>) · [Source 2](<https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_2_ch.html>)
+
+<a id="pirate-freedom"></a>
+## [Pirate Freedom](../data/pirate-freedom-timeline/geography.json)
+
+The events follow Chris’s experience from his childhood in Cuba to the flight to Miami. Each step marks one event. The intervals vary from moments to years. Chris writes about the voyages during his later life as a priest.
+
+On the fishing boat that rescues him, a weather radio tells Chris he is back in modern times. He writes about his plans for another journey into the past while still on the plane to Miami.
+
+The book gives the pirate years no date. The people and towns that Chris meets belong to the 1660s to 1690s, and some of its guns and harbors are of later times. How he crosses from one age to the other, and who kills Valentin, stays open.
+
+Source 35 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Preface · Source 1 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 1, “The Monastery” · Source 14 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 14, “Thousands of Miles” · Source 19 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 19, “Novia, Estrellita, and Some Others” · Source 21 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 21, “Good-bye, Old Buddy” · Source 26 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 26, “Portobello and Santa Maria” · Source 29 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 29, “Hoodahs” · Source 33 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 33, “Gold!” · Source 34 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 34, “Afterward” · Source 36 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Glossary · Source 31 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 31, “To the Pacific” · Source 5 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 5, “Pirates!” · Source 20 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 20, “The Voice of God and the Santa Lucía” · Source 7 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 7, “The Windward” · Source 2 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 2, “The Santa Charita” · Source 10 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 10, “He Was a Woman” · Source 12 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 12, “Our First Capture” · Source 15 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 15, “A Woman Hiding” · Source 17 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 17, “God Has Punished Me” · Source 22 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 22, “The Vincente” · Source 23 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 23, “Jaime” · Source 24 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 24, “Our Pirate Fleet” · Source 25 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 25, “The March to Portobello” · Source 27 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 27, “Novia in Council” · Source 28 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 28, “Maracaibo” · Source 32 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 32, “The Sea Fight” · Source 30 — Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 30, “Our Attack”
 
 <a id="ramayana"></a>
 ## [Vālmīki’s Rāmāyaṇa](../data/ramayana-timeline/geography.json)

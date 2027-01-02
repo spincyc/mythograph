@@ -1,6 +1,6 @@
 # Where the project stands, and what comes next
 
-Updated on 1 January 2027. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
+Updated on 2 January 2027. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
 
 ```sh
 node tools/check-verdicts.js --published      # the editions selected for the site
@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 
 1. Review the process and the drawings from cold. **Done.**
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
-3. The nine earlier editions have 62 sheets. *Treasure Island* adds five. The [site list](../data/site.json) now selects ten books and 67 sheets. See [the audit](#how-the-published-editions-fare-under-the-current-checks) for the checks the older editions still need.
+3. The [site list](../data/site.json) selects ten books and 67 sheets. *Treasure Island* and *Pirate Freedom* account for the nine standard 4 sheets. See [the audit](#how-the-published-editions-fare-under-the-current-checks) for the other eight editions.
 4. Second review from cold, unified museum-print 4-tier refactor (D1–D4), Phase 2B cutaway modernization across all 29 dark-ground cutaways, reader callout scroll polish, Malazan Stage 3–7 native production & retirement of superseded legacy sheets, and Research Queue Batch 1 (*Treasure Island* and *Around the World in Eighty Days* through Stage 3). **Done** (30 December 2026).
 5. Raise every plate to [the museum plate](briefs/README.md), one book after another. See [the first run](#first-the-museum-plate-on-treasure-island).
 
@@ -27,7 +27,7 @@ The best visual companions to these books that anybody has made: every fact read
 | --- | --- | --- | --- |
 | Coldfire, 5 volumes | complete (170 chapters read; **9,758 of 9,758 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 9 of 9 accepted (`coldfire-timeline` R15 `--mend` **8.75**, `coldfire` R19 `--words` **8.00**, all 7 Phase 2B archival cutaways modernized & accepted **7.75–8.50**) | yes |
 | The Wizard Knight, 2 volumes | complete (**9,052 of 9,052 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 7 of 7 accepted (`wizard-knight-timeline` R5 **8.50**, all Phase 2B archival cutaways modernized & accepted **7.75–8.75**); Stages 0–6 settled in DAG | yes |
-| Pirate Freedom | complete (**4,495 of 4,495 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 4 of 4 active accepted (`pirate-freedom-timeline` R12 **7.75**, `pirate-freedom` R12 **8.00**, Phase 2B `castillo-blanco` & `genealogy` modernized & accepted; `pirate-freedom-board` retired per D3); Stages 0–6 settled in DAG | yes |
+| Pirate Freedom | 37 units read, 18 second readings, 4,990 claims checked | Four standard 4 plates. The chronicle, Caribbean chart, ship section and company all passed review. | yes |
 | The Sorcerer’s House | complete (**3,578 of 3,578 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 4 of 4 active accepted (`sorcerers-house-timeline` R14 **8.00**, Phase 2B `sorcerers-house` & `medicine-man` modernized & accepted; `sorcerers-house-letters` retired per D3); Stages 0–6 settled in DAG | yes |
 | Dracula | complete (29 chapters read; **3,875 of 3,875 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`dracula-timeline` R5 **8.00**, `dracula-map` R3 `--words` **8.25**, all Phase 2B archival cutaways modernized & accepted **8.00–9.00**); Stages 0–6 settled in DAG | yes |
 | Wuthering Heights | complete (34 chapters read; **2,789 of 2,789 claims judged right — `CLAIMS CHECK PASSED`**; Plan #6 registry rebuilt) | 6 of 6 accepted (`wuthering-heights-timeline` R7 **8.25**, `wuthering-heights-map` R3 **8.25**, all Phase 2B archival cutaways modernized & accepted **8.50–9.25**); Stages 0–6 settled in DAG | yes |
@@ -42,7 +42,7 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ## How the published editions fare under the current checks
 
-On 1 January 2027 the nine earlier editions held accepted verdicts on all 62 standard 3 sheets. Each has work left under the current rules. The site can still build because [the list of known faults](../tools/review/known.json) allows existing problems while blocking new ones.
+Eight editions still use 58 standard 3 sheets. The [list of known faults](../tools/review/known.json) permits their existing problems while blocking new ones. *Pirate Freedom* and *Treasure Island* have no allowances for geography, time or journeys.
 
 The table counts individual findings from `check-ground.js`, `check-clock.js` and `check-journeys.js` with `--group`, before that allowance. A place can count on several plates. The last two rows use the editions selected by [the site](../data/site.json). The newer drawings are covered below.
 
@@ -50,7 +50,7 @@ The table counts individual findings from `check-ground.js`, `check-clock.js` an
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Coldfire | 9 | 6 | 30 | 5 | 4 | Six events run backwards across tracks and 17 marks lack a source. |
 | The Wizard Knight | 7 | 4 | 8 | 0 | 9 | Three plates need axes and two events run backwards. |
-| Pirate Freedom | 4 | 3 | 6 | 1 | 7 | The scale lacks evidence. Define what a step on the timeline means. |
+| Pirate Freedom | 4 | 0 | 0 | 0 | 0 | The chronicle orders 132 events from Chris’s life. The chapter and page locate them in his account. |
 | The Sorcerer’s House | 4 | 4 | 6 | 0 | 0 | One position lacks evidence and one event runs backwards. |
 | Dracula | 6 | 9 | 14 | 77 | 5 | Reconcile the journeys with the places where the travellers act. |
 | Wuthering Heights | 6 | 5 | 6 | 7 | 0 | Check the scale and the missing stops against the text. |
@@ -95,7 +95,22 @@ The ninth round returned the timeline to the sources. The rush at the fence and 
 
 Heights, depths between soundings and timber sizes remain estimates. Stevenson gives no unit for his soundings. Keep both accounts of the run to North Inlet, because the chart and the story give different distances. Look for a leader through a dimension, an overprint that hides an arrow, or a moving boat that lights the wrong shore. Compare the full set in ink, and trace the journey with the timeline beside it.
 
-Begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates.
+Begin the next book with its timeline. Leave the earlier sheets at their present standards until each is redrawn and judged beside real plates. When the stockade and the Hispaniola next go to print, check which marks the plate itself explains at every size. A complete engraved key can now stand alone with `plate.print.engraved_key`.
+
+### Pirate Freedom
+
+The chronicle follows 132 of the 246 recorded scenes in the order Chris lives them. The chapter and page give the order in which he tells them. His plan to become Ignacio closes the account on the plane. The book leaves the return itself open.
+
+The glossary puts Long Bay on Jamaica’s south coast. Two bays there share the name. The chart marks the one off Gut River as an estimate. The earlier position on the northeast coast passed every automatic comparison because the chart and its source made the same mistake. Check a name against its coast before trusting a pair of coordinates. Chris also gives an eastward heading for a cape to his west. The broken line follows his destination.
+
+The beach, the clearing in the forest and the cave are three distinct stops on Hispaniola. Chapter 8 begins with the walk from the beach and covers all three places. A ship can take its position from the scene, but the same rule once put the meeting with Valentin back on the beach. The chart now refuses that substitution on land.
+
+On the White Ship, measure both rooms inside the planking. The hull narrows aft. A longer room can still have the smaller floor. The plan now puts the larger cabin at the back. The ship’s dimensions and the number of chests in that cabin are estimates. The mark for the Frenchman’s death sits by the ship’s name because we know only that he died below deck.
+
+- **Chronicle, round 13.** In ink, the priest’s short dashed line competes with the marks between the first page and the flight. The chapter numbers above the writing days are small on A1. The heading over Burt’s fleet gives little warning of the road to Veracruz in the row below.
+- **Company, round 10.** Comparing Big Ned’s fate with Mahu’s takes two paragraphs at the foot. The command arrow to Bouton almost touches the corner of the Castillo Blanco bracket. With all six layers on, the overlapping marks on the lines to Mahu and Azuka are hard to separate.
+- **The White Ship, round 13.** The rail of the upper bunk competes with the bars of the two stern windows. The outer pairs of curves run close at the turn of the bilge. On a phone the opening view clips the left edges of the title and key until the reader pans. The second stop now names Boucher as the messenger.
+- **The Caribbean & Spanish Main, round 23.** In parchment, ink and on A1, the shoals sit pale beside the dark coast, the open sea carries few resting soundings, and the hachures break into short ticks rather than continuous north-west shading. About twenty-five straight leaders cross shores and shelf lines—most noticeably across northern Hispaniola—and the Camino Real aligns closely with Panama’s leader at close view. A river fork in Venezuela stops short above the key box, an elevation figure sits over open water in Lake Nicaragua at close zoom, and the Pearl Islands leader ends in the mouth of Pearl Lagoon. In Chris’s journey, the callout for the southern channel crosses tracks south of Port Royal, and the stop badge covers Big Cayemite’s southern channel. In ink and on A1, the Honduras coast label loses its rust tint without a dashed ring. The Greater Antilles show no rivers at close zoom, and secondary names read small on a phone before zooming.
 
 ### The Solar Cycle on one ground and one clock
 
@@ -151,7 +166,7 @@ Desktop zoom reached 58, 303 and 1,721 events at 1×, 1.6× and 2.8×. At phone 
 
 - `coldfire`: a reviewer found distances that contradict one another, and nobody has checked that yet.
 - `malazan`: many places stand on the maps as certain although no record says where they lie: `check-ground.js --group malazan`.
-- `wizard-knight`, `coldfire`, `dracula`, `war-worlds`, `pirate-freedom`: accepted before their journeys were checked. `check-journeys.js` lists what each still has open. The road from Kingsdoom to the Mountain of Fire is told as south and drawn north.
+- `wizard-knight`, `coldfire`, `dracula`, `war-worlds`: accepted before their journeys were checked. `check-journeys.js` lists what each still has open. The road from Kingsdoom to the Mountain of Fire is told as south and drawn north.
 - City plans: no tool sees a journey that crosses a river or a wall. Walk it: `check-journeys.js --walk SHEET`. A passage by magic is a dotted line right across the land, also through what lies between.
 - Tales told of an earlier time stand on the timelines without a mark.
 

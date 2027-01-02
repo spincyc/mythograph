@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 165 timelines. Their 29,951 events and 5325 links each have a locator and at least one source. The 79 genealogies have 2796 cards and 642 named forms with context. Each card identifies a scene or passage and cites its evidence. The 261 analytical diagrams use 15 forms with 280 zoomable zones and 5544 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 165 timelines. Their 29,951 events and 5326 links each have a locator and at least one source. The 80 genealogies have 2819 cards and 654 named forms with context. Each card identifies a scene or passage and cites its evidence. The 261 analytical diagrams use 15 forms with 280 zoomable zones and 5544 indexed stops.
 
 <!-- /guide -->
 
@@ -104,7 +104,6 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Count of Monte Cristo | [chronicle · 39](../data/monte-cristo-timeline/geography.json) | [29 / 8 / 11](../data/monte-cristo-genealogy/geography.json) | [faction-board · The 1815 Conspiracy & 1838 Reckoning](../data/monte-cristo-board/map.json) | — |
 | Dracula | [chronicle · 204](../data/dracula-timeline/geography.json) | — | — | — |
 | The Name of the Rose | [clock · 42](../data/name-of-the-rose-timeline/geography.json) | — | [testimony · Poisoned Codex & Witness Access](../data/name-of-the-rose-testimony/map.json) | — |
-| Pirate Freedom | [cycle · 132](../data/pirate-freedom-timeline/geography.json) | — | — | **Möbius Timelike Curve & Bootstrap Paradox Diagram** · **Caribbean Vessel, Crew & Prize Chronology** |
 | Blood Meridian | [chronicle · 38](../data/blood-meridian-timeline/geography.json) | — | [flow · Glanton Attrition Flow](../data/blood-meridian-flow/map.json) | **Judge Holden's Philosophical Agon & Ledger of Erased Objects** |
 | The Border Trilogy | [warp · narrative · 48](../data/border-trilogy-timeline/geography.json) | — | [itinerary · Cross-Border Journeys & Convergent Dates](../data/border-trilogy-itinerary/map.json) | **Interpolated Parables & Border-Witness Discourse Index** · **Anachronic Publication vs. Chronological Convergence Braid** · **Surrogate Kinship & Vanishing Range Network** |
 | Suttree | [chronicle · 38](../data/suttree-timeline/geography.json) | — | [concordance · River, kin and the dead double · Scene index](../data/suttree-concordance/map.json) | **Knoxville Riverfront & McAnally Flats Social-Circle Web** · **Knoxville Civic-Ecological Cross-Section (Heights to Sewers)** |
@@ -182,6 +181,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Os Sertões | [chronicle · 103](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
 | The Pilgrim’s Progress | [chronicle · 106](../data/pilgrims-progress-timeline/geography.json) | [29 / 7 / 9](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
+| Pirate Freedom | [chronicle · 132](../data/pirate-freedom-timeline/geography.json) | [23 / 1 / 26](../data/pirate-freedom-genealogy/geography.json) | — | **Möbius Timelike Curve & Bootstrap Paradox Diagram** · **Caribbean Vessel, Crew & Prize Chronology** |
 | Vālmīki’s Rāmāyaṇa | [warp · narrative · 69](../data/ramayana-timeline/geography.json) | [53 / 13 / 34](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 60](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
 | River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
