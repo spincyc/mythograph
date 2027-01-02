@@ -1774,6 +1774,120 @@
         "pirate-freedom-reader-phone-journey-Brother-Ignacio.png": "f037a22b70eecf42",
         "pirate-freedom-reader-phone-overlays-peru-crossing-burt-gold-road-darien-raids-western-c.png": "146954762b5fb36b"
       }
+    },
+    {
+      "round": 23,
+      "picture": "17b9be7ee17c44da",
+      "words": "73eb83c472e42d77",
+      "maker": "Aster",
+      "judge": "Fulmar",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Compared with Robert Sayer’s A New General Chart of the West Indies (1790) and William Faden’s A Chart of the Windward Passage (1795), the parchment, ink, and A1 ink editions invert coastal and terrain engraving hierarchy: the Great Bahama, Campeche, Pedro, and Mosquito banks sit as pale flat washes inside uniform thin dashed 200 m lines with sparse abyssal ocean metres at rest and coarse polka-dot reef chains off southern Cuba and northern Bahamas; land hachures break into sparse, disconnected comb-ticks and tiny rings along fragmented open 500 m contour scraps without coherent NW illumination (nearly vanishing at 3 m on A1); and the uniform heavy black coastline in A1 ink overpowers the interior hydrography rather than carrying Faden’s dark coastal slope modelling and stippled shoals.",
+          "now": "Still stands as a craft shortfall (carried into fault 1 below): zoom-1 open water remains sparse (~26 soundings), banks remain pale washes with light stipple beside uniform coastlines, and hachures in parchment, ink, and A1 still break into sparse short comb-ticks with weak NW shading contrast."
+        },
+        {
+          "fault": "On the Chris (stops 55→56), Capt. Burt (stops 11→12), and Novia (stops 15→16) journeys, the departure from Portobello to the Gulf of Saint Blaise is drawn marching inland back across the Darien jungle south of the coastline instead of sailing east by sea along the Caribbean shore. In Ch. 27 (pp. 255–258) the pirates immediately hoist anchor at Portobello and sail to meet at the Saint Blaise Islands (and check-journeys.js --walk leg 75 records sea), but passages.json #24 ('Gulf of Saint Blaise -> Portobello', mode: land) is undirected and reused in reverse.",
+          "now": "Fixed. Verified in passages.json (both directions are now directed: true, with Portobello → Gulf of Saint Blaise set to mode: sea via [763.4,721.1], [775.7,718.9], [786.9,722.5]) and visually on zoomed reader captures Chris#56, Capt. Burt#12, and Novia#16: the outbound march runs inland south of the coast while the return sails along the Caribbean shore."
+        },
+        {
+          "fault": "Compared with Robert Sayer (1790) and William Faden (1795), chart furniture and proliferating straight leader rods break the base engraving: in the A1 ink print title/scale block, rectangular blanking masks chop the 65° meridian and diagonal rhumb lines abruptly into floating stubs above 'THE CARIBBEAN & SPANISH MAIN' and below '555.6 km'; the opaque white-backed lower-right key box slices Venezuelan/Colombian rivers and the graticule mid-course across all styles and A1 while leaving a large empty band in the A1 right margin; ~25+ angled callout leaders (especially long converging rods across northern Hispaniola for Valentin’s cave, Forest of Hispaniola, and Buccaneer coast) replace Faden’s open-water coastal lettering; and Portobello’s leader, Camino Real, and Panama’s leader align as a near-collinear diagonal skewer across the isthmus at 2.5×–6.5×.",
+          "now": "Partially fixed. Verified on A1 1:1 crop (a1-crop-title-block.png) that the title/scale rectangular blanking masks are gone and the 65° meridian and diagonal rhumb lines run continuously through the title area. The remaining craft items—opaque lower-right key box over inland Venezuela with a dead-end river stub just above it, ~25 straight angled leader lines (including northern Hispaniola), and near-collinear Camino Real and Panama leader alignment—remain open (carried into faults 2 and 3 below)."
+        },
+        {
+          "fault": "In ink style (zoom 2.4+) and the A1 ink print, land index-contour elevation figures ('2500') are set in bold black italics visually identical in slant and ink to ocean depth soundings, directly contradicting the engraved key printed inches away ('Italic figures give depths in metres'). This repeat defect from the prior round contradicts what the plate’s own legend states.",
+          "now": "Fixed. Verified in data/pirate-freedom/geography.json (0 index-contour labels have italic: true; all '2500' land contour figures are upright weight 400) and visually on A1 1:1 crops (a1-crop-maracaibo-actual.png) and ink close-ups, cleanly distinct from italic sea soundings."
+        },
+        {
+          "fault": "Two further route-spline slips fail to clear shorelines: Capt. Burt’s sea track from Where Chris is marooned to Waters where the Rosa is taken (stops 5→6, passages.json #68) clips overland across the eastern headland of Hispaniola instead of rounding out through the Mona Passage; and the overland route Managua → Mexico City on Chris (stops 79→80, passages.json #58), Novia (stops 27→28), and the 'Burt’s road of gold' overlay cuts straight across the open water of Lake Managua rather than skirting its shore.",
+          "now": "Fixed. Verified both programmatically against land.json polygons (0 land/water crossings) and visually on zoomed reader captures Capt. Burt#6 (rounds cleanly offshore through the Mona Passage at x=1158.5 east of Hispaniola's eastern edge x=1149.0), Chris#79, Novia#27, and Burt’s road of gold (all skirt west and north around Lake Managua on dry land)."
+        },
+        {
+          "fault": "In ink style at zoom 2.4+ and on the A1 ink print, the dashed estimate rings for coastal estimated sites ('Long Bay', 'The muddy shore', and 'Gibraltar') are roughly half the radius (~1.8 mm on A1) of inland rings ('Our Lady of Bethlehem', 'Valentin’s cave', 'Forest of Hispaniola') and sit directly on top of the heavy black shoreline stroke, causing them to vanish at normal reading distance and blend into surveyed ports once parchment’s rust colour is removed; 'Vanderhorst’s farm' is similarly faint at 6.5×, and '200 m line' vs 'Reef' are subtly close in the monochrome key.",
+          "now": "Largely fixed. Verified in geography.json and A1 1:1 crops (a1-crop-jamaica.png, a1-crop-maracaibo-actual.png) that Long Bay, The muddy shore, and Gibraltar now share the exact same radius and stroke weight (r=2.4, sw=0.46 at zoom 2.4/A1; r=1.2, sw=0.24 at zoom 6) as Our Lady of Bethlehem, Valentin’s cave, and Forest of Hispaniola, and 200 m line vs Reef are clearly differentiated at A1 1:1. Minor monochrome/close-zoom residuals remain: Honduras coast has no dashed ring in ink/A1 (carried into fault 5), and Vanderhorst’s farm stays small (r=0.36 at 6×) to fit Virgin Gorda."
+        },
+        {
+          "fault": "At Chris#42 (257% Follow zoom), the red stop marker and badge 42 sit squarely over Big Cayemite Island and obscure the narrow southern channel maneuver the stop depicts, while the 'Chris takes the southern channel' callout pill crosses active route lines south of Jamaica; at 2.5×–6.5× Jamaica still caps at 890/840 m with no Blue Mountains peak (2,256 m) and no rivers; and a stray tiny bathymetric speck prints beside 'Separate scale' below the globe inset on A1.",
+          "now": "Partially fixed. Verified on A1 (a1-crop-jamaica.png, a1-crop-sw-globe.png) and 2.5×–6× close-ups that Jamaica now prints the 1750 m Blue Mountains peak (up from 890/840 m) and the stray speck beside 'Separate scale' is gone. Remaining legibility/craft items—Chris#42 badge covering Big Cayemite's narrow southern channel, the 'Chris takes the southern channel' pill crossing active sea tracks south of Jamaica, and absent island rivers—stay open (carried into fault 4 below)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Compared with Robert Sayer’s A New General Chart of the West Indies (1790) and William Faden’s A Chart of the Windward Passage (1795), the parchment, ink, and A1 ink editions keep shoals and banks (Great Bahama, Campeche, Pedro, Mosquito) as pale light-stippled washes inside uniform coastlines with only ~26 resting soundings across wide open seas, while inland hachures break into sparse, bristly comb-ticks along fragmented 500 m contour scraps with weak NW shadow contrast (especially faint on Cuba, Jamaica, and Hispaniola at zoom 1 and coarse at zoom 6, unlike the smoother continuous NW shading in relief style).",
+          "where": "Resting parchment, ink, and A1 ink editions across the Caribbean/Gulf basins and cordilleras (Cuba, Jamaica, Hispaniola, Oaxaca, and Venezuelan Andes; visible in parchment/ink quarters, a1-crop-windward-hispaniola.png, a1-crop-panama-isthmus.png, and close-1005-380-6.png)",
+          "misleads": false
+        },
+        {
+          "what": "Compared with Robert Sayer (1790) and William Faden (1795), straight horizontal callout leaders tether ~25 places across coastlines and shelf lines—notably three converging rods across northern Hispaniola (Forest of Hispaniola, Buccaneer coast, Valentin’s cave) and a long rod across the Gulf of Gonâve to Big Cayemite Island—instead of Faden’s outward-turned coastal lettering, while Camino Real and Panama’s leader remain near-collinear across the isthmus at 2.5×–6×.",
+          "where": "Northern and western Hispaniola (x≈940–1060, y≈350–430) and Isthmus of Panama (x≈755–795, y≈720–765) across all styles and A1",
+          "misleads": false
+        },
+        {
+          "what": "Two base-hydrography blemishes remain in the rendered land layer: a Venezuelan river fork (land.json rivers #2 and #5) terminates abruptly in empty land ~10 units above the top frame of the opaque lower-right key box without reaching water or the frame border, and at zoom 6 an upright elevation figure '810' (Ometepe Island from ETOPO1) plus a tiny contour arc print directly over bare water inside Lake Nicaragua where no island polygon is drawn.",
+          "where": "Inland Venezuela just above the lower-right key box (around 68°W, 8.5°N; x=1175–1181, y=784–785, visible in all styles and A1) and Lake Nicaragua at zoom 6 (x=559.1, y=657.6, visible in close-635-625-6.png)",
+          "misleads": false
+        },
+        {
+          "what": "When Chris’s journey is opened with its linked Chris’s passages layer, the 'Chris takes the southern channel' callout pill sits ~250 nmi southwest of Big Cayemite squarely across five converging red sea tracks south of Port Royal, and at Chris#42 (257% Follow zoom) the red stop ring and badge 42 cover Big Cayemite Island and obscure the narrow southern channel passage the stop highlights.",
+          "where": "Caribbean Sea south of Port Royal (x≈822, y≈514) and Big Cayemite Island (x≈964, y≈405) in reader view with journey=Chris active (Chris#1 and Chris#42)",
+          "misleads": false
+        },
+        {
+          "what": "In monochrome ink style and on the A1 ink print, 'Honduras coast' drops parchment’s rust tint and has no dashed estimate ring, leaving it visually indistinguishable in black italic water lettering from sea-body labels such as 'Gulf of Campeche', whereas other estimated sites carry dashed circles.",
+          "where": "Off the north coast of Honduras (around 85°W, 16°N; x=605, y=481) in ink style and A1 ink print",
+          "misleads": false
+        },
+        {
+          "what": "At zoom 6, the 'Pearl Islands' leader tip ends in empty water inside the mainland mouth of Pearl Lagoon rather than touching the tiny offshore Pearl Cays drawn just to the east/southeast; additionally, Cuba, Jamaica, and Hispaniola carry no rivers at close zoom and zoom-1 secondary labels read small on a phone screen before zooming.",
+          "where": "Eastern Nicaragua coast at zoom 6 (x=634.6, y=624.6, close-635-625-6.png), Greater Antilles at zoom 6, and phone reader at 100% rest (reader-phone.png)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "pirate-freedom-parchment.png": "acfc1e2263ce6749",
+        "pirate-freedom-parchment-nw.png": "7bc2b50673ad663e",
+        "pirate-freedom-parchment-ne.png": "54ab54649dad5b2f",
+        "pirate-freedom-parchment-sw.png": "003cb095dc213579",
+        "pirate-freedom-parchment-se.png": "af172524d2f90441",
+        "pirate-freedom-relief.png": "4dc2a3307af76269",
+        "pirate-freedom-relief-nw.png": "7a897a61a4940ecb",
+        "pirate-freedom-relief-ne.png": "63f4e2ffeee64ee8",
+        "pirate-freedom-relief-sw.png": "95915d19052774f9",
+        "pirate-freedom-relief-se.png": "81942feee85f5f3e",
+        "pirate-freedom-ink.png": "b1ce73f3a9a47aad",
+        "pirate-freedom-ink-nw.png": "e067f3a3a3a4b5bd",
+        "pirate-freedom-ink-ne.png": "cfb143a2b6333210",
+        "pirate-freedom-ink-sw.png": "bcdf491d145f5117",
+        "pirate-freedom-ink-se.png": "6c78dee257f9d015",
+        "pirate-freedom-reader-desktop.png": "573be3057646f7e6",
+        "pirate-freedom-reader-desktop-journey-Chris.png": "b24b710f5763af22",
+        "pirate-freedom-reader-desktop-set-roads-of-gold.png": "a6627b14a2ad0726",
+        "pirate-freedom-reader-desktop-set-isthmus.png": "c6ba1b6c42c36715",
+        "pirate-freedom-reader-desktop-overlays-peru-crossing.png": "82b2cd029f247c56",
+        "pirate-freedom-reader-desktop-overlays-burt-gold-road.png": "3babcdc2a064d998",
+        "pirate-freedom-reader-desktop-overlays-darien-raids.png": "478a40fbf7e676eb",
+        "pirate-freedom-reader-desktop-overlays-western-cuba.png": "f27b86ad4447ac57",
+        "pirate-freedom-reader-desktop-overlays-chriss-passages.png": "332ffb36c002fed1",
+        "pirate-freedom-reader-desktop-overlays-fleet-rendezvous.png": "95b9f185a077f012",
+        "pirate-freedom-reader-phone.png": "9a7ff961b3ec8b95",
+        "pirate-freedom-reader-phone-journey-Chris.png": "d3f1a10344bed061",
+        "pirate-freedom-reader-phone-set-roads-of-gold.png": "ec4624ef73718ae6",
+        "pirate-freedom-reader-phone-set-isthmus.png": "f183e6ca1f5b001e",
+        "pirate-freedom-reader-phone-overlays-peru-crossing.png": "41bbba3e9a479e06",
+        "pirate-freedom-reader-phone-overlays-burt-gold-road.png": "3c50394f59da74a9",
+        "pirate-freedom-reader-phone-overlays-darien-raids.png": "ccbba183f16a8ff1",
+        "pirate-freedom-reader-phone-overlays-western-cuba.png": "b5958a10d06ec6d3",
+        "pirate-freedom-reader-phone-overlays-chriss-passages.png": "0aff3758cdbf3897",
+        "pirate-freedom-reader-phone-overlays-fleet-rendezvous.png": "1a6053c7e8646e56"
+      }
     }
   ]
 }
